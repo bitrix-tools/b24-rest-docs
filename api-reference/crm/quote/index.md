@@ -13,7 +13,7 @@
 
 {% note warning "" %}
 
-Развитие методов работы с предложениями `crm.quote.*` остановлено. Для новой разработки используйте универсальные методы `crm.item.*` с `entityTypeId = 7`. Методы пользовательских полей `crm.quote.userfield.*` продолжают работать.
+Развитие методов `crm.quote.*`, `crm.quote.contact.*` и `crm.quote.userfield.*` остановлено. Для новой разработки используйте методы предложения в [REST 3.0](../rest-v3/items/index.md) — таблица замен в разделе [Актуальная версия API](#actual-version).
 
 {% endnote %}
 
@@ -21,32 +21,43 @@
 >
 > Пользовательская документация: [коммерческие предложения в Битрикс24](https://helpdesk.bitrix24.ru/open/17614102/)
 
-## Актуальная версия API
+## Актуальная версия API {#actual-version}
 
-Предложение — один из типов объектов CRM, поэтому им управляют [универсальные методы](../universal/index.md) `crm.item.*` с `entityTypeId = 7`. Методы `crm.quote.*` остаются только для поддержки существующих интеграций.
+Методы предложения есть в [REST 3.0](../rest-v3/items/index.md) под теми же именами, например `crm.quote.add`, но вызываются по адресу `/rest/api/`. Методы `crm.quote.*` относятся к [предыдущей версии API](../previous-api.md), оставляйте их только в существующих интеграциях. Аналоги всех методов CRM собраны на странице [Переход на новые методы CRM](../migration.md).
 
 #|
-|| **Если вам нужно** | **Открывайте метод** ||
-|| Создать предложение | [crm.item.add](../universal/crm-item-add.md) ||
-|| Изменить предложение | [crm.item.update](../universal/crm-item-update.md) ||
-|| Получить предложение по идентификатору | [crm.item.get](../universal/crm-item-get.md) ||
-|| Получить список предложений по фильтру | [crm.item.list](../universal/crm-item-list.md) ||
-|| Удалить предложение | [crm.item.delete](../universal/crm-item-delete.md) ||
-|| Получить описание полей предложения | [crm.item.fields](../universal/crm-item-fields.md) ||
-|| Управлять товарными позициями предложения | [crm.item.productrow.*](../universal/product-rows/index.md) с `ownerType = Q` ||
-|| Заменить весь набор контактов предложения | [crm.item.update](../universal/crm-item-update.md) с полем `contactIds` ||
+|| **Метод предыдущей версии** | **Аналог в REST 3.0** ||
+|| `crm.quote.add` | [crm.quote.add](../rest-v3/items/crm-entity-add-rest-v3.md) ||
+|| `crm.quote.update` | [crm.quote.update](../rest-v3/items/crm-entity-update-rest-v3.md) ||
+|| `crm.quote.get` | [crm.quote.get](../rest-v3/items/crm-entity-get-rest-v3.md) ||
+|| `crm.quote.list` | [crm.quote.list](../rest-v3/items/crm-entity-list-rest-v3.md) ||
+|| `crm.quote.delete` | [crm.quote.delete](../rest-v3/items/crm-entity-delete-rest-v3.md) ||
+|| `crm.quote.fields` | [crm.quote.field.list](../rest-v3/fields/crm-entity-field-list-rest-v3.md). Варианты значений полей-списков — [crm.quote.field.custom.enum.list](../rest-v3/fields/crm-entity-field-custom-enum-list-rest-v3.md) ||
+|| `crm.quote.productrows.get` | [crm.quote.productrow.list](../rest-v3/product-rows/crm-entity-product-row-list-rest-v3.md) ||
+|| `crm.quote.productrows.set` | [crm.quote.productrow.replace](../rest-v3/product-rows/crm-entity-product-row-replace-rest-v3.md) ||
+|| `crm.quote.contact.add` | [crm.quote.addfieldvalue](../rest-v3/items/crm-entity-add-field-value-rest-v3.md) с полем `contactsId`, [crm.quote.setprimarycontact](../rest-v3/items/crm-entity-set-primary-contact-rest-v3.md) для основного контакта. Позицию `SORT` задает только [crm.quote.contact.add](./contacts/crm-quote-contact-add.md) ||
+|| `crm.quote.contact.delete` | [crm.quote.deletefieldvalue](../rest-v3/items/crm-entity-delete-field-value-rest-v3.md) с полем `contactsId` ||
+|| `crm.quote.contact.items.get` | [crm.quote.get](../rest-v3/items/crm-entity-get-rest-v3.md) с полями `contactsId` и `contactId` ||
+|| `crm.quote.contact.items.set` | [crm.quote.update](../rest-v3/items/crm-entity-update-rest-v3.md) с массивом `contactsId`: основным станет первый контакт. Явные `SORT` и `IS_PRIMARY` задает только [crm.quote.contact.items.set](./contacts/crm-quote-contact-items-set.md) ||
+|| `crm.quote.contact.items.delete` | [crm.quote.update](../rest-v3/items/crm-entity-update-rest-v3.md) с пустым массивом `contactsId: []` ||
+|| `crm.quote.contact.fields` | Точной замены для описания полей привязки нет ||
+|| `crm.quote.userfield.add` | [crm.quote.field.custom.add](../rest-v3/fields/crm-entity-field-custom-add-rest-v3.md). Поля типов «Список» `enumeration` и «Файл» `file` создает только [crm.quote.userfield.add](./user-field/crm-quote-user-field-add.md) ||
+|| `crm.quote.userfield.update` | [crm.quote.field.custom.update](../rest-v3/fields/crm-entity-field-custom-update-rest-v3.md) ||
+|| `crm.quote.userfield.get` | [crm.quote.field.custom.get](../rest-v3/fields/crm-entity-field-custom-get-rest-v3.md) ||
+|| `crm.quote.userfield.list` | [crm.quote.field.custom.list](../rest-v3/fields/crm-entity-field-custom-list-rest-v3.md) ||
+|| `crm.quote.userfield.delete` | [crm.quote.field.custom.delete](../rest-v3/fields/crm-entity-field-custom-delete-rest-v3.md) ||
 |#
 
-В универсальных методах имена полей записываются в `camelCase`: `TITLE` превращается в `title`, `ASSIGNED_BY_ID` — в `assignedById`. Правила преобразования пользовательских полей описаны в разделе [Универсальные методы CRM](../universal/index.md).
-
-Часть полей в универсальных методах называется иначе: стадия предложения `STATUS_ID` приходит в поле `stageId`, а множественное поле `CONTACT_IDS` — в поле `contactIds`. Точный состав полей для предложения возвращает метод [crm.item.fields](../universal/crm-item-fields.md) с `entityTypeId = 7`.
+Имена полей различаются: методы предыдущей версии принимают и возвращают поля в формате `UPPER_CASE`, например `TITLE`, а REST 3.0 — в формате `camelCase`, например `title`. Поля предложения в REST 3.0 описаны на странице [Поля предложения](../rest-v3/items/fields-quote.md).
 
 ## Как начать работу
+
+Порядок для существующих интеграций на методах предыдущей версии. Для новой разработки используйте аналоги из раздела [Актуальная версия API](#actual-version).
 
 1. Получите описание полей предложения методом [crm.quote.fields](./crm-quote-fields.md) — он вернет системные и пользовательские поля с их типами
 2. Узнайте доступные стадии методом REST 3.0 [crm.quote.stage.list](../rest-v3/categories/crm-quote-stage-list-rest-v3.md) или методом [crm.status.list](../status/crm-status-list.md) с фильтром `ENTITY_ID = QUOTE_STATUS`, а список валют — методом [crm.currency.list](../currency/crm-currency-list.md)
 3. Создайте предложение методом [crm.quote.add](./crm-quote-add.md): передайте тему `TITLE`, стадию `STATUS_ID`, компанию клиента `COMPANY_ID` или контакты `CONTACT_IDS` и вашу компанию `MYCOMPANY_ID`
-4. Добавьте товарные позиции методом [crm.quote.productrows.set](./crm-quote-product-rows-set.md), проверить их состав можно методом [crm.quote.productrows.get](./crm-quote-product-rows-get.md)
+4. Передайте полный набор товарных позиций методом [crm.quote.productrows.set](./crm-quote-product-rows-set.md): позиции, которых нет в наборе, будут удалены. Проверить состав можно методом [crm.quote.productrows.get](./crm-quote-product-rows-get.md)
 5. Подпишитесь на [события предложений](./events/index.md), чтобы получать уведомления об изменениях в приложение
 
 ## Связь предложений с другими объектами CRM
@@ -57,9 +68,9 @@
 
 **Лид.** Если предложение выставлено по лиду, его идентификатор хранится в поле `LEAD_ID`. Поле заполняется автоматически при конвертации лида и доступно для изменения теми же методами.
 
-**Счет.** Счет связывается с предложением универсальным методом [crm.item.add](../universal/crm-item-add.md): передайте `entityTypeId = 31` и идентификатор предложения в поле `parentId7`.
+**Счет.** Счет связывается с предложением методом REST 3.0 [crm.smartinvoice.add](../rest-v3/items/crm-entity-add-rest-v3.md): передайте идентификатор предложения в поле `relatedQuoteId`. Поля счета описаны на странице [Поля счета](../rest-v3/items/fields-smart-invoice.md).
 
-**Товары.** Товарные позиции предложения создает и обновляет метод [crm.quote.productrows.set](./crm-quote-product-rows-set.md), возвращает — [crm.quote.productrows.get](./crm-quote-product-rows-get.md). Идентификатор товара для позиции можно получить методом [catalog.product.list](../../catalog/product/catalog-product-list.md).
+**Товары.** Идентификатор товара для позиции можно получить методом [catalog.product.list](../../catalog/product/catalog-product-list.md).
 
 **Реквизиты.** Реквизиты покупателя подтягиваются в форму предложения из связанных с ним контакта или компании. Реквизиты продавца берутся из компании, указанной в поле `MYCOMPANY_ID`. Явно указать пару реквизитов покупателя и продавца можно методом [crm.requisite.link.register](../requisites/links/crm-requisite-link-register.md), передав `ENTITY_TYPE_ID = 7` и идентификатор предложения в `ENTITY_ID`.
 
@@ -101,6 +112,10 @@
 
 {% endnote %}
 
+## Ошибки
+
+Основные методы предложений предыдущей версии проверяют права доступа к коммерческим предложениям: при отказе возвращают сообщение `Access denied.`. Если предложение не найдено, [crm.quote.get](./crm-quote-get.md) возвращает сообщение `Not found`. Ошибки конкретного метода описаны на его странице, общие ошибки REST API — в справочнике [Коды ошибок](../../../error-codes.md).
+
 ## Обзор методов и событий {#all-methods}
 
 > Scope: [`crm`](../../scopes/permissions.md)
@@ -122,16 +137,16 @@
     || [crm.quote.delete](./crm-quote-delete.md) | Удаляет коммерческое предложение ||
     || [crm.quote.fields](./crm-quote-fields.md) | Возвращает описание полей коммерческого предложения ||
     || [crm.quote.productrows.get](./crm-quote-product-rows-get.md) | Возвращает товарные позиции предложения ||
-    || [crm.quote.productrows.set](./crm-quote-product-rows-set.md) | Создает или обновляет товарные позиции предложения ||
+    || [crm.quote.productrows.set](./crm-quote-product-rows-set.md) | Заменяет товарные позиции предложения переданным набором ||
     |#
 
 - События
 
     #|
     || **Событие** | **Вызывается** ||
-    || [onCrmQuoteAdd](./events/on-crm-quote-add.md) | При создании предложения вручную или методом [crm.quote.add](./crm-quote-add.md) ||
-    || [onCrmQuoteUpdate](./events/on-crm-quote-update.md) | При обновлении предложения вручную или методом [crm.quote.update](./crm-quote-update.md) ||
-    || [onCrmQuoteDelete](./events/on-crm-quote-delete.md) | При удалении предложения вручную или методом [crm.quote.delete](./crm-quote-delete.md) ||
+    || [onCrmQuoteAdd](./events/on-crm-quote-add.md) | При создании предложения ||
+    || [onCrmQuoteUpdate](./events/on-crm-quote-update.md) | При изменении предложения ||
+    || [onCrmQuoteDelete](./events/on-crm-quote-delete.md) | При удалении предложения ||
     |#
 
 {% endlist %}
@@ -170,7 +185,7 @@
     || [onCrmQuoteUserFieldAdd](./user-field/events/on-crm-quote-user-field-add.md) | При добавлении пользовательского поля вручную или методом [crm.quote.userfield.add](./user-field/crm-quote-user-field-add.md) ||
     || [onCrmQuoteUserFieldUpdate](./user-field/events/on-crm-quote-user-field-update.md) | При изменении пользовательского поля вручную или методом [crm.quote.userfield.update](./user-field/crm-quote-user-field-update.md) ||
     || [onCrmQuoteUserFieldDelete](./user-field/events/on-crm-quote-user-field-delete.md) | При удалении пользовательского поля вручную или методом [crm.quote.userfield.delete](./user-field/crm-quote-user-field-delete.md) ||
-    || [onCrmQuoteUserFieldSetEnumValues](./user-field/events/on-crm-quote-user-field-set-enum-values.md) | При изменении набора значений пользовательского поля списочного типа вручную или методом [crm.quote.userfield.update](./user-field/crm-quote-user-field-update.md) ||
+    || [onCrmQuoteUserFieldSetEnumValues](./user-field/events/on-crm-quote-user-field-set-enum-values.md) | При установке значений пользовательского поля списочного типа вручную, при создании поля методом [crm.quote.userfield.add](./user-field/crm-quote-user-field-add.md) или при передаче списка значений в метод [crm.quote.userfield.update](./user-field/crm-quote-user-field-update.md) ||
     |#
 
 {% endlist %}
