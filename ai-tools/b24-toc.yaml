@@ -16,5 +16,7 @@ items:
         href: vibecode-onpremise.md
   - name: MCP-сервер для AI
     href: mcp.md
+  - name: Правила для AI-агента
+    href: agent-rules.md
   - name: Симулятор REST API
     href: simulator.md 
