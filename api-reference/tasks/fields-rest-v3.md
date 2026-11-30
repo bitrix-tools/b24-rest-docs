@@ -45,13 +45,13 @@
 || **creatorId**
 [`integer`](../data-types.md) | Идентификатор постановщика, обязательное поле для [создания задачи](./tasks-task-add-rest-v3.md). Поле возвращает [tasks.task.list](./tasks-task-list-rest-v3.md), в ответе [tasks.task.get](./tasks-task-get-rest-v3.md) вместо него запрашивайте объект `creator` ||
 || **creator**
-[`object`](#user) | Постановщик. Объект типа [пользователь](#user). Используйте для запроса данных в параметре `select` [tasks.task.get](./tasks-task-get-rest-v3.md) ||
+[`object`](#user) | Постановщик. Объект типа [пользователь](#user). Используйте для запроса данных в параметре `select` [tasks.task.get](./tasks-task-get-rest-v3.md) и [tasks.task.list](./tasks-task-list-rest-v3.md) ||
 || **created**
 [`datetime`](../data-types.md) | Дата создания в формате ISO 8601. Поле возвращает [tasks.task.list](./tasks-task-list-rest-v3.md), в ответе [tasks.task.get](./tasks-task-get-rest-v3.md) его нет ||
 || **responsibleId**
 [`integer`](../data-types.md) | Идентификатор исполнителя, обязательное поле для [создания задачи](./tasks-task-add-rest-v3.md). Поле возвращает [tasks.task.list](./tasks-task-list-rest-v3.md), в ответе [tasks.task.get](./tasks-task-get-rest-v3.md) вместо него запрашивайте объект `responsible` ||
 || **responsible**
-[`object`](#user) | Исполнитель. Объект типа [пользователь](#user). Используйте для запроса данных в параметре `select` [tasks.task.get](./tasks-task-get-rest-v3.md) ||
+[`object`](#user) | Исполнитель. Объект типа [пользователь](#user). Используйте для запроса данных в параметре `select` [tasks.task.get](./tasks-task-get-rest-v3.md) и [tasks.task.list](./tasks-task-list-rest-v3.md) ||
 || **deadline**
 [```datetime | null```](../data-types.md) | Крайний срок в формате ISO 8601, например `2025-12-31T23:59:59+02:00` ||
 || **needsControl**
@@ -67,13 +67,13 @@
 || **groupId**
 [`integer`](../data-types.md) | Идентификатор группы/проекта. Для работы с группами используйте методы [sonet_group.*](../sonet-group/index.md). Поле возвращает [tasks.task.list](./tasks-task-list-rest-v3.md), в ответе [tasks.task.get](./tasks-task-get-rest-v3.md) вместо него запрашивайте объект `group` ||
 || **group**
-[`object`](#group) | Группа/проект. Объект типа [группа](#group). Используйте для запроса данных в параметре `select` [tasks.task.get](./tasks-task-get-rest-v3.md) ||
+[`object`](#group) | Группа/проект. Объект типа [группа](#group). Используйте для запроса данных в параметре `select` [tasks.task.get](./tasks-task-get-rest-v3.md) и [tasks.task.list](./tasks-task-list-rest-v3.md) ||
 || **stageId**
 [`integer`](../data-types.md) | Идентификатор стадии. Используйте, если задача находится в группе/проекте. Поле возвращает [tasks.task.list](./tasks-task-list-rest-v3.md), в ответе [tasks.task.get](./tasks-task-get-rest-v3.md) вместо него запрашивайте объект `stage`.
 
 При изменении задачи стадия должна существовать и относиться к группе задачи, иначе [tasks.task.update](./tasks-task-update-rest-v3.md) вернет ошибку `TASKS_STAGE_NOT_FOUND` или `TASKS_STAGE_DIFFERENT_STAGES` ||
 || **stage**
-[`object`](#stage) | Стадия. Объект типа [стадия](#stage). Используйте для запроса данных в параметре `select` [tasks.task.get](./tasks-task-get-rest-v3.md) ||
+[`object`](#stage) | Стадия. Объект типа [стадия](#stage). Используйте для запроса данных в параметре `select` [tasks.task.get](./tasks-task-get-rest-v3.md) и [tasks.task.list](./tasks-task-list-rest-v3.md). В ответе [tasks.task.list](./tasks-task-list-rest-v3.md) у задачи Скрама вне активного спринта `id` равен `0` ||
 || **epicId**
 [```integer | null```](../data-types.md) | Идентификатор эпика. Для работы с эпиками используйте методы [tasks.api.scrum.epic.*](../sonet-group/scrum/epic/index.md) ||
 || **storyPoints**
@@ -81,7 +81,7 @@
 || **flowId**
 [`integer`](../data-types.md) | Идентификатор потока. Для работы с потоком используйте методы [tasks.flow.Flow.*](./flow/index.md). Поле возвращает [tasks.task.list](./tasks-task-list-rest-v3.md), в ответе [tasks.task.get](./tasks-task-get-rest-v3.md) вместо него запрашивайте объект `flow` ||
 || **flow**
-[`object`](#flow) | Поток. Объект типа [поток](#flow). Используйте для запроса данных в параметре `select` [tasks.task.get](./tasks-task-get-rest-v3.md) ||
+[```object | null```](#flow) | Поток. Объект типа [поток](#flow). Используйте для запроса данных в параметре `select` [tasks.task.get](./tasks-task-get-rest-v3.md) и [tasks.task.list](./tasks-task-list-rest-v3.md). Если у пользователя нет доступа к потоку, приходит `null` ||
 || **priority**
 [`string`](../data-types.md) | Приоритет задачи. Возможные значения:
 - `high` — высокий
@@ -147,11 +147,11 @@
 || **changedById**
 [`integer`](../data-types.md) | Идентификатор пользователя, изменившего задачу. Поле возвращает [tasks.task.list](./tasks-task-list-rest-v3.md), в ответе [tasks.task.get](./tasks-task-get-rest-v3.md) вместо него запрашивайте объект `changedBy` ||
 || **changedBy**
-[`object`](#user) | Кто изменил. Объект типа [пользователь](#user). Используйте для запроса данных в параметре `select` [tasks.task.get](./tasks-task-get-rest-v3.md) ||
+[`object`](#user) | Кто изменил. Объект типа [пользователь](#user). Используйте для запроса данных в параметре `select` [tasks.task.get](./tasks-task-get-rest-v3.md) и [tasks.task.list](./tasks-task-list-rest-v3.md) ||
 || **statusChangedById**
 [`integer`](../data-types.md) | Идентификатор пользователя, изменившего статус. Поле возвращает [tasks.task.list](./tasks-task-list-rest-v3.md), в ответе [tasks.task.get](./tasks-task-get-rest-v3.md) вместо него запрашивайте объект `statusChangedBy` ||
 || **statusChangedBy**
-[`object`](#user) | Кто изменил статус. Объект типа [пользователь](#user). Используйте для запроса данных в параметре `select` [tasks.task.get](./tasks-task-get-rest-v3.md) ||
+[`object`](#user) | Кто изменил статус. Объект типа [пользователь](#user). Используйте для запроса данных в параметре `select` [tasks.task.get](./tasks-task-get-rest-v3.md) и [tasks.task.list](./tasks-task-list-rest-v3.md) ||
 || **closedById**
 [`integer`](../data-types.md) | Идентификатор пользователя, закрывшего задачу. Поле возвращает [tasks.task.list](./tasks-task-list-rest-v3.md), в ответе [tasks.task.get](./tasks-task-get-rest-v3.md) вместо него запрашивайте объект `closedBy` ||
 || **closedBy**
@@ -206,11 +206,11 @@
 || **requireDeadlineChangeReason**
 [`boolean`](../data-types.md) | Требовать причину при переносе крайнего срока ||
 || **tags**
-[`array<object>`](#tag) | Теги задачи. Массив объектов типа [тег](#tag). Используйте для запроса данных в параметре `select` [tasks.task.get](./tasks-task-get-rest-v3.md), например `["tags.id", "tags.name"]` ||
+[`array<object>`](#tag) | Теги задачи. Массив объектов типа [тег](#tag). Используйте для запроса данных в параметре `select` [tasks.task.get](./tasks-task-get-rest-v3.md) и [tasks.task.list](./tasks-task-list-rest-v3.md), например `["tags.id", "tags.name"]` ||
 || **link**
 [`string`](../data-types.md) | Относительная ссылка на задачу в интерфейсе Битрикс24, например `/company/personal/user/1/tasks/task/view/289/` ||
 || **userFields**
-[`array<object>`](#user-field) | Пользовательские поля задачи. Массив объектов типа [пользовательское поле](#user-field). Используйте для запроса данных в параметре `select` [tasks.task.get](./tasks-task-get-rest-v3.md), например `["userFields.key", "userFields.value"]` ||
+[`array<object>`](#user-field) | Пользовательские поля задачи. Массив объектов типа [пользовательское поле](#user-field). Используйте для запроса данных в параметре `select` [tasks.task.get](./tasks-task-get-rest-v3.md) и [tasks.task.list](./tasks-task-list-rest-v3.md), например `["userFields.key", "userFields.value"]` ||
 || **rights**
 [`object`](../data-types.md) | Действия текущего пользователя с задачей. Ключ — код действия, значение — `true`, если действие доступно. Например, `edit` — изменить задачу, `complete` — завершить, `delegate` — делегировать, `changeResponsible` — сменить исполнителя. Полный набор ключей — в примере ответа [tasks.task.get](./tasks-task-get-rest-v3.md) ||
 || **archiveLink**
@@ -223,6 +223,8 @@
 - `CO_XX` — компания
 - `SI_XX` — счет
 - `TXX_XX` — смарт-процесс ||
+|| **crmItems**
+[`array<object>`](#crm-item) | Связанные объекты CRM. Массив объектов типа [объект CRM](#crm-item). Используйте для запроса данных в параметре `select` [tasks.task.list](./tasks-task-list-rest-v3.md), например `["crmItems.id", "crmItems.type"]`. Удаленные объекты CRM в массив не попадают ||
 || **emailId**
 [`integer`](../data-types.md) | Идентификатор письма, из которого создана задача. Поле возвращает [tasks.task.list](./tasks-task-list-rest-v3.md), в ответе [tasks.task.get](./tasks-task-get-rest-v3.md) вместо него запрашивайте объект `email` ||
 || **email**
@@ -308,6 +310,24 @@
 [`any`](../data-types.md) | Значение поля. Тип зависит от настроек поля. Если поле не заполнено — `null` ||
 |#
 
+## Объект CRM {#crm-item}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **id**
+[`integer`](../data-types.md) | Идентификатор объекта CRM ||
+|| **type**
+[`string`](../data-types.md) | Тип объекта CRM. Возможные значения:
+- `deal` — сделка
+- `lead` — лид
+- `company` — компания
+- `contact` — контакт
+- `unknown` — другой тип, например смарт-процесс или счет ||
+|| **title**
+[`string`](../data-types.md) | Название объекта CRM ||
+|#
+
 ## Объект файла {#file}
 
 #|
@@ -351,7 +371,7 @@
 - `scrum` — Скрам
 - `collab` — коллаба ||
 || **isVisible**
-[`boolean`](../data-types.md) | Признак видимости ||
+[```boolean | null```](../data-types.md) | Признак видимости. Если у пользователя нет доступа к группе, приходит `null`, а из остальных полей объекта — только `id`, `name`, `image`, `type` ||
 |#
 
 ## Объект стадии {#stage}

@@ -36,7 +36,14 @@
 || **select**
 [`array`](../data-types.md) | Список полей, которые нужно вернуть в ответе. Если `select` не задан, метод возвращает только `id` задачи.
 
-Названия полей для `select` совпадают с ключами объекта задачи из блока [Объект задачи](./fields-rest-v3.md#taskdto) ||
+Названия полей для `select` совпадают с ключами объекта задачи из блока [Объект задачи](./fields-rest-v3.md#taskdto).
+
+Метод возвращает вложенные объекты `creator`, `responsible`, `accomplices`, `auditors`, `changedBy`, `statusChangedBy`, `group`, `stage`, `flow`, `tags`, `userFields`, `crmItems`. Можно запросить отдельные поля объекта, например `["group.id", "group.name"]`. Объекты `parent`, `chat`, `email`, `elapsedTime`, `source`, `forkedByTemplate` метод не возвращает, запрашивайте их в [tasks.task.get](./tasks-task-get-rest-v3.md).
+
+Если запросить связанные объекты, метод учитывает доступ пользователя:
+- группа без доступа приходит только с полями `id`, `name`, `image`, `type`, поле `isVisible` равно `null`
+- поток без доступа приходит как `null`
+- у задачи Скрама вне активного спринта — в бэклоге, запланированном или завершенном спринте — `stage.id` равен `0` ||
 || **filter**
 [`array`](../data-types.md) | Условия фильтрации задач в формате:
 - `["field", "operator", value]`
