@@ -43,7 +43,11 @@
 
 > Scope: [`task`](../../../scopes/permissions.md)
 >
-> Кто может выполнять методы: `tasks.api.scrum.sprint.list` и `tasks.api.scrum.sprint.getFields` — любой пользователь, `tasks.api.scrum.sprint.start` и `tasks.api.scrum.sprint.complete` — владелец или модератор Скрама, администратор Битрикс24, остальные методы — любой пользователь, имеющий доступ к Скраму
+> Кто может выполнять методы:
+> - `tasks.api.scrum.sprint.list` и `tasks.api.scrum.sprint.getFields` — любой пользователь
+> - `tasks.api.scrum.sprint.get` — пользователь с доступом к Скраму
+> - `tasks.api.scrum.sprint.add` и `tasks.api.scrum.sprint.update` — пользователь с правом изменять задачи Скрама. Даты и статус спринта меняют только владелец продукта, участник команды разработки или администратор Битрикс24
+> - `tasks.api.scrum.sprint.start`, `tasks.api.scrum.sprint.complete` и `tasks.api.scrum.sprint.delete` — владелец продукта, участник команды разработки или администратор Битрикс24
 
 #|
 || **Метод** | **Описание** ||

@@ -27,7 +27,7 @@
 || **taskId***
 [`integer`](../../../data-types.md) | Идентификатор задачи. Получить идентификатор можно при помощи метода [tasks.task.list](../../../tasks/tasks-task-list.md) ||
 || **stageId***
-[`integer`](../../../data-types.md) | Идентификатор стадии. Получить идентификатор можно при помощи метода [tasks.api.scrum.kanban.getStages](./tasks-api-scrum-kanban-get-stages.md) ||
+[`integer`](../../../data-types.md) | Идентификатор стадии канбана спринта `sprintId`. Спринт должен быть активным. Получить идентификатор можно при помощи метода [tasks.api.scrum.kanban.getStages](./tasks-api-scrum-kanban-get-stages.md) ||
 |#
 
 ## Примеры кода
@@ -293,7 +293,7 @@ HTTP-статус: **400**
 || `0` | `Task id not found` | Не заполнено обязательное поле `taskId` ||
 || `0` | `Stage id not found` | Не заполнено обязательное поле `stageId` ||
 || `0` | `Sprint not found` | Передан неизвестный идентификатор спринта ||
-|| `0` | `Stage not found` | Передан неизвестный идентификатор стадии ||
+|| `0` | `Stage not found` | Стадии `stageId` нет, она не из канбана спринта `sprintId` или спринт не активный ||
 || `0` | `Task not found. The task must be with GROUP_ID` | Передан неизвестный идентификатор задачи или задача не принадлежит группе спринта ||
 || `0` | `Access denied` | Доступ запрещен ||
 || `0` | `System error` | Не удалось добавить задачу в стадию из-за внутренней ошибки ||

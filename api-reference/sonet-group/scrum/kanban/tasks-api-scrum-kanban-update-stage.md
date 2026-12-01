@@ -23,7 +23,7 @@
 || **Название**
 `тип` | **Описание** ||
 || **stageId***
-[`integer`](../../../data-types.md) | Идентификатор стадии. Получить идентификатор можно при помощи метода [tasks.api.scrum.kanban.getStages](./tasks-api-scrum-kanban-get-stages.md) ||
+[`integer`](../../../data-types.md) | Идентификатор стадии канбана активного спринта. Получить идентификатор можно при помощи метода [tasks.api.scrum.kanban.getStages](./tasks-api-scrum-kanban-get-stages.md) ||
 || **fields***
 [`object`](../../../data-types.md) | Поля, соответствующие доступному списку полей [tasks.api.scrum.kanban.getFields](./tasks-api-scrum-kanban-get-fields.md) (подробное описание приведено [ниже](#parametr-fields)) ||
 |#
@@ -335,7 +335,7 @@ HTTP-статус: **400**
 #|
 || **Код** | **Описание** | **Значение** ||
 || `0` | `Stage id not found` | Не заполнено обязательное поле `stageId` ||
-|| `0` | `Stage not found` | Передан неизвестный идентификатор стадии `stageId` ||
+|| `0` | `Stage not found` | Стадии `stageId` нет или это не стадия канбана активного спринта, например стадия канбана обычной группы ||
 || `0` | `Incorrect sprintId value` | Передан неизвестный идентификатор спринта или нет доступа к спринту ||
 || `0` | `Access denied` | Доступ запрещен ||
 || `0` | `System error` | Не удалось изменить стадию из-за внутренней ошибки ||
