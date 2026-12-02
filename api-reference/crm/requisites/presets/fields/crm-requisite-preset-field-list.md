@@ -15,11 +15,11 @@
 
 {% note warning "DEPRECATED" %}
 
-Развитие метода остановлено. Используйте метод REST 3.0 [crm.<тип>.requisite.preset.get](../../../rest-v3/requisites/crm-entity-requisite-preset-get-rest-v3.md): поля шаблона приходят в его ответе. Идентификаторы полей шаблона метод не возвращает, для них используйте этот метод.
+Развитие метода остановлено. Используйте метод REST 3.0 [crm.<тип>.requisite.preset.get](../../../rest-v3/requisites/crm-entity-requisite-preset-get-rest-v3.md): поля шаблона приходят в его ответе. Идентификаторы полей шаблона метод REST 3.0 не возвращает, для них используйте `crm.requisite.preset.field.list`.
 
 {% endnote %}
 
-Метод возвращает список всех настраиваемых полей для определенного шаблона реквизитов.
+Метод `crm.requisite.preset.field.list` возвращает полный список настраиваемых полей указанного шаблона реквизитов. Постраничная навигация не используется.
 
 ## Параметры метода
 
@@ -29,7 +29,16 @@
 || **Название**
 `тип` | **Описание** ||
 || **preset***
-[`object`](../../../../data-types.md) | Объект, содержащий значение идентификатора шаблона, из которого извлекается список настраиваемых полей (например, `{"ID": 27}`). Идентификаторы шаблонов можно получить с помощью метода [crm.requisite.preset.list](../crm-requisite-preset-list.md) ||
+[`object`](../../../../data-types.md) | Объект с идентификатором шаблона реквизитов (например, `{"ID": 27}`) [(подробное описание)](#preset) ||
+|#
+
+### Параметр preset {#preset}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **ID***
+[`integer`](../../../../data-types.md) | Идентификатор шаблона реквизитов. Значение должно быть больше `0`. Идентификаторы можно получить методом [crm.requisite.preset.list](../crm-requisite-preset-list.md) ||
 |#
 
 ## Примеры кода
@@ -68,7 +77,7 @@
 
     declare const $b24: B24Frame
 
-    // Shape of each item returned in result[]
+    // Shape of each item returned in result
     type PresetFieldItem = {
       ID: number
       FIELD_NAME: string
@@ -78,18 +87,12 @@
     }
 
     try {
-      // crm.requisite.preset.field.list returns a single page (max 50 records). For the whole result set
-      // use a list helper: $b24.actions.v2.callList.make() returns every record as one
-      // array, $b24.actions.v2.fetchList.make() yields them in chunks (async generator).
-      // NOTE: the list helpers do not accept `order` (it is excluded from their params, so
-      // passing it is a TS error) — keep this call.make + `start` variant when sort matters.
-      const response = await $b24.actions.v2.call.make<PresetFieldItem[]>({
+      const response = await $b24.actions.v2.call.make<PresetFieldItem[] | Record<string, PresetFieldItem>>({
         method: 'crm.requisite.preset.field.list',
         params: {
           preset: {
             ID: 27,
           },
-          start: 0,
         },
         requestId: Text.getUuidRfc4122()
       })
@@ -99,7 +102,8 @@
         console.error(response.getErrorMessages().join('; '))
       } else {
         const result = response.getData()!.result
-        console.info('Preset fields:', result.length, result)
+        const items = Array.isArray(result) ? result : Object.values(result)
+        console.info('Preset fields:', items.length, items)
       }
     } catch (error) {
       // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
@@ -118,18 +122,12 @@
           // Initialize the SDK inside a Bitrix24 frame
           const $b24 = await B24Js.initializeB24Frame()
 
-          // crm.requisite.preset.field.list returns a single page (max 50 records). For the whole result set
-          // use a list helper: $b24.actions.v2.callList.make() returns every record as one
-          // array, $b24.actions.v2.fetchList.make() yields them in chunks (async generator).
-          // NOTE: the list helpers do not accept `order` (it is excluded from their params, so
-          // passing it is a TS error) — keep this call.make + `start` variant when sort matters.
           const response = await $b24.actions.v2.call.make({
             method: 'crm.requisite.preset.field.list',
             params: {
               preset: {
                 ID: 27,
               },
-              start: 0,
             },
             requestId: B24Js.Text.getUuidRfc4122()
           })
@@ -141,7 +139,8 @@
           }
 
           const result = response.getData().result
-          console.info('Preset fields:', result.length, result)
+          const items = Array.isArray(result) ? result : Object.values(result)
+          console.info('Preset fields:', items.length, items)
         } catch (error) {
           // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
           console.error(error)
@@ -166,61 +165,8 @@
             },
         ).response
         result = bitrix_response.result
-        print(result)
-    except BitrixAPIError as error:
-        print(
-            "Ошибка Bitrix API",
-            f"error: {error.error}",
-            f"error_description: {error.error_description}",
-            sep="\n",
-        )
-    except BitrixSDKException as error:
-        print(f"Ошибка Bitrix SDK: {error.message}")
-    except Exception as error:
-        print(f"Непредвиденная ошибка: {error}")
-    ```
-
-    Пример `as_list`
-
-    ```python
-    from b24pysdk.errors import BitrixAPIError, BitrixSDKException
-
-    try:
-        bitrix_response = client.crm.requisite.preset.field.list(
-            preset={
-                "ID": 27,
-            },
-        ).as_list().response
-        result = bitrix_response.result
-        for item in result:
-            print(item)
-    except BitrixAPIError as error:
-        print(
-            "Ошибка Bitrix API",
-            f"error: {error.error}",
-            f"error_description: {error.error_description}",
-            sep="\n",
-        )
-    except BitrixSDKException as error:
-        print(f"Ошибка Bitrix SDK: {error.message}")
-    except Exception as error:
-        print(f"Непредвиденная ошибка: {error}")
-    ```
-
-    Пример `as_list_fast`
-
-    ```python
-    from b24pysdk.errors import BitrixAPIError, BitrixSDKException
-
-    try:
-        bitrix_response = client.crm.requisite.preset.field.list(
-            preset={
-                "ID": 27,
-            },
-        ).as_list_fast(descending=True).response
-        result = bitrix_response.result
-        for item in result:
-            print(item)
+        items = list(result.values()) if isinstance(result, dict) else result
+        print(items)
     except BitrixAPIError as error:
         print(
             "Ошибка Bitrix API",
@@ -235,7 +181,6 @@
     ```
 
 - PHP
-
 
     ```php
     try {
@@ -271,12 +216,16 @@
                 "ID": 27
             }
         },
-        function(result)
+        function(response)
         {
-            if(result.error())
-                console.error(result.error());
+            if(response.error())
+                console.error(response.error());
             else
-                console.dir(result.data());
+            {
+                const result = response.data();
+                const items = Array.isArray(result) ? result : Object.values(result);
+                console.dir(items);
+            }
         }
     );
     ```
@@ -311,24 +260,25 @@
     	return fmt.Errorf("crm.requisite.preset.field.list: %w", err)
     }
 
-    var items []struct {
+    type PresetFieldItem struct {
     	ID          b24.ID `json:"ID"`
     	FieldName   string `json:"FIELD_NAME"`
     	FieldTitle  string `json:"FIELD_TITLE"`
     	InShortList string `json:"IN_SHORT_LIST"`
     	Sort        int    `json:"SORT"`
     }
+    var items []PresetFieldItem
     if err := json.Unmarshal(res.Result, &items); err != nil {
-    	return fmt.Errorf("разбор ответа: %w", err)
+    	var keyedItems map[string]PresetFieldItem
+    	if err := json.Unmarshal(res.Result, &keyedItems); err != nil {
+    		return fmt.Errorf("разбор ответа: %w", err)
+    	}
+    	for _, it := range keyedItems {
+    		items = append(items, it)
+    	}
     }
     for _, it := range items {
     	fmt.Println(it.ID, it.FieldName)
-    }
-
-    // Total и Next заполняют списочные методы; для полного
-    // обхода списка есть client.Core().Pages и Scan.
-    if res.Total != nil {
-    	fmt.Println("всего:", *res.Total)
     }
     ```
 
@@ -465,9 +415,7 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`array`](../../../../data-types.md)| Массив объектов, описывающих настраиваемые поля шаблона реквизитов. Каждый элемент содержит [поля](#fields) настраиваемого поля шаблона ||
-|| **total**
-[`integer`](../../../../data-types.md) | Общее количество найденных записей ||
+[`array`](../../../../data-types.md) или [`object`](../../../../data-types.md) | Коллекция объектов, описывающих [настраиваемые поля](#fields) шаблона реквизитов. Если из шаблона удаляли поля, приходит объект с числовыми ключами — перебирайте значения, а не индексы ||
 || **time**
 [`time`](../../../../data-types.md) | Информация о времени выполнения запроса ||
 |#
@@ -480,21 +428,20 @@ HTTP-статус: **200**
 || **ID**
 [`integer`](../../../../data-types.md) | Идентификатор поля. Создается автоматически и уникален в рамках шаблона ||
 || **FIELD_NAME**
-[`string`](../../../../data-types.md) | Название поля ||
+[`string`](../../../../data-types.md) | Код предустановленного (`RQ_...`) или пользовательского (`UF_...`) поля ||
 || **FIELD_TITLE**
-[`string`](../../../../data-types.md) | Альтернативное название поля для реквизита.
+[`string`](../../../../data-types.md) | Альтернативное название поля для реквизита. Пустое значение означает стандартное название поля.
 
-Альтернативное название отображается в различных формах для заполнения реквизитов. В зависимости от конкретной формы альтернативное название может использоваться или нет 
-||
+Альтернативное название отображается в различных формах для заполнения реквизитов. В зависимости от конкретной формы альтернативное название может использоваться или нет ||
 || **SORT**
-[`integer`](../../../../data-types.md) | Сортировка. Порядок в списке полей шаблона || 
+[`integer`](../../../../data-types.md) | Сортировка. Порядок в списке полей шаблона ||
 || **IN_SHORT_LIST**
 [`char`](../../../../data-types.md) | Показывать в кратком списке. Устаревшее поле, сейчас не используется. Оставлено для обратной совместимости. Может принимать значения `Y` или `N` ||
 |#
 
 ## Обработка ошибок
 
-HTTP-статус: **40x**, **50x**
+HTTP-статус: **400**
 
 ```json
 {
@@ -507,10 +454,13 @@ HTTP-статус: **40x**, **50x**
 
 ### Возможные коды ошибок
 
-#|  
-|| **Код** | **Описание** ||
-|| `The Preset with ID '27' is not found` | Шаблон с указанным идентификатором не найден ||
-|| `Access denied` | Недостаточно прав доступа для получения списка настраиваемых полей шаблона ||
+#|
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | Пустое значение | `The Preset with ID '27' is not found` | Шаблон с указанным идентификатором не найден ||
+|| `400` | Пустое значение | `PRESET[ID] is not defined or invalid.` | Параметр `preset` не передан, в нем нет `ID` или `preset.ID` не является положительным целым числом ||
+|| `400` | Пустое значение | `Parameter 'PRESET' is not specified or incorrect.` | Значение параметра `preset` не является объектом ||
+|| `400` | Пустое значение | `Access denied.` | Недостаточно прав на чтение контактов и компаний ||
+|| `400` | Пустое значение | `Failed to get list. General error.` | Общая ошибка получения списка полей ||
 |#
 
 {% include [системные ошибки](../../../../../_includes/system-errors.md) %}
@@ -523,3 +473,4 @@ HTTP-статус: **40x**, **50x**
 - [{#T}](./crm-requisite-preset-field-get.md)
 - [{#T}](./crm-requisite-preset-field-delete.md)
 - [{#T}](./crm-requisite-preset-field-fields.md)
+- [{#T}](./index.md)
