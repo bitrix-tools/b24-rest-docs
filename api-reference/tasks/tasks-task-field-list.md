@@ -338,6 +338,8 @@
 
 HTTP-статус: **200**
 
+В примере показана часть полей из массива `items`.
+
 ```json
 {
     "result": {
@@ -414,7 +416,6 @@ HTTP-статус: **200**
                 "sortable": false,
                 "multiple": false
             },
-            // ...
             {
                 "name": "inMute",
                 "type": "array",

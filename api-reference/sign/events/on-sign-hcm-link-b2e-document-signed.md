@@ -13,13 +13,15 @@
 >
 > Кто может подписаться: пользователь с доступом к КЭДО
 
-Событие `ONSIGNHCMLINKB2EDOCUMENTSIGNED` срабатывает после подписания документа КЭДО, который связан с HCM Link.
+Событие `ONSIGNHCMLINKB2EDOCUMENTSIGNED` срабатывает, когда Битрикс24 сохраняет подписанный файл участника документа КЭДО, связанного с [HCM Link](../hcm-link/index.md).
 
 {% note info "" %}
 
 События не будут отправляться в приложение, пока установка не завершена. [Проверьте установку приложения](../../../settings/app-installation/installation-finish.md)
 
 {% endnote %}
+
+Событие приходит отдельно по каждому участнику, который подписал документ. Если участник не сопоставлен с сотрудником в HCM Link, событие для него не приходит.
 
 ## Что получает обработчик
 
@@ -63,7 +65,7 @@
 || **data.id**
 [`integer`](../../data-types.md) | Идентификатор участника подписания. Передайте его в параметр `id` метода [sign.b2e.hcmlink.document.get](../sign-b2e-hcmlink-document-get.md), чтобы получить данные подписанного документа ||
 || **data.company**
-[`string`](../../data-types.md) | Код компании HCM Link ||
+[`string`](../../data-types.md) | Код компании HCM Link, который приложение передало в поле `company` при добавлении компании методом [humanresources.hcmlink.company.add](../hcm-link/humanresources-hcmlink-company-add.md) ||
 || **ts**
 [`timestamp`](../../data-types.md) | Дата и время отправки события из [очереди событий](../../events/index.md) ||
 || **auth**
@@ -76,7 +78,14 @@
 
 {% include notitle [Таблица с ключами в массиве auth](../../../_includes/auth-params-in-events.md) %}
 
+## Как обработать событие
+
+1. Передайте `data.id` в параметр `id` метода [sign.b2e.hcmlink.document.get](../sign-b2e-hcmlink-document-get.md)
+2. Скачайте подписанный файл по ссылке из ответа метода и сохраните его в системе кадрового учета компании `data.company`
+
 ## Продолжите изучение
+
+- [{#T}](../hcm-link/index.md)
 
 - [{#T}](../../events/index.md)
 - [{#T}](../../events/event-bind.md)

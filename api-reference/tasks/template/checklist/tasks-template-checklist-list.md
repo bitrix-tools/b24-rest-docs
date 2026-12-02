@@ -610,14 +610,16 @@ HTTP-статус: **200**
 Пример значения:
 
 ```json
-"attachments": {
-    "621": {
-        "attachmentId": 621,
-        "name": "report.txt",
-        "size": "28",
-        "fileId": "10921",
-        "downloadUrl": "/bitrix/tools/disk/uf.php?attachedId=621&action=download&ncc=1",
-        "viewUrl": "/bitrix/tools/disk/uf.php?attachedId=621&action=show&ncc=1"
+{
+    "attachments": {
+        "621": {
+            "attachmentId": 621,
+            "name": "report.txt",
+            "size": "28",
+            "fileId": "10921",
+            "downloadUrl": "/bitrix/tools/disk/uf.php?attachedId=621&action=download&ncc=1",
+            "viewUrl": "/bitrix/tools/disk/uf.php?attachedId=621&action=show&ncc=1"
+        }
     }
 }
 ```

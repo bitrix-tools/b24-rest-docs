@@ -30,11 +30,11 @@
    - задать полный состав по ролям — [humanresources.node.member.set](./humanresources-node-member-set.md). Участники, которых нет в запросе, удаляются из отдела или команды
    - перевести сотрудников в другое место — [humanresources.node.member.move](./humanresources-node-member-move.md). Сотрудники убираются из всех своих отделов и остаются только в целевом
    - убрать пользователей — [humanresources.node.member.remove](./humanresources-node-member-remove.md). Остальные участники не меняются
-4. Проверьте состав отдела или команды методом [humanresources.node.get](../node/humanresources-node-get.md): передайте `members` в `select`. Методы `add`, `set` и `move` пропускают неподходящие идентификаторы без ошибки, поэтому `success: true` не гарантирует, что все пользователи добавлены
+4. Проверьте состав отдела или команды методом [humanresources.node.get](../node/humanresources-node-get.md): передайте `members` в `select`
 
 ## Ограничения раздела
 
-- Методы `add`, `set` и `move` работают только с сотрудниками — пользователями, которые уже состоят хотя бы в одном отделе. Другие идентификаторы пропускаются без ошибки, а метод все равно возвращает `success: true`
+- Методы `add`, `set` и `move` работают только с пользователями, которые уже состоят хотя бы в одном отделе структуры компании. Другие идентификаторы пропускаются без ошибки, а метод все равно возвращает `success: true`
 - Сотрудника нельзя удалить из его единственного отдела: методы `set` и `remove` вернут ошибку или причину отказа
 - Метод [humanresources.node.member.add](./humanresources-node-member-add.md) назначает одну роль для всех пользователей из `userIds`
 - Права зависят от типа объекта: для отдела нужны права «Добавление сотрудников в отдел» и «Удаление сотрудников из отдела», для команды — «Добавление участников в команду» и «Удаление участников из команды». Методы полей доступны любому пользователю
@@ -47,9 +47,9 @@
 
 ## Связь с другими объектами
 
-**Отделы и команды.** Во всех методах раздела используется `nodeId` — идентификатор отдела или команды, для которых меняется состав участников. `nodeId` получают методом [humanresources.node.list](../node/humanresources-node-list.md). Данные отдела или команды можно проверить методом [humanresources.node.get](../node/humanresources-node-get.md). Для работы с иерархией отделов и команд подходят методы [humanresources.node.*](../node/index.md).
+**Отделы и команды.** Во всех методах раздела используется `nodeId` — идентификатор отдела или команды, для которых меняется состав участников. Для работы с иерархией отделов и команд подходят методы [humanresources.node.*](../node/index.md).
 
-**Пользователи.** Для добавления, переноса и удаления участников используются `userIds` — идентификаторы пользователей. Получить их можно методом [user.get](../../user/user-get.md). В методе [humanresources.node.member.add](./humanresources-node-member-add.md) `userIds` передаются одним списком, а в [humanresources.node.member.set](./humanresources-node-member-set.md) — в виде объекта со списками по ролям.
+**Пользователи.** Для добавления, переноса и удаления участников используются `userIds` — идентификаторы пользователей. В методе [humanresources.node.member.add](./humanresources-node-member-add.md) `userIds` передаются одним списком, а в [humanresources.node.member.set](./humanresources-node-member-set.md) — в виде объекта со списками по ролям.
 
 **Роли участников.** Роль определяет место пользователя в отделе или команде: руководитель, заместитель или сотрудник. Коды ролей передаются в параметре `role` методов [humanresources.node.member.add](./humanresources-node-member-add.md) и [humanresources.node.member.move](./humanresources-node-member-move.md) и в ключах объекта `userIds` метода [humanresources.node.member.set](./humanresources-node-member-set.md). Набор ролей зависит от типа объекта: роль команды для отдела и роль отдела для команды вернут ошибку `INVALID_ROLE`.
 

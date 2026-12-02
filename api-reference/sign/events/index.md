@@ -11,6 +11,8 @@
 
 События позволяют приложениям получать уведомления об изменениях статусов документов и участников подписания.
 
+Интеграция КЭДО с системами кадрового учета через HCM Link отправляет приложению еще пять событий со scope [`humanresources.hcmlink`](../../scopes/permissions.md): `OnHumanResourcesHcmLinkEmployeeListRequested`, `OnHumanResourcesHcmLinkEmployeeListMapped`, `OnHumanResourcesHcmLinkFieldValueRequested`, `OnHumanResourcesHcmLinkPinRequested` и `OnHumanResourcesHcmLinkSalaryVacationRequested`. Когда приходит каждое из них и какими методами на него отвечать, описано в разделе [Интеграция КЭДО с системами кадрового учета](../hcm-link/index.md).
+
 Подробно работа с событиями описана в статье [Концепция и преимущества обработки событий](../../events/index.md).
 
 > Быстрый переход: [все события](#all-events)

@@ -13,7 +13,7 @@
 >
 > Кто может выполнять метод: любой пользователь с доступом к задаче на чтение
 
-Метод `tasks.task.history.list` получает историю изменений задачи.
+Метод `tasks.task.history.list` получает историю изменений задачи: кто, когда и какое поле изменил, со значениями до и после изменения.
 
 ## Параметры метода
 
@@ -27,18 +27,28 @@
 
 Идентификатор задачи можно получить при [создании новой задачи](./tasks-task-add.md) или методом [получения списка задач](./tasks-task-list.md) ||
 || **filter**
-[`object`](../data-types.md) | Фильтр по типу события в формате `{FIELD: 'EVENT'}`. Список возможных значений для `FIELD` описан [ниже](#lists)
-||
+[`object`](../data-types.md) | Фильтр записей истории в формате `{"ключ": "значение"}`. Доступные ключи:
+
+- `FIELD` — тип события, например `"COMMENT"`. Возможные значения описаны [ниже](#lists). С префиксом `%` ищет по части кода: `{"%FIELD": "CHECKLIST"}` вернет все события чек-листа
+- `USER_ID` — идентификатор пользователя, который выполнил действие. Ключ можно передать с префиксом `>`, `>=`, `<` или `<=`, например `{">USER_ID": 0}`
+
+Чтобы отобрать несколько значений, передайте массив: `{"FIELD": ["COMMENT", "STATUS"]}`. Ключи, которых нет в списке, метод игнорирует.
+
+Фильтр по дате `CREATED_DATE` не возвращает записей ни в одном формате даты. Чтобы отобрать записи за период, получите историю без фильтра по дате и отберите записи по полю `createdDate` на своей стороне ||
 || **order**
-[`object`](../data-types.md) | Объект для сортировки результата вида `{"поле": "значение сортировки", ... }`.
+[`object`](../data-types.md) | Сортировка в формате `{"поле": "направление"}`.
 
-Направление сортировки может принимать значения:
+Поля для сортировки: `CREATED_DATE`, `USER_ID`, `FIELD`, `TASK_ID`. Имена полей передавайте с подчеркиванием, как в списке: ключ `createdDate` метод игнорирует.
 
-- `asc` — по возрастанию
-- `desc` — по убыванию
+Направление сортировки:
 
-По умолчанию записи сортируются по убыванию по времени создания, то есть от новых к старым ||
+- `ASC` — по возрастанию
+- `DESC` — по убыванию. Любое значение, кроме `ASC`, метод считает `DESC`
+
+По умолчанию записи сортируются по `CREATED_DATE` по возрастанию, то есть от старых к новым ||
 |#
+
+Метод возвращает всю историю задачи за один запрос и не поддерживает постраничную выборку: параметр `start` не нужен. Чтобы получить только часть записей, используйте `filter`.
 
 ## Примеры кода
 
@@ -52,7 +62,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"taskId":8137,"filter":{"FIELD":"COMMENT"},"order":{"createdDate":"ASC"}}' \
+    -d '{"taskId":8137,"filter":{"FIELD":"COMMENT"},"order":{"CREATED_DATE":"ASC"}}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/tasks.task.history.list
     ```
 
@@ -62,7 +72,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"taskId":8137,"filter":{"FIELD":"COMMENT"},"order":{"createdDate":"ASC"},"auth":"**put_access_token_here**"}' \
+    -d '{"taskId":8137,"filter":{"FIELD":"COMMENT"},"order":{"CREATED_DATE":"ASC"},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/tasks.task.history.list
     ```
 
@@ -97,18 +107,13 @@
     }
 
     try {
-      // tasks.task.history.list returns a single page (max 50 records). For the whole result set
-      // use a list helper: $b24.actions.v2.callList.make() returns every record as one
-      // array, $b24.actions.v2.fetchList.make() yields them in chunks (async generator).
-      // NOTE: the list helpers do not accept `order` (it is excluded from their params, so
-      // passing it is a TS error) — keep this call.make + `start` variant when sort matters.
+      // tasks.task.history.list returns the whole task history in one response, no paging
       const response = await $b24.actions.v2.call.make<TaskHistoryResult>({
         method: 'tasks.task.history.list',
         params: {
           taskId: 8137,
           filter: { FIELD: 'COMMENT' },
-          order: { createdDate: 'ASC' },
-          start: 0,
+          order: { CREATED_DATE: 'ASC' },
         },
         requestId: Text.getUuidRfc4122()
       })
@@ -137,18 +142,13 @@
           // Initialize the SDK inside a Bitrix24 frame
           const $b24 = await B24Js.initializeB24Frame()
 
-          // tasks.task.history.list returns a single page (max 50 records). For the whole result set
-          // use a list helper: $b24.actions.v2.callList.make() returns every record as one
-          // array, $b24.actions.v2.fetchList.make() yields them in chunks (async generator).
-          // NOTE: the list helpers do not accept `order` (it is excluded from their params, so
-          // passing it is a TS error) — keep this call.make + `start` variant when sort matters.
+          // tasks.task.history.list returns the whole task history in one response, no paging
           const response = await $b24.actions.v2.call.make({
             method: 'tasks.task.history.list',
             params: {
               taskId: 8137,
               filter: { FIELD: 'COMMENT' },
-              order: { createdDate: 'ASC' },
-              start: 0,
+              order: { CREATED_DATE: 'ASC' },
             },
             requestId: B24Js.Text.getUuidRfc4122()
           })
@@ -183,9 +183,8 @@
                 "FIELD": "COMMENT",
             },
             order={
-                "createdDate": "ASC",
+                "CREATED_DATE": "ASC",
             },
-            start=0,
         ).response
         result = bitrix_response.result
         print(result)
@@ -202,67 +201,6 @@
         print(f"Непредвиденная ошибка: {error}")
     ```
 
-    Пример `as_list`
-
-    ```python
-    from b24pysdk.errors import BitrixAPIError, BitrixSDKException
-
-    try:
-        bitrix_response = client.tasks.task.history.list(
-            task_id=8137,
-            filter={
-                "FIELD": "COMMENT",
-            },
-            order={
-                "createdDate": "ASC",
-            },
-        ).as_list().response
-        result = bitrix_response.result
-        for item in result:
-            print(item)
-    except BitrixAPIError as error:
-        print(
-            "Ошибка Bitrix API",
-            f"error: {error.error}",
-            f"error_description: {error.error_description}",
-            sep="\n",
-        )
-    except BitrixSDKException as error:
-        print(f"Ошибка Bitrix SDK: {error.message}")
-    except Exception as error:
-        print(f"Непредвиденная ошибка: {error}")
-    ```
-
-    Пример `as_list_fast`
-
-    ```python
-    from b24pysdk.errors import BitrixAPIError, BitrixSDKException
-
-    try:
-        bitrix_response = client.tasks.task.history.list(
-            task_id=8137,
-            filter={
-                "FIELD": "COMMENT",
-            },
-            order={
-                "createdDate": "ASC",
-            },
-        ).as_list_fast(descending=True).response
-        result = bitrix_response.result
-        for item in result:
-            print(item)
-    except BitrixAPIError as error:
-        print(
-            "Ошибка Bitrix API",
-            f"error: {error.error}",
-            f"error_description: {error.error_description}",
-            sep="\n",
-        )
-    except BitrixSDKException as error:
-        print(f"Ошибка Bitrix SDK: {error.message}")
-    except Exception as error:
-        print(f"Непредвиденная ошибка: {error}")
-    ```
 
 - PHP
 
@@ -275,7 +213,7 @@
                 [
                     'taskId' => 8137,
                     'filter' => ['FIELD' => 'COMMENT'],
-                    'order' => ['createdDate' => 'ASC']
+                    'order' => ['CREATED_DATE' => 'ASC']
                 ]
             );
 
@@ -300,7 +238,7 @@
         {
             taskId: 8137,
             filter: { FIELD: 'COMMENT' },
-            order: {createdDate: 'ASC'},
+            order: {CREATED_DATE: 'ASC'},
         },
         function(result){
             console.info(result.data());
@@ -319,7 +257,7 @@
         [
             'taskId' => 8137,
             'filter' => ['FIELD' => 'COMMENT'],
-            'order' => ['createdDate' => 'ASC']
+            'order' => ['CREATED_DATE' => 'ASC']
         ]
     );
 
@@ -338,7 +276,7 @@
     		"FIELD": "COMMENT",
     	},
     	"order": b24.Params{
-    		"createdDate": "ASC",
+    		"CREATED_DATE": "ASC",
     	},
     }, b24.WithIdempotent())
     if err != nil {
@@ -504,7 +442,7 @@ HTTP-статус: **200**
                     "login": "maria@mysite.ru"
                 }
             }
-        ],
+        ]
     },
     "time": {
         "start": 1758798620,
@@ -527,12 +465,12 @@ HTTP-статус: **200**
 || **result**
 [`object`](../data-types.md) | Корневой элемент ответа. Содержит массив `list`, который содержит объекты с [описанием событий](#lists) в задаче.
 
-Возвращает пустой массив `"list":[]`, если задача не существует ||
+Метод не проверяет, существует ли задача. Для несуществующего `taskId` обычно приходит пустой массив `"list":[]` без ошибки ||
 || **time**
 [`time`](../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
-#### Объекты lists {#lists}
+#### Объект записи истории {#lists}
 
 #|
 || **Название**
@@ -619,7 +557,7 @@ HTTP-статус: **400**
 ```json
 {
     "error": "0",
-    "error_description": "Access denied. (internal error)"
+    "error_description": "wrong task id"
 }
 ```
 
@@ -629,14 +567,15 @@ HTTP-статус: **400**
 
 #|
 || **Код** | **Описание** | **Значение** ||
-|| `100` | CTaskItem All parameters in the constructor must have real class type (internal error) | Не указан обязательный параметр `taskId` ||
-|| `0` | wrong task id (internal error) | В параметре `taskId` указано значение неверного типа ||
-|| `0` | Access denied. (internal error) | У пользователя нет доступа к задаче ||
+|| `100` | Could not find value for {taskId} | Не передан обязательный параметр `taskId` ||
+|| `0` | wrong task id | В `taskId` передано не положительное целое число, например `0` или `abc` ||
+|| `0` | Access denied. | У пользователя нет доступа к задаче на чтение ||
 |#
 
 {% include [системные ошибки](../../_includes/system-errors.md) %}
 
-## Продолжите изучение 
+## Продолжите изучение
 
 - [{#T}](./tasks-task-get.md)
 - [{#T}](./tasks-task-list.md)
+- [{#T}](./status/index.md)
