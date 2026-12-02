@@ -53,7 +53,7 @@
 
 Другие функции и поля, например `{"sum": ["opportunity"]}` или `{"count": ["title"]}`, вызывают ошибку `BITRIX_REST_V3_EXCEPTION_INVALIDSELECTEXCEPTION`, хотя описание метода в OpenAPI перечисляет функции `avg`, `sum`, `min`, `max` и `countDistinct` ||
 || **filter**
-[`array`](../../../data-types.md) | Условия отбора элементов в формате REST 3.0. Формат, операторы, группы условий и ограничения — те же, что у метода [crm.<тип>.list](./crm-entity-list-rest-v3.md#filter).
+[`array`](../../../data-types.md) | Условия отбора элементов в формате REST 3.0. Формат, операторы, группы условий и ограничения — те же, что у метода [crm.<тип>.list](./crm-entity-list-rest-v3.md#filter), включая [поиск по комментарию](./crm-entity-list-rest-v3.md#comments-search) оператором `search`.
 
 Если параметр не передан, метод считает все доступные элементы ||
 |#
@@ -433,6 +433,8 @@ HTTP-статус: **400**
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
 || `-` | Не удается распознать выражение фильтра `#FILTER#` | Проверьте условие из текста ошибки по описанию [параметра filter](./crm-entity-list-rest-v3.md#filter). Частая причина — группа условий внутри массива без `"type": "filter"` ||
+|| `-` | Не удается распознать выражение фильтра `Comment search length limit exceeded.` | Сократите строку поиска по `comments` до 2000 байт ||
+|| `-` | Не удается распознать выражение фильтра `Invalid comment search expression.` | Исправьте строку поиска по `comments`: например, закройте скобки и кавычки ||
 |#
 
 Код ошибки: `BITRIX_REST_V3_EXCEPTION_UNKNOWNFILTEROPERATOREXCEPTION`

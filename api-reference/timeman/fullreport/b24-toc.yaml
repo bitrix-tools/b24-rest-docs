@@ -1,0 +1,17 @@
+title: Рабочие отчеты REST 3.0
+href: index.md
+items:
+  - name: Обзор методов
+    href: index.md
+  - name: Получить список рабочих отчетов
+    href: timeman-fullreport-list.md
+  - name: Получить список комментариев к рабочим отчетам
+    href: timeman-fullreport-comment-list.md
+  - name: Получить список полей рабочего отчета
+    href: timeman-fullreport-field-list.md
+  - name: Получить поле рабочего отчета
+    href: timeman-fullreport-field-get.md
+  - name: Получить список полей комментария к рабочему отчету
+    href: timeman-fullreport-comment-field-list.md
+  - name: Получить поле комментария к рабочему отчету
+    href: timeman-fullreport-comment-field-get.md

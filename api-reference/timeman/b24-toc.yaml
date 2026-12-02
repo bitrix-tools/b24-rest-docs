@@ -19,6 +19,10 @@ items:
     include:
       path: record/b24-toc.yaml
       mode: link
+  - name: Рабочие отчеты
+    include:
+      path: fullreport/b24-toc.yaml
+      mode: link
   - name: Офисные сети
     include:
       path: networkrange/b24-toc.yaml

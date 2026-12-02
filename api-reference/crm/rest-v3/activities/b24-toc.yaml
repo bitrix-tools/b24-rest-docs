@@ -27,6 +27,22 @@ items:
         href: crm-entity-activity-openline-get-rest-v3.md
       - name: Получить список чатов открытых линий элемента
         href: crm-entity-activity-openline-list-rest-v3.md
+  - name: СМС элемента
+    items:
+      - name: Отправить СМС
+        href: crm-entity-activity-sms-send-rest-v3.md
+      - name: Сохранить отправленное СМС
+        href: crm-entity-activity-sms-add-rest-v3.md
+      - name: Получить СМС
+        href: crm-entity-activity-sms-get-rest-v3.md
+      - name: Получить список СМС элемента
+        href: crm-entity-activity-sms-list-rest-v3.md
+      - name: Получить настройки отправки СМС
+        href: crm-entity-activity-sms-send-config-rest-v3.md
+      - name: Получить список полей СМС
+        href: crm-entity-activity-sms-field-list-rest-v3.md
+      - name: Получить описание поля СМС
+        href: crm-entity-activity-sms-field-get-rest-v3.md
   - name: Дела без типа объекта
     items:
       - name: Получить дело

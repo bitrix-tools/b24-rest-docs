@@ -268,7 +268,7 @@ HTTP-статус: **200**
          },
          "customPriceDelivery":{
             "isImmutable":false,
-            "isReadOnly":true,
+            "isReadOnly":false,
             "isRequired":false,
             "type":"char"
          },

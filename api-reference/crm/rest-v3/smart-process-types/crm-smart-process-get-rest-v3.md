@@ -564,4 +564,5 @@ HTTP-статус: **400**
 - [{#T}](./crm-smart-process-list-rest-v3.md)
 - [{#T}](./crm-smart-process-update-rest-v3.md)
 - [{#T}](./crm-smart-process-field-list-rest-v3.md)
+- [{#T}](../../automated-solution/crm-automated-solution-get-rest-v3.md)
 - [{#T}](../items/crm-entity-get-rest-v3.md)

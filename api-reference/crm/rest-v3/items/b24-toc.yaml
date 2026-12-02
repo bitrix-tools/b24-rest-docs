@@ -17,12 +17,22 @@ items:
     href: crm-entity-delete-rest-v3.md
   - name: Посчитать элементы
     href: crm-entity-aggregate-rest-v3.md
+  - name: Получить права пользователя на элемент
+    href: crm-entity-permissions-get-rest-v3.md
+  - name: Получить список полей прав на элемент
+    href: crm-entity-permissions-field-list-rest-v3.md
+  - name: Получить описание поля прав на элемент
+    href: crm-entity-permissions-field-get-rest-v3.md
   - name: Добавить значение в множественное поле
     href: crm-entity-add-field-value-rest-v3.md
   - name: Удалить значение из множественного поля
     href: crm-entity-delete-field-value-rest-v3.md
   - name: Сделать привязанный контакт основным
     href: crm-entity-set-primary-contact-rest-v3.md
+  - name: Сделать привязанную компанию основной у контакта
+    href: crm-contact-set-primary-company-rest-v3.md
+  - name: Создать сделку из предложения
+    href: crm-quote-convert-rest-v3.md
   - name: Получить реквизиты и контакты моей компании
     href: crm-my-company-basic-get-rest-v3.md
   - name: Получить список моих компаний с реквизитами и контактами

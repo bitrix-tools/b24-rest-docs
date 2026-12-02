@@ -362,6 +362,7 @@ HTTP-статус: **400**
 || `ERROR_ENTITY_ALREADY_EXISTS` | Entity already exists | Хранилище с `ENTITY_NEW` уже существует ||
 || `ERROR_ARGUMENT` | Argument 'ENTITY' is null or empty | Параметр `ENTITY` не передан или пустой после очистки ||
 || `ERROR_ARGUMENT` | Entity code is too long. Max length is N characters. | Слишком длинное значение `ENTITY_NEW` ||
+|| `ERROR_ARGUMENT` | Argument 'NAME' must be a scalar value | В `NAME` передан массив или объект ||
 || `ACCESS_DENIED` | Access denied! | Недостаточно прав для изменения хранилища ||
 || `ERROR_CORE` | Internal error updating entity. Try updating again. | Внутренняя ошибка при обновлении хранилища ||
 |#

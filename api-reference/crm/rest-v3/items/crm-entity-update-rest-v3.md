@@ -472,4 +472,5 @@ HTTP-статус: **400**
 - [{#T}](./crm-entity-get-rest-v3.md)
 - [{#T}](./crm-entity-list-rest-v3.md)
 - [{#T}](./crm-entity-delete-rest-v3.md)
+- [{#T}](./crm-entity-permissions-get-rest-v3.md)
 - [{#T}](../fields/crm-entity-field-list-rest-v3.md)

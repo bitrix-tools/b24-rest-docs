@@ -27,18 +27,23 @@
 2. Сформируйте запрос к [timeman.record.list](./timeman-record-list.md): в `filter.userId` передайте идентификатор сотрудника, а при необходимости добавьте условие по `startTime`, чтобы получить записи за нужный период
 3. В этом же запросе укажите `select`, если нужно вернуть только определенные поля
 4. В этом же запросе используйте `order` и `pagination`, если нужно отсортировать записи по времени начала рабочего дня и ограничить объем выборки
-5. Уточните доступные поля через [timeman.record.field.list](./timeman-record-field-list.md), если нужно проверить, какие поля доступны в ответе, фильтре и сортировке
-6. Получите описание конкретного поля через [timeman.record.field.get](./timeman-record-field-get.md), если нужно понять тип данных и метаданные одного поля перед обработкой ответа
+5. Получите комментарии к рабочим дням: укажите поле `comments` в `select` метода [timeman.record.list](./timeman-record-list.md) или передайте идентификаторы записей в [timeman.record.comment.list](./timeman-record-comment-list.md)
+6. Уточните доступные поля через [timeman.record.field.list](./timeman-record-field-list.md), если нужно проверить, какие поля доступны в ответе, фильтре и сортировке
+7. Получите описание конкретного поля через [timeman.record.field.get](./timeman-record-field-get.md), если нужно понять тип данных и метаданные одного поля перед обработкой ответа
 
 ## Ограничения раздела
 
 - Метод [timeman.record.list](./timeman-record-list.md) требует обязательный фильтр по `userId`
 - В одном запросе к [timeman.record.list](./timeman-record-list.md) можно передать только один идентификатор сотрудника
 - Доступ к записям рабочего времени зависит от прав чтения и настроек субординации
+- Методы [timeman.record.list](./timeman-record-list.md) и [timeman.record.comment.list](./timeman-record-comment-list.md) доступны только сотрудникам компании. Экстранет-пользователь получает ошибку `allowed_only_intranet_user`
+- В [timeman.record.comment.list](./timeman-record-comment-list.md) можно передать до 1000 записей. Если хотя бы одна запись не существует или недоступна, метод вернет ошибку доступа для всего запроса
 
 ## Связь с другими объектами
 
 **Пользователь.** В [timeman.record.list](./timeman-record-list.md) идентификатор сотрудника передается в `filter.userId`. Получить его можно методом [user.get](../../user/user-get.md).
+
+**Рабочие отчеты.** Кроме записей о рабочем дне сотрудник отправляет руководителю рабочие отчеты за день, неделю или месяц. Получить их можно методами раздела [Рабочие отчеты](../fullreport/index.md).
 
 **Период рабочего времени.** Для отбора записей за нужный день, неделю или другой период используется поле `startTime`. Через него можно построить выборку по диапазону дат и получить только те записи, которые относятся к нужному отчетному периоду.
 
@@ -51,8 +56,11 @@
 #|
 || **Метод** | **Описание** ||
 || [timeman.record.list](./timeman-record-list.md) | Возвращает список записей о рабочем времени сотрудника ||
+|| [timeman.record.comment.list](./timeman-record-comment-list.md) | Возвращает комментарии к рабочим дням ||
 || [timeman.record.field.list](./timeman-record-field-list.md) | Возвращает список полей записи о рабочем времени ||
 || [timeman.record.field.get](./timeman-record-field-get.md) | Возвращает описание поля записи о рабочем времени ||
+|| [timeman.record.comment.field.list](./timeman-record-comment-field-list.md) | Возвращает список полей комментария к рабочему дню ||
+|| [timeman.record.comment.field.get](./timeman-record-comment-field-get.md) | Возвращает описание поля комментария к рабочему дню ||
 |#
 
 ## Продолжите изучение

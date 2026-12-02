@@ -58,7 +58,7 @@
 
 **Другие типы CRM.** Объект `relations` в ответе [crm.smartprocess.get](./crm-smart-process-get-rest-v3.md#relations) показывает, к каким типам можно привязать элемент смарт-процесса и какие элементы можно привязать к нему.
 
-**Цифровые рабочие места.** Поля `primaryCustomSectionId` и `customSectionIds` задают основное и остальные цифровые рабочие места типа. Справочник мест возвращают методы [crm.automatedsolution.*](../../automated-solution/index.md).
+**Цифровые рабочие места.** Поля `primaryCustomSectionId` и `customSectionIds` задают основное и остальные цифровые рабочие места типа. Справочник мест возвращают методы [crm.automatedsolution.*](../../automated-solution/index.md). Метод REST 3.0 [crm.automatedsolution.list](../../automated-solution/crm-automated-solution-list-rest-v3.md) возвращает смарт-процессы рабочего места по `entityTypeId`.
 
 ## Методы прошлой версии
 

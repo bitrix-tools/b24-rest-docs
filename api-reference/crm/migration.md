@@ -66,6 +66,8 @@ https://**put_your_bitrix24_address**/rest/api/**put_your_user_id_here**/**put_y
 
 **Универсальные методы `crm.item.*`.** В REST 3.0 тип объекта входит в имя метода, поэтому параметр `entityTypeId` не нужен. Например, `crm.item.add` с `entityTypeId: 2` становится методом `crm.deal.add`, а `crm.item.list` с `entityTypeId: 1038` — методом `crm.smartprocess1038.list`. Товарные позиции элемента тоже получают тип в имени: `crm.item.productrow.add` для сделки становится `crm.deal.productrow.add`. Сегменты всех типов перечислены в [обзоре CRM](./index.md#method-name).
 
+**Цифровые рабочие места.** Методы `crm.automatedsolution.get` и `crm.automatedsolution.list` есть в обеих версиях под теми же именами: [crm.automatedsolution.get](./automated-solution/crm-automated-solution-get-rest-v3.md) и [crm.automatedsolution.list](./automated-solution/crm-automated-solution-list-rest-v3.md). В REST 3.0 смарт-процессы рабочего места приходят идентификаторами `entityTypeId` в полях `primarySmartProcessTypeIds` и `additionalSmartProcessTypeIds`, а не `id` типа в поле `typeIds`.
+
 **Остальные методы называются в REST 3.0 иначе.** Они собраны в таблице. Для примера в таблице взяты методы сделки, а для реквизитов и адресов — методы компании. У других типов объектов вместо `deal` или `company` в имени стоит их сегмент: `crm.lead.field.list`, `crm.contact.requisite.add`.
 
 #|
@@ -83,7 +85,7 @@ https://**put_your_bitrix24_address**/rest/api/**put_your_user_id_here**/**put_y
 || `crm.deal.contact.items.set` | [crm.deal.update](./rest-v3/items/crm-entity-update-rest-v3.md) с массивом `contactsId`, основным становится первый контакт ||
 || `crm.deal.contact.items.delete` | [crm.deal.update](./rest-v3/items/crm-entity-update-rest-v3.md) с пустым массивом `contactsId` ||
 || `crm.contact.company.items.get` | [crm.contact.get](./rest-v3/items/crm-entity-get-rest-v3.md): все компании в поле `companiesId`, основная компания в поле `companyId` ||
-|| `crm.contact.company.add` | [crm.contact.addfieldvalue](./rest-v3/items/crm-entity-add-field-value-rest-v3.md) с полем `companiesId`. Компания добавляется не основной ||
+|| `crm.contact.company.add` | [crm.contact.addfieldvalue](./rest-v3/items/crm-entity-add-field-value-rest-v3.md) с полем `companiesId`. Компания добавляется не основной, основной ее делает [crm.contact.setprimarycompany](./rest-v3/items/crm-contact-set-primary-company-rest-v3.md) ||
 || `crm.contact.company.delete` | [crm.contact.deletefieldvalue](./rest-v3/items/crm-entity-delete-field-value-rest-v3.md) с полем `companiesId` ||
 || `crm.contact.company.items.set` | [crm.contact.update](./rest-v3/items/crm-entity-update-rest-v3.md) с массивом `companiesId`, основной становится первая компания ||
 || `crm.contact.company.items.delete` | [crm.contact.update](./rest-v3/items/crm-entity-update-rest-v3.md) с пустым массивом `companiesId` ||
@@ -120,13 +122,14 @@ https://**put_your_bitrix24_address**/rest/api/**put_your_user_id_here**/**put_y
 || Создавать и изменять шаблоны реквизитов | [crm.requisite.preset.*](./requisites/presets/index.md) ||
 || Выбрать реквизит моей компании в предложении или смарт-процессе | [crm.requisite.link.*](./requisites/links/index.md) ||
 || Получить все поля дела, в том числе настройки и данные провайдера, получить список дел без прав администратора | [crm.activity.get](./timeline/activities/activity-base/crm-activity-get.md), [crm.activity.list](./timeline/activities/activity-base/crm-activity-list.md) ||
-|| Создать или изменить дело | [Таймлайн и дела](./timeline/index.md) ||
+|| Создать дело, кроме письма и СМС, или изменить дело | [Таймлайн и дела](./timeline/index.md) ||
 || Изменить или удалить комментарий таймлайна, прикрепить к комментарию файлы | [crm.timeline.comment.*](./timeline/comments/index.md) ||
 || Сбросить вид карточки к настройкам по умолчанию | `crm.deal.details.configuration.reset`, `crm.lead.details.configuration.reset`, `crm.contact.details.configuration.reset`, `crm.company.details.configuration.reset`, `crm.item.details.configuration.reset` ||
 || Получить короткие коды типов объектов `D`, `L`, `C` | [crm.enum.ownertype](./auxiliary/enum/crm-enum-owner-type.md) ||
 || Узнать режим работы CRM без прав администратора | [crm.settings.mode.get](./crm-settings-mode-get.md) ||
 || Получить внутренний `id` типа смарт-процесса | [crm.type.list](./universal/user-defined-object-types/crm-type-list.md) ||
-|| Работать с таймлайном, генератором документов, автоматизацией, валютами, списками обзвона, дубликатами, сквозной аналитикой, цифровыми рабочими местами, оплатами и доставками | Методы этих разделов в [обзоре CRM](./index.md#all-methods) ||
+|| Создать, изменить или удалить цифровое рабочее место | [crm.automatedsolution.*](./automated-solution/index.md) ||
+|| Работать с таймлайном, генератором документов, автоматизацией, валютами, списками обзвона, дубликатами, сквозной аналитикой, оплатами и доставками | Методы этих разделов в [обзоре CRM](./index.md#all-methods) ||
 |#
 
 ## Чем REST 3.0 отличается от предыдущей версии {#differences}

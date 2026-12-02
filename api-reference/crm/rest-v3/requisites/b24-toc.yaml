@@ -15,6 +15,12 @@ items:
     href: crm-entity-requisite-delete-rest-v3.md
   - name: Получить список реквизитов Битрикс24
     href: crm-requisite-list-rest-v3.md
+  - name: Найти организацию по ИНН
+    href: crm-requisite-lookup-rest-v3.md
+  - name: Создать компанию по ИНН
+    href: crm-company-add-by-inn-rest-v3.md
+  - name: Добавить реквизит компании по ИНН
+    href: crm-company-requisite-add-by-inn-rest-v3.md
   - name: Шаблоны реквизитов
     items:
       - name: Получить шаблон реквизита

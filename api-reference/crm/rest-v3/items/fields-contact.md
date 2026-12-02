@@ -112,7 +112,7 @@
 
 Только чтение. Запрашивается в `select` ||
 || **companyId**
-[```integer | null```](../../../data-types.md) | Идентификатор основной компании контакта — первой в списке `companiesId`. Чтобы изменить основную компанию, передайте ее первой в `companiesId`.
+[```integer | null```](../../../data-types.md) | Идентификатор основной компании контакта — первой в списке `companiesId`. Чтобы изменить основную компанию, передайте ее первой в `companiesId` или вызовите метод [crm.contact.setprimarycompany](./crm-contact-set-primary-company-rest-v3.md).
 
 Только чтение. Можно фильтровать и сортировать ||
 || **company**
@@ -194,7 +194,7 @@
 || **comments**
 [```string | null```](../../../data-types.md) | Комментарий к контакту.
 
-Можно изменять. Фильтровать и сортировать нельзя ||
+Можно изменять. Можно фильтровать оператором `search` — [поиск по тексту комментария](./crm-entity-list-rest-v3.md#comments-search), и проверять на пустоту: `=` или `!=` со значением `null`. Сортировать нельзя ||
 || **utm**
 [`object`](#utm) | UTM-метки контакта. Объект типа [UTM-метки](#utm).
 
@@ -499,5 +499,6 @@
 - [{#T}](./crm-entity-get-rest-v3.md)
 - [{#T}](./crm-entity-list-rest-v3.md)
 - [{#T}](./fields-company.md)
+- [{#T}](./crm-contact-set-primary-company-rest-v3.md)
 - [{#T}](../fields/crm-entity-field-list-rest-v3.md)
 - [{#T}](../../../rest-v3.md)

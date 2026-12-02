@@ -17,11 +17,19 @@
 >
 > Пользовательская документация: [Цифровые рабочие места](https://helpdesk.bitrix24.ru/open/18913896)
 
+## Цифровые рабочие места в REST 3.0
+
+В [REST 3.0](../../rest-v3.md) есть методы чтения [crm.automatedsolution.get](./crm-automated-solution-get-rest-v3.md) и [crm.automatedsolution.list](./crm-automated-solution-list-rest-v3.md) и методы описания полей [crm.automatedsolution.field.list](./crm-automated-solution-field-list-rest-v3.md) и [crm.automatedsolution.field.get](./crm-automated-solution-field-get-rest-v3.md). Создают, изменяют и удаляют рабочие места методы прошлой версии. Методы, которые есть в обеих версиях API, помечены в таблице как `v 3.0`.
+
+Методы REST 3.0 возвращают смарт-процессы идентификаторами типов `entityTypeId` в двух полях: `primarySmartProcessTypeIds` — смарт-процессы, для которых рабочее место основное, `additionalSmartProcessTypeIds` — смарт-процессы, которые дополнительно размещены в нем. Методы прошлой версии возвращают `id` типов в поле `typeIds`. Данные типа по `entityTypeId` возвращает метод [crm.smartprocess.get](../rest-v3/smart-process-types/crm-smart-process-get-rest-v3.md).
+
+Метод `crm.automatedsolution.list` REST 3.0 может вызвать любой пользователь: метод возвращает только рабочие места, к которым у пользователя есть доступ.
+
 ## Как начать работу
 
 1. Получите `id` типа смарт-процесса методом [crm.type.list](../universal/user-defined-object-types/crm-type-list.md) или создайте тип методом [crm.type.add](../universal/user-defined-object-types/crm-type-add.md)
 2. Создайте рабочее место методом [crm.automatedsolution.add](./crm-automated-solution-add.md) и передайте `id` типов в поле `typeIds`
-3. Проверьте результат методом [crm.automatedsolution.get](./crm-automated-solution-get.md) или найдите рабочие места по фильтру методом [crm.automatedsolution.list](./crm-automated-solution-list.md)
+3. Проверьте результат методом [crm.automatedsolution.get](./crm-automated-solution-get.md) или найдите рабочие места по фильтру методом [crm.automatedsolution.list](./crm-automated-solution-list.md). Методы REST 3.0 [crm.automatedsolution.get](./crm-automated-solution-get-rest-v3.md) и [crm.automatedsolution.list](./crm-automated-solution-list-rest-v3.md) возвращают смарт-процессы рабочего места по `entityTypeId`
 4. Измените название или состав смарт-процессов методом [crm.automatedsolution.update](./crm-automated-solution-update.md)
 5. Удалите рабочее место методом [crm.automatedsolution.delete](./crm-automated-solution-delete.md). Перед удалением уберите из него смарт-процессы: передайте в `crm.automatedsolution.update` пустой `typeIds`, и смарт-процессы вернутся в CRM
 
@@ -46,14 +54,18 @@
 
 > Scope: [`crm`](../../scopes/permissions.md)
 >
-> Кто может выполнять методы: администратор Битрикс24 или пользователь с правом «Редактирование» или «Разрешить изменять настройки» в разделе «Цифровые рабочие места» прав доступа CRM
+> Кто может выполнять методы: администратор Битрикс24 или пользователь с правом «Редактирование» или «Разрешить изменять настройки» в разделе «Цифровые рабочие места» прав доступа CRM. Методы REST 3.0 `crm.automatedsolution.list`, `crm.automatedsolution.field.list` и `crm.automatedsolution.field.get` — любой пользователь
 
 #|
 || **Метод** | **Описание** ||
 || [crm.automatedsolution.add](./crm-automated-solution-add.md) | Создает цифровое рабочее место ||
 || [crm.automatedsolution.update](./crm-automated-solution-update.md) | Обновляет цифровое рабочее место ||
 || [crm.automatedsolution.get](./crm-automated-solution-get.md) | Возвращает цифровое рабочее место по идентификатору ||
+|| [crm.automatedsolution.get](./crm-automated-solution-get-rest-v3.md) | Возвращает цифровое рабочее место и его смарт-процессы по идентификатору v 3.0 ||
 || [crm.automatedsolution.list](./crm-automated-solution-list.md) | Возвращает список цифровых рабочих мест ||
+|| [crm.automatedsolution.list](./crm-automated-solution-list-rest-v3.md) | Возвращает список цифровых рабочих мест с фильтром, сортировкой и навигацией v 3.0 ||
 || [crm.automatedsolution.delete](./crm-automated-solution-delete.md) | Удаляет цифровое рабочее место ||
 || [crm.automatedsolution.fields](./crm-automated-solution-fields.md) | Возвращает описание полей цифрового рабочего места ||
+|| [crm.automatedsolution.field.list](./crm-automated-solution-field-list-rest-v3.md) | Возвращает список полей цифрового рабочего места с признаками фильтра и сортировки v 3.0 ||
+|| [crm.automatedsolution.field.get](./crm-automated-solution-field-get-rest-v3.md) | Возвращает описание поля цифрового рабочего места по имени v 3.0 ||
 |#

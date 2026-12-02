@@ -549,6 +549,7 @@ HTTP-статус: **400**
 
 - [{#T}](./crm-entity-activity-call-get-rest-v3.md)
 - [{#T}](./crm-entity-activity-openline-get-rest-v3.md)
+- [{#T}](./crm-entity-activity-sms-list-rest-v3.md)
 - [{#T}](./index.md)
 - [{#T}](./crm-entity-activity-get-rest-v3.md)
 - [{#T}](./crm-activity-list-rest-v3.md)

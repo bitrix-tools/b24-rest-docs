@@ -9,9 +9,17 @@ items:
     href: crm-automated-solution-update.md
   - name: Получить данные о цифровом рабочем месте по id
     href: crm-automated-solution-get.md
+  - name: Получить данные о цифровом рабочем месте по id v 3.0
+    href: crm-automated-solution-get-rest-v3.md
   - name: Получить список цифровых рабочих мест
     href: crm-automated-solution-list.md
+  - name: Получить список цифровых рабочих мест v 3.0
+    href: crm-automated-solution-list-rest-v3.md
   - name: Удалить цифровое рабочее место
     href: crm-automated-solution-delete.md
   - name: Получить поля цифрового рабочего места
     href: crm-automated-solution-fields.md
+  - name: Получить список полей цифрового рабочего места v 3.0
+    href: crm-automated-solution-field-list-rest-v3.md
+  - name: Получить описание поля цифрового рабочего места v 3.0
+    href: crm-automated-solution-field-get-rest-v3.md

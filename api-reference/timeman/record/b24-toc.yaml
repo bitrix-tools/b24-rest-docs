@@ -5,7 +5,13 @@ items:
     href: index.md
   - name: Получить список записей о рабочем времени
     href: timeman-record-list.md
+  - name: Получить список комментариев к рабочим дням
+    href: timeman-record-comment-list.md
   - name: Получить список полей записи о рабочем времени
     href: timeman-record-field-list.md
   - name: Получить поле записи о рабочем времени
     href: timeman-record-field-get.md
+  - name: Получить список полей комментария к рабочему дню
+    href: timeman-record-comment-field-list.md
+  - name: Получить поле комментария к рабочему дню
+    href: timeman-record-comment-field-get.md

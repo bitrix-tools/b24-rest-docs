@@ -121,7 +121,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"fields":{"companyId":3167,"presetId":1,"name":"Основной реквизит","companyTitle":"ООО «Ромашка»","inn":"7701234567","kpp":"770101001","ogrn":"1027700132195"}}' \
+    -d '{"fields":{"companyId":3167,"presetId":1,"name":"Основной реквизит","companyTitle":"ООО «Ромашка»","inn":"7701234567","kpp":"770101001","ogrn":"1177746123456"}}' \
     https://**put_your_bitrix24_address**/rest/api/**put_your_user_id_here**/**put_your_webhook_here**/crm.company.requisite.add
     ```
 
@@ -131,7 +131,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"fields":{"companyId":3167,"presetId":1,"name":"Основной реквизит","companyTitle":"ООО «Ромашка»","inn":"7701234567","kpp":"770101001","ogrn":"1027700132195"},"auth":"**put_access_token_here**"}' \
+    -d '{"fields":{"companyId":3167,"presetId":1,"name":"Основной реквизит","companyTitle":"ООО «Ромашка»","inn":"7701234567","kpp":"770101001","ogrn":"1177746123456"},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/api/crm.company.requisite.add
     ```
 
@@ -160,7 +160,7 @@
             companyTitle: 'ООО «Ромашка»',
             inn: '7701234567',
             kpp: '770101001',
-            ogrn: '1027700132195',
+            ogrn: '1177746123456',
           },
         },
         Text.getUuidRfc4122()
@@ -199,7 +199,7 @@
                 companyTitle: 'ООО «Ромашка»',
                 inn: '7701234567',
                 kpp: '770101001',
-                ogrn: '1027700132195',
+                ogrn: '1177746123456',
               },
             },
             B24Js.Text.getUuidRfc4122()
@@ -245,7 +245,7 @@
                     "companyTitle": "ООО «Ромашка»",
                     "inn": "7701234567",
                     "kpp": "770101001",
-                    "ogrn": "1027700132195",
+                    "ogrn": "1177746123456",
                 },
             },
             prefer_version=3,
@@ -283,7 +283,7 @@
                         'companyTitle' => 'ООО «Ромашка»',
                         'inn' => '7701234567',
                         'kpp' => '770101001',
-                        'ogrn' => '1027700132195',
+                        'ogrn' => '1177746123456',
                     ],
                 ]
             );
@@ -313,7 +313,7 @@
                 companyTitle: 'ООО «Ромашка»',
                 inn: '7701234567',
                 kpp: '770101001',
-                ogrn: '1027700132195',
+                ogrn: '1177746123456',
             },
         },
         result => {
@@ -342,7 +342,7 @@
                 'companyTitle' => 'ООО «Ромашка»',
                 'inn' => '7701234567',
                 'kpp' => '770101001',
-                'ogrn' => '1027700132195',
+                'ogrn' => '1177746123456',
             ],
         ]
     );
@@ -364,7 +364,7 @@
     		"companyTitle": "ООО «Ромашка»",
     		"inn":          "7701234567",
     		"kpp":          "770101001",
-    		"ogrn":         "1027700132195",
+    		"ogrn":         "1177746123456",
     	},
     })
     if err != nil {
@@ -500,3 +500,4 @@ HTTP-статус: **400**
 - [{#T}](./crm-entity-requisite-preset-list-rest-v3.md)
 - [{#T}](./crm-entity-requisite-bank-requisite-add-rest-v3.md)
 - [{#T}](./crm-entity-requisite-address-add-rest-v3.md)
+- [{#T}](./crm-company-requisite-add-by-inn-rest-v3.md)

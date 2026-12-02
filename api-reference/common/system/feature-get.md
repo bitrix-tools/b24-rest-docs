@@ -305,6 +305,7 @@ HTTP-статус: **400**
 #|
 || **Статус** | **Код** | **Описание** | **Значение** ||
 || `400` | `CODE_EMPTY` | CODE can't be empty | Не передан параметр `CODE`, передана пустая строка или `0` ||
+|| `400` | `ERROR_ARGUMENT` | The value of an argument 'CODE' must be of type string | В `CODE` передана не строка, например массив. В ответе есть поле `argument` со значением `CODE` ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

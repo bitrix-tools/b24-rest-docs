@@ -163,6 +163,10 @@ items:
     include:
       path: chats/b24-toc.yaml
       mode: link
+  - name: Чекин
+    include:
+      path: stafftrack/b24-toc.yaml
+      mode: link
   - name: Устаревшие методы
     include:
       path: outdated/b24-toc.yaml

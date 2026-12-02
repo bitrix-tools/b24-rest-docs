@@ -341,6 +341,8 @@ HTTP-статус: **400**
 || `ERROR_CORE` | Internal error adding entity. Try adding again. | Внутренняя ошибка при создании хранилища ||
 || `ERROR_ARGUMENT` | Argument 'ENTITY' is null or empty | Параметр `ENTITY` не передан или пустой после очистки ||
 || `ERROR_ARGUMENT` | Entity code is too long. Max length is N characters. | Слишком длинное значение `ENTITY` ||
+|| `ERROR_ARGUMENT` | Argument 'NAME' is null or empty | Не передан параметр `NAME` ||
+|| `ERROR_ARGUMENT` | Argument 'NAME' must be a scalar value | В `NAME` передан массив или объект ||
 || `ACCESS_DENIED` | Access denied! Application context required | Нет контекста приложения (`clientId`) ||
 |#
 

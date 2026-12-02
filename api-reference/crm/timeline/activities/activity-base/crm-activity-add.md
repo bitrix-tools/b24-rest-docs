@@ -579,7 +579,8 @@ HTTP-статус: **400**
 || `400` | Пустое значение | `Email send error. General error.` | Общая ошибка отправки письма ||
 || `400` | Пустое значение | `The custom activity without provider is not supported in current context.` | Для дела провайдера не найден провайдер ||
 || `400` | Пустое значение | `Use crm.activity.configurable.add for this activity provider` | Для конфигурируемого дела используйте `crm.activity.configurable.add` ||
-|| `400` | Пустое значение | `Access denied.` | Нет прав на изменение связанного элемента CRM ||
+|| `400` | Пустое значение | `Access denied.` | Нет прав на изменение связанного элемента CRM. Для исходящего завершенного письма — также нет права на скачивание файла из `FILES`, дело не создано ||
+|| `400` | `ACTIVITY_CREATED_EMAIL_NOT_SENT` | `The activity was created, but the email was not sent. Access denied to an attachment.` | Дело-письмо создано, но не отправлено: нет права на скачивание вложения. В ответе есть поля `activity_id` — идентификатор созданного дела и `email_status` со значением `not_sent` ||
 || `400` | Пустое значение | `Application context required.` | Дело с провайдером приложения можно создать только в контексте приложения ||
 || `400` | `ERROR_CORE` | `NOTIFY_VALUE is not assigned.<br>` | Для выбранного типа уведомления не передано `NOTIFY_VALUE` ||
 |#

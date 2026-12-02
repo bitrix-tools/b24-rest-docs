@@ -64,13 +64,21 @@
 
 Если передана, то используется и для выставления значения `priceDelivery`. Переданное значение `priceDelivery` в этом случае игнорируется.
 
-Если не передана ни basePriceDelivery, ни priceDelivery, то обе цены выставляются в 0 ||
+Если не передана ни basePriceDelivery, ни priceDelivery, то обе цены выставляются в 0.
+
+При `customPriceDelivery` = `Y` приоритет обратный: в обе цены записывается `priceDelivery`, а `basePriceDelivery` используется, только если `priceDelivery` не передана ||
 || **priceDelivery**
 [`double`](../../data-types.md) | Стоимость доставки.
 
 Если передана и не выставлена `basePriceDelivery`, то используется и для выставления значения `basePriceDelivery`.
 
 Если не передана ни `basePriceDelivery`, ни `priceDelivery`, то обе цены выставляются в 0 ||
+|| **customPriceDelivery**
+[`string`](../../data-types.md) | Признак своей стоимости доставки. Возможные значения:
+- `Y` — стоимость доставки задается вручную
+- `N` — стоимость рассчитывается по `basePriceDelivery` или по службе доставки
+
+При `Y` нужно передать конечное число в `priceDelivery` или `basePriceDelivery`. Если переданы оба поля, в обе цены записывается `priceDelivery`, а `basePriceDelivery` игнорируется. Если передана только `basePriceDelivery`, ее значение записывается и в `priceDelivery` ||
 || **comments**
 [`string`](../../data-types.md) | Комментарий менеджера ||
 || **companyId**
@@ -525,6 +533,8 @@ HTTP-статус: **400**
 || `100` | Не указан параметр `id` ||
 || `100` | Не указан или пустой параметр `fields` ||
 || `0` | Не переданы обязательные поля структуры `fields` ||
+|| `0` | `priceDelivery must be a finite number when customPriceDelivery is Y.` — при `customPriceDelivery` = `Y` в `priceDelivery` передано не число ||
+|| `0` | `priceDelivery or basePriceDelivery must be a finite number when customPriceDelivery is Y.` — при `customPriceDelivery` = `Y` не передана ни `priceDelivery`, ни `basePriceDelivery` ||
 || `0` | Другие ошибки (например, фатальные ошибки) ||
 |#
 

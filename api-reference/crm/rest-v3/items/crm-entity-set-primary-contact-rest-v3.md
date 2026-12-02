@@ -40,7 +40,7 @@
 
 Имя метода пишется в нижнем регистре: `crm.smartinvoice.setprimarycontact`, а не `crm.smartInvoice.setprimarycontact`. На имя в другом регистре метод отвечает ошибкой [«Метод не найден»](#method-not-found).
 
-У смарт-процесса метод есть, только если в типе включена привязка к клиенту. Без нее вызов возвращает ошибку [«Метод не найден»](#method-not-found) со статусом 404. У контакта, компании и моей компании метода нет.
+У смарт-процесса метод есть, только если в типе включена привязка к клиенту. Без нее вызов возвращает ошибку [«Метод не найден»](#method-not-found) со статусом 404. У контакта, компании и моей компании метода нет. Основную компанию контакта задает метод [crm.contact.setprimarycompany](./crm-contact-set-primary-company-rest-v3.md).
 
 ## Параметры метода
 
@@ -392,3 +392,4 @@ HTTP-статус: **400**
 - [{#T}](./crm-entity-get-rest-v3.md)
 - [{#T}](./crm-entity-add-field-value-rest-v3.md)
 - [{#T}](./crm-entity-delete-field-value-rest-v3.md)
+- [{#T}](./crm-contact-set-primary-company-rest-v3.md)

@@ -616,3 +616,4 @@ HTTP-статус: **400**
 - [{#T}](./crm-entity-activity-email-list-rest-v3.md)
 - [{#T}](./crm-activity-email-get-rest-v3.md)
 - [{#T}](./crm-activity-email-reply-rest-v3.md)
+- [{#T}](./crm-entity-activity-sms-send-rest-v3.md)

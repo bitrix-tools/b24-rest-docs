@@ -9,7 +9,7 @@
 
 {% endnote %}
 
-Реквизиты хранят юридические данные контакта или компании: название организации, ИНН, КПП, ОГРН, данные документа физического лица. К реквизиту относятся банковские реквизиты — расчетные счета — и адреса. Реквизиты клиента и моей компании выбирают в сделке, предложении, счете или смарт-процессе, чтобы подставить их в документы.
+Реквизиты хранят юридические данные контакта или компании: название организации, ИНН, КПП, ОГРН, данные документа физического лица. К реквизиту относятся банковские реквизиты — расчетные счета — и адреса. Реквизиты клиента и моей компании выбирают в сделке, предложении, счете или смарт-процессе, чтобы подставить их в документы. Реквизит российской компании можно заполнить по ИНН из справочника организаций.
 
 > Быстрый переход: [все методы](#all-methods)
 >
@@ -27,6 +27,9 @@
 || Выбрать реквизиты клиента в сделке, предложении, счете, документе или смарт-процессе | [crm.<тип>.clientrequisite.get](./crm-entity-client-requisite-get-rest-v3.md), [crm.<тип>.clientrequisite.set](./crm-entity-client-requisite-set-rest-v3.md) ||
 || Выбрать реквизиты моей компании в сделке или счете | [crm.<тип>.mycompanyrequisite.get](./crm-entity-my-company-requisite-get-rest-v3.md), [crm.<тип>.mycompanyrequisite.set](./crm-entity-my-company-requisite-set-rest-v3.md) ||
 || Выгрузить или найти реквизиты всех контактов и компаний | [crm.requisite.list](./crm-requisite-list-rest-v3.md) ||
+|| Найти организацию по ИНН в справочнике, ничего не сохраняя | [crm.requisite.lookup](./crm-requisite-lookup-rest-v3.md) ||
+|| Создать компанию с реквизитом и юридическим адресом по ИНН | [crm.company.addbyinn](./crm-company-add-by-inn-rest-v3.md) ||
+|| Добавить к существующей компании реквизит с юридическим адресом по ИНН | [crm.company.requisite.addbyinn](./crm-company-requisite-add-by-inn-rest-v3.md) ||
 |#
 
 Имена методов пишутся в нижнем регистре: `crm.company.requisite.bankrequisite.add`.
@@ -34,19 +37,21 @@
 ## Как начать работу
 
 1. Выберите шаблон методом [crm.company.requisite.preset.list](./crm-entity-requisite-preset-list-rest-v3.md). Шаблон определяет, какие поля можно заполнить: элементы `fields` с `kind: "requisiteField"` — это имена полей реквизита
-2. Создайте реквизит методом [crm.company.requisite.add](./crm-entity-requisite-add-rest-v3.md): владелец `companyId`, шаблон `presetId`, название `name` и поля шаблона
-3. Добавьте расчетный счет методом [crm.company.requisite.bankrequisite.add](./crm-entity-requisite-bank-requisite-add-rest-v3.md) и адрес методом [crm.company.requisite.address.add](./crm-entity-requisite-address-add-rest-v3.md)
+2. Создайте реквизит методом [crm.company.requisite.add](./crm-entity-requisite-add-rest-v3.md): владелец `companyId`, шаблон `presetId`, название `name` и поля шаблона. Для российской организации или ИП реквизит с юридическим адресом можно создать по ИНН методом [crm.company.requisite.addbyinn](./crm-company-requisite-add-by-inn-rest-v3.md), а компанию вместе с реквизитом — методом [crm.company.addbyinn](./crm-company-add-by-inn-rest-v3.md). Проверить данные справочника без сохранения можно методом [crm.requisite.lookup](./crm-requisite-lookup-rest-v3.md)
+3. Добавьте расчетный счет методом [crm.company.requisite.bankrequisite.add](./crm-entity-requisite-bank-requisite-add-rest-v3.md) и адрес методом [crm.company.requisite.address.add](./crm-entity-requisite-address-add-rest-v3.md). У реквизита, созданного по ИНН, юридический адрес уже есть, если он есть в справочнике
 4. Выберите реквизит и счет в сделке методом [crm.deal.clientrequisite.set](./crm-entity-client-requisite-set-rest-v3.md)
 
 ## Связь с другими объектами
 
-Реквизиты связаны с владельцем, шаблоном и элементами CRM, в которых их выбирают.
+Реквизиты связаны с владельцем, шаблоном, справочником организаций и элементами CRM, в которых их выбирают.
 
 **Контакт и компания.** Реквизит принадлежит одному контакту или одной компании. Тип владельца задает сегмент `contact` или `company` в имени метода, идентификатор — поле `contactId` или `companyId`. Владельца нельзя изменить после создания. Сегмент в имени метода должен совпадать с владельцем: реквизит компании метод `crm.contact.requisite.get` не найдет. Право на просмотр владельца дает право читать его реквизиты, право на изменение — менять их.
 
 **Моя компания.** Реквизиты моей компании читаются и меняются методами `crm.company.requisite.*` и `crm.company.bankrequisite.list` с идентификатором моей компании. Идентификаторы моих компаний возвращает метод [crm.mycompany.list](../items/crm-entity-list-rest-v3.md).
 
 **Шаблон.** Поле `presetId` — шаблон реквизита: организация, ИП, физическое лицо и шаблоны других стран. В реквизит можно записать только поля его шаблона. От страны шаблона зависит и набор полей банковского реквизита. Шаблоны настраивают в интерфейсе Битрикс24, методы группы их только читают.
+
+**Справочник организаций.** Методы [crm.requisite.lookup](./crm-requisite-lookup-rest-v3.md), [crm.company.addbyinn](./crm-company-add-by-inn-rest-v3.md) и [crm.company.requisite.addbyinn](./crm-company-requisite-add-by-inn-rest-v3.md) находят организацию или ИП по ИНН в справочнике. Поиск работает только для России. Данные справочника заполняют поля реквизита компании, а адрес из справочника добавляется к реквизиту как юридический. Шаблон реквизита методы выбирают по типу организации, поэтому он может отличаться от `presetId` из запроса. Компании, у которых уже есть реквизит с этим ИНН, `crm.requisite.lookup` возвращает в поле `existingCompaniesId`.
 
 **Сделка, предложение, счет, документ, смарт-процесс.** В элементе выбирают реквизит и банковский реквизит клиента — методы `crm.<тип>.clientrequisite.*`. В сделке и счете выбирают еще реквизит моей компании — методы `crm.<тип>.mycompanyrequisite.*`. Эти реквизиты подставляются в документы элемента.
 
@@ -60,6 +65,8 @@
 || `crm.<тип>.clientrequisite.*` | Сделка `deal`, предложение `quote`, счет `smartinvoice`, документ CRM `smartdocument`, смарт-процесс `smartprocess<entityTypeId>` ||
 || `crm.<тип>.mycompanyrequisite.*` | Сделка `deal`, счет `smartinvoice` ||
 || `crm.requisite.list` | Без типа, реквизиты всех контактов и компаний ||
+|| `crm.requisite.lookup` | Без типа, поиск организации по ИНН ||
+|| `crm.company.addbyinn`, `crm.company.requisite.addbyinn` | Только компания `company` ||
 |#
 
 Идентификаторы типов смарт-процессов `entityTypeId` возвращает метод [crm.smartprocess.list](../smart-process-types/crm-smart-process-list-rest-v3.md).

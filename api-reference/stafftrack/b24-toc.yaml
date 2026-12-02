@@ -1,0 +1,19 @@
+title: Чекин
+href: index.md
+items:
+  - name: Обзор методов
+    href: index.md
+  - name: Получить отметки чекина сотрудников
+    href: stafftrack-checkin-list.md
+  - name: Получить расстояние сотрудника по дням
+    href: stafftrack-checkin-distance-get.md
+  - name: Получить расстояние всех сотрудников по дням
+    href: stafftrack-checkin-distance-list.md
+  - name: Получить список полей отметки чекина
+    href: stafftrack-checkin-field-list.md
+  - name: Получить поле отметки чекина
+    href: stafftrack-checkin-field-get.md
+  - name: Получить список полей расстояния сотрудника
+    href: stafftrack-checkin-distance-field-list.md
+  - name: Получить поле расстояния сотрудника
+    href: stafftrack-checkin-distance-field-get.md

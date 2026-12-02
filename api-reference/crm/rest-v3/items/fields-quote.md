@@ -155,7 +155,7 @@
 || **comments**
 [```string | null```](../../../data-types.md) | Комментарий к предложению. Поддерживает BB-коды, например `[b]текст[/b]`.
 
-Можно изменять. Фильтровать и сортировать нельзя ||
+Можно изменять. Можно фильтровать оператором `search` — [поиск по тексту комментария](./crm-entity-list-rest-v3.md#comments-search), и проверять на пустоту: `=` или `!=` со значением `null`. Сортировать нельзя ||
 || **webformId**
 [```integer | null```](../../../data-types.md) | Идентификатор CRM-формы, через которую создано предложение. Если предложение создано не формой — `null`. Список форм возвращает метод [crm.form.list](../../form/crm-form-list.md).
 
@@ -480,5 +480,6 @@
 - [{#T}](./crm-entity-update-rest-v3.md)
 - [{#T}](./crm-entity-get-rest-v3.md)
 - [{#T}](./crm-entity-list-rest-v3.md)
+- [{#T}](./crm-quote-convert-rest-v3.md)
 - [{#T}](../fields/crm-entity-field-list-rest-v3.md)
 - [{#T}](../../../rest-v3.md)
