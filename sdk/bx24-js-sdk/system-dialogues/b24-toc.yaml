@@ -11,3 +11,7 @@ items:
     href: bx24-select-access.md
   - name: Вызвать диалог выбора объектов CRM
     href: bx24-select-crm.md
+  - name: Показать системное окно с сообщением
+    href: bx24-show-alert.md
+  - name: Показать уведомление Битрикс24
+    href: bx24-show-notification.md
