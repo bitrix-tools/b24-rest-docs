@@ -13,11 +13,11 @@
 >
 > Кто может выполнять метод: пользователь с уровнем права `X` (управление) на хранилище данных
 
-Метод `entity.item.property.delete` удаляет свойство элементов хранилища данных приложения.
+Метод `entity.item.property.delete` удаляет свойство элементов хранилища данных приложения вместе с его значениями у всех элементов.
 
-{% note info "" %}
+{% note warning "" %}
 
-Метод работает только в контексте [приложения](../../../../settings/app-installation/index.md).
+Восстановить значения нельзя. Если создать свойство с тем же кодом заново, у элементов оно будет пустым. Чтобы сохранить значения, перед удалением получите элементы методом [entity.item.get](../entity-item-get.md). Для свойства типа `F` метод вернет только ссылки на файлы — если файлы нужны, скачайте их до удаления свойства.
 
 {% endnote %}
 
@@ -30,7 +30,7 @@
 || **Название**
 `тип` | **Описание** ||
 || **ENTITY**^*^
-[`string`](../../../data-types.md) | Идентификатор хранилища данных приложения. Используйте значение, которое указали при создании хранилища.
+[`string`](../../../data-types.md) | Идентификатор хранилища данных приложения. Допустимые символы и предел длины — в разделе [Идентификатор хранилища](../../index.md#entity-id).
 
 Получить идентификатор можно методом [entity.get](../../entities/entity-get.md) ||
 || **PROPERTY**^*^
@@ -266,14 +266,14 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`boolean`](../../../data-types.md) | Результат удаления свойства (`true` — успешно) ||
+[`boolean`](../../../data-types.md) | `true`, если свойство удалено ||
 || **time**
 [`time`](../../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
 
-HTTP-статус: **400**
+HTTP-статус: **400**, **403**
 
 ```json
 {
@@ -282,27 +282,20 @@ HTTP-статус: **400**
 }
 ```
 
-```json
-{
-    "error": "ERROR_ARGUMENT",
-    "error_description": "Argument 'ENTITY' is null or empty",
-    "argument": "ENTITY"
-}
-```
-
 {% include notitle [обработка ошибок](../../../../_includes/error-info.md) %}
 
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `ERROR_ARGUMENT` | Argument 'ENTITY' is null or empty | Параметр `ENTITY` не передан или пустой после очистки ||
-|| `ERROR_ARGUMENT` | Entity code is too long. Max length is N characters. | Слишком длинное значение `ENTITY` ||
-|| `ERROR_ENTITY_NOT_FOUND` | Entity not found | Хранилище с переданным `ENTITY` не найдено ||
-|| `ERROR_PROPERTY_NOT_FOUND` | Property not found | Свойство с переданным `PROPERTY` не найдено ||
-|| `ACCESS_DENIED` | Access denied! | Недостаточно прав для удаления свойства ||
-|| `ACCESS_DENIED` | Access denied! Application context required | Нет контекста приложения (`clientId`) ||
-|| `ERROR_CORE` | Internal error deleting entity property. Try deleting again. | Внутренняя ошибка при удалении свойства ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `ERROR_ARGUMENT` | Argument 'ENTITY' is null or empty | Не передан параметр `ENTITY` ||
+|| `400` | `ERROR_ARGUMENT` | Entity code is too long. Max length is 16 characters. | Значение `ENTITY` длиннее допустимого. Предел зависит от приложения, точное число — в тексте ошибки ||
+|| `400` | `ERROR_ENTITY_NOT_FOUND` | Entity not found | Хранилище с указанным `ENTITY` не найдено ||
+|| `400` | `ERROR_PROPERTY_NOT_FOUND` | Property not found | Свойство с указанным `PROPERTY` не найдено или `PROPERTY` не передан ||
+|| `400` | `ERROR_CORE` | Текст ошибки удаления | Не удалось удалить свойство, причина — в `error_description` ||
+|| `400` | `ERROR_CORE` | Internal error deleting entity property. Try deleting again. | Внутренняя ошибка, повторите запрос ||
+|| `403` | `ACCESS_DENIED` | Access denied! | У пользователя нет уровня `X` на хранилище ||
+|| `403` | `ACCESS_DENIED` | Access denied! Application context required | Метод вызван не из приложения, например через вебхук ||
 |#
 
 {% include [системные ошибки](../../../../_includes/system-errors.md) %}

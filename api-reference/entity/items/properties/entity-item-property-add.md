@@ -13,7 +13,7 @@
 >
 > Кто может выполнять метод: пользователь с уровнем права `X` (управление) на хранилище данных
 
-Метод `entity.item.property.add` добавляет свойство элементов хранилища данных приложения.
+Метод `entity.item.property.add` добавляет свойство элементов хранилища данных приложения. Значения свойства задают в параметре `PROPERTY_VALUES` методов [entity.item.add](../entity-item-add.md) и [entity.item.update](../entity-item-update.md).
 
 {% note info "" %}
 
@@ -30,22 +30,24 @@
 || **Название**
 `тип` | **Описание** ||
 || **ENTITY**^*^
-[`string`](../../../data-types.md) | Идентификатор хранилища данных приложения. Используйте значение, которое указали при создании хранилища.
+[`string`](../../../data-types.md) | Идентификатор хранилища данных приложения. Допустимые символы и предел длины — в разделе [Идентификатор хранилища](../../index.md#entity-id).
 
 Получить идентификатор можно методом [entity.get](../../entities/entity-get.md) ||
 || **PROPERTY**^*^
-[`string`](../../../data-types.md) | Код нового свойства.
+[`string`](../../../data-types.md) | Код нового свойства, например `color`.
 
-Разрешены символы `a-z`, `A-Z`, `0-9`, `_` ||
-|| **NAME**
+Разрешены символы `a-z`, `A-Z`, `0-9`, `_`, другие символы метод удаляет. Если разрешенных символов нет, например в коде `цена`, свойство создастся без кода. Код не может начинаться с цифры.
+
+Код уникален в хранилище без учета регистра: если есть свойство `color`, свойство `Color` создать нельзя ||
+|| **NAME**^*^
 [`string`](../../../data-types.md) | Название свойства ||
 || **TYPE**
 [`string`](../../../data-types.md) | Тип свойства:
-- `S` — строка
+- `S` — строка, по умолчанию
 - `N` — число
 - `F` — файл ||
 || **SORT**
-[`integer`](../../../data-types.md) | Индекс сортировки свойства ||
+[`integer`](../../../data-types.md) | Индекс сортировки свойства. По умолчанию `500` ||
 |#
 
 ## Примеры кода
@@ -87,7 +89,7 @@
         params: {
           ENTITY: 'dish',
           PROPERTY: 'new_prop',
-          NAME: 'New property',
+          NAME: 'Новое свойство',
           TYPE: 'S',
           SORT: 100,
         },
@@ -123,7 +125,7 @@
             params: {
               ENTITY: 'dish',
               PROPERTY: 'new_prop',
-              NAME: 'New property',
+              NAME: 'Новое свойство',
               TYPE: 'S',
               SORT: 100,
             },
@@ -157,7 +159,7 @@
         bitrix_response = client.entity.item.property.add(
             entity="dish",
             property="new_prop",
-            name="New property",
+            name="Новое свойство",
             type="S",
             sort=100,
         ).response
@@ -299,14 +301,14 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`boolean`](../../../data-types.md) | Результат добавления свойства (`true` — успешно) ||
+[`boolean`](../../../data-types.md) | `true`, если свойство добавлено ||
 || **time**
 [`time`](../../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
 
-HTTP-статус: **400**
+HTTP-статус: **400**, **403**
 
 ```json
 {
@@ -315,31 +317,23 @@ HTTP-статус: **400**
 }
 ```
 
-```json
-{
-    "error": "ERROR_ARGUMENT",
-    "error_description": "Argument 'ENTITY' is null or empty",
-    "argument": "ENTITY"
-}
-```
-
 {% include notitle [обработка ошибок](../../../../_includes/error-info.md) %}
 
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `ERROR_ARGUMENT` | Argument 'ENTITY' is null or empty | Параметр `ENTITY` не передан или пустой после очистки ||
-|| `ERROR_ARGUMENT` | Entity code is too long. Max length is N characters. | Слишком длинное значение `ENTITY` ||
-|| `ERROR_ARGUMENT` | Argument 'PROPERTY' is null or empty | Параметр `PROPERTY` не передан ||
-|| `ERROR_ARGUMENT` | Wrong entity item property type | Передан недопустимый тип `TYPE` ||
-|| `ERROR_ENTITY_NOT_FOUND` | Entity not found | Хранилище с переданным `ENTITY` не найдено ||
-|| `ERROR_PROPERTY_ALREADY_EXISTS` | Property already exists | Свойство с переданным `PROPERTY` уже существует ||
-|| `ACCESS_DENIED` | Access denied! | Недостаточно прав для добавления свойства ||
-|| `ACCESS_DENIED` | Access denied! Application context required | Нет контекста приложения (`clientId`) ||
-|| `ERROR_UNSUPPORTED_PROPERTY_TYPE` | Недопустимый тип свойства | Попытка создать свойство с типом `L` ||
-|| `ERROR_CORE` | Internal error adding entity property. Try adding again. | Внутренняя ошибка при добавлении свойства ||
-|| `ERROR_CORE` | Код свойства не может начинаться с цифры | Передан некорректный код свойства в `PROPERTY` ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `ERROR_ARGUMENT` | Argument 'ENTITY' is null or empty | Не передан параметр `ENTITY` ||
+|| `400` | `ERROR_ARGUMENT` | Entity code is too long. Max length is 16 characters. | Значение `ENTITY` длиннее допустимого. Предел зависит от приложения, точное число — в тексте ошибки ||
+|| `400` | `ERROR_ARGUMENT` | Argument 'PROPERTY' is null or empty | Не передан параметр `PROPERTY` ||
+|| `400` | `ERROR_ARGUMENT` | Wrong entity item property type | В `TYPE` передан тип не из списка, например `L` ||
+|| `400` | `ERROR_ENTITY_NOT_FOUND` | Entity not found | Хранилище с указанным `ENTITY` не найдено ||
+|| `400` | `ERROR_PROPERTY_ALREADY_EXISTS` | Property already exists | Свойство с таким кодом уже есть, регистр не важен ||
+|| `400` | `ERROR_CORE` | `Не введено название.<br>` | Не передан параметр `NAME` ||
+|| `400` | `ERROR_CORE` | `Код свойства не может начинаться с цифры.: 1abc<br>` | Код в `PROPERTY` начинается с цифры ||
+|| `400` | `ERROR_CORE` | Internal error adding entity property. Try adding again. | Внутренняя ошибка, повторите запрос ||
+|| `403` | `ACCESS_DENIED` | Access denied! | У пользователя нет уровня `X` на хранилище ||
+|| `403` | `ACCESS_DENIED` | Access denied! Application context required | Метод вызван не из приложения, например через вебхук ||
 |#
 
 {% include [системные ошибки](../../../../_includes/system-errors.md) %}
