@@ -21,7 +21,6 @@
 
 {% endnote %}
 
-
 ## Параметры метода
 
 {% include [Сноска об обязательных параметрах](../../../_includes/required.md) %}
@@ -30,33 +29,34 @@
 || **Название**
 `тип` | **Описание** ||
 || **ENTITY**^*^
-[`string`](../../data-types.md) | Символьный идентификатор хранилища. Это значение используйте в других методах раздела после создания хранилища.
+[`string`](../../data-types.md) | Символьный идентификатор хранилища.
 
-Разрешены символы `a-z`, `A-Z`, `0-9`, `_`.
+Разрешены символы `a-z`, `A-Z`, `0-9`, `_`. Остальные символы метод удалит: из `my-dish` получится `mydish`.
 
-Ограничение длины рассчитывается динамически по формуле:
-`50 - strlen("APP_<clientId>_")`. В большинстве случаев для Битрикс24 это 13 символов ||
+Максимальная длина зависит от идентификатора приложения `clientId`: `50 - strlen("APP_<clientId>_")`. Например, для локального приложения это 16 символов. Если значение длиннее, метод вернет ошибку с допустимой длиной.
+
+Подробнее — в разделе [Идентификатор хранилища](../index.md#entity-id) ||
 || **NAME**^*^
 [`string`](../../data-types.md) | Название хранилища ||
 || **ACCESS**
-[`object`](../../data-types.md) | Права доступа в формате `{"код_доступа":"уровень_права"}`.
+[`object`](../../data-types.md) | Права доступа в формате `{"код_доступа":"уровень_права"}`, например `{"U1":"W","AU":"R"}`.
 
-Примеры кодов доступа:
+Метод принимает стандартные коды доступа Битрикс24, например:
 - `U<id>` — пользователь, например `U1`
 - `G<id>` — группа пользователей, например `G2`
 - `AU` — все авторизованные пользователи
 
-Метод принимает стандартные коды доступа Битрикс24. Проверить название кода можно методом [access.name](../../common/system/access-name.md).
+Проверить название кода можно методом [access.name](../../common/system/access-name.md).
 
-Поддерживаемые уровни:
+Уровни прав:
 - `R` — чтение
 - `W` — запись
 - `X` — управление
 
-Если передан другой уровень, такая запись права не будет добавлена
+Запись с другим уровнем метод пропустит без ошибки. Что разрешает каждый уровень — в разделе [Уровни прав доступа](../index.md#access-levels).
 
-Создателю хранилища автоматически добавляется право `X` (`U<id>`)||
-|#  
+Пользователю, который создает хранилище, метод добавляет уровень `X` ||
+|#
 
 ## Примеры кода
 
@@ -314,20 +314,19 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`boolean`](../../data-types.md) | Результат выполнения метода. Для успешного создания возвращается `true` ||
+[`boolean`](../../data-types.md) | `true`, если хранилище создано ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
 
-HTTP-статус: **400**
+HTTP-статус: **400**, **403**
 
 ```json
 {
-    "error": "ERROR_ARGUMENT",
-    "error_description": "Argument 'ENTITY' is null or empty",
-    "argument": "ENTITY"
+    "error": "ERROR_ENTITY_ALREADY_EXISTS",
+    "error_description": "Entity already exists"
 }
 ```
 
@@ -336,14 +335,15 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `ERROR_ENTITY_ALREADY_EXISTS` | Entity already exists | Хранилище с таким `ENTITY` уже существует ||
-|| `ERROR_CORE` | Internal error adding entity. Try adding again. | Внутренняя ошибка при создании хранилища ||
-|| `ERROR_ARGUMENT` | Argument 'ENTITY' is null or empty | Параметр `ENTITY` не передан или пустой после очистки ||
-|| `ERROR_ARGUMENT` | Entity code is too long. Max length is N characters. | Слишком длинное значение `ENTITY` ||
-|| `ERROR_ARGUMENT` | Argument 'NAME' is null or empty | Не передан параметр `NAME` ||
-|| `ERROR_ARGUMENT` | Argument 'NAME' must be a scalar value | В `NAME` передан массив или объект ||
-|| `ACCESS_DENIED` | Access denied! Application context required | Нет контекста приложения (`clientId`) ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `ERROR_ARGUMENT` | Argument 'ENTITY' is null or empty | Не передан параметр `ENTITY` ||
+|| `400` | `ERROR_ARGUMENT` | Entity code is too long. Max length is 16 characters. | Значение `ENTITY` длиннее допустимого ||
+|| `400` | `ERROR_ARGUMENT` | Argument 'NAME' is null or empty | Не передан параметр `NAME` ||
+|| `400` | `ERROR_ARGUMENT` | Argument 'NAME' must be a scalar value | В `NAME` передан массив или объект ||
+|| `400` | `ERROR_ENTITY_ALREADY_EXISTS` | Entity already exists | Хранилище с таким `ENTITY` уже есть ||
+|| `400` | `ERROR_CORE` | `Не введено название информационного блока.<br>` | В `NAME` передана пустая строка ||
+|| `400` | `ERROR_CORE` | Internal error adding entity. Try adding again. | Внутренняя ошибка, повторите запрос ||
+|| `403` | `ACCESS_DENIED` | Access denied! Application context required | Метод вызван не из приложения, например через вебхук ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
@@ -354,4 +354,4 @@ HTTP-статус: **400**
 - [{#T}](./entity-get.md)
 - [{#T}](./entity-delete.md)
 - [{#T}](./entity-rights.md)
-
+- [{#T}](./index.md)

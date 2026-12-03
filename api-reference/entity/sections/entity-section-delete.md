@@ -13,14 +13,13 @@
 >
 > Кто может выполнять метод: пользователь с уровнем права `W` (запись) или `X` (управление) на хранилище данных
 
-Метод `entity.section.delete` удаляет раздел хранилища данных приложения.
+Метод `entity.section.delete` удаляет раздел хранилища данных приложения вместе с его элементами, всеми вложенными разделами и их элементами.
 
-{% note info "" %}
+{% note warning "" %}
 
-Метод работает только в контексте [приложения](../../../settings/app-installation/index.md).
+Восстановить удаленные разделы и элементы нельзя. Если элементы нужно сохранить, перед удалением перенесите их в другой раздел методом [entity.item.update](../items/entity-item-update.md), а вложенные разделы — методом [entity.section.update](./entity-section-update.md).
 
 {% endnote %}
-
 
 ## Параметры метода
 
@@ -30,11 +29,13 @@
 || **Название**
 `тип` | **Описание** ||
 || **ENTITY**^*^
-[`string`](../../data-types.md) | Идентификатор хранилища данных приложения. Используйте значение, которое указали при создании хранилища. 
+[`string`](../../data-types.md) | Идентификатор хранилища данных приложения.
 
 Получить идентификатор можно методом [entity.get](../entities/entity-get.md) ||
 || **ID**^*^
-[`integer`](../../data-types.md) | Идентификатор удаляемого раздела ||
+[`integer`](../../data-types.md) | Идентификатор раздела.
+
+Получить идентификатор можно методом [entity.section.get](./entity-section-get.md) ||
 |#
 
 ## Примеры кода
@@ -42,8 +43,8 @@
 {% include [Сноска о примерах](../../../_includes/examples.md) %}
 
 Пример удаления раздела, где:
-- `ENTITY` — идентификатор хранилища `dish`
-- `ID` — идентификатор раздела `673`
+- `ENTITY` — идентификатор хранилища `dish`. Идентификатор своего хранилища получите методом [entity.get](../entities/entity-get.md)
+- `ID` — идентификатор раздела `673`. Идентификаторы своих разделов вернет метод [entity.section.get](./entity-section-get.md)
 
 {% list tabs %}
 
@@ -264,14 +265,14 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`boolean`](../../data-types.md) | Результат выполнения метода. Для успешного удаления возвращается `true` ||
+[`boolean`](../../data-types.md) | `true`, если раздел удален ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
 
-HTTP-статус: **400**
+HTTP-статус: **400**, **403**
 
 ```json
 {
@@ -285,14 +286,15 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `ERROR_ARGUMENT` | Argument 'ENTITY' is null or empty | Параметр `ENTITY` не передан или пустой после очистки ||
-|| `ERROR_ARGUMENT` | Entity code is too long. Max length is N characters. | Слишком длинное значение `ENTITY` ||
-|| `ERROR_ARGUMENT` | Argument 'ID' is null or empty | Параметр `ID` не передан или имеет значение `0` ||
-|| `ERROR_ENTITY_NOT_FOUND` | Entity not found | Хранилище с переданным `ENTITY` не найдено ||
-|| `ERROR_SECTION_NOT_FOUND` | Section not found | Раздел с указанным `ID` не найден в этом хранилище ||
-|| `ACCESS_DENIED` | Access denied! | Недостаточно прав для удаления раздела ||
-|| `ERROR_CORE` | Internal error deleting entity section. Try deleting again. | Внутренняя ошибка при удалении раздела ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `ERROR_ARGUMENT` | Argument 'ENTITY' is null or empty | Не передан параметр `ENTITY` ||
+|| `400` | `ERROR_ARGUMENT` | Entity code is too long. Max length is 16 characters. | Значение `ENTITY` длиннее допустимого ||
+|| `400` | `ERROR_ARGUMENT` | Argument 'ID' is null or empty | Не передан параметр `ID` ||
+|| `400` | `ERROR_ENTITY_NOT_FOUND` | Entity not found | Хранилище с указанным `ENTITY` не найдено ||
+|| `400` | `ERROR_SECTION_NOT_FOUND` | Section not found | Раздел с указанным `ID` не найден ||
+|| `400` | `ERROR_CORE` | Internal error deleting entity section. Try deleting again. | Внутренняя ошибка, повторите запрос ||
+|| `403` | `ACCESS_DENIED` | Access denied! | У пользователя нет уровня `W` или `X` на хранилище ||
+|| `403` | `ACCESS_DENIED` | Access denied! Application context required | Метод вызван не из приложения, например через вебхук ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

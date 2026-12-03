@@ -21,7 +21,6 @@
 
 {% endnote %}
 
-
 ## Параметры метода
 
 {% include [Сноска об обязательных параметрах](../../../_includes/required.md) %}
@@ -30,15 +29,21 @@
 || **Название**
 `тип` | **Описание** ||
 || **ENTITY**^*^
-[`string`](../../data-types.md) | Идентификатор хранилища данных приложения. Используйте значение, которое указали при создании хранилища. 
+[`string`](../../data-types.md) | Идентификатор хранилища данных приложения.
 
 Получить идентификатор можно методом [entity.get](../entities/entity-get.md) ||
 || **ID**^*^
-[`integer`](../../data-types.md) | Идентификатор раздела для обновления ||
+[`integer`](../../data-types.md) | Идентификатор раздела.
+
+Получить идентификатор можно методом [entity.section.get](./entity-section-get.md) ||
 || **NAME**
-[`string`](../../data-types.md) | Название раздела ||
+[`string`](../../data-types.md) | Название раздела. Пустая строка вызывает ошибку ||
 || **SECTION**
-[`integer`](../../data-types.md) | Идентификатор родительского раздела ||
+[`integer`](../../data-types.md) | Идентификатор нового родительского раздела этого же хранилища. Значение `0` переносит раздел на верхний уровень.
+
+Раздел нельзя перенести внутрь самого себя или своего подраздела.
+
+Получить идентификатор можно методом [entity.section.get](./entity-section-get.md) ||
 || **ACTIVE**
 [`string`](../../data-types.md) | Флаг активности раздела:
 - `Y` — раздел активен
@@ -54,19 +59,21 @@
 || **DETAIL_PICTURE**
 [`file`](../../data-types.md) | Детальная картинка раздела. Формат файла — в статье [Как загрузить файлы](../../files/how-to-upload-files.md) ||
 || **UF_**
-[`any`](../../data-types.md) | Пользовательские поля раздела `UF_*`.
+[`any`](../../data-types.md) | Пользовательские поля раздела `UF_*`. Каждое поле передается отдельным параметром в формате `"UF_КОД": значение`, например `"UF_COLOR": "#ff6600"`.
 
-Передаются отдельными параметрами в формате `"UF_КОД": значение`, например: `"UF_COLOR": "#ff6600"` ||
+Поле должно существовать заранее: значение поля, которого нет, метод пропустит без ошибки ||
 |#
+
+Непереданные поля не меняются. Чтобы очистить текстовое поле, например `DESCRIPTION`, передайте пустую строку.
 
 ## Примеры кода
 
 {% include [Сноска о примерах](../../../_includes/examples.md) %}
 
 Пример обновления раздела, где:
-- `ENTITY` — идентификатор хранилища `dish`
-- `ID` — идентификатор раздела `673`
-- обновляются все основные параметры: `NAME`, `SECTION`, `ACTIVE`, `SORT`, `CODE`, `DESCRIPTION`, `PICTURE`, `DETAIL_PICTURE`, `UF_*`
+- `ENTITY` — идентификатор хранилища `dish`. Идентификатор своего хранилища получите методом [entity.get](../entities/entity-get.md)
+- `ID` — идентификатор раздела `673`. Идентификаторы своих разделов вернет метод [entity.section.get](./entity-section-get.md)
+- `NAME`, `SECTION`, `ACTIVE`, `SORT`, `CODE`, `DESCRIPTION`, `PICTURE`, `DETAIL_PICTURE`, `UF_*` — новые значения полей
 
 {% list tabs %}
 
@@ -356,14 +363,14 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`boolean`](../../data-types.md) | Результат выполнения метода. Для успешного обновления возвращается `true` ||
+[`boolean`](../../data-types.md) | `true`, если раздел обновлен ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
 
-HTTP-статус: **400**
+HTTP-статус: **400**, **403**
 
 ```json
 {
@@ -377,15 +384,20 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `ERROR_ARGUMENT` | Argument 'ENTITY' is null or empty | Параметр `ENTITY` не передан или пустой после очистки ||
-|| `ERROR_ARGUMENT` | Entity code is too long. Max length is N characters. | Слишком длинное значение `ENTITY` ||
-|| `ERROR_ARGUMENT` | Argument 'ID' is null or empty | Параметр `ID` не передан или имеет значение `0` ||
-|| `ERROR_ENTITY_NOT_FOUND` | Entity not found | Хранилище с переданным `ENTITY` не найдено ||
-|| `ERROR_SECTION_NOT_FOUND` | Section not found | Раздел с указанным `ID` не найден в этом хранилище ||
-|| `ACCESS_DENIED` | Access denied! | Недостаточно прав для обновления раздела ||
-|| `ERROR_CORE` | Internal error updating entity section. Try updating again. | Внутренняя ошибка при обновлении раздела ||
-|| `ERROR_CORE` | Неверный тип файла | Передан файл неподдерживаемого типа в `PICTURE` или `DETAIL_PICTURE` ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `ERROR_ARGUMENT` | Argument 'ENTITY' is null or empty | Не передан параметр `ENTITY` ||
+|| `400` | `ERROR_ARGUMENT` | Entity code is too long. Max length is 16 characters. | Значение `ENTITY` длиннее допустимого ||
+|| `400` | `ERROR_ARGUMENT` | Argument 'ID' is null or empty | Не передан параметр `ID` ||
+|| `400` | `ERROR_ENTITY_NOT_FOUND` | Entity not found | Хранилище с указанным `ENTITY` не найдено ||
+|| `400` | `ERROR_SECTION_NOT_FOUND` | Section not found | Раздел с указанным `ID` не найден ||
+|| `400` | `ERROR_CORE` | `Не введено название раздела.<br>` | В `NAME` передана пустая строка ||
+|| `400` | `ERROR_CORE` | `Неверный раздел-родитель!<br>` | Раздел из `SECTION` не найден ||
+|| `400` | `ERROR_CORE` | `Кoд блока раздела не совпадает с кодом блока раздела-родителя!<br>` | Раздел из `SECTION` находится в другом хранилище ||
+|| `400` | `ERROR_CORE` | `Нельзя перенести раздел внутрь себя.<br>` | В `SECTION` передан сам раздел или его подраздел ||
+|| `400` | `ERROR_CORE` | `Неверный тип файла<br>` | В `PICTURE` или `DETAIL_PICTURE` передана не картинка ||
+|| `400` | `ERROR_CORE` | Internal error updating entity section. Try updating again. | Внутренняя ошибка, повторите запрос ||
+|| `403` | `ACCESS_DENIED` | Access denied! | У пользователя нет уровня `W` или `X` на хранилище ||
+|| `403` | `ACCESS_DENIED` | Access denied! Application context required | Метод вызван не из приложения, например через вебхук ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
