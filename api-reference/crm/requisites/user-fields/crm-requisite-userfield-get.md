@@ -13,7 +13,7 @@
 >
 > Кто может выполнять метод: пользователь с правом на чтение реквизитов
 
-Метод возвращает пользовательское поле реквизита по идентификатору.
+Метод `crm.requisite.userfield.get` возвращает пользовательское поле реквизита по идентификатору.
 
 ## Параметры метода
 
@@ -23,7 +23,7 @@
 || **Название**
 `тип` | **Описание** ||
 || **id***
-[`integer`](../../../data-types.md) | Идентификатор пользовательского поля. Можно получить с помощью метода [crm.requisite.userfield.list](./crm-requisite-userfield-list.md) ||
+[`integer`](../../../data-types.md) | Идентификатор пользовательского поля реквизита. Получить идентификатор можно методом [crm.requisite.userfield.list](./crm-requisite-userfield-list.md) ||
 |#
 
 ## Примеры кода
@@ -262,13 +262,13 @@ HTTP-статус: **200**
     "result": {
         "ID": "235",
         "ENTITY_ID": "CRM_REQUISITE",
-        "FIELD_NAME": "UF_CRM_NEWTECH_V1_STRING",
+        "FIELD_NAME": "UF_CRM_CONTRACT_NUMBER",
         "USER_TYPE_ID": "string",
         "XML_ID": null,
         "SORT": "100",
         "MULTIPLE": "N",
         "MANDATORY": "N",
-        "SHOW_FILTER": "N",
+        "SHOW_FILTER": "E",
         "SHOW_IN_LIST": "Y",
         "EDIT_IN_LIST": "Y",
         "IS_SEARCHABLE": "N",
@@ -281,24 +281,24 @@ HTTP-статус: **200**
             "DEFAULT_VALUE": ""
         },
         "EDIT_FORM_LABEL": {
-            "en": "ПП - Строка",
-            "ru": "ПП - Строка"
+            "en": "Contract number",
+            "ru": "Номер договора"
         },
         "LIST_COLUMN_LABEL": {
-            "en": "ПП - Строка",
-            "ru": "ПП - Строка"
+            "en": "Contract number",
+            "ru": "Номер договора"
         },
         "LIST_FILTER_LABEL": {
-            "en": "ПП - Строка",
-            "ru": "ПП - Строка"
+            "en": "Contract number",
+            "ru": "Номер договора"
         },
         "ERROR_MESSAGE": {
-            "en": "UF_CRM_NEWTECH_V1_STRING",
-            "ru": "UF_CRM_NEWTECH_V1_STRING"
+            "en": "UF_CRM_CONTRACT_NUMBER",
+            "ru": "UF_CRM_CONTRACT_NUMBER"
         },
         "HELP_MESSAGE": {
-            "en": "UF_CRM_NEWTECH_V1_STRING",
-            "ru": "UF_CRM_NEWTECH_V1_STRING"
+            "en": "UF_CRM_CONTRACT_NUMBER",
+            "ru": "UF_CRM_CONTRACT_NUMBER"
         }
     },
     "time": {
@@ -319,12 +319,14 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`object`](../../../data-types.md) | Объект, содержащий значения полей, описывающих пользовательское поле реквизита ||
+[`object`](../../../data-types.md) | Описание пользовательского поля реквизита [(подробное описание)](#result) ||
 || **time**
 [`time`](../../../data-types.md) | Информация о времени выполнения запроса ||
 |#
 
-### Описание полей пользовательского поля реквизита
+#### Объект result {#result}
+
+Числовые значения `ID` и `SORT` метод возвращает строками.
 
 #|
 || **Название**
@@ -332,68 +334,72 @@ HTTP-статус: **200**
 || **ID**
 [`integer`](../../../data-types.md) | Идентификатор пользовательского поля ||
 || **ENTITY_ID**
-[`string`](../../../data-types.md) | Идентификатор сущности, к которой относится пользовательское поле. Для реквизитов это всегда `CRM_REQUISITE` ||
+[`string`](../../../data-types.md) | Идентификатор объекта, к которому относится пользовательское поле. Для реквизитов всегда `CRM_REQUISITE` ||
 || **FIELD_NAME**
-[`string`](../../../data-types.md) | Символьный код. Для реквизитов всегда начинается с префикса `UF_CRM_` ||
+[`string`](../../../data-types.md) | Символьный код поля с префиксом `UF_CRM_`. Под этим ключом значение поля передается и возвращается в методах реквизитов [crm.requisite.*](../universal/index.md) ||
 || **USER_TYPE_ID**
-[`string`](../../../data-types.md) | Тип данных ([`string`](../../universal/user-defined-fields/crm-userfield-types.md), [`boolean`](../../universal/user-defined-fields/crm-userfield-types.md), [`double`](../../universal/user-defined-fields/crm-userfield-types.md) или [`datetime`](../../universal/user-defined-fields/crm-userfield-types.md)) ||
+[`string`](../../../data-types.md) | Тип данных, например `string`, `boolean`, `double`, `datetime`. Список типов — в описании [типов пользовательских полей](../../universal/user-defined-fields/crm-userfield-types.md) ||
 || **XML_ID**
-[`string`](../../../data-types.md) | Внешний ключ. Используется для операций обмена. Идентификатор объекта внешней информационной базы. 
-
-Назначение поля может меняться конечным разработчиком ||
+[`string`](../../../data-types.md) | Внешний код поля. Если не задан — `null` ||
 || **SORT**
-[`integer`](../../../data-types.md) | Сортировка ||
+[`integer`](../../../data-types.md) | Порядок сортировки поля ||
 || **MULTIPLE**
-[`char`](../../../data-types.md) | Признак множественности. Возможные значения:
-- `Y` — да
-- `N` — нет
+[`char`](../../../data-types.md) | Признак множественного поля. Возможные значения:
+- `Y` — поле хранит несколько значений
+- `N` — поле хранит одно значение
 ||
 || **MANDATORY**
-[`char`](../../../data-types.md) | Признак обязательности. Возможные значения:
-- `Y` — да
-- `N` — нет 
+[`char`](../../../data-types.md) | Признак обязательного поля. Возможные значения:
+- `Y` — обязательное
+- `N` — необязательное
 ||
 || **SHOW_FILTER**
-[`char`](../../../data-types.md) | Показывать ли в фильтре списка. Возможные значения:
+[`char`](../../../data-types.md) | Режим поля в фильтре списка. Возможные значения:
 - `N` — не показывать
 - `I` — точное совпадение
-- `E` — маска
-- `S` — подстрока 
+- `E` — поиск по маске
+- `S` — поиск по подстроке
 ||
 || **SHOW_IN_LIST**
-[`char`](../../../data-types.md) | Показывать ли в списке. Возможные значения:
-- `Y` — да
-- `N` — нет 
+[`char`](../../../data-types.md) | Показывать ли поле в списке. Возможные значения:
+- `Y` — показывать
+- `N` — не показывать
 ||
 || **EDIT_IN_LIST**
-[`char`](../../../data-types.md) | Разрешать ли редактирование пользователем. Возможные значения:
-- `Y` — да
-- `N` — нет 
+[`char`](../../../data-types.md) | Разрешать ли пользователю редактировать значение. Возможные значения:
+- `Y` — разрешать
+- `N` — не разрешать
 ||
 || **IS_SEARCHABLE**
 [`char`](../../../data-types.md) | Участвуют ли значения поля в поиске. Возможные значения:
-- `Y` — да
-- `N` — нет 
+- `Y` — участвуют
+- `N` — не участвуют
 ||
 || **EDIT_FORM_LABEL**
-[`string`](../../../data-types.md) | Подпись в форме редактирования ||
+[`object`](../../../data-types.md) | Подпись в форме редактирования. Объект вида `{"ru": "Номер договора", "en": "Contract number"}`: ключ — код языка, значение — подпись. Метод возвращает подписи для всех языков Битрикс24 ||
 || **LIST_COLUMN_LABEL**
-[`string`](../../../data-types.md) | Заголовок в списке ||
+[`object`](../../../data-types.md) | Заголовок колонки в списке. Формат как у `EDIT_FORM_LABEL` ||
 || **LIST_FILTER_LABEL**
-[`string`](../../../data-types.md) | Подпись фильтра в списке ||
+[`object`](../../../data-types.md) | Подпись поля в фильтре. Формат как у `EDIT_FORM_LABEL` ||
 || **ERROR_MESSAGE**
-[`string`](../../../data-types.md) | Сообщение об ошибке ||
+[`object`](../../../data-types.md) | Сообщение об ошибке при заполнении. Формат как у `EDIT_FORM_LABEL` ||
 || **HELP_MESSAGE**
-[`string`](../../../data-types.md) | Помощь ||
+[`object`](../../../data-types.md) | Подсказка к полю. Формат как у `EDIT_FORM_LABEL` ||
 || **LIST**
-[`uf_enum_element`](../../../data-types.md#uf_enum_element) | Элементы списка. Для получения подробной информации смотрите раздел [{#T}](../../universal/user-defined-fields/crm-userfield-enumeration-fields.md) ||
+[`uf_enum_element[]`](../../../data-types.md#uf_enum_element) | Варианты значений. Возвращается только для поля типа `enumeration`. Каждый элемент содержит ключи:
+- `ID` — идентификатор варианта
+- `SORT` — порядок сортировки
+- `VALUE` — текст варианта
+- `DEF` — вариант по умолчанию: `Y` или `N`
+
+Внешний код варианта `XML_ID` метод не возвращает, его отдает метод [crm.requisite.userfield.list](./crm-requisite-userfield-list.md) ||
 || **SETTINGS**
-[`object`](../../../data-types.md) | Дополнительные настройки (зависят от типа). Для получения подробной информации смотрите раздел [{#T}](../../universal/user-defined-fields/crm-userfield-settings-fields.md) ||
+[`object`](../../../data-types.md) | Настройки поля, набор ключей зависит от типа. Ключи описаны в [параметре SETTINGS метода crm.requisite.userfield.add](./crm-requisite-userfield-add.md#settings) и в методе [crm.userfield.settings.fields](../../universal/user-defined-fields/crm-userfield-settings-fields.md) ||
 |#
 
 ## Обработка ошибок
 
-HTTP-статус: **40x**, **50x**
+HTTP-статус: **400**
 
 ```json
 {
@@ -406,11 +412,11 @@ HTTP-статус: **40x**, **50x**
 
 ### Возможные коды ошибок
 
-#|  
-|| **Код** | **Текст ошибки** | **Описание** ||
-|| Пустая строка | `ID is not defined or invalid` | Идентификатор пользовательского поля не задан или имеет недопустимое значение ||
-|| `ERROR_NOT_FOUND` | `The entity with ID '235' is not found` | Пользовательское поле с указанным идентификатором не найдено ||
-|| Пустая строка" | `Access denied` | Недостаточно прав доступа для получения пользовательского поля ||
+#|
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | Пустое значение | `ID is not defined or invalid.` | Параметр `id` не передан или не является положительным целым числом ||
+|| `400` | Пустое значение | `Access denied.` | У пользователя нет права на чтение реквизитов или поле с указанным `id` относится не к реквизитам ||
+|| `400` | `ERROR_NOT_FOUND` | `The entity with ID '235' is not found.` | Пользовательское поле с указанным `id` не найдено ||
 |#
 
 {% include [системные ошибки](../../../../_includes/system-errors.md) %}

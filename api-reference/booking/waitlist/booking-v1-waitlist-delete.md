@@ -23,8 +23,10 @@
 || **Название**
 `тип` | **Описание** ||
 || **id***
-[`integer`](../../data-types.md) | Идентификатор записи в листе ожидания ||
+[`integer`](../../data-types.md) | Идентификатор записи в листе ожидания. Можно получить методами [booking.v1.waitlist.add](./booking-v1-waitlist-add.md) и [booking.v1.waitlist.list](./booking-v1-waitlist-list.md) ||
 |#
+
+Удаленная запись пропадает из [booking.v1.waitlist.list](./booking-v1-waitlist-list.md), а [booking.v1.waitlist.get](./booking-v1-waitlist-get.md) возвращает для нее ошибку `1040`. Повторное удаление вернет ошибку `1036`. Контакты, компании и сделки, привязанные к записи, остаются в CRM.
 
 ## Примеры кода
 
@@ -229,16 +231,17 @@ HTTP-статус: **200**
 
 ```json
 {
-"result": true,
-"time": {
-    "start": 1741002472.477039,
-    "finish": 1741002472.598432,
-    "duration": 0.12139296531677246,
-    "processing": 0.012734174728393555,
-    "date_start": "2025-03-03T11:47:52+00:00",
-    "date_finish": "2025-03-03T11:47:52+00:00",
-    "operating": 0
-}
+    "result": true,
+    "time": {
+        "start": 1796296351.214587,
+        "finish": 1796296351.392041,
+        "duration": 0.17745399475097656,
+        "processing": 0.06113290786743164,
+        "date_start": "2026-12-03T14:12:31+03:00",
+        "date_finish": "2026-12-03T14:12:31+03:00",
+        "operating_reset_at": 1796296951,
+        "operating": 0
+    }
 }
 ```
 
@@ -248,7 +251,7 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`boolean`](../../data-types.md) | Корневой элемент ответа, содержит `true` в случае успеха ||
+[`boolean`](../../data-types.md) | `true`, если запись удалена ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -259,8 +262,8 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error": 100,
-    "error_description": "Could not find value for parameter {id}"
+    "error": "1036",
+    "error_description": "wait list item not found"
 }
 ```
 
@@ -269,17 +272,19 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `100` | `Could not find value for parameter {id}` | Не передан обязательный параметр `id` ||
-|| `1036` | `wait list item not found` | Список ожидания с таким айди не найден ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `1036` | wait list item not found | Запись с указанным `id` не найдена или уже удалена ||
+|| `400` | `100` | Could not find value for parameter {id} | Не передан параметр `id` ||
+|| `400` | `100` | Invalid value {abc} to match with parameter {id}. Should be value of type int. | В `id` передано не число ||
+|| `400` | `0` | Booking tool is disabled. Please contact your administrator. | Инструмент «Онлайн-запись» отключен администратором ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 
-- [{#T}](./booking-v1-waitlist-createfrombooking.md)
+- [{#T}](./booking-v1-waitlist-add.md)
 - [{#T}](./booking-v1-waitlist-update.md)
 - [{#T}](./booking-v1-waitlist-get.md)
 - [{#T}](./booking-v1-waitlist-list.md)
-- [{#T}](./booking-v1-waitlist-add.md)
+- [{#T}](./booking-v1-waitlist-createfrombooking.md)

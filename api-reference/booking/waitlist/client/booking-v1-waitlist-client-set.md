@@ -15,12 +15,6 @@
 
 Метод `booking.v1.waitlist.client.set` устанавливает список клиентов для указанной записи в листе ожидания. Клиентами могут быть контакты и компании CRM.
 
-{% note warning "" %}
-
-Метод заменяет весь список клиентов записи. Чтобы сохранить текущих клиентов, получите их методом [booking.v1.waitlist.client.list](./booking-v1-waitlist-client-list.md) и передайте в `clients` вместе с новыми.
-
-{% endnote %}
-
 ## Параметры метода
 
 {% include [Сноска об обязательных параметрах](../../../../_includes/required.md) %}
@@ -32,8 +26,16 @@
 [`integer`](../../../data-types.md) | Идентификатор записи в листе ожидания.
 Можно получить методами [booking.v1.waitlist.add](../booking-v1-waitlist-add.md) и [booking.v1.waitlist.list](../booking-v1-waitlist-list.md) ||
 || **clients***
-[`array`](../../../data-types.md) | Полный список клиентов записи. Каждый элемент — объект с полями `id` и `type`. [Структура элемента](#clients), [поведение пустого массива](#empty-clients) ||
+[`array`](../../../data-types.md) | Полный список клиентов записи. Каждый элемент — объект с полями `id` и `type` [(подробное описание)](#clients).
+
+Чтобы удалить всех клиентов записи, передайте пустой массив [(подробное описание)](#empty-clients) ||
 |#
+
+{% note warning "" %}
+
+Метод заменяет весь список клиентов записи. Чтобы сохранить текущих клиентов, получите их методом [booking.v1.waitlist.client.list](./booking-v1-waitlist-client-list.md) и передайте в `clients` вместе с новыми.
+
+{% endnote %}
 
 ### Параметр clients {#clients}
 
@@ -43,7 +45,7 @@
 || **id***
 [`integer`](../../../data-types.md) | Идентификатор контакта или компании CRM. Получить можно методом [crm.item.list](../../../crm/universal/crm-item-list.md): `entityTypeId: 3` для контактов, `entityTypeId: 4` для компаний ||
 || **type***
-[`object`](../../../data-types.md) | Тип клиента. Например, `{"module": "crm", "code": "CONTACT"}`. [Структура объекта](#client-type) ||
+[`object`](../../../data-types.md) | Тип клиента. Например, `{"module": "crm", "code": "CONTACT"}` [(подробное описание)](#client-type) ||
 |#
 
 ### Объект type {#client-type}
@@ -432,20 +434,23 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `0` | `Required fields: id` | В элементе `clients` не передан `id`. Укажите идентификатор контакта или компании ||
-|| `0` | `Required fields: type` | В элементе `clients` не передан объект `type` ||
-|| `0` | `Required fields: module` | В объекте `type` не передан `module`. Для CRM укажите `crm` ||
-|| `0` | `Required fields: code` | В объекте `type` не передан `code`. Укажите `CONTACT` или `COMPANY` ||
-|| `100` | `Could not find value for parameter {waitListId}` | Не передан `waitListId`. Укажите идентификатор записи в листе ожидания ||
-|| `100` | `Could not find value for parameter {clients}` | Не передан массив `clients` ||
-|| `1025` | `Client type not found` | Передан неизвестный тип клиента. Проверьте сочетание `module` и `code` по методу [booking.v1.clienttype.list](../../booking-v1-clienttype-list.md) ||
-|| `1040` | `Wait list not found` | Запись с указанным `waitListId` не найдена. Проверьте идентификатор методом [booking.v1.waitlist.list](../booking-v1-waitlist-list.md) ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `1040` | Wait list not found | Запись с указанным `waitListId` не найдена. Проверьте идентификатор методом [booking.v1.waitlist.list](../booking-v1-waitlist-list.md) ||
+|| `400` | `1025` | Client type not found | Передан неизвестный тип клиента или код в нижнем регистре. Проверьте сочетание `module` и `code` методом [booking.v1.clienttype.list](../../booking-v1-clienttype-list.md) ||
+|| `400` | `0` | Required fields: id | В элементе `clients` не передан `id` ||
+|| `400` | `0` | Required fields: type | В элементе `clients` не передан объект `type` ||
+|| `400` | `0` | Required fields: module | В объекте `type` не передан `module`. Для CRM укажите `crm` ||
+|| `400` | `0` | Required fields: code | В объекте `type` не передан `code`. Укажите `CONTACT` или `COMPANY` ||
+|| `400` | `100` | Could not find value for parameter {waitListId} | Не передан `waitListId` ||
+|| `400` | `100` | Could not find value for parameter {clients} | Не передан массив `clients` ||
+|| `400` | `100` | Invalid value {abc} to match with parameter {clients}. Should be value of type array. | В `clients` передан не массив ||
+|| `400` | `0` | Feature is not available | Лист ожидания недоступен на текущем тарифе ||
+|| `400` | `0` | Booking tool is disabled. Please contact your administrator. | Инструмент «Онлайн-запись» отключен администратором ||
 |#
 
 {% include [системные ошибки](../../../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 
-- [{#T}](./booking-v1-waitlist-client-unset.md)
 - [{#T}](./booking-v1-waitlist-client-list.md)
+- [{#T}](./booking-v1-waitlist-client-unset.md)

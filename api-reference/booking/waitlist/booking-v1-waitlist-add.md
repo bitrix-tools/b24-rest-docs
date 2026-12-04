@@ -23,7 +23,7 @@
 || **Название**
 `тип` | **Описание** ||
 || **fields***
-[`object`](../../data-types.md) | Объект, содержащий значения полей для создания записи в листе ожидания [(подробное описание)](#fields) ||
+[`object`](../../data-types.md) | Поля новой записи [(подробное описание)](#fields). Можно передать пустой объект `{}` ||
 |#
 
 ### Параметр fields {#fields}
@@ -32,9 +32,10 @@
 || **Название**
 `тип` | **Описание** ||
 || **note**
-[`string`](../../data-types.md) | Заметка к записи в лист ожидания. 
-Значение по умолчанию — пустая строка ||
+[`string`](../../data-types.md) | Заметка к записи, например пожелания клиента по времени. Если не передать или передать пустую строку, заметка не заполняется и методы чтения возвращают `null` ||
 |#
+
+Другие поля в `fields` метод не принимает и пропускает без ошибки. Клиентов привяжите после создания записи методом [booking.v1.waitlist.client.set](./client/booking-v1-waitlist-client-set.md), сделку — методом [booking.v1.waitlist.externalData.set](./external-data/booking-v1-waitlist-externaldata-set.md).
 
 ## Примеры кода
 
@@ -48,7 +49,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"fields":{"note":"Заметка"}}' \
+    -d '{"fields":{"note":"Клиент просит записать на субботу, если освободится время"}}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/booking.v1.waitlist.add
     ```
 
@@ -58,7 +59,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"fields":{"note":"Заметка"},"auth":"**put_access_token_here**"}' \
+    -d '{"fields":{"note":"Клиент просит записать на субботу, если освободится время"},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/booking.v1.waitlist.add
     ```
 
@@ -80,7 +81,7 @@
         method: 'booking.v1.waitlist.add',
         params: {
           fields: {
-            note: 'Note',
+            note: 'Клиент просит записать на субботу, если освободится время',
           },
         },
         requestId: Text.getUuidRfc4122()
@@ -114,7 +115,7 @@
             method: 'booking.v1.waitlist.add',
             params: {
               fields: {
-                note: 'Note',
+                note: 'Клиент просит записать на субботу, если освободится время',
               },
             },
             requestId: B24Js.Text.getUuidRfc4122()
@@ -146,7 +147,7 @@
     try:
         bitrix_response = client.booking.v1.waitlist.add(
             fields={
-                "note": "Заметка",
+                "note": "Клиент просит записать на субботу, если освободится время",
             },
         ).response
         result = bitrix_response.result
@@ -166,7 +167,6 @@
 
 - PHP
 
-
     ```php
     try {
         $response = $b24Service
@@ -175,11 +175,11 @@
                 'booking.v1.waitlist.add',
                 [
                     'fields' => [
-                        'note' => 'Заметка',
+                        'note' => 'Клиент просит записать на субботу, если освободится время',
                     ],
                 ]
             );
-    
+
         $result = $response
             ->getResponseData()
             ->getResult();
@@ -197,7 +197,7 @@
         "booking.v1.waitlist.add",
         {
             fields: {
-                note: "Заметка",
+                note: "Клиент просит записать на субботу, если освободится время",
             }
         },
         result => {
@@ -218,7 +218,7 @@
         'booking.v1.waitlist.add',
         [
             'fields' => [
-                'note' => 'Заметка'
+                'note' => 'Клиент просит записать на субботу, если освободится время'
             ]
         ]
     );
@@ -234,7 +234,7 @@
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "booking.v1.waitlist.add", b24.Params{
     	"fields": b24.Params{
-    		"note": "Заметка",
+    		"note": "Клиент просит записать на субботу, если освободится время",
     	},
     })
     if err != nil {
@@ -243,7 +243,7 @@
 
     var id b24.ID
     if err := json.Unmarshal(res.Result, &id); err != nil {
-	return fmt.Errorf("разбор ответа: %w", err)
+    	return fmt.Errorf("разбор ответа: %w", err)
     }
     fmt.Println(id)
     ```
@@ -256,15 +256,16 @@ HTTP-статус: **200**
 
 ```json
 {
-    "result": 7,
+    "result": 584,
     "time": {
-     "start": 1724068028.331234,
-     "finish": 1724068028.726591,
-     "duration": 0.3953571319580078,
-     "processing": 0.13033390045166016,
-     "date_start": "2025-01-21T13:47:08+02:00",
-     "date_finish": "2025-01-21T13:47:08+02:00",
-     "operating": 0
+        "start": 1796296351.214587,
+        "finish": 1796296351.392041,
+        "duration": 0.17745399475097656,
+        "processing": 0.06113290786743164,
+        "date_start": "2026-12-03T14:12:31+03:00",
+        "date_finish": "2026-12-03T14:12:31+03:00",
+        "operating_reset_at": 1796296951,
+        "operating": 0
     }
 }
 ```
@@ -275,7 +276,7 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`integer`](../../data-types.md) | Корневой элемент ответа, содержит идентификатор добавленной записи в лист ожидания ||
+[`integer`](../../data-types.md) | Идентификатор созданной записи. Передавайте его в `id` методов [booking.v1.waitlist.get](./booking-v1-waitlist-get.md), [booking.v1.waitlist.update](./booking-v1-waitlist-update.md) и [booking.v1.waitlist.delete](./booking-v1-waitlist-delete.md) и в `waitListId` методов клиентов и связей ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -286,8 +287,8 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error": 100,
-    "error_description": "Could not find value for parameter "
+    "error": "100",
+    "error_description": "Could not find value for parameter {fields}"
 }
 ```
 
@@ -296,16 +297,21 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `100` | `Could not find value for parameter {fields}` | Не передан обязательный параметр `fields` ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `100` | Could not find value for parameter {fields} | Не передан параметр `fields` ||
+|| `400` | `100` | Invalid value {abc} to match with parameter {fields}. Should be value of type array. | В `fields` передан не объект ||
+|| `400` | `0` | Feature is not available | Лист ожидания недоступен на текущем тарифе ||
+|| `400` | `0` | Booking tool is disabled. Please contact your administrator. | Инструмент «Онлайн-запись» отключен администратором ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 
-- [{#T}](./booking-v1-waitlist-createfrombooking.md)
 - [{#T}](./booking-v1-waitlist-update.md)
 - [{#T}](./booking-v1-waitlist-get.md)
 - [{#T}](./booking-v1-waitlist-list.md)
 - [{#T}](./booking-v1-waitlist-delete.md)
+- [{#T}](./booking-v1-waitlist-createfrombooking.md)
+- [{#T}](./client/booking-v1-waitlist-client-set.md)
+- [{#T}](./external-data/booking-v1-waitlist-externaldata-set.md)

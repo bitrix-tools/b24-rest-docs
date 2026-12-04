@@ -13,7 +13,7 @@
 >
 > Кто может выполнять метод: любой пользователь
 
-Метод `booking.v1.waitlist.update` обновляет информацию о записи в листе ожидания.
+Метод `booking.v1.waitlist.update` изменяет заметку записи в листе ожидания.
 
 ## Параметры метода
 
@@ -23,9 +23,9 @@
 || **Название**
 `тип` | **Описание** ||
 || **id***
-[`integer`](../../data-types.md) | Идентификатор записи в листе ожидания ||
+[`integer`](../../data-types.md) | Идентификатор записи в листе ожидания. Можно получить методами [booking.v1.waitlist.add](./booking-v1-waitlist-add.md) и [booking.v1.waitlist.list](./booking-v1-waitlist-list.md) ||
 || **fields***
-[`object`](../../data-types.md) | Объект, содержащий значения полей для обновления записи в листе ожидания [(подробное описание)](#fields) ||
+[`object`](../../data-types.md) | Поля, которые нужно изменить [(подробное описание)](#fields). Пустой объект `{}` ничего не меняет, метод вернет `true` ||
 |#
 
 ### Параметр fields {#fields}
@@ -33,9 +33,11 @@
 #|
 || **Название**
 `тип` | **Описание** ||
-|| **note***
-[`string`](../../data-types.md) | Заметка к записи в лист ожидания ||
+|| **note**
+[`string`](../../data-types.md) | Новая заметка. Пустая строка очищает заметку, после этого методы чтения возвращают `null`. Значение `null` метод пропускает, и заметка не меняется ||
 |#
+
+Другие поля в `fields` метод не принимает и пропускает без ошибки. Клиентов записи меняйте методом [booking.v1.waitlist.client.set](./client/booking-v1-waitlist-client-set.md), сделку — методом [booking.v1.waitlist.externalData.set](./external-data/booking-v1-waitlist-externaldata-set.md).
 
 
 ## Примеры кода
@@ -50,7 +52,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":5,"fields":{"note":"Новая заметка"}}' \
+    -d '{"id":5,"fields":{"note":"Клиент просит перенести на воскресенье"}}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/booking.v1.waitlist.update
     ```
 
@@ -60,7 +62,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":5,"fields":{"note":"Новая заметка"},"auth":"**put_access_token_here**"}' \
+    -d '{"id":5,"fields":{"note":"Клиент просит перенести на воскресенье"},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/booking.v1.waitlist.update
     ```
 
@@ -80,7 +82,7 @@
         params: {
           id: 5,
           fields: {
-            note: 'New note',
+            note: 'Клиент просит перенести на воскресенье',
           },
         },
         requestId: Text.getUuidRfc4122()
@@ -115,7 +117,7 @@
             params: {
               id: 5,
               fields: {
-                note: 'New note',
+                note: 'Клиент просит перенести на воскресенье',
               },
             },
             requestId: B24Js.Text.getUuidRfc4122()
@@ -148,7 +150,7 @@
         bitrix_response = client.booking.v1.waitlist.update(
             bitrix_id=5,
             fields={
-                "note": "Новая заметка",
+                "note": "Клиент просит перенести на воскресенье",
             },
         ).response
         result = bitrix_response.result
@@ -178,7 +180,7 @@
                 [
                     'id' => 5,
                     'fields' => [
-                        'note' => 'Новая заметка',
+                        'note' => 'Клиент просит перенести на воскресенье',
                     ],
                 ]
             );
@@ -201,7 +203,7 @@
         {
             id: 5,
             fields: {
-                note: "Новая заметка",
+                note: "Клиент просит перенести на воскресенье",
             }
         },
         result => {
@@ -223,7 +225,7 @@
         [
             'id' => 5,
             'fields' => [
-                'note' => 'Новая заметка'
+                'note' => 'Клиент просит перенести на воскресенье'
             ]
         ]
     );
@@ -240,7 +242,7 @@
     res, err := client.Core().Call(ctx, "booking.v1.waitlist.update", b24.Params{
     	"id": 5,
     	"fields": b24.Params{
-    		"note": "Новая заметка",
+    		"note": "Клиент просит перенести на воскресенье",
     	},
     })
     if err != nil {
@@ -264,13 +266,14 @@ HTTP-статус: **200**
 {
     "result": true,
     "time": {
-     "start": 1724068028.331234,
-     "finish": 1724068028.726591,
-     "duration": 0.3953571319580078,
-     "processing": 0.13033390045166016,
-     "date_start": "2025-01-21T13:47:08+02:00",
-     "date_finish": "2025-01-21T13:47:08+02:00",
-     "operating": 0
+        "start": 1796296351.214587,
+        "finish": 1796296351.392041,
+        "duration": 0.17745399475097656,
+        "processing": 0.06113290786743164,
+        "date_start": "2026-12-03T14:12:31+03:00",
+        "date_finish": "2026-12-03T14:12:31+03:00",
+        "operating_reset_at": 1796296951,
+        "operating": 0
     }
 }
 ```
@@ -281,7 +284,7 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`boolean`](../../data-types.md) | Корневой элемент ответа, содержит `true` в случае успеха ||
+[`boolean`](../../data-types.md) | `true`, если запись обновлена ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -292,7 +295,7 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error": 1040,
+    "error": "1040",
     "error_description": "Wait list not found"
 }
 ```
@@ -302,17 +305,23 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `1040` | `Wait list not found` | Запись с таким `id` не найдена ||
-|| `100` | `Could not find value for parameter ` | Не передан обязательный параметр ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `1040` | Wait list not found | Запись с указанным `id` не найдена. Проверьте идентификатор методом [booking.v1.waitlist.list](./booking-v1-waitlist-list.md) ||
+|| `400` | `100` | Could not find value for parameter {id} | Не передан параметр `id` ||
+|| `400` | `100` | Could not find value for parameter {fields} | Не передан параметр `fields` ||
+|| `400` | `100` | Invalid value {abc} to match with parameter {id}. Should be value of type int. | В `id` передано не число ||
+|| `400` | `100` | Invalid value {abc} to match with parameter {fields}. Should be value of type array. | В `fields` передан не объект ||
+|| `400` | `0` | Feature is not available | Лист ожидания недоступен на текущем тарифе ||
+|| `400` | `0` | Booking tool is disabled. Please contact your administrator. | Инструмент «Онлайн-запись» отключен администратором ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 
-- [{#T}](./booking-v1-waitlist-createfrombooking.md)
 - [{#T}](./booking-v1-waitlist-add.md)
 - [{#T}](./booking-v1-waitlist-get.md)
 - [{#T}](./booking-v1-waitlist-list.md)
 - [{#T}](./booking-v1-waitlist-delete.md)
+- [{#T}](./booking-v1-waitlist-createfrombooking.md)
+- [{#T}](./client/booking-v1-waitlist-client-set.md)

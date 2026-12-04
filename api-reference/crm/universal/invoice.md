@@ -21,7 +21,7 @@
 
 {% note warning "" %}
 
-Методы `crm.item.*` работают только со счетами нового типа `entityTypeId = 31`. Для счетов старого типа `entityTypeId = 5` они вернут ошибку `ENTITY_TYPE_NOT_SUPPORTED`.
+Методы `crm.item.*` работают только со счетами нового типа `entityTypeId = 31`. Для счетов старого типа `entityTypeId = 5` они вернут ошибку `ENTITY_TYPE_NOT_SUPPORTED`. Методы старых счетов описаны в разделе [Старые счета](../outdated/invoice/index.md).
 
 {% endnote %}
 
@@ -29,13 +29,41 @@
 >
 > Пользовательская документация: [Новые счета в CRM](https://helpdesk.bitrix24.ru/open/14795982/)
 
+## Актуальная версия API {#actual-version}
+
+Развитие методов `crm.item.*` остановлено. Для новой разработки используйте методы счета в [REST 3.0](../rest-v3/items/index.md): тип объекта задает сегмент `smartinvoice` в имени метода, параметр `entityTypeId` не нужен. Методы REST 3.0 вызываются по адресу `/rest/api/`. Методы `crm.item.*` оставляйте в существующих интеграциях и там, где аналога в REST 3.0 нет. Аналоги всех методов CRM собраны на странице [Переход на новые методы CRM](../migration.md).
+
+#|
+|| **Метод предыдущей версии** | **Аналог в REST 3.0** ||
+|| `crm.item.add`, `crm.item.update`, `crm.item.get`, `crm.item.list`, `crm.item.delete` с `entityTypeId = 31` | [crm.smartinvoice.add](../rest-v3/items/crm-entity-add-rest-v3.md), [crm.smartinvoice.update](../rest-v3/items/crm-entity-update-rest-v3.md), [crm.smartinvoice.get](../rest-v3/items/crm-entity-get-rest-v3.md), [crm.smartinvoice.list](../rest-v3/items/crm-entity-list-rest-v3.md), [crm.smartinvoice.delete](../rest-v3/items/crm-entity-delete-rest-v3.md). Поля счета в REST 3.0 описаны на странице [Поля счета](../rest-v3/items/fields-smart-invoice.md) ||
+|| `crm.item.fields` с `entityTypeId = 31` | [crm.smartinvoice.field.list](../rest-v3/fields/crm-entity-field-list-rest-v3.md) ||
+|| `crm.item.productrow.*` с `ownerType = SI` | Методы `crm.smartinvoice.productrow.*` из раздела [Товарные позиции в REST 3.0](../rest-v3/product-rows/index.md) ||
+|| `crm.item.payment.*`, `salescenter.payment.getPublicUrl` | Аналога нет, используйте методы предыдущей версии ||
+|#
+
 ## Как начать работу
 
-1. Получите список доступных полей счета методом [crm.item.fields](./crm-item-fields.md) с `entityTypeId = 31`.
-2. Создайте счет методом [crm.item.add](./crm-item-add.md). Свяжите его со сделкой через `parentId2` и укажите клиента в полях `companyId` и `contactIds`.
-3. Добавьте товарные позиции методами [crm.item.productrow.*](./product-rows/index.md) с `ownerType = SI`.
-4. Создайте оплату методом [crm.item.payment.add](./payment/crm-item-payment-add.md) и получите ссылку для клиента методом [salescenter.payment.getPublicUrl](./payment/salescenter-payment-get-public-url.md).
-5. Отслеживайте статус счета методами [crm.item.get](./crm-item-get.md) и [crm.item.list](./crm-item-list.md), меняйте его методом [crm.item.update](./crm-item-update.md).
+Порядок для методов предыдущей версии. Для новой разработки используйте аналоги из раздела [Актуальная версия API](#actual-version).
+
+1. Получите список доступных полей счета методом [crm.item.fields](./crm-item-fields.md) с `entityTypeId = 31`
+2. Создайте счет методом [crm.item.add](./crm-item-add.md). Свяжите его со сделкой через `parentId2` и укажите клиента в полях `companyId` и `contactIds`:
+
+    ```json
+    {
+        "entityTypeId": 31,
+        "fields": {
+            "title": "Счет по сделке 15",
+            "parentId2": 15,
+            "companyId": 8,
+            "contactIds": [12]
+        }
+    }
+    ```
+
+    Метод возвращает созданный счет в `result.item`. Его идентификатор `result.item.id` передавайте в следующих шагах: в `ownerId` товарных позиций и в `entityId` оплаты
+3. Добавьте товарные позиции методами [crm.item.productrow.*](./product-rows/index.md) с `ownerType = SI`
+4. Создайте оплату методом [crm.item.payment.add](./payment/crm-item-payment-add.md) и получите ссылку для клиента методом [salescenter.payment.getPublicUrl](./payment/salescenter-payment-get-public-url.md)
+5. Отслеживайте статус счета методами [crm.item.get](./crm-item-get.md) и [crm.item.list](./crm-item-list.md), меняйте его методом [crm.item.update](./crm-item-update.md)
 
 ## Связь счетов с другими объектами CRM
 

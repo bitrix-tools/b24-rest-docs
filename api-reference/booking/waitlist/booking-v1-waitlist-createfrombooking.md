@@ -13,7 +13,7 @@
 >
 > Кто может выполнять метод: любой пользователь
 
-Метод `booking.v1.waitlist.createfrombooking` создает запись в листе ожидания на основе существующего бронирования.
+Метод `booking.v1.waitlist.createfrombooking` переносит бронь в лист ожидания: создает запись и удаляет бронь.
 
 ## Параметры метода
 
@@ -23,9 +23,18 @@
 || **Название**
 `тип` | **Описание** ||
 || **bookingId***
-[`integer`](../../data-types.md) | Идентификатор бронирования, на основе которого создается запись в листе ожидания.
+[`integer`](../../data-types.md) | Идентификатор брони, которую нужно перенести в лист ожидания.
 Можно получить методами [booking.v1.booking.add](../booking/booking-v1-booking-add.md) и [booking.v1.booking.list](../booking/booking-v1-booking-list.md) ||
 |#
+
+Что происходит при переносе:
+
+- в новую запись переходят клиенты брони и привязанная к ней сделка. Проверьте их методами [booking.v1.waitlist.client.list](./client/booking-v1-waitlist-client-list.md) и [booking.v1.waitlist.externalData.list](./external-data/booking-v1-waitlist-externaldata-list.md)
+- название и описание брони в запись не переносятся, заметка новой записи пустая
+- бронь удаляется: [booking.v1.booking.get](../booking/booking-v1-booking-get.md) вернет для нее ошибку `1021`
+- групповую бронь перенести нельзя, метод вернет ошибку `1037`
+
+Чтобы вернуть клиента из листа ожидания в расписание, создайте бронь методом [booking.v1.booking.createfromwaitlist](../booking/booking-v1-booking-createfromwaitlist.md).
 
 ## Примеры кода
 
@@ -230,15 +239,16 @@ HTTP-статус: **200**
 
 ```json
 {
-    "result": 140,
+    "result": 590,
     "time": {
-     "start": 1724068028.331234,
-     "finish": 1724068028.726591,
-     "duration": 0.3953571319580078,
-     "processing": 0.13033390045166016,
-     "date_start": "2025-01-21T13:47:08+02:00",
-     "date_finish": "2025-01-21T13:47:08+02:00",
-     "operating": 0
+        "start": 1796296351.214587,
+        "finish": 1796296351.392041,
+        "duration": 0.17745399475097656,
+        "processing": 0.06113290786743164,
+        "date_start": "2026-12-03T14:12:31+03:00",
+        "date_finish": "2026-12-03T14:12:31+03:00",
+        "operating_reset_at": 1796296951,
+        "operating": 0
     }
 }
 ```
@@ -249,7 +259,7 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`integer`](../../data-types.md) | Корневой элемент ответа, содержит идентификатор добавленной записи в лист ожидания ||
+[`integer`](../../data-types.md) | Идентификатор созданной записи в листе ожидания ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -260,7 +270,7 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error": 1037,
+    "error": "1037",
     "error_description": "booking not found"
 }
 ```
@@ -270,9 +280,12 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `1037` | `booking not found` | Бронирование с переданным `id` не найдено ||
-|| `100` | `Could not find value for parameter  ` | Не передан обязательный параметр ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `1037` | booking not found | Бронь с указанным `bookingId` не найдена или уже удалена ||
+|| `400` | `1037` | group booking cannot be moved to wait list | Передана групповая бронь, ее нельзя перенести в лист ожидания ||
+|| `400` | `100` | Could not find value for parameter {bookingId} | Не передан параметр `bookingId` ||
+|| `400` | `0` | Feature is not available | Лист ожидания недоступен на текущем тарифе ||
+|| `400` | `0` | Booking tool is disabled. Please contact your administrator. | Инструмент «Онлайн-запись» отключен администратором ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
@@ -284,3 +297,4 @@ HTTP-статус: **400**
 - [{#T}](./booking-v1-waitlist-get.md)
 - [{#T}](./booking-v1-waitlist-list.md)
 - [{#T}](./booking-v1-waitlist-delete.md)
+- [{#T}](../booking/booking-v1-booking-createfromwaitlist.md)

@@ -13,13 +13,7 @@
 >
 > Кто может выполнять метод: администратор, пользователь с правом «Разрешить изменять настройки» в CRM
 
-Метод создает новое пользовательское поле для реквизита.
-
-{% note info "Ограничения для символьного кода пользовательского поля" %}
-
-Системное ограничение на название поля — 20 знаков. К названию пользовательского поля всегда добавляется префикс `UF_CRM_`, то есть реальная длина названия — 13 знаков.
-
-{% endnote %}
+Метод `crm.requisite.userfield.add` создает пользовательское поле реквизита.
 
 ## Параметры метода
 
@@ -29,87 +23,119 @@
 || **Название**
 `тип` | **Описание** ||
 || **fields***
-[`object`](../../../data-types.md) | Набор полей — объект вида `{"поле": "значение"[, ...]}` для добавления пользовательского поля реквизита ||
+[`object`](../../../data-types.md) | Объект с полями нового пользовательского поля. [Описание полей](#fields) ||
 |#
 
-### Параметр fields
+### Параметр fields {#fields}
 
 {% include [Сноска об обязательных параметрах](../../../../_includes/required.md) %}
 
 #|
 || **Название**
 `тип` | **Описание** ||
-|| **ENTITY_ID***
-[`string`](../../../data-types.md) | Идентификатор сущности, к которой относится пользовательское поле. Для реквизитов это всегда `CRM_REQUISITE` ||
 || **FIELD_NAME***
-[`string`](../../../data-types.md) | Символьный код. Для реквизитов всегда начинается с префикса `UF_CRM_` ||
+[`string`](../../../data-types.md) | Символьный код поля. Допустимые символы: `A-Z`, `0-9` и `_`, строчные буквы метод переводит в верхний регистр.
+
+Метод сам добавляет префикс `UF_CRM_`: из `CONTRACT_NUMBER` получится `UF_CRM_CONTRACT_NUMBER`. Если код уже начинается с `UF_CRM_`, префикс не дублируется, а префикс `UF_` метод заменяет на `UF_CRM_`.
+
+Длина кода вместе с префиксом — не больше 50 символов. Код должен быть уникальным среди пользовательских полей реквизитов ||
 || **USER_TYPE_ID***
-[`string`](../../../data-types.md) | Тип данных ([`string`](../../universal/user-defined-fields/crm-userfield-types.md), [`boolean`](../../universal/user-defined-fields/crm-userfield-types.md), [`double`](../../universal/user-defined-fields/crm-userfield-types.md) или [`datetime`](../../universal/user-defined-fields/crm-userfield-types.md)) ||
+[`string`](../../../data-types.md) | Тип данных. Для реквизитов используйте `string`, `boolean`, `double` или `datetime`: только эти типы доступны в настройках шаблона реквизитов. Метод принимает и другие типы, ограничения таких полей описаны в разделе [Типы данных](./index.md#types).
+
+Тип нельзя изменить после создания поля ||
+|| **ENTITY_ID**
+[`string`](../../../data-types.md) | Идентификатор объекта, к которому относится пользовательское поле. Метод всегда записывает значение `CRM_REQUISITE`, переданное значение не учитывается ||
+|| **LABEL**
+[`string`](../../../data-types.md) | Название поля по умолчанию. Метод подставляет его во все подписи `EDIT_FORM_LABEL`, `LIST_COLUMN_LABEL`, `LIST_FILTER_LABEL`, `ERROR_MESSAGE` и `HELP_MESSAGE` на всех языках, для которых подпись не передана.
+
+Если `LABEL` не передан, во все незаполненные подписи записывается символьный код `FIELD_NAME` ||
 || **XML_ID**
-[`string`](../../../data-types.md) | Внешний ключ. Используется для операций обмена. Идентификатор объекта внешней информационной базы. 
-
-Назначение поля может меняться конечным разработчиком ||
+[`string`](../../../data-types.md) | Внешний код поля для обмена с внешними системами. По умолчанию `null` ||
 || **SORT**
-[`integer`](../../../data-types.md) | Сортировка ||
+[`integer`](../../../data-types.md) | Порядок сортировки поля. По умолчанию `100` ||
 || **MULTIPLE**
-[`char`](../../../data-types.md) | Признак множественности. Возможные значения:
-- `Y` — да
-- `N` — нет
+[`char`](../../../data-types.md) | Признак множественного поля. Возможные значения:
+- `Y` — поле хранит несколько значений
+- `N` — поле хранит одно значение
 
-По умолчанию устанавливается `N` 
-||
+По умолчанию `N`. Для типа `boolean` метод всегда сохраняет `N`. Изменить признак после создания поля нельзя ||
 || **MANDATORY**
-[`char`](../../../data-types.md) | Признак обязательности. Возможные значения:
-- `Y` — да
-- `N` — нет
+[`char`](../../../data-types.md) | Признак обязательного поля. Возможные значения:
+- `Y` — обязательное
+- `N` — необязательное
 
-По умолчанию устанавливается `N`
-||
+По умолчанию `N` ||
 || **SHOW_FILTER**
-[`char`](../../../data-types.md) | Показывать ли в фильтре списка. Возможные значения:
+[`char`](../../../data-types.md) | Показывать ли поле в фильтре списка. Возможные значения:
+- `Y` — показывать, метод сохраняет режим фильтра `E` — поиск по маске
 - `N` — не показывать
-- `I` — точное совпадение
-- `E` — маска
-- `S` — подстрока
 
-По умолчанию устанавливается `N` 
-||
+Любое другое значение, включая `I`, `E` и `S`, метод сохраняет как `N`. По умолчанию `N` ||
 || **SHOW_IN_LIST**
-[`char`](../../../data-types.md) | Показывать ли в списке. Возможные значения:
-- `Y` — да
-- `N` — нет
+[`char`](../../../data-types.md) | Показывать ли поле в списке. Возможные значения:
+- `Y` — показывать
+- `N` — не показывать
 
-По умолчанию устанавливается `Y` 
-||
+По умолчанию `Y` ||
 || **EDIT_IN_LIST**
-[`char`](../../../data-types.md) | Разрешать ли редактирование пользователем. Возможные значения:
-- `Y` — да
-- `N` — нет
+[`char`](../../../data-types.md) | Разрешать ли пользователю редактировать значение. Возможные значения:
+- `Y` — разрешать
+- `N` — не разрешать
 
-По умолчанию устанавливается `Y` 
-||
+По умолчанию `Y` ||
 || **IS_SEARCHABLE**
 [`char`](../../../data-types.md) | Участвуют ли значения поля в поиске. Возможные значения:
-- `Y` — да
-- `N` — нет
+- `Y` — участвуют
+- `N` — не участвуют
 
-По умолчанию устанавливается `N` 
-||
+По умолчанию `N` ||
 || **EDIT_FORM_LABEL**
-[`string`](../../../data-types.md) | Подпись в форме редактирования ||
+[`string`](../../../data-types.md) или [`object`](../../../data-types.md) | Подпись в форме редактирования. Передайте строку, чтобы задать одну подпись для всех языков, или объект вида `{"ru": "Номер договора", "en": "Contract number"}`, чтобы задать подписи по языкам.
+
+Для языков, которых нет в объекте, метод записывает значение `LABEL` или `FIELD_NAME` ||
 || **LIST_COLUMN_LABEL**
-[`string`](../../../data-types.md) | Заголовок в списке ||
+[`string`](../../../data-types.md) или [`object`](../../../data-types.md) | Заголовок колонки в списке. Формат как у `EDIT_FORM_LABEL` ||
 || **LIST_FILTER_LABEL**
-[`string`](../../../data-types.md) | Подпись фильтра в списке ||
+[`string`](../../../data-types.md) или [`object`](../../../data-types.md) | Подпись поля в фильтре. Формат как у `EDIT_FORM_LABEL` ||
 || **ERROR_MESSAGE**
-[`string`](../../../data-types.md) | Сообщение об ошибке ||
+[`string`](../../../data-types.md) или [`object`](../../../data-types.md) | Сообщение об ошибке при заполнении. Формат как у `EDIT_FORM_LABEL` ||
 || **HELP_MESSAGE**
-[`string`](../../../data-types.md) | Помощь ||
+[`string`](../../../data-types.md) или [`object`](../../../data-types.md) | Подсказка к полю. Формат как у `EDIT_FORM_LABEL` ||
 || **LIST**
-[`uf_enum_element`](../../../data-types.md#uf_enum_element) | Элементы списка. Для получения подробной информации смотрите раздел [{#T}](../../universal/user-defined-fields/crm-userfield-enumeration-fields.md) ||
+[`uf_enum_element[]`](../../../data-types.md#uf_enum_element) | Варианты значений для поля типа `enumeration`. Каждый элемент — объект с ключами:
+- `VALUE` — текст варианта, обязательный. Элементы без `VALUE` пропускаются
+- `SORT` — порядок сортировки, по умолчанию `500`
+- `DEF` — вариант по умолчанию: `Y` или `N`. В одиночном поле по умолчанию выбирается только первый вариант с `DEF: Y`
+- `XML_ID` — внешний код варианта. Если не передан, Битрикс24 создает его автоматически
+
+Подробнее в описании метода [crm.userfield.enumeration.fields](../../universal/user-defined-fields/crm-userfield-enumeration-fields.md) ||
 || **SETTINGS**
-[`object`](../../../data-types.md) | Дополнительные настройки (зависят от типа). Для получения подробной информации смотрите раздел [{#T}](../../universal/user-defined-fields/crm-userfield-settings-fields.md) ||
+[`object`](../../../data-types.md) | Настройки поля, зависят от типа. [Описание настроек](#settings) ||
 |#
+
+### Параметр SETTINGS {#settings}
+
+Метод сохраняет только ключи, перечисленные для типа поля. Остальные ключи не учитываются, вместо них Битрикс24 записывает системные значения.
+
+#|
+|| **Тип поля** | **Ключи** ||
+|| `string` | - `DEFAULT_VALUE` — значение по умолчанию, по умолчанию пустая строка
+- `ROWS` — количество строк в поле ввода, по умолчанию `1`
+||
+|| `boolean` | - `DEFAULT_VALUE` — значение по умолчанию: `1` — да, `0` — нет. По умолчанию `0`
+- `DISPLAY` — внешний вид: `CHECKBOX` — флажок, `RADIO` — переключатель, `DROPDOWN` — выпадающий список. По умолчанию `CHECKBOX`
+||
+|| `double` | - `DEFAULT_VALUE` — значение по умолчанию, по умолчанию пустая строка
+- `PRECISION` — количество знаков после запятой, по умолчанию `2`
+||
+|| `datetime` | - `DEFAULT_VALUE` — объект вида `{"TYPE": "NOW", "VALUE": ""}`. Значения `TYPE`: `NONE` — без значения по умолчанию, `NOW` — текущие дата и время, `FIXED` — дата из `VALUE`. По умолчанию `NONE`
+||
+|| `enumeration` | - `DISPLAY` — внешний вид: `LIST` — список, `UI` — выпадающий список, `CHECKBOX` — флажки, `DIALOG` — диалог выбора. По умолчанию `LIST`
+- `LIST_HEIGHT` — высота списка, по умолчанию `1`
+||
+|#
+
+Настройки других типов описаны в методе [crm.userfield.settings.fields](../../universal/user-defined-fields/crm-userfield-settings-fields.md).
 
 ## Примеры кода
 
@@ -123,7 +149,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"fields":{"USER_TYPE_ID":"string","ENTITY_ID":"CRM_REQUISITE","SORT":100,"MULTIPLE":"N","MANDATORY":"N","SHOW_FILTER":"E","SHOW_IN_LIST":"Y","EDIT_FORM_LABEL":"ПП - Строка","LIST_COLUMN_LABEL":"ПП - Строка","LIST_FILTER_LABEL":"ПП - Строка","FIELD_NAME":"NEWTECH_v1_STRING"}}' \
+    -d '{"fields":{"USER_TYPE_ID":"string","ENTITY_ID":"CRM_REQUISITE","SORT":100,"MULTIPLE":"N","MANDATORY":"N","SHOW_FILTER":"Y","SHOW_IN_LIST":"Y","EDIT_FORM_LABEL":"Номер договора","LIST_COLUMN_LABEL":"Номер договора","LIST_FILTER_LABEL":"Номер договора","FIELD_NAME":"CONTRACT_NUMBER"}}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/crm.requisite.userfield.add
     ```
 
@@ -133,7 +159,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"fields":{"USER_TYPE_ID":"string","ENTITY_ID":"CRM_REQUISITE","SORT":100,"MULTIPLE":"N","MANDATORY":"N","SHOW_FILTER":"E","SHOW_IN_LIST":"Y","EDIT_FORM_LABEL":"ПП - Строка","LIST_COLUMN_LABEL":"ПП - Строка","LIST_FILTER_LABEL":"ПП - Строка","FIELD_NAME":"NEWTECH_v1_STRING"},"auth":"**put_access_token_here**"}' \
+    -d '{"fields":{"USER_TYPE_ID":"string","ENTITY_ID":"CRM_REQUISITE","SORT":100,"MULTIPLE":"N","MANDATORY":"N","SHOW_FILTER":"Y","SHOW_IN_LIST":"Y","EDIT_FORM_LABEL":"Номер договора","LIST_COLUMN_LABEL":"Номер договора","LIST_FILTER_LABEL":"Номер договора","FIELD_NAME":"CONTRACT_NUMBER"},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/crm.requisite.userfield.add
     ```
 
@@ -157,12 +183,12 @@
             SORT: 100,
             MULTIPLE: 'N',
             MANDATORY: 'N',
-            SHOW_FILTER: 'E',
+            SHOW_FILTER: 'Y',
             SHOW_IN_LIST: 'Y',
-            EDIT_FORM_LABEL: 'PP - String',
-            LIST_COLUMN_LABEL: 'PP - String',
-            LIST_FILTER_LABEL: 'PP - String',
-            FIELD_NAME: 'NEWTECH_v1_STRING',
+            EDIT_FORM_LABEL: 'Contract number',
+            LIST_COLUMN_LABEL: 'Contract number',
+            LIST_FILTER_LABEL: 'Contract number',
+            FIELD_NAME: 'CONTRACT_NUMBER',
           },
         },
         requestId: Text.getUuidRfc4122()
@@ -201,12 +227,12 @@
                 SORT: 100,
                 MULTIPLE: 'N',
                 MANDATORY: 'N',
-                SHOW_FILTER: 'E',
+                SHOW_FILTER: 'Y',
                 SHOW_IN_LIST: 'Y',
-                EDIT_FORM_LABEL: 'PP - String',
-                LIST_COLUMN_LABEL: 'PP - String',
-                LIST_FILTER_LABEL: 'PP - String',
-                FIELD_NAME: 'NEWTECH_v1_STRING',
+                EDIT_FORM_LABEL: 'Contract number',
+                LIST_COLUMN_LABEL: 'Contract number',
+                LIST_FILTER_LABEL: 'Contract number',
+                FIELD_NAME: 'CONTRACT_NUMBER',
               },
             },
             requestId: B24Js.Text.getUuidRfc4122()
@@ -243,12 +269,12 @@
                 "SORT": 100,
                 "MULTIPLE": "N",
                 "MANDATORY": "N",
-                "SHOW_FILTER": "E",
+                "SHOW_FILTER": "Y",
                 "SHOW_IN_LIST": "Y",
-                "EDIT_FORM_LABEL": "ПП - Строка",
-                "LIST_COLUMN_LABEL": "ПП - Строка",
-                "LIST_FILTER_LABEL": "ПП - Строка",
-                "FIELD_NAME": "NEWTECH_v1_STRING",
+                "EDIT_FORM_LABEL": "Номер договора",
+                "LIST_COLUMN_LABEL": "Номер договора",
+                "LIST_FILTER_LABEL": "Номер договора",
+                "FIELD_NAME": "CONTRACT_NUMBER",
             },
         ).response
         result = bitrix_response.result
@@ -282,12 +308,12 @@
                         'SORT'              => 100,
                         'MULTIPLE'          => 'N',
                         'MANDATORY'         => 'N',
-                        'SHOW_FILTER'       => 'E',
+                        'SHOW_FILTER'       => 'Y',
                         'SHOW_IN_LIST'      => 'Y',
-                        'EDIT_FORM_LABEL'   => 'ПП - Строка',
-                        'LIST_COLUMN_LABEL' => 'ПП - Строка',
-                        'LIST_FILTER_LABEL' => 'ПП - Строка',
-                        'FIELD_NAME'        => 'NEWTECH_v1_STRING',
+                        'EDIT_FORM_LABEL'   => 'Номер договора',
+                        'LIST_COLUMN_LABEL' => 'Номер договора',
+                        'LIST_FILTER_LABEL' => 'Номер договора',
+                        'FIELD_NAME'        => 'CONTRACT_NUMBER',
                     ],
                 ]
             );
@@ -317,12 +343,12 @@
               "SORT": 100,
               "MULTIPLE": "N",
               "MANDATORY": "N",
-              "SHOW_FILTER": "E",
+              "SHOW_FILTER": "Y",
               "SHOW_IN_LIST": "Y",
-              "EDIT_FORM_LABEL": "ПП - Строка",
-              "LIST_COLUMN_LABEL": "ПП - Строка",
-              "LIST_FILTER_LABEL": "ПП - Строка",
-              "FIELD_NAME": "NEWTECH_v1_STRING"
+              "EDIT_FORM_LABEL": "Номер договора",
+              "LIST_COLUMN_LABEL": "Номер договора",
+              "LIST_FILTER_LABEL": "Номер договора",
+              "FIELD_NAME": "CONTRACT_NUMBER"
           }
         },
         function(result)
@@ -349,12 +375,12 @@
                 'SORT' => 100,
                 'MULTIPLE' => 'N',
                 'MANDATORY' => 'N',
-                'SHOW_FILTER' => 'E',
+                'SHOW_FILTER' => 'Y',
                 'SHOW_IN_LIST' => 'Y',
-                'EDIT_FORM_LABEL' => 'ПП - Строка',
-                'LIST_COLUMN_LABEL' => 'ПП - Строка',
-                'LIST_FILTER_LABEL' => 'ПП - Строка',
-                'FIELD_NAME' => 'NEWTECH_v1_STRING'
+                'EDIT_FORM_LABEL' => 'Номер договора',
+                'LIST_COLUMN_LABEL' => 'Номер договора',
+                'LIST_FILTER_LABEL' => 'Номер договора',
+                'FIELD_NAME' => 'CONTRACT_NUMBER'
             ]
         ]
     );
@@ -375,12 +401,12 @@
     		"SORT":              100,
     		"MULTIPLE":          "N",
     		"MANDATORY":         "N",
-    		"SHOW_FILTER":       "E",
+    		"SHOW_FILTER":       "Y",
     		"SHOW_IN_LIST":      "Y",
-    		"EDIT_FORM_LABEL":   "ПП - Строка",
-    		"LIST_COLUMN_LABEL": "ПП - Строка",
-    		"LIST_FILTER_LABEL": "ПП - Строка",
-    		"FIELD_NAME":        "NEWTECH_v1_STRING",
+    		"EDIT_FORM_LABEL":   "Номер договора",
+    		"LIST_COLUMN_LABEL": "Номер договора",
+    		"LIST_FILTER_LABEL": "Номер договора",
+    		"FIELD_NAME":        "CONTRACT_NUMBER",
     	},
     })
     if err != nil {
@@ -428,12 +454,12 @@ HTTP-статус: **200**
 
 ## Обработка ошибок
 
-HTTP-статус: **40x**, **50x**
+HTTP-статус: **400**
 
 ```json
 {
     "error": "ERROR_CORE",
-    "error_description": "Поле UF_CRM_NEWTECH_V1_STRING для объекта CRM_REQUISITE уже существует."
+    "error_description": "Поле UF_CRM_CONTRACT_NUMBER для объекта CRM_REQUISITE уже существует.<br>"
 }
 ```
 
@@ -441,14 +467,19 @@ HTTP-статус: **40x**, **50x**
 
 ### Возможные коды ошибок
 
-#|  
-|| **Код** | **Текст ошибки** | **Описание** ||
-|| `ERROR_CORE` | `Поле UF_CRM_NEWTECH_V1_STRING для объекта CRM_REQUISITE уже существует` | Попытка повторно создать пользовательское поле с таким же символьным кодом ||
-|| Пустая строка | `The 'USER_TYPE_ID' field is not found` | Не задан тип данных пользовательского поля ||
-|| Пустая строка | `The 'FIELD_NAME' field is not found` | Не задан символьный код пользовательского поля ||
-|| Пустая строка | `Access denied` | Недостаточно прав доступа для добавления пользовательского поля ||
-|| `ERROR_CORE` | `Fail to create new user field` | Не удалось создать пользовательское поле ||
-|| `ERROR_CORE` | `Fail to save enumeration field values` | Не удалось сохранить значения пользовательского поля списочного типа (например, когда произошло дублирование внешнего ключа одного из значений) ||
+Тексты ошибок с кодом `ERROR_CORE` формирует ядро Битрикс24: они приходят на языке Битрикс24 и заканчиваются тегом `<br>`.
+
+#|
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | Пустое значение | `The 'USER_TYPE_ID' field is not found.` | Не передан тип данных `USER_TYPE_ID` ||
+|| `400` | Пустое значение | `The 'FIELD_NAME' field is not found.` | Не передан символьный код `FIELD_NAME`. Если не переданы оба поля, метод возвращает оба сообщения через перевод строки ||
+|| `400` | Пустое значение | `Access denied.` | У пользователя нет права изменять настройки CRM ||
+|| `400` | `ERROR_CORE` | `Поле UF_CRM_CONTRACT_NUMBER для объекта CRM_REQUISITE уже существует.<br>` | Пользовательское поле реквизита с таким символьным кодом уже есть ||
+|| `400` | `ERROR_CORE` | `Имя поля содержит недопустимые символы. Допустимыми являются: A-Z, 0-9 и _.<br>` | В `FIELD_NAME` есть символы кроме латинских букв, цифр и `_` ||
+|| `400` | `ERROR_CORE` | `Имя поля слишком длинное (больше 50-ти символов).<br>` | Код вместе с префиксом `UF_CRM_` длиннее 50 символов ||
+|| `400` | `ERROR_CORE` | `Указан неверный пользовательский тип.<br>` | В `USER_TYPE_ID` передан несуществующий тип ||
+|| `400` | `ERROR_CORE` | `Fail to create new user field.` | Поле не создано по другой причине ||
+|| `400` | `ERROR_CORE` | `Fail to save enumeration field values.` | Поле создано, но варианты `LIST` не сохранены, например из-за повторяющегося `XML_ID` ||
 |#
 
 {% include [системные ошибки](../../../../_includes/system-errors.md) %}
@@ -459,3 +490,4 @@ HTTP-статус: **40x**, **50x**
 - [{#T}](./crm-requisite-userfield-get.md)
 - [{#T}](./crm-requisite-userfield-list.md)
 - [{#T}](./crm-requisite-userfield-delete.md)
+- [{#T}](../presets/fields/crm-requisite-preset-field-add.md)

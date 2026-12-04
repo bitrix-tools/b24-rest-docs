@@ -19,9 +19,7 @@
 
 {% endnote %}
 
-Метод получает список элементов определенного типа объекта CRM.
-
-Элементы объекта CRM не попадут в итоговую выборку, если у пользователя нет прав на «чтение» этих элементов.  
+Метод `crm.item.list` получает список элементов определенного типа объекта CRM. Элементы, на чтение которых у пользователя нет прав, в выборку не попадают.
 
 ## Параметры метода
 
@@ -33,7 +31,7 @@
 || **entityTypeId***
 [`integer`](../../data-types.md) | Идентификатор [системного](../data-types.md#object_type) или [пользовательского типа](./user-defined-object-types/index.md), чьи элементы нужно получить.
 
-Числовые значения для системных типов (Лид — 1, Сделка — 2, Контакт — 3, Компания — 4, Счет — 31 и др.) приведены в [справочнике типов объектов CRM](../data-types.md#object_type). Идентификатор смарт-процесса можно узнать методом [crm.type.list](./user-defined-object-types/crm-type-list.md) ||
+Поддерживаемые системные типы: лид — `1`, сделка — `2`, контакт — `3`, компания — `4`, предложение — `7`, счет — `31`, документ CRM — `36`, документ КЭДО — `39`. Для остальных типов, например для старого счета `5`, метод возвращает ошибку `ENTITY_TYPE_NOT_SUPPORTED`. Все типы приведены в [справочнике типов объектов CRM](../data-types.md#object_type). Идентификатор `entityTypeId` смарт-процесса можно узнать методом [crm.type.list](./user-defined-object-types/crm-type-list.md) ||
 || **select**
 [`array`](../../data-types.md) | Список полей, которые должны быть заполнены у элементов в выборке.
 
@@ -122,7 +120,7 @@
 `start = (N-1) * 50`, где `N` — номер нужной страницы
 ||
 || **useOriginalUfNames**
-[`boolean`](../../data-types.md) | Параметр для управления форматом имен пользовательских полей в запросе и ответе.   
+[`char`](../../data-types.md) | Параметр для управления форматом имен пользовательских полей в запросе и ответе.   
 Возможные значения:
 
 - `Y` — оригинальные имена пользовательских полей, например `UF_CRM_2_1639669411830`
@@ -133,27 +131,20 @@
 
 ## Примеры кода
 
-Получить список лидов у которых:
-1. Имя или фамилия не пустые
-2. Находятся в статусе "В работе" или "Не обработан".
-3. Пришли из источников "Реклама" или "Сайт".
-4. Закреплены за менеджерами с идентификаторами 1 или 6.
-5. Имеют сумму сделки от 5000 до 20000.
-6. Режим расчета суммы является ручным
+{% include [Сноска о примерах](../../../_includes/examples.md) %}
 
-Задать следующий порядок сортировки у данной выборки:
-* Имя и фамилия в порядке возрастания
+Получить список лидов, у которых:
 
-Для наглядности выберем только необходимые для нас поля:
-* Идентификатор `id`
-* Название `title`
-* Имя `name`
-* Фамилия `lastName`
-* Идентификатор стадии `stageId`
-* Идентификатор источника `sourceId`
-* Идентификатор ответственного `assignedById`
-* Сумма `opportunity`
-* Режим подсчета суммы `isManualOpportunity`
+- заполнено имя или фамилия
+- стадия «В работе» `IN_PROCESS` или «Не обработан» `NEW`
+- источник «Реклама» `ADVERTISING` или «Сайт» `WEB`
+- ответственный — пользователь с идентификатором `1` или `6`
+- сумма от 5000 до 20000
+- сумма рассчитывается вручную
+
+Отсортировать выборку по фамилии и имени по возрастанию.
+
+Выбрать только поля `id`, `title`, `name`, `lastName`, `stageId`, `sourceId`, `assignedById`, `opportunity`, `isManualOpportunity`.
 
 {% list tabs %}
 
@@ -542,24 +533,48 @@
 
     ```php        
     try {
-        $entityTypeId = 1; // Replace with actual entity type ID
-        $order = []; // Replace with actual order array
-        $filter = []; // Replace with actual filter array
-        $select = []; // Replace with actual select array
-        $startItem = 0; // Optional, can be adjusted as needed
+        $entityTypeId = 1;
+        $order = [
+            'lastName' => 'ASC',
+            'name'     => 'ASC',
+        ];
+        $filter = [
+            '0' => [
+                'logic' => 'OR',
+                '0'     => ['!=name' => ''],
+                '1'     => ['!=lastName' => ''],
+            ],
+            '@stageId'            => ['NEW', 'IN_PROCESS'],
+            '@sourceId'           => ['WEB', 'ADVERTISING'],
+            '@assignedById'       => [1, 6],
+            '>=opportunity'       => 5000,
+            '<=opportunity'       => 20000,
+            'isManualOpportunity' => 'Y',
+        ];
+        $select = [
+            'id',
+            'title',
+            'lastName',
+            'name',
+            'stageId',
+            'sourceId',
+            'assignedById',
+            'opportunity',
+            'isManualOpportunity',
+        ];
+        $startItem = 0;
+
         $itemsResult = $serviceBuilder
             ->getCRMScope()
             ->item()
             ->list($entityTypeId, $order, $filter, $select, $startItem);
+
         foreach ($itemsResult->getItems() as $item) {
             print("ID: " . $item->id . PHP_EOL);
-            print("XML ID: " . $item->xmlId . PHP_EOL);
             print("Title: " . $item->title . PHP_EOL);
-            print("Created By: " . $item->createdBy . PHP_EOL);
-            print("Updated By: " . $item->updatedBy . PHP_EOL);
-            print("Created Time: " . $item->createdTime->format(DATE_ATOM) . PHP_EOL);
-            print("Updated Time: " . $item->updatedTime->format(DATE_ATOM) . PHP_EOL);
-            // Add more fields as necessary
+            print("Stage ID: " . $item->stageId . PHP_EOL);
+            print("Opportunity: " . $item->opportunity . PHP_EOL);
+            print(PHP_EOL);
         }
     } catch (Throwable $e) {
         print("Error: " . $e->getMessage() . PHP_EOL);
@@ -727,12 +742,7 @@
 
 ### Пример запроса с фильтром по дате с логикой OR
 
-Фильтруем сделки `entityTypeId = 2` по двум датам создания. Для каждой даты задаем диапазон начала и конца суток.
-
-Для наглядности выберем только необходимые для нас поля:
-* Идентификатор `id`
-* Название `title`
-* Дата создания `createdTime`
+Получить сделки `entityTypeId = 2`, созданные в одну из двух дат. Для каждой даты задан диапазон от начала до конца суток. Выбрать только поля `id`, `title` и `createdTime`.
 
 {% list tabs %}
 
@@ -1191,7 +1201,9 @@ HTTP-статус: **400**, **403**
 #|
 || **Статус** | **Код**                          | **Описание**                                             | **Значение**                                          ||
 || `403`      | `allowed_only_intranet_user`     | Действие разрешено только интранет-пользователям         | Пользователь не является интранет-пользователем       ||
-|| `400`      | `NOT_FOUND`                      | Смарт-процесс не найден                                  | Возникает, при передаче невалидного `entityTypeId`    ||
+|| `400`      | `ENTITY_TYPE_NOT_SUPPORTED` | Сущность CRM Счёт (старая версия) не поддерживается | Передан `entityTypeId` типа, с которым методы `crm.item.*` не работают. Название типа в тексте ошибки зависит от `entityTypeId`, для несуществующего типа оно пустое ||
+|| `400`      | `NOT_FOUND`                      | Смарт-процесс не найден                                  | Смарт-процесса с переданным `entityTypeId` нет    ||
+|| `400`      | `100` | Could not find value for parameter {entityTypeId} | Не передан обязательный параметр `entityTypeId` ||
 || `400`      | `INVALID_ARG_VALUE`              | Invalid filter: field '`field`' is not allowed in filter | Переданное в `filter` поле `field` недоступно для фильтрации ||
 || `400`      | `INVALID_ARG_VALUE`              | Invalid filter: field '`field`' has invalid value        | Переданное значение для поля `field` в `filter` некорректно ||
 || `400`      | `INVALID_ARG_VALUE`              | Invalid order: field '`field`' is not allowed in order   | Переданное в `order` поле `field` недоступно для сортировки ||

@@ -9,38 +9,34 @@
 
 {% endnote %}
 
-Клиенты записи в листе ожидания — контакты и компании CRM. Например, приложение может связать заявку на услугу с контактом клиента и компанией, которую он представляет.
+Клиенты записи в листе ожидания — контакты и компании CRM. По ним менеджер связывается с клиентом, когда освободится время, а при создании брони из записи клиенты переходят в бронь.
 
 > Быстрый переход: [все методы](#all-methods)
-
-## Связь с другими объектами
-
-**Лист ожидания.** Передайте `ID` записи в параметре `waitListId`, чтобы [установить список клиентов](./booking-v1-waitlist-client-set.md), [получить его](./booking-v1-waitlist-client-list.md) или [удалить все привязки](./booking-v1-waitlist-client-unset.md). Получить `ID` записи можно методами [booking.v1.waitlist.add](../booking-v1-waitlist-add.md) или [booking.v1.waitlist.list](../booking-v1-waitlist-list.md).
-
-**Контакт.** В массиве `clients` метода [booking.v1.waitlist.client.set](./booking-v1-waitlist-client-set.md) передайте объект с `id` контакта и типом `type: {"module": "crm", "code": "CONTACT"}`. Получить `id` контакта можно методом [crm.item.list](../../../crm/universal/crm-item-list.md) с параметром `entityTypeId = 3`.
-
-**Компания.** В массиве `clients` метода [booking.v1.waitlist.client.set](./booking-v1-waitlist-client-set.md) передайте объект с `id` компании и типом `type: {"module": "crm", "code": "COMPANY"}`. Получить `id` компании можно методом [crm.item.list](../../../crm/universal/crm-item-list.md) с параметром `entityTypeId = 4`.
-
-{% note info "" %}
-
-Если клиент новый, предварительно добавьте его в CRM методом [crm.item.add](../../../crm/universal/crm-item-add.md) с параметром `entityTypeId = 3` для контакта или `entityTypeId = 4` для компании.
-
-{% endnote %}
+>
+> Пользовательская документация: [Онлайн-запись: как внести клиента в лист ожидания](https://helpdesk.bitrix24.ru/open/24846212/)
 
 ## Как начать работу
 
 1. Создайте запись в листе ожидания методом [booking.v1.waitlist.add](../booking-v1-waitlist-add.md) или найдите существующую методом [booking.v1.waitlist.list](../booking-v1-waitlist-list.md)
-2. Найдите клиентов в CRM методом [crm.item.list](../../../crm/universal/crm-item-list.md)
+2. Найдите клиентов в CRM методом [crm.item.list](../../../crm/universal/crm-item-list.md). Если клиент новый, создайте его методом [crm.item.add](../../../crm/universal/crm-item-add.md)
 3. Передайте `waitListId` и массив `clients` в метод [booking.v1.waitlist.client.set](./booking-v1-waitlist-client-set.md)
 4. Проверьте привязки методом [booking.v1.waitlist.client.list](./booking-v1-waitlist-client-list.md)
 
-{% note warning "" %}
+## Связь с другими объектами
 
-Метод [booking.v1.waitlist.client.set](./booking-v1-waitlist-client-set.md) заменяет весь список клиентов записи переданным набором. Ранее привязанные клиенты, которых нет в новом списке, потеряют связь с записью.
+**Лист ожидания.** Идентификатор записи передается в параметре `waitListId` всех методов группы. Получить его можно методами [booking.v1.waitlist.add](../booking-v1-waitlist-add.md) и [booking.v1.waitlist.list](../booking-v1-waitlist-list.md).
 
-Если список уже пуст, а к записи привязана [сделка](../external-data/index.md), метод [booking.v1.waitlist.client.unset](./booking-v1-waitlist-client-unset.md) и вызов [booking.v1.waitlist.client.set](./booking-v1-waitlist-client-set.md#empty-clients) с `clients: []` привяжут к записи контакты и компанию этой сделки.
+**Контакт и компания.** Каждый клиент в массиве `clients` — объект с `id` и типом `type`. Для контакта передайте `type: {"module": "crm", "code": "CONTACT"}`, для компании — `type: {"module": "crm", "code": "COMPANY"}`. Идентификаторы возвращает метод [crm.item.list](../../../crm/universal/crm-item-list.md) с `entityTypeId = 3` для контактов и `entityTypeId = 4` для компаний.
 
-{% endnote %}
+**Сделка.** Если к записи привязана [сделка](../external-data/index.md), а список клиентов пуст, методы [booking.v1.waitlist.client.unset](./booking-v1-waitlist-client-unset.md) и [booking.v1.waitlist.client.set](./booking-v1-waitlist-client-set.md#empty-clients) с `clients: []` привяжут к записи контакт и компанию этой сделки.
+
+**Бронь.** При переносе брони в лист ожидания методом [booking.v1.waitlist.createfrombooking](../booking-v1-waitlist-createfrombooking.md) ее клиенты переходят в новую запись.
+
+## Ограничения и особенности
+
+- Метод [booking.v1.waitlist.client.set](./booking-v1-waitlist-client-set.md) заменяет весь список клиентов. Чтобы добавить клиента и сохранить текущих, получите список методом [booking.v1.waitlist.client.list](./booking-v1-waitlist-client-list.md) и передайте его вместе с новым клиентом
+- Коды `CONTACT` и `COMPANY` передаются в верхнем регистре, на `contact` метод вернет ошибку `1025`
+- Удаление привязок не удаляет контакты и компании из CRM
 
 ## Обзор методов {#all-methods}
 
@@ -50,7 +46,7 @@
 
 #|
 || **Метод** | **Описание** ||
-|| [booking.v1.waitlist.client.set](./booking-v1-waitlist-client-set.md) | Устанавливает список клиентов записи ||
-|| [booking.v1.waitlist.client.list](./booking-v1-waitlist-client-list.md) | Возвращает список клиентов записи ||
+|| [booking.v1.waitlist.client.set](./booking-v1-waitlist-client-set.md) | Заменяет список клиентов записи ||
+|| [booking.v1.waitlist.client.list](./booking-v1-waitlist-client-list.md) | Возвращает клиентов записи ||
 || [booking.v1.waitlist.client.unset](./booking-v1-waitlist-client-unset.md) | Удаляет все привязки клиентов к записи ||
 |#

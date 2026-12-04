@@ -19,24 +19,7 @@
 
 {% endnote %}
 
-Метод является универсальным методом для создания объектов в CRM. С помощью него вы можете создавать различные типы объектов, такие как сделки, контакты, компании и другие.
-
-Для создания объекта необходимо передать соответствующие параметры, включая тип объекта и информацию о нем: название, описание, контактные данные и другие детали.
-
-После успешного выполнения запроса создается новый объект.
-
-Этот метод предоставляет гибкую возможность автоматизировать процесс создания объектов и интегрировать CRM с другими системами.
-
-При создании элемента производится стандартный ряд проверок, модификаций и автоматических действий:
-
-- проверяются права доступа
-- проверяется заполненность обязательных полей
-- проверяется заполненность зависимых от стадий обязательных полей
-- проверяется корректность заполнения полей
-- полям присваиваются значения по умолчанию
-- после сохранения запускаются роботы
-
-Далее рассмотрим подробнее, как использовать этот метод и какие параметры нужно передать.
+Метод `crm.item.add` создает элемент объекта CRM: лид, сделку, контакт, компанию, предложение, счет, документ или элемент смарт-процесса. Тип объекта задает параметр `entityTypeId`.
 
 ## Параметры метода
 
@@ -48,7 +31,7 @@
 || **entityTypeId***
 [`integer`](../../data-types.md) | Идентификатор [системного](../data-types.md#object_type) или [пользовательского типа](./user-defined-object-types/index.md), чей элемент мы хотим создать.
 
-Числовые значения для системных типов (Лид — 1, Сделка — 2, Контакт — 3, Компания — 4, Счёт — 31 и др.) приведены в [справочнике типов объектов CRM](../data-types.md#object_type). Идентификатор смарт-процесса можно узнать методом [crm.type.list](./user-defined-object-types/crm-type-list.md) ||
+Поддерживаемые системные типы: лид — `1`, сделка — `2`, контакт — `3`, компания — `4`, предложение — `7`, счет — `31`, документ CRM — `36`, документ КЭДО — `39`. Для остальных типов, например для старого счета `5`, метод возвращает ошибку `ENTITY_TYPE_NOT_SUPPORTED`. Все типы приведены в [справочнике типов объектов CRM](../data-types.md#object_type). Идентификатор `entityTypeId` смарт-процесса можно узнать методом [crm.type.list](./user-defined-object-types/crm-type-list.md) ||
 || **fields***
 [`object`](../../data-types.md)  | Объект формата.
 
@@ -65,14 +48,14 @@
 - `field_n` — название поля
 - `value_n` — значение поля
 
-У каждого типа сущности CRM свой набор полей. Это значит, что набор полей для создания Лида не обязан подходить набору полей для создания Контакта или Смарт-процесса.
+У каждого типа объекта CRM свой набор полей: поля лида не подходят для контакта или смарт-процесса.
 
-Список доступных полей для каждого типа сущности описан [ниже](#parametr-fields).
+Поля для каждого типа описаны [ниже](#parametr-fields), полный список полей конкретного типа возвращает метод [crm.item.fields](./crm-item-fields.md).
 
-Некорректное поле в `fields` будет проигнорировано
+Неизвестное поле в `fields` игнорируется без ошибки
 ||
 || **useOriginalUfNames**
-[`boolean`](../../data-types.md) | Параметр для управления форматом имен пользовательских полей в запросе и ответе.   
+[`char`](../../data-types.md) | Параметр для управления форматом имен пользовательских полей в запросе и ответе.   
 Возможные значения:
 
 - `Y` — оригинальные имена пользовательских полей, например `UF_CRM_2_1639669411830`
@@ -80,6 +63,18 @@
 
 По умолчанию — `N` ||
 |#
+
+{% note info "" %}
+
+При создании элемента:
+
+- проверяются права доступа
+- проверяется заполненность обязательных полей, в том числе зависимых от стадий
+- проверяется корректность значений полей
+- незаполненным полям присваиваются значения по умолчанию
+- после сохранения запускаются роботы
+
+{% endnote %}
 
 ### Параметр fields
 
@@ -98,7 +93,7 @@
   [`string`](../../data-types.md) | Название элемента.
 
   По умолчанию генерируется по шаблону `{entityTypeName} #{id}`, где
-  - `entityTypeName` — название сущности
+  - `entityTypeName` — название типа объекта
   - `id` — идентификатор элемента
   
   Например для лида с `id = 13` — 'Лид #13' 
@@ -222,7 +217,7 @@
 
   По умолчанию — `null` ||
   || **utmSource**
-  [`string`](../../data-types.md) | Рекламная система. Например: Yandex-Direct, Google-Adwords и другие.
+  [`string`](../../data-types.md) | Рекламная система — произвольная строка, например `google` или `yandex`.
 
   По умолчанию — `null` ||
   || **utmMedium**
@@ -301,19 +296,19 @@
   [`string`](../../data-types.md) | Название элемента
 
   По умолчанию генерируется по шаблону `{entityTypeName} #{id}`, где
-  - `entityTypeName` — название сущности
+  - `entityTypeName` — название типа объекта
   - `id` — идентификатор элемента
   Например для сделки с `id = 13` => 'Сделка #13' ||
   || **typeId**
-  [`crm_status`](../data-types.md) | Строковый идентификатор типа сущности.
+  [`crm_status`](../data-types.md) | Строковый идентификатор типа элемента.
 
   Например для сделки: `'SALE' = 'Продажа'`
 
-  Список доступных типов сущности можно узнать с помощью [`crm.status.list`](../status/crm-status-list.md) применив фильтр `{ ENTITY_ID: "DEAL_TYPE" }`
+  Список доступных типов можно узнать с помощью [`crm.status.list`](../status/crm-status-list.md) применив фильтр `{ ENTITY_ID: "DEAL_TYPE" }`
 
-  По умолчанию — первый доступный тип сущности ||
+  По умолчанию — первый доступный тип ||
   || **categoryId**
-  [`integer`](../../data-types.md) | Идентификатор [направления](./category/index.md) (воронки) сделки.
+  [`integer`](../../data-types.md) | Идентификатор [воронки](./category/index.md) сделки.
 
   По умолчанию — `0` (общая) ||
   || **stageId**
@@ -322,9 +317,8 @@
   Например `'NEW' = 'Не обработан'`.
 
   Список доступных стадий можно узнать с помощью [`crm.status.list`](../status/crm-status-list.md) применив фильтр:
-    - Если сделка находится в общей воронке (направления)  — `{ ENTITY_ID: "DEAL_STAGE" }`
-    - Если сделка находится не в общей воронке (направления) — `{ ENTITY_ID: "DEAL_STAGE_{categoryId}" }`, где
-      `categoryId` это идентификатор воронки ([направления](./category/index.md)) сделки
+    - если сделка находится в общей воронке — `{ ENTITY_ID: "DEAL_STAGE" }`
+    - если сделка находится в другой воронке — `{ ENTITY_ID: "DEAL_STAGE_{categoryId}" }`, где `categoryId` — идентификатор [воронки](./category/index.md) сделки
 
   По умолчанию — первая доступная стадия относительно воронки ||
   || **isRecurring**
@@ -437,7 +431,7 @@
 
   По умолчанию — `null` ||
   || **utmSource**
-  [`string`](../../data-types.md) | Рекламная система. Yandex-Direct, Google-Adwords и другие.
+  [`string`](../../data-types.md) | Рекламная система — произвольная строка, например `google` или `yandex`.
 
   По умолчанию — `null` ||
   || **utmMedium**
@@ -509,13 +503,13 @@
 
   По умолчанию — `null` ||
   || **typeId**
-  [`crm_status`](../data-types.md) | Строковый идентификатор типа сущности.
+  [`crm_status`](../data-types.md) | Строковый идентификатор типа элемента.
   
   Например для сделки: `'SALE' = 'Продажа'`.
   
-  Список доступных типов сущности можно узнать с помощью [`crm.status.list`](../status/crm-status-list.md) применив фильтр `{ ENTITY_ID: "CONTACT_TYPE" }`.
+  Список доступных типов можно узнать с помощью [`crm.status.list`](../status/crm-status-list.md) применив фильтр `{ ENTITY_ID: "CONTACT_TYPE" }`.
 
-  По умолчанию — первый доступный тип сущности  ||
+  По умолчанию — первый доступный тип  ||
   || **sourceId**
   [`crm_status`](../data-types.md) | Строковый идентификатор источника.
   
@@ -580,7 +574,7 @@
 
   По умолчанию — `null` ||
   || **utmSource**
-  [`string`](../../data-types.md) | Рекламная система. Yandex-Direct, Google-Adwords и другие.
+  [`string`](../../data-types.md) | Рекламная система — произвольная строка, например `google` или `yandex`.
 
   По умолчанию — `null` ||
   || **utmMedium**
@@ -657,18 +651,18 @@
 
   По умолчанию генерируется по шаблону `{entityTypeName} #{id}`, где
   
-  - `entityTypeName` — название сущности
+  - `entityTypeName` — название типа объекта
   - `id` — идентификатор элемента
   
   Например для компании с `id = 13` => 'Компания #13' ||
   || **typeId**
-  [`crm_status`](../data-types.md) | Строковый идентификатор типа сущности.
+  [`crm_status`](../data-types.md) | Строковый идентификатор типа элемента.
   
   Например для сделки: `'SALE' = 'Продажа'`.
   
-  Список доступных типов сущности можно узнать с помощью [`crm.status.list`](../status/crm-status-list.md) применив фильтр `{ ENTITY_ID: "COMPANY_TYPE" }`.
+  Список доступных типов можно узнать с помощью [`crm.status.list`](../status/crm-status-list.md) применив фильтр `{ ENTITY_ID: "COMPANY_TYPE" }`.
 
-  По умолчанию — первый доступный тип сущности ||
+  По умолчанию — первый доступный тип ||
   || **logo**
   [`file`](../../data-types.md) | Логотип.
 
@@ -747,7 +741,7 @@
 
   По умолчанию — `null` ||
   || **utmSource**
-  [`string`](../../data-types.md) | Рекламная система. Yandex-Direct, Google-Adwords и другие.
+  [`string`](../../data-types.md) | Рекламная система — произвольная строка, например `google` или `yandex`.
 
   По умолчанию — `null` ||
   || **utmMedium**
@@ -823,7 +817,7 @@
   [`string`](../../data-types.md) | Название элемента.
 
   По умолчанию генерируется по шаблону `{entityTypeName} #{id}`, где
-  - `entityTypeName` — название сущности
+  - `entityTypeName` — название типа объекта
   - `id` — идентификатор элемента
   
   Например для предложения с `id = 13` => 'Предложение #13' ||
@@ -943,7 +937,7 @@
 
   По умолчанию — идентификатор первой доступной «моей» компании ||
   || **utmSource**
-  [`string`](../../data-types.md) | Рекламная система. Yandex-Direct, Google-Adwords и другие.
+  [`string`](../../data-types.md) | Рекламная система — произвольная строка, например `google` или `yandex`.
 
   По умолчанию — `null` ||
   || **utmMedium**
@@ -992,7 +986,7 @@
 
   По умолчанию генерируется по шаблону `{entityTypeName} #{id}`, где
   
-  - `entityTypeName` — название сущности
+  - `entityTypeName` — название типа объекта
   - `id` — идентификатор элемента
   
   Например для счета с `id = 13` => 'Счет #13'
@@ -1200,9 +1194,9 @@
 
   Список доступных стадий можно узнать с помощью [`crm.status.list`](../status/crm-status-list.md) применив фильтр `{ ENTITY_ID: "DYNAMIC_{entityTypeId}_STAGE_{categoryId}" }`, где
   - `entityTypeId` — идентификатор типа смарт-процесса
-  - `categoryId` — идентификатор воронки (направления) элемента смарт-процесса
+  - `categoryId` — идентификатор воронки элемента смарт-процесса
 
-  [Подробнее о воронках (направлениях)](category/index.md).
+  [Подробнее о воронках](category/index.md).
 
   Доступно лишь при включенной настройке `isStagesEnabled` у соответствующего смарт-процесса.
 
@@ -1270,7 +1264,7 @@
 
   {% note info "Настройки смарт-процесса" %}
 
-  Подробнее об управлении настройками смарт-процессов Вы можете прочитать в [{#T}](./user-defined-object-types/index.md)
+  Настройками смарт-процессов управляют методы [crm.type.*](./user-defined-object-types/index.md)
 
   {% endnote %}
 
@@ -1291,7 +1285,7 @@
         curl -X POST \
         -H "Content-Type: application/json" \
         -H "Accept: application/json" \
-        -d '{"entityTypeId":2,"fields":{"title":"Новая сделка (специально для примера REST методов)","typeId":"SERVICE","categoryId":9,"stageId":"C9:UC_KN8KFI","isReccurring":"Y","probability":50,"currencyId":"RUB","isManualOpportunity":"Y","opportunity":999.99,"taxValue":99.9,"companyId":5,"contactId":4,"contactIds":[4,5],"quoteId":7,"begindate":"formatDate(monthAgo)","closedate":"formatDate(twelveDaysInAdvance)","opened":"N","comments":"commentsExample","assignedById":6,"sourceId":"WEB","sourceDescription":"Тут должно быть дополнительное описание об источнике","leadId":102,"additionalInfo":"Тут должна быть дополнительная информация","observers":[2,3],"utmSource":"google","utmMedium":"CPC","ufCrm_1721244707107":1111.1,"parentId1220":2}}' \
+        -d '{"entityTypeId":2,"fields":{"title":"Поставка оборудования для склада","typeId":"SERVICE","categoryId":9,"stageId":"C9:UC_KN8KFI","probability":50,"currencyId":"RUB","isManualOpportunity":"Y","opportunity":150000,"companyId":5,"contactId":4,"contactIds":[4,5],"quoteId":7,"begindate":"2026-12-01","closedate":"2026-12-25","opened":"N","comments":"Клиент просит доставку до 20 декабря","assignedById":6,"sourceId":"WEB","sourceDescription":"Заявка с сайта","leadId":102,"additionalInfo":"Оплата после поставки","observers":[2,3],"utmSource":"google","utmMedium":"CPC","ufCrm_1721244707107":1111.1,"parentId1220":2}}' \
         https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/crm.item.add
         ```
 
@@ -1301,7 +1295,7 @@
         curl -X POST \
         -H "Content-Type: application/json" \
         -H "Accept: application/json" \
-        -d '{"entityTypeId":2,"fields":{"title":"Новая сделка (специально для примера REST методов)","typeId":"SERVICE","categoryId":9,"stageId":"C9:UC_KN8KFI","isReccurring":"Y","probability":50,"currencyId":"RUB","isManualOpportunity":"Y","opportunity":999.99,"taxValue":99.9,"companyId":5,"contactId":4,"contactIds":[4,5],"quoteId":7,"begindate":"formatDate(monthAgo)","closedate":"formatDate(twelveDaysInAdvance)","opened":"N","comments":"commentsExample","assignedById":6,"sourceId":"WEB","sourceDescription":"Тут должно быть дополнительное описание об источнике","leadId":102,"additionalInfo":"Тут должна быть дополнительная информация","observers":[2,3],"utmSource":"google","utmMedium":"CPC","ufCrm_1721244707107":1111.1,"parentId1220":2},"auth":"**put_access_token_here**"}' \
+        -d '{"entityTypeId":2,"fields":{"title":"Поставка оборудования для склада","typeId":"SERVICE","categoryId":9,"stageId":"C9:UC_KN8KFI","probability":50,"currencyId":"RUB","isManualOpportunity":"Y","opportunity":150000,"companyId":5,"contactId":4,"contactIds":[4,5],"quoteId":7,"begindate":"2026-12-01","closedate":"2026-12-25","opened":"N","comments":"Клиент просит доставку до 20 декабря","assignedById":6,"sourceId":"WEB","sourceDescription":"Заявка с сайта","leadId":102,"additionalInfo":"Оплата после поставки","observers":[2,3],"utmSource":"google","utmMedium":"CPC","ufCrm_1721244707107":1111.1,"parentId1220":2},"auth":"**put_access_token_here**"}' \
         https://**put_your_bitrix24_address**/rest/crm.item.add
         ```
 
@@ -1325,57 +1319,33 @@
           item: CrmItem
         }
 
-        const formatDate = (date: Date): string => date.toISOString().slice(0, 10)
-        const day = 60 * 60 * 24 * 1000
-        const now = new Date()
-        const twelveDaysInAdvance = new Date(now.getTime() + 12 * day)
-        const monthAgo = new Date(now.getTime() - 30 * day)
-
-        const commentsExample = [
-          'Example comment inside a deal',
-          '',
-          '[B]Bold text[/B]',
-          '[I]Italic[/I]',
-          '[U]Underlined[/U]',
-          '[S]Strikethrough[/S]',
-          '[B][I][U][S]Mix[/S][/U][/I][/B]',
-          '',
-          '[LIST]',
-          '[*]List item #1',
-          '[*]List item #2',
-          '[*]List item #3',
-          '[/LIST]',
-        ].join('\n')
-
         try {
           const response = await $b24.actions.v2.call.make<ItemAddResult>({
             method: 'crm.item.add',
             params: {
               entityTypeId: 2,
               fields: {
-                title: 'New deal (specifically for the REST methods example)',
+                title: 'Поставка оборудования для склада',
                 typeId: 'SERVICE',
                 categoryId: 9,
                 stageId: 'C9:UC_KN8KFI',
-                isReccurring: 'Y',
                 probability: 50,
                 currencyId: 'RUB',
                 isManualOpportunity: 'Y',
-                opportunity: 999.99,
-                taxValue: 99.9,
+                opportunity: 150000,
                 companyId: 5,
                 contactId: 4,
                 contactIds: [4, 5],
                 quoteId: 7,
-                begindate: formatDate(monthAgo),
-                closedate: formatDate(twelveDaysInAdvance),
+                begindate: '2026-12-01',
+                closedate: '2026-12-25',
                 opened: 'N',
-                comments: commentsExample,
+                comments: 'Клиент просит доставку до 20 декабря',
                 assignedById: 6,
                 sourceId: 'WEB',
-                sourceDescription: 'Additional description about the source goes here',
+                sourceDescription: 'Заявка с сайта',
                 leadId: 102,
-                additionalInfo: 'Additional information goes here',
+                additionalInfo: 'Оплата после поставки',
                 observers: [2, 3],
                 utmSource: 'google',
                 utmMedium: 'CPC',
@@ -1410,56 +1380,32 @@
               // Initialize the SDK inside a Bitrix24 frame
               const $b24 = await B24Js.initializeB24Frame()
 
-              const formatDate = (date) => date.toISOString().slice(0, 10)
-              const day = 60 * 60 * 24 * 1000
-              const now = new Date()
-              const twelveDaysInAdvance = new Date(now.getTime() + 12 * day)
-              const monthAgo = new Date(now.getTime() - 30 * day)
-
-              const commentsExample = [
-                'Example comment inside a deal',
-                '',
-                '[B]Bold text[/B]',
-                '[I]Italic[/I]',
-                '[U]Underlined[/U]',
-                '[S]Strikethrough[/S]',
-                '[B][I][U][S]Mix[/S][/U][/I][/B]',
-                '',
-                '[LIST]',
-                '[*]List item #1',
-                '[*]List item #2',
-                '[*]List item #3',
-                '[/LIST]',
-              ].join('\n')
-
               const response = await $b24.actions.v2.call.make({
                 method: 'crm.item.add',
                 params: {
                   entityTypeId: 2,
                   fields: {
-                    title: 'New deal (specifically for the REST methods example)',
+                    title: 'Поставка оборудования для склада',
                     typeId: 'SERVICE',
                     categoryId: 9,
                     stageId: 'C9:UC_KN8KFI',
-                    isReccurring: 'Y',
                     probability: 50,
                     currencyId: 'RUB',
                     isManualOpportunity: 'Y',
-                    opportunity: 999.99,
-                    taxValue: 99.9,
+                    opportunity: 150000,
                     companyId: 5,
                     contactId: 4,
                     contactIds: [4, 5],
                     quoteId: 7,
-                    begindate: formatDate(monthAgo),
-                    closedate: formatDate(twelveDaysInAdvance),
+                    begindate: '2026-12-01',
+                    closedate: '2026-12-25',
                     opened: 'N',
-                    comments: commentsExample,
+                    comments: 'Клиент просит доставку до 20 декабря',
                     assignedById: 6,
                     sourceId: 'WEB',
-                    sourceDescription: 'Additional description about the source goes here',
+                    sourceDescription: 'Заявка с сайта',
                     leadId: 102,
-                    additionalInfo: 'Additional information goes here',
+                    additionalInfo: 'Оплата после поставки',
                     observers: [2, 3],
                     utmSource: 'google',
                     utmMedium: 'CPC',
@@ -1495,24 +1441,35 @@
 
         try:
             bitrix_response = client.crm.item.add(
-                entity_type_id=1302,
-                fields=
-                {
-                    "ufCrm44_1721812760630": "Строка для пользовательского поля типа Строка",
-                    "ufCrm44_1721812814433": 81,
-                    "ufCrm44_1721812853419": "2024-08-21",
-                    "ufCrm44_1721812885588": [
-                        "example.com",
-                        "second-example.com",
-                    ],
-                    "ufCrm44_1721812898903": [
-                        "green_pixel.png",
-                        "iVBORw0KGgoAAAANSUhEUgAAAIAAAAAMCAYAAACqTLVoAAAALklEQVR42u3SAQEAAAQDsEsuOj3YMqwy6fBWCSCAAAIgAAIgAAIgAAIgAAJw3QLOrRH1U/gU4gAAAABJRU5ErkJggg==",
-                    ],
-                    "ufCrm44_1721812915476": "300|RUB",
-                    "ufCrm44_1721812935209": "Y",
-                    "ufCrm44_1721812948498": 9999.9,
-                }
+                entity_type_id=2,
+                fields={
+                    "title": "Поставка оборудования для склада",
+                    "typeId": "SERVICE",
+                    "categoryId": 9,
+                    "stageId": "C9:UC_KN8KFI",
+                    "probability": 50,
+                    "currencyId": "RUB",
+                    "isManualOpportunity": "Y",
+                    "opportunity": 150000,
+                    "companyId": 5,
+                    "contactId": 4,
+                    "contactIds": [4, 5],
+                    "quoteId": 7,
+                    "begindate": "2026-12-01",
+                    "closedate": "2026-12-25",
+                    "opened": "N",
+                    "comments": "Клиент просит доставку до 20 декабря",
+                    "assignedById": 6,
+                    "sourceId": "WEB",
+                    "sourceDescription": "Заявка с сайта",
+                    "leadId": 102,
+                    "additionalInfo": "Оплата после поставки",
+                    "observers": [2, 3],
+                    "utmSource": "google",
+                    "utmMedium": "CPC",
+                    "ufCrm_1721244707107": 1111.1,
+                    "parentId1220": 2,
+                },
             ).response
             result = bitrix_response.result
             print(result)
@@ -1529,6 +1486,106 @@
             print(f"Непредвиденная ошибка: {error}")
         ```
 
+    - PHP
+
+        ```php
+        try {
+            $response = $b24Service
+                ->core
+                ->call(
+                    'crm.item.add',
+                    [
+                        'entityTypeId' => 2,
+                        'fields'       => [
+                            'title'               => 'Поставка оборудования для склада',
+                            'typeId'              => 'SERVICE',
+                            'categoryId'          => 9,
+                            'stageId'             => 'C9:UC_KN8KFI',
+                            'probability'         => 50,
+                            'currencyId'          => 'RUB',
+                            'isManualOpportunity' => 'Y',
+                            'opportunity'         => 150000,
+                            'companyId'           => 5,
+                            'contactId'           => 4,
+                            'contactIds'          => [4, 5],
+                            'quoteId'             => 7,
+                            'begindate'           => '2026-12-01',
+                            'closedate'           => '2026-12-25',
+                            'opened'              => 'N',
+                            'comments'            => 'Клиент просит доставку до 20 декабря',
+                            'assignedById'        => 6,
+                            'sourceId'            => 'WEB',
+                            'sourceDescription'   => 'Заявка с сайта',
+                            'leadId'              => 102,
+                            'additionalInfo'      => 'Оплата после поставки',
+                            'observers'           => [2, 3],
+                            'utmSource'           => 'google',
+                            'utmMedium'           => 'CPC',
+                            'ufCrm_1721244707107' => 1111.1,
+                            'parentId1220'        => 2,
+                        ],
+                    ]
+                );
+
+            $result = $response
+                ->getResponseData()
+                ->getResult();
+
+            echo 'Created item ID: ' . $result['item']['id'];
+        } catch (Throwable $e) {
+            echo $e->getMessage();
+        }
+        ```
+
+    - BX24.js
+
+        ```js
+        BX24.callMethod(
+            'crm.item.add',
+            {
+                entityTypeId: 2,
+                fields: {
+                    title: 'Поставка оборудования для склада',
+                    typeId: 'SERVICE',
+                    categoryId: 9,
+                    stageId: 'C9:UC_KN8KFI',
+                    probability: 50,
+                    currencyId: 'RUB',
+                    isManualOpportunity: 'Y',
+                    opportunity: 150000,
+                    companyId: 5,
+                    contactId: 4,
+                    contactIds: [4, 5],
+                    quoteId: 7,
+                    begindate: '2026-12-01',
+                    closedate: '2026-12-25',
+                    opened: 'N',
+                    comments: 'Клиент просит доставку до 20 декабря',
+                    assignedById: 6,
+                    sourceId: 'WEB',
+                    sourceDescription: 'Заявка с сайта',
+                    leadId: 102,
+                    additionalInfo: 'Оплата после поставки',
+                    observers: [2, 3],
+                    utmSource: 'google',
+                    utmMedium: 'CPC',
+                    ufCrm_1721244707107: 1111.1,
+                    parentId1220: 2,
+                },
+            },
+            (result) => {
+                if (result.error())
+                {
+                    console.error(result.error());
+
+                    return;
+                }
+
+                console.info(result.data());
+            },
+        );
+        ```
+
     - PHP CRest
 
         ```php
@@ -1539,32 +1596,30 @@
             [
                 'entityTypeId' => 2,
                 'fields' => [
-                    'title' => "Новая сделка (специально для примера REST методов)",
-                    'typeId' => "SERVICE",
+                    'title' => 'Поставка оборудования для склада',
+                    'typeId' => 'SERVICE',
                     'categoryId' => 9,
-                    'stageId' => "C9:UC_KN8KFI",
-                    'isReccurring' => "Y",
+                    'stageId' => 'C9:UC_KN8KFI',
                     'probability' => 50,
-                    'currencyId' => "RUB",
-                    'isManualOpportunity' => "Y",
-                    'opportunity' => 999.99,
-                    'taxValue' => 99.9,
+                    'currencyId' => 'RUB',
+                    'isManualOpportunity' => 'Y',
+                    'opportunity' => 150000,
                     'companyId' => 5,
                     'contactId' => 4,
                     'contactIds' => [4, 5],
                     'quoteId' => 7,
-                    'begindate' => formatDate(monthAgo),
-                    'closedate' => formatDate(twelveDaysInAdvance),
-                    'opened' => "N",
-                    'comments' => $commentsExample,
+                    'begindate' => '2026-12-01',
+                    'closedate' => '2026-12-25',
+                    'opened' => 'N',
+                    'comments' => 'Клиент просит доставку до 20 декабря',
                     'assignedById' => 6,
-                    'sourceId' => "WEB",
-                    'sourceDescription' => "Тут должно быть дополнительное описание об источнике",
+                    'sourceId' => 'WEB',
+                    'sourceDescription' => 'Заявка с сайта',
                     'leadId' => 102,
-                    'additionalInfo' => "Тут должна быть дополнительная информация",
+                    'additionalInfo' => 'Оплата после поставки',
                     'observers' => [2, 3],
-                    'utmSource' => "google",
-                    'utmMedium' => "CPC",
+                    'utmSource' => 'google',
+                    'utmMedium' => 'CPC',
                     'ufCrm_1721244707107' => 1111.1,
                     'parentId1220' => 2,
                 ],
@@ -1576,36 +1631,6 @@
         echo '</PRE>';
         ```
 
-    - PHP
-
-        ```php
-        try {
-            $entityTypeId = 1; // Example entity type ID
-            $fields = [
-                'title' => 'New Item',
-                'createdTime' => (new DateTime())->format(DateTime::ATOM),
-                'updatedTime' => (new DateTime())->format(DateTime::ATOM),
-                'begindate' => (new DateTime())->format(DateTime::ATOM),
-                'closedate' => (new DateTime())->format(DateTime::ATOM),
-                // Add other necessary fields as required
-            ];
-
-            $result = $serviceBuilder
-                ->getCRMScope()
-                ->item()
-                ->add($entityTypeId, $fields);
-
-            print("ID: " . $result->item()->id . PHP_EOL);
-            print("Title: " . $result->item()->title . PHP_EOL);
-            print("Created By: " . $result->item()->createdBy . PHP_EOL);
-            print("Updated By: " . $result->item()->updatedBy . PHP_EOL);
-            print("Created Time: " . $result->item()->createdTime->format(DateTime::ATOM) . PHP_EOL);
-            print("Updated Time: " . $result->item()->updatedTime->format(DateTime::ATOM) . PHP_EOL);
-        } catch (Throwable $e) {
-            print("Error: " . $e->getMessage() . PHP_EOL);
-        }
-        ```
-
     - Go
 
         ```go
@@ -1613,29 +1638,27 @@
         res, err := client.Core().Call(ctx, "crm.item.add", b24.Params{
         	"entityTypeId": 2,
         	"fields": b24.Params{
-        		"title":               "Новая сделка (специально для примера REST методов)",
+        		"title":               "Поставка оборудования для склада",
         		"typeId":              "SERVICE",
         		"categoryId":          9,
         		"stageId":             "C9:UC_KN8KFI",
-        		"isReccurring":        "Y",
         		"probability":         50,
         		"currencyId":          "RUB",
         		"isManualOpportunity": "Y",
-        		"opportunity":         999.99,
-        		"taxValue":            99.9,
+        		"opportunity":         150000,
         		"companyId":           5,
         		"contactId":           4,
         		"contactIds":          []int{4, 5},
         		"quoteId":             7,
-        		"begindate":           "formatDate(monthAgo)",
-        		"closedate":           "formatDate(twelveDaysInAdvance)",
+        		"begindate":           "2026-12-01",
+        		"closedate":           "2026-12-25",
         		"opened":              "N",
-        		"comments":            "commentsExample",
+        		"comments":            "Клиент просит доставку до 20 декабря",
         		"assignedById":        6,
         		"sourceId":            "WEB",
-        		"sourceDescription":   "Тут должно быть дополнительное описание об источнике",
+        		"sourceDescription":   "Заявка с сайта",
         		"leadId":              102,
-        		"additionalInfo":      "Тут должна быть дополнительная информация",
+        		"additionalInfo":      "Оплата после поставки",
         		"observers":           []int{2, 3},
         		"utmSource":           "google",
         		"utmMedium":           "CPC",
@@ -1948,7 +1971,7 @@
             params: {
               entityTypeId: 1302,
               fields: {
-                ufCrm44_1721812760630: 'Value for a String-type custom field',
+                ufCrm44_1721812760630: 'Строка для пользовательского поля типа Строка',
                 ufCrm44_1721812814433: 81,
                 ufCrm44_1721812853419: new Date().toISOString().slice(0, 10),
                 ufCrm44_1721812885588: [
@@ -1998,7 +2021,7 @@
                 params: {
                   entityTypeId: 1302,
                   fields: {
-                    ufCrm44_1721812760630: 'Value for a String-type custom field',
+                    ufCrm44_1721812760630: 'Строка для пользовательского поля типа Строка',
                     ufCrm44_1721812814433: 81,
                     ufCrm44_1721812853419: new Date().toISOString().slice(0, 10),
                     ufCrm44_1721812885588: [
@@ -2075,6 +2098,81 @@
             print(f"Непредвиденная ошибка: {error}")
         ```
 
+    - PHP
+
+        ```php
+        try {
+            $response = $b24Service
+                ->core
+                ->call(
+                    'crm.item.add',
+                    [
+                        'entityTypeId' => 1302,
+                        'fields'       => [
+                            'ufCrm44_1721812760630' => 'Строка для пользовательского поля типа Строка',
+                            'ufCrm44_1721812814433' => 81,
+                            'ufCrm44_1721812853419' => date('Y-m-d'),
+                            'ufCrm44_1721812885588' => [
+                                'example.com',
+                                'second-example.com',
+                            ],
+                            'ufCrm44_1721812898903' => [
+                                'green_pixel.png',
+                                'iVBORw0KGgoAAAANSUhEUgAAAIAAAAAMCAYAAACqTLVoAAAALklEQVR42u3SAQEAAAQDsEsuOj3YMqwy6fBWCSCAAAIgAAIgAAIgAAIgAAJw3QLOrRH1U/gU4gAAAABJRU5ErkJggg==',
+                            ],
+                            'ufCrm44_1721812915476' => '300|RUB',
+                            'ufCrm44_1721812935209' => 'Y',
+                            'ufCrm44_1721812948498' => 9999.9,
+                        ],
+                    ]
+                );
+
+            $result = $response
+                ->getResponseData()
+                ->getResult();
+
+            echo 'Created item ID: ' . $result['item']['id'];
+        } catch (Throwable $e) {
+            echo $e->getMessage();
+        }
+        ```
+
+    - BX24.js
+
+        ```js
+        BX24.callMethod(
+            'crm.item.add',
+            {
+                entityTypeId: 1302,
+                fields: {
+                    ufCrm44_1721812760630: 'Строка для пользовательского поля типа Строка',
+                    ufCrm44_1721812814433: 81,
+                    ufCrm44_1721812853419: new Date().toISOString().slice(0, 10),
+                    ufCrm44_1721812885588: [
+                        'example.com',
+                        'second-example.com',
+                    ],
+                    ufCrm44_1721812898903: [
+                        'green_pixel.png',
+                        'iVBORw0KGgoAAAANSUhEUgAAAIAAAAAMCAYAAACqTLVoAAAALklEQVR42u3SAQEAAAQDsEsuOj3YMqwy6fBWCSCAAAIgAAIgAAIgAAIgAAJw3QLOrRH1U/gU4gAAAABJRU5ErkJggg==',
+                    ],
+                    ufCrm44_1721812915476: '300|RUB',
+                    ufCrm44_1721812935209: 'Y',
+                    ufCrm44_1721812948498: 9999.9,
+                },
+            },
+            (result) => {
+                if (result.error())
+                {
+                    console.error(result.error());
+
+                    return;
+                }
+
+                console.info(result.data());
+            },
+        );
+        ```
 
     - PHP CRest
 
@@ -2152,6 +2250,386 @@
 
     {% endlist %}
 
+3. Пример создания счета по сделке
+
+    Счет создается с `entityTypeId = 31`. Связь со сделкой задает поле `parentId2`, реквизиты продавца — поле `mycompanyId`.
+
+    {% list tabs %}
+
+    - cURL (Webhook)
+
+        ```bash
+        curl -X POST \
+        -H "Content-Type: application/json" \
+        -H "Accept: application/json" \
+        -d '{"entityTypeId":31,"fields":{"title":"Счет на поставку оборудования","parentId2":351,"mycompanyId":3,"isManualOpportunity":"Y","opportunity":15000,"currencyId":"RUB","begindate":"2026-12-03","closedate":"2026-12-17","comments":"Оплата в течение 14 дней"}}' \
+        https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/crm.item.add
+        ```
+
+    - cURL (OAuth)
+
+        ```bash
+        curl -X POST \
+        -H "Content-Type: application/json" \
+        -H "Accept: application/json" \
+        -d '{"entityTypeId":31,"fields":{"title":"Счет на поставку оборудования","parentId2":351,"mycompanyId":3,"isManualOpportunity":"Y","opportunity":15000,"currencyId":"RUB","begindate":"2026-12-03","closedate":"2026-12-17","comments":"Оплата в течение 14 дней"},"auth":"**put_access_token_here**"}' \
+        https://**put_your_bitrix24_address**/rest/crm.item.add
+        ```
+
+    - JS (TS)
+
+        ```ts
+        // This snippet is an ES module: top-level await requires type="module" or a bundler.
+        // $b24 is an already-initialized SDK instance (see the SDK "Get started" guide).
+        import { Text } from '@bitrix24/b24jssdk'
+        import type { B24Frame } from '@bitrix24/b24jssdk'
+
+        declare const $b24: B24Frame
+
+        type CrmItem = {
+          id: number
+          title: string
+          accountNumber: string
+        }
+
+        // Shape of the payload returned in result (match the "response handling" section of the page)
+        type ItemAddResult = {
+          item: CrmItem
+        }
+
+        try {
+          const response = await $b24.actions.v2.call.make<ItemAddResult>({
+            method: 'crm.item.add',
+            params: {
+              entityTypeId: 31,
+              fields: {
+                title: 'Счет на поставку оборудования',
+                parentId2: 351,
+                mycompanyId: 3,
+                isManualOpportunity: 'Y',
+                opportunity: 15000,
+                currencyId: 'RUB',
+                begindate: '2026-12-03',
+                closedate: '2026-12-17',
+                comments: 'Оплата в течение 14 дней',
+              },
+            },
+            requestId: Text.getUuidRfc4122()
+          })
+
+          // The payload is available only on a successful response
+          if (!response.isSuccess) {
+            console.error(response.getErrorMessages().join('; '))
+          } else {
+            const result = response.getData()!.result
+            console.info(`Created invoice #${result.item.id}, number ${result.item.accountNumber}`)
+          }
+        } catch (error) {
+          // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
+          console.error(error)
+        }
+        ```
+
+    - JS (UMD)
+
+        ```html
+        <!-- Load the SDK (UMD build); it is exposed as the global B24Js -->
+        <script src="https://unpkg.com/@bitrix24/b24jssdk@1/dist/umd/index.min.js"></script>
+        <script>
+          async function addInvoice() {
+            try {
+              // Initialize the SDK inside a Bitrix24 frame
+              const $b24 = await B24Js.initializeB24Frame()
+
+              const response = await $b24.actions.v2.call.make({
+                method: 'crm.item.add',
+                params: {
+                  entityTypeId: 31,
+                  fields: {
+                    title: 'Счет на поставку оборудования',
+                    parentId2: 351,
+                    mycompanyId: 3,
+                    isManualOpportunity: 'Y',
+                    opportunity: 15000,
+                    currencyId: 'RUB',
+                    begindate: '2026-12-03',
+                    closedate: '2026-12-17',
+                    comments: 'Оплата в течение 14 дней',
+                  },
+                },
+                requestId: B24Js.Text.getUuidRfc4122()
+              })
+
+              // The payload is available only on a successful response
+              if (!response.isSuccess) {
+                console.error(response.getErrorMessages().join('; '))
+                return
+              }
+
+              const result = response.getData().result
+              console.info(`Created invoice #${result.item.id}, number ${result.item.accountNumber}`)
+            } catch (error) {
+              // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
+              console.error(error)
+            }
+          }
+
+          document.addEventListener('DOMContentLoaded', addInvoice)
+        </script>
+        ```
+
+    - Python
+
+        ```python
+        from b24pysdk.errors import BitrixAPIError, BitrixSDKException
+
+        try:
+            bitrix_response = client.crm.item.add(
+                entity_type_id=31,
+                fields={
+                    "title": "Счет на поставку оборудования",
+                    "parentId2": 351,
+                    "mycompanyId": 3,
+                    "isManualOpportunity": "Y",
+                    "opportunity": 15000,
+                    "currencyId": "RUB",
+                    "begindate": "2026-12-03",
+                    "closedate": "2026-12-17",
+                    "comments": "Оплата в течение 14 дней",
+                },
+            ).response
+            result = bitrix_response.result
+            print(result)
+        except BitrixAPIError as error:
+            print(
+                "Ошибка Bitrix API",
+                f"error: {error.error}",
+                f"error_description: {error.error_description}",
+                sep="\n",
+            )
+        except BitrixSDKException as error:
+            print(f"Ошибка Bitrix SDK: {error.message}")
+        except Exception as error:
+            print(f"Непредвиденная ошибка: {error}")
+        ```
+
+    - PHP
+
+        ```php
+        try {
+            $response = $b24Service
+                ->core
+                ->call(
+                    'crm.item.add',
+                    [
+                        'entityTypeId' => 31,
+                        'fields'       => [
+                            'title'               => 'Счет на поставку оборудования',
+                            'parentId2'           => 351,
+                            'mycompanyId'         => 3,
+                            'isManualOpportunity' => 'Y',
+                            'opportunity'         => 15000,
+                            'currencyId'          => 'RUB',
+                            'begindate'           => '2026-12-03',
+                            'closedate'           => '2026-12-17',
+                            'comments'            => 'Оплата в течение 14 дней',
+                        ],
+                    ]
+                );
+
+            $result = $response
+                ->getResponseData()
+                ->getResult();
+
+            echo 'Created invoice ID: ' . $result['item']['id'];
+        } catch (Throwable $e) {
+            echo $e->getMessage();
+        }
+        ```
+
+    - BX24.js
+
+        ```js
+        BX24.callMethod(
+            'crm.item.add',
+            {
+                entityTypeId: 31,
+                fields: {
+                    title: 'Счет на поставку оборудования',
+                    parentId2: 351,
+                    mycompanyId: 3,
+                    isManualOpportunity: 'Y',
+                    opportunity: 15000,
+                    currencyId: 'RUB',
+                    begindate: '2026-12-03',
+                    closedate: '2026-12-17',
+                    comments: 'Оплата в течение 14 дней',
+                },
+            },
+            (result) => {
+                if (result.error())
+                {
+                    console.error(result.error());
+
+                    return;
+                }
+
+                console.info(result.data());
+            },
+        );
+        ```
+
+    - PHP CRest
+
+        ```php
+        require_once('crest.php');
+
+        $result = CRest::call(
+            'crm.item.add',
+            [
+                'entityTypeId' => 31,
+                'fields' => [
+                    'title' => 'Счет на поставку оборудования',
+                    'parentId2' => 351,
+                    'mycompanyId' => 3,
+                    'isManualOpportunity' => 'Y',
+                    'opportunity' => 15000,
+                    'currencyId' => 'RUB',
+                    'begindate' => '2026-12-03',
+                    'closedate' => '2026-12-17',
+                    'comments' => 'Оплата в течение 14 дней',
+                ],
+            ]
+        );
+
+        echo '<PRE>';
+        print_r($result);
+        echo '</PRE>';
+        ```
+
+    - Go
+
+        ```go
+        // client и ctx уже созданы — см. раздел «SDK для Go»
+        res, err := client.Core().Call(ctx, "crm.item.add", b24.Params{
+        	"entityTypeId": 31,
+        	"fields": b24.Params{
+        		"title":               "Счет на поставку оборудования",
+        		"parentId2":           351,
+        		"mycompanyId":         3,
+        		"isManualOpportunity": "Y",
+        		"opportunity":         15000,
+        		"currencyId":          "RUB",
+        		"begindate":           "2026-12-03",
+        		"closedate":           "2026-12-17",
+        		"comments":            "Оплата в течение 14 дней",
+        	},
+        })
+        if err != nil {
+        	return fmt.Errorf("crm.item.add: %w", err)
+        }
+
+        // Метод заворачивает ответ в объект с ключом "item".
+        raw, ok := b24.Unwrap(res.Result, "item")
+        if !ok {
+        	return fmt.Errorf("в ответе нет ключа item")
+        }
+
+        var item struct {
+        	ID            b24.ID `json:"id"`
+        	AccountNumber string `json:"accountNumber"`
+        	StageID       string `json:"stageId"`
+        	ParentID2     int    `json:"parentId2"`
+        }
+        if err := json.Unmarshal(raw, &item); err != nil {
+        	return fmt.Errorf("разбор ответа: %w", err)
+        }
+        fmt.Println(item.ID, item.AccountNumber, item.StageID)
+        ```
+
+    {% endlist %}
+
+    {% cut "Пример ответа при создании счета" %}
+
+    ```json
+    {
+        "result": {
+            "item": {
+                "id": 152,
+                "xmlId": "",
+                "title": "Счет на поставку оборудования",
+                "createdBy": 1,
+                "updatedBy": 1,
+                "movedBy": 1,
+                "createdTime": "2026-12-03T15:12:15+03:00",
+                "updatedTime": "2026-12-03T15:12:15+03:00",
+                "movedTime": "2026-12-03T15:12:15+03:00",
+                "categoryId": 5,
+                "opened": "N",
+                "stageId": "DT31_5:N",
+                "previousStageId": "",
+                "begindate": "2026-12-03T03:00:00+03:00",
+                "closedate": "2026-12-17T03:00:00+03:00",
+                "companyId": 0,
+                "contactId": 0,
+                "opportunity": 15000,
+                "isManualOpportunity": "Y",
+                "taxValue": 0,
+                "currencyId": "RUB",
+                "mycompanyId": 3,
+                "sourceId": "CALL",
+                "sourceDescription": "",
+                "webformId": 0,
+                "assignedById": 1,
+                "comments": "Оплата в течение 14 дней",
+                "accountNumber": "125",
+                "locationId": "",
+                "isRecurring": "N",
+                "hasPhone": "N",
+                "hasEmail": "N",
+                "hasImol": "N",
+                "lastName": null,
+                "name": null,
+                "secondName": null,
+                "honorific": null,
+                "birthdate": null,
+                "birthdaySort": 1024,
+                "lastActivityBy": 1,
+                "lastActivityTime": "2026-12-03T15:12:15+03:00",
+                "lastCommunicationTime": null,
+                "lastCommunicationCallTime": null,
+                "lastCommunicationEmailTime": null,
+                "lastCommunicationImolTime": null,
+                "lastCommunicationWebformTime": null,
+                "parentId2": 351,
+                "parentId7": null,
+                "utmSource": null,
+                "utmMedium": null,
+                "utmCampaign": null,
+                "utmContent": null,
+                "utmTerm": null,
+                "observers": [],
+                "contactIds": [],
+                "entityTypeId": 31
+            }
+        },
+        "time": {
+            "start": 1796299935,
+            "finish": 1796299938.888545,
+            "duration": 3.888545036315918,
+            "processing": 3,
+            "date_start": "2026-12-03T15:12:15+03:00",
+            "date_finish": "2026-12-03T15:12:18+03:00",
+            "operating_reset_at": 1796300460,
+            "operating": 4.088863134384155
+        }
+    }
+    ```
+
+    Пользовательские поля `ufCrm...` из примера убраны. Номер счета приходит в поле `accountNumber`. Если `stageId` не передан, счет получает первую стадию воронки счетов по умолчанию.
+
+    {% endcut %}
+
 ## Обработка ответа
 
 HTTP-статус: **200**
@@ -2179,7 +2657,7 @@ HTTP-статус: **200**
             "companyId": 5,
             "contactId": 4,
             "quoteId": 7,
-            "title": "Новая сделка (специально для примера rest методов)",
+            "title": "Поставка оборудования для склада",
             "productId": null,
             "categoryId": 9,
             "stageId": "C9:UC_KN8KFI",
@@ -2190,15 +2668,15 @@ HTTP-статус: **200**
             "isRepeatedApproach": "Y",
             "closed": "N",
             "typeId": "SERVICE",
-            "opportunity": 999.99,
+            "opportunity": 150000,
             "isManualOpportunity": "Y",
             "taxValue": 0,
             "currencyId": "RUB",
             "probability": 50,
-            "comments": "\nПример комментария внутри сделки\n\n[B]Жирный текст[/B]\n[I]Курсив[/I]\n[U]Подчеркнутый[/U]\n[S]Зачеркнутый[/S]\n[B][I][U][S]Микс[/S][/U][/I][/B]\n\n[LIST]\n[*]Элемент списка #1\n[*]Элемент списка #2\n[*]Элемент списка #3\n[/LIST]\n\n[LIST=1]\n[*]Нумерованный элемент списка #1\n[*]Нумерованный элемент списка #2\n[*]Нумерованный элемент списка #3\n[/LIST]\n",
-            "begindate": "2024-06-18T02:00:00+02:00",
+            "comments": "Клиент просит доставку до 20 декабря",
+            "begindate": "2026-12-01T03:00:00+03:00",
             "begindateShort": null,
-            "closedate": "2024-07-30T02:00:00+02:00",
+            "closedate": "2026-12-25T03:00:00+03:00",
             "closedateShort": null,
             "eventDate": null,
             "eventDateShort": null,
@@ -2207,10 +2685,10 @@ HTTP-статус: **200**
             "locationId": null,
             "webformId": null,
             "sourceId": "WEB",
-            "sourceDescription": "Тут должно быть дополнительное описание об источнике",
+            "sourceDescription": "Заявка с сайта",
             "originatorId": null,
             "originId": null,
-            "additionalInfo": "Тут должна быть дополнительная информация",
+            "additionalInfo": "Оплата после поставки",
             "searchContent": null,
             "orderStage": null,
             "movedBy": 1,
@@ -2291,7 +2769,9 @@ HTTP-статус: **400**, **403**
 #|
 || **Статус** | **Код**                           | **Описание**                                                       | **Значение**                                                                                    ||
 || `403`      | `allowed_only_intranet_user`      | Действие разрешено только интранет-пользователям                   | Пользователь не является интранет-пользователем                                                 ||
-|| `400`      | `NOT_FOUND`                       | Смарт-процесс не найден                                            | Возникает, при передаче невалидного `entityTypeId`                                              ||
+|| `400`      | `ENTITY_TYPE_NOT_SUPPORTED` | Сущность CRM Счёт (старая версия) не поддерживается | Передан `entityTypeId` типа, с которым методы `crm.item.*` не работают. Название типа в тексте ошибки зависит от `entityTypeId`, для несуществующего типа оно пустое ||
+|| `400`      | `NOT_FOUND`                       | Смарт-процесс не найден                                            | Смарт-процесса с переданным `entityTypeId` нет                                              ||
+|| `400`      | `100` | Could not find value for parameter {fields} | Не передан обязательный параметр `entityTypeId` или `fields`. Имя параметра указано в фигурных скобках ||
 || `400`      | `ACCESS_DENIED`                   | Доступ запрещен                                                    | У пользователя нет прав на добавление элементов типа `entityTypeId`                             ||
 || `400`      | `CRM_FIELD_ERROR_VALUE_NOT_VALID` | Неверное значение поля "`field`"                                   | Передано неправильное значения поля `field`                                                     ||
 || `400`      | `100`                             | Expected iterable value for multiple field, but got `type` instead | В одно из множественных полей было передано значения типа `type`, хотя ожидался итерируемый тип ||

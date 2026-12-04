@@ -13,7 +13,7 @@
 >
 > Кто может выполнять метод: любой пользователь
 
-Метод `booking.v1.waitlist.list` возвращает список записей из листа ожидания по фильтру.
+Метод `booking.v1.waitlist.list` возвращает список записей из листа ожидания.
 
 ## Параметры метода
 
@@ -23,18 +23,29 @@
 || **Название**
 `тип` | **Описание** ||
 || **filter**
-[`object`](../../data-types.md) | Объект для фильтрации записей листа ожидания. 
-Передавайте внутри фильтра объект `createdWithin` для фильтрации по дате создания, [(подробное описание)](#createdWithin)  ||
+[`object`](../../data-types.md) | Фильтр записей. Поддерживает один ключ `createdWithin` — период создания записи [(подробное описание)](#createdWithin). Другие ключи метод пропускает без ошибки ||
+|| **start**
+[`integer`](../../data-types.md) | Смещение для постраничной навигации. Метод возвращает до 50 записей за вызов, следующую страницу запрашивайте с `start` = 50, 100 и так далее. По умолчанию `0` ||
 |#
 
 ### Параметр createdWithin {#createdWithin}
 
 #|
+|| **Название**
+`тип` | **Описание** ||
 || **from***
-[`string`](../../data-types.md) | Дата начала периода фильтрации в формате `dd.mm.yyyy`, включительно ||
+[`date`](../../data-types.md) | Начало периода, включительно ||
 || **to***
-[`string`](../../data-types.md) | Дата окончания периода фильтрации в формате `dd.mm.yyyy`, не включительно ||
+[`date`](../../data-types.md) | Конец периода, не включительно ||
 |#
+
+{% note warning "" %}
+
+Сейчас фильтр `createdWithin` не работает: при любых значениях `from` и `to` метод возвращает ошибку `422` `Invalid date`. Получайте записи без фильтра.
+
+{% endnote %}
+
+Параметры `select` и `order` метод не принимает: в ответе всегда поля `id` и `note`, порядок записей задать нельзя. Удаленные записи в список не попадают.
 
 ## Примеры кода
 
@@ -48,7 +59,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"filter":{"createdWithin":{"from":"01.04.2025","to":"16.04.2025"}}}' \
+    -d '{"start":0}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/booking.v1.waitlist.list
     ```
 
@@ -58,7 +69,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"filter":{"createdWithin":{"from":"01.04.2025","to":"16.04.2025"}},"auth":"**put_access_token_here**"}' \
+    -d '{"start":0,"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/booking.v1.waitlist.list
     ```
 
@@ -89,12 +100,6 @@
       const response = await $b24.actions.v2.call.make<WaitListResult>({
         method: 'booking.v1.waitlist.list',
         params: {
-          filter: {
-            createdWithin: {
-              from: '01.04.2025',
-              to: '16.04.2025',
-            },
-          },
           start: 0,
         },
         requestId: Text.getUuidRfc4122()
@@ -132,12 +137,6 @@
           const response = await $b24.actions.v2.call.make({
             method: 'booking.v1.waitlist.list',
             params: {
-              filter: {
-                createdWithin: {
-                  from: '01.04.2025',
-                  to: '16.04.2025',
-                },
-              },
               start: 0,
             },
             requestId: B24Js.Text.getUuidRfc4122()
@@ -168,12 +167,7 @@
 
     try:
         bitrix_response = client.booking.v1.waitlist.list(
-            filter={
-                "createdWithin": {
-                    "from": "01.04.2025",
-                    "to": "16.04.2025",
-                },
-            },
+            start=0,
         ).response
         result = bitrix_response.result
         print(result)
@@ -200,12 +194,7 @@
             ->call(
                 'booking.v1.waitlist.list',
                 [
-                    'filter' => [
-                        'createdWithin' => [
-                            'from' => '01.04.2025',
-                            'to'   => '16.04.2025', //не включительно, будут отобраны записи с самой поздней датой 15.04.2025
-                        ],
-                    ],
+                    'start' => 0,
                 ]
             );
     
@@ -225,12 +214,7 @@
     BX24.callMethod(
         "booking.v1.waitlist.list",
         {
-            filter: {
-                createdWithin: {
-                    from: "01.04.2025", 
-                    to: "16.04.2025", //не включительно, будут отобраны записи с самой поздней датой 15.04.2025
-                }
-            }
+            start: 0
         },
         result => {
             if (result.error())
@@ -249,12 +233,7 @@
     $result = CRest::call(
         'booking.v1.waitlist.list',
         [
-            'filter' => [
-                'createdWithin' => [
-                    'from' => '01.04.2025',
-                    'to' => '16.04.2025' //не включительно, будут отобраны записи с самой поздней датой 15.04.2025
-                ]
-            ]
+            'start' => 0
         ]
     );
 
@@ -268,12 +247,7 @@
     ```go
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "booking.v1.waitlist.list", b24.Params{
-    	"filter": b24.Params{
-    		"createdWithin": b24.Params{
-    			"from": "01.04.2025",
-    			"to":   "16.04.2025",
-    		},
-    	},
+    	"start": 0,
     }, b24.WithIdempotent())
     if err != nil {
     	return fmt.Errorf("booking.v1.waitlist.list: %w", err)
@@ -309,22 +283,24 @@ HTTP-статус: **200**
         "waitList": [
             {
                 "id": 15,
-                "note": "заметка"
+                "note": "Клиент просит записать на субботу, если освободится время"
             },
             {
                 "id": 16,
-                "note": "заметка"
+                "note": null
             }
         ]
     },
+    "total": 0,
     "time": {
-     "start": 1724068028.331234,
-     "finish": 1724068028.726591,
-     "duration": 0.3953571319580078,
-     "processing": 0.13033390045166016,
-     "date_start": "2025-01-21T13:47:08+02:00",
-     "date_finish": "2025-01-21T13:47:08+02:00",
-     "operating": 0
+        "start": 1796296351.214587,
+        "finish": 1796296351.392041,
+        "duration": 0.17745399475097656,
+        "processing": 0.06113290786743164,
+        "date_start": "2026-12-03T14:12:31+03:00",
+        "date_finish": "2026-12-03T14:12:31+03:00",
+        "operating_reset_at": 1796296951,
+        "operating": 0
     }
 }
 ```
@@ -335,18 +311,22 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`object`](../../data-types.md) | Корневой элемент ответа. Содержит массив записей в листе ожидания. Структура описана [ниже](#waitList) ||
+[`object`](../../data-types.md) | Корневой элемент ответа. Содержит массив `waitList` — записи в листе ожидания [(подробное описание)](#waitList). Если записей нет, массив пустой ||
+|| **total**
+[`integer`](../../data-types.md) | Служебное поле, всегда `0`. Чтобы узнать, есть ли следующая страница, проверьте количество записей: если их 50, запросите следующую страницу с `start` ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
-#### Запись в листе ожидания {#waitList} 
+#### Элемент waitList {#waitList}
 
 #|
+|| **Название**
+`тип` | **Описание** ||
 || **id**
 [`integer`](../../data-types.md) | Идентификатор записи в листе ожидания ||
 || **note**
-[`string`](../../data-types.md) | Заметка, связанная с записью в листе ожидания. Может быть `null` ||
+[`string`](../../data-types.md) | Заметка к записи. Если заметка не заполнена, возвращается `null` ||
 |#
 
 
@@ -356,7 +336,7 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error": 422,
+    "error": "422",
     "error_description": "Invalid date"
 }
 ```
@@ -366,17 +346,20 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `0` | `Required fields: ` | Не передан обязательный параметр внутри `createdWithin` ||
-|| `422` | `Invalid date` | Некорректная дата ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `422` | Invalid date | В `createdWithin` переданы даты. Сейчас ошибка приходит при любых значениях ||
+|| `400` | `0` | Required fields: to | В `createdWithin` не передан `from` или `to`, в тексте перечислены пропущенные поля ||
+|| `400` | `0` | Required fields: createdWithin | В `createdWithin` передан не объект ||
+|| `400` | `0` | Booking tool is disabled. Please contact your administrator. | Инструмент «Онлайн-запись» отключен администратором ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 
-- [{#T}](./booking-v1-waitlist-createfrombooking.md)
+- [{#T}](./booking-v1-waitlist-add.md)
 - [{#T}](./booking-v1-waitlist-update.md)
 - [{#T}](./booking-v1-waitlist-get.md)
-- [{#T}](./booking-v1-waitlist-add.md)
 - [{#T}](./booking-v1-waitlist-delete.md)
+- [{#T}](./booking-v1-waitlist-createfrombooking.md)
+- [{#T}](./client/booking-v1-waitlist-client-list.md)

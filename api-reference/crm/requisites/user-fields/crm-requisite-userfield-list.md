@@ -13,7 +13,7 @@
 >
 > Кто может выполнять метод: пользователь с правом на чтение реквизитов
 
-Метод возвращает список пользовательских полей реквизита по фильтру.
+Метод `crm.requisite.userfield.list` возвращает список пользовательских полей реквизита по фильтру.
 
 ## Параметры метода
 
@@ -23,110 +23,48 @@
 || **Название**
 `тип` | **Описание** ||
 || **order**
-[`object`](../../../data-types.md) | Объект для сортировки выбранных пользовательских полей в формате `{"field_1": "order_1", ... "field_N": "order_N"}`.
+[`object`](../../../data-types.md) | Сортировка в формате `{"поле": "направление"}`, например `{"SORT": "ASC"}`.
 
-Возможные значения для `field`:
-- ID
-- ENTITY_ID
-- FIELD_NAME
-- USER_TYPE_ID
-- XML_ID
-- SORT
+Поля для сортировки:
+- `ID` — идентификатор
+- `ENTITY_ID` — объект поля
+- `FIELD_NAME` — символьный код
+- `USER_TYPE_ID` — тип данных
+- `XML_ID` — внешний код
+- `SORT` — порядок сортировки
 
-Возможные значения для `order`:
-- asc — в порядке возрастания
-- desc — в порядке убывания
-||
+Направление:
+- `ASC` — по возрастанию
+- `DESC` — по убыванию
+
+Любое другое значение направления метод обрабатывает как `DESC`, неизвестное поле сортировки не учитывает. Без `order` поля сортируются по возрастанию `SORT`, затем `ID` ||
 || **filter**
-[`object`](../../../data-types.md) | Объект для фильтрации выбранных реквизитов в формате `{"field_1": "value_1", ... "field_N": "value_N"}`. В фильтре этого метода поддерживается только обычное сравнение значений.
+[`object`](../../../data-types.md) | Фильтр в формате `{"поле": "значение"}`, например `{"USER_TYPE_ID": "string"}`. Условия объединяются по И, каждое проверяет точное совпадение.
 
-Возможные значения для `field`:
-- ID
-- ENTITY_ID
-- FIELD_NAME
-- USER_TYPE_ID
-- XML_ID
-- SORT
-- MULTIPLE
-- MANDATORY
-- SHOW_FILTER
-- SHOW_IN_LIST
-- EDIT_IN_LIST
-- IS_SEARCHABLE
-- LANG
+Поля для фильтрации:
+- `ID` — идентификатор
+- `FIELD_NAME` — символьный код с префиксом `UF_CRM_`
+- `USER_TYPE_ID` — тип данных
+- `XML_ID` — внешний код
+- `SORT` — порядок сортировки
+- `MULTIPLE` — `Y` или `N`
+- `MANDATORY` — `Y` или `N`
+- `SHOW_FILTER` — `N`, `I`, `E` или `S`
+- `SHOW_IN_LIST` — `Y` или `N`
+- `EDIT_IN_LIST` — `Y` или `N`
+- `IS_SEARCHABLE` — `Y` или `N`
+- `LANG` — код языка, например `ru`. Только с этим ключом метод возвращает подписи `EDIT_FORM_LABEL`, `LIST_COLUMN_LABEL`, `LIST_FILTER_LABEL`, `ERROR_MESSAGE` и `HELP_MESSAGE` — строками на указанном языке
 
-Дополнительные префиксы в ключах, уточняющие поведение фильтра, не предусмотрены. Всегда используется операция `равно`.
-
-Возможные значения для `value` соответствуют [описанию полей](#fields-description) 
-||
+Значение `ENTITY_ID` метод всегда подставляет сам — `CRM_REQUISITE`. Неизвестные ключи не учитываются ||
 |#
 
-### Описание полей пользовательского поля реквизита {#fields-description}
+{% note warning "" %}
 
-#|
-|| **Название**
-`тип` | **Описание** ||
-|| **ID**
-[`integer`](../../../data-types.md) | Идентификатор пользовательского поля ||
-|| **ENTITY_ID**
-[`string`](../../../data-types.md) | Идентификатор сущности, к которой относится пользовательское поле. Для реквизитов это всегда `CRM_REQUISITE` ||
-|| **FIELD_NAME^*^**
-[`string`](../../../data-types.md) | Символьный код. Для реквизитов всегда начинается с префикса `UF_CRM_` ||
-|| **USER_TYPE_ID^*^**
-[`string`](../../../data-types.md) | Тип данных ([`string`](../../universal/user-defined-fields/crm-userfield-types.md), [`boolean`](../../universal/user-defined-fields/crm-userfield-types.md), [`double`](../../universal/user-defined-fields/crm-userfield-types.md) или [`datetime`](../../universal/user-defined-fields/crm-userfield-types.md)) ||
-|| **XML_ID**
-[`string`](../../../data-types.md) | Внешний ключ. Используется для операций обмена. Идентификатор объекта внешней информационной базы. 
+Фильтр не поддерживает префиксы операций и маски. Ключ с префиксом, например `>SORT` или `%FIELD_NAME`, метод не учитывает и возвращает поля без этого условия. Значение с `%` ищется как обычная строка.
 
-Назначение поля может меняться конечным разработчиком ||
-|| **SORT**
-[`integer`](../../../data-types.md) | Сортировка ||
-|| **MULTIPLE**
-[`char`](../../../data-types.md) | Признак множественности. Возможные значения:
-- `Y` — да
-- `N` — нет 
-||
-|| **MANDATORY**
-[`char`](../../../data-types.md) | Признак обязательности. Возможные значения:
-- `Y` — да
-- `N` — нет 
-||
-|| **SHOW_FILTER**
-[`char`](../../../data-types.md) | Показывать ли в фильтре списка. Возможные значения:
-- `N` — не показывать
-- `I` — точное совпадение
-- `E` — маска
-- `S` — подстрока 
-||
-|| **SHOW_IN_LIST**
-[`char`](../../../data-types.md) | Показывать ли в списке. Возможные значения:
-- `Y` — да
-- `N` — нет 
-||
-|| **EDIT_IN_LIST**
-[`char`](../../../data-types.md) | Разрешать ли редактирование пользователем. Возможные значения:
-- `Y` — да
-- `N` — нет 
-||
-|| **IS_SEARCHABLE**
-[`char`](../../../data-types.md) | Участвуют ли значения поля в поиске. Возможные значения:
-- `Y` — да
-- `N` — нет 
-||
-|| **EDIT_FORM_LABEL**
-[`string`](../../../data-types.md) | Подпись в форме редактирования ||
-|| **LIST_COLUMN_LABEL**
-[`string`](../../../data-types.md) | Заголовок в списке ||
-|| **LIST_FILTER_LABEL**
-[`string`](../../../data-types.md) | Подпись фильтра в списке ||
-|| **ERROR_MESSAGE**
-[`string`](../../../data-types.md) | Сообщение об ошибке ||
-|| **HELP_MESSAGE**
-[`string`](../../../data-types.md) | Помощь ||
-|| **LIST**
-[`uf_enum_element`](../../../data-types.md#uf_enum_element) | Элементы списка. Для получения подробной информации смотрите раздел [{#T}](../../universal/user-defined-fields/crm-userfield-enumeration-fields.md) ||
-|| **SETTINGS**
-[`object`](../../../data-types.md) | Дополнительные настройки (зависят от типа). Для получения подробной информации смотрите раздел [{#T}](../../universal/user-defined-fields/crm-userfield-settings-fields.md) ||
-|#
+{% endnote %}
+
+Метод возвращает все подходящие поля одним ответом, постраничной навигации и параметра `start` нет.
 
 ## Примеры кода
 
@@ -187,17 +125,12 @@
     }
 
     try {
-      // crm.requisite.userfield.list returns a single page (max 50 records). For the whole result set
-      // use a list helper: $b24.actions.v2.callList.make() returns every record as one
-      // array, $b24.actions.v2.fetchList.make() yields them in chunks (async generator).
-      // NOTE: the list helpers do not accept `order` (it is excluded from their params, so
-      // passing it is a TS error) — keep this call.make + `start` variant when sort matters.
+      // crm.requisite.userfield.list returns all matching fields in one response, without pagination
       const response = await $b24.actions.v2.call.make<UserFieldItem[]>({
         method: 'crm.requisite.userfield.list',
         params: {
           order: { SORT: 'ASC' },
           filter: { MANDATORY: 'N', LANG: 'ru' },
-          start: 0,
         },
         requestId: Text.getUuidRfc4122()
       })
@@ -226,17 +159,12 @@
           // Initialize the SDK inside a Bitrix24 frame
           const $b24 = await B24Js.initializeB24Frame()
 
-          // crm.requisite.userfield.list returns a single page (max 50 records). For the whole result set
-          // use a list helper: $b24.actions.v2.callList.make() returns every record as one
-          // array, $b24.actions.v2.fetchList.make() yields them in chunks (async generator).
-          // NOTE: the list helpers do not accept `order` (it is excluded from their params, so
-          // passing it is a TS error) — keep this call.make + `start` variant when sort matters.
+          // crm.requisite.userfield.list returns all matching fields in one response, without pagination
           const response = await $b24.actions.v2.call.make({
             method: 'crm.requisite.userfield.list',
             params: {
               order: { SORT: 'ASC' },
               filter: { MANDATORY: 'N', LANG: 'ru' },
-              start: 0,
             },
             requestId: B24Js.Text.getUuidRfc4122()
           })
@@ -261,8 +189,6 @@
 
 - Python
 
-    Пример
-
     ```python
     from b24pysdk.errors import BitrixAPIError, BitrixSDKException
 
@@ -278,68 +204,6 @@
         ).response
         result = bitrix_response.result
         print(result)
-    except BitrixAPIError as error:
-        print(
-            "Ошибка Bitrix API",
-            f"error: {error.error}",
-            f"error_description: {error.error_description}",
-            sep="\n",
-        )
-    except BitrixSDKException as error:
-        print(f"Ошибка Bitrix SDK: {error.message}")
-    except Exception as error:
-        print(f"Непредвиденная ошибка: {error}")
-    ```
-
-    Пример `as_list`
-
-    ```python
-    from b24pysdk.errors import BitrixAPIError, BitrixSDKException
-
-    try:
-        bitrix_response = client.crm.requisite.userfield.list(
-            order={
-                "SORT": "ASC",
-            },
-            filter={
-                "MANDATORY": "N",
-                "LANG": "ru",
-            },
-        ).as_list().response
-        result = bitrix_response.result
-        for item in result:
-            print(item)
-    except BitrixAPIError as error:
-        print(
-            "Ошибка Bitrix API",
-            f"error: {error.error}",
-            f"error_description: {error.error_description}",
-            sep="\n",
-        )
-    except BitrixSDKException as error:
-        print(f"Ошибка Bitrix SDK: {error.message}")
-    except Exception as error:
-        print(f"Непредвиденная ошибка: {error}")
-    ```
-
-    Пример `as_list_fast`
-
-    ```python
-    from b24pysdk.errors import BitrixAPIError, BitrixSDKException
-
-    try:
-        bitrix_response = client.crm.requisite.userfield.list(
-            order={
-                "SORT": "ASC",
-            },
-            filter={
-                "MANDATORY": "N",
-                "LANG": "ru",
-            },
-        ).as_list_fast(descending=True).response
-        result = bitrix_response.result
-        for item in result:
-            print(item)
     except BitrixAPIError as error:
         print(
             "Ошибка Bitrix API",
@@ -473,7 +337,7 @@ HTTP-статус: **200**
         {
         "ID": "232",
         "ENTITY_ID": "CRM_REQUISITE",
-        "FIELD_NAME": "UF_CRM_NEWTECH_V1_BOOLEAN",
+        "FIELD_NAME": "UF_CRM_VAT_PAYER",
         "USER_TYPE_ID": "boolean",
         "XML_ID": null,
         "SORT": "100",
@@ -490,18 +354,18 @@ HTTP-статус: **200**
             "",
             ""
             ],
-            "LABEL_CHECKBOX": "UF - Да/Нет"
+            "LABEL_CHECKBOX": "Плательщик НДС"
         },
-        "EDIT_FORM_LABEL": "UF - Да/Нет",
-        "LIST_COLUMN_LABEL": "UF - Да/Нет",
-        "LIST_FILTER_LABEL": "UF - Да/Нет",
+        "EDIT_FORM_LABEL": "Плательщик НДС",
+        "LIST_COLUMN_LABEL": "Плательщик НДС",
+        "LIST_FILTER_LABEL": "Плательщик НДС",
         "ERROR_MESSAGE": null,
         "HELP_MESSAGE": null
         },
         {
         "ID": "233",
         "ENTITY_ID": "CRM_REQUISITE",
-        "FIELD_NAME": "UF_CRM_NEWTECH_V1_DATETIME",
+        "FIELD_NAME": "UF_CRM_CONTRACT_DATE",
         "USER_TYPE_ID": "datetime",
         "XML_ID": null,
         "SORT": "100",
@@ -519,16 +383,16 @@ HTTP-статус: **200**
             "USE_SECOND": "Y",
             "USE_TIMEZONE": "N"
         },
-        "EDIT_FORM_LABEL": "UF - Дата",
-        "LIST_COLUMN_LABEL": "UF - Дата",
-        "LIST_FILTER_LABEL": "UF - Дата",
+        "EDIT_FORM_LABEL": "Дата договора",
+        "LIST_COLUMN_LABEL": "Дата договора",
+        "LIST_FILTER_LABEL": "Дата договора",
         "ERROR_MESSAGE": null,
         "HELP_MESSAGE": null
         },
         {
         "ID": "234",
         "ENTITY_ID": "CRM_REQUISITE",
-        "FIELD_NAME": "UF_CRM_NEWTECH_V1_DOUBLE",
+        "FIELD_NAME": "UF_CRM_CREDIT_LIMIT",
         "USER_TYPE_ID": "double",
         "XML_ID": null,
         "SORT": "100",
@@ -545,16 +409,16 @@ HTTP-статус: **200**
             "MAX_VALUE": 0,
             "DEFAULT_VALUE": null
         },
-        "EDIT_FORM_LABEL": "ПП - Число",
-        "LIST_COLUMN_LABEL": "ПП - Число",
-        "LIST_FILTER_LABEL": "ПП - Число",
+        "EDIT_FORM_LABEL": "Кредитный лимит",
+        "LIST_COLUMN_LABEL": "Кредитный лимит",
+        "LIST_FILTER_LABEL": "Кредитный лимит",
         "ERROR_MESSAGE": null,
         "HELP_MESSAGE": null
         },
         {
         "ID": "235",
         "ENTITY_ID": "CRM_REQUISITE",
-        "FIELD_NAME": "UF_CRM_NEWTECH_V1_STRING",
+        "FIELD_NAME": "UF_CRM_CONTRACT_NUMBER",
         "USER_TYPE_ID": "string",
         "XML_ID": null,
         "SORT": "100",
@@ -572,11 +436,11 @@ HTTP-статус: **200**
             "MAX_LENGTH": 0,
             "DEFAULT_VALUE": ""
         },
-        "EDIT_FORM_LABEL": "ПП - Строка",
-        "LIST_COLUMN_LABEL": "ПП - Строка",
-        "LIST_FILTER_LABEL": "ПП - Строка",
-        "ERROR_MESSAGE": "UF_CRM_NEWTECH_V1_STRING",
-        "HELP_MESSAGE": "UF_CRM_NEWTECH_V1_STRING"
+        "EDIT_FORM_LABEL": "Номер договора",
+        "LIST_COLUMN_LABEL": "Номер договора",
+        "LIST_FILTER_LABEL": "Номер договора",
+        "ERROR_MESSAGE": "UF_CRM_CONTRACT_NUMBER",
+        "HELP_MESSAGE": "UF_CRM_CONTRACT_NUMBER"
         }
     ],
     "total": 4,
@@ -598,21 +462,96 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`array`](../../../data-types.md)| Массив объектов с информацией из выбранных пользовательских полей. Каждый элемент содержит выбранные [поля, описывающие пользовательское поле реквизита](#fields-description) ||
+[`array`](../../../data-types.md) | Массив пользовательских полей реквизита [(подробное описание)](#result). Если подходящих полей нет — пустой массив ||
 || **total**
-[`integer`](../../../data-types.md) | Общее количество найденных записей ||
+[`integer`](../../../data-types.md) | Количество найденных полей ||
 || **time**
 [`time`](../../../data-types.md) | Информация о времени выполнения запроса ||
 |#
 
+#### Элемент массива result {#result}
+
+Числовые значения `ID` и `SORT` метод возвращает строками.
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **ID**
+[`integer`](../../../data-types.md) | Идентификатор пользовательского поля ||
+|| **ENTITY_ID**
+[`string`](../../../data-types.md) | Идентификатор объекта, к которому относится пользовательское поле. Для реквизитов всегда `CRM_REQUISITE` ||
+|| **FIELD_NAME**
+[`string`](../../../data-types.md) | Символьный код поля с префиксом `UF_CRM_`. Под этим ключом значение поля передается и возвращается в методах реквизитов [crm.requisite.*](../universal/index.md) ||
+|| **USER_TYPE_ID**
+[`string`](../../../data-types.md) | Тип данных, например `string`, `boolean`, `double`, `datetime`. Список типов — в описании [типов пользовательских полей](../../universal/user-defined-fields/crm-userfield-types.md) ||
+|| **XML_ID**
+[`string`](../../../data-types.md) | Внешний код поля. Если не задан — `null` ||
+|| **SORT**
+[`integer`](../../../data-types.md) | Порядок сортировки поля ||
+|| **MULTIPLE**
+[`char`](../../../data-types.md) | Признак множественного поля. Возможные значения:
+- `Y` — поле хранит несколько значений
+- `N` — поле хранит одно значение
+||
+|| **MANDATORY**
+[`char`](../../../data-types.md) | Признак обязательного поля. Возможные значения:
+- `Y` — обязательное
+- `N` — необязательное
+||
+|| **SHOW_FILTER**
+[`char`](../../../data-types.md) | Режим поля в фильтре списка. Возможные значения:
+- `N` — не показывать
+- `I` — точное совпадение
+- `E` — поиск по маске
+- `S` — поиск по подстроке
+||
+|| **SHOW_IN_LIST**
+[`char`](../../../data-types.md) | Показывать ли поле в списке. Возможные значения:
+- `Y` — показывать
+- `N` — не показывать
+||
+|| **EDIT_IN_LIST**
+[`char`](../../../data-types.md) | Разрешать ли пользователю редактировать значение. Возможные значения:
+- `Y` — разрешать
+- `N` — не разрешать
+||
+|| **IS_SEARCHABLE**
+[`char`](../../../data-types.md) | Участвуют ли значения поля в поиске. Возможные значения:
+- `Y` — участвуют
+- `N` — не участвуют
+||
+|| **EDIT_FORM_LABEL**
+[`string`](../../../data-types.md) | Подпись в форме редактирования на языке из `filter.LANG`. Если подпись на этом языке не задана — `null`.
+
+Ключ возвращается, только если в фильтре передан `LANG`. Подписи на всех языках возвращает метод [crm.requisite.userfield.get](./crm-requisite-userfield-get.md) ||
+|| **LIST_COLUMN_LABEL**
+[`string`](../../../data-types.md) | Заголовок колонки в списке. Возвращается как `EDIT_FORM_LABEL` ||
+|| **LIST_FILTER_LABEL**
+[`string`](../../../data-types.md) | Подпись поля в фильтре. Возвращается как `EDIT_FORM_LABEL` ||
+|| **ERROR_MESSAGE**
+[`string`](../../../data-types.md) | Сообщение об ошибке при заполнении. Возвращается как `EDIT_FORM_LABEL` ||
+|| **HELP_MESSAGE**
+[`string`](../../../data-types.md) | Подсказка к полю. Возвращается как `EDIT_FORM_LABEL` ||
+|| **LIST**
+[`uf_enum_element[]`](../../../data-types.md#uf_enum_element) | Варианты значений. Возвращается только для поля типа `enumeration`. Каждый элемент содержит ключи:
+- `ID` — идентификатор варианта
+- `SORT` — порядок сортировки
+- `VALUE` — текст варианта
+- `DEF` — вариант по умолчанию: `Y` или `N`
+- `XML_ID` — внешний код варианта
+||
+|| **SETTINGS**
+[`object`](../../../data-types.md) | Настройки поля, набор ключей зависит от типа. Ключи описаны в [параметре SETTINGS метода crm.requisite.userfield.add](./crm-requisite-userfield-add.md#settings) и в методе [crm.userfield.settings.fields](../../universal/user-defined-fields/crm-userfield-settings-fields.md) ||
+|#
+
 ## Обработка ошибок
 
-HTTP-статус: **40x**, **50x**
+HTTP-статус: **400**
 
 ```json
 {
     "error": "",
-    "error_description": "Access denied."
+    "error_description": "Parameter 'filter' must be array."
 }
 ```
 
@@ -620,9 +559,11 @@ HTTP-статус: **40x**, **50x**
 
 ### Возможные коды ошибок
 
-#|  
-|| **Текст ошибки** | **Описание** ||
-|| `Access denied` | Недостаточно прав доступа для получения списка пользовательских полей реквизита ||
+#|
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | Пустое значение | `Parameter 'order' must be array.` | Параметр `order` передан не объектом ||
+|| `400` | Пустое значение | `Parameter 'filter' must be array.` | Параметр `filter` передан не объектом ||
+|| `400` | Пустое значение | `Access denied.` | У пользователя нет права на чтение реквизитов ||
 |#
 
 {% include [системные ошибки](../../../../_includes/system-errors.md) %}

@@ -13,72 +13,123 @@
 >
 > Кто может выполнять метод: любой пользователь
 
-Метод `booking.v1.booking.list` возвращает список бронирований по фильтру. За один вызов приходит одна страница — до 50 бронирований.
+Метод `booking.v1.booking.list` возвращает список бронирований с фильтром и сортировкой.
 
 ## Параметры метода
 
+{% include [Сноска об обязательных параметрах](../../../_includes/required.md) %}
+
 #|
+|| **Название**
+`тип` | **Описание** ||
 || **filter**
-[`object`](../../data-types.md) | Объект для фильтрации списка бронирований, описание доступных полей [ниже](#filter) ||
+[`object`](../../data-types.md) | Фильтр бронирований. Поддерживает ключи `resourceId`, `within`, `createdWithin` и `client` [(подробное описание)](#filter).
+
+Условия из разных ключей объединяются по логике И. Неизвестные ключи метод пропускает без ошибки ||
 || **order**
-[`object`](../../data-types.md) | Объект для сортировки списка бронирований. Направление сортировки может принимать значения:
-- `asc` — по возрастанию
-- `desc` — по убыванию
+[`object`](../../data-types.md) | Сортировка в формате `{"поле": "направление"}`. Поддерживает поля `id`, `dateFrom` и `dateTo` [(подробное описание)](#order).
 
-Значение по умолчанию — `{id: 'ASC'}`. Описание доступных полей [ниже](#order) ||
+Направление — `ASC` по возрастанию или `DESC` по убыванию, регистр не важен. Неизвестные поля метод пропускает без ошибки.
+
+Если `order` не передан, порядок бронирований не гарантирован ||
 || **start**
-[`integer`](../../data-types.md) | Смещение для постраничной выборки.
-
-Размер страницы — 50 записей. Передавайте `0` для первой страницы, `50` для второй, `100` для третьей и так далее.
-
-Значение по умолчанию — `0` ||
+[`integer`](../../data-types.md) | Смещение для постраничной навигации. Метод возвращает до 50 бронирований за вызов, следующую страницу запрашивайте с `start` = 50, 100 и так далее. По умолчанию `0` ||
 |#
 
-### Параметры filter {#filter}
+### Параметр filter {#filter}
 
 #|
 || **Название**
 `тип` | **Описание** ||
 || **resourceId**
-[`array`](../../data-types.md) | Массив идентификаторов ресурсов.
+[`array`](../../data-types.md) | Массив идентификаторов ресурсов. Метод вернет бронирования, в которых участвует хотя бы один из указанных ресурсов.
 
-Метод вернет бронирования, связанные с указанными ресурсами ||
+Пустой массив или значение не в виде массива метод пропускает без ошибки.
+
+Идентификаторы ресурсов возвращает метод [booking.v1.resource.list](../resource/booking-v1-resource-list.md) ||
 || **within**
-[`object`](../../data-types.md) | Объект для фильтрации по времени брони в формате `{"dateFrom": "0", "dateTo": "1739262600"}`, где
-- `dateFrom` — обязательное начало периода, `integer` в формате Unix timestamp
-- `dateTo` — обязательное окончание периода, `integer` в формате Unix timestamp
-  
-Оба поля обязательны ||
+[`object`](../../data-types.md) | Период времени бронирования [(подробное описание)](#within) ||
 || **createdWithin**
-[`object`](../../data-types.md) | Объект для фильтрации по дате создания бронирования с обязательными полями:
-
-- `from` — начало периода, тип `date`
-- `to` — окончание периода, тип `date` ||
+[`object`](../../data-types.md) | Период создания бронирования [(подробное описание)](#createdWithin) ||
 || **client**
-[`object`](../../data-types.md) | Объект для фильтрации по клиенту.
-
-Содержит обязательный массив `entities`. Каждый элемент массива содержит обязательные поля:
-
-- `code` — код типа клиента, `string`
-- `module` — идентификатор модуля, `string`
-- `id` — идентификатор клиента, `string`
-
-Доступные типы и модуль для клиентов возвращает метод [booking.v1.clienttype.list](../booking-v1-clienttype-list.md). 
-
-Все перечисленные поля обязательны ||
+[`object`](../../data-types.md) | Клиент бронирования [(подробное описание)](#client) ||
 |#
 
-### Параметры order {#order}
+### Параметр within {#within}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **dateFrom***
+[`integer`](../../data-types.md) | Начало периода в формате Unix timestamp ||
+|| **dateTo***
+[`integer`](../../data-types.md) | Конец периода в формате Unix timestamp ||
+|#
+
+Метод вернет бронирования, время которых пересекается с периодом, в том числе бронирования, которые начались раньше `dateFrom` или заканчиваются позже `dateTo`.
+
+### Параметр createdWithin {#createdWithin}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **from***
+[`date`](../../data-types.md) | Начало периода, включительно ||
+|| **to***
+[`date`](../../data-types.md) | Конец периода, не включительно ||
+|#
+
+{% note warning "" %}
+
+Сейчас фильтр `createdWithin` не работает: при любых значениях `from` и `to` метод возвращает ошибку `422` `Invalid date`. Отбирайте бронирования по времени записи через `within`.
+
+{% endnote %}
+
+### Параметр client {#client}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **entities***
+[`array`](../../data-types.md) | Массив с описанием клиента [(подробное описание)](#entities) ||
+|#
+
+#### Элемент entities {#entities}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **code***
+[`string`](../../data-types.md) | Код типа клиента в верхнем регистре: `CONTACT` или `COMPANY`.
+
+Доступные типы клиентов возвращает метод [booking.v1.clienttype.list](../booking-v1-clienttype-list.md) ||
+|| **module***
+[`string`](../../data-types.md) | Модуль типа клиента: `crm` ||
+|| **id***
+[`integer`](../../data-types.md) | Идентификатор клиента. Метод принимает число или строку с числом.
+
+Чтобы найти бронирования нескольких клиентов одного типа, передайте массив идентификаторов, например `[1, 2]` ||
+|#
+
+{% note warning "" %}
+
+Передавайте в `entities` один элемент. Если в массиве несколько элементов одного типа, метод учитывает только первый. Если передать контакт и компанию одновременно, метод вернет пустой список даже для бронирований, в которых указаны оба клиента.
+
+Если `code` или `module` не совпадают с типом клиента, например `code` передан в нижнем регистре, метод пропускает фильтр `client` без ошибки.
+
+{% endnote %}
+
+### Параметр order {#order}
 
 #|
 || **Название**
 `тип` | **Описание** ||
 || **id**
-[`string`](../../data-types.md) | Сортировка по идентификатору ||
+[`string`](../../data-types.md) | Сортировка по идентификатору бронирования: `ASC` или `DESC` ||
 || **dateFrom**
-[`string`](../../data-types.md) | Сортировка по дате начала ||
+[`string`](../../data-types.md) | Сортировка по времени начала бронирования: `ASC` или `DESC` ||
 || **dateTo**
-[`string`](../../data-types.md) | Сортировка по дате окончания ||
+[`string`](../../data-types.md) | Сортировка по времени окончания бронирования: `ASC` или `DESC` ||
 |#
 
 ## Примеры кода
@@ -93,7 +144,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"filter":{"within":{"dateFrom":0,"dateTo":1739262600},"client":{"entities":[{"code":"CONTACT","module":"crm","id":"1"},{"code":"COMPANY","module":"crm","id":"1"}]}},"order":{"id":"ASC","dateFrom":"DESC","dateTo":"ASC"}}' \
+    -d '{"filter":{"resourceId":[1],"within":{"dateFrom":1767225600,"dateTo":1769904000},"client":{"entities":[{"code":"CONTACT","module":"crm","id":1}]}},"order":{"dateFrom":"ASC"},"start":0}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/booking.v1.booking.list
     ```
 
@@ -103,7 +154,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"filter":{"within":{"dateFrom":0,"dateTo":1739262600},"client":{"entities":[{"code":"CONTACT","module":"crm","id":"1"},{"code":"COMPANY","module":"crm","id":"1"}]}},"order":{"id":"ASC","dateFrom":"DESC","dateTo":"ASC"},"auth":"**put_access_token_here**"}' \
+    -d '{"filter":{"resourceId":[1],"within":{"dateFrom":1767225600,"dateTo":1769904000},"client":{"entities":[{"code":"CONTACT","module":"crm","id":1}]}},"order":{"dateFrom":"ASC"},"start":0,"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/booking.v1.booking.list
     ```
 
@@ -126,7 +177,7 @@
         }
         description: string | null
         id: number
-        name: string
+        name: string | null
         resourceIds: number[]
       }[]
     }
@@ -141,29 +192,23 @@
         method: 'booking.v1.booking.list',
         params: {
           filter: {
+            resourceId: [1],
             within: {
-              dateFrom: 0,
-              dateTo: 1739262600,
+              dateFrom: 1767225600,
+              dateTo: 1769904000,
             },
             client: {
               entities: [
                 {
                   code: 'CONTACT',
                   module: 'crm',
-                  id: '1',
-                },
-                {
-                  code: 'COMPANY',
-                  module: 'crm',
-                  id: '1',
+                  id: 1,
                 },
               ],
             },
           },
           order: {
-            id: 'ASC',
-            dateFrom: 'DESC',
-            dateTo: 'ASC',
+            dateFrom: 'ASC',
           },
           start: 0,
         },
@@ -203,29 +248,23 @@
             method: 'booking.v1.booking.list',
             params: {
               filter: {
+                resourceId: [1],
                 within: {
-                  dateFrom: 0,
-                  dateTo: 1739262600,
+                  dateFrom: 1767225600,
+                  dateTo: 1769904000,
                 },
                 client: {
                   entities: [
                     {
                       code: 'CONTACT',
                       module: 'crm',
-                      id: '1',
-                    },
-                    {
-                      code: 'COMPANY',
-                      module: 'crm',
-                      id: '1',
+                      id: 1,
                     },
                   ],
                 },
               },
               order: {
-                id: 'ASC',
-                dateFrom: 'DESC',
-                dateTo: 'ASC',
+                dateFrom: 'ASC',
               },
               start: 0,
             },
@@ -254,45 +293,46 @@
 
     ```python
     from b24pysdk.errors import BitrixAPIError, BitrixSDKException
+
     try:
-        bitrix_response = client.booking.v1.booking.list(filter={
-            "resourceId": [1],
-            "within": {
-                "dateFrom": 0,
-                "dateTo": 1739262600,
+        bitrix_response = client.booking.v1.booking.list(
+            filter={
+                "resourceId": [1],
+                "within": {
+                    "dateFrom": 1767225600,
+                    "dateTo": 1769904000,
+                },
+                "client": {
+                    "entities": [
+                        {
+                            "code": "CONTACT",
+                            "module": "crm",
+                            "id": 1,
+                        },
+                    ],
+                },
             },
-            "client": {
-                "entities": [
-                    {
-                        "code": "CONTACT",
-                        "module": "crm",
-                        "id": "1",
-                    },
-                    {
-                        "code": "COMPANY",
-                        "module": "crm",
-                        "id": "1",
-                    },
-                ],
+            order={
+                "dateFrom": "ASC",
             },
-        }, order={
-            "id": "desc",
-            "dateFrom": "DESC",
-            "dateTo": "ASC",
-        }).response
+            start=0,
+        ).response
         result = bitrix_response.result
         print(result)
     except BitrixAPIError as error:
-        print('Ошибка Bitrix API', f'error: {error.error}', f'error_description: {error.error_description}', sep='\n')
+        print(
+            "Ошибка Bitrix API",
+            f"error: {error.error}",
+            f"error_description: {error.error_description}",
+            sep="\n",
+        )
     except BitrixSDKException as error:
         print(f"Ошибка Bitrix SDK: {error.message}")
     except Exception as error:
         print(f"Непредвиденная ошибка: {error}")
     ```
 
-
 - PHP
-
 
     ```php
     try {
@@ -302,41 +342,35 @@
                 'booking.v1.booking.list',
                 [
                     'filter' => [
-                        'within' => [
-                            'dateFrom' => 0,
-                            'dateTo'   => 1739262600,
+                        'resourceId' => [1],
+                        'within'     => [
+                            'dateFrom' => 1767225600,
+                            'dateTo'   => 1769904000,
                         ],
-                        'client' => [
+                        'client'     => [
                             'entities' => [
                                 [
                                     'code'   => 'CONTACT',
                                     'module' => 'crm',
-                                    'id'     => '1',
-                                ],
-                                [
-                                    'code'   => 'COMPANY',
-                                    'module' => 'crm',
-                                    'id'     => '1',
+                                    'id'     => 1,
                                 ],
                             ],
                         ],
                     ],
-                    'order' => [
-                        'id'       => 'ASC',
-                        'dateFrom' => 'DESC',
-                        'dateTo'   => 'ASC',
+                    'order'  => [
+                        'dateFrom' => 'ASC',
                     ],
+                    'start'  => 0,
                 ]
             );
-    
+
         $result = $response
             ->getResponseData()
             ->getResult();
-    
+
         echo 'Success: ' . print_r($result, true);
         // Нужная вам логика обработки данных
         processData($result);
-    
     } catch (Throwable $e) {
         error_log($e->getMessage());
         echo 'Error fetching booking list: ' . $e->getMessage();
@@ -350,30 +384,25 @@
         "booking.v1.booking.list",
         {
             filter: {
+                resourceId: [1],
                 within: {
-                    dateFrom: 0,
-                    dateTo: 1739262600,
+                    dateFrom: 1767225600,
+                    dateTo: 1769904000
                 },
                 client: {
                     entities: [
                         {
-                            "code": "CONTACT",
-                            "module": "crm",
-                            "id": "1"
-                        },
-                        {
-                            "code": "COMPANY",
-                            "module": "crm",
-                            "id": "1"
+                            code: "CONTACT",
+                            module: "crm",
+                            id: 1
                         }
                     ]
                 }
             },
             order: {
-                id: "ASC",
-                dateFrom: "DESC",
-                dateTo: "ASC",
-            }
+                dateFrom: "ASC"
+            },
+            start: 0
         },
         result => {
             if (result.error())
@@ -393,30 +422,25 @@
         'booking.v1.booking.list',
         [
             'filter' => [
+                'resourceId' => [1],
                 'within' => [
-                    'dateFrom' => 0,
-                    'dateTo' => 1739262600,
+                    'dateFrom' => 1767225600,
+                    'dateTo' => 1769904000
                 ],
                 'client' => [
                     'entities' => [
                         [
                             'code' => 'CONTACT',
                             'module' => 'crm',
-                            'id' => '1'
-                        ],
-                        [
-                            'code' => 'COMPANY',
-                            'module' => 'crm',
-                            'id' => '1'
+                            'id' => 1
                         ]
                     ]
                 ]
             ],
             'order' => [
-                'id' => 'ASC',
-                'dateFrom' => 'DESC',
-                'dateTo' => 'ASC',
-            ]
+                'dateFrom' => 'ASC'
+            ],
+            'start' => 0
         ]
     );
 
@@ -430,31 +454,26 @@
     ```go
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "booking.v1.booking.list", b24.Params{
-	"filter": b24.Params{
+    	"filter": b24.Params{
+    		"resourceId": []int{1},
     		"within": b24.Params{
-    			"dateFrom": 0,
-    			"dateTo":   1739262600,
+    			"dateFrom": 1767225600,
+    			"dateTo":   1769904000,
     		},
     		"client": b24.Params{
     			"entities": []b24.Params{
     				{
     					"code":   "CONTACT",
     					"module": "crm",
-    					"id":     "1",
-    				},
-    				{
-    					"code":   "COMPANY",
-    					"module": "crm",
-    					"id":     "1",
+    					"id":     1,
     				},
     			},
     		},
     	},
-	"order": b24.Params{
-    		"id":       "ASC",
-    		"dateFrom": "DESC",
-    		"dateTo":   "ASC",
+    	"order": b24.Params{
+    		"dateFrom": "ASC",
     	},
+    	"start": 0,
     }, b24.WithIdempotent())
     if err != nil {
     	return fmt.Errorf("booking.v1.booking.list: %w", err)
@@ -509,6 +528,7 @@ HTTP-статус: **200**
             }
         ]
     },
+    "total": 0,
     "time": {
         "start": 1724068028.331234,
         "finish": 1724068028.726591,
@@ -516,6 +536,7 @@ HTTP-статус: **200**
         "processing": 0.13033390045166016,
         "date_start": "2025-01-21T13:47:08+02:00",
         "date_finish": "2025-01-21T13:47:08+02:00",
+        "operating_reset_at": 1724068628,
         "operating": 0
     }
 }
@@ -527,29 +548,40 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`object`](../../data-types.md) | Корневой элемент ответа. 
-
-Содержит массив объектов с информацией о бронированиях. Структура описана [ниже](#booking)  ||
+[`object`](../../data-types.md) | Корневой элемент ответа [(подробное описание)](#result) ||
+|| **total**
+[`integer`](../../data-types.md) | Служебное поле, всегда `0`. Чтобы узнать, есть ли следующая страница, проверьте количество бронирований: если их 50, запросите следующую страницу с `start` ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
-#### Бронирование {#booking}
+#### Объект result {#result}
 
 #|
+|| **Название**
+`тип` | **Описание** ||
+|| **booking**
+[`array`](../../data-types.md) | Массив бронирований на странице [(подробное описание)](#booking). Если бронирований нет, массив пустой ||
+|#
+
+#### Элемент booking {#booking}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
 || **datePeriod**
-[`object`](../../data-types.md) | Период времени бронирования. Структура описана [ниже](#date-period) ||
+[`object`](../../data-types.md) | Период времени бронирования [(подробное описание)](#date-period) ||
 || **description**
-[`string`](../../data-types.md) | Описание бронирования. Может быть `null` ||
+[`string`](../../data-types.md) | Описание бронирования. Если описание не заполнено, возвращается `null` ||
 || **id**
 [`integer`](../../data-types.md) | Идентификатор бронирования ||
 || **name**
-[`string`](../../data-types.md) | Название бронирования ||
+[`string`](../../data-types.md) | Название бронирования. Если название не заполнено, возвращается `null` ||
 || **resourceIds**
-[`array`](../../data-types.md) | Массив идентификаторов ресурсов, связанных с бронированием. Описание ресурсов можно получить методом [booking.v1.resource.get](../resource/booking-v1-resource-get.md) ||
+[`array`](../../data-types.md) | Массив идентификаторов ресурсов, связанных с бронированием. Описание ресурса возвращает метод [booking.v1.resource.get](../resource/booking-v1-resource-get.md) ||
 |#
 
-#### Поля datePeriod {#date-period}
+#### Объект datePeriod {#date-period}
 
 #|
 || **Название**
@@ -570,8 +602,8 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error": 422,
-    "error_description": "Invalid date period"
+    "error": "0",
+    "error_description": "Required fields: dateTo"
 }
 ```
 
@@ -580,19 +612,24 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `1018` | `Empty resource collection` | Пустой массив ресурсов или таких ресурсов не существует ||
-|| `0` | `Required fields:` | Не передан обязательный параметр внутри `filter` ||
-|| `100` | `Could not find value for parameter ` | Не передан обязательный параметр ||
-|| `422` | `Invalid date period` | Некорректный период времени ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `0` | Required fields: dateTo | В `within` не передан `dateFrom` или `dateTo`, в `createdWithin` — `from` или `to`, в `client` — `entities`, в элементе `entities` — `code`, `module` или `id`. В тексте перечислены пропущенные поля ||
+|| `400` | `0` | Required fields: within | В `within`, `createdWithin` или `client` передан не объект. В тексте указано название ключа ||
+|| `400` | `422` | Invalid date | В `createdWithin` переданы даты. Сейчас ошибка приходит при любых значениях ||
+|| `400` | `100` | Invalid order "XYZ" | В `order` передано направление сортировки, отличное от `ASC` и `DESC`. В тексте указано переданное значение в верхнем регистре ||
+|| `400` | `100` | Invalid value {abc} to match with parameter {filter}. Should be value of type array. | В `filter` или `order` передан не объект ||
+|| `400` | `0` | Booking tool is disabled. Please contact your administrator. | Инструмент «Онлайн-запись» отключен администратором ||
 |#
 
-{% include [системные ошибки](./../../../_includes/system-errors.md) %}
+{% include [системные ошибки](../../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 
-- [{#T}](./booking-v1-booking-createfromwaitlist.md)
-- [{#T}](./booking-v1-booking-delete.md)
 - [{#T}](./booking-v1-booking-add.md)
 - [{#T}](./booking-v1-booking-update.md)
 - [{#T}](./booking-v1-booking-get.md)
+- [{#T}](./booking-v1-booking-delete.md)
+- [{#T}](./booking-v1-booking-createfromwaitlist.md)
+- [{#T}](./client/booking-v1-booking-client-list.md)
+- [{#T}](./external-data/booking-v1-booking-externaldata-list.md)
+- [{#T}](../booking-v1-clienttype-list.md)

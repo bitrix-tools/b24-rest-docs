@@ -292,7 +292,7 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`object`](../../../data-types.md) | Объект с массивом `waitListClient`. [Структура объекта](#result) ||
+[`object`](../../../data-types.md) | Объект с массивом `waitListClient` [(подробное описание)](#result) ||
 || **total**
 [`integer`](../../../data-types.md) | Служебное поле, возвращает `0`. Чтобы узнать количество клиентов, посчитайте элементы `result.waitListClient` ||
 || **time**
@@ -305,7 +305,7 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **waitListClient**
-[`array`](../../../data-types.md) | Массив объектов с полями `id` и `type`. Если у записи нет клиентов, возвращает пустой массив `[]`. [Структура элемента](#waitListClient) ||
+[`array`](../../../data-types.md) | Массив объектов с полями `id` и `type` [(подробное описание)](#waitListClient). Если у записи нет клиентов, возвращает пустой массив `[]` ||
 |#
 
 #### Клиент {#waitListClient}
@@ -316,7 +316,7 @@ HTTP-статус: **200**
 || **id**
 [`integer`](../../../data-types.md) | Идентификатор контакта или компании CRM. Для получения данных через [crm.item.get](../../../crm/universal/crm-item-get.md) передайте `entityTypeId: 3` для контакта или `entityTypeId: 4` для компании ||
 || **type**
-[`object`](../../../data-types.md) | Тип клиента. [Структура объекта](#client-type) ||
+[`object`](../../../data-types.md) | Тип клиента [(подробное описание)](#client-type) ||
 |#
 
 #### Объект type {#client-type}
@@ -350,14 +350,16 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `100` | `Could not find value for parameter {waitListId}` | Не передан `waitListId`. Укажите идентификатор записи в листе ожидания ||
-|| `1040` | `Wait list not found` | Запись с указанным `waitListId` не найдена. Проверьте идентификатор методом [booking.v1.waitlist.list](../booking-v1-waitlist-list.md) ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `1040` | Wait list not found | Запись с указанным `waitListId` не найдена. Проверьте идентификатор методом [booking.v1.waitlist.list](../booking-v1-waitlist-list.md) ||
+|| `400` | `100` | Could not find value for parameter {waitListId} | Не передан `waitListId` ||
+|| `400` | `100` | Invalid value {abc} to match with parameter {waitListId}. Should be value of type int. | В `waitListId` передано не число ||
+|| `400` | `0` | Booking tool is disabled. Please contact your administrator. | Инструмент «Онлайн-запись» отключен администратором ||
 |#
 
 {% include [системные ошибки](../../../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 
-- [{#T}](./booking-v1-waitlist-client-unset.md)
 - [{#T}](./booking-v1-waitlist-client-set.md)
+- [{#T}](./booking-v1-waitlist-client-unset.md)

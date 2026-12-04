@@ -19,16 +19,7 @@
 
 {% endnote %}
 
-Метод обновляет элемент определенного типа объекта CRM, задав ему новые значения из параметра `fields`.
-
-При обновлении элемента производится стандартный ряд проверок, модификаций и автоматических действий:
-- проверяются права доступа
-- проверяется заполненность обязательных полей, если изменена стадия элемента в рамках того же направления
-- проверяется заполненность зависимых от стадий обязательных полей, если изменена стадия элемента в рамках того же направления
-- проверяется корректность заполнения полей
-- полям присваиваются значения по умолчанию
-- если перед сохранением оказывается, что никакие значения полей не были изменены, то сохранение **не производится**
-- после сохранения запускаются роботы
+Метод `crm.item.update` обновляет элемент определенного типа объекта CRM значениями из параметра `fields`.
 
 ## Параметры метода
 
@@ -40,8 +31,8 @@
 || **entityTypeId***
 [`integer`](../../data-types.md) | Идентификатор [системного](../data-types.md#object_type) или [пользовательского типа](./user-defined-object-types/index.md), чей элемент мы хотим изменить.
 
-Числовые значения для системных типов (Лид — 1, Сделка — 2, Контакт — 3, Компания — 4, Счет — 31 и др.) приведены в [справочнике типов объектов CRM](../data-types.md#object_type). Идентификатор смарт-процесса можно узнать методом [crm.type.list](./user-defined-object-types/crm-type-list.md) ||
-|| **id^*^**
+Поддерживаемые системные типы: лид — `1`, сделка — `2`, контакт — `3`, компания — `4`, предложение — `7`, счет — `31`, документ CRM — `36`, документ КЭДО — `39`. Для остальных типов, например для старого счета `5`, метод возвращает ошибку `ENTITY_TYPE_NOT_SUPPORTED`. Все типы приведены в [справочнике типов объектов CRM](../data-types.md#object_type). Идентификатор `entityTypeId` смарт-процесса можно узнать методом [crm.type.list](./user-defined-object-types/crm-type-list.md) ||
+|| **id***
 [`integer`](../../data-types.md) | Идентификатор элемента, который мы хотим изменить.
 
 Можно получить методом [`crm.item.list`](crm-item-list.md) или [`crm.item.add`](crm-item-add.md) ||
@@ -65,15 +56,9 @@
 
 Некорректное поле в `fields` будет проигнорировано.
 
-{% note info %}
-
-В `fields` нужно передавать только те поля, которые нужно изменить
-
-{% endnote %}
-
-||
+Передавайте в `fields` только те поля, которые нужно изменить ||
 || **useOriginalUfNames**
-[`boolean`](../../data-types.md) | Параметр для управления форматом имен пользовательских полей в запросе и ответе.   
+[`char`](../../data-types.md) | Параметр для управления форматом имен пользовательских полей в запросе и ответе.   
 Возможные значения:
 
 - `Y` — оригинальные имена пользовательских полей, например `UF_CRM_2_1639669411830`
@@ -81,6 +66,19 @@
 
 По умолчанию — `N` ||
 |#
+
+{% note info "" %}
+
+При обновлении элемента:
+
+- проверяются права доступа
+- проверяется заполненность обязательных полей, в том числе зависимых от стадий, если стадия изменена в рамках той же воронки
+- проверяется корректность значений полей
+- полям присваиваются значения по умолчанию
+- если ни одно значение не изменилось, сохранение не выполняется
+- после сохранения запускаются роботы
+
+{% endnote %}
 
 ### Параметр fields
 
@@ -171,7 +169,7 @@
   || **observers**
   [`user[]`](../../data-types.md) | Массив идентификаторов пользователей, которые будут являться Наблюдателями в элементе ||
   || **utmSource**
-  [`string`](../../data-types.md) | Рекламная система. Например: Yandex-Direct, Google-Adwords и другие ||
+  [`string`](../../data-types.md) | Рекламная система — произвольная строка, например `google` или `yandex` ||
   || **utmMedium**
   [`string`](../../data-types.md) | Тип трафика. Возможные значения:
   
@@ -246,16 +244,15 @@
 
   Список доступных типов объекта можно узнать с помощью [`crm.status.list`](../status/crm-status-list.md) применив фильтр `{ ENTITY_ID: "DEAL_TYPE" }` ||
   || **categoryId**
-  [`integer`](../../data-types.md) | Идентификатор [направления](./category/index.md) (воронки) сделки ||
+  [`integer`](../../data-types.md) | Идентификатор [воронки](./category/index.md) сделки ||
   || **stageId**
   [`crm_status`](../data-types.md) | Строковый идентификатор стадии элемента. 
   
   Например `'NEW' = 'Не обработан'`.
 
   Список доступных стадий можно узнать с помощью [`crm.status.list`](../status/crm-status-list.md) применив фильтр:
-    - Если сделка находится в общей воронке (направления)  — `{ ENTITY_ID: "DEAL_STAGE" }`
-    - Если сделка находится не в общей воронке (направления) — `{ ENTITY_ID: "DEAL_STAGE_{categoryId}" }`, где
-      `categoryId` это идентификатор воронки ([направления](./category/index.md)) сделки
+    - если сделка находится в общей воронке — `{ ENTITY_ID: "DEAL_STAGE" }`
+    - если сделка находится в другой воронке — `{ ENTITY_ID: "DEAL_STAGE_{categoryId}" }`, где `categoryId` — идентификатор [воронки](./category/index.md) сделки
   ||
   || **isRecurring**
   [`boolean`](../../data-types.md) | Является ли сделка регулярной. Возможные значения:
@@ -326,7 +323,7 @@
   || **locationId**
   [`location`](../data-types.md) | Идентификатор местоположения. Служебное поле  ||
   || **utmSource**
-  [`string`](../../data-types.md) | Рекламная система. Yandex-Direct, Google-Adwords и другие ||
+  [`string`](../../data-types.md) | Рекламная система — произвольная строка, например `google` или `yandex` ||
   || **utmMedium**
   [`string`](../../data-types.md) | Тип трафика.  Возможные значения:
   
@@ -420,7 +417,7 @@
   || **observers**
   [`user[]`](../../data-types.md) | Массив идентификаторов пользователей, которые будут являться Наблюдателями в элементе ||
   || **utmSource**
-  [`string`](../../data-types.md) | Рекламная система. Yandex-Direct, Google-Adwords и другие ||
+  [`string`](../../data-types.md) | Рекламная система — произвольная строка, например `google` или `yandex` ||
   || **utmMedium**
   [`string`](../../data-types.md) | Тип трафика. Возможные значения:
   
@@ -548,7 +545,7 @@
   || **observers**
   [`user[]`](../../data-types.md) | Массив идентификаторов пользователей, которые будут являться Наблюдателями в элементе ||
   || **utmSource**
-  [`string`](../../data-types.md) | Рекламная система. Yandex-Direct, Google-Adwords и другие ||
+  [`string`](../../data-types.md) | Рекламная система — произвольная строка, например `google` или `yandex` ||
   || **utmMedium**
   [`string`](../../data-types.md) | Тип трафика Возможные значения:
   - CPC — объявления
@@ -691,7 +688,7 @@
   || **mycompanyId**
   [`crm_company`](../data-types.md) | Идентификатор моей компании ||
   || **utmSource**
-  [`string`](../../data-types.md) | Рекламная система. Yandex-Direct, Google-Adwords и другие ||
+  [`string`](../../data-types.md) | Рекламная система — произвольная строка, например `google` или `yandex` ||
   || **utmMedium**
   [`string`](../../data-types.md) | Тип трафика.
   
@@ -931,7 +928,7 @@
 
 {% endlist %}
 
-## Как обновить пользовательское поле типа file
+### Как обновить пользовательское поле типа file {#kak-obnovit-polzovatelskoe-pole-tipa-file}
 
 1. Загрузить новый файл вместо старого (не множественное поле)
 
@@ -1006,6 +1003,8 @@
     ```
 
 ## Примеры кода
+
+{% include [Сноска о примерах](../../../_includes/examples.md) %}
 
 Обновить сделку с `id = 351`
 
@@ -1190,25 +1189,76 @@
 
     ```php
     try {
-        $entityTypeId = 1; // Set your entity type ID
-        $id = 123; // Set the ID of the item to update
-        $fields = [
-            'TITLE' => 'Updated Title',
-            'DATE_MODIFIED' => (new DateTime())->format(DateTime::ATOM), // Example DateTime field
-            // Add other fields as necessary
-        ];
+        $response = $b24Service
+            ->core
+            ->call(
+                'crm.item.update',
+                [
+                    'entityTypeId' => 2,
+                    'id'           => 351,
+                    'fields'       => [
+                        'title'               => 'REST Сделка #1',
+                        'stageId'             => 'C9:UC_NYL06U',
+                        'assignedById'        => 6,
+                        'observers'           => [1, 2, 3],
+                        'opened'              => 'N',
+                        'typeId'              => 'SERVICE',
+                        'opportunity'         => 10000,
+                        'currencyId'          => 'USD',
+                        'additionalInfo'      => 'Изменение сделки через REST',
+                        'isManualOpportunity' => 'N',
+                        'utmSource'           => 'google',
+                        'ufCrm_1721244707107' => 200.05,
+                        'parentId1220'        => 2,
+                    ],
+                ]
+            );
 
-        $itemService = $serviceBuilder->getCRMScope()->item();
-        $updateResult = $itemService->update($entityTypeId, $id, $fields);
+        $result = $response
+            ->getResponseData()
+            ->getResult();
 
-        if ($updateResult->isSuccess()) {
-            print("Item updated successfully: " . json_encode($updateResult));
-        } else {
-            print("Failed to update item.");
-        }
+        print_r($result['item']);
     } catch (Throwable $e) {
-        print("An error occurred: " . $e->getMessage());
+        echo $e->getMessage();
     }
+    ```
+
+- BX24.js
+
+    ```js
+    BX24.callMethod(
+        'crm.item.update',
+        {
+            entityTypeId: 2,
+            id: 351,
+            fields: {
+                title: 'REST Сделка #1',
+                stageId: 'C9:UC_NYL06U',
+                assignedById: 6,
+                observers: [1, 2, 3],
+                opened: 'N',
+                typeId: 'SERVICE',
+                opportunity: 10000,
+                currencyId: 'USD',
+                additionalInfo: 'Изменение сделки через REST',
+                isManualOpportunity: 'N',
+                utmSource: 'google',
+                ufCrm_1721244707107: 200.05,
+                parentId1220: 2,
+            },
+        },
+        (result) => {
+            if (result.error())
+            {
+                console.error(result.error());
+
+                return;
+            }
+
+            console.info(result.data());
+        },
+    );
     ```
 
 - PHP CRest
@@ -1386,7 +1436,7 @@ HTTP-статус: **200**
 }
 ```
 
-### Возвращаемые значения
+### Возвращаемые данные
 
 #|
 || **Название**
@@ -1424,11 +1474,14 @@ HTTP-статус: **400**, **403**
 #|
 || **Статус** | **Код**                           | **Описание**                                                       | **Значение**                                                                                    ||
 || `403`      | `allowed_only_intranet_user`      | Действие разрешено только интранет-пользователям                   | Пользователь не является интранет-пользователем                                                 ||
-|| `400`      | `NOT_FOUND`                       | Смарт-процесс не найден                                            | Возникает, при передаче невалидного `entityTypeId`                                              ||
-|| `400`      | `ACCESS_DENIED`                   | Доступ запрещен                                                    | У пользователя нет прав на изменение элементов типа `entityTypeId`                              ||
+|| `400`      | `ENTITY_TYPE_NOT_SUPPORTED` | Сущность CRM Счёт (старая версия) не поддерживается | Передан `entityTypeId` типа, с которым методы `crm.item.*` не работают. Название типа в тексте ошибки зависит от `entityTypeId`, для несуществующего типа оно пустое ||
+|| `400`      | `NOT_FOUND`                       | Смарт-процесс не найден                                            | Смарт-процесса с переданным `entityTypeId` нет                                              ||
+|| `400`      | `NOT_FOUND`                       | Элемент не найден                                                  | Элемент с переданным `id` типа `entityTypeId` не существует ||
+|| `400`      | `ACCESS_DENIED`                   | Доступ запрещен                                                    | У пользователя нет прав на изменение элемента                              ||
+|| `400`      | `100` | Could not find value for parameter {id} | Не передан обязательный параметр `id`, `entityTypeId` или `fields`. Имя параметра указано в фигурных скобках ||
 || `400`      | `CRM_FIELD_ERROR_VALUE_NOT_VALID` | Неверное значение поля "`field`"                                   | Передано неправильное значения поля `field`                                                     ||
 || `400`      | `100`                             | Expected iterable value for multiple field, but got `type` instead | В одно из множественных полей было передано значения типа `type`, хотя ожидался итерируемый тип ||
-|| `400`      | `-`                               | Недостаточно прав на смену стадии                                  | Если пользователь пытается изменить стадию элемента, при том, что у него недостаточно прав      ||
+|| `400`      | Пустое значение | Недостаточно прав на смену стадии                                  | У пользователя нет прав на перевод элемента в переданную стадию или воронку ||
 || `400`      | `UPDATE_DYNAMIC_ITEM_RESTRICTED`  | Вы не можете изменить элемент из-за ограничений вашего тарифа      | Ограничения тарифа не позволяют изменять элементы смарт-процессов                               ||
 |#
 

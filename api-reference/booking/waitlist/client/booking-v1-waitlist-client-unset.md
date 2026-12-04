@@ -15,12 +15,6 @@
 
 Метод `booking.v1.waitlist.client.unset` удаляет все связи с клиентами указанной записи в листе ожидания. Контакты и компании остаются в CRM.
 
-{% note warning "Связанная сделка" %}
-
-Если у записи уже нет клиентов, но к ней привязана сделка методом [booking.v1.waitlist.externalData.set](../external-data/booking-v1-waitlist-externaldata-set.md), метод привяжет к записи контакты и компанию этой сделки. Поэтому повторный вызов может заполнить список заново. Проверьте результат методом [booking.v1.waitlist.client.list](./booking-v1-waitlist-client-list.md).
-
-{% endnote %}
-
 ## Параметры метода
 
 {% include [Сноска об обязательных параметрах](../../../../_includes/required.md) %}
@@ -32,6 +26,12 @@
 [`integer`](../../../data-types.md) | Идентификатор записи в листе ожидания.
 Можно получить методами [booking.v1.waitlist.add](../booking-v1-waitlist-add.md) и [booking.v1.waitlist.list](../booking-v1-waitlist-list.md) ||
 |#
+
+{% note warning "Связанная сделка" %}
+
+Если у записи уже нет клиентов, но к ней привязана сделка методом [booking.v1.waitlist.externalData.set](../external-data/booking-v1-waitlist-externaldata-set.md), метод привяжет к записи контакты и компанию этой сделки. Поэтому повторный вызов может заполнить список заново. Проверьте результат методом [booking.v1.waitlist.client.list](./booking-v1-waitlist-client-list.md).
+
+{% endnote %}
 
 ## Примеры кода
 
@@ -282,9 +282,12 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `100` | `Could not find value for parameter {waitListId}` | Не передан `waitListId`. Укажите идентификатор записи в листе ожидания ||
-|| `1040` | `Wait list not found` | Запись с указанным `waitListId` не найдена. Проверьте идентификатор методом [booking.v1.waitlist.list](../booking-v1-waitlist-list.md) ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `1040` | Wait list not found | Запись с указанным `waitListId` не найдена. Проверьте идентификатор методом [booking.v1.waitlist.list](../booking-v1-waitlist-list.md) ||
+|| `400` | `100` | Could not find value for parameter {waitListId} | Не передан `waitListId` ||
+|| `400` | `100` | Invalid value {abc} to match with parameter {waitListId}. Should be value of type int. | В `waitListId` передано не число ||
+|| `400` | `0` | Feature is not available | Лист ожидания недоступен на текущем тарифе ||
+|| `400` | `0` | Booking tool is disabled. Please contact your administrator. | Инструмент «Онлайн-запись» отключен администратором ||
 |#
 
 {% include [системные ошибки](../../../../_includes/system-errors.md) %}

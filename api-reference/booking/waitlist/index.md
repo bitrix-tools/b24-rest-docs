@@ -9,42 +9,78 @@
 
 {% endnote %}
 
-Добавляйте клиентов в лист ожидания, когда все слоты для бронирования заняты. Это помогает:
+Лист ожидания хранит клиентов, которых не удалось записать: все подходящие слоты заняты. Когда время освободится, клиента можно записать из листа ожидания, не собирая данные заново. Запись в листе ожидания состоит из заметки, клиентов CRM и привязанной сделки.
 
-- сохранять контакты клиента и его пожелания
-- при отмене записи оперативно предлагать клиентам освободившееся время
-
-> Быстрый переход: [все методы](#all-methods)
+> Быстрый переход: [все методы и события](#all-methods)
 >
 > Пользовательская документация: [Онлайн-запись: как внести клиента в лист ожидания](https://helpdesk.bitrix24.ru/open/24846212/)
 
 ## Как начать работу
 
-1. Создайте запись в листе ожидания методом [booking.v1.waitlist.add](./booking-v1-waitlist-add.md) или перенесите данные из брони методом [booking.v1.waitlist.createfrombooking](./booking-v1-waitlist-createfrombooking.md)
-2. Добавьте клиента методами [booking.v1.waitlist.client.*](./client/index.md)
-3. При необходимости привяжите сделку методами [booking.v1.waitlist.externalData.*](./external-data/index.md)
-4. Отслеживайте изменения через [события листа ожидания](./events/index.md)
+1. Создайте запись методом [booking.v1.waitlist.add](./booking-v1-waitlist-add.md) или перенесите в лист ожидания существующую бронь методом [booking.v1.waitlist.createfrombooking](./booking-v1-waitlist-createfrombooking.md). Оба метода возвращают идентификатор записи
+2. Привяжите клиентов методом [booking.v1.waitlist.client.set](./client/booking-v1-waitlist-client-set.md) и сделку методом [booking.v1.waitlist.externalData.set](./external-data/booking-v1-waitlist-externaldata-set.md). При переносе брони клиенты и сделка переходят в запись сами
+3. Проверьте записи методами [booking.v1.waitlist.list](./booking-v1-waitlist-list.md) и [booking.v1.waitlist.get](./booking-v1-waitlist-get.md)
+4. Когда освободится время, создайте бронь из записи методом [booking.v1.booking.createfromwaitlist](../booking/booking-v1-booking-createfromwaitlist.md). Запись при этом удаляется из листа ожидания
+5. Чтобы узнавать об изменениях в листе ожидания без опроса, подпишитесь на [события листа ожидания](./events/index.md)
 
 ## Связь с другими объектами
 
-**Бронь.** Передавайте `id` [брони](../booking/booking-v1-booking-list.md) в параметр `bookingId` метода [booking.v1.waitlist.createfrombooking](./booking-v1-waitlist-createfrombooking.md), чтобы перенести клиента из брони в лист ожидания.
+Запись в листе ожидания связана с бронями, клиентами CRM и сделками.
 
-**Клиент.** К записи в листе ожидания можно прикрепить [контакт](../../crm/contacts/index.md) или [компанию](../../crm/companies/index.md) из CRM. Передавайте `id` контакта или компании в методах [booking.v1.waitlist.client.*](./client/index.md).
+**Бронь.** Метод [booking.v1.waitlist.createfrombooking](./booking-v1-waitlist-createfrombooking.md) переносит бронь в лист ожидания: передайте ее `id` в параметре `bookingId`, получить его можно методом [booking.v1.booking.list](../booking/booking-v1-booking-list.md). Бронь после переноса удаляется. Обратный перенос выполняет метод [booking.v1.booking.createfromwaitlist](../booking/booking-v1-booking-createfromwaitlist.md).
 
-**Сделка.** К записи в листе ожидания можно прикрепить [сделку](../../crm/deals/index.md) CRM. Передавайте `id` сделки в методах [booking.v1.waitlist.externalData.*](./external-data/index.md).
+**Клиент.** К записи можно привязать [контакты](../../crm/contacts/index.md) и [компании](../../crm/companies/index.md) CRM. Идентификатор записи передается в параметре `waitListId` методов [booking.v1.waitlist.client.*](./client/index.md).
 
-## Обзор методов {#all-methods}
+**Сделка.** К записи можно привязать [сделку](../../crm/deals/index.md) CRM. Идентификатор записи передается в параметре `waitListId` методов [booking.v1.waitlist.externalData.*](./external-data/index.md). Если у записи нет клиентов, контакт и компанию можно подтянуть из привязанной сделки — подробнее в описании [booking.v1.waitlist.client.set](./client/booking-v1-waitlist-client-set.md#empty-clients).
+
+## Ограничения и особенности
+
+- Методы `get` и `list` возвращают только поля `id` и `note`. Клиентов записи возвращает [booking.v1.waitlist.client.list](./client/booking-v1-waitlist-client-list.md), сделку — [booking.v1.waitlist.externalData.list](./external-data/booking-v1-waitlist-externaldata-list.md)
+- Методы `add` и `update` меняют только заметку `note`, остальные поля в `fields` пропускаются без ошибки
+- Метод `list` возвращает до 50 записей за вызов, поле `total` в ответе всегда равно `0`. Фильтр по дате создания `createdWithin` сейчас не работает
+- Если инструмент «Онлайн-запись» отключен, методы возвращают ошибку `Booking tool is disabled. Please contact your administrator.`
+
+## Обзор методов и событий {#all-methods}
 
 > Scope: [`booking`](../../scopes/permissions.md)
 >
 > Кто может выполнять методы: любой пользователь
 
+### Записи листа ожидания
+
 #|
 || **Метод** | **Описание** ||
 || [booking.v1.waitlist.add](./booking-v1-waitlist-add.md) | Добавляет запись в лист ожидания ||
-|| [booking.v1.waitlist.update](./booking-v1-waitlist-update.md) | Обновляет запись в листе ожидания ||
-|| [booking.v1.waitlist.get](./booking-v1-waitlist-get.md) | Получает запись из листа ожидания ||
-|| [booking.v1.waitlist.list](./booking-v1-waitlist-list.md) | Получает список записей из листа ожидания ||
+|| [booking.v1.waitlist.update](./booking-v1-waitlist-update.md) | Изменяет заметку записи ||
+|| [booking.v1.waitlist.get](./booking-v1-waitlist-get.md) | Возвращает запись по идентификатору ||
+|| [booking.v1.waitlist.list](./booking-v1-waitlist-list.md) | Возвращает список записей ||
 || [booking.v1.waitlist.delete](./booking-v1-waitlist-delete.md) | Удаляет запись из листа ожидания ||
-|| [booking.v1.waitlist.createfrombooking](./booking-v1-waitlist-createfrombooking.md) | Создает запись в листе ожидания из бронирования ||
+|| [booking.v1.waitlist.createfrombooking](./booking-v1-waitlist-createfrombooking.md) | Переносит бронь в лист ожидания ||
+|#
+
+### Клиенты записи
+
+#|
+|| **Метод** | **Описание** ||
+|| [booking.v1.waitlist.client.set](./client/booking-v1-waitlist-client-set.md) | Заменяет список клиентов записи ||
+|| [booking.v1.waitlist.client.list](./client/booking-v1-waitlist-client-list.md) | Возвращает клиентов записи ||
+|| [booking.v1.waitlist.client.unset](./client/booking-v1-waitlist-client-unset.md) | Удаляет все привязки клиентов к записи ||
+|#
+
+### Связи со сделками
+
+#|
+|| **Метод** | **Описание** ||
+|| [booking.v1.waitlist.externalData.set](./external-data/booking-v1-waitlist-externaldata-set.md) | Привязывает сделку к записи ||
+|| [booking.v1.waitlist.externalData.list](./external-data/booking-v1-waitlist-externaldata-list.md) | Возвращает связи записи ||
+|| [booking.v1.waitlist.externalData.unset](./external-data/booking-v1-waitlist-externaldata-unset.md) | Удаляет связи записи ||
+|#
+
+### События
+
+#|
+|| **Событие** | **Вызывается** ||
+|| [onBookingWaitListItemAdd](./events/on-booking-waitlistitem-add.md) | При создании записи в листе ожидания ||
+|| [onBookingWaitListItemUpdate](./events/on-booking-waitlistitem-update.md) | При изменении записи в листе ожидания ||
+|| [onBookingWaitListItemDelete](./events/on-booking-waitlistitem-delete.md) | При удалении записи из листа ожидания ||
 |#
