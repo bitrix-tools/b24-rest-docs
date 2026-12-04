@@ -13,7 +13,7 @@
 >
 > Кто может выполнять метод: пользователь с уровнем права `X` (управление) на хранилище данных
 
-Метод `entity.item.property.update` изменяет свойство элементов хранилища данных приложения.
+Метод `entity.item.property.update` изменяет код, название, тип и индекс сортировки свойства элементов хранилища данных приложения.
 
 {% note info "" %}
 
@@ -30,28 +30,34 @@
 || **Название**
 `тип` | **Описание** ||
 || **ENTITY**^*^
-[`string`](../../../data-types.md) | Идентификатор хранилища данных приложения. Используйте значение, которое указали при создании хранилища.
+[`string`](../../../data-types.md) | Идентификатор хранилища данных приложения. Допустимые символы и предел длины — в разделе [Идентификатор хранилища](../../index.md#entity-id).
 
 Получить идентификатор можно методом [entity.get](../../entities/entity-get.md) ||
 || **PROPERTY**^*^
-[`string`](../../../data-types.md) | Код существующего свойства, которое нужно изменить.
+[`string`](../../../data-types.md) | Код существующего свойства, которое нужно изменить. Регистр не важен.
 
 Получить код свойства можно методом [entity.item.property.get](./entity-item-property-get.md)||
 || **PROPERTY_NEW**
 [`string`](../../../data-types.md) | Новый код свойства.
 
-Разрешены символы `a-z`, `A-Z`, `0-9`, `_` ||
+Разрешены символы `a-z`, `A-Z`, `0-9`, `_`, другие символы метод удаляет. Код не может начинаться с цифры.
+
+Значения свойства у элементов сохраняются. После переименования передавайте в `PROPERTY_VALUES` методов [entity.item.*](../index.md) новый код ||
 || **NAME**
-[`string`](../../../data-types.md) | Новое название свойства ||
+[`string`](../../../data-types.md) | Новое название свойства. Пустую строку передать нельзя: метод ответит ошибкой ||
 || **TYPE**
 [`string`](../../../data-types.md) | Новый тип свойства:
 - `S` — строка
 - `N` — число
 
-Изменить тип свойства на `F` (файл) нельзя — метод вернет ошибку ||
+Сменить тип на `F` (файл) нельзя: метод вернет ошибку.
+
+Значения свойства у элементов сохраняются. Если сменить тип `F` на `S` или `N`, вместо ссылок на файлы в значениях окажутся их идентификаторы ||
 || **SORT**
 [`integer`](../../../data-types.md) | Индекс сортировки свойства ||
 |#
+
+Непереданные параметры не меняются.
 
 ## Примеры кода
 
@@ -92,7 +98,7 @@
           ENTITY: 'dish',
           PROPERTY: 'new_prop',
           PROPERTY_NEW: 'updated_prop',
-          NAME: 'Updated property',
+          NAME: 'Обновленное свойство',
           SORT: 200,
         },
         requestId: Text.getUuidRfc4122()
@@ -128,7 +134,7 @@
               ENTITY: 'dish',
               PROPERTY: 'new_prop',
               PROPERTY_NEW: 'updated_prop',
-              NAME: 'Updated property',
+              NAME: 'Обновленное свойство',
               SORT: 200,
             },
             requestId: B24Js.Text.getUuidRfc4122()
@@ -162,7 +168,7 @@
             entity="dish",
             property="new_prop",
             property_new="updated_prop",
-            name="Updated property",
+            name="Обновленное свойство",
             sort=200,
         ).response
         result = bitrix_response.result
@@ -303,14 +309,14 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`boolean`](../../../data-types.md) | Результат обновления свойства (`true` — успешно) ||
+[`boolean`](../../../data-types.md) | `true`, если свойство изменено ||
 || **time**
 [`time`](../../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
 
-HTTP-статус: **400**
+HTTP-статус: **400**, **403**
 
 ```json
 {
@@ -319,30 +325,24 @@ HTTP-статус: **400**
 }
 ```
 
-```json
-{
-    "error": "ERROR_ARGUMENT",
-    "error_description": "Argument 'ENTITY' is null or empty",
-    "argument": "ENTITY"
-}
-```
-
 {% include notitle [обработка ошибок](../../../../_includes/error-info.md) %}
 
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `ERROR_ARGUMENT` | Argument 'ENTITY' is null or empty | Параметр `ENTITY` не передан или пустой после очистки ||
-|| `ERROR_ARGUMENT` | Entity code is too long. Max length is N characters. | Слишком длинное значение `ENTITY` ||
-|| `ERROR_ARGUMENT` | Wrong entity item property type | Передан недопустимый тип `TYPE` ||
-|| `ERROR_ARGUMENT` | Cannot change property type to File | Попытка изменить тип свойства на `F` ||
-|| `ERROR_ENTITY_NOT_FOUND` | Entity not found | Хранилище с переданным `ENTITY` не найдено ||
-|| `ERROR_PROPERTY_NOT_FOUND` | Property not found | Свойство с переданным `PROPERTY` не найдено ||
-|| `ERROR_PROPERTY_ALREADY_EXISTS` | Property <PROPERTY_NEW> already exists | Свойство с кодом `PROPERTY_NEW` уже существует ||
-|| `ACCESS_DENIED` | Access denied! | Недостаточно прав для изменения свойства ||
-|| `ACCESS_DENIED` | Access denied! Application context required | Нет контекста приложения (`clientId`) ||
-|| `ERROR_CORE` | Internal error updating entity property. Try updating again. | Внутренняя ошибка при обновлении свойства ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `ERROR_ARGUMENT` | Argument 'ENTITY' is null or empty | Не передан параметр `ENTITY` ||
+|| `400` | `ERROR_ARGUMENT` | Entity code is too long. Max length is 16 characters. | Значение `ENTITY` длиннее допустимого. Предел зависит от приложения, точное число — в тексте ошибки ||
+|| `400` | `ERROR_ARGUMENT` | Wrong entity item property type | В `TYPE` передан тип не из списка ||
+|| `400` | `ERROR_ARGUMENT` | Cannot change property type to File | Тип существующего свойства нельзя сменить на `F` ||
+|| `400` | `ERROR_ENTITY_NOT_FOUND` | Entity not found | Хранилище с указанным `ENTITY` не найдено ||
+|| `400` | `ERROR_PROPERTY_NOT_FOUND` | Property not found | Свойство с указанным `PROPERTY` не найдено или `PROPERTY` не передан ||
+|| `400` | `ERROR_PROPERTY_ALREADY_EXISTS` | Property color already exists | Свойство с кодом из `PROPERTY_NEW` уже есть ||
+|| `400` | `ERROR_CORE` | `Не введено название.<br>` | В `NAME` передана пустая строка ||
+|| `400` | `ERROR_CORE` | `Код свойства не может начинаться с цифры.: 2x<br>` | Код в `PROPERTY_NEW` начинается с цифры ||
+|| `400` | `ERROR_CORE` | Internal error updating entity property. Try updating again. | Внутренняя ошибка, повторите запрос ||
+|| `403` | `ACCESS_DENIED` | Access denied! | У пользователя нет уровня `X` на хранилище ||
+|| `403` | `ACCESS_DENIED` | Access denied! Application context required | Метод вызван не из приложения, например через вебхук ||
 |#
 
 {% include [системные ошибки](../../../../_includes/system-errors.md) %}
@@ -353,4 +353,3 @@ HTTP-статус: **400**
 - [{#T}](./entity-item-property-add.md)
 - [{#T}](./entity-item-property-delete.md)
 - [{#T}](./index.md)
-

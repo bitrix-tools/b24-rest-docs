@@ -13,7 +13,7 @@
 >
 > Кто может выполнять метод: пользователь с уровнем права `W` (запись) или `X` (управление) на хранилище данных
 
-Метод `entity.item.add` добавляет элемент в хранилище данных приложения.
+Метод `entity.item.add` добавляет элемент в хранилище данных приложения и возвращает идентификатор нового элемента.
 
 {% note info "" %}
 
@@ -30,31 +30,41 @@
 || **Название**
 `тип` | **Описание** ||
 || **ENTITY**^*^
-[`string`](../../data-types.md) | Идентификатор хранилища данных приложения. Используйте значение, которое указали при создании хранилища.
+[`string`](../../data-types.md) | Идентификатор хранилища данных приложения. Допустимые символы и предел длины — в разделе [Идентификатор хранилища](../index.md#entity-id).
 
 Получить идентификатор можно методом [entity.get](../entities/entity-get.md)||
-|| **NAME**
+|| **NAME**^*^
 [`string`](../../data-types.md) | Название элемента хранилища ||
+|| **PREVIEW_TEXT**
+[`string`](../../data-types.md) | Текст анонса ||
+|| **DETAIL_TEXT**
+[`string`](../../data-types.md) | Детальный текст ||
+|| **CODE**
+[`string`](../../data-types.md) | Символьный код элемента, например `margherita` ||
+|| **SORT**
+[`integer`](../../data-types.md) | Индекс сортировки. По умолчанию `500` ||
+|| **ACTIVE**
+[`string`](../../data-types.md) | Флаг активности:
+- `Y` — элемент активен, по умолчанию
+- `N` — элемент неактивен ||
 || **PROPERTY_VALUES**
-[`object`](../../data-types.md) | Значения свойств элемента в формате `{"КОД_СВОЙСТВА": значение}`.
+[`object`](../../data-types.md) | Значения свойств элемента в формате `{"КОД_СВОЙСТВА": значение}`. Код пишите в том же регистре, что и при создании свойства.
 
-Обрабатываются только свойства, существующие в хранилище. Список доступных кодов свойств можно получить методом [entity.item.property.get](./properties/entity-item-property-get.md)
+Если свойства с таким кодом в хранилище нет, метод пропустит значение без ошибки. Коды свойств вернет метод [entity.item.property.get](./properties/entity-item-property-get.md).
 
-Для свойств типа файл используется формат из статьи [Как загрузить файлы](../../files/how-to-upload-files.md) ||
+Файл для свойства типа `F` передайте в формате из статьи [Как загрузить файлы](../../files/how-to-upload-files.md) ||
 || **SECTION**
-[`integer`](../../data-types.md) | Идентификатор раздела хранилища ||
+[`integer`](../../data-types.md) | Идентификатор раздела хранилища. Получить идентификатор можно методом [entity.section.get](../sections/entity-section-get.md).
+
+Метод не проверяет, что раздел существует. Если передать неверный идентификатор, элемент создастся, но метод [entity.item.get](./entity-item-get.md) его не вернет ||
 || **DATE_ACTIVE_FROM**
-[`datetime`](../../data-types.md) | Дата начала активности элемента ||
+[`datetime`](../../data-types.md) | Дата начала активности элемента в формате ISO 8601, например `2026-12-01T10:00:00+03:00`. Если дату не удалось распознать, метод ее не сохраняет и ошибку не возвращает ||
 || **DATE_ACTIVE_TO**
-[`datetime`](../../data-types.md) | Дата окончания активности элемента ||
+[`datetime`](../../data-types.md) | Дата окончания активности элемента в формате ISO 8601 ||
 || **PREVIEW_PICTURE**
 [`file`](../../data-types.md) | Картинка анонса элемента. Формат файла — в статье [Как загрузить файлы](../../files/how-to-upload-files.md) ||
 || **DETAIL_PICTURE**
 [`file`](../../data-types.md) | Детальная картинка элемента. Формат файла — в статье [Как загрузить файлы](../../files/how-to-upload-files.md) ||
-|| **UF_**
-[`any`](../../data-types.md) | Пользовательские поля элемента `UF_*`.
-
-Передаются отдельными параметрами в формате `"UF_КОД": значение`, например: `"UF_CRM_1_COLOR": "red"`, `"UF_CRM_1_SIZE": 42` ||
 |#
 
 ## Примеры кода
@@ -321,14 +331,14 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`integer`](../../data-types.md) | Идентификатор созданного элемента ||
+[`integer`](../../data-types.md) | Идентификатор нового элемента ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
 
-HTTP-статус: **400**
+HTTP-статус: **400**, **403**
 
 ```json
 {
@@ -337,27 +347,20 @@ HTTP-статус: **400**
 }
 ```
 
-```json
-{
-    "error": "ERROR_ARGUMENT",
-    "error_description": "Argument 'ENTITY' is null or empty",
-    "argument": "ENTITY"
-}
-```
-
 {% include notitle [обработка ошибок](../../../_includes/error-info.md) %}
 
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `ERROR_ARGUMENT` | Argument 'ENTITY' is null or empty | Параметр `ENTITY` не передан или пустой после очистки ||
-|| `ERROR_ARGUMENT` | Entity code is too long. Max length is N characters. | Слишком длинное значение `ENTITY` ||
-|| `ERROR_ARGUMENT` | Ошибки валидатора полей элемента | Переданы невалидные входные поля ||
-|| `ERROR_ENTITY_NOT_FOUND` | Entity not found | Хранилище с переданным `ENTITY` не найдено ||
-|| `ACCESS_DENIED` | Access denied! | Недостаточно прав для добавления элемента ||
-|| `ACCESS_DENIED` | Access denied! Application context required | Нет контекста приложения (`clientId`) ||
-|| `ERROR_CORE` | Internal error adding entity item. Try adding again. | Внутренняя ошибка при добавлении элемента ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `ERROR_ARGUMENT` | Argument 'ENTITY' is null or empty | Не передан параметр `ENTITY` ||
+|| `400` | `ERROR_ARGUMENT` | Entity code is too long. Max length is 16 characters. | Значение `ENTITY` длиннее допустимого. Предел зависит от приложения, точное число — в тексте ошибки ||
+|| `400` | `ERROR_ARGUMENT` | Wrong format of field `NAME`. | В поле из текста ошибки, например `NAME`, передан массив вместо строки или числа ||
+|| `400` | `ERROR_ENTITY_NOT_FOUND` | Entity not found | Хранилище с указанным `ENTITY` не найдено ||
+|| `400` | `ERROR_CORE` | `Не введено название.<br>` | Не передан параметр `NAME` ||
+|| `400` | `ERROR_CORE` | Internal error adding entity item. Try adding again. | Внутренняя ошибка, повторите запрос ||
+|| `403` | `ACCESS_DENIED` | Access denied! | У пользователя нет уровня `W` или `X` на хранилище ||
+|| `403` | `ACCESS_DENIED` | Access denied! Application context required | Метод вызван не из приложения, например через вебхук ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

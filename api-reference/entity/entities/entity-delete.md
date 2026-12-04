@@ -13,14 +13,13 @@
 >
 > Кто может выполнять метод: пользователь с уровнем права `X` (управление) на хранилище данных
 
-Метод `entity.delete` удаляет хранилище данных приложения.
+Метод `entity.delete` удаляет хранилище данных приложения вместе со всеми его разделами, элементами и свойствами элементов.
 
-{% note info "" %}
+{% note warning "" %}
 
-Метод работает только в контексте [приложения](../../../settings/app-installation/index.md).
+Восстановить удаленные данные нельзя. Если создать хранилище с тем же `ENTITY` заново, оно будет пустым. Чтобы сохранить данные, перед удалением получите их методами [entity.section.get](../sections/entity-section-get.md), [entity.item.get](../items/entity-item-get.md) и [entity.item.property.get](../items/properties/entity-item-property-get.md).
 
 {% endnote %}
-
 
 ## Параметры метода
 
@@ -30,7 +29,7 @@
 || **Название**
 `тип` | **Описание** ||
 || **ENTITY**^*^
-[`string`](../../data-types.md) | Идентификатор хранилища данных приложения. Используйте значение, которое указали при создании хранилища. 
+[`string`](../../data-types.md) | Идентификатор хранилища данных приложения.
 
 Получить идентификатор можно методом [entity.get](./entity-get.md) ||
 |#
@@ -251,14 +250,14 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`boolean`](../../data-types.md) | Результат выполнения метода. Для успешного удаления возвращается `true` ||
+[`boolean`](../../data-types.md) | `true`, если хранилище удалено ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
 
-HTTP-статус: **400**
+HTTP-статус: **400**, **403**
 
 ```json
 {
@@ -272,12 +271,13 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `ERROR_ARGUMENT` | Argument 'ENTITY' is null or empty | Параметр `ENTITY` не передан или пустой после очистки ||
-|| `ERROR_ARGUMENT` | Entity code is too long. Max length is N characters. | Слишком длинное значение `ENTITY` ||
-|| `ERROR_ENTITY_NOT_FOUND` | Entity not found | Хранилище с переданным `ENTITY` не найдено ||
-|| `ACCESS_DENIED` | Access denied! | Недостаточно прав для удаления хранилища ||
-|| `ERROR_CORE` | Internal error deleting entity. Try deleting again. | Внутренняя ошибка при удалении хранилища ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `ERROR_ARGUMENT` | Argument 'ENTITY' is null or empty | Не передан параметр `ENTITY` ||
+|| `400` | `ERROR_ARGUMENT` | Entity code is too long. Max length is 16 characters. | Значение `ENTITY` длиннее допустимого ||
+|| `400` | `ERROR_ENTITY_NOT_FOUND` | Entity not found | Хранилище с указанным `ENTITY` не найдено ||
+|| `400` | `ERROR_CORE` | Internal error deleting entity. Try deleting again. | Внутренняя ошибка, повторите запрос ||
+|| `403` | `ACCESS_DENIED` | Access denied! | У пользователя нет уровня `X` на хранилище ||
+|| `403` | `ACCESS_DENIED` | Access denied! Application context required | Метод вызван не из приложения, например через вебхук ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
@@ -288,3 +288,4 @@ HTTP-статус: **400**
 - [{#T}](./entity-update.md)
 - [{#T}](./entity-get.md)
 - [{#T}](./entity-rights.md)
+- [{#T}](./index.md)

@@ -13,6 +13,8 @@
 >
 > Кто может выполнять метод: пользователь с уровнем права `W` (запись) или `X` (управление) на хранилище данных
 
+Метод `entity.item.update` изменяет элемент хранилища данных приложения: поля, значения свойств и раздел.
+
 {% note info "" %}
 
 Метод работает только в контексте [приложения](../../../settings/app-installation/index.md).
@@ -28,40 +30,52 @@
 || **Название**
 `тип` | **Описание** ||
 || **ENTITY**^*^
-[`string`](../../data-types.md) | Идентификатор хранилища данных приложения. Используйте значение, которое указали при создании хранилища.
+[`string`](../../data-types.md) | Идентификатор хранилища данных приложения. Допустимые символы и предел длины — в разделе [Идентификатор хранилища](../index.md#entity-id).
 
 Получить идентификатор можно методом [entity.get](../entities/entity-get.md) ||
 || **ID**^*^
-[`integer`](../../data-types.md) | Идентификатор элемента хранилища 
+[`integer`](../../data-types.md) | Идентификатор элемента хранилища
 
 Получить идентификатор элемента хранилища можно методом [entity.item.get](./entity-item-get.md)||
 || **NAME**
-[`string`](../../data-types.md) | Новое название элемента хранилища ||
+[`string`](../../data-types.md) | Новое название элемента хранилища. Пустую строку передать нельзя: метод ответит ошибкой ||
+|| **PREVIEW_TEXT**
+[`string`](../../data-types.md) | Текст анонса ||
+|| **DETAIL_TEXT**
+[`string`](../../data-types.md) | Детальный текст ||
+|| **CODE**
+[`string`](../../data-types.md) | Символьный код элемента ||
+|| **SORT**
+[`integer`](../../data-types.md) | Индекс сортировки ||
+|| **ACTIVE**
+[`string`](../../data-types.md) | Флаг активности:
+- `Y` — элемент активен
+- `N` — элемент неактивен ||
 || **PROPERTY_VALUES**
-[`object`](../../data-types.md) | Значения свойств элемента в формате `{"КОД_СВОЙСТВА": значение}`.
+[`object`](../../data-types.md) | Значения свойств элемента в формате `{"КОД_СВОЙСТВА": значение}`. Свойства, которых нет в объекте, сохраняют прежние значения. Чтобы очистить значение, передайте пустую строку. Файл в свойстве типа `F` так не удалить: пустая строка и `false` его не меняют.
 
-Список доступных кодов свойств можно получить методом [entity.item.property.get](./properties/entity-item-property-get.md).
+Список кодов свойств можно получить методом [entity.item.property.get](./properties/entity-item-property-get.md).
 
-Для свойств типа файл используется формат из статьи [Как загрузить файлы](../../files/how-to-upload-files.md) ||
+Файл для свойства типа `F` передайте в формате из статьи [Как загрузить файлы](../../files/how-to-upload-files.md) ||
 || **SECTION**
-[`integer`](../../data-types.md) | Идентификатор раздела хранилища ||
+[`integer`](../../data-types.md) | Идентификатор раздела хранилища. Получить идентификатор можно методом [entity.section.get](../sections/entity-section-get.md).
+
+Метод не проверяет, что раздел существует. Если передать неверный идентификатор, элемент пропадет из ответа метода [entity.item.get](./entity-item-get.md). Чтобы он вернулся, задайте элементу существующий раздел ||
 || **DATE_ACTIVE_FROM**
-[`datetime`](../../data-types.md) | Дата начала активности элемента ||
+[`datetime`](../../data-types.md) | Дата начала активности элемента в формате ISO 8601, например `2026-12-01T10:00:00+03:00` ||
 || **DATE_ACTIVE_TO**
-[`datetime`](../../data-types.md) | Дата окончания активности элемента ||
+[`datetime`](../../data-types.md) | Дата окончания активности элемента в формате ISO 8601 ||
 || **PREVIEW_PICTURE**
 [`file`](../../data-types.md) | Картинка анонса элемента. Формат файла — в статье [Как загрузить файлы](../../files/how-to-upload-files.md).
 
-Если передать `false`, картинка будет удалена ||
+Чтобы удалить картинку, передайте `false` ||
 || **DETAIL_PICTURE**
 [`file`](../../data-types.md) | Детальная картинка элемента. Формат файла — в статье [Как загрузить файлы](../../files/how-to-upload-files.md).
 
-Если передать `false`, картинка будет удалена ||
-|| **UF_**
-[`any`](../../data-types.md) | Пользовательские поля элемента `UF_*`.
-
-Передаются отдельными параметрами в формате `"UF_КОД": значение`, например: `"UF_CRM_1_COLOR": "red"`, `"UF_CRM_1_SIZE": 42` ||
+Чтобы удалить картинку, передайте `false` ||
 |#
+
+Непереданные поля не меняются.
 
 ## Примеры кода
 
@@ -335,14 +349,14 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`boolean`](../../data-types.md) | Результат обновления элемента (`true` — успешно) ||
+[`boolean`](../../data-types.md) | `true`, если элемент обновлен ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
 
-HTTP-статус: **400**
+HTTP-статус: **400**, **403**
 
 ```json
 {
@@ -351,29 +365,22 @@ HTTP-статус: **400**
 }
 ```
 
-```json
-{
-    "error": "ERROR_ARGUMENT",
-    "error_description": "Argument 'ENTITY' is null or empty",
-    "argument": "ENTITY"
-}
-```
-
 {% include notitle [обработка ошибок](../../../_includes/error-info.md) %}
 
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `ERROR_ARGUMENT` | Argument 'ENTITY' is null or empty | Параметр `ENTITY` не передан или пустой после очистки ||
-|| `ERROR_ARGUMENT` | Entity code is too long. Max length is N characters. | Слишком длинное значение `ENTITY` ||
-|| `ERROR_ARGUMENT` | Argument 'ID' is null or empty | Параметр `ID` не передан или `<= 0` ||
-|| `ERROR_ARGUMENT` | Ошибки валидатора полей элемента | Переданы невалидные входные поля ||
-|| `ERROR_ENTITY_NOT_FOUND` | Entity not found | Хранилище с переданным `ENTITY` не найдено ||
-|| `ERROR_ITEM_NOT_FOUND` | Item not found | Элемент с переданным `ID` не найден в хранилище ||
-|| `ACCESS_DENIED` | Access denied! | Недостаточно прав для обновления элемента ||
-|| `ACCESS_DENIED` | Access denied! Application context required | Нет контекста приложения (`clientId`) ||
-|| `ERROR_CORE` | Internal error updating entity item. Try updating again. | Внутренняя ошибка при обновлении элемента ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `ERROR_ARGUMENT` | Argument 'ENTITY' is null or empty | Не передан параметр `ENTITY` ||
+|| `400` | `ERROR_ARGUMENT` | Entity code is too long. Max length is 16 characters. | Значение `ENTITY` длиннее допустимого. Предел зависит от приложения, точное число — в тексте ошибки ||
+|| `400` | `ERROR_ARGUMENT` | Argument 'ID' is null or empty | Не передан параметр `ID` или он не больше `0` ||
+|| `400` | `ERROR_ARGUMENT` | Wrong format of field `NAME`. | В поле из текста ошибки, например `NAME`, передан массив вместо строки или числа ||
+|| `400` | `ERROR_ENTITY_NOT_FOUND` | Entity not found | Хранилище с указанным `ENTITY` не найдено ||
+|| `400` | `ERROR_ITEM_NOT_FOUND` | Item not found | Элемент с указанным `ID` не найден в хранилище ||
+|| `400` | `ERROR_CORE` | `Не введено название.<br>` | В `NAME` передана пустая строка ||
+|| `400` | `ERROR_CORE` | Internal error updating entity item. Try updating again. | Внутренняя ошибка, повторите запрос ||
+|| `403` | `ACCESS_DENIED` | Access denied! | У пользователя нет уровня `W` или `X` на хранилище ||
+|| `403` | `ACCESS_DENIED` | Access denied! Application context required | Метод вызван не из приложения, например через вебхук ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
