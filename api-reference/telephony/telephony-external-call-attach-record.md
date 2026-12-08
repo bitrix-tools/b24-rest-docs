@@ -340,7 +340,7 @@ HTTP-статус: **200**
 ```json
 {
     "result": {
-        "uploadUrl": "https://test.bitrix24.ru/rest/upload.json?auth=2ae2af690000071b006e2cf2000004f5000007e78a418f2bdef34c831de35c35aaa7ac&token=telephony%7CY2FsbElkPWV4dGVybmFsQ2FsbC43MTZmMWNiNzNkZWY5NzAwYTIzODQyYWRmWRxVVVhdzE%3D%7CInekVhYWE3YWMi.rgOHch62uz5kg9GEslf46sPRmN5MYa/kxBkWcOQtZ/8=",
+        "uploadUrl": "https://test.bitrix24.ru/rest/upload.json?auth=a1b2c3d4e5f6a7b8c9d0...&token=telephony%7Ca1b2c3...",
         "fieldName": "file"
     },
     "time": {

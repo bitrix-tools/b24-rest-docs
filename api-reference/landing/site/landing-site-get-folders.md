@@ -11,7 +11,7 @@
 
 > Scope: [`landing`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: любой пользователь с правом «просмотр» сайта
+> Кто может выполнять метод: пользователь с правом «просмотр» сайта
 
 Метод `landing.site.getFolders` возвращает список папок сайта.
 
@@ -25,13 +25,19 @@
 || **scope**
 [`string`](../../data-types.md) | Внутренний скоуп лендингов. Он не связан с REST-скоупом `landing` в названии метода.
 
-Значение `scope` должно соответствовать типу сайта [(подробное описание)](../types.md) ||
+Возможные значения: `KNOWLEDGE`, `GROUP`, `VIBE` или прежнее `MAINPAGE`. Для сайтов типов `PAGE`, `STORE` и `SMN` параметр не передают, для `VIBE` — не передают или передают `VIBE` либо `MAINPAGE`. Для баз знаний `KNOWLEDGE` и `GROUP` передайте `scope`, который совпадает с типом сайта [(подробное описание)](../types.md) ||
 || **siteId***
 [`integer`](../../data-types.md) | Идентификатор сайта, для которого запрашиваются папки.
 
 Идентификатор сайта можно получить с помощью метода [landing.site.getList](./landing-site-get-list.md) или из результата метода [landing.site.add](./landing-site-add.md) ||
 || **filter**
-[`object`](../../data-types.md) | Фильтр по полям папки [(подробное описание)](#filter) ||
+[`object`](../../data-types.md) | Фильтр по полям папки в формате `{"поле": "значение"}` [(подробное описание)](#filter).
+
+Перед кодом поля можно указать оператор: `=` — равно, `!` или `!=` — не равно, `>`, `>=`, `<`, `<=` — больше или меньше, `%` — содержит подстроку, `@` — одно из значений массива, `!@` — ни одно из значений массива. Массив без оператора тоже отбирает несколько значений: `{"ID": [3, 33]}`.
+
+Фильтр всегда ограничен сайтом `siteId`: условие с `LOGIC: "OR"` не выводит выборку за пределы сайта.
+
+Если параметр не передан, метод возвращает все папки сайта, кроме удаленных ||
 |#
 
 ### Параметр filter {#filter}
@@ -42,15 +48,21 @@
 || **ID**
 [`integer`](../../data-types.md) | Идентификатор папки ||
 || **PARENT_ID**
-[`integer`](../../data-types.md) \| `null` | Идентификатор родительской папки. Если передать `0`, `null`, `false` или пустую строку, значение будет приведено к `null`, это выборка папок верхнего уровня ||
+[`integer`](../../data-types.md) \| `null` | Идентификатор родительской папки. Если передать `0`, `null`, `false` или пустую строку, метод вернет папки верхнего уровня ||
 || **INDEX_ID**
-[`integer`](../../data-types.md) | Идентификатор индексной страницы папки ||
+[`integer`](../../data-types.md) | Идентификатор главной страницы папки ||
 || **ACTIVE**
-[`string`](../../data-types.md) | Флаг активности `Y/N` ||
+[`string`](../../data-types.md) | Признак публикации папки:
+- `Y` — опубликована
+- `N` — не опубликована ||
 || **DELETED**
-[`string`](../../data-types.md) | Флаг удаления `Y/N` ||
-|| **=DELETED**
-[`string`](../../data-types.md) | Точное сравнение флага удаления. Если в запросе нет `DELETED` и `=DELETED`, метод автоматически добавляет `=DELETED: "N"` ||
+[`string`](../../data-types.md) | Признак удаления папки:
+- `Y` — в корзине
+- `N` — не удалена
+
+Поле можно передать с оператором точного сравнения: `"=DELETED": "Y"`.
+
+Если в фильтре нет `DELETED` и `=DELETED`, метод возвращает только папки с `DELETED: "N"`. Чтобы получить все папки, передайте `"DELETED": ["Y", "N"]` ||
 || **TITLE**
 [`string`](../../data-types.md) | Название папки ||
 || **CODE**
@@ -60,10 +72,16 @@
 || **MODIFIED_BY_ID**
 [`integer`](../../data-types.md) | Идентификатор пользователя, изменившего папку ||
 || **DATE_CREATE**
-[`datetime`](../../data-types.md) | Дата и время создания папки ||
+[`datetime`](../../data-types.md) | Дата и время создания папки в формате поля `DATE_CREATE` из ответа, например `12/28/2021 03:04:04 pm` ||
 || **DATE_MODIFY**
-[`datetime`](../../data-types.md) | Дата и время изменения папки ||
+[`datetime`](../../data-types.md) | Дата и время изменения папки в формате поля `DATE_MODIFY` из ответа ||
 |#
+
+{% note warning "" %}
+
+Даты в формате ISO 8601 и имена полей, которых нет в таблице, метод не принимает и возвращает ошибку `SYSTEM_ERROR`.
+
+{% endnote %}
 
 ## Примеры кода
 
@@ -84,7 +102,7 @@
           "ACTIVE": "Y"
         }
       }' \
-      "https://**put.your-domain-here**/rest/**user_id**/**webhook_code**/landing.site.getFolders.json"
+      "https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/landing.site.getFolders"
     ```
 
 - cURL (OAuth)
@@ -101,7 +119,7 @@
         },
         "auth": "**put_access_token_here**"
       }' \
-      "https://**put.your-domain-here**/rest/landing.site.getFolders.json"
+      "https://**put_your_bitrix24_address**/rest/landing.site.getFolders"
     ```
 
 - JS (TS)
@@ -338,18 +356,18 @@
     		"=DELETED":  "N",
     		"ACTIVE":    "Y",
     	},
-    })
+    }, b24.WithIdempotent())
     if err != nil {
     	return fmt.Errorf("landing.site.getFolders: %w", err)
     }
 
     var items []struct {
-    	ID      b24.ID `json:"ID"`
-    	SiteID  b24.ID `json:"SITE_ID"`
-    	IndexID b24.ID `json:"INDEX_ID"`
-    	Active  string `json:"ACTIVE"`
-    	Deleted string `json:"DELETED"`
-    	Title   string `json:"TITLE"`
+    	ID      b24.ID  `json:"ID"`
+    	SiteID  b24.ID  `json:"SITE_ID"`
+    	IndexID *b24.ID `json:"INDEX_ID"` // nil, если главная страница папки не задана
+    	Active  string  `json:"ACTIVE"`
+    	Deleted string  `json:"DELETED"`
+    	Title   string  `json:"TITLE"`
     }
     if err := json.Unmarshal(res.Result, &items); err != nil {
     	return fmt.Errorf("разбор ответа: %w", err)
@@ -371,12 +389,12 @@ HTTP-статус: **200**
         {
             "ID": "1",
             "PARENT_ID": null,
-            "SITE_ID": "3",
+            "SITE_ID": "1817",
             "INDEX_ID": "9",
             "ACTIVE": "Y",
             "DELETED": "N",
-            "TITLE": "тест переноса страниц",
-            "CODE": "change",
+            "TITLE": "Услуги",
+            "CODE": "services",
             "CREATED_BY_ID": "1",
             "MODIFIED_BY_ID": "29",
             "DATE_CREATE": "11/12/2021 08:39:53 pm",
@@ -387,12 +405,12 @@ HTTP-статус: **200**
         {
             "ID": "33",
             "PARENT_ID": null,
-            "SITE_ID": "3",
+            "SITE_ID": "1817",
             "INDEX_ID": null,
             "ACTIVE": "Y",
             "DELETED": "N",
-            "TITLE": "mobile",
-            "CODE": "mobile",
+            "TITLE": "Акции",
+            "CODE": "promo",
             "CREATED_BY_ID": "29",
             "MODIFIED_BY_ID": "29",
             "DATE_CREATE": "12/08/2021 10:23:37 am",
@@ -403,12 +421,12 @@ HTTP-статус: **200**
         {
             "ID": "3",
             "PARENT_ID": null,
-            "SITE_ID": "3",
+            "SITE_ID": "1817",
             "INDEX_ID": "45",
             "ACTIVE": "Y",
             "DELETED": "N",
-            "TITLE": "вложение 1",
-            "CODE": "vlozhenie1",
+            "TITLE": "О компании",
+            "CODE": "okompanii",
             "CREATED_BY_ID": "1",
             "MODIFIED_BY_ID": "29",
             "DATE_CREATE": "11/12/2021 08:39:53 pm",
@@ -436,7 +454,9 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`object[]`](../../data-types.md) | Список папок сайта [(подробное описание)](#folder). Метод может вернуть `result: []` без ошибки, если в сайте нет папок или у пользователя нет права «просмотр» для указанного сайта ||
+[`object[]`](../../data-types.md) | Список папок сайта [(подробное описание)](#folder). Папки отсортированы по `DATE_MODIFY` от новых к старым. Постраничной навигации нет: метод возвращает все подходящие папки.
+
+Метод возвращает `result: []` без ошибки, если подходящих папок нет, сайта с `siteId` нет или у пользователя нет права «просмотр» этого сайта ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -453,11 +473,11 @@ HTTP-статус: **200**
 || **SITE_ID**
 [`string`](../../data-types.md) | Идентификатор сайта ||
 || **INDEX_ID**
-[`string`](../../data-types.md) \| `null` | Идентификатор индексной страницы папки ||
+[`string`](../../data-types.md) \| `null` | Идентификатор главной страницы папки. `null`, если главная страница не задана ||
 || **ACTIVE**
-[`string`](../../data-types.md) | Флаг активности `Y/N` ||
+[`string`](../../data-types.md) | Признак публикации папки: `Y` — опубликована, `N` — не опубликована ||
 || **DELETED**
-[`string`](../../data-types.md) | Флаг удаления `Y/N` ||
+[`string`](../../data-types.md) | Признак удаления папки: `Y` — в корзине, `N` — не удалена ||
 || **TITLE**
 [`string`](../../data-types.md) | Название папки ||
 || **CODE**
@@ -492,11 +512,12 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `MISSING_PARAMS` | Не передан обязательный параметр `siteId` ||
-|| `ACCESS_DENIED` | Недостаточно общих прав для вызова методов landing ||
-|| `TYPE_ERROR` | Ошибка типа данных в параметрах вызова метода ||
-|| `SYSTEM_ERROR` | Внутренняя ошибка при выполнении метода ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `MISSING_PARAMS` | Недостаточно параметров вызова, пропущены: siteId | Не передан параметр `siteId` ||
+|| `400` | `TYPE_ERROR` | Неверный тип одного из аргументов вызова. | В `siteId` передано не число ||
+|| `400` | `TYPE_ERROR` | Неверный тип аргумента вызова: filter | В `filter` передан не объект ||
+|| `400` | `ACCESS_DENIED` | Недостаточно прав. | У пользователя нет доступа к разделу «Сайты и магазины» ||
+|| `400` | `SYSTEM_ERROR` | Внутренняя ошибка. Подробности записаны в журнал событий. | В `filter` передано поле, которого нет в таблице, или дата в неподходящем формате ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

@@ -25,7 +25,7 @@
 || **scope**
 [`string`](../../data-types.md) | Внутренний скоуп лендингов. Он не связан с REST-скоупом `landing` в названии метода.
 
-Значение `scope` должно соответствовать типу сайта [(подробное описание)](../types.md) ||
+Возможные значения: `KNOWLEDGE`, `GROUP`, `VIBE` или прежнее `MAINPAGE`. Для сайтов типов `PAGE`, `STORE` и `SMN` параметр не передают, для `VIBE` — не передают или передают `VIBE` либо `MAINPAGE`. Для баз знаний `KNOWLEDGE` и `GROUP` передайте `scope`, который совпадает с типом сайта [(подробное описание)](../types.md) ||
 || **siteId***
 [`integer`](../../data-types.md) | Идентификатор сайта, к которому относится папка.
 
@@ -40,26 +40,36 @@
 
 ### Параметр fields {#fields}
 
-{% include [Сноска об обязательных параметрах](../../../_includes/required.md) %}
-
 #|
 || **Название**
 `тип` | **Описание** ||
 || **TITLE**
-[`string`](../../data-types.md) | Название папки ||
+[`string`](../../data-types.md) | Название папки. Пустая строка не допускается. Если параметр не передан, название не меняется ||
 || **CODE**
-[`string`](../../data-types.md) | Символьный код папки для URL. Код не может содержать символ `/`. 
+[`string`](../../data-types.md) | Символьный код папки для адреса страницы, например `services-catalog`. Если параметр не передан, код не меняется. Пустая строка не допускается.
 
-Если параметр не передан, используется текущее значение `CODE` папки ||
+Код должен быть уникальным среди папок с тем же `PARENT_ID` в этом сайте. Нельзя использовать символ `/`, одинарные, двойные и обратные кавычки, `$`, `\`, `<`, `>`, круглые и фигурные скобки, управляющие символы ||
 || **PARENT_ID**
-[`integer`](../../data-types.md) | Идентификатор родительской папки. 
+[`integer`](../../data-types.md) | Идентификатор родительской папки этого же сайта. Нельзя передать идентификатор самой папки или ее вложенной папки.
 
-Если значение `0`, `null`, пустое или параметр не передан, папка переносится в корень сайта ||
+Если значение `0`, `null` или параметр не передан, папка переносится в корень сайта ||
 || **INDEX_ID**
-[`integer`](../../data-types.md) | Идентификатор индексной страницы папки ||
+[`integer`](../../data-types.md) | Идентификатор главной страницы папки. Страница должна относиться к этому же сайту.
+
+Идентификатор страницы можно получить методом [landing.landing.getList](../page/methods/landing-landing-get-list.md) ||
 || **ACTIVE**
-[`string`](../../data-types.md) | Флаг активности папки `Y/N` ||
+[`string`](../../data-types.md) | Признак публикации папки:
+- `Y` — опубликована
+- `N` — не опубликована
+
+Если параметр не передан, значение не меняется ||
 |#
+
+{% note warning "" %}
+
+Если в `fields` нет `PARENT_ID`, метод переносит папку в корень сайта. Чтобы папка осталась на месте, передавайте текущий `PARENT_ID` из ответа [landing.site.getFolders](./landing-site-get-folders.md).
+
+{% endnote %}
 
 ## Примеры кода
 
@@ -79,11 +89,11 @@
           "TITLE": "Каталог услуг",
           "CODE": "services-catalog",
           "PARENT_ID": 0,
-          "INDEX_ID": 987,
+          "INDEX_ID": 1023,
           "ACTIVE": "Y"
         }
       }' \
-      "https://**put.your-domain-here**/rest/**user_id**/**webhook_code**/landing.site.updateFolder.json"
+      "https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/landing.site.updateFolder"
     ```
 
 - cURL (OAuth)
@@ -98,12 +108,12 @@
           "TITLE": "Каталог услуг",
           "CODE": "services-catalog",
           "PARENT_ID": 0,
-          "INDEX_ID": 987,
+          "INDEX_ID": 1023,
           "ACTIVE": "Y"
         },
         "auth": "**put_access_token_here**"
       }' \
-      "https://**put.your-domain-here**/rest/landing.site.updateFolder.json"
+      "https://**put_your_bitrix24_address**/rest/landing.site.updateFolder"
     ```
 
 - JS (TS)
@@ -123,10 +133,10 @@
           siteId: 1817,
           folderId: 736,
           fields: {
-            TITLE: 'Services Catalog',
+            TITLE: 'Каталог услуг',
             CODE: 'services-catalog',
             PARENT_ID: 0,
-            INDEX_ID: 987,
+            INDEX_ID: 1023,
             ACTIVE: 'Y',
           },
         },
@@ -163,10 +173,10 @@
               siteId: 1817,
               folderId: 736,
               fields: {
-                TITLE: 'Services Catalog',
+                TITLE: 'Каталог услуг',
                 CODE: 'services-catalog',
                 PARENT_ID: 0,
-                INDEX_ID: 987,
+                INDEX_ID: 1023,
                 ACTIVE: 'Y',
               },
             },
@@ -201,10 +211,10 @@
             site_id=1817,
             folder_id=736,
             fields={
-                "TITLE": "Services Catalog",
+                "TITLE": "Каталог услуг",
                 "CODE": "services-catalog",
                 "PARENT_ID": 0,
-                "INDEX_ID": 987,
+                "INDEX_ID": 1023,
                 "ACTIVE": "Y",
             },
         ).response
@@ -238,7 +248,7 @@
                         'TITLE' => 'Каталог услуг',
                         'CODE' => 'services-catalog',
                         'PARENT_ID' => 0,
-                        'INDEX_ID' => 987,
+                        'INDEX_ID' => 1023,
                         'ACTIVE' => 'Y',
                     ],
                 ]
@@ -267,7 +277,7 @@
                 TITLE: 'Каталог услуг',
                 CODE: 'services-catalog',
                 PARENT_ID: 0,
-                INDEX_ID: 987,
+                INDEX_ID: 1023,
                 ACTIVE: 'Y'
             }
         },
@@ -299,7 +309,7 @@
                 'TITLE' => 'Каталог услуг',
                 'CODE' => 'services-catalog',
                 'PARENT_ID' => 0,
-                'INDEX_ID' => 987,
+                'INDEX_ID' => 1023,
                 'ACTIVE' => 'Y',
             ],
         ]
@@ -328,7 +338,7 @@
     		"TITLE":     "Каталог услуг",
     		"CODE":      "services-catalog",
     		"PARENT_ID": 0,
-    		"INDEX_ID":  987,
+    		"INDEX_ID":  1023,
     		"ACTIVE":    "Y",
     	},
     })
@@ -392,11 +402,20 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `MISSING_PARAMS` | Не передан обязательный параметр `siteId`, `folderId` или `fields` ||
-|| `ACCESS_DENIED` | Сайт не найден или доступ к нему запрещен ||
-|| `FOLDER_IS_NOT_UNIQUE` | С таким именем уже определена папка ||
-|| `SLASH_IS_NOT_ALLOWED` | Слеш запрещен в адресе папки ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `MISSING_PARAMS` | Недостаточно параметров вызова, пропущены: fields | Не передан параметр `siteId`, `folderId` или `fields`. В тексте перечисляются все пропущенные параметры ||
+|| `400` | `TYPE_ERROR` | Неверный тип аргумента вызова: fields | В `fields` передан не объект ||
+|| `400` | `TYPE_ERROR` | Неверный тип одного из аргументов вызова. | В `siteId` или `folderId` передано не число ||
+|| `400` | `ACCESS_DENIED` | Сайт не найден или доступ к нему запрещен. | Сайта с `siteId` нет или у пользователя нет права «редактирование» этого сайта ||
+|| `400` | `ACCESS_DENIED` | Папка не найдена или доступ к ней запрещен. | Папки `folderId` или `fields.PARENT_ID` нет в сайте `siteId` ||
+|| `400` | `ACCESS_DENIED` | Недостаточно прав. | У пользователя нет доступа к разделу «Сайты и магазины» ||
+|| `400` | `MOVE_RESTRICTION` | Невозможно переместить папку. | В `fields.PARENT_ID` передан идентификатор самой папки или ее вложенной папки ||
+|| `400` | `FOLDER_INDEX_OUT_OF_SITE` | Главная страница папки должна быть страницей этого же сайта. | Страница из `fields.INDEX_ID` относится к другому сайту или не существует ||
+|| `400` | `BX_EMPTY_REQUIRED` | Не заполнено обязательное поле "Название папки" | В `fields.TITLE` передана пустая строка ||
+|| `400` | `BX_EMPTY_REQUIRED` | Не заполнено обязательное поле "Символьный код папки" | В `fields.CODE` передана пустая строка ||
+|| `400` | `FOLDER_IS_NOT_UNIQUE` | С таким именем уже определена папка | Папка с таким `CODE` уже есть в этом сайте на том же уровне вложенности ||
+|| `400` | `SLASH_IS_NOT_ALLOWED` | Слеш запрещен в адресе папки. | В `fields.CODE` передан символ `/` ||
+|| `400` | `WRONG_CODE_CHARS` | Folder address contains forbidden characters. | В `fields.CODE` передан запрещенный символ: кавычка, `$`, `\`, `<`, `>`, скобка или управляющий символ ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

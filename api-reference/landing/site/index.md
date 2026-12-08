@@ -9,27 +9,36 @@
 
 {% endnote %}
 
-Сайт объединяет страницы, папки, настройки публикации, адреса и права доступа. Методами `landing.site.*` создают сайты и папки, получают список сайтов, публикуют и снимают с публикации контент, удаляют и восстанавливают сайты.
-
-Список всех сайтов в Битрикс24 можно получить методом [landing.site.getList](./landing-site-get-list.md). Чтобы добавить новый сайт, используйте метод [landing.site.add](./landing-site-add.md).
+Сайт в Битрикс24 — контейнер для страниц. Он хранит адрес и домен, тему оформления, счетчики аналитики, папки и служебные страницы. Методы `landing.site.*` используют, когда интеграции нужно создать сайт или магазин, найти сайты по фильтру, изменить их настройки, опубликовать, перенести в корзину или экспортировать. Страницы сайта и права доступа к нему управляются методами других разделов, ссылки на них — ниже.
 
 > Быстрый переход: [все методы](#all-methods)
 >
 > Пользовательская документация: [Как создать и настроить сайт в Битрикс24](https://helpdesk.bitrix24.ru/open/25309314/)
 
+## Типы сайтов
+
+Тип сайта хранится в поле `TYPE`: сайт, интернет-магазин, главная страница Битрикс24 или база знаний. От типа зависит внутренний параметр `scope` в методах. Значения типов и правила передачи `scope` описаны в статье [Работа с типами сайтов и скоупами](../types.md).
+
 ## Как начать работу с сайтом
 
-1. Создайте сайт методом [landing.site.add](./landing-site-add.md) или получите существующий сайт методом [landing.site.getList](./landing-site-get-list.md).
-2. Добавьте страницы методами [landing.landing.*](../page/methods/index.md).
-3. При необходимости сгруппируйте страницы в папки методами [landing.site.addFolder](./landing-site-add-folder.md) и [landing.site.updateFolder](./landing-site-update-folder.md).
-4. Опубликуйте сайт методом [landing.site.publication](./landing-site-publication.md) и получите публичный адрес методом [landing.site.getPublicUrl](./landing-site-get-public-url.md).
-5. Настройте права доступа методами раздела [Права в сайтах и магазинах](../rights/index.md).
+1. Создайте сайт методом [landing.site.add](./landing-site-add.md) или получите существующий сайт методом [landing.site.getList](./landing-site-get-list.md)
+2. Добавьте страницы методами [landing.landing.*](../page/methods/index.md)
+3. При необходимости сгруппируйте страницы в папки, подробнее — в разделе [Страницы и папки сайта](#pages-folders)
+4. Опубликуйте сайт, подробнее — в разделе [Публикация сайта](#publication). Публичный адрес сайта возвращает метод [landing.site.getPublicUrl](./landing-site-get-public-url.md)
+5. Настройте права доступа методами раздела [Права в сайтах и магазинах](../rights/index.md)
 
-## Структура сайта
+## Поля сайта {#fields}
 
-**Страницы.** Хранят контент сайта. Управляются методами [landing.landing.*](../page/methods/index.md).
+Поля сайта делятся на две группы:
 
-**Папки.** Необязательны. Используются для группировки страниц сайта и упрощают навигацию по сайту:
+- основные поля — название, адрес, тип, домен, статус публикации, признак корзины и служебные страницы. Их передают в параметре `fields` методов [landing.site.add](./landing-site-add.md) и [landing.site.update](./landing-site-update.md) и получают методом [landing.site.getList](./landing-site-get-list.md). Описание — в статье [Поля сайта](./base-fields.md)
+- дополнительные поля — тема, шрифты, фон, счетчики аналитики, пользовательский код. Их передают в объекте `fields.ADDITIONAL_FIELDS` тех же методов и получают методом [landing.site.getadditionalfields](./landing-site-get-additional-fields.md). Описание — в статье [Дополнительные поля сайта](./additional-fields.md)
+
+## Страницы и папки сайта {#pages-folders}
+
+**Страницы.** Хранят контент сайта и привязаны к нему полем `SITE_ID`. Управляются методами [landing.landing.*](../page/methods/index.md).
+
+**Папки.** Необязательны. Группируют страницы сайта и формируют вложенные адреса:
 
 - создать новую папку — метод [landing.site.addFolder](./landing-site-add-folder.md)
 - изменить параметры папки — метод [landing.site.updateFolder](./landing-site-update-folder.md)
@@ -44,33 +53,50 @@
 
 ## Связь сайтов с другими объектами
 
-**Пользователь.** Сайт имеет привязку к пользователям по числовым идентификаторам в параметрах `CREATED_BY_ID` и `MODIFIED_BY_ID`. Получить идентификатор пользователя можно методом [user.get](../../user/user-get.md).
+Сайт связан с пользователями, страницами, шаблонами представления и типовыми решениями.
 
-## Действия с сайтами
+**Пользователь.** Автор и последний редактор сайта хранятся в полях `CREATED_BY_ID` и `MODIFIED_BY_ID`. Битрикс24 заполняет их сам, данные пользователя по идентификатору возвращает метод [user.get](../../user/user-get.md).
 
-Сайты можно обновлять методом [landing.site.update](./landing-site-update.md). Метод изменяет название, описание, главную страницу, цветовую палитру и другие параметры.
+**Страницы.** Главную страницу и страницы ошибок `404` и `503` задают полями `LANDING_ID_INDEX`, `LANDING_ID_404` и `LANDING_ID_503` в методе [landing.site.update](./landing-site-update.md). Идентификаторы страниц возвращает метод [landing.landing.getList](../page/methods/landing-landing-get-list.md).
 
-Данные сайта можно экспортировать в массив методом [landing.site.fullExport](./landing-site-full-export.md). Далее массив используют в методе [landing.demos.register](../demos/landing-demos-register.md).
+**Шаблон представления.** Поле `TPL_ID` хранит идентификатор шаблона сайта. Список шаблонов возвращает метод [landing.template.getList](../template/landing-template-get-list.md).
 
-## Как опубликовать контент сайта
+**Типовое решение.** Метод [landing.site.fullExport](./landing-site-full-export.md) выгружает сайт со страницами в массив, который можно зарегистрировать как типовое решение методом [landing.demos.register](../demos/landing-demos-register.md).
 
-Чтобы сделать сайт доступным, вызовите метод [landing.site.publication](./landing-site-publication.md). После публикации сайт получает уникальный URL. Получить его можно методом [landing.site.getPublicUrl](./landing-site-get-public-url.md).
+## Как изменить сайт
 
-Когда необходимо опубликовать отдельную папку, используйте метод [landing.site.publicationFolder](./landing-site-publication-folder.md).
+Все изменения настроек сайта выполняет метод [landing.site.update](./landing-site-update.md): в `fields` передают только поля, которые нужно изменить. Какие поля есть у сайта, описано в разделе [Поля сайта](#fields).
 
-## Как снять сайт с публикации
+#|
+|| **Задача** | **Что передать в landing.site.update** ||
+|| Переименовать сайт или сменить адрес | `TITLE`, `CODE`, `DOMAIN_ID` ||
+|| Назначить главную страницу и страницы ошибок | `LANDING_ID_INDEX`, `LANDING_ID_404`, `LANDING_ID_503` ||
+|| Изменить тему, счетчики аналитики или пользовательский код | Коды дополнительных полей в `ADDITIONAL_FIELDS` ||
+|| Сменить тип сайта | `TYPE`. Ограничения при смене типа описаны в статье [Работа с типами сайтов и скоупами](../types.md) ||
+|#
 
-Вы можете снять с публикации:
+Статус публикации через `landing.site.update` не меняется, для этого есть методы из раздела [Публикация сайта](#publication).
 
-- весь сайт методом [landing.site.unpublic](./landing-site-unpublic.md)
-- отдельную папку методом [landing.site.unPublicFolder](./landing-site-unpublic-folder.md)
-- отдельную страницу методом [landing.landing.unpublic](../page/methods/landing-landing-unpublic.md)
+## Публикация сайта {#publication}
 
-## Как удалить папки и сайт
+Публиковать и снимать с публикации можно весь сайт, отдельную папку или страницу:
 
-Отдельную папку можно переместить в корзину методом [landing.site.markFolderDelete](./landing-site-mark-folder-delete.md). Если необходимо переместить весь сайт, используйте метод [landing.site.markDelete](./landing-site-mark-delete.md). Удаленные в корзину папки и сайт можно восстановить с помощью методов [landing.site.markFolderUnDelete](./landing-site-mark-folder-undelete.md) и [landing.site.markUnDelete](./landing-site-mark-undelete.md) в течение 30 дней.
+- сайт — методы [landing.site.publication](./landing-site-publication.md) и [landing.site.unpublic](./landing-site-unpublic.md)
+- папку вместе с родительскими папками — методы [landing.site.publicationFolder](./landing-site-publication-folder.md) и [landing.site.unPublicFolder](./landing-site-unpublic-folder.md)
+- страницу — методы [landing.landing.publication](../page/methods/landing-landing-publication.md) и [landing.landing.unpublic](../page/methods/landing-landing-unpublic.md)
 
-Чтобы удалить сайт без возможности восстановления, нужно использовать метод [landing.site.delete](./landing-site-delete.md). Он уничтожит сайт со всеми папками и страницами навсегда.
+Что именно публикует каждый метод, описано на его странице.
+
+## Корзина и удаление сайта
+
+Сайт и отдельную папку можно перенести в корзину и восстановить:
+
+- сайт — методы [landing.site.markDelete](./landing-site-mark-delete.md) и [landing.site.markUnDelete](./landing-site-mark-undelete.md)
+- папку вместе с ее страницами — методы [landing.site.markFolderDelete](./landing-site-mark-folder-delete.md) и [landing.site.markFolderUnDelete](./landing-site-mark-folder-undelete.md)
+
+Срок хранения в корзине и состояние объектов после восстановления описаны на страницах методов.
+
+Чтобы удалить сайт без возможности восстановления, используйте метод [landing.site.delete](./landing-site-delete.md). Условия удаления описаны на странице метода.
 
 {% note tip "Пользовательская документация" %}
 
@@ -99,25 +125,33 @@
 >
 > Кто может выполнять методы: в зависимости от метода
 
+### Сайты
+
 #|
-|| **Метод** | **Описание** | **С версии** ||
-|| [landing.site.add](./landing-site-add.md) | Добавляет сайт | ||
-|| [landing.site.addFolder](./landing-site-add-folder.md) | Добавляет папку в сайт | 21.800.0 ||
-|| [landing.site.delete](./landing-site-delete.md) | Удаляет сайт | ||
-|| [landing.site.fullExport](./landing-site-full-export.md) | Экспортирует сайт и все его страницы в специальный массив | ||
-|| [landing.site.getFolders](./landing-site-get-folders.md) | Получает папки сайта | 21.800.0 ||
-|| [landing.site.getList](./landing-site-get-list.md) | Получает список сайтов | ||
-|| [landing.site.getPreview](./landing-site-get-preview.md) | Возвращает URL изображения-превью сайта | 21.800.0 ||
-|| [landing.site.getPublicUrl](./landing-site-get-public-url.md) | Возвращает публичный URL сайта | 18.7.500 ||
-|| [landing.site.getadditionalfields](./landing-site-get-additional-fields.md) | Получает дополнительные поля сайта | ||
-|| [landing.site.markDelete](./landing-site-mark-delete.md) | Помечает сайт как удаленный | ||
-|| [landing.site.markFolderDelete](./landing-site-mark-folder-delete.md) | Помечает папку как удаленную | 21.800.0 ||
-|| [landing.site.markFolderUnDelete](./landing-site-mark-folder-undelete.md) | Восстанавливает папку из корзины | 21.800.0 ||
-|| [landing.site.markUnDelete](./landing-site-mark-undelete.md) | Восстанавливает сайт из корзины | ||
-|| [landing.site.publication](./landing-site-publication.md) | Публикует сайт и все его страницы | ||
-|| [landing.site.publicationFolder](./landing-site-publication-folder.md) | Публикует папку сайта | 21.800.0 ||
-|| [landing.site.unPublicFolder](./landing-site-unpublic-folder.md) | Снимает с публикации папку сайта | 21.800.0 ||
-|| [landing.site.unpublic](./landing-site-unpublic.md) | Снимает с публикации сайт и все его страницы | ||
-|| [landing.site.update](./landing-site-update.md) | Обновляет параметры сайта | ||
-|| [landing.site.updateFolder](./landing-site-update-folder.md) | Обновляет параметры папки | 21.800.0 ||
+|| **Метод** | **Описание** ||
+|| [landing.site.add](./landing-site-add.md) | Добавляет сайт ||
+|| [landing.site.update](./landing-site-update.md) | Обновляет параметры сайта ||
+|| [landing.site.getList](./landing-site-get-list.md) | Получает список сайтов ||
+|| [landing.site.delete](./landing-site-delete.md) | Удаляет сайт без возможности восстановления ||
+|| [landing.site.markDelete](./landing-site-mark-delete.md) | Переносит сайт в корзину ||
+|| [landing.site.markUnDelete](./landing-site-mark-undelete.md) | Восстанавливает сайт из корзины ||
+|| [landing.site.publication](./landing-site-publication.md) | Публикует сайт, его страницы и папки, кроме объектов в корзине ||
+|| [landing.site.unpublic](./landing-site-unpublic.md) | Снимает с публикации сайт и все его страницы ||
+|| [landing.site.getPublicUrl](./landing-site-get-public-url.md) | Возвращает публичный URL сайта ||
+|| [landing.site.getPreview](./landing-site-get-preview.md) | Возвращает URL изображения-превью сайта ||
+|| [landing.site.getadditionalfields](./landing-site-get-additional-fields.md) | Получает дополнительные поля сайта ||
+|| [landing.site.fullExport](./landing-site-full-export.md) | Экспортирует сайт и все его страницы в массив ||
+|#
+
+### Папки
+
+#|
+|| **Метод** | **Описание** ||
+|| [landing.site.addFolder](./landing-site-add-folder.md) | Добавляет папку в сайт ||
+|| [landing.site.updateFolder](./landing-site-update-folder.md) | Обновляет параметры папки ||
+|| [landing.site.getFolders](./landing-site-get-folders.md) | Получает папки сайта ||
+|| [landing.site.markFolderDelete](./landing-site-mark-folder-delete.md) | Переносит папку и ее страницы в корзину ||
+|| [landing.site.markFolderUnDelete](./landing-site-mark-folder-undelete.md) | Восстанавливает папку из корзины ||
+|| [landing.site.publicationFolder](./landing-site-publication-folder.md) | Публикует папку и ее родительские папки ||
+|| [landing.site.unPublicFolder](./landing-site-unpublic-folder.md) | Снимает с публикации папку и ее родительские папки ||
 |#

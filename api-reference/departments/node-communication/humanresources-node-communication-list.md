@@ -40,7 +40,7 @@
 
 {% note info "" %}
 
-Вызов нового api отличается добавлением параметра `/api/` в запросе:
+Вызов нового API отличается добавлением параметра `/api/` в запросе:
 
 `https://{адрес_установки}/rest/api/{user_id}/{токен_вебхука}/humanresources.node.communication.list`
 
@@ -191,6 +191,7 @@
     except Exception as error:
         print(f"Непредвиденная ошибка: {error}")
     ```
+
 - PHP
 
     SDK пока не поддерживают в вызовах адрес /rest/api/. Используйте прямые HTTP-запросы, например, через curl, fetch.
@@ -265,15 +266,29 @@
     	return fmt.Errorf("humanresources.node.communication.list: %w", err)
     }
 
+    type communication struct {
+    	ID             int    `json:"id"`
+    	DialogID       string `json:"dialogId"`
+    	Title          string `json:"title"`
+    	Type           string `json:"type"`
+    	OriginalNodeID *int   `json:"originalNodeId"`
+    }
+
     var item struct {
-    	ChannelsNoAccess int `json:"channelsNoAccess"`
-    	ChatsNoAccess    int `json:"chatsNoAccess"`
-    	CollabsNoAccess  int `json:"collabsNoAccess"`
+    	Chats            []communication `json:"chats"`
+    	Channels         []communication `json:"channels"`
+    	Collabs          []communication `json:"collabs"`
+    	ChatsNoAccess    int             `json:"chatsNoAccess"`
+    	ChannelsNoAccess int             `json:"channelsNoAccess"`
+    	CollabsNoAccess  int             `json:"collabsNoAccess"`
     }
     if err := json.Unmarshal(res.Result, &item); err != nil {
     	return fmt.Errorf("разбор ответа: %w", err)
     }
-    fmt.Println(item.ChannelsNoAccess, item.ChatsNoAccess)
+    for _, c := range append(append(item.Chats, item.Channels...), item.Collabs...) {
+    	fmt.Println(c.Type, c.ID, c.DialogID, c.Title)
+    }
+    fmt.Println(item.ChatsNoAccess, item.ChannelsNoAccess, item.CollabsNoAccess)
     ```
 
 {% endlist %}
@@ -348,42 +363,53 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`object`](../../data-types.md) | Объект с данными ответа ||
-|| **chats[]**
-[`array`](../../data-types.md) | Массив чатов, связанных с отделом или командой. [Описание полей коммуникации](#communication) ||
-|| **chatsNoAccess**
-[`integer`](../../data-types.md) | Количество связанных чатов, недоступных текущему пользователю ||
-|| **channels[]**
-[`array`](../../data-types.md) | Массив каналов, связанных с отделом или командой. [Описание полей коммуникации](#communication) ||
-|| **channelsNoAccess**
-[`integer`](../../data-types.md) | Количество связанных каналов, недоступных текущему пользователю ||
-|| **collabs[]**
-[`array`](../../data-types.md) | Массив коллабов, связанных с отделом или командой. [Описание полей коммуникации](#communication) ||
-|| **collabsNoAccess**
-[`integer`](../../data-types.md) | Количество связанных коллабов, недоступных текущему пользователю ||
+[`object`](../../data-types.md) | Корневой элемент ответа [(подробное описание)](#result) ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
-### Поля коммуникации {#communication}
+#### Объект result {#result}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **chats[]**
+[`array`](../../data-types.md) | Массив чатов, связанных с отделом или командой [(подробное описание)](#communication) ||
+|| **chatsNoAccess**
+[`integer`](../../data-types.md) | Количество связанных чатов, недоступных текущему пользователю ||
+|| **channels[]**
+[`array`](../../data-types.md) | Массив каналов, связанных с отделом или командой [(подробное описание)](#communication) ||
+|| **channelsNoAccess**
+[`integer`](../../data-types.md) | Количество связанных каналов, недоступных текущему пользователю ||
+|| **collabs[]**
+[`array`](../../data-types.md) | Массив коллабов, связанных с отделом или командой [(подробное описание)](#communication) ||
+|| **collabsNoAccess**
+[`integer`](../../data-types.md) | Количество связанных коллабов, недоступных текущему пользователю ||
+|#
+
+Если модуль чатов недоступен, метод возвращает только пустые массивы `chats`, `channels` и `collabs` без полей `chatsNoAccess`, `channelsNoAccess` и `collabsNoAccess`.
+
+#### Объект коммуникации {#communication}
+
+Элементы массивов `chats`, `channels` и `collabs` содержат только коммуникации, доступные текущему пользователю, поэтому поле `hasAccess` в них всегда равно `true`. Количество недоступных коммуникаций возвращается в полях `chatsNoAccess`, `channelsNoAccess` и `collabsNoAccess`.
 
 #|
 || **Название**
 `тип` | **Описание** ||
 || **avatar**
-[`string`](../../data-types.md) | Ссылка на аватар коммуникации ||
+[`string`](../../data-types.md) | Ссылка на аватар коммуникации. Если аватара нет, для чатов и каналов возвращается пустая строка, для коллабов — `null` ||
 || **color**
 [`string`](../../data-types.md) | Цвет коммуникации. Поле возвращается для чатов и каналов ||
 || **dialogId**
 [`string`](../../data-types.md) | Идентификатор диалога ||
 || **hasAccess**
-[`boolean`](../../data-types.md) | Признак доступа текущего пользователя к коммуникации ||
+[`boolean`](../../data-types.md) | Признак доступа текущего пользователя к коммуникации. В ответе метода всегда `true`, потому что недоступные коммуникации в массивы не попадают ||
 || **id**
 [`integer`](../../data-types.md) | Идентификатор коммуникации ||
 || **isExtranet**
 [`boolean`](../../data-types.md) | Признак экстранет-коммуникации. Поле возвращается для чатов и каналов ||
 || **originalNodeId**
-[`integer`](../../data-types.md) | Идентификатор исходного отдела или команды ||
+[`integer`](../../data-types.md) | Идентификатор отдела или команды, к которым коммуникация привязана напрямую, если она унаследована от другого отдела или команды. Если коммуникация привязана к запрошенному отделу или команде напрямую, возвращается `null` ||
 || **subtitle**
 [`string`](../../data-types.md) | Подзаголовок коммуникации ||
 || **title**
@@ -409,8 +435,8 @@ HTTP-статус: **400**
         "message": "Ошибка при валидации объекта запроса",
         "validation": [
             {
-                "message": "Обязательное поле `id` не указано",
-                "field": "id"
+                "message": "Parameter \"id\" is required.",
+                "field": "MISSING_ID"
             }
         ]
     }
@@ -421,13 +447,17 @@ HTTP-статус: **400**
 
 ### Возможные коды ошибок
 
+Ошибки проверяются в таком порядке: обязательный параметр, существование отдела или команды, права пользователя.
+
 #### Ошибки валидации запроса
 
 Код ошибки: `BITRIX_REST_V3_EXCEPTION_VALIDATION_REQUESTVALIDATIONEXCEPTION`
 
+В ключе `field` объекта `validation` приходит код причины, а не имя параметра.
+
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `id` | Обязательное поле `id` не указано | Передайте идентификатор отдела или команды ||
+|| `MISSING_ID` | Parameter "id" is required. | Передайте идентификатор отдела или команды в `id` ||
 |#
 
 #### Ошибки нахождения данных
@@ -436,7 +466,7 @@ HTTP-статус: **400**
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `id` | Объект с идентификатором `#ID#` не найден | Укажите существующий идентификатор отдела или команды ||
+|| `-` | Запись с ID = `999` не найдена | Отдела или команды с идентификатором из `id` нет. Укажите существующий идентификатор ||
 |#
 
 #### Ошибки доступа
@@ -445,7 +475,7 @@ HTTP-статус: **400**
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `-` | Доступ запрещен | Проверьте право просмотра отдела или команды ||
+|| `-` | Доступ запрещен | Проверьте право «Просмотр отделов» или «Просмотр команд» ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

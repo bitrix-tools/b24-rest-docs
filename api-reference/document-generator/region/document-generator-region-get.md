@@ -1,4 +1,4 @@
-# Получить регион по идентификатору documentgenerator.region.get
+# Получить регион по идентификатору или коду documentgenerator.region.get
 
 {% note tip "" %}
 
@@ -23,7 +23,7 @@
 || **Название**
 `тип` | **Описание** ||
 || **id***
-[`string`](../../data-types.md) | Идентификатор пользовательского региона или код предустановленного региона, например, `ru`.
+[`string`](../../data-types.md) | Идентификатор пользовательского региона, например `1`, или код предустановленного региона, например `ru`. Поэтому тип параметра — `string`: идентификатор пользовательского региона можно передать строкой или числом.
 
 Получить идентификатор можно после [создания региона](./document-generator-region-add.md) или методом [получения списка регионов](./document-generator-region-list.md) ||
 |#
@@ -36,184 +36,186 @@
 
 - cURL (Webhook)
 
-  ```bash
-  curl -X POST \
-    -H "Content-Type: application/json" \
-    -H "Accept: application/json" \
-    -d '{"id":"1"}' \
-    https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/documentgenerator.region.get
-  ```
+    ```bash
+    curl -X POST \
+      -H "Content-Type: application/json" \
+      -H "Accept: application/json" \
+      -d '{"id":"1"}' \
+      https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/documentgenerator.region.get
+    ```
 
 - cURL (OAuth)
 
-  ```bash
-  curl -X POST \
-    -H "Content-Type: application/json" \
-    -H "Accept: application/json" \
-    -d '{"id":"1","auth":"**put_access_token_here**"}' \
-    https://**put_your_bitrix24_address**/rest/documentgenerator.region.get
-  ```
+    ```bash
+    curl -X POST \
+      -H "Content-Type: application/json" \
+      -H "Accept: application/json" \
+      -d '{"id":"1","auth":"**put_access_token_here**"}' \
+      https://**put_your_bitrix24_address**/rest/documentgenerator.region.get
+    ```
 
 - JS (TS)
 
-  ```ts
-  // This snippet is an ES module: top-level await requires type="module" or a bundler.
-  // $b24 is an already-initialized SDK instance (see the SDK "Get started" guide).
-  import { Text } from '@bitrix24/b24jssdk'
-  import type { B24Frame } from '@bitrix24/b24jssdk'
+    ```ts
+    // This snippet is an ES module: top-level await requires type="module" or a bundler.
+    // $b24 is an already-initialized SDK instance (see the SDK "Get started" guide).
+    import { Text } from '@bitrix24/b24jssdk'
+    import type { B24Frame } from '@bitrix24/b24jssdk'
 
-  declare const $b24: B24Frame
+    declare const $b24: B24Frame
 
-  // Shape of the payload returned in result (match the "response handling" section of the page)
-  type RegionGetResult = {
-    region: {
-      id: string
-      title: string
-      languageId: string
-      formatDate: string
-      formatDatetime: string
-      formatName: string
-      phrases: Record<string, string>
+    // Shape of the payload returned in result (match the "response handling" section of the page)
+    // A custom region has id and format fields, a predefined region has code instead of id
+    type RegionGetResult = {
+      region: {
+        id?: string
+        code?: string
+        title: string
+        languageId: string | null
+        formatDate?: string | null
+        formatDatetime?: string | null
+        formatName?: string | null
+        phrases: Record<string, string> | []
+      }
     }
-  }
 
-  try {
-    const response = await $b24.actions.v2.call.make<RegionGetResult>({
-      method: 'documentgenerator.region.get',
-      params: {
-        id: '1',
-      },
-      requestId: Text.getUuidRfc4122()
-    })
+    try {
+      const response = await $b24.actions.v2.call.make<RegionGetResult>({
+        method: 'documentgenerator.region.get',
+        params: {
+          id: '1',
+        },
+        requestId: Text.getUuidRfc4122()
+      })
 
-    // The payload is available only on a successful response
-    if (!response.isSuccess) {
-      console.error(response.getErrorMessages().join('; '))
-    } else {
-      const result = response.getData()!.result
-      console.info(result.region.id, result.region.title, result.region.languageId)
+      // The payload is available only on a successful response
+      if (!response.isSuccess) {
+        console.error(response.getErrorMessages().join('; '))
+      } else {
+        const result = response.getData()!.result
+        console.info(result.region.id ?? result.region.code, result.region.title, result.region.languageId)
+      }
+    } catch (error) {
+      // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
+      console.error(error)
     }
-  } catch (error) {
-    // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
-    console.error(error)
-  }
-  ```
+    ```
 
 - JS (UMD)
 
-  ```html
-  <!-- Load the SDK (UMD build); it is exposed as the global B24Js -->
-  <script src="https://unpkg.com/@bitrix24/b24jssdk@1/dist/umd/index.min.js"></script>
-  <script>
-    async function getRegion() {
-      try {
-        // Initialize the SDK inside a Bitrix24 frame
-        const $b24 = await B24Js.initializeB24Frame()
+    ```html
+    <!-- Load the SDK (UMD build); it is exposed as the global B24Js -->
+    <script src="https://unpkg.com/@bitrix24/b24jssdk@1/dist/umd/index.min.js"></script>
+    <script>
+      async function getRegion() {
+        try {
+          // Initialize the SDK inside a Bitrix24 frame
+          const $b24 = await B24Js.initializeB24Frame()
 
-        const response = await $b24.actions.v2.call.make({
-          method: 'documentgenerator.region.get',
-          params: {
-            id: '1',
-          },
-          requestId: B24Js.Text.getUuidRfc4122()
-        })
+          const response = await $b24.actions.v2.call.make({
+            method: 'documentgenerator.region.get',
+            params: {
+              id: '1',
+            },
+            requestId: B24Js.Text.getUuidRfc4122()
+          })
 
-        // The payload is available only on a successful response
-        if (!response.isSuccess) {
-          console.error(response.getErrorMessages().join('; '))
-          return
+          // The payload is available only on a successful response
+          if (!response.isSuccess) {
+            console.error(response.getErrorMessages().join('; '))
+            return
+          }
+
+          const result = response.getData().result
+          console.info(result.region.id ?? result.region.code, result.region.title, result.region.languageId)
+        } catch (error) {
+          // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
+          console.error(error)
         }
-
-        const result = response.getData().result
-        console.info(result.region.id, result.region.title, result.region.languageId)
-      } catch (error) {
-        // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
-        console.error(error)
       }
-    }
 
-    document.addEventListener('DOMContentLoaded', getRegion)
-  </script>
-  ```
+      document.addEventListener('DOMContentLoaded', getRegion)
+    </script>
+    ```
 
 - Python
 
-  ```python
-  from b24pysdk.errors import BitrixAPIError, BitrixSDKException
+    ```python
+    from b24pysdk.errors import BitrixAPIError, BitrixSDKException
 
-  try:
-      bitrix_response = client.documentgenerator.region.get(
-          bitrix_id=1,
-      ).response
-      result = bitrix_response.result
-      print(result)
-  except BitrixAPIError as error:
-      print(
-          "Ошибка Bitrix API",
-          f"error: {error.error}",
-          f"error_description: {error.error_description}",
-          sep="\n",
-      )
-  except BitrixSDKException as error:
-      print(f"Ошибка Bitrix SDK: {error.message}")
-  except Exception as error:
-      print(f"Непредвиденная ошибка: {error}")
-  ```
+    try:
+        bitrix_response = client.documentgenerator.region.get(
+            bitrix_id='1',
+        ).response
+        result = bitrix_response.result
+        print(result)
+    except BitrixAPIError as error:
+        print(
+            "Ошибка Bitrix API",
+            f"error: {error.error}",
+            f"error_description: {error.error_description}",
+            sep="\n",
+        )
+    except BitrixSDKException as error:
+        print(f"Ошибка Bitrix SDK: {error.message}")
+    except Exception as error:
+        print(f"Непредвиденная ошибка: {error}")
+    ```
 
 - PHP
 
-  ```php
-  try {
-      $response = $b24Service->core->call(
-          'documentgenerator.region.get',
-          [
-              'id' => '1',
-          ]
-      );
-  
-      $result = $response->getResponseData()->getResult();
-      print_r($result);
-  } catch (Throwable $e) {
-      echo $e->getMessage();
-  }
-  ```
+    ```php
+    try {
+        $response = $b24Service->core->call(
+            'documentgenerator.region.get',
+            [
+                'id' => '1',
+            ]
+        );
+
+        $result = $response->getResponseData()->getResult();
+        print_r($result);
+    } catch (Throwable $e) {
+        echo $e->getMessage();
+    }
+    ```
 
 - BX24.js
 
-  ```js
-  BX24.callMethod(
-      'documentgenerator.region.get',
-      {
-          id: '1'
-      },
-      function(result)
-      {
-          if (result.error())
-          {
-              console.error(result.error());
-          }
-          else
-          {
-              console.log(result.data());
-          }
-      }
-  );
-  ```
+    ```js
+    BX24.callMethod(
+        'documentgenerator.region.get',
+        {
+            id: '1'
+        },
+        function(result)
+        {
+            if (result.error())
+            {
+                console.error(result.error());
+            }
+            else
+            {
+                console.log(result.data());
+            }
+        }
+    );
+    ```
 
 - PHP CRest
 
-  ```php
-  require_once('crest.php');
-  
-  $result = CRest::call(
-      'documentgenerator.region.get',
-      [
-          'id' => '1',
-      ]
-  );
-  
-  print_r($result);
-  ```
+    ```php
+    require_once('crest.php');
+
+    $result = CRest::call(
+        'documentgenerator.region.get',
+        [
+            'id' => '1',
+        ]
+    );
+
+    print_r($result);
+    ```
 
 - Go
 
@@ -281,6 +283,38 @@ HTTP-статус: **200**
 }
 ```
 
+Пример ответа для предустановленного региона, если передать `"id": "ru"`:
+
+```json
+{
+    "result": {
+        "region": {
+            "code": "ru",
+            "title": "Россия",
+            "languageId": "ru",
+            "phrases": {
+                "TAX_INCLUDED": "В том числе #NAME#",
+                "TAX_NOT_INCLUDED": "#NAME#",
+                "TAX_INCLUDED_NOT_VAT": "В том числе #NAME#",
+                "TAX_NOT_INCLUDED_NOT_VAT": "#NAME#",
+                "UF_TYPE_BOOLEAN_YES": "Да",
+                "UF_TYPE_BOOLEAN_NO": "Нет"
+            }
+        }
+    },
+    "time": {
+        "start": 1796725218,
+        "finish": 1796725218.91531,
+        "duration": 0.9153099060058594,
+        "processing": 0,
+        "date_start": "2026-12-08T13:20:18+03:00",
+        "date_finish": "2026-12-08T13:20:18+03:00",
+        "operating_reset_at": 1796725800,
+        "operating": 0.739905834197998
+    }
+}
+```
+
 ### Возвращаемые данные
 
 #|
@@ -307,19 +341,21 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **id**
-[`string`](../../data-types.md) | Идентификатор пользовательского региона, для предустановленного региона поле может отсутствовать ||
+[`string`](../../data-types.md) | Идентификатор пользовательского региона. Для предустановленного региона поле не возвращается ||
+|| **code**
+[`string`](../../data-types.md) | Код предустановленного региона, например `ru`. Для пользовательского региона поле не возвращается ||
 || **title**
 [`string`](../../data-types.md) | Название региона ||
 || **languageId**
-[`string`](../../data-types.md) | Идентификатор языка региона ||
+[`string`](../../data-types.md) | Идентификатор языка региона. Если язык не задан, возвращается `null` ||
 || **formatDate**
-[`string`](../../data-types.md) | Формат даты ||
+[`string`](../../data-types.md) | Формат даты. Возвращается только для пользовательского региона, если формат не задан — `null` ||
 || **formatDatetime**
-[`string`](../../data-types.md) | Формат даты и времени ||
+[`string`](../../data-types.md) | Формат даты и времени. Возвращается только для пользовательского региона, если формат не задан — `null` ||
 || **formatName**
-[`string`](../../data-types.md) | Шаблон полного имени ||
+[`string`](../../data-types.md) | Шаблон полного имени. Возвращается только для пользовательского региона, если шаблон не задан — `null` ||
 || **phrases**
-[`object`](../../data-types.md) | Набор фраз в формате `код: текст`, где ключи и значения строковые.
+[`object`](../../data-types.md) | Набор фраз в формате `код: текст`, где ключи и значения строковые. Если фраз нет, возвращается пустой массив `[]`.
 
 Примеры ключей: `TAX_INCLUDED`, `TAX_NOT_INCLUDED`
 

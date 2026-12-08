@@ -11,7 +11,7 @@
 
 > Scope: [`landing`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: пользователь с правом «публикации» сайта, к которому относится папка
+> Кто может выполнять метод: пользователь с правом «публикация» сайта, к которому относится папка
 
 Метод `landing.site.publicationFolder` публикует папку сайта и ее цепочку родительских папок.
 
@@ -25,16 +25,25 @@
 || **scope**
 [`string`](../../data-types.md) | Внутренний скоуп лендингов. Он не связан с REST-скоупом `landing` в названии метода.
 
-Значение `scope` должно соответствовать типу сайта [(подробное описание)](../types.md) ||
+Возможные значения: `KNOWLEDGE`, `GROUP`, `VIBE` или прежнее `MAINPAGE`. Для сайтов типов `PAGE`, `STORE` и `SMN` параметр не передают, для `VIBE` — не передают или передают `VIBE` либо `MAINPAGE`. Для баз знаний `KNOWLEDGE` и `GROUP` передайте `scope`, который совпадает с типом сайта [(подробное описание)](../types.md) ||
 || **folderId***
 [`integer`](../../data-types.md) | Идентификатор папки.
 
 Идентификатор папки можно получить методом [landing.site.getFolders](./landing-site-get-folders.md) ||
 || **mark**
-[`boolean`](../../data-types.md) | Флаг публикации. `true` (по умолчанию) публикует папку, `false` снимает папку с публикации. 
+[`boolean`](../../data-types.md) | Направление операции:
+- `true` — опубликовать папку
+- `false` — снять папку с публикации, как метод [landing.site.unPublicFolder](./landing-site-unpublic-folder.md)
 
-Для снятия с публикации рекомендуется использовать [landing.site.unPublicFolder](./landing-site-unpublic-folder.md) ||
+По умолчанию `true` ||
 |#
+
+Что происходит при публикации:
+
+- папка и все ее родительские папки получают `ACTIVE: "Y"`
+- вложенные папки и страницы не публикуются. Страницы публикует метод [landing.landing.publication](../page/methods/landing-landing-publication.md)
+- вызов для уже опубликованной папки возвращает `true`
+- если папку или родительскую папку нужно опубликовать, но она в корзине, метод вернет ошибку `ACCESS_DENIED`
 
 ## Примеры кода
 
@@ -51,7 +60,7 @@
         "folderId": 737,
         "mark": true
       }' \
-      "https://**put.your-domain-here**/rest/**user_id**/**webhook_code**/landing.site.publicationFolder.json"
+      "https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/landing.site.publicationFolder"
     ```
 
 - cURL (OAuth)
@@ -64,7 +73,7 @@
         "mark": true,
         "auth": "**put_access_token_here**"
       }' \
-      "https://**put.your-domain-here**/rest/landing.site.publicationFolder.json"
+      "https://**put_your_bitrix24_address**/rest/landing.site.publicationFolder"
     ```
 
 - JS (TS)
@@ -304,11 +313,11 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `MISSING_PARAMS` | Не передан обязательный параметр `folderId` ||
-|| `ACCESS_DENIED` | Папка не найдена, удалена или доступ к ней запрещен ||
-|| `TYPE_ERROR` | Ошибка типа данных в параметрах вызова метода ||
-|| `SYSTEM_ERROR` | Внутренняя ошибка при выполнении метода ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `MISSING_PARAMS` | Недостаточно параметров вызова, пропущены: folderId | Не передан параметр `folderId` ||
+|| `400` | `TYPE_ERROR` | Неверный тип одного из аргументов вызова. | В `folderId` передано не число ||
+|| `400` | `ACCESS_DENIED` | Папка не найдена или доступ к ней запрещен. | Папки с `folderId` нет, у пользователя нет права «публикация» сайта папки или папка, которую нужно опубликовать, находится в корзине ||
+|| `400` | `ACCESS_DENIED` | Недостаточно прав. | У пользователя нет доступа к разделу «Сайты и магазины» ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

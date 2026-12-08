@@ -25,7 +25,7 @@
 || **scope**
 [`string`](../../data-types.md) | Внутренний скоуп лендингов. Он не связан с REST-скоупом `landing` в названии метода.
 
-Значение `scope` должно соответствовать типу сайта [(подробное описание)](../types.md) ||
+Возможные значения: `KNOWLEDGE`, `GROUP`, `VIBE` или прежнее `MAINPAGE`. Для сайтов типов `PAGE`, `STORE` и `SMN` параметр не передают, для `VIBE` — не передают или передают `VIBE` либо `MAINPAGE`. Для баз знаний `KNOWLEDGE` и `GROUP` передайте `scope`, который совпадает с типом сайта [(подробное описание)](../types.md) ||
 || **siteId***
 [`integer`](../../data-types.md) | Идентификатор сайта, в котором нужно создать папку.
 
@@ -42,16 +42,36 @@
 || **Название**
 `тип` | **Описание** ||
 || **TITLE***
-[`string`](../../data-types.md) | Название папки, максимальная длина `255` символов ||
+[`string`](../../data-types.md) | Название папки. Значение длиннее `255` символов обрезается без ошибки ||
 || **CODE**
-[`string`](../../data-types.md) | Символьный код папки для URL, максимальная длина `255` символов. Если не передан или пустой, код создается из `TITLE` транслитерацией. 
+[`string`](../../data-types.md) | Символьный код папки для адреса страницы, например `catalog`. Значение длиннее `255` символов обрезается без ошибки.
 
-Если после транслитерации код пустой, создается случайная строка длиной `12` символов ||
+Код должен быть уникальным среди папок с тем же `PARENT_ID` в этом сайте. Нельзя использовать символ `/`, одинарные, двойные и обратные кавычки, `$`, `\`, `<`, `>`, круглые и фигурные скобки, управляющие символы.
+
+Если не передан или пустой, код создается из `TITLE` транслитерацией: пробелы и знаки препинания удаляются, например `Новая папка` → `novayapapka`. Если после транслитерации код пустой, создается случайная строка из `12` символов ||
 || **PARENT_ID**
-[`integer`](../../data-types.md) | Идентификатор родительской папки. Если значение `0`, `null` или пустое, папка создается в корне сайта ||
+[`integer`](../../data-types.md) | Идентификатор родительской папки этого же сайта. Получить его можно методом [landing.site.getFolders](./landing-site-get-folders.md).
+
+Если значение `0`, `null` или параметр не передан, папка создается в корне сайта ||
 || **ACTIVE**
-[`string`](../../data-types.md) | Флаг активности папки `Y/N`, по умолчанию `N` ||
+[`string`](../../data-types.md) | Признак публикации папки:
+- `Y` — опубликована
+- `N` — не опубликована
+
+По умолчанию `N`. Любое значение, кроме `Y`, сохраняется как `N` ||
 |#
+
+{% note warning "" %}
+
+Метод не проверяет, что папка из `PARENT_ID` существует и относится к этому сайту. Передавайте идентификатор из ответа [landing.site.getFolders](./landing-site-get-folders.md) для того же `siteId`.
+
+{% endnote %}
+
+{% note tip "" %}
+
+`ACTIVE: "Y"` публикует только создаваемую папку. Чтобы опубликовать папку вместе с родительскими, вызовите [landing.site.publicationFolder](./landing-site-publication-folder.md).
+
+{% endnote %}
 
 ## Примеры кода
 
@@ -73,7 +93,7 @@
           "PARENT_ID": 736
         }
       }' \
-      "https://**put.your-domain-here**/rest/**user_id**/**webhook_code**/landing.site.addFolder.json"
+      "https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/landing.site.addFolder"
     ```
 
 - cURL (OAuth)
@@ -91,7 +111,7 @@
         },
         "auth": "**put_access_token_here**"
       }' \
-      "https://**put.your-domain-here**/rest/landing.site.addFolder.json"
+      "https://**put_your_bitrix24_address**/rest/landing.site.addFolder"
     ```
 
 - JS (TS)
@@ -110,7 +130,7 @@
         params: {
           siteId: 1817,
           fields: {
-            TITLE: 'New folder',
+            TITLE: 'Новая папка',
             CODE: 'new-folder',
             ACTIVE: 'Y',
             PARENT_ID: 736,
@@ -148,7 +168,7 @@
             params: {
               siteId: 1817,
               fields: {
-                TITLE: 'New folder',
+                TITLE: 'Новая папка',
                 CODE: 'new-folder',
                 ACTIVE: 'Y',
                 PARENT_ID: 736,
@@ -184,7 +204,7 @@
         bitrix_response = client.landing.site.add_folder(
             site_id=1817,
             fields={
-                "TITLE": "New folder",
+                "TITLE": "Новая папка",
                 "CODE": "new-folder",
                 "ACTIVE": "Y",
                 "PARENT_ID": 736,
@@ -366,11 +386,16 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `ACCESS_DENIED` | Сайт не найден или доступ к нему запрещен ||
-|| `BX_EMPTY_REQUIRED` | Не заполнено обязательное поле, например `TITLE` или `CODE` ||
-|| `FOLDER_IS_NOT_UNIQUE` | С таким именем уже определена папка. Ошибка возникает при конфликте `CODE` в пределах сайта и родительской папки ||
-|| `SLASH_IS_NOT_ALLOWED` | В `fields.CODE` передан символ `/` ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `MISSING_PARAMS` | Недостаточно параметров вызова, пропущены: siteId | Не передан параметр `siteId` или `fields`. В тексте перечисляются все пропущенные параметры ||
+|| `400` | `TYPE_ERROR` | Неверный тип аргумента вызова: fields | В `fields` передан не объект ||
+|| `400` | `TYPE_ERROR` | Неверный тип одного из аргументов вызова. | В `siteId` передано не число ||
+|| `400` | `ACCESS_DENIED` | Сайт не найден или доступ к нему запрещен. | Сайта с `siteId` нет или у пользователя нет права «редактирование» этого сайта ||
+|| `400` | `ACCESS_DENIED` | Недостаточно прав. | У пользователя нет доступа к разделу «Сайты и магазины» ||
+|| `400` | `BX_EMPTY_REQUIRED` | Не заполнено обязательное поле "Название папки" | Не передан `fields.TITLE` или передана пустая строка ||
+|| `400` | `FOLDER_IS_NOT_UNIQUE` | С таким именем уже определена папка | Папка с таким `CODE` уже есть в этом сайте на том же уровне вложенности ||
+|| `400` | `SLASH_IS_NOT_ALLOWED` | Слеш запрещен в адресе папки. | В `fields.CODE` передан символ `/` ||
+|| `400` | `WRONG_CODE_CHARS` | Folder address contains forbidden characters. | В `fields.CODE` передан запрещенный символ: кавычка, `$`, `\`, `<`, `>`, скобка или управляющий символ ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
@@ -380,3 +405,6 @@ HTTP-статус: **400**
 - [{#T}](./landing-site-update-folder.md)
 - [{#T}](./landing-site-get-folders.md)
 - [{#T}](./landing-site-mark-folder-delete.md)
+- [{#T}](./landing-site-mark-folder-undelete.md)
+- [{#T}](./landing-site-publication-folder.md)
+- [{#T}](./landing-site-unpublic-folder.md)

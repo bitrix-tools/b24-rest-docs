@@ -111,6 +111,27 @@ class AuthSimple
 );
 ```
 
+Битрикс24 вызывает обработчики события `onRestCheckAuth` по возрастанию сортировки и останавливается на первом, который вернул не `null`. Стандартные обработчики модуля REST зарегистрированы с сортировкой `100`, поэтому `AuthSimple` с сортировкой `80` проверяет запрос раньше них.
+
+`AuthSimple` работает отдельно от провайдера авторизации, хранилища токенов и `AuthFull`, которые описаны ниже. Если нужна только авторизация по секретному слову, достаточно класса `AuthSimple` и регистрации его обработчика.
+
+Чтобы вызвать метод с такой авторизацией, передайте параметр `secret_word` вместо `auth` в адресе или теле запроса:
+
+```bash
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"secret_word":"change_this_secret"}' \
+  https://bitrix.example.com/rest/user.current.json
+```
+
+Перед выполнением метода параметр `secret_word` удаляется из данных запроса, потому что он указан в `parameters_clear`.
+
+{% note warning "" %}
+
+`AuthSimple` авторизует любой запрос с верным секретным словом от имени пользователя с `ID = 1` и со всеми доступными скоупами. Запрос выполняется без контекста приложения: валидатор не возвращает `client_id`. Если методу нужно приложение, например чтобы получить данные приложения через [`app.info`](../../../api-reference/common/system/app-info.md), используйте провайдер авторизации и `AuthFull`
+
+{% endnote %}
+
 ## Провайдер событий
 
 Создайте класс провайдера событий. Он наследует стандартный провайдер `Bitrix\Rest\Event\ProviderOAuth` и реализует интерфейс `Bitrix\Rest\Event\ProviderInterface`. В примере переопределяется метод PHP-класса `send`: вместо обращения к внешней очереди событий он выполняет прямой HTTP-запрос к обработчику приложения через `$http->post(...)`.
@@ -240,7 +261,7 @@ class AuthProvider extends Provider implements AuthProviderInterface
             }
             else
             {
-                $authResult = array('error' => RestException::ERROR_OAUTH, 'Application not installed');
+                $authResult = array('error' => RestException::ERROR_OAUTH, 'error_description' => 'Application not installed');
             }
             return $authResult;
         }
@@ -562,50 +583,95 @@ if(Loader::includeModule('rest'))
 
 Замените `local.demo.application` на `client_id` приложения, которому разрешен обход стандартной цепочки авторизации.
 
-Регистрацию обработчиков выполняйте при установке модуля в `local/modules/demo.authprovider/install/index.php`. Добавьте вызовы в метод установки модуля после `RegisterModule('demo.authprovider')`:
+Регистрацию обработчиков выполняйте при установке модуля, а отмену регистрации — при удалении. Пример файла `local/modules/demo.authprovider/install/index.php`:
 
 ```php
-\Bitrix\Main\EventManager::getInstance()->registerEventHandler(
-    'rest',
-    'onRestCheckAuth',
-    'demo.authprovider',
-    '\\Demo\\AuthProvider\\AuthSimple',
-    'onRestCheckAuth',
-    80
-);
+<?php
+use Bitrix\Main\EventManager;
 
-\Bitrix\Main\EventManager::getInstance()->registerEventHandler(
-    'rest',
-    'onRestCheckAuth',
-    'demo.authprovider',
-    '\\Demo\\AuthProvider\\AuthFull',
-    'onRestCheckAuth',
-    90
-);
+class demo_authprovider extends CModule
+{
+    public $MODULE_ID = 'demo.authprovider';
+    public $MODULE_VERSION = '1.0.0';
+    public $MODULE_VERSION_DATE = '2026-01-01 00:00:00';
+    public $MODULE_NAME = 'Demo auth provider';
+    public $MODULE_DESCRIPTION = 'Авторизация приложений в изолированной коробке';
 
-\Bitrix\Main\EventManager::getInstance()->registerEventHandler(
-    'rest',
-    'onApplicationManagerInitialize',
-    'demo.authprovider',
-    '\\Demo\\AuthProvider\\AuthProvider',
-    'onApplicationManagerInitialize'
-);
+    public function DoInstall()
+    {
+        RegisterModule($this->MODULE_ID);
 
-\Bitrix\Main\EventManager::getInstance()->registerEventHandler(
-    'rest',
-    'onEventManagerInitialize',
-    'demo.authprovider',
-    '\\Demo\\AuthProvider\\EventProvider',
-    'onEventManagerInitialize'
-);
+        $eventManager = EventManager::getInstance();
+        foreach ($this->getHandlers() as $handler)
+        {
+            $eventManager->registerEventHandler(
+                'rest',
+                $handler['event'],
+                $this->MODULE_ID,
+                $handler['class'],
+                $handler['method'],
+                $handler['sort']
+            );
+        }
+    }
+
+    public function DoUninstall()
+    {
+        $eventManager = EventManager::getInstance();
+        foreach ($this->getHandlers() as $handler)
+        {
+            $eventManager->unRegisterEventHandler(
+                'rest',
+                $handler['event'],
+                $this->MODULE_ID,
+                $handler['class'],
+                $handler['method']
+            );
+        }
+
+        UnRegisterModule($this->MODULE_ID);
+    }
+
+    protected function getHandlers()
+    {
+        return [
+            [
+                'event' => 'onRestCheckAuth',
+                'class' => '\\Demo\\AuthProvider\\AuthSimple',
+                'method' => 'onRestCheckAuth',
+                'sort' => 80,
+            ],
+            [
+                'event' => 'onRestCheckAuth',
+                'class' => '\\Demo\\AuthProvider\\AuthFull',
+                'method' => 'onRestCheckAuth',
+                'sort' => 90,
+            ],
+            [
+                'event' => 'onApplicationManagerInitialize',
+                'class' => '\\Demo\\AuthProvider\\AuthProvider',
+                'method' => 'onApplicationManagerInitialize',
+                'sort' => 100,
+            ],
+            [
+                'event' => 'onEventManagerInitialize',
+                'class' => '\\Demo\\AuthProvider\\EventProvider',
+                'method' => 'onEventManagerInitialize',
+                'sort' => 100,
+            ],
+        ];
+    }
+}
 ```
+
+Имя класса модуля совпадает с кодом модуля, в котором точка заменена подчеркиванием: `demo.authprovider` → `demo_authprovider`. Если нужен только `AuthSimple`, оставьте в `getHandlers` один обработчик с сортировкой `80`.
 
 Подключайте код в таком порядке:
 
 1. Создайте модуль `demo.authprovider` в папке `local/modules/demo.authprovider/`
 2. Разложите классы по файлам в папке `lib/`
 3. Настройте провайдер и список разрешенных `client_id` в `include.php`
-4. Зарегистрируйте обработчики `AuthSimple::onRestCheckAuth`, `AuthFull::onRestCheckAuth`, `onApplicationManagerInitialize` и `onEventManagerInitialize` в `install/index.php`
+4. Зарегистрируйте обработчики `AuthSimple::onRestCheckAuth`, `AuthFull::onRestCheckAuth`, `onApplicationManagerInitialize` и `onEventManagerInitialize` в методе `DoInstall` файла `install/index.php`, а отмену регистрации — в методе `DoUninstall`
 5. Установите модуль в административной части Битрикс24
 6. Выполните запрос с авторизационным токеном и проверьте результат методом [`app.info`](../../../api-reference/common/system/app-info.md)
 

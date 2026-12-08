@@ -11,9 +11,9 @@
 
 > Scope: [`landing`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: пользователь с правом «удаления» сайта, к которому относится папка
+> Кто может выполнять метод: пользователь с правом «удаление» сайта, к которому относится папка
 
-Метод `landing.site.markFolderUnDelete` восстанавливает папку из корзины и снимает признак удаления у этой папки и страниц в ней.
+Метод `landing.site.markFolderUnDelete` восстанавливает из корзины папку, удаленную методом [landing.site.markFolderDelete](./landing-site-mark-folder-delete.md).
 
 ## Параметры метода
 
@@ -25,12 +25,19 @@
 || **scope**
 [`string`](../../data-types.md) | Внутренний скоуп лендингов. Он не связан с REST-скоупом `landing` в названии метода.
 
-Значение `scope` должно соответствовать типу сайта [(подробное описание)](../types.md) ||
+Возможные значения: `KNOWLEDGE`, `GROUP`, `VIBE` или прежнее `MAINPAGE`. Для сайтов типов `PAGE`, `STORE` и `SMN` параметр не передают, для `VIBE` — не передают или передают `VIBE` либо `MAINPAGE`. Для баз знаний `KNOWLEDGE` и `GROUP` передайте `scope`, который совпадает с типом сайта [(подробное описание)](../types.md) ||
 || **id***
 [`integer`](../../data-types.md) | Идентификатор папки.
 
-Идентификатор папки можно получить методом [landing.site.getFolders](./landing-site-get-folders.md) ||
+Идентификаторы папок в корзине можно получить методом [landing.site.getFolders](./landing-site-get-folders.md) с фильтром `{"DELETED": "Y"}` ||
 |#
+
+Что происходит при восстановлении:
+
+- папка получает `DELETED: "N"` и снова возвращается методом [landing.site.getFolders](./landing-site-get-folders.md)
+- страницы в папке и во всех вложенных папках получают `DELETED: "N"`
+- восстановленные страницы остаются неопубликованными. Опубликовать их можно методом [landing.landing.publication](../page/methods/landing-landing-publication.md)
+- вызов для папки, которая не в корзине, возвращает `true`
 
 ## Примеры кода
 
@@ -46,7 +53,7 @@
       -d '{
         "id": 737
       }' \
-      "https://**put.your-domain-here**/rest/**user_id**/**webhook_code**/landing.site.markFolderUnDelete.json"
+      "https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/landing.site.markFolderUnDelete"
     ```
 
 - cURL (OAuth)
@@ -58,7 +65,7 @@
         "id": 737,
         "auth": "**put_access_token_here**"
       }' \
-      "https://**put.your-domain-here**/rest/landing.site.markFolderUnDelete.json"
+      "https://**put_your_bitrix24_address**/rest/landing.site.markFolderUnDelete"
     ```
 
 - JS (TS)
@@ -291,11 +298,11 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `MISSING_PARAMS` | Не передан обязательный параметр `id` ||
-|| `ACCESS_DENIED` | Папка не найдена или доступ к ней запрещен ||
-|| `TYPE_ERROR` | Ошибка типа данных в параметрах вызова метода ||
-|| `SYSTEM_ERROR` | Внутренняя ошибка при выполнении метода ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `MISSING_PARAMS` | Недостаточно параметров вызова, пропущены: id | Не передан параметр `id` ||
+|| `400` | `TYPE_ERROR` | Неверный тип одного из аргументов вызова. | В `id` передано не число ||
+|| `400` | `ACCESS_DENIED` | Папка не найдена или доступ к ней запрещен. | Папки с `id` нет или у пользователя нет права «удаление» сайта папки ||
+|| `400` | `ACCESS_DENIED` | Недостаточно прав. | У пользователя нет доступа к разделу «Сайты и магазины» ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

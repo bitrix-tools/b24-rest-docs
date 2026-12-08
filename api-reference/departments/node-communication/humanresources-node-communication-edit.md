@@ -11,7 +11,7 @@
 
 > Scope: [`humanresources`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: пользователь с правом «Редактирование отделов» или «Редактирование команд»
+> Кто может выполнять метод: пользователь с правом на управление коммуникацией нужного типа: «Управление чатами отдела», «Управление каналами отдела», «Управление коллабами отдела» или такое же право для команды
 
 {% note info "" %}
 
@@ -39,9 +39,11 @@
 
 - `CHAT` — чат
 - `CHANNEL` — канал
-- `COLLAB` — коллаб ||
+- `COLLAB` — коллаб
+
+Значение принимается в любом регистре, например `chat` ||
 || **createDefault**
-[`boolean`](../../data-types.md) | Создает коммуникацию по умолчанию для отдела или команды.
+[`boolean`](../../data-types.md) | Создает коммуникацию по умолчанию для отдела или команды. Участниками становятся руководители отдела или команды. Если руководителя нет, коммуникация не создается
 
 Возможные значения:
 
@@ -50,11 +52,11 @@
 
 По умолчанию — `false` ||
 || **ids**
-[`array`](../../data-types.md) | Идентификаторы коммуникаций, которые нужно привязать.
+[`array`](../../data-types.md) | Массив числовых идентификаторов коммуникаций, которые нужно привязать, например `[22]`. По умолчанию — `[]`.
 
 Идентификаторы чатов и каналов можно получить методом [im.recent.list](../../chats/im-recent-list.md), а идентификаторы коллабов — методом [socialnetwork.api.workgroup.list](../../sonet-group/socialnetwork-api-workgroup-list.md) ||
 || **removeIds**
-[`array`](../../data-types.md) | Идентификаторы коммуникаций, которые нужно отвязать.
+[`array`](../../data-types.md) | Массив числовых идентификаторов коммуникаций, которые нужно отвязать, например `[18]`. По умолчанию — `[]`.
 
 Идентификаторы связанных коммуникаций можно получить методом [humanresources.node.communication.list](./humanresources-node-communication-list.md) ||
 || **withChildren**
@@ -68,13 +70,19 @@
 По умолчанию — `false` ||
 |#
 
+{% note warning "" %}
+
+Метод не проверяет, что коммуникации из `ids` привязались. Несуществующие идентификаторы, коммуникации без доступа у текущего пользователя и коммуникации другого типа, например чат при `communicationType` = `CHANNEL`, пропускаются без ошибки, а метод возвращает `success: true`. Проверьте результат методом [humanresources.node.communication.list](./humanresources-node-communication-list.md).
+
+{% endnote %}
+
 ## Примеры кода
 
 {% include [Сноска о примерах](../../../_includes/examples.md) %}
 
 {% note info "" %}
 
-Вызов нового api отличается добавлением параметра `/api/` в запросе:
+Вызов нового API отличается добавлением параметра `/api/` в запросе:
 
 `https://{адрес_установки}/rest/api/{user_id}/{токен_вебхука}/humanresources.node.communication.edit`
 
@@ -88,7 +96,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"nodeId":15,"communicationType":"CHAT","ids":[21],"removeIds":[18],"createDefault":false,"withChildren":false}' \
+    -d '{"nodeId":15,"communicationType":"CHAT","ids":[22],"removeIds":[18],"createDefault":false,"withChildren":false}' \
     https://**put_your_bitrix24_address**/rest/api/**put_your_user_id_here**/**put_your_webhook_here**/humanresources.node.communication.edit
     ```
 
@@ -98,7 +106,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"nodeId":15,"communicationType":"CHAT","ids":[21],"removeIds":[18],"createDefault":false,"withChildren":false,"auth":"**put_access_token_here**"}' \
+    -d '{"nodeId":15,"communicationType":"CHAT","ids":[22],"removeIds":[18],"createDefault":false,"withChildren":false,"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/api/humanresources.node.communication.edit
     ```
 
@@ -123,7 +131,7 @@
         params: {
           nodeId: 15,
           communicationType: 'CHAT',
-          ids: [21],
+          ids: [22],
           removeIds: [18],
           createDefault: false,
           withChildren: false,
@@ -160,7 +168,7 @@
             params: {
               nodeId: 15,
               communicationType: 'CHAT',
-              ids: [21],
+              ids: [22],
               removeIds: [18],
               createDefault: false,
               withChildren: false,
@@ -196,7 +204,7 @@
             node_id=15,
             communication_type='CHAT',
             ids=[
-                21,
+                22,
             ],
             remove_ids=[
                 18,
@@ -218,6 +226,7 @@
     except Exception as error:
         print(f"Непредвиденная ошибка: {error}")
     ```
+
 - PHP
 
     SDK пока не поддерживают в вызовах адрес /rest/api/. Используйте прямые HTTP-запросы, например, через curl, fetch.
@@ -231,7 +240,7 @@
                 [
                     'nodeId' => 15,
                     'communicationType' => 'CHAT',
-                    'ids' => [21],
+                    'ids' => [22],
                     'removeIds' => [18],
                     'createDefault' => false,
                     'withChildren' => false,
@@ -260,7 +269,7 @@
         {
             nodeId: 15,
             communicationType: 'CHAT',
-            ids: [21],
+            ids: [22],
             removeIds: [18],
             createDefault: false,
             withChildren: false
@@ -284,7 +293,7 @@
         [
             'nodeId' => 15,
             'communicationType' => 'CHAT',
-            'ids' => [21],
+            'ids' => [22],
             'removeIds' => [18],
             'createDefault' => false,
             'withChildren' => false,
@@ -303,7 +312,7 @@
     res, err := client.Core().Call(ctx, "humanresources.node.communication.edit", b24.Params{
     	"nodeId":            15,
     	"communicationType": "CHAT",
-    	"ids":               []int{21},
+    	"ids":               []int{22},
     	"removeIds":         []int{18},
     	"createDefault":     false,
     	"withChildren":      false,
@@ -351,11 +360,18 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`object`](../../data-types.md) | Объект с результатом операции ||
-|| **success**
-[`boolean`](../../data-types.md) | Значение `true`, если коммуникации изменены ||
+[`object`](../../data-types.md) | Корневой элемент ответа [(подробное описание)](#result) ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
+|#
+
+#### Объект result {#result}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **success**
+[`boolean`](../../data-types.md) | Значение `true`, если запрос обработан. Не подтверждает, что все коммуникации из `ids` привязаны ||
 |#
 
 ## Обработка ошибок
@@ -370,7 +386,7 @@ HTTP-статус: **400**
         "validation": [
             {
                 "message": "Parameter \"communicationType\" is required.",
-                "field": "communicationType"
+                "field": "MISSING_COMMUNICATIONTYPE"
             }
         ]
     }
@@ -381,15 +397,19 @@ HTTP-статус: **400**
 
 ### Возможные коды ошибок
 
+Ошибки проверяются в таком порядке: обязательные параметры, существование отдела или команды, права пользователя.
+
 #### Ошибки валидации запроса
 
 Код ошибки: `BITRIX_REST_V3_EXCEPTION_VALIDATION_REQUESTVALIDATIONEXCEPTION`
 
+В ключе `field` объекта `validation` приходит код причины, а не имя параметра.
+
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `nodeId` | Parameter `"nodeId"` is required. | Передайте идентификатор отдела или команды ||
-|| `communicationType` | Parameter `"communicationType"` is required. | Передайте тип коммуникации ||
-|| `communicationType` | Invalid `"communicationType"` value. Allowed: `CHAT`, `CHANNEL`, `COLLAB`. | Передайте одно из допустимых значений ||
+|| `MISSING_NODEID` | Parameter "nodeId" is required. | Передайте идентификатор отдела или команды в `nodeId` ||
+|| `MISSING_COMMUNICATIONTYPE` | Parameter "communicationType" is required. | Передайте тип коммуникации в `communicationType` ||
+|| `INVALID_COMMUNICATIONTYPE` | Invalid "communicationType" value. Allowed: CHAT, CHANNEL, COLLAB. | Передайте в `communicationType` одно из значений `CHAT`, `CHANNEL`, `COLLAB` ||
 |#
 
 #### Ошибки нахождения данных
@@ -398,7 +418,7 @@ HTTP-статус: **400**
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `nodeId` | Объект с идентификатором `#ID#` не найден | Укажите существующий идентификатор отдела или команды ||
+|| `-` | Запись с ID = `999` не найдена | Отдела или команды с идентификатором из `nodeId` нет. Укажите существующий идентификатор ||
 |#
 
 #### Ошибки доступа
@@ -407,8 +427,12 @@ HTTP-статус: **400**
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `-` | Доступ запрещен | Проверьте право изменения коммуникаций отдела или команды ||
+|| `-` | Доступ запрещен | Проверьте право на управление коммуникацией нужного типа, например «Управление чатами отдела» или «Управление коллабами команды» ||
 |#
+
+#### Внутренняя ошибка при неверном формате ids
+
+Если в `ids` или `removeIds` передать строку вместо массива или нечисловые значения, например `["abc"]`, метод возвращает HTTP-статус **500** и ошибку `INTERNAL_SERVER_ERROR` с текстом `Internal server error`. Передавайте массив чисел.
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 

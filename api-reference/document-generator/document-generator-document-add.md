@@ -526,7 +526,7 @@ HTTP-статус: **200**
             "provider": "Bitrix\\DocumentGenerator\\DataProvider\\Rest",
             "pullTag": "TRANSFORMDOCUMENT51",
             "emailDiskFile": 5569,
-            "downloadUrlMachine": "https://**put_your_bitrix24_address**/rest/documentgenerator.api.document.getfile.json?auth=a0bfba690000071b00000844000001f7f0f1075f240da39bb5ea0e42c08c5fa182f3ed&token=documentgenerator%7CYWN0aW9uPWRvY3VtZW50Z2VuZXJhdG9yLmFwaS5kb2N1bWVudC5nZXRmaWxlJlNJVEVfSUQ9czEmaWQ9NTEmdHM9MTc3Mzg0NDA2OCZfPXZMVUFDSGMwQkY1QVpRbGQzTlNhV2ZIemNzMW5IZ1lM%7CImRvY3VtZW50Z2VuZXJhdG9yLmFwaS5kb2N1bWVudC5nZXRmaWxlfGRvY3VtZW50Z2VuZXJhdG9yfFlXTjBhVzl1UFdSdlkzVnRaVzUwWjJWdVpYSmhkRzl5TG1Gd2FTNWtiMk4xYldWdWRDNW5aWFJtYVd4bEpsTkpWRVZmU1VROWN6RW1hV1E5TlRFbWRITTlNVGMzTXpnME5EQTJPQ1pmUFhaTVZVRkRTR013UWtZMVFWcFJiR1F6VGxOaFYyWkllbU56TVc1SVoxbE18YTBiZmJhNjkwMDAwMDcxYjAwMDAwODQ0MDAwMDAxZjdmMGYxMDc1ZjI0MGRhMzliYjVlYTBlNDJjMDhjNWZhMTgyZjNlZCI%3D.6lsKyiThwQT0n4UyMQfXdyS%2BnBVTG08%2FpGguggYNGLE%3D"
+            "downloadUrlMachine": "https://**put_your_bitrix24_address**/rest/documentgenerator.api.document.getfile.json?auth=a1b2c3d4e5f6a7b8c9d0...&token=documentgenerator%7Ca1b2c3..."
         }
     },
     "time": {
@@ -665,7 +665,7 @@ HTTP-статус: **200**
 
 ## Обработка ошибок
 
-HTTP-статус: **400**, **403**
+HTTP-статус: **400**
 
 ```json
 {
@@ -688,7 +688,7 @@ HTTP-статус: **400**, **403**
 || `400` | `0` | You do not have permissions to view documents | Нет права на просмотр документов ||
 || `400` | `0` | You do not have permissions to create document on this template | Нет права на создание документов по шаблону с указанным `templateId` ||
 || `400` | `0` | Maximum count of documents has been reached | Достигнут лимит документов на тарифе ||
-|| `403` | `DOCGEN_ACCESS_ERROR` | Access denied | Недостаточно прав на создание документа ||
+|| `400` | `DOCGEN_ACCESS_ERROR` | Access denied | Недостаточно прав на создание документа ||
 |#
 
 {% include [системные ошибки](../../_includes/system-errors.md) %}

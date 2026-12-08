@@ -13,7 +13,7 @@
 >
 > Кто может выполнять метод: пользователь с правом «просмотр» сайтов
 
-Метод `landing.site.getPreview` возвращает URL превью индексной страницы сайта.
+Метод `landing.site.getPreview` возвращает URL изображения превью главной страницы сайта.
 
 ## Параметры метода
 
@@ -25,7 +25,7 @@
 || **scope**
 [`string`](../../data-types.md) | Внутренний скоуп лендингов. Он не связан с REST-скоупом `landing` в названии метода.
 
-Значение `scope` должно соответствовать типу сайта [(подробное описание)](../types.md) ||
+Возможные значения: `KNOWLEDGE`, `GROUP`, `VIBE` или прежнее `MAINPAGE`. Для сайтов типов `PAGE`, `STORE` и `SMN` параметр не передают, для `VIBE` — не передают или передают `VIBE` либо `MAINPAGE`. Для баз знаний `KNOWLEDGE` и `GROUP` передайте `scope`, который совпадает с типом сайта [(подробное описание)](../types.md) ||
 || **id***
 [`integer`](../../data-types.md) | Идентификатор сайта.
 
@@ -46,7 +46,7 @@
       -d '{
         "id": 1817
       }' \
-      "https://**put.your-domain-here**/rest/**user_id**/**webhook_code**/landing.site.getPreview.json"
+      "https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/landing.site.getPreview"
     ```
 
 - cURL (OAuth)
@@ -58,7 +58,7 @@
         "id": 1817,
         "auth": "**put_access_token_here**"
       }' \
-      "https://**put.your-domain-here**/rest/landing.site.getPreview.json"
+      "https://**put_your_bitrix24_address**/rest/landing.site.getPreview"
     ```
 
 - JS (TS)
@@ -228,7 +228,7 @@
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "landing.site.getPreview", b24.Params{
     	"id": 1817,
-    })
+    }, b24.WithIdempotent())
     if err != nil {
     	return fmt.Errorf("landing.site.getPreview: %w", err)
     }
@@ -248,7 +248,7 @@ HTTP-статус: **200**
 
 ```json
 {
-    "result": "/preview.jpg",
+    "result": "//your-domain.bitrix24.ru/bitrix/images/landing/nopreview.jpg",
     "time": {
         "start": 1773275667,
         "finish": 1773275667.66318,
@@ -268,9 +268,9 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`string`](../../data-types.md) | URL или относительный путь до изображения превью индексной страницы сайта. 
+[`string`](../../data-types.md) | URL изображения превью главной страницы сайта. URL может начинаться с `//` без протокола.
 
-Метод возвращает строку с путем или URL превью. Частые варианты: `"/preview.jpg"` и `"/bitrix/images/landing/nopreview.jpg"` ||
+Если у сайта нет главной страницы или превью, метод возвращает адрес заглушки `//<домен Битрикс24>/bitrix/images/landing/nopreview.jpg`. Такой же адрес метод возвращает, если сайт с переданным `id` не найден или недоступен пользователю ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -292,8 +292,10 @@ HTTP-статус: **400**
 
 #|
 || **Статус** | **Код** | **Описание** | **Значение** ||
-|| `400` | `MISSING_PARAMS` | error_description | Недостаточно параметров вызова, пропущены: `id` ||
-|| `400` | `ACCESS_DENIED` | error_description | Недостаточно прав для вызова метода ||
+|| `400` | `MISSING_PARAMS` | Недостаточно параметров вызова, пропущены: id | Не передан обязательный параметр `id` ||
+|| `400` | `TYPE_ERROR` | Неверный тип одного из аргументов вызова. | В `id` передано не число ||
+|| `400` | `ACCESS_DENIED` | Недостаточно прав. | У пользователя нет доступа к разделу «Сайты и магазины» ||
+|| `400` | `SYSTEM_ERROR` | Внутренняя ошибка. Подробности записаны в журнал событий. | Внутренняя ошибка при выполнении метода ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

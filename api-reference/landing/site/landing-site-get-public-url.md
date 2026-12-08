@@ -13,7 +13,7 @@
 >
 > Кто может выполнять метод: пользователь с доступом к разделу «Сайты и магазины»
 
-Метод `landing.site.getPublicUrl` возвращает полный публичный URL сайта или нескольких сайтов.
+Метод `landing.site.getPublicUrl` возвращает полный публичный URL сайта или нескольких сайтов, в том числе неопубликованных.
 
 ## Параметры метода
 
@@ -25,9 +25,9 @@
 || **scope**
 [`string`](../../data-types.md) | Внутренний скоуп лендингов. Он не связан с REST-скоупом `landing` в названии метода.
 
-Значение `scope` должно соответствовать типу сайта [(подробное описание)](../types.md) ||
+Возможные значения: `KNOWLEDGE`, `GROUP`, `VIBE` или прежнее `MAINPAGE`. Для сайтов типов `PAGE`, `STORE` и `SMN` параметр не передают, для `VIBE` — не передают или передают `VIBE` либо `MAINPAGE`. Для баз знаний `KNOWLEDGE` и `GROUP` передайте `scope`, который совпадает с типом сайта [(подробное описание)](../types.md) ||
 || **id***
-[`integer`](../../data-types.md) \| [`array`](../../data-types.md) | Идентификатор сайта или массив идентификаторов сайтов. Если передан один идентификатор, в `result` вернется строка URL. 
+[`integer`](../../data-types.md) \| [`integer[]`](../../data-types.md) | Идентификатор сайта или массив целочисленных идентификаторов сайтов, например `[301, 303]`. Если передан один идентификатор, в `result` вернется строка URL.
 
 Если передан массив идентификаторов, в `result` вернется объект вида `{"<ID>": "<URL>"}` только для найденных сайтов.
 
@@ -48,7 +48,7 @@
       -d '{
         "id": [3, 135]
       }' \
-      "https://**put.your-domain-here**/rest/**user_id**/**webhook_code**/landing.site.getPublicUrl.json"
+      "https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/landing.site.getPublicUrl"
     ```
 
 - cURL (OAuth)
@@ -60,7 +60,7 @@
         "id": [3, 135],
         "auth": "**put_access_token_here**"
       }' \
-      "https://**put.your-domain-here**/rest/landing.site.getPublicUrl.json"
+      "https://**put_your_bitrix24_address**/rest/landing.site.getPublicUrl"
     ```
 
 - JS (TS)
@@ -238,19 +238,21 @@
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "landing.site.getPublicUrl", b24.Params{
     	"id": []int{3, 135},
-    })
+    }, b24.WithIdempotent())
     if err != nil {
     	return fmt.Errorf("landing.site.getPublicUrl: %w", err)
     }
 
-    var item struct {
-    	F3   string `json:"3"`
-    	F135 string `json:"135"`
+    // Если ни один сайт не найден, метод возвращает пустой массив []
+    urls := map[string]string{}
+    if string(res.Result) != "[]" {
+    	if err := json.Unmarshal(res.Result, &urls); err != nil {
+    		return fmt.Errorf("разбор ответа: %w", err)
+    	}
     }
-    if err := json.Unmarshal(res.Result, &item); err != nil {
-    	return fmt.Errorf("разбор ответа: %w", err)
+    for id, url := range urls {
+    	fmt.Println(id, url)
     }
-    fmt.Println(item.F3, item.F135)
     ```
 
 {% endlist %}
@@ -262,9 +264,27 @@ HTTP-статус: **200**
 ```json
 {
     "result": {
-        "3": "https://vilka.bitrix24.site",
-        "135": "https://b24-odhzt3.bitrix24site.ru"
+        "3": "https://b24-a1b2c3.bitrix24site.ru",
+        "135": "https://b24-d4e5f6.bitrix24site.ru"
     },
+    "time": {
+        "start": 1773277610,
+        "finish": 1773277611.040785,
+        "duration": 1.0407850742340088,
+        "processing": 0,
+        "date_start": "2026-03-12T04:06:50+03:00",
+        "date_finish": "2026-03-12T04:06:51+03:00",
+        "operating_reset_at": 1773278211,
+        "operating": 0
+    }
+}
+```
+
+Если передан один `id`, например `"id": 3`, в `result` возвращается строка:
+
+```json
+{
+    "result": "https://b24-a1b2c3.bitrix24site.ru",
     "time": {
         "start": 1773277610,
         "finish": 1773277611.040785,
@@ -284,13 +304,15 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`string`](../../data-types.md) \| [`object`](../../data-types.md) \| [`array`](../../data-types.md) | Результат зависит от типа входного параметра `id`. 
+[`string`](../../data-types.md) \| [`object`](../../data-types.md) \| [`array`](../../data-types.md) | Результат зависит от типа входного параметра `id`.
 
-Если передан один `id`, метод возвращает строку с URL сайта. Если передан массив `id`, метод возвращает объект вида `{"<ID>": "<URL>"}` [(подробное описание)](#result-map). 
+Если передан один `id`, метод возвращает строку с URL сайта. Если передан массив `id`, метод возвращает объект вида `{"<ID>": "<URL>"}` [(подробное описание)](#result-map).
+
+Метод не проверяет, опубликован ли сайт: для неопубликованного сайта и сайта в корзине возвращается тот же адрес, по которому сайт откроется после публикации. Опубликовать сайт можно методом [landing.site.publication](./landing-site-publication.md).
 
 Домен в URL возвращается в Unicode, а не в Punycode: например, `https://магазин.рф`, а не `https://xn--80aairftm.xn--p1ai`.
 
-Если сайт не найден, при одиночном `id` возвращается пустая строка `""`, при массиве `id` может вернуться пустой массив `[]` ||
+Если сайт не найден, при одиночном `id` возвращается пустая строка `""`, при массиве `id` ненайденные сайты пропускаются, а если не найден ни один — возвращается пустой массив `[]` ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -300,7 +322,7 @@ HTTP-статус: **200**
 #|
 || **Название**
 `тип` | **Описание** ||
-|| **<ID сайта>**
+|| **`<ID сайта>`**
 [`string`](../../data-types.md) | Полный публичный URL сайта. URL может возвращаться без завершающего `/` ||
 |#
 
@@ -320,11 +342,10 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `MISSING_PARAMS` | Не передан обязательный параметр `id` ||
-|| `ACCESS_DENIED` | Недостаточно прав для вызова метода ||
-|| `TYPE_ERROR` | Ошибка типа данных в параметрах вызова метода ||
-|| `SYSTEM_ERROR` | Внутренняя ошибка при выполнении метода ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `MISSING_PARAMS` | Недостаточно параметров вызова, пропущены: id | Не передан обязательный параметр `id` ||
+|| `400` | `ACCESS_DENIED` | Недостаточно прав. | У пользователя нет доступа к разделу «Сайты и магазины» ||
+|| `400` | `SYSTEM_ERROR` | Внутренняя ошибка. Подробности записаны в журнал событий. | Внутренняя ошибка при выполнении метода ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
@@ -333,6 +354,6 @@ HTTP-статус: **400**
 
 - [{#T}](./landing-site-add.md)
 - [{#T}](./landing-site-update.md)
-- [{#T}](./landing-site-get-preview.md)
 - [{#T}](./landing-site-get-list.md)
+- [{#T}](./landing-site-get-preview.md)
 - [{#T}](./landing-site-get-folders.md)

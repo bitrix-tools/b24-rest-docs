@@ -7,7 +7,7 @@ items:
     href: document-generator-region-add.md
   - name: Изменить регион
     href: document-generator-region-update.md
-  - name: Получить регион по идентификатору
+  - name: Получить регион по идентификатору или коду
     href: document-generator-region-get.md
   - name: Получить список регионов
     href: document-generator-region-list.md

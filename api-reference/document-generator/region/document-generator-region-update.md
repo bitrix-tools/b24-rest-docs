@@ -25,9 +25,13 @@
 || **id***
 [`integer`](../../data-types.md) | Идентификатор пользовательского региона.
 
-Получить идентификатор можно после [создания региона](./document-generator-region-add.md) или методом [получения списка регионов](./document-generator-region-list.md) ||
+Получить идентификатор можно после [создания региона](./document-generator-region-add.md) или методом [получения списка регионов](./document-generator-region-list.md).
+
+Если передать код предустановленного региона, например `ru`, метод не изменит регион, не вернет ошибку и вернет его текущие данные ||
 || **fields***
-[`object`](../../data-types.md) | Параметры для обновления [(подробное описание)](#fields) ||
+[`object`](../../data-types.md) | Параметры для обновления [(подробное описание)](#fields).
+
+Передавайте только поля, которые нужно изменить. Непереданные поля сохраняют текущие значения ||
 |#
 
 ### Параметр fields {#fields}
@@ -36,7 +40,7 @@
 || **Название**
 `тип` | **Описание** ||
 || **title**
-[`string`](../../data-types.md) | Новое название региона ||
+[`string`](../../data-types.md) | Новое название региона. Пустая строка недопустима ||
 || **languageId**
 [`string`](../../data-types.md) | Идентификатор языка региона, например `ru` ||
 || **formatDate**
@@ -68,6 +72,8 @@
 
 Ключи объекта строковые и задаются произвольно в зависимости от шаблона. Значения ключей тоже строковые.
 
+Метод обновляет фразы с переданными кодами и добавляет новые. Фразы с кодами, которых нет в запросе, сохраняются.
+
 Чтобы понять, какие поля используются в шаблоне документа, получите их список методом [documentgenerator.template.getfields](../templates/document-generator-template-get-fields.md). По этим полям удобно определить, для каких значений шаблона нужны свои языковые фразы.
 
 Примеры:
@@ -85,247 +91,247 @@
 
 - cURL (Webhook)
 
-  ```bash
-  curl -X POST \
-    -H "Content-Type: application/json" \
-    -H "Accept: application/json" \
-    -d '{
-      "id": 1,
-      "fields": {
-        "title": "Россия (Пользовательский)",
-        "formatDate": "YYYY-MM-DD",
-        "phrases": {
-          "TAX_INCLUDED": "Налог включен в цену"
+    ```bash
+    curl -X POST \
+      -H "Content-Type: application/json" \
+      -H "Accept: application/json" \
+      -d '{
+        "id": 1,
+        "fields": {
+          "title": "Россия (Пользовательский)",
+          "formatDate": "YYYY-MM-DD",
+          "phrases": {
+            "TAX_INCLUDED": "Налог включен в цену"
+          }
         }
-      }
-    }' \
-    https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/documentgenerator.region.update
-  ```
+      }' \
+      https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/documentgenerator.region.update
+    ```
 
 - cURL (OAuth)
 
-  ```bash
-  curl -X POST \
-    -H "Content-Type: application/json" \
-    -H "Accept: application/json" \
-    -d '{
-      "id": 1,
-      "fields": {
-        "title": "Россия (Пользовательский)",
-        "formatDate": "YYYY-MM-DD",
-        "phrases": {
-          "TAX_INCLUDED": "Налог включен в цену"
-        }
-      },
-      "auth": "**put_access_token_here**"
-    }' \
-    https://**put_your_bitrix24_address**/rest/documentgenerator.region.update
-  ```
+    ```bash
+    curl -X POST \
+      -H "Content-Type: application/json" \
+      -H "Accept: application/json" \
+      -d '{
+        "id": 1,
+        "fields": {
+          "title": "Россия (Пользовательский)",
+          "formatDate": "YYYY-MM-DD",
+          "phrases": {
+            "TAX_INCLUDED": "Налог включен в цену"
+          }
+        },
+        "auth": "**put_access_token_here**"
+      }' \
+      https://**put_your_bitrix24_address**/rest/documentgenerator.region.update
+    ```
 
 - JS (TS)
 
-  ```ts
-  // This snippet is an ES module: top-level await requires type="module" or a bundler.
-  // $b24 is an already-initialized SDK instance (see the SDK "Get started" guide).
-  import { Text } from '@bitrix24/b24jssdk'
-  import type { B24Frame } from '@bitrix24/b24jssdk'
+    ```ts
+    // This snippet is an ES module: top-level await requires type="module" or a bundler.
+    // $b24 is an already-initialized SDK instance (see the SDK "Get started" guide).
+    import { Text } from '@bitrix24/b24jssdk'
+    import type { B24Frame } from '@bitrix24/b24jssdk'
 
-  declare const $b24: B24Frame
+    declare const $b24: B24Frame
 
-  // Shape of the payload returned in result (match the "response handling" section of the page)
-  type RegionUpdateResult = {
-    region: {
-      id: string
-      title: string
-      languageId: string
-      formatDate: string
-      formatDatetime: string
-      formatName: string
-      phrases: Record<string, string>
+    // Shape of the payload returned in result (match the "response handling" section of the page)
+    type RegionUpdateResult = {
+      region: {
+        id: string
+        title: string
+        languageId: string | null
+        formatDate: string | null
+        formatDatetime: string | null
+        formatName: string | null
+        phrases: Record<string, string> | []
+      }
     }
-  }
 
-  try {
-    const response = await $b24.actions.v2.call.make<RegionUpdateResult>({
-      method: 'documentgenerator.region.update',
-      params: {
-        id: 1,
-        fields: {
-          title: 'Russia (Custom)',
-          formatDate: 'YYYY-MM-DD',
-          phrases: {
-            TAX_INCLUDED: 'Tax is included in the price',
+    try {
+      const response = await $b24.actions.v2.call.make<RegionUpdateResult>({
+        method: 'documentgenerator.region.update',
+        params: {
+          id: 1,
+          fields: {
+            title: 'Россия (Пользовательский)',
+            formatDate: 'YYYY-MM-DD',
+            phrases: {
+              TAX_INCLUDED: 'Налог включен в цену',
+            },
           },
         },
-      },
-      requestId: Text.getUuidRfc4122()
-    })
+        requestId: Text.getUuidRfc4122()
+      })
 
-    // The payload is available only on a successful response
-    if (!response.isSuccess) {
-      console.error(response.getErrorMessages().join('; '))
-    } else {
-      const result = response.getData()!.result
-      console.info(result.region.id, result.region.title, result.region.languageId)
+      // The payload is available only on a successful response
+      if (!response.isSuccess) {
+        console.error(response.getErrorMessages().join('; '))
+      } else {
+        const result = response.getData()!.result
+        console.info(result.region.id, result.region.title, result.region.languageId)
+      }
+    } catch (error) {
+      // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
+      console.error(error)
     }
-  } catch (error) {
-    // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
-    console.error(error)
-  }
-  ```
+    ```
 
 - JS (UMD)
 
-  ```html
-  <!-- Load the SDK (UMD build); it is exposed as the global B24Js -->
-  <script src="https://unpkg.com/@bitrix24/b24jssdk@1/dist/umd/index.min.js"></script>
-  <script>
-    async function updateRegion() {
-      try {
-        // Initialize the SDK inside a Bitrix24 frame
-        const $b24 = await B24Js.initializeB24Frame()
+    ```html
+    <!-- Load the SDK (UMD build); it is exposed as the global B24Js -->
+    <script src="https://unpkg.com/@bitrix24/b24jssdk@1/dist/umd/index.min.js"></script>
+    <script>
+      async function updateRegion() {
+        try {
+          // Initialize the SDK inside a Bitrix24 frame
+          const $b24 = await B24Js.initializeB24Frame()
 
-        const response = await $b24.actions.v2.call.make({
-          method: 'documentgenerator.region.update',
-          params: {
-            id: 1,
-            fields: {
-              title: 'Russia (Custom)',
-              formatDate: 'YYYY-MM-DD',
-              phrases: {
-                TAX_INCLUDED: 'Tax is included in the price',
+          const response = await $b24.actions.v2.call.make({
+            method: 'documentgenerator.region.update',
+            params: {
+              id: 1,
+              fields: {
+                title: 'Россия (Пользовательский)',
+                formatDate: 'YYYY-MM-DD',
+                phrases: {
+                  TAX_INCLUDED: 'Налог включен в цену',
+                },
               },
             },
-          },
-          requestId: B24Js.Text.getUuidRfc4122()
-        })
+            requestId: B24Js.Text.getUuidRfc4122()
+          })
 
-        // The payload is available only on a successful response
-        if (!response.isSuccess) {
-          console.error(response.getErrorMessages().join('; '))
-          return
+          // The payload is available only on a successful response
+          if (!response.isSuccess) {
+            console.error(response.getErrorMessages().join('; '))
+            return
+          }
+
+          const result = response.getData().result
+          console.info(result.region.id, result.region.title, result.region.languageId)
+        } catch (error) {
+          // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
+          console.error(error)
         }
-
-        const result = response.getData().result
-        console.info(result.region.id, result.region.title, result.region.languageId)
-      } catch (error) {
-        // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
-        console.error(error)
       }
-    }
 
-    document.addEventListener('DOMContentLoaded', updateRegion)
-  </script>
-  ```
+      document.addEventListener('DOMContentLoaded', updateRegion)
+    </script>
+    ```
 
 - Python
 
-  ```python
-  from b24pysdk.errors import BitrixAPIError, BitrixSDKException
+    ```python
+    from b24pysdk.errors import BitrixAPIError, BitrixSDKException
 
-  region_fields = {
-      "title": "Россия (Пользовательский)",
-      "formatDate": "YYYY-MM-DD",
-      "phrases": {
-          "TAX_INCLUDED": "Налог включен в цену",
-      },
-  }
+    region_fields = {
+        "title": "Россия (Пользовательский)",
+        "formatDate": "YYYY-MM-DD",
+        "phrases": {
+            "TAX_INCLUDED": "Налог включен в цену",
+        },
+    }
 
-  try:
-      bitrix_response = client.documentgenerator.region.update(
-          bitrix_id=1,
-          fields=region_fields,
-      ).response
-      result = bitrix_response.result
-      print(result)
-  except BitrixAPIError as error:
-      print(
-          "Ошибка Bitrix API",
-          f"error: {error.error}",
-          f"error_description: {error.error_description}",
-          sep="\n",
-      )
-  except BitrixSDKException as error:
-      print(f"Ошибка Bitrix SDK: {error.message}")
-  except Exception as error:
-      print(f"Непредвиденная ошибка: {error}")
-  ```
+    try:
+        bitrix_response = client.documentgenerator.region.update(
+            bitrix_id=1,
+            fields=region_fields,
+        ).response
+        result = bitrix_response.result
+        print(result)
+    except BitrixAPIError as error:
+        print(
+            "Ошибка Bitrix API",
+            f"error: {error.error}",
+            f"error_description: {error.error_description}",
+            sep="\n",
+        )
+    except BitrixSDKException as error:
+        print(f"Ошибка Bitrix SDK: {error.message}")
+    except Exception as error:
+        print(f"Непредвиденная ошибка: {error}")
+    ```
 
 - PHP
 
-  ```php
-  try {
-      $response = $b24Service->core->call(
-          'documentgenerator.region.update',
-          [
-              'id' => 1,
-              'fields' => [
-                  'title' => 'Россия (Пользовательский)',
-                  'formatDate' => 'YYYY-MM-DD',
-                  'phrases' => [
-                      'TAX_INCLUDED' => 'Налог включен в цену',
-                  ],
-              ],
-          ]
-      );
-  
-      $result = $response->getResponseData()->getResult();
-      print_r($result);
-  } catch (Throwable $e) {
-      echo $e->getMessage();
-  }
-  ```
+    ```php
+    try {
+        $response = $b24Service->core->call(
+            'documentgenerator.region.update',
+            [
+                'id' => 1,
+                'fields' => [
+                    'title' => 'Россия (Пользовательский)',
+                    'formatDate' => 'YYYY-MM-DD',
+                    'phrases' => [
+                        'TAX_INCLUDED' => 'Налог включен в цену',
+                    ],
+                ],
+            ]
+        );
+
+        $result = $response->getResponseData()->getResult();
+        print_r($result);
+    } catch (Throwable $e) {
+        echo $e->getMessage();
+    }
+    ```
 
 - BX24.js
 
-  ```js
-  BX24.callMethod(
-      'documentgenerator.region.update',
-      {
-          id: 1,
-          fields: {
-              title: 'Россия (Пользовательский)',
-              formatDate: 'YYYY-MM-DD',
-              phrases: {
-                  TAX_INCLUDED: 'Налог включен в цену'
-              }
-          }
-      },
-      function(result)
-      {
-          if (result.error())
-          {
-              console.error(result.error());
-          }
-          else
-          {
-              console.log(result.data());
-          }
-      }
-  );
-  ```
+    ```js
+    BX24.callMethod(
+        'documentgenerator.region.update',
+        {
+            id: 1,
+            fields: {
+                title: 'Россия (Пользовательский)',
+                formatDate: 'YYYY-MM-DD',
+                phrases: {
+                    TAX_INCLUDED: 'Налог включен в цену'
+                }
+            }
+        },
+        function(result)
+        {
+            if (result.error())
+            {
+                console.error(result.error());
+            }
+            else
+            {
+                console.log(result.data());
+            }
+        }
+    );
+    ```
 
 - PHP CRest
 
-  ```php
-  require_once('crest.php');
-  
-  $result = CRest::call(
-      'documentgenerator.region.update',
-      [
-          'id' => 1,
-          'fields' => [
-              'title' => 'Россия (Пользовательский)',
-              'formatDate' => 'YYYY-MM-DD',
-              'phrases' => [
-                  'TAX_INCLUDED' => 'Налог включен в цену',
-              ],
-          ],
-      ]
-  );
-  
-  print_r($result);
-  ```
+    ```php
+    require_once('crest.php');
+
+    $result = CRest::call(
+        'documentgenerator.region.update',
+        [
+            'id' => 1,
+            'fields' => [
+                'title' => 'Россия (Пользовательский)',
+                'formatDate' => 'YYYY-MM-DD',
+                'phrases' => [
+                    'TAX_INCLUDED' => 'Налог включен в цену',
+                ],
+            ],
+        ]
+    );
+
+    print_r($result);
+    ```
 
 - Go
 
@@ -438,7 +444,7 @@ HTTP-статус: **200**
 || **formatName**
 [`string`](../../data-types.md) | Шаблон полного имени ||
 || **phrases**
-[`object`](../../data-types.md) | Набор фраз в формате `код: текст`, где ключи и значения строковые.
+[`object`](../../data-types.md) | Набор фраз в формате `код: текст`, где ключи и значения строковые. Если фраз нет, возвращается пустой массив `[]`.
 
 Примеры ключей: `TAX_INCLUDED`, `TAX_NOT_INCLUDED`
 
@@ -466,6 +472,7 @@ HTTP-статус: **400**
 || `400` | `100` | Could not find value for parameter {id} | Обязательный параметр `id` не передан ||
 || `400` | `0` | Регион не найден | В параметре `id` указан несуществующий регион ||
 || `400` | `100` | Could not find value for parameter {fields} | Обязательный параметр `fields` не передан ||
+|| `400` | `BX_EMPTY_REQUIRED` | Не заполнено обязательное поле "TITLE" | В `fields` передано пустое значение `title` ||
 || `400` | `0` | You do not have permissions to modify templates | Недостаточно прав на изменение шаблонов генератора документов ||
 |#
 

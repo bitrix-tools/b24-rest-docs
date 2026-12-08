@@ -1503,7 +1503,7 @@ $base64 = base64_encode($fileData); // Кодируем в base64
         "STORAGE_ID": "1357",
         "FILE_ID": 32895,
         "SIZE": "1679",
-        "DOWNLOAD_URL": "https://your-domain.bitrix24.com/rest/download.json?auth=b8d880690000071b006e2cf2000004f5...",
+        "DOWNLOAD_URL": "https://your-domain.bitrix24.com/rest/download.json?auth=a1b2c3d4e5f6a7b8c9d0...",
         "DETAIL_URL": "https://your-domain.bitrix24.com/company/personal/user/1269/disk/file/picture.png"
     }
 }

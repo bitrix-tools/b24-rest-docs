@@ -15,12 +15,6 @@
 
 Метод `landing.site.getList` получает список сайтов по параметрам выборки.
 
-{% note warning %}
-
-По умолчанию в выборку попадают только сайты с `DELETED = "N"`. Чтобы получить удаленные сайты, передайте в фильтре `DELETED` или `=DELETED`
-
-{% endnote %}
-
 ## Параметры метода
 
 {% include [Сноска об обязательных параметрах](../../../_includes/required.md) %}
@@ -29,12 +23,20 @@
 || **Название**
 `тип` | **Описание** ||
 || **scope**
-[`string`](../../data-types.md) | Внутренний скоуп лендингов. Он не связан с REST-скоупом `landing` в названии метода. 
+[`string`](../../data-types.md) | Внутренний скоуп лендингов. Он не связан с REST-скоупом `landing` в названии метода.
 
-Для `GROUP`, `KNOWLEDGE` и `MAINPAGE` передают соответствующий `scope` [(подробное описание)](#type-scope) ||
+Возможные значения: `KNOWLEDGE`, `GROUP`, `VIBE` или прежнее `MAINPAGE`. Без параметра метод возвращает сайты типов `PAGE`, `STORE`, `SMN` и `VIBE`. С `scope` метод возвращает сайты только этого типа: чтобы получить базы знаний, передайте `KNOWLEDGE` или `GROUP` [(подробное описание)](#type-scope) ||
 || **params**
 [`object`](../../data-types.md) | Параметры выборки сайтов [(подробное описание)](#params) ||
 |#
+
+Все параметры необязательные. Без параметров метод возвращает все сайты типов `PAGE`, `STORE`, `SMN` и `VIBE`, которые не находятся в корзине и доступны пользователю.
+
+{% note warning %}
+
+По умолчанию в выборку попадают только сайты с `DELETED = "N"`. Чтобы получить удаленные сайты, передайте в фильтре `DELETED` или `=DELETED`
+
+{% endnote %}
 
 ### Параметр params {#params}
 
@@ -42,37 +44,38 @@
 || **Название**
 `тип` | **Описание** ||
 || **select**
-[`string[]`](../../data-types.md) | Список полей для выборки из [базовых полей сайта](./base-fields.md). Если параметр не передан или передан не массив, используется `["*"]`. Метод всегда добавляет в выборку `ID` и `TYPE`.
+[`string[]`](../../data-types.md) | Список полей для выборки из статьи [Поля сайта](./base-fields.md), например `["ID", "TITLE", "PUBLIC_URL"]`. Если параметр не передан или передан не массив, используется `["*"]` — все основные и служебные поля. Метод всегда добавляет в выборку `ID` и `TYPE`.
+
+Вычисляемые поля `DOMAIN_NAME`, `PUBLIC_URL`, `PREVIEW_PICTURE` и `PHONE` возвращаются, только если указать их в `select`.
 
 Поля `DATE_CREATE_ISO` и `DATE_MODIFY_ISO` нельзя передать в `select`, метод вернет ошибку `SYSTEM_ERROR`. Чтобы получить их, запросите `DATE_CREATE` и `DATE_MODIFY` ||
 || **filter**
-[`object`](../../data-types.md) | Фильтр по полям из [базовых полей сайта](./base-fields.md). Если параметр не передан или передан не массив, используется пустой фильтр `{}`. 
+[`object`](../../data-types.md) | Фильтр по полям из статьи [Поля сайта](./base-fields.md), например `{"=XML_ID": "my-site-1"}`. Перед кодом поля можно указать оператор: `=` — равно, `!` или `!=` — не равно, `>`, `>=`, `<`, `<=` — больше или меньше, `%` — содержит подстроку, `@` — одно из значений массива, `!@` — ни одно из значений массива. Массив без оператора тоже отбирает несколько значений: `{"ID": [3, 7]}`. Если параметр не передан или передан не объектом, например строкой, используется пустой фильтр `{}`.
 
-Если в параметре `TYPE` или `=TYPE` указано значение `STORE`, публичный метод преобразует его в `["STORE", "SMN"]`. 
-
-Точная фильтрация по типу работает только для одного значения, которое разрешено в текущем внутреннем `scope`. Если передан массив или значение, недоступное в текущем scope, метод подставит список разрешенных типов ||
+Фильтр по типу через `TYPE` или `=TYPE` работает не для всех значений, подробнее — в разделе [Фильтр по типу сайта](#type-scope) ||
 || **order**
-[`object`](../../data-types.md) | Сортировка в формате `{"FIELD": "ASC DESC"}`. Если параметр не передан, специальная сортировка не применяется ||
+[`object`](../../data-types.md) | Сортировка. Ключ — код поля из статьи [Поля сайта](./base-fields.md), значение — направление `ASC` по возрастанию или `DESC` по убыванию, регистр не важен. Например, `{"ID": "DESC"}`.
+
+Можно передать несколько полей, например `{"TITLE": "ASC", "ID": "DESC"}`: сначала сортировка по первому полю, затем по следующему. Другое значение направления или неизвестное поле приводит к ошибке `SYSTEM_ERROR`.
+
+Если параметр не передан, порядок сайтов не гарантирован ||
 || **group**
-[`array`](../../data-types.md) | Группировка в формате ORM. Если передан не массив, параметр приводится к пустому массиву. При фильтрации по правам доступа в группировку добавляется `ID` ||
+[`string[]`](../../data-types.md) | Список полей для группировки строк выборки, например `["ID"]`. Обычно параметр не нужен. Если передан не массив, параметр приводится к пустому массиву. При фильтрации по правам доступа в группировку добавляется `ID` ||
 || **limit**
-[`integer`](../../data-types.md) | Ограничение количества строк выборки на уровне ORM. По умолчанию не задано ||
+[`integer`](../../data-types.md) | Максимальное количество сайтов в ответе. По умолчанию не ограничено: метод возвращает все подходящие сайты одним ответом, постраничной навигации через `start` нет ||
 || **offset**
-[`integer`](../../data-types.md) | Смещение выборки на уровне ORM. Если параметр не передан, применяется поведение ORM по умолчанию ||
+[`integer`](../../data-types.md) | Сколько сайтов пропустить с начала выборки. Используйте вместе с `limit` и `order`, чтобы получать сайты частями. По умолчанию `0` ||
 |#
 
-### Соответствие TYPE и scope {#type-scope}
+### Фильтр по типу сайта {#type-scope}
 
-Типы сайтов и правила выбора параметра `scope` описаны в статье [Работа с типами сайтов и скоупами](../types.md). 
-Таблица ниже применима к `params.filter.TYPE` и `params.filter.=TYPE`
+Ключи `TYPE` и `=TYPE` в `params.filter` фильтруют точно только по одному значению, которое доступно в текущем `scope`. В остальных случаях фильтр по типу не применяется, и метод возвращает сайты всех типов текущего `scope`:
 
-#|
-|| **params.filter.TYPE** | **scope в запросе** | **Когда использовать** ||
-|| `PAGE`, `STORE`, `SMN` | не передавать | Выборка сайтов и магазинов в стандартном `scope` ||
-|| `GROUP` | `GROUP` | Выборка сайтов групп ||
-|| `KNOWLEDGE` | `KNOWLEDGE` | Выборка баз знаний ||
-|| `MAINPAGE` | `MAINPAGE` | Выборка главной страницы или вайба ||
-|#
+- в фильтре передан массив, например `["PAGE", "STORE"]`
+- передан тип, недоступный в текущем `scope`, например `KNOWLEDGE` без `scope`
+- передано значение `STORE`: метод заменяет его на массив `["STORE", "SMN"]`, поэтому без `scope` вернутся сайты типов `PAGE`, `STORE`, `SMN` и `VIBE`
+
+Чтобы получить только магазины, передайте в фильтре ключ с оператором `@`: `{"@TYPE": ["STORE", "SMN"]}`. Типы сайтов и значения `scope` описаны в статье [Работа с типами сайтов и скоупами](../types.md).
 
 ## Примеры кода
 
@@ -93,6 +96,7 @@
             "TYPE"
           ],
           "filter": {
+            "@TYPE": ["STORE", "SMN"],
             "=DELETED": "N"
           },
           "order": {
@@ -100,7 +104,7 @@
           }
         }
       }' \
-      "https://**put.your-domain-here**/rest/**user_id**/**webhook_code**/landing.site.getList.json"
+      "https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/landing.site.getList"
     ```
 
 - cURL (OAuth)
@@ -116,6 +120,7 @@
             "TYPE"
           ],
           "filter": {
+            "@TYPE": ["STORE", "SMN"],
             "=DELETED": "N"
           },
           "order": {
@@ -124,7 +129,7 @@
         },
         "auth": "**put_access_token_here**"
       }' \
-      "https://**put.your-domain-here**/rest/landing.site.getList.json"
+      "https://**put_your_bitrix24_address**/rest/landing.site.getList"
     ```
 
 - JS (TS)
@@ -145,11 +150,8 @@
     }
 
     try {
-      // landing.site.getList returns a single page (max 50 records). For the whole result set
-      // use a list helper: $b24.actions.v2.callList.make() returns every record as one
-      // array, $b24.actions.v2.fetchList.make() yields them in chunks (async generator).
-      // NOTE: the list helpers do not accept `order` (it is excluded from their params, so
-      // passing it is a TS error) — keep this call.make + `start` variant when sort matters.
+      // landing.site.getList returns all matching sites in one response, without pagination.
+      // To fetch sites in portions, pass params.limit and params.offset.
       const response = await $b24.actions.v2.call.make<SiteItem[]>({
         method: 'landing.site.getList',
         params: {
@@ -160,13 +162,14 @@
               'TYPE',
             ],
             filter: {
+              // Only online stores: the @ operator filters by several types
+              '@TYPE': ['STORE', 'SMN'],
               '=DELETED': 'N',
             },
             order: {
               ID: 'DESC',
             },
           },
-          start: 0,
         },
         requestId: Text.getUuidRfc4122()
       })
@@ -195,11 +198,8 @@
           // Initialize the SDK inside a Bitrix24 frame
           const $b24 = await B24Js.initializeB24Frame()
 
-          // landing.site.getList returns a single page (max 50 records). For the whole result set
-          // use a list helper: $b24.actions.v2.callList.make() returns every record as one
-          // array, $b24.actions.v2.fetchList.make() yields them in chunks (async generator).
-          // NOTE: the list helpers do not accept `order` (it is excluded from their params, so
-          // passing it is a TS error) — keep this call.make + `start` variant when sort matters.
+          // landing.site.getList returns all matching sites in one response, without pagination.
+          // To fetch sites in portions, pass params.limit and params.offset.
           const response = await $b24.actions.v2.call.make({
             method: 'landing.site.getList',
             params: {
@@ -210,13 +210,14 @@
                   'TYPE',
                 ],
                 filter: {
+                  // Only online stores: the @ operator filters by several types
+                  '@TYPE': ['STORE', 'SMN'],
                   '=DELETED': 'N',
                 },
                 order: {
                   ID: 'DESC',
                 },
               },
-              start: 0,
             },
             requestId: B24Js.Text.getUuidRfc4122()
           })
@@ -253,6 +254,7 @@
                     "TYPE",
                 ],
                 "filter": {
+                    "@TYPE": ["STORE", "SMN"],
                     "=DELETED": "N",
                 },
                 "order": {
@@ -291,6 +293,7 @@
                             'TYPE',
                         ],
                         'filter' => [
+                            '@TYPE' => ['STORE', 'SMN'],
                             '=DELETED' => 'N',
                         ],
                         'order' => [
@@ -324,6 +327,7 @@
                     'TYPE'
                 ],
                 filter: {
+                    '@TYPE': ['STORE', 'SMN'],
                     '=DELETED': 'N'
                 },
                 order: {
@@ -360,6 +364,7 @@
                     'TYPE',
                 ],
                 'filter' => [
+                    '@TYPE' => ['STORE', 'SMN'],
                     '=DELETED' => 'N',
                 ],
                 'order' => [
@@ -382,6 +387,7 @@
     	"params": b24.Params{
     		"select": []string{"ID", "TITLE", "TYPE"},
     		"filter": b24.Params{
+    			"@TYPE":    []string{"STORE", "SMN"},
     			"=DELETED": "N",
     		},
     		"order": b24.Params{
@@ -408,6 +414,20 @@
 
 {% endlist %}
 
+Чтобы получить базы знаний, передайте в том же запросе верхнеуровневый параметр `scope`. Фильтр по типу в этом случае не нужен: с `scope` метод возвращает сайты только этого типа. Тело запроса:
+
+```json
+{
+    "scope": "KNOWLEDGE",
+    "params": {
+        "select": ["ID", "TITLE", "TYPE"],
+        "filter": {
+            "=DELETED": "N"
+        }
+    }
+}
+```
+
 ## Обработка ответа
 
 HTTP-статус: **200**
@@ -416,19 +436,14 @@ HTTP-статус: **200**
 {
     "result": [
         {
-            "ID": "157",
-            "TITLE": "Вилла Ранду",
-            "TYPE": "PAGE"
-        },
-        {
-            "ID": "147",
-            "TITLE": "Test Test yesss",
+            "ID": "161",
+            "TITLE": "Магазин подарков",
             "TYPE": "STORE"
         },
         {
-            "ID": "3",
-            "TITLE": "Музей вилок",
-            "TYPE": "PAGE"
+            "ID": "147",
+            "TITLE": "Интернет-магазин",
+            "TYPE": "STORE"
         }
     ],
     "time": {
@@ -457,33 +472,67 @@ HTTP-статус: **200**
 
 #### Объект site {#site}
 
+Объект содержит поля, перечисленные в `select`, и всегда `ID` и `TYPE`. Если `select` не передан, объект содержит все поля ниже, кроме `DOMAIN_NAME`, `PUBLIC_URL`, `PREVIEW_PICTURE` и `PHONE`. Числовые поля возвращаются строками, незаполненные строковые поля — значением `null`. Подробное описание и допустимые значения полей — в статье [Поля сайта](./base-fields.md).
+
 #|
 || **Название**
 `тип` | **Описание** ||
 || **ID**
 [`string`](../../data-types.md) | Идентификатор сайта. Поле всегда присутствует в ответе ||
 || **TYPE**
-[`string`](../../data-types.md) | Тип сайта. Поле всегда присутствует в ответе ||
+[`string`](../../data-types.md) | Тип сайта: `PAGE`, `STORE`, `SMN`, `KNOWLEDGE`, `GROUP` или `VIBE`. Поле всегда присутствует в ответе ||
+|| **TITLE**
+[`string`](../../data-types.md) | Название сайта ||
+|| **CODE**
+[`string`](../../data-types.md) | Символьный код сайта в формате `/code/` ||
+|| **ACTIVE**
+[`string`](../../data-types.md) | Статус публикации: `Y` — опубликован, `N` — не опубликован ||
+|| **DELETED**
+[`string`](../../data-types.md) | Признак корзины: `Y` — сайт в корзине, `N` — не в корзине ||
+|| **DESCRIPTION**
+[`string`](../../data-types.md) | Описание сайта ||
+|| **XML_ID**
+[`string`](../../data-types.md) \| `null` | Внешний идентификатор сайта ||
+|| **DOMAIN_ID**
+[`string`](../../data-types.md) | Идентификатор домена сайта. Для сайтов без домена, например типа `VIBE`, — `"0"` ||
+|| **LANG**
+[`string`](../../data-types.md) \| `null` | Двухсимвольный код языка сайта, например `ru` ||
+|| **TPL_ID**
+[`string`](../../data-types.md) | Идентификатор шаблона представления сайта, `"0"` — шаблон не задан ||
+|| **TPL_CODE**
+[`string`](../../data-types.md) \| `null` | Код типового решения, из которого создан сайт ||
+|| **LANDING_ID_INDEX**
+[`string`](../../data-types.md) \| `null` | Идентификатор главной страницы сайта. Также возвращается, если в `select` запрошено `PREVIEW_PICTURE` ||
+|| **LANDING_ID_404**
+[`string`](../../data-types.md) | Идентификатор страницы ошибки `404`, `"0"` — страница не задана ||
+|| **LANDING_ID_503**
+[`string`](../../data-types.md) | Идентификатор страницы ошибки `503`, `"0"` — страница не задана ||
+|| **SPECIAL**
+[`string`](../../data-types.md) | Признак технического сайта: `Y` или `N` ||
+|| **SMN_SITE_ID**
+[`string`](../../data-types.md) \| `null` | Идентификатор сайта главного модуля, к которому привязан сайт ||
+|| **VERSION**
+[`string`](../../data-types.md) | Внутренняя версия сайта ||
+|| **CREATED_BY_ID**
+[`string`](../../data-types.md) | Идентификатор пользователя, который создал сайт ||
+|| **MODIFIED_BY_ID**
+[`string`](../../data-types.md) | Идентификатор пользователя, который последним изменил сайт ||
 || **DOMAIN_NAME**
 [`string`](../../data-types.md) | Домен сайта, возвращается при выборе поля `DOMAIN_NAME` ||
 || **PUBLIC_URL**
-[`string`](../../data-types.md) | Публичный URL сайта, возвращается при выборе поля `PUBLIC_URL`. 
-
-Может быть пустой строкой, если URL не удалось определить ||
+[`string`](../../data-types.md) | Публичный URL сайта, возвращается при выборе поля `PUBLIC_URL`. Может быть пустой строкой, если URL не удалось определить ||
 || **PREVIEW_PICTURE**
 [`string`](../../data-types.md) | URL превью главной страницы сайта, возвращается при выборе поля `PREVIEW_PICTURE`. Может быть пустой строкой, если превью недоступно ||
 || **PHONE**
-[`string`](../../data-types.md) \| `null` | Телефон компании из CRM, возвращается при выборе поля `PHONE` ||
+[`string`](../../data-types.md) \| `null` | Телефон из контактов моей компании в CRM, возвращается при выборе поля `PHONE`. Если контакты не заданы — `null` ||
 || **DATE_CREATE**
-[`string`](../../data-types.md) | Дата создания в строковом формате, возвращается при выборе поля `DATE_CREATE` ||
+[`string`](../../data-types.md) | Дата создания в формате региональных настроек портала, например `07/16/2026 10:05:17 am` ||
 || **DATE_MODIFY**
-[`string`](../../data-types.md) | Дата изменения в строковом формате, возвращается при выборе поля `DATE_MODIFY` ||
+[`string`](../../data-types.md) | Дата изменения в формате региональных настроек портала, например `07/16/2026 10:05:17 am` ||
 || **DATE_CREATE_ISO**
 [`string`](../../data-types.md) | Дата создания в формате ISO 8601 с часовым поясом, например `2026-07-16T10:05:17+03:00`. Возвращается вместе с `DATE_CREATE` ||
 || **DATE_MODIFY_ISO**
 [`string`](../../data-types.md) | Дата изменения в формате ISO 8601 с часовым поясом, например `2026-07-16T10:05:17+03:00`. Возвращается вместе с `DATE_MODIFY` ||
-|| **LANDING_ID_INDEX**
-[`string`](../../data-types.md) \| `null` | Может присутствовать, если в `select` запрошено `PREVIEW_PICTURE` ||
 |#
 
 ## Обработка ошибок
@@ -492,8 +541,8 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error": "ACCESS_DENIED",
-    "error_description": "Access denied"
+    "error": "SYSTEM_ERROR",
+    "error_description": "Внутренняя ошибка. Подробности записаны в журнал событий."
 }
 ```
 
@@ -502,10 +551,10 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `ACCESS_DENIED` | Недостаточно прав для вызова методов landing ||
-|| `TYPE_ERROR` | Ошибка типа данных в параметрах вызова метода ||
-|| `SYSTEM_ERROR` | Внутренняя ошибка при выполнении метода, например в `select` передано поле `DATE_CREATE_ISO` или `DATE_MODIFY_ISO` ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `TYPE_ERROR` | Неверный тип аргумента вызова: params | В `params` передан не объект ||
+|| `400` | `ACCESS_DENIED` | Недостаточно прав. | У пользователя нет доступа к разделу «Сайты и магазины» ||
+|| `400` | `SYSTEM_ERROR` | Внутренняя ошибка. Подробности записаны в журнал событий. | В `select`, `filter` или `order` передано неизвестное поле, например `DATE_CREATE_ISO` или `DATE_MODIFY_ISO` в `select`, или в `order` указано направление, отличное от `ASC` и `DESC` ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
@@ -517,3 +566,5 @@ HTTP-статус: **400**
 - [{#T}](./landing-site-delete.md)
 - [{#T}](./landing-site-get-public-url.md)
 - [{#T}](./landing-site-get-folders.md)
+- [{#T}](./base-fields.md)
+- [{#T}](../types.md)

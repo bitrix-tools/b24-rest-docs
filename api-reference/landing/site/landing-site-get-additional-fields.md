@@ -25,7 +25,7 @@
 || **scope**
 [`string`](../../data-types.md) | Внутренний скоуп лендингов. Он не связан с REST-скоупом `landing` в названии метода.
 
-Значение `scope` должно соответствовать типу сайта [(подробное описание)](../types.md) ||
+Возможные значения: `KNOWLEDGE`, `GROUP`, `VIBE` или прежнее `MAINPAGE`. Для сайтов типов `PAGE`, `STORE` и `SMN` параметр не передают, для `VIBE` — не передают или передают `VIBE` либо `MAINPAGE`. Для баз знаний `KNOWLEDGE` и `GROUP` передайте `scope`, который совпадает с типом сайта [(подробное описание)](../types.md) ||
 || **id***
 [`integer`](../../data-types.md) | Идентификатор сайта.
 
@@ -46,7 +46,7 @@
       -d '{
         "id": 205
       }' \
-      "https://**put.your-domain-here**/rest/**user_id**/**webhook_code**/landing.site.getadditionalfields.json"
+      "https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/landing.site.getadditionalfields"
     ```
 
 - cURL (OAuth)
@@ -58,7 +58,7 @@
         "id": 205,
         "auth": "**put_access_token_here**"
       }' \
-      "https://**put.your-domain-here**/rest/landing.site.getadditionalfields.json"
+      "https://**put_your_bitrix24_address**/rest/landing.site.getadditionalfields"
     ```
 
 - JS (TS)
@@ -72,7 +72,7 @@
     declare const $b24: B24Frame
 
     // Shape of the payload returned in result (match the "response handling" section of the page)
-    type AdditionalFieldsResult = Record<string, string | number | string[]> | null
+    type AdditionalFieldsResult = Record<string, string | number | string[] | { ID: number, CHECKED: string, REQUIRED: string }[]> | null
 
     try {
       const response = await $b24.actions.v2.call.make<AdditionalFieldsResult>({
@@ -233,9 +233,15 @@
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "landing.site.getadditionalfields", b24.Params{
     	"id": 205,
-    })
+    }, b24.WithIdempotent())
     if err != nil {
     	return fmt.Errorf("landing.site.getadditionalfields: %w", err)
+    }
+
+    // Если сайт не найден, метод возвращает null, если у сайта нет заполненных полей — пустой массив []
+    if raw := string(res.Result); raw == "null" || raw == "[]" {
+    	fmt.Println("дополнительные поля не найдены")
+    	return nil
     }
 
     var item struct {
@@ -269,7 +275,7 @@ HTTP-статус: **200**
         "COOKIES_COLOR_TEXT": "#fff",
         "COOKIES_POSITION": "bottom_left",
         "COOKIES_MODE": "I",
-        "B24BUTTON_CODE": "https://cdn-ru.bitrix24.ru/b13743910/crm/site_button/loader_1_68znkz.js",
+        "B24BUTTON_CODE": "https://cdn-ru.bitrix24.ru/b1234567/crm/site_button/loader_1_abc123.js",
         "B24BUTTON_COLOR": "site",
         "B24BUTTON_COLOR_VALUE": "#03c1fe",
         "COPYRIGHT_SHOW": "Y",
@@ -283,7 +289,7 @@ HTTP-статус: **200**
         "THEME_CODE": "1construction",
         "THEME_COLOR": "#f7b70b",
         "YACOUNTER_USE": "Y",
-        "YACOUNTER_COUNTER": "73521121",
+        "YACOUNTER_COUNTER": "12345678",
         "ROBOTS_USE": "Y",
         "ROBOTS_CONTENT": "Disallow: /preview/*",
         "CSSBLOCK_USE": "N",
@@ -308,9 +314,9 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`object`](../../data-types.md) \| [`array`](../../data-types.md) \| `null` | Набор дополнительных полей сайта в формате `{"<КОД_ПОЛЯ>": "<ЗНАЧЕНИЕ>"}`. 
+[`object`](../../data-types.md) \| [`array`](../../data-types.md) \| `null` | Набор дополнительных полей сайта в формате `{"<КОД_ПОЛЯ>": "<ЗНАЧЕНИЕ>"}`.
 
-Если доступных полей нет, метод может вернуть `null` или пустой массив `[]` [(подробное описание)](#result-fields) ||
+Метод возвращает только поля с непустым значением. Если сайт с переданным `id` не найден или недоступен пользователю, метод возвращает `null` без ошибки. Для существующего сайта метод возвращает объект: поля [`SETTINGS_*`](./additional-fields.md#settings) возвращаются со значениями по умолчанию, даже если их не заполняли. Пустой массив `[]` возможен, только если у сайта нет ни одного непустого поля [(подробное описание)](#result-fields) ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -321,9 +327,9 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **<КОД_ПОЛЯ>**
-[`string`](../../data-types.md) \| [`integer`](../../data-types.md) \| [`boolean`](../../data-types.md) \| [`array`](../../data-types.md) \| [`object`](../../data-types.md) | Пара «код поля → значение поля». 
+[`string`](../../data-types.md) \| [`integer`](../../data-types.md) \| [`array`](../../data-types.md) | Пара «код поля → значение поля».
 
-Значение может быть строкой (`"Y"`, `"#03c1fe"`), числом (`1`) или массивом (например, `["BASE"]`). 
+Значение может быть строкой (`"Y"`, `"#03c1fe"`), числом (`1`) или массивом: массивом строк, например `["BASE"]` в `SETTINGS_PRICE_CODE`, или массивом объектов `{"ID": 1, "CHECKED": "Y", "REQUIRED": "N"}` в [`SETTINGS_AGREEMENTS`](./additional-fields.md#agreements).
 
 Состав и тип значения зависят от конкретного дополнительного поля. Доступные коды полей описаны в [списке дополнительных полей сайта](./additional-fields.md) ||
 |#
@@ -344,11 +350,10 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `MISSING_PARAMS` | Не передан обязательный параметр `id` ||
-|| `ACCESS_DENIED` | Недостаточно прав для вызова метода ||
-|| `TYPE_ERROR` | Ошибка типа данных в параметрах вызова метода ||
-|| `SYSTEM_ERROR` | Внутренняя ошибка при выполнении метода ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `MISSING_PARAMS` | Недостаточно параметров вызова, пропущены: id | Не передан обязательный параметр `id` ||
+|| `400` | `ACCESS_DENIED` | Недостаточно прав. | У пользователя нет доступа к разделу «Сайты и магазины» ||
+|| `400` | `SYSTEM_ERROR` | Внутренняя ошибка. Подробности записаны в журнал событий. | Внутренняя ошибка при выполнении метода ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
@@ -357,7 +362,7 @@ HTTP-статус: **400**
 
 - [{#T}](./landing-site-add.md)
 - [{#T}](./landing-site-update.md)
-- [{#T}](./landing-site-get-folders.md)
 - [{#T}](./landing-site-get-list.md)
-- [{#T}](./landing-site-get-preview.md)
 - [{#T}](./landing-site-get-public-url.md)
+- [{#T}](./landing-site-get-preview.md)
+- [{#T}](./landing-site-get-folders.md)

@@ -27,10 +27,6 @@
 2. Проверьте связанные чаты, каналы и коллабы методом [humanresources.node.communication.list](./humanresources-node-communication-list.md)
 3. Измените связи методом [humanresources.node.communication.edit](./humanresources-node-communication-edit.md): передайте тип коммуникации, идентификаторы для привязки или список для удаления
 
-## Ограничения раздела
-
-- Доступ к просмотру и изменению коммуникаций зависит от прав текущего пользователя на отделы и команды
-
 ## Типы коммуникаций
 
 #|
@@ -39,6 +35,14 @@
 || `CHANNEL` | Канал, связанный с отделом или командой ||
 || `COLLAB` | Коллаб, связанный с отделом или командой ||
 |#
+
+## Ограничения и типичные отказы
+
+- для просмотра коммуникаций нужно право «Просмотр отделов» или «Просмотр команд», для изменения — право на управление коммуникацией нужного типа, например «Управление чатами отдела»
+- метод [humanresources.node.communication.edit](./humanresources-node-communication-edit.md) молча пропускает чаты, каналы и коллабы из `ids`, которые не удалось привязать, поэтому проверяйте результат методом [humanresources.node.communication.list](./humanresources-node-communication-list.md)
+- коммуникация по умолчанию через `createDefault` создается, только если у отдела или команды есть руководитель
+
+Коды ошибок приведены на страницах методов, формат ошибок REST 3.0 — в [обзоре REST 3.0](../../rest-v3.md#response).
 
 ## Связь с другими объектами
 
@@ -56,8 +60,8 @@
 
 #|
 || **Метод** | **Описание** ||
-|| [humanresources.node.communication.list](./humanresources-node-communication-list.md) | Возвращает связанные чаты, каналы и коллабы отдела или команды ||
 || [humanresources.node.communication.edit](./humanresources-node-communication-edit.md) | Изменяет связанные чаты, каналы или коллабы отдела или команды ||
+|| [humanresources.node.communication.list](./humanresources-node-communication-list.md) | Возвращает связанные чаты, каналы и коллабы отдела или команды ||
 |#
 
 ## Продолжите изучение

@@ -34,13 +34,13 @@
 || **title***
 [`string`](../../data-types.md) | Название региона ||
 || **languageId**
-[`string`](../../data-types.md) | Идентификатор языка региона, например, `ru` ||
+[`string`](../../data-types.md) | Идентификатор языка региона, например `ru`. Если не передан, сохраняется `null` ||
 || **formatDate**
-[`string`](../../data-types.md) | Формат даты ||
+[`string`](../../data-types.md) | Формат даты, например `DD.MM.YYYY`. Если не передан, сохраняется `null` ||
 || **formatDatetime**
-[`string`](../../data-types.md) | Формат даты и времени ||
+[`string`](../../data-types.md) | Формат даты и времени, например `DD.MM.YYYY HH:MI:SS`. Если не передан, сохраняется `null` ||
 || **formatName**
-[`string`](../../data-types.md) | Шаблон полного имени, например, `#LAST_NAME# #NAME# #SECOND_NAME#`.
+[`string`](../../data-types.md) | Шаблон полного имени, например `#LAST_NAME# #NAME# #SECOND_NAME#`. Если не передан, сохраняется `null`.
 
 Список возможных модификаторов:
 
@@ -81,48 +81,48 @@
 
 - cURL (Webhook)
 
-  ```bash
-  curl -X POST \
-    -H "Content-Type: application/json" \
-    -H "Accept: application/json" \
-    -d '{
-      "fields": {
-        "title": "Россия (Пользовательский)",
-        "languageId": "ru",
-        "formatDate": "DD.MM.YYYY",
-        "formatDatetime": "DD.MM.YYYY HH:MI:SS",
-        "formatName": "#LAST_NAME# #NAME# #SECOND_NAME#",
-        "phrases": {
-          "TAX_INCLUDED": "НДС включен в цену",
-          "TAX_NOT_INCLUDED": "НДС не включен в цену"
+    ```bash
+    curl -X POST \
+      -H "Content-Type: application/json" \
+      -H "Accept: application/json" \
+      -d '{
+        "fields": {
+          "title": "Россия (Пользовательский)",
+          "languageId": "ru",
+          "formatDate": "DD.MM.YYYY",
+          "formatDatetime": "DD.MM.YYYY HH:MI:SS",
+          "formatName": "#LAST_NAME# #NAME# #SECOND_NAME#",
+          "phrases": {
+            "TAX_INCLUDED": "НДС включен в цену",
+            "TAX_NOT_INCLUDED": "НДС не включен в цену"
+          }
         }
-      }
-    }' \
-    https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/documentgenerator.region.add
-  ```
+      }' \
+      https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/documentgenerator.region.add
+    ```
 
 - cURL (OAuth)
 
-  ```bash
-  curl -X POST \
-    -H "Content-Type: application/json" \
-    -H "Accept: application/json" \
-    -d '{
-      "fields": {
-        "title": "Россия (Пользовательский)",
-        "languageId": "ru",
-        "formatDate": "DD.MM.YYYY",
-        "formatDatetime": "DD.MM.YYYY HH:MI:SS",
-        "formatName": "#LAST_NAME# #NAME# #SECOND_NAME#",
-        "phrases": {
-          "TAX_INCLUDED": "НДС включен в цену",
-          "TAX_NOT_INCLUDED": "НДС не включен в цену"
-        }
-      },
-      "auth": "**put_access_token_here**"
-    }' \
-    https://**put_your_bitrix24_address**/rest/documentgenerator.region.add
-  ```
+    ```bash
+    curl -X POST \
+      -H "Content-Type: application/json" \
+      -H "Accept: application/json" \
+      -d '{
+        "fields": {
+          "title": "Россия (Пользовательский)",
+          "languageId": "ru",
+          "formatDate": "DD.MM.YYYY",
+          "formatDatetime": "DD.MM.YYYY HH:MI:SS",
+          "formatName": "#LAST_NAME# #NAME# #SECOND_NAME#",
+          "phrases": {
+            "TAX_INCLUDED": "НДС включен в цену",
+            "TAX_NOT_INCLUDED": "НДС не включен в цену"
+          }
+        },
+        "auth": "**put_access_token_here**"
+      }' \
+      https://**put_your_bitrix24_address**/rest/documentgenerator.region.add
+    ```
 
 - JS (TS)
 
@@ -139,11 +139,11 @@
       region: {
         id: string
         title: string
-        languageId: string
-        formatDate: string
-        formatDatetime: string
-        formatName: string
-        phrases: Record<string, string>
+        languageId: string | null
+        formatDate: string | null
+        formatDatetime: string | null
+        formatName: string | null
+        phrases: Record<string, string> | []
       }
     }
 
@@ -152,14 +152,14 @@
         method: 'documentgenerator.region.add',
         params: {
           fields: {
-            title: 'Russia (Custom)',
+            title: 'Россия (Пользовательский)',
             languageId: 'ru',
             formatDate: 'DD.MM.YYYY',
             formatDatetime: 'DD.MM.YYYY HH:MI:SS',
             formatName: '#LAST_NAME# #NAME# #SECOND_NAME#',
             phrases: {
-              TAX_INCLUDED: 'VAT included in price',
-              TAX_NOT_INCLUDED: 'VAT not included in price',
+              TAX_INCLUDED: 'НДС включен в цену',
+              TAX_NOT_INCLUDED: 'НДС не включен в цену',
             },
           },
         },
@@ -194,14 +194,14 @@
             method: 'documentgenerator.region.add',
             params: {
               fields: {
-                title: 'Russia (Custom)',
+                title: 'Россия (Пользовательский)',
                 languageId: 'ru',
                 formatDate: 'DD.MM.YYYY',
                 formatDatetime: 'DD.MM.YYYY HH:MI:SS',
                 formatName: '#LAST_NAME# #NAME# #SECOND_NAME#',
                 phrases: {
-                  TAX_INCLUDED: 'VAT included in price',
-                  TAX_NOT_INCLUDED: 'VAT not included in price',
+                  TAX_INCLUDED: 'НДС включен в цену',
+                  TAX_NOT_INCLUDED: 'НДС не включен в цену',
                 },
               },
             },
@@ -228,124 +228,124 @@
 
 - Python
 
-  ```python
-  from b24pysdk.errors import BitrixAPIError, BitrixSDKException
+    ```python
+    from b24pysdk.errors import BitrixAPIError, BitrixSDKException
 
-  region_fields = {
-      "title": "Россия (Пользовательский)",
-      "languageId": "ru",
-      "formatDate": "DD.MM.YYYY",
-      "formatDatetime": "DD.MM.YYYY HH:MI:SS",
-      "formatName": "#LAST_NAME# #NAME# #SECOND_NAME#",
-      "phrases": {
-          "TAX_INCLUDED": "НДС включен в цену",
-          "TAX_NOT_INCLUDED": "НДС не включен в цену",
-      },
-  }
+    region_fields = {
+        "title": "Россия (Пользовательский)",
+        "languageId": "ru",
+        "formatDate": "DD.MM.YYYY",
+        "formatDatetime": "DD.MM.YYYY HH:MI:SS",
+        "formatName": "#LAST_NAME# #NAME# #SECOND_NAME#",
+        "phrases": {
+            "TAX_INCLUDED": "НДС включен в цену",
+            "TAX_NOT_INCLUDED": "НДС не включен в цену",
+        },
+    }
 
-  try:
-      bitrix_response = client.documentgenerator.region.add(
-          fields=region_fields,
-      ).response
-      result = bitrix_response.result
-      print(result)
-  except BitrixAPIError as error:
-      print(
-          "Ошибка Bitrix API",
-          f"error: {error.error}",
-          f"error_description: {error.error_description}",
-          sep="\n",
-      )
-  except BitrixSDKException as error:
-      print(f"Ошибка Bitrix SDK: {error.message}")
-  except Exception as error:
-      print(f"Непредвиденная ошибка: {error}")
-  ```
+    try:
+        bitrix_response = client.documentgenerator.region.add(
+            fields=region_fields,
+        ).response
+        result = bitrix_response.result
+        print(result)
+    except BitrixAPIError as error:
+        print(
+            "Ошибка Bitrix API",
+            f"error: {error.error}",
+            f"error_description: {error.error_description}",
+            sep="\n",
+        )
+    except BitrixSDKException as error:
+        print(f"Ошибка Bitrix SDK: {error.message}")
+    except Exception as error:
+        print(f"Непредвиденная ошибка: {error}")
+    ```
 
 - PHP
 
-  ```php
-  try {
-      $response = $b24Service->core->call(
-          'documentgenerator.region.add',
-          [
-              'fields' => [
-                  'title' => 'Россия (Пользовательский)',
-                  'languageId' => 'ru',
-                  'formatDate' => 'DD.MM.YYYY',
-                  'formatDatetime' => 'DD.MM.YYYY HH:MI:SS',
-                  'formatName' => '#LAST_NAME# #NAME# #SECOND_NAME#',
-                  'phrases' => [
-                      'TAX_INCLUDED' => 'НДС включен в цену',
-                      'TAX_NOT_INCLUDED' => 'НДС не включен в цену',
-                  ],
-              ],
-          ]
-      );
-  
-      $result = $response->getResponseData()->getResult();
-      print_r($result);
-  } catch (Throwable $e) {
-      echo $e->getMessage();
-  }
-  ```
+    ```php
+    try {
+        $response = $b24Service->core->call(
+            'documentgenerator.region.add',
+            [
+                'fields' => [
+                    'title' => 'Россия (Пользовательский)',
+                    'languageId' => 'ru',
+                    'formatDate' => 'DD.MM.YYYY',
+                    'formatDatetime' => 'DD.MM.YYYY HH:MI:SS',
+                    'formatName' => '#LAST_NAME# #NAME# #SECOND_NAME#',
+                    'phrases' => [
+                        'TAX_INCLUDED' => 'НДС включен в цену',
+                        'TAX_NOT_INCLUDED' => 'НДС не включен в цену',
+                    ],
+                ],
+            ]
+        );
+
+        $result = $response->getResponseData()->getResult();
+        print_r($result);
+    } catch (Throwable $e) {
+        echo $e->getMessage();
+    }
+    ```
 
 - BX24.js
 
-  ```js
-  BX24.callMethod(
-      'documentgenerator.region.add',
-      {
-          fields: {
-              title: 'Россия (Пользовательский)',
-              languageId: 'ru',
-              formatDate: 'DD.MM.YYYY',
-              formatDatetime: 'DD.MM.YYYY HH:MI:SS',
-              formatName: '#LAST_NAME# #NAME# #SECOND_NAME#',
-              phrases: {
-                  TAX_INCLUDED: 'НДС включен в цену',
-                  TAX_NOT_INCLUDED: 'НДС не включен в цену'
-              }
-          }
-      },
-      function(result)
-      {
-          if (result.error())
-          {
-              console.error(result.error());
-          }
-          else
-          {
-              console.log(result.data());
-          }
-      }
-  );
-  ```
+    ```js
+    BX24.callMethod(
+        'documentgenerator.region.add',
+        {
+            fields: {
+                title: 'Россия (Пользовательский)',
+                languageId: 'ru',
+                formatDate: 'DD.MM.YYYY',
+                formatDatetime: 'DD.MM.YYYY HH:MI:SS',
+                formatName: '#LAST_NAME# #NAME# #SECOND_NAME#',
+                phrases: {
+                    TAX_INCLUDED: 'НДС включен в цену',
+                    TAX_NOT_INCLUDED: 'НДС не включен в цену'
+                }
+            }
+        },
+        function(result)
+        {
+            if (result.error())
+            {
+                console.error(result.error());
+            }
+            else
+            {
+                console.log(result.data());
+            }
+        }
+    );
+    ```
 
 - PHP CRest
 
-  ```php
-  require_once('crest.php');
-  
-  $result = CRest::call(
-      'documentgenerator.region.add',
-      [
-          'fields' => [
-              'title' => 'Россия (Пользовательский)',
-              'languageId' => 'ru',
-              'formatDate' => 'DD.MM.YYYY',
-              'formatDatetime' => 'DD.MM.YYYY HH:MI:SS',
-              'formatName' => '#LAST_NAME# #NAME# #SECOND_NAME#',
-              'phrases' => [
-                  'TAX_INCLUDED' => 'НДС включен в цену',
-                  'TAX_NOT_INCLUDED' => 'НДС не включен в цену',
-              ],
-          ],
-      ]
-  );
-  
-  print_r($result);
-  ```
+    ```php
+    require_once('crest.php');
+
+    $result = CRest::call(
+        'documentgenerator.region.add',
+        [
+            'fields' => [
+                'title' => 'Россия (Пользовательский)',
+                'languageId' => 'ru',
+                'formatDate' => 'DD.MM.YYYY',
+                'formatDatetime' => 'DD.MM.YYYY HH:MI:SS',
+                'formatName' => '#LAST_NAME# #NAME# #SECOND_NAME#',
+                'phrases' => [
+                    'TAX_INCLUDED' => 'НДС включен в цену',
+                    'TAX_NOT_INCLUDED' => 'НДС не включен в цену',
+                ],
+            ],
+        ]
+    );
+
+    print_r($result);
+    ```
 
 - Go
 
@@ -461,7 +461,7 @@ HTTP-статус: **200**
 || **formatName**
 [`string`](../../data-types.md) | Шаблон полного имени ||
 || **phrases**
-[`object`](../../data-types.md) | Набор фраз в формате `код: текст`, где ключи и значения строковые.
+[`object`](../../data-types.md) | Набор фраз в формате `код: текст`, где ключи и значения строковые. Если фраз нет, возвращается пустой массив `[]`.
 
 Примеры ключей: `TAX_INCLUDED`, `TAX_NOT_INCLUDED`
 
