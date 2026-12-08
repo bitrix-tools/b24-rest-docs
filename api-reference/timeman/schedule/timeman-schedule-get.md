@@ -82,7 +82,7 @@
       }
       DELETED: string
       IS_FOR_ALL_USERS: boolean
-      WORKTIME_RESTRICTIONS: unknown[] | Record<string, boolean | number>
+      WORKTIME_RESTRICTIONS: unknown[] | Record<string, boolean | number | string>
       CONTROLLED_ACTIONS: number
       UPDATED_BY: number
       DELETED_BY: number
@@ -447,7 +447,13 @@ HTTP-статус: **200**
 
 Значение `true` означает, что график применяется ко всем пользователям системы ||
 || **WORKTIME_RESTRICTIONS**
-[`array`](../../data-types.md) \| [`object`](../../data-types.md) | Ограничения рабочего времени. Если ограничений нет, приходит пустой массив. Если они заданы, приходит объект с ключами `ALLOWED_TO_EDIT_RECORD`, `ALLOWED_TO_REOPEN_RECORD` и `MAX_SHIFT_START_OFFSET` ||
+[`array`](../../data-types.md) \| [`object`](../../data-types.md) | Ограничения рабочего времени. Если ограничений нет, приходит пустой массив. Если они заданы, приходит объект с ключами `ALLOWED_TO_EDIT_RECORD`, `ALLOWED_TO_REOPEN_RECORD`, `MAX_SHIFT_START_OFFSET` и `AUTO_CLOSE_MODE`.
+
+Ключ `AUTO_CLOSE_MODE` — режим автоматического завершения рабочего дня в фиксированном графике. Возможные значения:
+- `SHIFT_DURATION` — день завершается через длительность смены от начала дня
+- `SHIFT_END` — день завершается в конце рабочего времени по графику
+
+Если ключа нет, действует `SHIFT_DURATION`. Настройка доступна, если на портале включен старт рабочего дня через чекин ||
 || **CONTROLLED_ACTIONS**
 [`integer`](../../data-types.md) | Действия сотрудника, которые контролирует график. Возможные значения:
 - `1` — начало рабочего дня
