@@ -75,7 +75,7 @@
       name: string
       first_name: string
       last_name: string
-      work_position: string
+      work_position: string | null
       color: string
       avatar: string
       avatar_hr: string
@@ -86,18 +86,16 @@
       bot: boolean
       connector: boolean
       external_auth_id: string
+      internal_account: boolean
+      intranet_user: boolean
       status: string
-      idle: ISODate | false
-      last_activity_date: ISODate
+      idle: boolean
+      last_activity_date: ISODate | false
       mobile_last_date: ISODate | false
       desktop_last_date: ISODate | false
       absent: ISODate | false
       departments: number[]
-      phones: false | {
-        work_phone: string
-        personal_mobile: string
-        inner_phone: string
-      }
+      phones: { work_phone?: string; personal_mobile?: string; personal_phone?: string; inner_phone?: string } | false
       website: string
       email: string
       bot_data: null | Record<string, unknown>
@@ -300,6 +298,8 @@ HTTP-статус: **200**
         "bot": false,
         "connector": false,
         "external_auth_id": "default",
+        "internal_account": true,
+        "intranet_user": true,
         "status": "online",
         "idle": false,
         "last_activity_date": "2026-03-02T09:30:00+03:00",
@@ -318,13 +318,13 @@ HTTP-статус: **200**
         "type": "user"
     },
     "time": {
-        "start": 1760000000.0,
-        "finish": 1760000000.2,
+        "start": 1772433000.0,
+        "finish": 1772433000.2,
         "duration": 0.2,
         "processing": 0.08,
         "date_start": "2026-03-02T09:30:00+03:00",
         "date_finish": "2026-03-02T09:30:00+03:00",
-        "operating_reset_at": 1760030000,
+        "operating_reset_at": 1772433600,
         "operating": 0
     }
 }
@@ -359,7 +359,7 @@ HTTP-статус: **200**
 || **last_name**
 [`string`](../../data-types.md) | Фамилия пользователя ||
 || **work_position**
-[`string`](../../data-types.md) | Должность пользователя ||
+[`string`](../../data-types.md) | Должность пользователя или `null`, если должность не указана ||
 || **color**
 [`string`](../../data-types.md) | Цвет пользователя в формате hex ||
 || **avatar**
@@ -367,7 +367,9 @@ HTTP-статус: **200**
 || **avatar_hr**
 [`string`](../../data-types.md) | Ссылка на аватар высокого разрешения ||
 || **gender**
-[`string`](../../data-types.md) | Пол пользователя ||
+[`string`](../../data-types.md) | Пол пользователя. Возможные значения:
+- `F` — женский
+- `M` — мужской или не указан ||
 || **birthday**
 [`string`](../../data-types.md) | День рождения в формате `DD-MM` или пустая строка ||
 || **extranet**
@@ -380,12 +382,16 @@ HTTP-статус: **200**
 [`boolean`](../../data-types.md) | Признак пользователя открытых линий ||
 || **external_auth_id**
 [`string`](../../data-types.md) | Код внешней авторизации ||
+|| **internal_account**
+[`boolean`](../../data-types.md) | Признак обычной учетной записи Битрикс24. `false` — у служебных пользователей: чат-ботов, пользователей открытых линий, гостей ||
+|| **intranet_user**
+[`boolean`](../../data-types.md) | Признак пользователя из структуры компании. `true`, если пользователь состоит в подразделении. Чат-бот, добавленный в подразделение, тоже получает `true` ||
 || **status**
-[`string`](../../data-types.md) | Статус пользователя ||
+[`string`](../../data-types.md) | Всегда `online`. Настоящий статус текущего пользователя возвращает метод [im.user.status.get](./im-user-status-get.md) ||
 || **idle**
-[`datetime`](../../data-types.md) | Дата бездействия пользователя или `false` ||
+[`boolean`](../../data-types.md) | Всегда `false` ||
 || **last_activity_date**
-[`datetime`](../../data-types.md) | Дата последней активности пользователя ||
+[`datetime`](../../data-types.md) | Дата последней активности пользователя или `false`, если пользователь ни разу не входил в Битрикс24. У чат-ботов — `false` ||
 || **mobile_last_date**
 [`datetime`](../../data-types.md) | Дата последней активности в мобильном приложении или `false` ||
 || **desktop_last_date**
@@ -395,11 +401,16 @@ HTTP-статус: **200**
 || **departments**
 [`array`](../../data-types.md) | Массив идентификаторов подразделений ||
 || **phones**
-[`object`](../../data-types.md) | Телефоны пользователя или `false` [(подробное описание)](#phones) ||
+[`object`](../../data-types.md) | Телефоны пользователя [(подробное описание)](#phones). В объект попадают только заполненные телефоны. Если не заполнен ни один — `false` ||
 || **bot_data**
-[`object`](../../data-types.md) | Данные бота или `null` ||
+[`object`](../../data-types.md) | Данные чат-бота: код, тип и настройки. У пользователя, который не является чат-ботом, — `null` ||
 || **type**
-[`string`](../../data-types.md) | Тип пользователя ||
+[`string`](../../data-types.md) | Тип пользователя. Возможные значения:
+- `user` — сотрудник или пользователь открытых линий
+- `bot` — чат-бот
+- `extranet` — экстранет-пользователь
+- `collaber` — участник коллабы
+- `guest` — гость ||
 || **website**
 [`string`](../../data-types.md) | Сайт пользователя ||
 || **email**
@@ -415,6 +426,8 @@ HTTP-статус: **200**
 [`string`](../../data-types.md) | Рабочий телефон ||
 || **personal_mobile**
 [`string`](../../data-types.md) | Мобильный телефон ||
+|| **personal_phone**
+[`string`](../../data-types.md) | Личный телефон ||
 || **inner_phone**
 [`string`](../../data-types.md) | Внутренний телефон ||
 |#
@@ -435,10 +448,10 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `ID_EMPTY` | User ID can't be empty | Передан `ID <= 0` ||
-|| `USER_NOT_EXISTS` | User is not exists | Пользователь с указанным `ID` не найден ||
-|| `ACCESS_DENIED` | You can request only users who consist of your extranet group | Текущий экстранет-пользователь запрашивает пользователя не из своей экстранет-группы ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `ID_EMPTY` | User ID can't be empty | Передан `ID`, меньший или равный `0`, либо не число ||
+|| `400` | `USER_NOT_EXISTS` | User is not exists | Пользователь с указанным `ID` не найден ||
+|| `400` | `ACCESS_DENIED` | You can request only users who consist of your extranet group | Экстранет-пользователь запрашивает пользователя не из своей экстранет-группы ||
 |#
 
 {% include [Системные ошибки](../../../_includes/system-errors.md) %}

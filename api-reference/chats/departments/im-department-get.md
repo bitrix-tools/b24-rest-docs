@@ -23,7 +23,7 @@
 || **Название**
 `тип` | **Описание** ||
 || **ID***
-[`array`](../../data-types.md) | Массив идентификаторов подразделений. Можно передать строку с JSON-массивом идентификаторов.
+[`array`](../../data-types.md) | Массив идентификаторов подразделений. Можно передать строку с JSON-массивом идентификаторов. Метод возвращает не больше 50 подразделений: если передать больше, остальные не попадут в ответ без ошибки — разбейте список на части.
 
 Получить идентификатор подразделения можно методом [получения списка подразделений](../../departments/department-get.md) или методом [поиска подразделений по названию](../search/im-search-department-list.md) ||
 || **USER_DATA**
@@ -78,7 +78,7 @@
       name: string
       first_name: string
       last_name: string
-      work_position: string
+      work_position: string | null
       color: string
       avatar: string
       avatar_hr: string
@@ -89,15 +89,17 @@
       bot: boolean
       connector: boolean
       external_auth_id: string
+      internal_account: boolean
+      intranet_user: boolean
       status: string
-      idle: ISODate | false
-      last_activity_date: ISODate
+      idle: boolean
+      last_activity_date: ISODate | false
       mobile_last_date: ISODate | false
       desktop_last_date: ISODate | false
       absent: ISODate | false
       departments: number[]
-      phones: { personal_mobile?: string; inner_phone?: string } | false
-      bot_data: null
+      phones: { work_phone?: string; personal_mobile?: string; personal_phone?: string; inner_phone?: string } | false
+      bot_data: Record<string, unknown> | null
       type: string
       website: string
       email: string
@@ -357,6 +359,8 @@ HTTP-статус: **200**
                     "bot": false,
                     "connector": false,
                     "external_auth_id": "socservices",
+                    "internal_account": true,
+                    "intranet_user": true,
                     "status": "online",
                     "idle": false,
                     "last_activity_date": "2025-11-06T16:59:28+03:00",
@@ -396,6 +400,8 @@ HTTP-статус: **200**
                     "bot": false,
                     "connector": false,
                     "external_auth_id": "socservices",
+                    "internal_account": true,
+                    "intranet_user": true,
                     "status": "online",
                     "idle": false,
                     "last_activity_date": "2024-02-19T00:40:41+03:00",
@@ -438,7 +444,9 @@ HTTP-статус: **200**
 || **result**
 [`array`](../../data-types.md) | Список подразделений [(подробное описание)](#department).
 
-При `USER_DATA = 'N'` содержит краткое описание подразделений, при `USER_DATA = 'Y'` дополнительно содержит объект с данными о руководителе подразделения ||
+При `USER_DATA = 'N'` содержит краткое описание подразделений, при `USER_DATA = 'Y'` дополнительно содержит объект с данными о руководителе подразделения.
+
+Порядок подразделений в `result` не гарантирован и может не совпадать с порядком в `ID`. Сопоставляйте их по полю `id` ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -455,9 +463,11 @@ HTTP-статус: **200**
 || **full_name**
 [`string`](../../data-types.md) | Полное название подразделения в структуре компании ||
 || **manager_user_id**
-[`integer`](../../data-types.md) | Идентификатор руководителя подразделения ||
+[`integer`](../../data-types.md) | Идентификатор руководителя подразделения. Если руководителя нет — `0` ||
 || **manager_user_data**
-[`object`](../../data-types.md) | Данные руководителя подразделения [(подробное описание)](#manager_user_data). Возвращается только при `USER_DATA = 'Y'` ||
+[`object`](../../data-types.md) | Данные руководителя подразделения [(подробное описание)](#manager_user_data). Возвращается только при `USER_DATA = 'Y'`.
+
+Если у подразделения нет руководителя, `manager_user_id` равен `0`, а в `manager_user_data` приходят данные текущего пользователя — проверяйте `manager_user_id` ||
 |#
 
 #### Объект manager_user_data {#manager_user_data}
@@ -476,7 +486,7 @@ HTTP-статус: **200**
 || **last_name**
 [`string`](../../data-types.md) | Фамилия пользователя ||
 || **work_position**
-[`string`](../../data-types.md) | Должность пользователя ||
+[`string`](../../data-types.md) | Должность пользователя или `null`, если должность не указана ||
 || **color**
 [`string`](../../data-types.md) | Цвет пользователя в формате hex ||
 || **avatar**
@@ -484,7 +494,9 @@ HTTP-статус: **200**
 || **avatar_hr**
 [`string`](../../data-types.md) | Ссылка на аватар высокого разрешения ||
 || **gender**
-[`string`](../../data-types.md) | Пол пользователя ||
+[`string`](../../data-types.md) | Пол пользователя. Возможные значения:
+- `F` — женский
+- `M` — мужской или не указан ||
 || **birthday**
 [`string`](../../data-types.md) | День рождения в формате `DD-MM` или пустая строка ||
 || **extranet**
@@ -497,12 +509,16 @@ HTTP-статус: **200**
 [`boolean`](../../data-types.md) | Признак пользователя открытых линий ||
 || **external_auth_id**
 [`string`](../../data-types.md) | Код внешней авторизации ||
+|| **internal_account**
+[`boolean`](../../data-types.md) | Признак обычной учетной записи Битрикс24. `false` — у служебных пользователей: чат-ботов, пользователей открытых линий, гостей ||
+|| **intranet_user**
+[`boolean`](../../data-types.md) | Признак пользователя из структуры компании. `true`, если пользователь состоит в подразделении. Чат-бот, добавленный в подразделение, тоже получает `true` ||
 || **status**
-[`string`](../../data-types.md) | Статус пользователя ||
+[`string`](../../data-types.md) | Всегда `online`. Настоящий статус текущего пользователя возвращает метод [im.user.status.get](../users/im-user-status-get.md) ||
 || **idle**
-[`datetime`](../../data-types.md) | Дата бездействия пользователя или `false` ||
+[`boolean`](../../data-types.md) | Всегда `false` ||
 || **last_activity_date**
-[`datetime`](../../data-types.md) | Дата последней активности пользователя ||
+[`datetime`](../../data-types.md) | Дата последней активности пользователя или `false`, если пользователь ни разу не входил в Битрикс24. У чат-ботов — `false` ||
 || **mobile_last_date**
 [`datetime`](../../data-types.md) | Дата последней активности в мобильном приложении или `false` ||
 || **desktop_last_date**
@@ -512,11 +528,16 @@ HTTP-статус: **200**
 || **departments**
 [`array`](../../data-types.md) | Массив идентификаторов подразделений ||
 || **phones**
-[`object`](../../data-types.md) | Телефоны пользователя или `false` [(подробное описание)](#phones) ||
+[`object`](../../data-types.md) | Телефоны пользователя [(подробное описание)](#phones). В объект попадают только заполненные телефоны. Если не заполнен ни один — `false` ||
 || **bot_data**
-[`object`](../../data-types.md) | Данные бота или `null` ||
+[`object`](../../data-types.md) | Данные чат-бота: код, тип и настройки. У пользователя, который не является чат-ботом, — `null` ||
 || **type**
-[`string`](../../data-types.md) | Тип пользователя ||
+[`string`](../../data-types.md) | Тип пользователя. Возможные значения:
+- `user` — сотрудник или пользователь открытых линий
+- `bot` — чат-бот
+- `extranet` — экстранет-пользователь
+- `collaber` — участник коллабы
+- `guest` — гость ||
 || **website**
 [`string`](../../data-types.md) | Сайт пользователя ||
 || **email**
@@ -530,6 +551,8 @@ HTTP-статус: **200**
 `тип` | **Описание** ||
 || **personal_mobile**
 [`string`](../../data-types.md) | Мобильный телефон ||
+|| **personal_phone**
+[`string`](../../data-types.md) | Личный телефон ||
 || **inner_phone**
 [`string`](../../data-types.md) | Внутренний телефон ||
 |#
@@ -552,7 +575,7 @@ HTTP-статус: **400**
 #|
 || **Статус** | **Код** | **Описание** | **Значение** ||
 || `400` | `INVALID_FORMAT` | A wrong format for the ID field is passed | Не передан, передан неверно или пустым обязательный параметр `ID` ||
-|| `403` | `ACCESS_ERROR` | Only intranet users have access to this method | Метод недоступен для экстранет-пользователей и ботов ||
+|| `403` | `ACCESS_ERROR` | Only intranet users have access to this method. | Метод недоступен для экстранет-пользователей и ботов ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

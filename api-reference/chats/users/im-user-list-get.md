@@ -13,7 +13,7 @@
 >
 > Кто может выполнять метод: любой пользователь
 
-Метод `im.user.list.get` возвращает данные о пользователях по списку идентификаторов.
+Метод `im.user.list.get` возвращает данные о пользователях по списку идентификаторов — весь список за один вызов, без постраничной выборки.
 
 Если текущий пользователь является экстранет-пользователем, метод вернет данные только по пользователям из его экстранет-групп. Идентификаторы пользователей вне этих групп будут пропущены без ошибки.
 
@@ -26,7 +26,7 @@
 `тип` | **Описание** ||
 || **ID***
 [`array`](../../data-types.md)
-[`string`](../../data-types.md) | Массив идентификаторов пользователей или JSON-строка с массивом.
+[`string`](../../data-types.md) | Массив идентификаторов пользователей или JSON-строка с массивом. Значения приводятся к целому числу, неположительные метод пропускает, повторы убирает.
 
 Получить идентификаторы пользователей можно методами [user.get](../../user/user-get.md), [user.search](../../user/user-search.md) или [im.chat.user.list](../chat-users/im-chat-user-list.md) ||
 || **AVATAR_HR**
@@ -34,7 +34,7 @@
 
 На текущий момент поле `avatar_hr` возвращается всегда, независимо от значения параметра ||
 || **RESULT_TYPE**
-[`string`](../../data-types.md) | Формат `result`. Значение `array` вернет обычный массив объектов пользователей, любое другое значение вернет объект с ключами-идентификаторами пользователей ||
+[`string`](../../data-types.md) | Формат `result`. Значение `array` в любом регистре вернет обычный массив объектов пользователей, любое другое значение вернет объект с ключами-идентификаторами пользователей ||
 |#
 
 ## Примеры кода
@@ -59,7 +59,7 @@
     curl -X POST \
       -H "Content-Type: application/json" \
       -H "Accept: application/json" \
-      -d '{"ID":[4,5],"RESULT_TYPE":"array","auth":"**put_access_token_here**"}' \
+      -d '{"ID":[4,5],"AVATAR_HR":"Y","RESULT_TYPE":"array","auth":"**put_access_token_here**"}' \
       https://**put_your_bitrix24_address**/rest/im.user.list.get
     ```
 
@@ -80,7 +80,7 @@
       name: string
       first_name: string
       last_name: string
-      work_position: string
+      work_position: string | null
       color: string
       avatar: string
       avatar_hr: string
@@ -91,14 +91,16 @@
       bot: boolean
       connector: boolean
       external_auth_id: string
+      internal_account: boolean
+      intranet_user: boolean
       status: string
-      idle: ISODate | false
-      last_activity_date: ISODate
+      idle: boolean
+      last_activity_date: ISODate | false
       mobile_last_date: ISODate | false
       desktop_last_date: ISODate | false
       absent: ISODate | false
       departments: number[]
-      phones: { work_phone: string; personal_mobile: string; inner_phone: string } | false
+      phones: { work_phone?: string; personal_mobile?: string; personal_phone?: string; inner_phone?: string } | false
       website: string
       email: string
       bot_data: object | null
@@ -106,7 +108,7 @@
     }
 
     try {
-      const response = await $b24.actions.v2.call.make<ImUserInfo[]>({
+      const response = await $b24.actions.v2.call.make<(ImUserInfo | null)[]>({
         method: 'im.user.list.get',
         params: {
           ID: [4, 5],
@@ -121,7 +123,8 @@
         console.error(response.getErrorMessages().join('; '))
       } else {
         const result = response.getData()!.result
-        console.info('Users:', result.length, result.map(u => u.name))
+        // A user that does not exist comes as null
+        console.info('Users:', result.length, result.map(u => u?.name ?? null))
       }
     } catch (error) {
       // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
@@ -157,7 +160,8 @@
           }
 
           const result = response.getData().result
-          console.info('Users:', result.length, result.map(u => u.name))
+          // A user that does not exist comes as null
+          console.info('Users:', result.length, result.map(u => u?.name ?? null))
         } catch (error) {
           // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
           console.error(error)
@@ -180,6 +184,7 @@
                 5,
             ],
             avatar_hr=True,
+            result_type="array",
         ).response
         result = bitrix_response.result
         print(result)
@@ -271,7 +276,8 @@
     	return fmt.Errorf("im.user.list.get: %w", err)
     }
 
-    var items []struct {
+    // Несуществующий пользователь приходит как null — указатель станет nil
+    var items []*struct {
     	ID           b24.ID `json:"id"`
     	Active       bool   `json:"active"`
     	Name         string `json:"name"`
@@ -283,6 +289,10 @@
     	return fmt.Errorf("разбор ответа: %w", err)
     }
     for _, it := range items {
+    	if it == nil {
+    		fmt.Println("пользователь не найден")
+    		continue
+    	}
     	fmt.Println(it.ID, it.Active)
     }
     ```
@@ -293,90 +303,152 @@
 
 HTTP-статус: **200**
 
-```json
-{
-    "result": [
-        {
-            "id": 4,
-            "active": true,
-            "name": "Анна Соколова",
-            "first_name": "Анна",
-            "last_name": "Соколова",
-            "work_position": "Аналитик",
-            "color": "#df532d",
-            "avatar": "https://example.bitrix24.ru/upload/main/avatar4.png",
-            "avatar_hr": "https://example.bitrix24.ru/upload/main/avatar4_hr.png",
-            "gender": "F",
-            "birthday": "",
-            "extranet": false,
-            "network": false,
-            "bot": false,
-            "connector": false,
-            "external_auth_id": "default",
-            "status": "online",
-            "idle": false,
-            "last_activity_date": "2026-03-02T09:30:00+03:00",
-            "mobile_last_date": false,
-            "desktop_last_date": false,
-            "absent": false,
-            "departments": [7, 5],
-            "phones": {
-                "work_phone": "+71234567891",
-                "personal_mobile": "+71234567891",
-                "inner_phone": "22"
+- По умолчанию — объект, ключи которого — идентификаторы пользователей. Пример ответа на запрос с `ID` `[4, 9999999]`, где пользователя `9999999` нет:
+
+    ```json
+    {
+        "result": {
+            "4": {
+                "id": 4,
+                "active": true,
+                "name": "Анна Соколова",
+                "first_name": "Анна",
+                "last_name": "Соколова",
+                "work_position": "Аналитик",
+                "color": "#df532d",
+                "avatar": "https://example.bitrix24.ru/upload/main/avatar4.png",
+                "avatar_hr": "https://example.bitrix24.ru/upload/main/avatar4_hr.png",
+                "gender": "F",
+                "birthday": "",
+                "extranet": false,
+                "network": false,
+                "bot": false,
+                "connector": false,
+                "external_auth_id": "default",
+                "internal_account": true,
+                "intranet_user": true,
+                "status": "online",
+                "idle": false,
+                "last_activity_date": "2026-03-02T09:30:00+03:00",
+                "mobile_last_date": false,
+                "desktop_last_date": false,
+                "absent": false,
+                "departments": [7, 5],
+                "phones": {
+                    "work_phone": "+71234567891",
+                    "personal_mobile": "+71234567891",
+                    "inner_phone": "22"
+                },
+                "website": "example.ru",
+                "email": "anna.sokolova@example.ru",
+                "bot_data": null,
+                "type": "user"
             },
-            "website": "example.ru",
-            "email": "anna.sokolova@example.ru",
-            "bot_data": null,
-            "type": "user"
+            "9999999": null
         },
-        {
-            "id": 5,
-            "active": true,
-            "name": "Иван Петров",
-            "first_name": "Иван",
-            "last_name": "Петров",
-            "work_position": "Менеджер",
-            "color": "#048bd0",
-            "avatar": "https://example.bitrix24.ru/upload/main/avatar.png",
-            "avatar_hr": "https://example.bitrix24.ru/upload/main/avatar_hr.png",
-            "gender": "M",
-            "birthday": "",
-            "extranet": false,
-            "network": false,
-            "bot": false,
-            "connector": false,
-            "external_auth_id": "default",
-            "status": "online",
-            "idle": false,
-            "last_activity_date": "2026-03-02T09:30:00+03:00",
-            "mobile_last_date": false,
-            "desktop_last_date": false,
-            "absent": false,
-            "departments": [10],
-            "phones": {
-                "work_phone": "+71234567890",
-                "personal_mobile": "+71234567890",
-                "inner_phone": "21"
-            },
-            "website": "example.ru",
-            "email": "user@example.ru",
-            "bot_data": null,
-            "type": "user"
+        "time": {
+            "start": 1772449081,
+            "finish": 1772449081.887056,
+            "duration": 0.8870561122894287,
+            "processing": 0,
+            "date_start": "2026-03-02T13:58:01+03:00",
+            "date_finish": "2026-03-02T13:58:01+03:00",
+            "operating_reset_at": 1772449681,
+            "operating": 0
         }
-    ],
-    "time": {
-        "start": 1772449081,
-        "finish": 1772449081.887056,
-        "duration": 0.8870561122894287,
-        "processing": 0,
-        "date_start": "2026-03-02T13:58:01+03:00",
-        "date_finish": "2026-03-02T13:58:01+03:00",
-        "operating_reset_at": 1772449681,
-        "operating": 0
     }
-}
-```
+    ```
+
+- При `RESULT_TYPE = 'array'` — массив объектов в том порядке, в каком идентификаторы впервые встречаются в `ID`. Пример ответа на запрос с `ID` `[4, 5]`:
+
+    ```json
+    {
+        "result": [
+            {
+                "id": 4,
+                "active": true,
+                "name": "Анна Соколова",
+                "first_name": "Анна",
+                "last_name": "Соколова",
+                "work_position": "Аналитик",
+                "color": "#df532d",
+                "avatar": "https://example.bitrix24.ru/upload/main/avatar4.png",
+                "avatar_hr": "https://example.bitrix24.ru/upload/main/avatar4_hr.png",
+                "gender": "F",
+                "birthday": "",
+                "extranet": false,
+                "network": false,
+                "bot": false,
+                "connector": false,
+                "external_auth_id": "default",
+                "internal_account": true,
+                "intranet_user": true,
+                "status": "online",
+                "idle": false,
+                "last_activity_date": "2026-03-02T09:30:00+03:00",
+                "mobile_last_date": false,
+                "desktop_last_date": false,
+                "absent": false,
+                "departments": [7, 5],
+                "phones": {
+                    "work_phone": "+71234567891",
+                    "personal_mobile": "+71234567891",
+                    "inner_phone": "22"
+                },
+                "website": "example.ru",
+                "email": "anna.sokolova@example.ru",
+                "bot_data": null,
+                "type": "user"
+            },
+            {
+                "id": 5,
+                "active": true,
+                "name": "Иван Петров",
+                "first_name": "Иван",
+                "last_name": "Петров",
+                "work_position": "Менеджер",
+                "color": "#048bd0",
+                "avatar": "https://example.bitrix24.ru/upload/main/avatar.png",
+                "avatar_hr": "https://example.bitrix24.ru/upload/main/avatar_hr.png",
+                "gender": "M",
+                "birthday": "",
+                "extranet": false,
+                "network": false,
+                "bot": false,
+                "connector": false,
+                "external_auth_id": "default",
+                "internal_account": true,
+                "intranet_user": true,
+                "status": "online",
+                "idle": false,
+                "last_activity_date": "2026-03-02T09:30:00+03:00",
+                "mobile_last_date": false,
+                "desktop_last_date": false,
+                "absent": false,
+                "departments": [10],
+                "phones": {
+                    "work_phone": "+71234567890",
+                    "personal_mobile": "+71234567890",
+                    "inner_phone": "21"
+                },
+                "website": "example.ru",
+                "email": "user@example.ru",
+                "bot_data": null,
+                "type": "user"
+            }
+        ],
+        "time": {
+            "start": 1772449081,
+            "finish": 1772449081.887056,
+            "duration": 0.8870561122894287,
+            "processing": 0,
+            "date_start": "2026-03-02T13:58:01+03:00",
+            "date_finish": "2026-03-02T13:58:01+03:00",
+            "operating_reset_at": 1772449681,
+            "operating": 0
+        }
+    }
+    ```
 
 ### Возвращаемые данные
 
@@ -386,6 +458,8 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../data-types.md)
 [`array`](../../data-types.md) | Данные пользователей. По умолчанию возвращается объект с ключами-идентификаторами, при `RESULT_TYPE = 'array'` возвращается массив.
+
+Если пользователя с переданным `ID` нет, вместо его данных придет `null`: в объекте — как значение его ключа, в массиве — отдельным элементом. Пользователей вне экстранет-групп текущего экстранет-пользователя в ответе нет: ни ключа, ни элемента `null`. Если в ответ не попал ни один пользователь, `result` — пустой массив `[]`.
 
 Структура объекта пользователя подробно описана [ниже](#user-object) ||
 || **time**
@@ -408,7 +482,7 @@ HTTP-статус: **200**
 || **last_name**
 [`string`](../../data-types.md) | Фамилия пользователя ||
 || **work_position**
-[`string`](../../data-types.md) | Должность пользователя ||
+[`string`](../../data-types.md) | Должность пользователя или `null`, если должность не указана ||
 || **color**
 [`string`](../../data-types.md) | Цвет пользователя в формате hex ||
 || **avatar**
@@ -416,7 +490,9 @@ HTTP-статус: **200**
 || **avatar_hr**
 [`string`](../../data-types.md) | Ссылка на аватар высокого разрешения ||
 || **gender**
-[`string`](../../data-types.md) | Пол пользователя ||
+[`string`](../../data-types.md) | Пол пользователя. Возможные значения:
+- `F` — женский
+- `M` — мужской или не указан ||
 || **birthday**
 [`string`](../../data-types.md) | День рождения в формате `DD-MM` или пустая строка ||
 || **extranet**
@@ -429,12 +505,16 @@ HTTP-статус: **200**
 [`boolean`](../../data-types.md) | Признак пользователя открытых линий ||
 || **external_auth_id**
 [`string`](../../data-types.md) | Код внешней авторизации ||
+|| **internal_account**
+[`boolean`](../../data-types.md) | Признак обычной учетной записи Битрикс24. `false` — у служебных пользователей: чат-ботов, пользователей открытых линий, гостей ||
+|| **intranet_user**
+[`boolean`](../../data-types.md) | Признак пользователя из структуры компании. `true`, если пользователь состоит в подразделении. Чат-бот, добавленный в подразделение, тоже получает `true` ||
 || **status**
-[`string`](../../data-types.md) | Статус пользователя ||
+[`string`](../../data-types.md) | Всегда `online`. Настоящий статус текущего пользователя возвращает метод [im.user.status.get](./im-user-status-get.md) ||
 || **idle**
-[`datetime`](../../data-types.md) | Дата бездействия пользователя или `false` ||
+[`boolean`](../../data-types.md) | Всегда `false` ||
 || **last_activity_date**
-[`datetime`](../../data-types.md) | Дата последней активности пользователя ||
+[`datetime`](../../data-types.md) | Дата последней активности пользователя или `false`, если пользователь ни разу не входил в Битрикс24. У чат-ботов — `false` ||
 || **mobile_last_date**
 [`datetime`](../../data-types.md) | Дата последней активности в мобильном приложении или `false` ||
 || **desktop_last_date**
@@ -444,11 +524,16 @@ HTTP-статус: **200**
 || **departments**
 [`array`](../../data-types.md) | Массив идентификаторов подразделений ||
 || **phones**
-[`object`](../../data-types.md) | Телефоны пользователя или `false` [(подробное описание)](#phones) ||
+[`object`](../../data-types.md) | Телефоны пользователя [(подробное описание)](#phones). В объект попадают только заполненные телефоны. Если не заполнен ни один — `false` ||
 || **bot_data**
-[`object`](../../data-types.md) | Данные бота или `null` ||
+[`object`](../../data-types.md) | Данные чат-бота: код, тип и настройки. У пользователя, который не является чат-ботом, — `null` ||
 || **type**
-[`string`](../../data-types.md) | Тип пользователя ||
+[`string`](../../data-types.md) | Тип пользователя. Возможные значения:
+- `user` — сотрудник или пользователь открытых линий
+- `bot` — чат-бот
+- `extranet` — экстранет-пользователь
+- `collaber` — участник коллабы
+- `guest` — гость ||
 || **website**
 [`string`](../../data-types.md) | Сайт пользователя ||
 || **email**
@@ -464,6 +549,8 @@ HTTP-статус: **200**
 [`string`](../../data-types.md) | Рабочий телефон ||
 || **personal_mobile**
 [`string`](../../data-types.md) | Мобильный телефон ||
+|| **personal_phone**
+[`string`](../../data-types.md) | Личный телефон ||
 || **inner_phone**
 [`string`](../../data-types.md) | Внутренний телефон ||
 |#
@@ -484,8 +571,8 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `INVALID_FORMAT` | A wrong format for the ID field is passed | Параметр `ID` не передан или передан в неверном формате ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `INVALID_FORMAT` | A wrong format for the ID field is passed | Параметр `ID` не передан, передан в неверном формате или в нем нет ни одного положительного числа ||
 |#
 
 {% include [Системные ошибки](../../../_includes/system-errors.md) %}
@@ -495,5 +582,5 @@ HTTP-статус: **400**
 - [{#T}](./im-user-get.md)
 - [{#T}](./im-user-status-set.md)
 - [{#T}](./im-user-status-get.md)
-- [{#T}](./im-user-status-idle-start.md)
-- [{#T}](./im-user-status-idle-end.md)
+- [{#T}](./im-user-status-idle-start.md) — для предыдущей версии чата
+- [{#T}](./im-user-status-idle-end.md) — для предыдущей версии чата
