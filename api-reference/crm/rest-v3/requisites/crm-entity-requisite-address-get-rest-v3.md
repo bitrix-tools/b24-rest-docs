@@ -26,6 +26,9 @@
 #|
 || **Тип объекта** | **Метод** ||
 || Компания | `crm.company.requisite.address.get` ||
+|| Контакт поставщика | `crm.contractorcontact.requisite.address.get` ||
+|| Контакт для подписи | `crm.documentcontact.requisite.address.get` ||
+|| Компания-поставщик | `crm.contractorcompany.requisite.address.get` ||
 || Контакт | `crm.contact.requisite.address.get` ||
 |#
 

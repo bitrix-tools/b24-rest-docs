@@ -1,0 +1,11 @@
+title: Сегменты повторных продаж
+href: index.md
+items:
+  - name: Обзор методов
+    href: index.md
+  - name: Получить список сегментов повторных продаж
+    href: crm-repeat-sale-segment-list-rest-v3.md
+  - name: Получить список полей сегмента повторных продаж
+    href: crm-repeat-sale-segment-field-list-rest-v3.md
+  - name: Получить описание поля сегмента повторных продаж
+    href: crm-repeat-sale-segment-field-get-rest-v3.md

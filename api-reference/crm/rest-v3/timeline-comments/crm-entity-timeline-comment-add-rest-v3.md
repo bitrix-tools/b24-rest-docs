@@ -29,6 +29,9 @@
 || Лид | `crm.lead.timeline.comment.add` ||
 || Контакт | `crm.contact.timeline.comment.add` ||
 || Компания | `crm.company.timeline.comment.add` ||
+|| Контакт поставщика | `crm.contractorcontact.timeline.comment.add` ||
+|| Контакт для подписи | `crm.documentcontact.timeline.comment.add` ||
+|| Компания-поставщик | `crm.contractorcompany.timeline.comment.add` ||
 || Моя компания | `crm.mycompany.timeline.comment.add` ||
 || Предложение | `crm.quote.timeline.comment.add` ||
 || Счет | `crm.smartinvoice.timeline.comment.add` ||

@@ -29,6 +29,9 @@
 || Лид | `crm.lead.add` | [Поля лида](./fields-lead.md) ||
 || Контакт | `crm.contact.add` | [Поля контакта](./fields-contact.md) ||
 || Компания | `crm.company.add` | [Поля компании](./fields-company.md) ||
+|| Контакт поставщика | `crm.contractorcontact.add` | [Поля контакта](./fields-contact.md) ||
+|| Контакт для подписи | `crm.documentcontact.add` | [Поля контакта](./fields-contact.md) ||
+|| Компания-поставщик | `crm.contractorcompany.add` | [Поля компании](./fields-company.md) ||
 || Предложение | `crm.quote.add` | [Поля предложения](./fields-quote.md) ||
 || Счет | `crm.smartinvoice.add` | [Поля счета](./fields-smart-invoice.md) ||
 || Моя компания | `crm.mycompany.add` | [Поля моей компании](./fields-my-company.md) ||

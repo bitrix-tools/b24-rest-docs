@@ -253,6 +253,16 @@ HTTP-статус: **200**
             "isDynamic": false,
             "title": "TYPE_IDS",
             "upperName": "TYPE_IDS"
+        },
+        "additionalTypeIds": {
+            "type": "crm_dynamic_type",
+            "isRequired": false,
+            "isReadOnly": false,
+            "isImmutable": false,
+            "isMultiple": true,
+            "isDynamic": false,
+            "title": "ADDITIONAL_TYPE_IDS",
+            "upperName": "ADDITIONAL_TYPE_IDS"
         }
     },
     "time": {
@@ -279,7 +289,7 @@ HTTP-статус: **200**
 [`time`](../../data-types.md) | Информация о времени выполнения запроса ||
 |#
 
-Метод возвращает три поля:
+Метод возвращает четыре поля:
 
 #|
 || **Название**
@@ -290,6 +300,8 @@ HTTP-статус: **200**
 [`string`](../../data-types.md) | Название цифрового рабочего места. Обязательное поле ||
 || **typeIds**
 [`crm_dynamic_type.id[]`](../data-types.md) | Идентификаторы типов смарт-процессов (`id`), привязанных к рабочему месту. Значение передается массивом ||
+|| **additionalTypeIds**
+[`crm_dynamic_type.id[]`](../data-types.md) | Идентификаторы типов смарт-процессов (`id`), которые дополнительно размещены в рабочем месте. Основное рабочее место у них другое. Значение передается массивом ||
 |#
 
 Названия полей в ответе совпадают с ключами параметра `fields` в методах [crm.automatedsolution.add](./crm-automated-solution-add.md) и [crm.automatedsolution.update](./crm-automated-solution-update.md).

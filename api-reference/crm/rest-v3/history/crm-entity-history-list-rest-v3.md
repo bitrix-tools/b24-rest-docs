@@ -29,6 +29,9 @@
 || Лид | `crm.lead.history.list` ||
 || Контакт | `crm.contact.history.list` ||
 || Компания | `crm.company.history.list` ||
+|| Контакт поставщика | `crm.contractorcontact.history.list` ||
+|| Контакт для подписи | `crm.documentcontact.history.list` ||
+|| Компания-поставщик | `crm.contractorcompany.history.list` ||
 || Счет | `crm.smartinvoice.history.list` ||
 || Смарт-процесс | `crm.smartprocess<entityTypeId>.history.list`, например `crm.smartprocess1038.history.list` ||
 |#

@@ -21,6 +21,8 @@
 
 Метод `crm.contact.setprimarycompany` делает основной одну из компаний, которые уже привязаны к контакту.
 
+Для контакта поставщика используйте метод `crm.contractorcontact.setprimarycompany`, для контакта для подписи — `crm.documentcontact.setprimarycompany`. Параметры и ответ у них такие же. [Подробнее о группах методов](./index.md#system-categories)
+
 ## Параметры метода
 
 {% include [Сноска об обязательных параметрах](../../../../_includes/required.md) %}

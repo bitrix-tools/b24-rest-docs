@@ -27,6 +27,9 @@
 || **Тип объекта** | **Метод** ||
 || Контакт | `crm.contact.address.update` ||
 || Компания | `crm.company.address.update` ||
+|| Контакт поставщика | `crm.contractorcontact.address.update` ||
+|| Контакт для подписи | `crm.documentcontact.address.update` ||
+|| Компания-поставщик | `crm.contractorcompany.address.update` ||
 |#
 
 Адрес лида изменяет метод [crm.lead.address.set](./crm-lead-address-set-rest-v3.md).

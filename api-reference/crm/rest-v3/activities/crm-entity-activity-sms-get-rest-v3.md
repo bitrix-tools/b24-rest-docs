@@ -29,6 +29,9 @@
 || Лид | `crm.lead.activity.sms.get` ||
 || Контакт | `crm.contact.activity.sms.get` ||
 || Компания | `crm.company.activity.sms.get` ||
+|| Контакт поставщика | `crm.contractorcontact.activity.sms.get` ||
+|| Контакт для подписи | `crm.documentcontact.activity.sms.get` ||
+|| Компания-поставщик | `crm.contractorcompany.activity.sms.get` ||
 || Предложение | `crm.quote.activity.sms.get` ||
 || Счет | `crm.smartinvoice.activity.sms.get` ||
 || Документ CRM | `crm.smartdocument.activity.sms.get` ||

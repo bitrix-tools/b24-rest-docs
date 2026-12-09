@@ -64,21 +64,16 @@
 
 ### Параметр filter {#filter}
 
-Фильтр — массив условий. Метод соединяет условия массива логикой И. Условие записывается в формате `["поле", "оператор", значение]`, например `["title", "like", "%закуп%"]`.
+Фильтр — массив условий. Метод соединяет условия массива логикой И. Условие записывается в формате `["поле", "оператор", значение]`, например `["title", "in", ["Закупки", "Склад"]]`.
 
 Фильтровать можно по полям `id` и `title`. Операторы:
 
 - для `id`: `=`, `!=`, `>`, `>=`, `<`, `<=`, `in`, `between`
-- для `title`: `=`, `!=`, `in`, `like`
+- для `title`: `=`, `!=`, `in`
 
 Значение `id` передавайте числом: строка `"1"` вызывает ошибку валидации. Значение `title` — строка до 255 символов. Для `in` передайте список значений, например `["id", "in", [1, 3]]`, для `between` — пару ненулевых чисел, например `["id", "between", [1, 10]]`. Условие `in` с пустым списком не находит ни одного рабочего места.
 
-Оператор `like` сравнивает `title` с шаблоном SQL LIKE без учета регистра:
-
-- `%` — любое количество любых символов, например `"%закуп%"` находит названия, в которых есть «закуп»
-- `_` — один любой символ
-
-Шаблон без `%` и `_` работает как точное сравнение: `["title", "like", "Закуп"]` не найдет «Закупки». Шаблон не может быть пустой строкой и не может заканчиваться непарной обратной косой чертой `\`.
+Операторы `=`, `!=` и `in` сравнивают `title` целиком без учета регистра: `["title", "=", "закупки"]` найдет «Закупки», а `["title", "=", "Закуп"]` — нет. Поиска по части названия нет: оператор `like` метод не принимает и возвращает ошибку `Operator "like" is not enabled for dto field "title".` Чтобы найти рабочее место по части названия, получите список и отберите нужные на своей стороне.
 
 Что делает каждый оператор, описано в [обзоре REST 3.0](../../rest-v3.md#operators).
 
@@ -88,7 +83,7 @@
 - `negative` — `true` отбирает рабочие места, для которых условие группы не выполнено
 - `conditions` — массив условий и вложенных групп
 
-Пример: рабочее место `1` или рабочие места, в названии которых есть «склад».
+Пример: рабочее место `1` или рабочее место с названием «Склад».
 
 ```json
 {
@@ -96,7 +91,7 @@
         "logic": "or",
         "conditions": [
             ["id", "=", 1],
-            ["title", "like", "%склад%"]
+            ["title", "=", "Склад"]
         ]
     }
 }
@@ -144,7 +139,7 @@
 
 {% endnote %}
 
-Примеры получают до 10 рабочих мест, в названии которых есть «закуп», с идентификатором, названием и основными смарт-процессами, по алфавиту.
+Примеры получают до 10 рабочих мест с названием «Закупки» или «Склад» с идентификатором, названием и основными смарт-процессами, по алфавиту.
 
 {% list tabs %}
 
@@ -154,7 +149,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"select":["id","title","primarySmartProcessTypeIds"],"filter":[["title","like","%закуп%"]],"order":{"title":"ASC"},"pagination":{"limit":10}}' \
+    -d '{"select":["id","title","primarySmartProcessTypeIds"],"filter":[["title","in",["Закупки","Склад"]]],"order":{"title":"ASC"},"pagination":{"limit":10}}' \
     https://**put_your_bitrix24_address**/rest/api/**put_your_user_id_here**/**put_your_webhook_here**/crm.automatedsolution.list
     ```
 
@@ -164,7 +159,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"select":["id","title","primarySmartProcessTypeIds"],"filter":[["title","like","%закуп%"]],"order":{"title":"ASC"},"pagination":{"limit":10},"auth":"**put_access_token_here**"}' \
+    -d '{"select":["id","title","primarySmartProcessTypeIds"],"filter":[["title","in",["Закупки","Склад"]]],"order":{"title":"ASC"},"pagination":{"limit":10},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/api/crm.automatedsolution.list
     ```
 
@@ -192,7 +187,7 @@
         {
           select: ['id', 'title', 'primarySmartProcessTypeIds'],
           filter: [
-            ['title', 'like', '%закуп%'],
+            ['title', 'in', ['Закупки', 'Склад']],
           ],
           order: {
             title: 'ASC',
@@ -232,7 +227,7 @@
             {
               select: ['id', 'title', 'primarySmartProcessTypeIds'],
               filter: [
-                ['title', 'like', '%закуп%'],
+                ['title', 'in', ['Закупки', 'Склад']],
               ],
               order: {
                 title: 'ASC',
@@ -279,7 +274,7 @@
             params={
                 "select": ["id", "title", "primarySmartProcessTypeIds"],
                 "filter": [
-                    ["title", "like", "%закуп%"],
+                    ["title", "in", ["Закупки", "Склад"]],
                 ],
                 "order": {
                     "title": "ASC",
@@ -318,7 +313,7 @@
                 [
                     'select' => ['id', 'title', 'primarySmartProcessTypeIds'],
                     'filter' => [
-                        ['title', 'like', '%закуп%'],
+                        ['title', 'in', ['Закупки', 'Склад']],
                     ],
                     'order' => [
                         'title' => 'ASC',
@@ -349,7 +344,7 @@
         {
             select: ['id', 'title', 'primarySmartProcessTypeIds'],
             filter: [
-                ['title', 'like', '%закуп%'],
+                ['title', 'in', ['Закупки', 'Склад']],
             ],
             order: {
                 title: 'ASC',
@@ -379,7 +374,7 @@
         [
             'select' => ['id', 'title', 'primarySmartProcessTypeIds'],
             'filter' => [
-                ['title', 'like', '%закуп%'],
+                ['title', 'in', ['Закупки', 'Склад']],
             ],
             'order' => [
                 'title' => 'ASC',
@@ -402,7 +397,7 @@
     res, err := client.Core().Call(ctx, "crm.automatedsolution.list", b24.Params{
     	"select": []string{"id", "title", "primarySmartProcessTypeIds"},
     	"filter": []any{
-    		[]any{"title", "like", "%закуп%"},
+    		[]any{"title", "in", []string{"Закупки", "Склад"}},
     	},
     	"order": b24.Params{
     		"title": "ASC",
@@ -490,7 +485,7 @@ HTTP-статус: **400**
 {
     "error": {
         "code": "BITRIX_REST_V3_EXCEPTION_INVALIDFILTEREXCEPTION",
-        "message": "Не удается распознать выражение фильтра `Operator \"like\" requires a non-empty string pattern for dto field \"title\".`"
+        "message": "Не удается распознать выражение фильтра `Operator \"like\" is not enabled for dto field \"title\".`"
     }
 }
 ```
@@ -517,9 +512,8 @@ HTTP-статус: **400**
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
 || `-` | Не удается распознать выражение фильтра `Unknown filter condition` | Передайте `filter` массивом условий или объектом группы, а не строкой ||
-|| `-` | Не удается распознать выражение фильтра `Operator ">" cannot be used for dto field "title" with type string.` | Для `title` используйте `=`, `!=`, `in` или `like` ||
-|| `-` | Не удается распознать выражение фильтра `Operator "like" requires a non-empty string pattern for dto field "title".` | Передайте в `like` непустой шаблон, например `"%закуп%"` ||
-|| `-` | Не удается распознать выражение фильтра `Operator "like" pattern for dto field "title" must not end with an unpaired escape character.` | Уберите обратную косую черту `\` в конце шаблона или удвойте ее ||
+|| `-` | Не удается распознать выражение фильтра `Operator ">" cannot be used for dto field "title" with type string.` | Для `title` используйте `=`, `!=` или `in` ||
+|| `-` | Не удается распознать выражение фильтра `Operator "like" is not enabled for dto field "title".` | Оператор `like` не поддерживается ни для `title`, ни для `id`. Используйте `=`, `!=` или `in` с полным названием ||
 |#
 
 #### Ошибка неизвестного поля
@@ -567,3 +561,4 @@ HTTP-статус: **400**
 - [{#T}](./crm-automated-solution-list.md)
 - [{#T}](../rest-v3/smart-process-types/crm-smart-process-list-rest-v3.md)
 - [{#T}](./crm-automated-solution-field-list-rest-v3.md)
+- [{#T}](./crm-automated-solution-add-rest-v3.md)

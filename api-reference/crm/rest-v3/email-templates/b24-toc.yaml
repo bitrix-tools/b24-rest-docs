@@ -1,0 +1,13 @@
+title: Почтовые шаблоны
+href: index.md
+items:
+  - name: Обзор методов
+    href: index.md
+  - name: Получить список почтовых шаблонов
+    href: crm-email-template-list-rest-v3.md
+  - name: Получить почтовый шаблон по id
+    href: crm-email-template-get-rest-v3.md
+  - name: Получить список полей почтового шаблона
+    href: crm-email-template-field-list-rest-v3.md
+  - name: Получить описание поля почтового шаблона
+    href: crm-email-template-field-get-rest-v3.md

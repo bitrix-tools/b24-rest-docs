@@ -33,6 +33,7 @@
 || Создавать и изменять цены, типы цен и правила округления | [Цена](./price/index.md), [Типы цен](./price-type/index.md), [Правила округления цен](./rounding-rule/index.md) ||
 || Настраивать свойства товаров, значения списков и параметры показа | [Свойства товаров и вариаций](./product-property/index.md), [Значения списочных свойств](./product-property-enum/index.md), [Параметры свойств товаров и вариаций](./product-property-feature/index.md), [Секционные настройки свойств](./product-property-section/index.md) ||
 || Работать с изображениями товаров и вариаций | [Изображения товаров и вариаций](./product-image/index.md) ||
+|| Получать и задавать штрихкоды товаров и вариаций | [Штрихкоды товаров](./product-barcode/index.md) ||
 || Работать со складами, остатками и документами учета | [Склады](./store/index.md), [Остатки по складам](./store-product/index.md), [Складской учет](./document/index.md) ||
 || Получать справочные значения каталога | [Перечисления](./enum/index.md), [Единицы измерения](./measure/index.md), [Ставки НДС](./vat/index.md), [Наценки](./extra/index.md) ||
 || Узнавать о добавлении, изменении и удалении объектов каталога без повторных запросов `list` | [События товаров](./product/events/index.md), [События цен](./price/events/index.md), [События типов цен](./price-type/events/index.md), [События правил округления](./rounding-rule/events/index.md), [События единиц измерения](./measure/events/index.md) ||
@@ -63,7 +64,7 @@
 В [REST 3.0](../rest-v3.md) доступны методы торговых каталогов, разделов, товаров, услуг, товаров с вариациями, изображений и свойств товаров, значений, параметров и секционных настроек свойств, складов и остатков, документов складского учета, единиц измерения, ставок НДС, цен, типов цен, правил округления, наценок и коэффициентов единиц измерения. Методы, которые есть в обеих версиях API, помечены в таблицах как `v 3.0`. Особенности новой версии описаны на обзорных страницах подразделов:
 
 - [Торговый каталог](./catalog/index.md), [Разделы каталога](./section/index.md)
-- [Товары](./product/index.md), [Головные товары](./product/sku/index.md), [Вариации](./product/offer/index.md), [Услуги](./product/service/index.md), [Изображения товаров и вариаций](./product-image/index.md), [Свойства товаров и вариаций](./product-property/index.md), [Значения списочных свойств](./product-property-enum/index.md), [Параметры свойств](./product-property-feature/index.md), [Секционные настройки свойств](./product-property-section/index.md)
+- [Товары](./product/index.md), [Головные товары](./product/sku/index.md), [Вариации](./product/offer/index.md), [Услуги](./product/service/index.md), [Изображения товаров и вариаций](./product-image/index.md), [Штрихкоды товаров](./product-barcode/index.md), [Свойства товаров и вариаций](./product-property/index.md), [Значения списочных свойств](./product-property-enum/index.md), [Параметры свойств](./product-property-feature/index.md), [Секционные настройки свойств](./product-property-section/index.md)
 - [Цена](./price/index.md), [Типы цен](./price-type/index.md), [Правила округления цен](./rounding-rule/index.md), [Наценки](./extra/index.md)
 - [Единицы измерения](./measure/index.md), [Коэффициент единицы измерения](./ratio/index.md), [Ставки НДС](./vat/index.md)
 - [Склады](./store/index.md), [Остатки по складам](./store-product/index.md), [Складской учет](./document/index.md), [Товары документа складского учета](./document/document-element/index.md), [Пользовательские поля документов складского учета](./userfield-document/index.md), [Работа с CRM-поставщиками](./documentcontractor/index.md), [Поставщики Складского учета](./contractor/index.md), [Агентские договоры](./agent-contract/index.md)
@@ -115,6 +116,7 @@
 || [Услуги](./product/service/index.md) | Методы работы с услугами ||
 || [Разделы каталога](./section/index.md) | Методы работы с разделами каталога ||
 || [Изображения товаров и вариаций](./product-image/index.md) | Методы работы с изображениями товаров и вариаций ||
+|| [Штрихкоды товаров](./product-barcode/index.md) | Методы получения и замены штрихкодов товаров и вариаций ||
 |#
 
 ### Цены и ценообразование

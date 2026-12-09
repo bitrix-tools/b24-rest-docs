@@ -31,6 +31,9 @@
 || Лид | `crm.lead.detailpagelayout.setcommonforall` ||
 || Контакт | `crm.contact.detailpagelayout.setcommonforall` ||
 || Компания | `crm.company.detailpagelayout.setcommonforall` ||
+|| Контакт поставщика | `crm.contractorcontact.detailpagelayout.setcommonforall` ||
+|| Контакт для подписи | `crm.documentcontact.detailpagelayout.setcommonforall` ||
+|| Компания-поставщик | `crm.contractorcompany.detailpagelayout.setcommonforall` ||
 || Предложение | `crm.quote.detailpagelayout.setcommonforall` ||
 || Счет | `crm.smartinvoice.detailpagelayout.setcommonforall` ||
 || Документ CRM | `crm.smartdocument.detailpagelayout.setcommonforall` ||

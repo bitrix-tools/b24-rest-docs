@@ -53,6 +53,10 @@ items:
     include:
       path: product-image/b24-toc.yaml
       mode: link
+  - name: Штрихкоды товаров
+    include:
+      path: product-barcode/b24-toc.yaml
+      mode: link
   - name: Коэффициент единицы измерения
     include:
       path: ratio/b24-toc.yaml

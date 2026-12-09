@@ -31,11 +31,16 @@
 || Лид | `crm.lead.field.list` | [Поля лида](../items/fields-lead.md) ||
 || Контакт | `crm.contact.field.list` | [Поля контакта](../items/fields-contact.md) ||
 || Компания | `crm.company.field.list` | [Поля компании](../items/fields-company.md) ||
+|| Контакт поставщика | `crm.contractorcontact.field.list` | [Поля контакта](../items/fields-contact.md) ||
+|| Контакт для подписи | `crm.documentcontact.field.list` | [Поля контакта](../items/fields-contact.md) ||
+|| Компания-поставщик | `crm.contractorcompany.field.list` | [Поля компании](../items/fields-company.md) ||
 || Предложение | `crm.quote.field.list` | [Поля предложения](../items/fields-quote.md) ||
 || Счет | `crm.smartinvoice.field.list` | [Поля счета](../items/fields-smart-invoice.md) ||
 || Моя компания | `crm.mycompany.field.list` | [Поля моей компании](../items/fields-my-company.md) ||
 || Смарт-процесс | `crm.smartprocess<entityTypeId>.field.list`, например `crm.smartprocess1038.field.list` | [Поля смарт-процесса](../items/fields-smart-process.md) ||
 |#
+
+Методы `crm.contractorcontact.*`, `crm.documentcontact.*` и `crm.contractorcompany.*` в этой группе действуют на все контакты или все компании, а не только на записи своей воронки. [Подробнее о группах методов](../items/index.md#system-categories)
 
 Для смарт-процесса в имя метода подставляется идентификатор его типа `entityTypeId`. Идентификаторы типов смарт-процессов `entityTypeId` возвращает метод [crm.smartprocess.list](../smart-process-types/crm-smart-process-list-rest-v3.md). Методы описания полей есть у смарт-процесса при любых настройках типа.
 

@@ -26,8 +26,13 @@
 #|
 || **Тип объекта** | **Метод** ||
 || Компания | `crm.company.requisite.preset.get` ||
+|| Компания-поставщик | `crm.contractorcompany.requisite.preset.get` ||
 || Контакт | `crm.contact.requisite.preset.get` ||
+|| Контакт поставщика | `crm.contractorcontact.requisite.preset.get` ||
+|| Контакт для подписи | `crm.documentcontact.requisite.preset.get` ||
 |#
+
+Методы `crm.contractorcontact.*`, `crm.documentcontact.*` и `crm.contractorcompany.*` в этой группе действуют на все контакты или все компании, а не только на записи своей воронки. [Подробнее о группах методов](../items/index.md#system-categories)
 
 Методы шаблонов только читают данные. Шаблоны создают и настраивают в интерфейсе Битрикс24.
 
@@ -106,6 +111,7 @@
         name: string
         isDefault: boolean
         sort: number
+        countryId: number
         fields: PresetField[]
       }
     }
@@ -281,6 +287,7 @@
     		ID        int    `json:"id"`
     		Name      string `json:"name"`
     		IsDefault bool   `json:"isDefault"`
+    		CountryID int    `json:"countryId"`
     		Fields    []struct {
     			Name string `json:"name"`
     			Kind string `json:"kind"`
@@ -309,6 +316,7 @@ HTTP-статус: **200**
             "name": "Организация",
             "isDefault": true,
             "sort": 510,
+            "countryId": 1,
             "fields": [
                 {
                     "name": "inn",
@@ -369,6 +377,8 @@ HTTP-статус: **200**
 [`boolean`](../../../data-types.md) | `true`, если шаблон используется по умолчанию для типа владельца из имени метода. Один и тот же шаблон может быть основным для компаний и обычным для контактов ||
 || **result.item.sort**
 [`integer`](../../../data-types.md) | Сортировка шаблона ||
+|| **result.item.countryId**
+[`integer`](../../../data-types.md) | Идентификатор страны, к которой относится шаблон, например `1` — Россия. Список стран возвращает метод [crm.requisite.preset.countries](../../requisites/presets/crm-requisite-preset-countries.md) ||
 || **result.item.fields**
 [`object[]`](../../../data-types.md) | Состав шаблона в порядке показа в карточке. Каждый элемент:
 

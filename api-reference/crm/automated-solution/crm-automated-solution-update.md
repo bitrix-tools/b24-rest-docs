@@ -30,7 +30,8 @@
 ```js
 "fields": {
     "title": "значение",
-    "typeIds": []
+    "typeIds": [],
+    "additionalTypeIds": []
 }
 ```
 ||
@@ -55,6 +56,14 @@
 {% endnote %}
 
  ||
+|| **additionalTypeIds**
+[`crm_dynamic_type.id[]`](../data-types.md) | Массив идентификаторов типов смарт-процессов (`id`, не `entityTypeId`), которые нужно дополнительно разместить в этом рабочем месте. Основное рабочее место у таких смарт-процессов остается другим.
+
+Список `additionalTypeIds` перезаписывается целиком: передайте полный набор нужных смарт-процессов. Пустой массив убирает все дополнительные смарт-процессы. Если `additionalTypeIds` не передан, текущий набор сохраняется, даже если меняется `typeIds`.
+
+Один и тот же смарт-процесс нельзя передать одновременно в `typeIds` и в `additionalTypeIds`.
+
+Добавить в дополнительные смарт-процесс без основного рабочего места, то есть смарт-процесс из CRM, может только администратор CRM ||
 |#
 
 ## Примеры кода
@@ -101,6 +110,7 @@
             id: number
             title: string
             typeIds: number[]
+            additionalTypeIds: number[]
           }
         }
 
@@ -291,6 +301,7 @@
             id: number
             title: string
             typeIds: number[]
+            additionalTypeIds: number[]
           }
         }
 
@@ -483,6 +494,7 @@
             id: number
             title: string
             typeIds: number[]
+            additionalTypeIds: number[]
           }
         }
 
@@ -644,7 +656,8 @@ HTTP-статус: **200**
             "title": "HR & Customer Success",
             "typeIds": [
                 14
-            ]
+            ],
+            "additionalTypeIds": []
         }
     },
     "time": {
@@ -684,6 +697,8 @@ HTTP-статус: **200**
 [`string`](../../data-types.md) | Название цифрового рабочего места ||
 || **typeIds**
 [`crm_dynamic_type.id[]`](../data-types.md) | Идентификаторы смарт-процессов, привязанных к рабочему месту. Если привязанных смарт-процессов нет, возвращается пустой массив ||
+|| **additionalTypeIds**
+[`crm_dynamic_type.id[]`](../data-types.md) | Идентификаторы смарт-процессов, которые дополнительно размещены в рабочем месте. Основное рабочее место у них другое. Если дополнительных смарт-процессов нет, возвращается пустой массив ||
 |#
 
 ## Обработка ошибок
@@ -703,7 +718,8 @@ HTTP-статус: **400**
 
 #|
 || **Код** | **Описание** ||
-|| `ACCESS_DENIED` | Недостаточно прав ||
+|| `ACCESS_DENIED` | Недостаточно прав. Ошибка возникает и в том случае, если пользователь не администратор CRM и передает в `additionalTypeIds` смарт-процесс без основного рабочего места ||
+|| `INVALID_ARG_VALUE` | Types can not be both in typeIds and additionalTypeIds: 145. Один и тот же смарт-процесс передан и в `typeIds`, и в `additionalTypeIds` ||
 || `BX_EMPTY_REQUIRED` | Передано пустое значение `title` ||
 || `NOT_FOUND` | Цифровое рабочее место с таким `id` не найдено ||
 || `RESTRICTED_BY_TARIFF` | Рабочее место установлено из Витрины и заблокировано: нужно продлить подписку на Маркетплейс или сменить тариф ||
@@ -715,6 +731,7 @@ HTTP-статус: **400**
 ## Продолжите изучение
 
 - [{#T}](./index.md)
+- [{#T}](./crm-automated-solution-update-rest-v3.md)
 - [{#T}](./crm-automated-solution-add.md)
 - [{#T}](./crm-automated-solution-get.md)
 - [{#T}](./crm-automated-solution-list.md)

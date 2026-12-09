@@ -29,10 +29,15 @@
 || Лид | `crm.lead.field.custom.add` | [Поля лида](../items/fields-lead.md) ||
 || Контакт | `crm.contact.field.custom.add` | [Поля контакта](../items/fields-contact.md) ||
 || Компания | `crm.company.field.custom.add` | [Поля компании](../items/fields-company.md) ||
+|| Контакт поставщика | `crm.contractorcontact.field.custom.add` | [Поля контакта](../items/fields-contact.md) ||
+|| Контакт для подписи | `crm.documentcontact.field.custom.add` | [Поля контакта](../items/fields-contact.md) ||
+|| Компания-поставщик | `crm.contractorcompany.field.custom.add` | [Поля компании](../items/fields-company.md) ||
 || Предложение | `crm.quote.field.custom.add` | [Поля предложения](../items/fields-quote.md) ||
 || Счет | `crm.smartinvoice.field.custom.add` | [Поля счета](../items/fields-smart-invoice.md) ||
 || Смарт-процесс | `crm.smartprocess<entityTypeId>.field.custom.add`, например `crm.smartprocess1038.field.custom.add` | [Поля смарт-процесса](../items/fields-smart-process.md) ||
 |#
+
+Методы `crm.contractorcontact.*`, `crm.documentcontact.*` и `crm.contractorcompany.*` в этой группе действуют на все контакты или все компании, а не только на записи своей воронки. [Подробнее о группах методов](../items/index.md#system-categories)
 
 Для смарт-процесса в имя метода подставляется идентификатор его типа `entityTypeId`. Идентификаторы типов смарт-процессов `entityTypeId` возвращает метод [crm.smartprocess.list](../smart-process-types/crm-smart-process-list-rest-v3.md). Методы пользовательских полей есть у смарт-процесса при любых настройках типа. У моей компании этих методов нет: на `crm.mycompany.field.custom.add` Битрикс24 ответит ошибкой [«Метод не найден»](#method-not-found).
 

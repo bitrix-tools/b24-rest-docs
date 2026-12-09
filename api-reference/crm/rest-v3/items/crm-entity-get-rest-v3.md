@@ -29,6 +29,9 @@
 || Лид | `crm.lead.get` | [Поля лида](./fields-lead.md) ||
 || Контакт | `crm.contact.get` | [Поля контакта](./fields-contact.md) ||
 || Компания | `crm.company.get` | [Поля компании](./fields-company.md) ||
+|| Контакт поставщика | `crm.contractorcontact.get` | [Поля контакта](./fields-contact.md) ||
+|| Контакт для подписи | `crm.documentcontact.get` | [Поля контакта](./fields-contact.md) ||
+|| Компания-поставщик | `crm.contractorcompany.get` | [Поля компании](./fields-company.md) ||
 || Предложение | `crm.quote.get` | [Поля предложения](./fields-quote.md) ||
 || Счет | `crm.smartinvoice.get` | [Поля счета](./fields-smart-invoice.md) ||
 || Моя компания | `crm.mycompany.get` | [Поля моей компании](./fields-my-company.md) ||
@@ -490,6 +493,8 @@ HTTP-статус: **200**
 `тип` | **Описание** ||
 || **result**
 [`object`](../../../data-types.md) | Объект с данными ответа ||
+|| **result.isTruncated**
+[`boolean`](../../../data-types.md) | Есть в ответе `crm.contact.get` и `crm.company.get`, только если в `select` запрошены реквизиты `requisite`. `true` — выбрано больше 1000 реквизитов или адресов и часть из них не вернулась, `false` — вернулись все ||
 || **result.item**
 [`object`](../../../data-types.md) | Значения полей элемента из `select`. Связанные объекты вложены под своими именами, например `stage` и `assignedBy`. Описание полей — на странице полей типа объекта, ссылки — в описании [параметра select](#select) ||
 || **time**

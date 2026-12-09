@@ -29,6 +29,9 @@
 || Лид | `crm.lead.field.required.set` | [Поля лида](../items/fields-lead.md) ||
 || Контакт | `crm.contact.field.required.set` | [Поля контакта](../items/fields-contact.md) ||
 || Компания | `crm.company.field.required.set` | [Поля компании](../items/fields-company.md) ||
+|| Контакт поставщика | `crm.contractorcontact.field.required.set` | [Поля контакта](../items/fields-contact.md) ||
+|| Контакт для подписи | `crm.documentcontact.field.required.set` | [Поля контакта](../items/fields-contact.md) ||
+|| Компания-поставщик | `crm.contractorcompany.field.required.set` | [Поля компании](../items/fields-company.md) ||
 || Предложение | `crm.quote.field.required.set` | [Поля предложения](../items/fields-quote.md) ||
 || Счет | `crm.smartinvoice.field.required.set` | [Поля счета](../items/fields-smart-invoice.md) ||
 || Смарт-процесс | `crm.smartprocess<entityTypeId>.field.required.set`, например `crm.smartprocess1038.field.required.set` | [Поля смарт-процесса](../items/fields-smart-process.md) ||

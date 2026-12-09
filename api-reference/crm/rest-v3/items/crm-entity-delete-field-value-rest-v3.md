@@ -29,6 +29,9 @@
 || Лид | `crm.lead.deletefieldvalue` | [Поля лида](./fields-lead.md) ||
 || Контакт | `crm.contact.deletefieldvalue` | [Поля контакта](./fields-contact.md) ||
 || Компания | `crm.company.deletefieldvalue` | [Поля компании](./fields-company.md) ||
+|| Контакт поставщика | `crm.contractorcontact.deletefieldvalue` | [Поля контакта](./fields-contact.md) ||
+|| Контакт для подписи | `crm.documentcontact.deletefieldvalue` | [Поля контакта](./fields-contact.md) ||
+|| Компания-поставщик | `crm.contractorcompany.deletefieldvalue` | [Поля компании](./fields-company.md) ||
 || Предложение | `crm.quote.deletefieldvalue` | [Поля предложения](./fields-quote.md) ||
 || Счет | `crm.smartinvoice.deletefieldvalue` | [Поля счета](./fields-smart-invoice.md) ||
 || Моя компания | `crm.mycompany.deletefieldvalue` | [Поля моей компании](./fields-my-company.md) ||

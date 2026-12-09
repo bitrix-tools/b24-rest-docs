@@ -29,6 +29,9 @@
 || Лид | `crm.lead.permissions.field.list` ||
 || Контакт | `crm.contact.permissions.field.list` ||
 || Компания | `crm.company.permissions.field.list` ||
+|| Контакт поставщика | `crm.contractorcontact.permissions.field.list` ||
+|| Контакт для подписи | `crm.documentcontact.permissions.field.list` ||
+|| Компания-поставщик | `crm.contractorcompany.permissions.field.list` ||
 || Предложение | `crm.quote.permissions.field.list` ||
 || Счет | `crm.smartinvoice.permissions.field.list` ||
 || Смарт-процесс | `crm.smartprocess<entityTypeId>.permissions.field.list`, например `crm.smartprocess1038.permissions.field.list` ||

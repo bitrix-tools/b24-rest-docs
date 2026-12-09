@@ -1,0 +1,13 @@
+title: Штрихкоды товаров
+href: index.md
+items:
+  - name: Обзор методов
+    href: index.md
+  - name: Получить список штрихкодов товара
+    href: catalog-product-barcode-list.md
+  - name: Задать штрихкоды товара
+    href: catalog-product-barcode-set.md
+  - name: Получить список полей штрихкода товара
+    href: catalog-product-barcode-field-list.md
+  - name: Получить поле штрихкода товара
+    href: catalog-product-barcode-field-get.md

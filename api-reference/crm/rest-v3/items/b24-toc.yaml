@@ -33,6 +33,8 @@ items:
     href: crm-contact-set-primary-company-rest-v3.md
   - name: Создать сделку из предложения
     href: crm-quote-convert-rest-v3.md
+  - name: Создать счет или предложение из сделки
+    href: crm-deal-convert-rest-v3.md
   - name: Получить реквизиты и контакты моей компании
     href: crm-my-company-basic-get-rest-v3.md
   - name: Получить список моих компаний с реквизитами и контактами

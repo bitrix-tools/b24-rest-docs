@@ -29,6 +29,9 @@
 || **Тип объекта** | **Метод** ||
 || Контакт | `crm.contact.address.list` ||
 || Компания | `crm.company.address.list` ||
+|| Контакт поставщика | `crm.contractorcontact.address.list` ||
+|| Контакт для подписи | `crm.documentcontact.address.list` ||
+|| Компания-поставщик | `crm.contractorcompany.address.list` ||
 |#
 
 Адрес лида возвращает метод [crm.lead.address.get](./crm-entity-address-get-rest-v3.md).

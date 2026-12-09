@@ -61,6 +61,14 @@ items:
     include:
       path: rest-v3/lead-mode/b24-toc.yaml
       mode: link
+  - name: Почтовые шаблоны
+    include:
+      path: rest-v3/email-templates/b24-toc.yaml
+      mode: link
+  - name: Сегменты повторных продаж
+    include:
+      path: rest-v3/repeat-sale-segments/b24-toc.yaml
+      mode: link
   - name: CRM-формы
     include:
       path: form/b24-toc.yaml

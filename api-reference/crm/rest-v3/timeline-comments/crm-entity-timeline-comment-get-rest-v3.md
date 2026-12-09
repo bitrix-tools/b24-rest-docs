@@ -35,6 +35,9 @@
 || Лид | `crm.lead.timeline.comment.get` ||
 || Контакт | `crm.contact.timeline.comment.get` ||
 || Компания | `crm.company.timeline.comment.get` ||
+|| Контакт поставщика | `crm.contractorcontact.timeline.comment.get` ||
+|| Контакт для подписи | `crm.documentcontact.timeline.comment.get` ||
+|| Компания-поставщик | `crm.contractorcompany.timeline.comment.get` ||
 || Моя компания | `crm.mycompany.timeline.comment.get` ||
 || Предложение | `crm.quote.timeline.comment.get` ||
 || Счет | `crm.smartinvoice.timeline.comment.get` ||

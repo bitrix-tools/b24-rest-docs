@@ -66,7 +66,7 @@ https://**put_your_bitrix24_address**/rest/api/**put_your_user_id_here**/**put_y
 
 **Универсальные методы `crm.item.*`.** В REST 3.0 тип объекта входит в имя метода, поэтому параметр `entityTypeId` не нужен. Например, `crm.item.add` с `entityTypeId: 2` становится методом `crm.deal.add`, а `crm.item.list` с `entityTypeId: 1038` — методом `crm.smartprocess1038.list`. Товарные позиции элемента тоже получают тип в имени: `crm.item.productrow.add` для сделки становится `crm.deal.productrow.add`. Сегменты всех типов перечислены в [обзоре CRM](./index.md#method-name).
 
-**Цифровые рабочие места.** Методы `crm.automatedsolution.get` и `crm.automatedsolution.list` есть в обеих версиях под теми же именами: [crm.automatedsolution.get](./automated-solution/crm-automated-solution-get-rest-v3.md) и [crm.automatedsolution.list](./automated-solution/crm-automated-solution-list-rest-v3.md). В REST 3.0 смарт-процессы рабочего места приходят идентификаторами `entityTypeId` в полях `primarySmartProcessTypeIds` и `additionalSmartProcessTypeIds`, а не `id` типа в поле `typeIds`.
+**Цифровые рабочие места.** Методы `crm.automatedsolution.*` есть в обеих версиях под теми же именами: [crm.automatedsolution.add](./automated-solution/crm-automated-solution-add-rest-v3.md), [crm.automatedsolution.update](./automated-solution/crm-automated-solution-update-rest-v3.md), [crm.automatedsolution.delete](./automated-solution/crm-automated-solution-delete-rest-v3.md), [crm.automatedsolution.get](./automated-solution/crm-automated-solution-get-rest-v3.md) и [crm.automatedsolution.list](./automated-solution/crm-automated-solution-list-rest-v3.md). В REST 3.0 смарт-процессы рабочего места передаются и приходят идентификаторами `entityTypeId` в полях `primarySmartProcessTypeIds` и `additionalSmartProcessTypeIds`, а не `id` типа в поле `typeIds`.
 
 **Остальные методы называются в REST 3.0 иначе.** Они собраны в таблице. Для примера в таблице взяты методы сделки, а для реквизитов и адресов — методы компании. У других типов объектов вместо `deal` или `company` в имени стоит их сегмент: `crm.lead.field.list`, `crm.contact.requisite.add`.
 
@@ -128,7 +128,6 @@ https://**put_your_bitrix24_address**/rest/api/**put_your_user_id_here**/**put_y
 || Получить короткие коды типов объектов `D`, `L`, `C` | [crm.enum.ownertype](./auxiliary/enum/crm-enum-owner-type.md) ||
 || Узнать режим работы CRM без прав администратора | [crm.settings.mode.get](./crm-settings-mode-get.md) ||
 || Получить внутренний `id` типа смарт-процесса | [crm.type.list](./universal/user-defined-object-types/crm-type-list.md) ||
-|| Создать, изменить или удалить цифровое рабочее место | [crm.automatedsolution.*](./automated-solution/index.md) ||
 || Работать с таймлайном, генератором документов, автоматизацией, валютами, списками обзвона, дубликатами, сквозной аналитикой, оплатами и доставками | Методы этих разделов в [обзоре CRM](./index.md#all-methods) ||
 |#
 

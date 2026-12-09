@@ -31,6 +31,9 @@
 || Лид | `crm.lead.activity.uncomplete` ||
 || Контакт | `crm.contact.activity.uncomplete` ||
 || Компания | `crm.company.activity.uncomplete` ||
+|| Контакт поставщика | `crm.contractorcontact.activity.uncomplete` ||
+|| Контакт для подписи | `crm.documentcontact.activity.uncomplete` ||
+|| Компания-поставщик | `crm.contractorcompany.activity.uncomplete` ||
 || Предложение | `crm.quote.activity.uncomplete` ||
 || Счет | `crm.smartinvoice.activity.uncomplete` ||
 || Документ CRM | `crm.smartdocument.activity.uncomplete` ||

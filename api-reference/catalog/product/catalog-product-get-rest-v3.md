@@ -551,3 +551,4 @@ HTTP-статус: **403**
 - [{#T}](./catalog-product-update-rest-v3.md)
 - [{#T}](./catalog-product-download-rest-v3.md)
 - [{#T}](./catalog-product-field-list.md)
+- [{#T}](../product-barcode/catalog-product-barcode-list.md)

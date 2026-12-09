@@ -33,6 +33,9 @@
 || Лид | `crm.lead.activity.email.get` ||
 || Контакт | `crm.contact.activity.email.get` ||
 || Компания | `crm.company.activity.email.get` ||
+|| Контакт поставщика | `crm.contractorcontact.activity.email.get` ||
+|| Контакт для подписи | `crm.documentcontact.activity.email.get` ||
+|| Компания-поставщик | `crm.contractorcompany.activity.email.get` ||
 || Предложение | `crm.quote.activity.email.get` ||
 || Счет | `crm.smartinvoice.activity.email.get` ||
 || Документ CRM | `crm.smartdocument.activity.email.get` ||

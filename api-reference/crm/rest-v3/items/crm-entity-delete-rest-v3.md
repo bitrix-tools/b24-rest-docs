@@ -29,6 +29,9 @@
 || Лид | `crm.lead.delete` ||
 || Контакт | `crm.contact.delete` ||
 || Компания | `crm.company.delete` ||
+|| Контакт поставщика | `crm.contractorcontact.delete` ||
+|| Контакт для подписи | `crm.documentcontact.delete` ||
+|| Компания-поставщик | `crm.contractorcompany.delete` ||
 || Предложение | `crm.quote.delete` ||
 || Счет | `crm.smartinvoice.delete` ||
 || Моя компания | `crm.mycompany.delete` ||

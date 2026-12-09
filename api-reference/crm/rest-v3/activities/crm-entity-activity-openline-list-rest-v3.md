@@ -31,6 +31,9 @@
 || Лид | `crm.lead.activity.openline.list` ||
 || Контакт | `crm.contact.activity.openline.list` ||
 || Компания | `crm.company.activity.openline.list` ||
+|| Контакт поставщика | `crm.contractorcontact.activity.openline.list` ||
+|| Контакт для подписи | `crm.documentcontact.activity.openline.list` ||
+|| Компания-поставщик | `crm.contractorcompany.activity.openline.list` ||
 || Предложение | `crm.quote.activity.openline.list` ||
 || Счет | `crm.smartinvoice.activity.openline.list` ||
 || Документ CRM | `crm.smartdocument.activity.openline.list` ||

@@ -115,6 +115,7 @@
           id: number
           title: string
           typeIds: number[]
+          additionalTypeIds: number[]
         }
 
         // Shape of the payload returned in result (match the "response handling" section of the page)
@@ -362,6 +363,7 @@
           id: number
           title: string
           typeIds: number[]
+          additionalTypeIds: number[]
         }
 
         // Shape of the payload returned in result (match the "response handling" section of the page)
@@ -618,6 +620,7 @@
           id: number
           title: string
           typeIds: number[]
+          additionalTypeIds: number[]
         }
 
         // Shape of the payload returned in result (match the "response handling" section of the page)
@@ -916,12 +919,14 @@ HTTP-статус: **200**
 				"title": "HR",
 				"typeIds": [
 					129
-				]
+				],
+				"additionalTypeIds": []
 			},
 			{
 				"id": 240,
 				"title": "Customer Success",
-				"typeIds": []
+				"typeIds": [],
+				"additionalTypeIds": []
 			},
 			{
 				"id": 267,
@@ -929,7 +934,8 @@ HTTP-статус: **200**
 				"typeIds": [
 					14,
 					158
-				]
+				],
+				"additionalTypeIds": []
 			}
 		]
 	},
@@ -975,6 +981,8 @@ HTTP-статус: **200**
 [`string`](../../data-types.md) | Название цифрового рабочего места ||
 || **typeIds**
 [`crm_dynamic_type.id[]`](../data-types.md) | Идентификаторы смарт-процессов, привязанных к рабочему месту. Если привязанных смарт-процессов нет, возвращается пустой массив ||
+|| **additionalTypeIds**
+[`crm_dynamic_type.id[]`](../data-types.md) | Идентификаторы смарт-процессов, которые дополнительно размещены в рабочем месте. Основное рабочее место у них другое. Если дополнительных смарт-процессов нет, возвращается пустой массив ||
 |#
 
 ## Обработка ошибок

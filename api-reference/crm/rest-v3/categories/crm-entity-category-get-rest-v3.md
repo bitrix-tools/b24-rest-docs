@@ -28,8 +28,13 @@
 || Сделка | `crm.deal.category.get` ||
 || Контакт | `crm.contact.category.get` ||
 || Компания | `crm.company.category.get` ||
+|| Контакт поставщика | `crm.contractorcontact.category.get` ||
+|| Контакт для подписи | `crm.documentcontact.category.get` ||
+|| Компания-поставщик | `crm.contractorcompany.category.get` ||
 || Смарт-процесс | `crm.smartprocess<entityTypeId>.category.get`, например `crm.smartprocess1038.category.get` ||
 |#
+
+Методы `crm.contractorcontact.*`, `crm.documentcontact.*` и `crm.contractorcompany.*` в этой группе действуют на все контакты или все компании, а не только на записи своей воронки. [Подробнее о группах методов](../items/index.md#system-categories)
 
 Для смарт-процесса в имя метода подставляется идентификатор его типа `entityTypeId`. Идентификаторы типов смарт-процессов `entityTypeId` возвращает метод [crm.smartprocess.list](../smart-process-types/crm-smart-process-list-rest-v3.md).
 

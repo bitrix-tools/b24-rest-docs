@@ -39,6 +39,9 @@
 || Лид | `crm.lead.activity.email.send` ||
 || Контакт | `crm.contact.activity.email.send` ||
 || Компания | `crm.company.activity.email.send` ||
+|| Контакт поставщика | `crm.contractorcontact.activity.email.send` ||
+|| Контакт для подписи | `crm.documentcontact.activity.email.send` ||
+|| Компания-поставщик | `crm.contractorcompany.activity.email.send` ||
 || Предложение | `crm.quote.activity.email.send` ||
 || Счет | `crm.smartinvoice.activity.email.send` ||
 || Документ CRM | `crm.smartdocument.activity.email.send` ||
@@ -87,6 +90,14 @@
 [`integer`](../../../data-types.md) | Идентификатор адреса отправителя, который подтвержден без подключения почтового ящика. Используйте вместе с `from`: адрес отправителя должен совпадать с `from`. В ответе поле не приходит ||
 || **mailboxId**
 [`integer`](../../../data-types.md) | Идентификатор подключенного почтового ящика. Используйте вместе с `from`: адрес ящика должен совпадать с `from`. В ответе поле не приходит ||
+|| **documentsId**
+[`integer[]`](../../../data-types.md) | Идентификаторы документов из генератора документов, которые нужно приложить к письму, до 10 штук. К письму прикладывается PDF-версия документа, а если ее нет — DOCX. Только положительные целые числа.
+
+Идентификаторы документов возвращает метод [crm.documentgenerator.document.list](../../document-generator/documents/crm-document-generator-document-list.md) ||
+|| **diskFilesId**
+[`integer[]`](../../../data-types.md) | Идентификаторы файлов Диска, которые нужно приложить к письму, до 10 штук. Файл должен быть доступен текущему пользователю. Копия файла сохраняется вместе с письмом. Только положительные целые числа.
+
+Идентификаторы файлов возвращает метод [disk.folder.getchildren](../../../disk/folder/disk-folder-get-children.md) ||
 |#
 
 Обычно достаточно `from`: метод сам найдет ящик или адрес отправителя с этим адресом. Параметры `senderId` и `mailboxId` нужны, только чтобы выбрать конкретный ящик или отправителя, если один адрес доступен пользователю несколькими способами. Без `from` эти параметры не работают: метод ответит ошибкой `CRM_EMAIL_SENDER_NOT_AVAILABLE`.
@@ -480,6 +491,14 @@ HTTP-статус: **400**
 || `to` | В поле `to` требуется тип данных `array` для такого запроса | Передайте адреса массивом, даже если адрес один: `["client@example.com"]`. Так же метод проверяет `cc` и `bcc` ||
 || `body` | body must be a non-empty string. | Передайте текст письма в `body` ||
 || `ownerId` | В поле `ownerId` требуется тип данных `int` для такого запроса | Передайте идентификатор элемента числом ||
+|| `documentsId.0` | documentsId must contain positive integer IDs. | Передайте идентификаторы документов положительными целыми числами. Так же метод проверяет `diskFilesId` ||
+|| `documentsId` | Too many documents. | Передайте не больше 10 документов ||
+|| `diskFilesId` | Too many Disk files. | Передайте не больше 10 файлов Диска ||
+|| `documentsId` | Document 999999999 is not available. | Документа нет или у вас нет к нему доступа. Проверьте идентификатор методом [crm.documentgenerator.document.list](../../document-generator/documents/crm-document-generator-document-list.md) ||
+|| `diskFilesId` | Disk file 999999999 is not available. | Файла нет или у вас нет к нему доступа. Проверьте идентификатор ||
+|| `documentsId` | Documents are not supported on this portal. | Генератор документов недоступен в Битрикс24. Отправьте письмо без `documentsId` ||
+|| `diskFilesId` | Disk files are not supported on this portal. | Диск недоступен в Битрикс24. Отправьте письмо без `diskFilesId` ||
+|| `-` | Attachments are too large. | Общий размер вложений превышает лимит почты. Уменьшите число или размер вложений ||
 |#
 
 #### Ошибки валидации полей

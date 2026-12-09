@@ -26,8 +26,13 @@
 #|
 || **Тип объекта** | **Метод** ||
 || Компания | `crm.company.requisite.preset.list` ||
+|| Компания-поставщик | `crm.contractorcompany.requisite.preset.list` ||
 || Контакт | `crm.contact.requisite.preset.list` ||
+|| Контакт поставщика | `crm.contractorcontact.requisite.preset.list` ||
+|| Контакт для подписи | `crm.documentcontact.requisite.preset.list` ||
 |#
+
+Методы `crm.contractorcontact.*`, `crm.documentcontact.*` и `crm.contractorcompany.*` в этой группе действуют на все контакты или все компании, а не только на записи своей воронки. [Подробнее о группах методов](../items/index.md#system-categories)
 
 Методы шаблонов только читают данные. Шаблоны создают и настраивают в интерфейсе Битрикс24.
 
@@ -111,6 +116,7 @@
         name: string
         isDefault: boolean
         sort: number
+        countryId: number
         fields: PresetField[]
       }>
     }
@@ -325,6 +331,7 @@ HTTP-статус: **200**
                 "name": "Организация",
                 "isDefault": true,
                 "sort": 510,
+                "countryId": 1,
                 "fields": [
                     {
                         "name": "inn",
@@ -347,6 +354,7 @@ HTTP-статус: **200**
                 "name": "Физ. лицо",
                 "isDefault": false,
                 "sort": 530,
+                "countryId": 1,
                 "fields": [
                     {
                         "name": "lastName",
@@ -387,7 +395,7 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../../data-types.md) | Объект с данными ответа ||
 || **result.items**
-[`object[]`](../../../data-types.md) | Все активные шаблоны. Поля шаблона — как в ответе метода [crm.<тип>.requisite.preset.get](./crm-entity-requisite-preset-get-rest-v3.md) ||
+[`object[]`](../../../data-types.md) | Все активные шаблоны. Поля шаблона — как в ответе метода [crm.<тип>.requisite.preset.get](./crm-entity-requisite-preset-get-rest-v3.md), в том числе `countryId` — идентификатор страны шаблона ||
 || **time**
 [`time`](../../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#

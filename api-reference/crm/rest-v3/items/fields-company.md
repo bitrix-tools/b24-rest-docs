@@ -40,7 +40,7 @@
 
 Поля типа `datetime` возвращаются в формате ISO 8601, например `2026-11-03T14:42:01+03:00`. В фильтре по полю `datetime` тоже передавайте дату со временем.
 
-Фильтровать и сортировать можно только по полям, у которых это указано в описании. На другие поля метод `list` вернет ошибку «требуется наличие атрибута `Filterable`» или «`Sortable`». Через точку можно фильтровать по полям связанных элементов CRM, значений телефона, почты, сайта и мессенджера, объектов `utm` и `lastCommunication`, например `["contact.name", "=", "Иван"]` или `["phone.value", "=", "+79990000001"]`. По полям сотрудников и справочников, например `assignedBy.id` или `industry.name`, фильтр не работает: метод вернет ошибку `BITRIX_REST_V3_EXCEPTION_INVALIDFILTEREXCEPTION`. Формат фильтра описан на странице [crm.<тип>.list](./crm-entity-list-rest-v3.md) и в статье [Обзор REST API 3.0](../../../rest-v3.md#filter).
+Фильтровать и сортировать можно только по полям, у которых это указано в описании. На другие поля метод `list` вернет ошибку «требуется наличие атрибута `Filterable`» или «`Sortable`». Через точку можно фильтровать по полям связанных элементов CRM, значений телефона, почты, сайта и мессенджера, объектов `utm` и `lastCommunication`, например `["contact.name", "=", "Иван"]` или `["phone.value", "=", "+79990000001"]`. По реквизитам компании фильтруют через `requisite.*`, подробнее — в разделе [Реквизиты в select и filter](#requisite). По полям сотрудников и справочников, например `assignedBy.id` или `industry.name`, фильтр не работает: метод вернет ошибку `BITRIX_REST_V3_EXCEPTION_INVALIDFILTEREXCEPTION`. Формат фильтра описан на странице [crm.<тип>.list](./crm-entity-list-rest-v3.md) и в статье [Обзор REST API 3.0](../../../rest-v3.md#filter).
 
 ## Объект компании {#item}
 
@@ -83,6 +83,10 @@
 [```double | null```](../../../data-types.md) | Годовой оборот, например `1500000.5`. Валюту оборота задает поле `currencyId`.
 
 Можно изменять, фильтровать и сортировать ||
+|| **bankingDetails**
+[```string | null```](../../../data-types.md) | Банковские реквизиты компании текстом, например `р/с 40702810000000000001, БИК 044525225`. Если не заполнены — `null`. Расчетные счета из реквизитов компании возвращает метод [crm.company.bankrequisite.list](../requisites/crm-entity-bank-requisite-list-rest-v3.md).
+
+Только чтение: методы `add` и `update` принимают поле без ошибки, но значение не сохраняют. Записать значение можно методом [crm.company.update](../../companies/crm-company-update.md) прошлой версии в поле `BANKING_DETAILS`. Фильтровать и сортировать нельзя ||
 || **currencyId**
 [```string | null```](../../../data-types.md) | Идентификатор валюты годового оборота, например `RUB`. Валюты возвращает метод [crm.currency.list](../../currency/crm-currency-list.md).
 
@@ -243,6 +247,18 @@
 [`object`](#last-communication) | Даты последних коммуникаций с компанией. Объект типа [последняя коммуникация](#last-communication).
 
 Только чтение. Запрашивается в `select`. Можно фильтровать по полям объекта через точку, например `["lastCommunication.callTime", ">=", "2026-11-01T00:00:00+03:00"]` ||
+|| **workflowStates**
+[`object[]`](#workflow-state) | Состояния бизнес-процессов компании. Массив объектов типа [состояние бизнес-процесса](#workflow-state): по одному на каждый шаблон бизнес-процесса для компаний, который видит текущий пользователь.
+
+Только чтение. Запрашивается в `select`. Фильтровать и сортировать нельзя ||
+|| **nearestActivity**
+[```object | null```](#nearest-activity) | Ближайшее незавершенное дело компании. Объект типа [ближайшее дело](#nearest-activity). Если дел нет — `null`.
+
+Только чтение. Поле есть только в методе [crm.company.list](./crm-entity-list-rest-v3.md): метод `get` вернет ошибку «Неизвестное поле `nearestActivity`». Запрашивается в `select` целиком или по полям через точку, например `nearestActivity.deadlineTime`. Можно сортировать: `{"nearestActivity": "ASC"}`. Фильтровать нельзя ||
+|| **requisite**
+[`object[]`](#requisite) | Реквизиты компании. Массив объектов реквизита, подробнее — в разделе [Реквизиты в select и filter](#requisite).
+
+Только чтение. Запрашивается в `select`. Можно фильтровать по полям реквизита через точку, сортировать нельзя ||
 || **entityTypeId**
 [`integer`](../../../data-types.md) | Идентификатор типа объекта. Для компании — `4`.
 
@@ -370,6 +386,72 @@
 [```string | null```](../../../data-types.md) | Ключевая фраза, метка `utm_term` ||
 |#
 
+### Объект состояния бизнес-процесса {#workflow-state}
+
+Элемент массива `workflowStates`. Массив повторяет колонки шаблонов бизнес-процессов в списке компаний: шаблоны, которые текущий пользователь не видит, в массив не попадают.
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **templateId**
+[`integer`](../../../data-types.md) | Идентификатор шаблона бизнес-процесса. Шаблоны возвращает метод [bizproc.workflow.template.list](../../../bizproc/template/bizproc-workflow-template-list.md) ||
+|| **templateName**
+[`string`](../../../data-types.md) | Название шаблона ||
+|| **stateTitle**
+[`string`](../../../data-types.md) | Название текущего состояния бизнес-процесса по этому шаблону. Если процесс по шаблону для компании не запускали, приходит пустая строка `""`. Если процессов по шаблону несколько, приходит состояние одного из них ||
+|#
+
+### Объект ближайшего дела {#nearest-activity}
+
+Поле `nearestActivity`. Подробное описание полей — в разделе [Поля дела](../activities/index.md#fields).
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **id**
+[`integer`](../../../data-types.md) | Идентификатор дела ||
+|| **type**
+[`string`](../../../data-types.md) | Вид дела, например `provider` ||
+|| **providerId**
+[`string`](../../../data-types.md) | Идентификатор провайдера дела, например `CRM_TODO` ||
+|| **providerTypeId**
+[`string`](../../../data-types.md) | Подтип дела у провайдера, например `TODO` ||
+|| **subject**
+[`string`](../../../data-types.md) | Тема дела ||
+|| **description**
+[`string`](../../../data-types.md) | Описание дела ||
+|| **descriptionType**
+[`string`](../../../data-types.md) | Формат описания: `plain` — текст, `bbcode` — BB-код, `html` — HTML ||
+|| **isCompleted**
+[`boolean`](../../../data-types.md) | `true` — дело завершено, `false` — в работе ||
+|| **assignedById**
+[`integer`](../../../data-types.md) | Идентификатор ответственного за дело ||
+|| **authorId**
+[`integer`](../../../data-types.md) | Идентификатор автора дела ||
+|| **editorId**
+[`integer`](../../../data-types.md) | Идентификатор сотрудника, который последним изменил дело ||
+|| **originatorId**
+[```string | null```](../../../data-types.md) | Внешняя система, из которой импортировано дело ||
+|| **originId**
+[```string | null```](../../../data-types.md) | Идентификатор дела во внешней системе ||
+|| **isImportant**
+[`boolean`](../../../data-types.md) | `true` — у дела высокая важность ||
+|| **direction**
+[`string`](../../../data-types.md) | Направление коммуникации: `incoming` — входящее, `outgoing` — исходящее, `undefined` — без направления ||
+|| **isIncomingChannel**
+[`boolean`](../../../data-types.md) | `true` — дело пришло из канала входящих обращений ||
+|| **createdTime**
+[`datetime`](../../../data-types.md) | Дата и время создания ||
+|| **updatedTime**
+[`datetime`](../../../data-types.md) | Дата и время последнего изменения ||
+|| **startTime**
+[```datetime | null```](../../../data-types.md) | Дата и время начала ||
+|| **endTime**
+[```datetime | null```](../../../data-types.md) | Дата и время окончания ||
+|| **deadlineTime**
+[```datetime | null```](../../../data-types.md) | Крайний срок ||
+|#
+
 ### Поля связей с другими типами {#related}
 
 Поля `related<Код типа>Id` и `related<Код типа>` появляются, когда в Битрикс24 настроена связь, в которой компания подчинена смарт-процессу. Для каждого родительского смарт-процесса у компании есть пара полей:
@@ -388,6 +470,29 @@
 Связанный элемент CRM — `contact`, `contacts`, `lead`, `related<Код типа>` — по имени целиком возвращает только `id`. Остальные поля элемента запрашивайте через точку. Через точку доступны поля из [объекта элемента CRM](#crm-item) и любые поля типа связанного элемента, например `["contacts.title", "contacts.phone", "contact.post"]`. Поля контакта описаны в статье [Поля контакта в REST 3.0](./fields-contact.md).
 
 Если связь не заполнена, объект приходит как `null`, а массив объектов, например `observers` или `contacts`, — как пустой массив.
+
+### Реквизиты в select и filter {#requisite}
+
+Реквизиты компании можно получить вместе с компанией в методах [crm.company.get](./crm-entity-get-rest-v3.md) и [crm.company.list](./crm-entity-list-rest-v3.md). Поле `requisite` — массив, по объекту на каждый реквизит компании. Варианты `select`:
+
+- `requisite` — все поля реквизитов, кроме адресов
+- `requisite.<поле>` — выбранные поля, например `requisite.inn`, `requisite.countryId`
+- `requisite.addresses` — адреса реквизитов
+- `requisite.addresses.<поле>` — выбранные поля адресов, например `requisite.addresses.city`
+
+Поля реквизита описаны в разделе [Поля реквизита](../requisites/index.md#fields), поля адреса — в разделе [Поля адреса реквизита](../requisites/index.md#address-fields).
+
+Если в `select` есть реквизиты, в ответе рядом с `item` или `items` появляется ключ `isTruncated`: `true` — выбрано больше 1000 реквизитов или адресов и часть из них не вернулась, `false` — вернулись все.
+
+В `filter` по реквизитам работают поля:
+
+- текстовые поля реквизита, например `requisite.inn`, `requisite.kpp`, `requisite.companyTitle`, `requisite.companyFullName`, `requisite.emailAddress`, `requisite.phoneNumber`, — операторы `=`, `!=`, `in`, `like`
+- `requisite.vatPayer` — операторы `=` и `in` со значением `true` или `false`
+- `requisite.countryId` — только оператор `=`
+- поля адреса `requisite.addresses.address1`, `requisite.addresses.city`, `requisite.addresses.region`, `requisite.addresses.province`, `requisite.addresses.postalCode`, `requisite.addresses.country` — операторы `=`, `!=`, `in`, `like`
+- `requisite.addresses.typeId` — только оператор `=`
+
+Компания попадает в результат, если условию соответствует хотя бы один ее реквизит или адрес. По полям `requisite.id`, `requisite.name`, `requisite.presetId`, `requisite.addresses.address2` и `requisite.addresses.countryCode` фильтр не работает: метод вернет ошибку «Неизвестное поле». Сортировать по реквизитам нельзя.
 
 ### Объект сотрудника {#employee}
 

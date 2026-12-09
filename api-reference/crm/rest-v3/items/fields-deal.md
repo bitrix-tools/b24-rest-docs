@@ -37,7 +37,7 @@
 
 Поля типа `date` принимают и возвращают дату в формате `YYYY-MM-DD`, например `2026-11-03`. Дату со временем или в формате `03.11.2026` такое поле не принимает. Поля типа `datetime` возвращаются в формате ISO 8601, например `2026-11-03T14:47:23+03:00`. В фильтре по полю `datetime` тоже передавайте дату со временем: значение `2026-11-03` метод не примет.
 
-Фильтровать и сортировать можно только по полям, у которых это указано в описании. На другие поля метод `list` вернет ошибку «требуется наличие атрибута `Filterable`» или «`Sortable`». Через точку можно фильтровать по полям связанных элементов CRM и объектов `lastCommunication` и `utm`, например `["company.title", "=", "Ромашка"]` или `["utm.source", "=", "google"]`. По полям сотрудников, стадии, воронки, типа сделки и источника, например `assignedBy.id` или `stage.semanticId`, фильтр не работает: метод вернет ошибку `BITRIX_REST_V3_EXCEPTION_INVALIDFILTEREXCEPTION`. Формат фильтра описан на странице [crm.<тип>.list](./crm-entity-list-rest-v3.md) и в статье [Обзор REST API 3.0](../../../rest-v3.md#filter).
+Фильтровать и сортировать можно только по полям, у которых это указано в описании. На другие поля метод `list` вернет ошибку «требуется наличие атрибута `Filterable`» или «`Sortable`». Через точку можно фильтровать по полям связанных элементов CRM и объектов `lastCommunication` и `utm`, например `["company.title", "=", "Ромашка"]` или `["utm.source", "=", "google"]`. По тексту полей основного клиента и по полям основного контакта и компании можно фильтровать и сортировать, подробнее — в разделе [Фильтр и сортировка по полям клиента](#client-fields). По полям сотрудников, стадии, воронки, типа сделки и источника, например `assignedBy.id` или `stage.semanticId`, фильтр не работает: метод вернет ошибку `BITRIX_REST_V3_EXCEPTION_INVALIDFILTEREXCEPTION`. Формат фильтра описан на странице [crm.<тип>.list](./crm-entity-list-rest-v3.md) и в статье [Обзор REST API 3.0](../../../rest-v3.md#filter).
 
 ## Объект сделки {#item}
 
@@ -172,6 +172,18 @@
 [`object`](#last-communication) | Даты последних коммуникаций с клиентом по сделке. Объект типа [последняя коммуникация](#last-communication).
 
 Только чтение. Запрашивается в `select`. Можно фильтровать по полям объекта через точку, например `["lastCommunication.callTime", ">=", "2026-11-01T00:00:00+03:00"]` ||
+|| **workflowStates**
+[`object[]`](#workflow-state) | Состояния бизнес-процессов сделки. Массив объектов типа [состояние бизнес-процесса](#workflow-state): по одному на каждый шаблон бизнес-процесса для сделок, который видит текущий пользователь.
+
+Только чтение. Запрашивается в `select`. Фильтровать и сортировать нельзя ||
+|| **nearestActivity**
+[```object | null```](#nearest-activity) | Ближайшее незавершенное дело сделки. Объект типа [ближайшее дело](#nearest-activity). Если дел нет — `null`.
+
+Только чтение. Поле есть только в методе [crm.deal.list](./crm-entity-list-rest-v3.md): метод `get` вернет ошибку «Неизвестное поле `nearestActivity`». Запрашивается в `select` целиком или по полям через точку, например `nearestActivity.deadlineTime`. Можно сортировать: `{"nearestActivity": "ASC"}`. Фильтровать нельзя ||
+|| **repeatSaleSegmentId**
+[`integer[]`](../../../data-types.md) | Идентификаторы сценариев повторной продажи, по которым создана сделка. Если сделка создана не повторной продажей — пустой массив. Список сценариев возвращает метод [crm.repeatsale.segment.list](../repeat-sale-segments/crm-repeat-sale-segment-list-rest-v3.md).
+
+Только чтение. Поле есть только в методах [crm.deal.list](./crm-entity-list-rest-v3.md) и [crm.deal.aggregate](./crm-entity-aggregate-rest-v3.md), в ответ без `select` не входит. Метод `get` вернет ошибку «Неизвестное поле `repeatSaleSegmentId`». Можно фильтровать операторами `=` и `in`, например `["repeatSaleSegmentId", "in", [5, 9]]`, и сортировать. Если у пользователя нет права на сценарии повторной продажи, выборка, фильтр и сортировка по полю завершаются ошибкой ||
 || **entityTypeId**
 [`integer`](../../../data-types.md) | Идентификатор типа объекта. Для сделки — `2`.
 
@@ -343,6 +355,36 @@
 Связанный элемент CRM — `contact`, `company`, `myCompany`, `lead`, `quote`, `related<Код типа>` — по имени целиком возвращает только `id`. Остальные поля элемента запрашивайте через точку, например `["company.title", "company.url"]`.
 
 Если связь не заполнена, объект приходит как `null`, а массив объектов, например `observers` или `contacts`, — как пустой массив.
+
+### Фильтр и сортировка по полям клиента {#client-fields}
+
+Основной клиент сделки — основной контакт `contact` и компания `company`. Через точку в `select` доступны их поля, в том числе:
+
+- `contact.fullName` — полное имя контакта
+- `company.bankingDetails` и `myCompany.bankingDetails` — банковские реквизиты компании текстом
+
+В `filter` можно искать по тексту трех полей основного клиента:
+
+- `contact.fullName` — полное имя контакта
+- `contact.comments` — комментарий к контакту
+- `company.comments` — комментарий к компании
+
+Операторы для этих полей:
+
+- `=` со строкой — поиск по части текста без учета регистра. Например, `["contact.fullName", "=", "иван"]` найдет сделки с контактом «Иван Петров»
+- `!=` со строкой — текст не содержит строку. В результат попадают и сделки без контакта или компании
+- `=` со значением `null` — поле пустое. В результат попадают и сделки без контакта или компании
+- `!=` со значением `null` — поле заполнено
+- `in` — текст точно совпадает с одним из значений
+
+Оператор `search` для этих полей не работает: метод вернет ошибку `BITRIX_REST_V3_EXCEPTION_INVALIDFILTEREXCEPTION`.
+
+В `order` можно сортировать по полям основного клиента через точку, например `{"company.title": "ASC"}`:
+
+- контакт — `contact.id`, `contact.name`, `contact.lastName`, `contact.secondName`, `contact.birthdayTime`, `contact.post`, `contact.typeId`, `contact.assignedById`, `contact.sourceId`, `contact.export`, `contact.createdById`, `contact.createdTime`, `contact.updatedById`, `contact.updatedTime`, `contact.webformId`
+- компания — `company.id`, `company.title`, `company.typeId`, `company.employeesId`, `company.assignedById`, `company.industryId`, `company.revenue`, `company.currencyId`, `company.createdById`, `company.createdTime`, `company.updatedById`, `company.updatedTime`, `company.webformId`
+
+На другие поля, например `contact.fullName`, метод вернет ошибку «требуется наличие атрибута `Sortable`».
 
 ### Объект сотрудника {#employee}
 
@@ -557,6 +599,72 @@
 [```string | null```](../../../data-types.md) | Содержание объявления, метка `utm_content` ||
 || **term**
 [```string | null```](../../../data-types.md) | Ключевая фраза, метка `utm_term` ||
+|#
+
+### Объект состояния бизнес-процесса {#workflow-state}
+
+Элемент массива `workflowStates`. Массив повторяет колонки шаблонов бизнес-процессов в списке сделок: шаблоны, которые текущий пользователь не видит, в массив не попадают.
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **templateId**
+[`integer`](../../../data-types.md) | Идентификатор шаблона бизнес-процесса. Шаблоны возвращает метод [bizproc.workflow.template.list](../../../bizproc/template/bizproc-workflow-template-list.md) ||
+|| **templateName**
+[`string`](../../../data-types.md) | Название шаблона ||
+|| **stateTitle**
+[`string`](../../../data-types.md) | Название текущего состояния бизнес-процесса по этому шаблону. Если процесс по шаблону для сделки не запускали, приходит пустая строка `""`. Если процессов по шаблону несколько, приходит состояние одного из них ||
+|#
+
+### Объект ближайшего дела {#nearest-activity}
+
+Поле `nearestActivity`. Подробное описание полей — в разделе [Поля дела](../activities/index.md#fields).
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **id**
+[`integer`](../../../data-types.md) | Идентификатор дела ||
+|| **type**
+[`string`](../../../data-types.md) | Вид дела, например `provider` ||
+|| **providerId**
+[`string`](../../../data-types.md) | Идентификатор провайдера дела, например `CRM_TODO` ||
+|| **providerTypeId**
+[`string`](../../../data-types.md) | Подтип дела у провайдера, например `TODO` ||
+|| **subject**
+[`string`](../../../data-types.md) | Тема дела ||
+|| **description**
+[`string`](../../../data-types.md) | Описание дела ||
+|| **descriptionType**
+[`string`](../../../data-types.md) | Формат описания: `plain` — текст, `bbcode` — BB-код, `html` — HTML ||
+|| **isCompleted**
+[`boolean`](../../../data-types.md) | `true` — дело завершено, `false` — в работе ||
+|| **assignedById**
+[`integer`](../../../data-types.md) | Идентификатор ответственного за дело ||
+|| **authorId**
+[`integer`](../../../data-types.md) | Идентификатор автора дела ||
+|| **editorId**
+[`integer`](../../../data-types.md) | Идентификатор сотрудника, который последним изменил дело ||
+|| **originatorId**
+[```string | null```](../../../data-types.md) | Внешняя система, из которой импортировано дело ||
+|| **originId**
+[```string | null```](../../../data-types.md) | Идентификатор дела во внешней системе ||
+|| **isImportant**
+[`boolean`](../../../data-types.md) | `true` — у дела высокая важность ||
+|| **direction**
+[`string`](../../../data-types.md) | Направление коммуникации: `incoming` — входящее, `outgoing` — исходящее, `undefined` — без направления ||
+|| **isIncomingChannel**
+[`boolean`](../../../data-types.md) | `true` — дело пришло из канала входящих обращений ||
+|| **createdTime**
+[`datetime`](../../../data-types.md) | Дата и время создания ||
+|| **updatedTime**
+[`datetime`](../../../data-types.md) | Дата и время последнего изменения ||
+|| **startTime**
+[```datetime | null```](../../../data-types.md) | Дата и время начала ||
+|| **endTime**
+[```datetime | null```](../../../data-types.md) | Дата и время окончания ||
+|| **deadlineTime**
+[```datetime | null```](../../../data-types.md) | Крайний срок ||
 |#
 
 ## Пользовательские поля {#userfields}

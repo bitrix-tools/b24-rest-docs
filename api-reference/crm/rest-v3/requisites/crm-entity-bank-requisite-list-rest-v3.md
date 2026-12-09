@@ -26,6 +26,9 @@
 #|
 || **Тип объекта** | **Метод** ||
 || Компания | `crm.company.bankrequisite.list` ||
+|| Контакт поставщика | `crm.contractorcontact.bankrequisite.list` ||
+|| Контакт для подписи | `crm.documentcontact.bankrequisite.list` ||
+|| Компания-поставщик | `crm.contractorcompany.bankrequisite.list` ||
 || Контакт | `crm.contact.bankrequisite.list` ||
 |#
 

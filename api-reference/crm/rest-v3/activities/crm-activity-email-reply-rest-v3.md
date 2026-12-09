@@ -70,6 +70,14 @@
 [`integer`](../../../data-types.md) | Идентификатор отправителя. Используйте вместе с `from`: адрес отправителя с этим идентификатором должен совпадать с `from` ||
 || **mailboxId**
 [`integer`](../../../data-types.md) | Идентификатор почтового ящика. Используйте вместе с `from`: адрес ящика должен совпадать с `from` ||
+|| **documentsId**
+[`integer[]`](../../../data-types.md) | Идентификаторы документов из генератора документов, которые нужно приложить к ответу, до 10 штук. К письму прикладывается PDF-версия документа, а если ее нет — DOCX. Только положительные целые числа.
+
+Идентификаторы документов возвращает метод [crm.documentgenerator.document.list](../../document-generator/documents/crm-document-generator-document-list.md) ||
+|| **diskFilesId**
+[`integer[]`](../../../data-types.md) | Идентификаторы файлов Диска, которые нужно приложить к ответу, до 10 штук. Файл должен быть доступен текущему пользователю. Копия файла сохраняется вместе с письмом. Только положительные целые числа.
+
+Идентификаторы файлов возвращает метод [disk.folder.getchildren](../../../disk/folder/disk-folder-get-children.md) ||
 |#
 
 Других полей `fields` не принимает: получатели `to`, тема `subject` и привязки ответа берутся из исходного письма. На любое другое поле метод отвечает ошибкой валидации.
@@ -451,10 +459,18 @@ HTTP-статус: **400**
 || `fields` | Обязательное поле `fields` не указано | Передайте объект `fields` с текстом ответа ||
 || `body` | body is required. | Передайте текст ответа в `fields.body` ||
 || `body` | body must be a non-empty string. | Передайте в `body` непустой текст ||
-|| `#FIELD#` | `#FIELD#` is not accepted by a reply: the answer goes to the thread of the letter. | Уберите поле из `fields`. Ответ принимает только `body`, `cc`, `bcc`, `from`, `senderId` и `mailboxId` ||
+|| `#FIELD#` | `#FIELD#` is not accepted by a reply: the answer goes to the thread of the letter. | Уберите поле из `fields`. Ответ принимает только `body`, `cc`, `bcc`, `from`, `senderId`, `mailboxId`, `documentsId` и `diskFilesId` ||
 || `cc.#INDEX#`, `bcc.#INDEX#` | `#FIELD#` must contain email addresses only. | Уберите пустые строки из `cc` и `bcc` ||
 || `cc`, `bcc` | В поле `#FIELD#` требуется тип данных `array` для такого запроса | Передайте адреса массивом строк, даже если адрес один ||
 || `senderId`, `mailboxId` | В поле `#FIELD#` требуется тип данных `int` для такого запроса | Передайте идентификатор числом ||
+|| `documentsId.0` | documentsId must contain positive integer IDs. | Передайте идентификаторы документов положительными целыми числами. Так же метод проверяет `diskFilesId` ||
+|| `documentsId` | Too many documents. | Передайте не больше 10 документов ||
+|| `diskFilesId` | Too many Disk files. | Передайте не больше 10 файлов Диска ||
+|| `documentsId` | Document 999999999 is not available. | Документа нет или у вас нет к нему доступа. Проверьте идентификатор методом [crm.documentgenerator.document.list](../../document-generator/documents/crm-document-generator-document-list.md) ||
+|| `diskFilesId` | Disk file 999999999 is not available. | Файла нет или у вас нет к нему доступа. Проверьте идентификатор ||
+|| `documentsId` | Documents are not supported on this portal. | Генератор документов недоступен в Битрикс24. Отправьте ответ без `documentsId` ||
+|| `diskFilesId` | Disk files are not supported on this portal. | Диск недоступен в Битрикс24. Отправьте ответ без `diskFilesId` ||
+|| `-` | Attachments are too large. | Общий размер вложений превышает лимит почты. Уменьшите число или размер вложений ||
 |#
 
 #### Ошибки валидации полей

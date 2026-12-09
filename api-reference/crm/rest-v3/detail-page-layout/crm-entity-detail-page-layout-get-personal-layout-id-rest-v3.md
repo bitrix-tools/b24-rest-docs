@@ -31,6 +31,9 @@
 || Лид | `crm.lead.detailpagelayout.getpersonallayoutid` ||
 || Контакт | `crm.contact.detailpagelayout.getpersonallayoutid` ||
 || Компания | `crm.company.detailpagelayout.getpersonallayoutid` ||
+|| Контакт поставщика | `crm.contractorcontact.detailpagelayout.getpersonallayoutid` ||
+|| Контакт для подписи | `crm.documentcontact.detailpagelayout.getpersonallayoutid` ||
+|| Компания-поставщик | `crm.contractorcompany.detailpagelayout.getpersonallayoutid` ||
 || Предложение | `crm.quote.detailpagelayout.getpersonallayoutid` ||
 || Счет | `crm.smartinvoice.detailpagelayout.getpersonallayoutid` ||
 || Документ CRM | `crm.smartdocument.detailpagelayout.getpersonallayoutid` ||
