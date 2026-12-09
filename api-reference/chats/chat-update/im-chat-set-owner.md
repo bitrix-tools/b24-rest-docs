@@ -27,13 +27,13 @@
 
 Идентификатор чата можно получить с помощью метода [im.chat.get](../im-chat-get.md) ||
 || **DIALOG_ID**
-[`string`](../../data-types.md) | Идентификатор диалога в формате `chatXXX`, где `XXX` — идентификатор чата. Можно передать вместо `CHAT_ID`.
+[`string`](../../data-types.md) | Идентификатор диалога в формате `chatXXX`, где `XXX` — идентификатор чата. Можно передать вместо `CHAT_ID`. Если переданы оба параметра, метод возьмет `DIALOG_ID`.
 
 Метод работает только с групповыми чатами: для личного диалога он вернет ошибку `DIALOG_ID_EMPTY` ||
 || **USER_ID***
-[`integer`](../../data-types.md) | Идентификатор нового владельца чата.
+[`integer`](../../data-types.md) | Идентификатор нового владельца чата. Новый владелец должен быть участником чата. Если его нет в чате, добавьте его методом [im.chat.user.add](../chat-users/im-chat-user-add.md).
 
-Идентификатор можно получить с помощью метода [im.chat.user.list](../chat-users/im-chat-user-list.md) ||
+Идентификаторы участников возвращает метод [im.chat.user.list](../chat-users/im-chat-user-list.md) ||
 |#
 
 ## Примеры кода
@@ -259,8 +259,8 @@ HTTP-статус: **200**
         "finish": 1772480720.22065,
         "duration": 0.22064995765686035,
         "processing": 0,
-        "date_start": "2026-03-02T16:45:20+03:00",
-        "date_finish": "2026-03-02T16:45:20+03:00",
+        "date_start": "2026-03-02T22:45:20+03:00",
+        "date_finish": "2026-03-02T22:45:20+03:00",
         "operating_reset_at": 1772481320,
         "operating": 0
     }
@@ -273,7 +273,9 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`boolean`](../../data-types.md) | `true`, если владелец чата успешно изменен ||
+[`boolean`](../../data-types.md) | `true`, если владелец чата изменен. Если в `USER_ID` передан текущий владелец, метод тоже вернет `true` и ничего не изменит.
+
+Новый владелец становится администратором чата, а прежний перестает им быть ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -294,18 +296,19 @@ HTTP-статус: **400**, **403**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `CHAT_ID_EMPTY` | Chat ID can't be empty | Не передан `CHAT_ID` или значение содержит префикс `chat` ||
-|| `DIALOG_ID_EMPTY` | Dialog ID can't be empty | В `DIALOG_ID` передан личный диалог или неверный формат ||
-|| `USER_ID_EMPTY` | User ID can't be empty | Не передан `USER_ID` ||
-|| `ACCESS_ERROR` | Action unavailable | Операция недоступна для этого чата ||
-|| `WRONG_REQUEST` | Change owner can only owner and user must be member in chat | Сменить владельца может только текущий владелец, новый владелец должен быть участником чата ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `CHAT_ID_EMPTY` | Chat ID can't be empty | Не передан `CHAT_ID`, значение не больше нуля или содержит префикс `chat` ||
+|| `400` | `DIALOG_ID_EMPTY` | Dialog ID can't be empty | В `DIALOG_ID` передан личный диалог или неверный формат ||
+|| `400` | `USER_ID_EMPTY` | User ID can't be empty | Не передан `USER_ID` или значение не больше нуля ||
+|| `403` | `ACCESS_ERROR` | Action unavailable | У общего чата Битрикс24 нельзя сменить владельца ||
+|| `400` | `WRONG_REQUEST` | Change owner can only owner and user must be member in chat | Текущий пользователь не владелец чата, новый владелец не участник чата или чата с таким `CHAT_ID` нет ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 
+- [{#T}](./index.md)
 - [{#T}](../im-chat-add.md)
 - [{#T}](../chat-users/im-chat-user-add.md)
 - [{#T}](./im-chat-update-title.md)

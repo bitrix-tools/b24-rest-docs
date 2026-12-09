@@ -9,7 +9,7 @@ items:
     href: im-chat-user-list.md
   - name: Получить список участников
     href: im-dialog-users-list.md
-  - name: Исключить участников из чата
+  - name: Исключить участника из чата
     href: im-chat-user-delete.md
   - name: Покинуть чат
     href: im-chat-leave.md

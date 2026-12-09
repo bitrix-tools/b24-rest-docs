@@ -23,9 +23,9 @@
 || **Название**
 `тип` | **Описание** ||
 || **ENTITY_TYPE***
-[`string`](../data-types.md) | Тип объекта для связи чата с внешним контекстом. Передается строкой.
+[`string`](../data-types.md) | Тип объекта для связи чата с внешним контекстом. Передается строкой. Обязателен, если не передан `DIALOG_ID`.
 
-Возможные значения:
+Основные значения:
 - `VIDEOCONF` — чат видеоконференции
 - `AI_ASSISTANT_PRIVATE` — приватный чат с AI-ассистентом
 - `LINES` — чат открытой линии со стороны оператора
@@ -40,20 +40,37 @@
 - `CALL` — чат, связанный со звонком
 ||
 || **ENTITY_ID***
-[`string`](../data-types.md) | Идентификатор объекта в рамках `ENTITY_TYPE`.
+[`string`](../data-types.md) | Идентификатор объекта в рамках `ENTITY_TYPE`. Обязателен, если не передан `DIALOG_ID`.
 
 Передается строкой. Формат зависит от выбранного `ENTITY_TYPE`.
 
-Поддерживаемые форматы для распространенных типов:
-- `CRM` — `<CRM_TYPE>`\|`<ID>`, например `LEAD`\|`13`, `DEAL`\|`1663`, `CONTACT`\|`25`, `COMPANY`\|`7`. Для смарт-процессов — `DYNAMIC_<entityTypeId>`\|`<itemId>`
-- `LINES` — `<connectorId>`\|`<lineId>`\|`<connectorChatId>`\|`<connectorUserId>`, например `telegrambot`\|`2`\|`209607941`\|`744`
-- `LIVECHAT` — `<connectorId>`\|`<lineId>`
+Поддерживаемые форматы для распространенных типов. Части значения разделяет вертикальная черта:
+- `CRM` — тип элемента CRM, например `DEAL`, и его идентификатор. Для смарт-процессов тип — `DYNAMIC_<entityTypeId>`
+- `LINES` — код коннектора, идентификатор открытой линии, идентификаторы чата и пользователя во внешнем мессенджере
+- `LIVECHAT` — идентификатор открытой линии и идентификатор посетителя
 - `TASKS`, `TASKS_TASK` — идентификатор задачи, например `8293`
 - `CALENDAR` — идентификатор события календаря
 - `SONET_GROUP` — идентификатор группы
+- `MAIL` — идентификатор письма в модуле «Почта». Битрикс24 создает по письму один чат
+- `CALL` — номер телефона из звонка или `UNIFY_CALL_CHAT`, если в настройках телефонии звонки собираются в один чат. У каждого сотрудника свой чат с этим номером. Метод вернет первый найденный
+- `VIDEOCONF`, `AI_ASSISTANT_PRIVATE`, `ANNOUNCEMENT` — метод не найдет такие чаты: Битрикс24 создает их без `ENTITY_ID`. Найдется только чат, которому `ENTITY_ID` задали при создании через [im.chat.add](./im-chat-add.md)
+
+Примеры значений для `CRM`, `LINES` и `LIVECHAT`:
+
+```text
+LEAD|13
+DEAL|1663
+CONTACT|25
+COMPANY|7
+DYNAMIC_<entityTypeId>|<itemId>
+telegrambot|2|209607941|744
+<lineId>|<userId>
+```
 
 Для остальных `ENTITY_TYPE` формат определяется модулем или интеграцией.
 ||
+|| **DIALOG_ID**
+[`string`](../data-types.md) | Идентификатор диалога: `chatXXX` для чата, `sgXXX` для чата группы или проекта или идентификатор пользователя для личного диалога. Если параметр передан, метод не учитывает `ENTITY_TYPE` и `ENTITY_ID` и возвращает данные чата, как метод [im.dialog.get](./im-dialog-get.md) ||
 |#
 
 ## Особенности поиска чатов групп и проектов
@@ -62,7 +79,7 @@
 
 Чтобы получить идентификатор штатного чата группы или проекта, передайте `ENTITY_TYPE` со значением `SONET_GROUP` и `ENTITY_ID` со значением идентификатора группы.
 
-Если для группы создан дубль системного чата через [im.chat.add](./im-chat-add.md), поиск становится неоднозначным: `im.chat.get` может вернуть штатный чат, а `im.dialog.get` с `DIALOG_ID=sg<идентификатор группы>` — другой чат.
+Если для группы создан дубль системного чата через [im.chat.add](./im-chat-add.md), этот метод может вернуть штатный чат, а [im.dialog.get](./im-dialog-get.md) с `DIALOG_ID=sg<идентификатор группы>` — другой чат.
 
 ## Примеры кода
 
@@ -103,7 +120,7 @@
     // Shape of the payload returned in result (match the "response handling" section of the page)
     type ImChatGetResult = {
       ID: number
-    }
+    } | null
 
     try {
       const response = await $b24.actions.v2.call.make<ImChatGetResult>({
@@ -120,7 +137,8 @@
         console.error(response.getErrorMessages().join('; '))
       } else {
         const result = response.getData()!.result
-        console.info('Chat ID:', result.ID)
+        // result is null when the chat is not found
+        console.info('Chat ID:', result ? result.ID : 'not found')
       }
     } catch (error) {
       // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
@@ -155,7 +173,8 @@
           }
 
           const result = response.getData().result
-          console.info('Chat ID:', result.ID)
+          // result is null when the chat is not found
+          console.info('Chat ID:', result ? result.ID : 'not found')
         } catch (error) {
           // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
           console.error(error)
@@ -269,6 +288,12 @@
     	return fmt.Errorf("im.chat.get: %w", err)
     }
 
+    // result is null when the chat is not found
+    if string(res.Result) == "null" {
+    	fmt.Println("chat not found")
+    	return nil
+    }
+
     var item struct {
     	ID b24.ID `json:"ID"`
     }
@@ -308,9 +333,9 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`object`](../data-types.md) | Возвращает объект с идентификатором чата `ID`.
+[`object`](../data-types.md) \| `null` | При поиске по `ENTITY_TYPE` и `ENTITY_ID` — объект с одним полем `ID` [`integer`](../data-types.md), идентификатором чата. Если передан `DIALOG_ID` — объект с данными чата, как у метода [im.dialog.get](./im-dialog-get.md): идентификатор чата в нем — в поле `id`.
 
-Метод вернет `null`:
+При поиске по `ENTITY_TYPE` и `ENTITY_ID` метод вернет `null`:
 - если чат не найден
 - не указаны обязательные параметры
 - параметры заполнены неверно
@@ -321,18 +346,24 @@ HTTP-статус: **200**
 
 ## Обработка ошибок
 
-HTTP-статус: **401**
+HTTP-статус: **400**, **403**
 
 ```json
 {
-    "error": "INVALID_CREDENTIALS",
-    "error_description": "Invalid request credentials"
+    "error": "DIALOG_ID_EMPTY",
+    "error_description": "Dialog ID can't be empty"
 }
 ```
 
-У метода нет собственных кодов ошибок — возможны только системные ошибки REST API.
-
 {% include notitle [обработка ошибок](../../_includes/error-info.md) %}
+
+### Возможные коды ошибок
+
+#|
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `DIALOG_ID_EMPTY` | Dialog ID can't be empty | В `DIALOG_ID` передано значение неверного формата. Только при поиске по `DIALOG_ID` ||
+|| `403` | `ACCESS_ERROR` | You do not have access to the specified dialog | Нет доступа к диалогу `DIALOG_ID` или такого диалога нет. Только при поиске по `DIALOG_ID` ||
+|#
 
 {% include [системные ошибки](../../_includes/system-errors.md) %}
 

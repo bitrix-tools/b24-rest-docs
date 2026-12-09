@@ -27,13 +27,13 @@
 
 Идентификатор чата можно получить с помощью метода [im.chat.get](../im-chat-get.md) ||
 || **DIALOG_ID**
-[`string`](../../data-types.md) | Идентификатор диалога в формате `chatXXX`, где `XXX` — идентификатор чата. Можно передать вместо `CHAT_ID`.
+[`string`](../../data-types.md) | Идентификатор диалога в формате `chatXXX`, где `XXX` — идентификатор чата. Можно передать вместо `CHAT_ID`. Если переданы оба параметра, метод возьмет `DIALOG_ID`.
 
 Метод работает только с групповыми чатами: для личного диалога он вернет ошибку `DIALOG_ID_EMPTY` ||
 || **AVATAR***
-[`string`](../../data-types.md) | Изображение в формате [Base64](../../files/how-to-upload-files.md).
+[`string`](../../data-types.md) \| [`array`](../../data-types.md) | Изображение, например PNG, JPEG, GIF или BMP, в формате [Base64](../../files/how-to-upload-files.md). Можно передать строкой или массивом из имени файла и строки Base64, например `["avatar.png", "iVBORw0KG..."]`.
 
-Максимальный размер изображения — 5000х5000 ||
+Максимальный размер изображения — 5000×5000 пикселей. Изображения SVG и HEIC метод не примет ||
 |#
 
 ## Примеры кода
@@ -259,8 +259,8 @@ HTTP-статус: **200**
         "finish": 1772459339.565761,
         "duration": 1.5657610893249512,
         "processing": 1,
-        "date_start": "2026-03-02T13:48:58+03:00",
-        "date_finish": "2026-03-02T13:48:59+03:00",
+        "date_start": "2026-03-02T16:48:58+03:00",
+        "date_finish": "2026-03-02T16:48:59+03:00",
         "operating_reset_at": 1772459938,
         "operating": 0.7875189781188965
     }
@@ -280,7 +280,7 @@ HTTP-статус: **200**
 
 ## Обработка ошибок
 
-HTTP-статус: **400**
+HTTP-статус: **400**, **403**
 
 ```json
 {
@@ -294,21 +294,22 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `CHAT_ID_EMPTY` | Chat ID can't be empty | Не передан `CHAT_ID` или значение содержит префикс `chat` ||
-|| `DIALOG_ID_EMPTY` | Dialog ID can't be empty | В `DIALOG_ID` передан личный диалог или неверный формат ||
-|| `ACCESS_DENIED` | Access denied | Недостаточно прав для изменения аватара ||
-|| `ACCESS_ERROR` | Action unavailable | Операция недоступна для этого чата ||
-|| `ACCESS_ERROR` | The avatar of this chat cannot be changed | Нельзя изменить аватар этого чата ||
-|| `AVATAR_ERROR` | Avatar incorrect type | Передан файл не с типом изображения ||
-|| `AVATAR_ERROR` | Avatar incorrect size (max 5000x5000) | Размер изображения превышает ограничение ||
-|| `WRONG_REQUEST` | Chat isn't exists | Указанный чат не существует ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `CHAT_ID_EMPTY` | Chat ID can't be empty | Не передан `CHAT_ID`, значение не больше нуля или содержит префикс `chat` ||
+|| `400` | `DIALOG_ID_EMPTY` | Dialog ID can't be empty | В `DIALOG_ID` передан личный диалог или неверный формат ||
+|| `400` | `ACCESS_DENIED` | Access denied | Пользователь не может менять оформление чата или у этого чата нельзя сменить аватар, например у чата CRM ||
+|| `403` | `ACCESS_ERROR` | The avatar of this chat cannot be changed | Нельзя изменить аватар этого чата ||
+|| `400` | `AVATAR_ERROR` | Avatar incorrect type | Не передан `AVATAR` или файл — не изображение ||
+|| `400` | `AVATAR_ERROR` | Avatar incorrect size (max 5000x5000) | Изображение больше 5000×5000 пикселей или в неподдерживаемом формате, например SVG или HEIC ||
 |#
+
+Если чата с таким `CHAT_ID` нет, Битрикс24 возвращает HTTP-статус **500** и ошибку `INTERNAL_SERVER_ERROR`. Проверить, есть ли чат, можно методом [im.dialog.get](../im-dialog-get.md).
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 
+- [{#T}](./index.md)
 - [{#T}](../im-chat-add.md)
 - [{#T}](../chat-users/im-chat-user-add.md)
 - [{#T}](./im-chat-update-title.md)

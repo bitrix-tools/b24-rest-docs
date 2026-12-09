@@ -37,17 +37,19 @@
 
 По умолчанию: `N` ||
 || **SKIP_EXTERNAL_EXCEPT_TYPES**
-[`string`](../../data-types.md) | Список типов системных пользователей, которых нужно оставить в выборке, через запятую.
+[`string`](../../data-types.md) | Список типов системных пользователей, которых нужно оставить в выборке, через запятую, например `bot, email`. Остальных системных пользователей метод исключит, даже если `SKIP_EXTERNAL` не передан или равен `N`.
 
-Например: `bot, email` ||
+Возможные значения: `bot`, `email`, `__controller`, `replica`, `imconnector`, `sale`, `saleanonymous`, `shop`, `call`, `document_editor`, `calendar_sharing`, `im_guest`, `rest_system`. Тип пользователя приходит в поле `external_auth_id` ||
 || **LIMIT**
-[`integer`](../../data-types.md) | Количество элементов на страницу. По умолчанию: `50`. Максимальное значение: `200` ||
+[`integer`](../../data-types.md) | Количество элементов на страницу. По умолчанию: `50`. Максимальное значение: `200`. Значение `0` или меньше метод заменит на `50` ||
 || **LAST_ID**
 [`integer`](../../data-types.md) | Идентификатор последнего пользователя из выборки `LIMIT`.
 
-Используется для последовательной загрузки списка ||
+Метод вернет участников с идентификатором больше `LAST_ID`, по возрастанию идентификатора. Для первой страницы передайте `0`. Если `LAST_ID` — `0` или больше, метод не учитывает `OFFSET` и не возвращает `total` и `next`. Последняя страница — та, где пришло меньше `LIMIT` участников ||
 || **OFFSET**
-[`integer`](../../data-types.md) | Смещение для постраничной выборки. По умолчанию: `0` ||
+[`integer`](../../data-types.md) | Смещение для постраничной выборки. По умолчанию: `0`.
+
+Работает, только если не передан `LAST_ID` ||
 |#
 
 ## Примеры кода
@@ -104,15 +106,17 @@
       bot: boolean
       connector: boolean
       external_auth_id: string
+      internal_account: boolean
+      intranet_user: boolean
       status: string
-      idle: ISODate | false
-      last_activity_date: ISODate
+      idle: boolean
+      last_activity_date: ISODate | false
       mobile_last_date: ISODate | false
       desktop_last_date: ISODate | false
       absent: ISODate | false
       departments: number[]
-      phones: { work_phone?: string; personal_mobile?: string; personal_phone?: string } | false
-      bot_data: object | null
+      phones: { work_phone?: string; personal_mobile?: string; personal_phone?: string; inner_phone?: string } | false
+      bot_data: Record<string, unknown> | null
       type: string
       website: string
       email: string
@@ -122,9 +126,10 @@
       const response = await $b24.actions.v2.call.make<DialogUser[]>({
         method: 'im.dialog.users.list',
         params: {
-          DIALOG_ID: 'chat13',
+          DIALOG_ID: 'chat2935',
           SKIP_EXTERNAL: 'Y',
           LIMIT: 20,
+          OFFSET: 0,
         },
         requestId: Text.getUuidRfc4122()
       })
@@ -156,9 +161,10 @@
           const response = await $b24.actions.v2.call.make({
             method: 'im.dialog.users.list',
             params: {
-              DIALOG_ID: 'chat13',
+              DIALOG_ID: 'chat2935',
               SKIP_EXTERNAL: 'Y',
               LIMIT: 20,
+              OFFSET: 0,
             },
             requestId: B24Js.Text.getUuidRfc4122()
           })
@@ -344,6 +350,8 @@ HTTP-статус: **200**
         "bot": false,
         "connector": false,
         "external_auth_id": "socservices",
+        "internal_account": true,
+        "intranet_user": true,
         "status": "online",
         "idle": false,
         "last_activity_date": "2026-03-02T17:45:59+03:00",
@@ -376,6 +384,8 @@ HTTP-статус: **200**
         "bot": false,
         "connector": false,
         "external_auth_id": "socservices",
+        "internal_account": true,
+        "intranet_user": true,
         "status": "online",
         "idle": false,
         "last_activity_date": "2026-03-02T17:44:31+03:00",
@@ -406,6 +416,8 @@ HTTP-статус: **200**
         "bot": false,
         "connector": false,
         "external_auth_id": "socservices",
+        "internal_account": true,
+        "intranet_user": true,
         "status": "online",
         "idle": false,
         "last_activity_date": "2026-03-02T17:45:02+03:00",
@@ -426,8 +438,8 @@ HTTP-статус: **200**
         "finish": 1772477165.266759,
         "duration": 0.26675891876220703,
         "processing": 0,
-        "date_start": "2026-03-02T17:46:05+03:00",
-        "date_finish": "2026-03-02T17:46:05+03:00",
+        "date_start": "2026-03-02T21:46:05+03:00",
+        "date_finish": "2026-03-02T21:46:05+03:00",
         "operating_reset_at": 1772477765,
         "operating": 0
     }
@@ -440,9 +452,9 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`array`](../../data-types.md) | Массив объектов с [данными участников диалога](#result) ||
+[`array`](../../data-types.md) | Массив объектов с [данными участников диалога](#user-object) ||
 || **total**
-[`integer`](../../data-types.md) | Общее количество участников, доступных текущему пользователю ||
+[`integer`](../../data-types.md) | Количество активных участников чата с учетом `SKIP_EXTERNAL` и `SKIP_EXTERNAL_EXCEPT_TYPES` ||
 || **next**
 [`integer`](../../data-types.md) | Смещение следующей страницы результатов.
 
@@ -451,7 +463,7 @@ HTTP-статус: **200**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
-#### Объект result {#result}
+#### Объект user {#user-object}
 
 #|
 || **Название**
@@ -467,54 +479,65 @@ HTTP-статус: **200**
 || **last_name**
 [`string`](../../data-types.md) | Фамилия пользователя ||
 || **work_position**
-[`string`](../../data-types.md) | Должность пользователя. Может быть `null` ||
+[`string`](../../data-types.md) | Должность пользователя или `null`, если должность не указана ||
 || **color**
-[`string`](../../data-types.md) | Цвет пользователя в формате HEX ||
+[`string`](../../data-types.md) | Цвет пользователя в формате hex ||
 || **avatar**
-[`string`](../../data-types.md) | Ссылка на аватар. Если пусто, аватар не задан ||
+[`string`](../../data-types.md) | Ссылка на аватар ||
 || **avatar_hr**
 [`string`](../../data-types.md) | Ссылка на аватар высокого разрешения ||
 || **gender**
-[`string`](../../data-types.md) | Пол пользователя ||
+[`string`](../../data-types.md) | Пол пользователя. Возможные значения:
+- `F` — женский
+- `M` — мужской или не указан ||
 || **birthday**
 [`string`](../../data-types.md) | День рождения в формате `DD-MM` или пустая строка ||
 || **extranet**
-[`boolean`](../../data-types.md) | Признак внешнего экстранет-пользователя ||
+[`boolean`](../../data-types.md) | Признак внешнего пользователя ||
 || **network**
-[`boolean`](../../data-types.md) | Признак пользователя Битрикс24.Network ||
+[`boolean`](../../data-types.md) | Признак пользователя Битрикс24 Network ||
 || **bot**
 [`boolean`](../../data-types.md) | Признак бота ||
 || **connector**
 [`boolean`](../../data-types.md) | Признак пользователя открытых линий ||
 || **external_auth_id**
 [`string`](../../data-types.md) | Код внешней авторизации ||
+|| **internal_account**
+[`boolean`](../../data-types.md) | Признак обычной учетной записи Битрикс24. `false` — у служебных пользователей: чат-ботов, пользователей открытых линий, гостей ||
+|| **intranet_user**
+[`boolean`](../../data-types.md) | Признак пользователя из структуры компании. `true`, если пользователь состоит в подразделении. Чат-бот, добавленный в подразделение, тоже получает `true` ||
 || **status**
-[`string`](../../data-types.md) | Статус пользователя ||
+[`string`](../../data-types.md) | Всегда `online`. Настоящий статус текущего пользователя возвращает метод [im.user.status.get](../users/im-user-status-get.md) ||
 || **idle**
-[`datetime`](../../data-types.md) | Дата, когда пользователь отошел от компьютера. Если не задано, `false` ||
+[`boolean`](../../data-types.md) | Всегда `false` ||
 || **last_activity_date**
-[`datetime`](../../data-types.md) | Дата последней активности пользователя ||
+[`datetime`](../../data-types.md) | Дата последней активности пользователя или `false`, если пользователь ни разу не входил в Битрикс24. У чат-ботов — `false` ||
 || **mobile_last_date**
-[`datetime`](../../data-types.md) | Дата последней активности в мобильном приложении. Если не задано, `false` ||
+[`datetime`](../../data-types.md) | Дата последней активности в мобильном приложении или `false` ||
 || **desktop_last_date**
-[`datetime`](../../data-types.md) | Дата последней активности в десктоп-приложении. Если не задано, `false` ||
+[`datetime`](../../data-types.md) | Дата последней активности в десктопном приложении или `false` ||
 || **absent**
-[`datetime`](../../data-types.md) | Дата отпуска пользователя. Если не задано, `false` ||
+[`datetime`](../../data-types.md) | Дата окончания отсутствия пользователя или `false` ||
 || **departments**
-[`array`](../../data-types.md) | Список идентификаторов отделов пользователя ||
+[`array`](../../data-types.md) | Массив идентификаторов подразделений ||
 || **phones**
-[`object`](../../data-types.md) | Контактные [телефоны пользователя](#result-phones). Может быть `false` ||
+[`object`](../../data-types.md) | Телефоны пользователя [(подробное описание)](#phones). В объект попадают только заполненные телефоны. Если не заполнен ни один — `false` ||
 || **bot_data**
-[`object`](../../data-types.md) | Данные бота. Для обычного пользователя может быть `null` ||
+[`object`](../../data-types.md) | Данные чат-бота: код, тип и настройки. У пользователя, который не является чат-ботом, — `null` ||
 || **type**
-[`string`](../../data-types.md) | Тип пользователя ||
+[`string`](../../data-types.md) | Тип пользователя. Возможные значения:
+- `user` — сотрудник или пользователь открытых линий
+- `bot` — чат-бот
+- `extranet` — экстранет-пользователь
+- `collaber` — участник коллабы
+- `guest` — гость ||
 || **website**
 [`string`](../../data-types.md) | Сайт пользователя ||
 || **email**
 [`string`](../../data-types.md) | Email пользователя ||
 |#
 
-#### Объект phones {#result-phones}
+#### Объект phones {#phones}
 
 #|
 || **Название**
@@ -524,7 +547,9 @@ HTTP-статус: **200**
 || **personal_mobile**
 [`string`](../../data-types.md) | Мобильный телефон ||
 || **personal_phone**
-[`string`](../../data-types.md) | Домашний телефон ||
+[`string`](../../data-types.md) | Личный телефон ||
+|| **inner_phone**
+[`string`](../../data-types.md) | Внутренний телефон ||
 |#
 
 ## Обработка ошибок
@@ -543,10 +568,10 @@ HTTP-статус: **400**, **403**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `DIALOG_ID_EMPTY` | Dialog ID can't be empty | Не передан или передан некорректный `DIALOG_ID` ||
-|| `ACCESS_ERROR` | You do not have access to the specified dialog | Нет доступа к указанному диалогу ||
-|| `ACCESS_ERROR` | You don't have access to this chat | Нет доступа к указанному чату ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `DIALOG_ID_EMPTY` | Dialog ID can't be empty | Не передан или передан некорректный `DIALOG_ID` ||
+|| `403` | `ACCESS_ERROR` | You do not have access to the specified dialog | Нет доступа к указанному диалогу или диалога с таким `DIALOG_ID` нет ||
+|| `400` | `ACCESS_ERROR` | You don't have access to this chat | Нет доступа к указанному чату ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

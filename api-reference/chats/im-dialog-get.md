@@ -11,7 +11,7 @@
 
 > Scope: [`im`](../scopes/permissions.md)
 >
-> Кто может выполнять метод: любой пользователь — участник чата
+> Кто может выполнять метод: участник чата или пользователь с доступом к нему, например к общему чату Битрикс24
 
 Метод `im.dialog.get` получает информацию о чате.
 
@@ -93,8 +93,8 @@
         leave_owner: boolean
         send: boolean
         user_list: boolean
-        path: string
-        path_title: string
+        path?: string
+        path_title?: string
       }
       last_message_id: number
       last_id: number
@@ -108,7 +108,7 @@
       mute_list: number[]
       date_create: ISODate
       message_type: string
-      public: string
+      public: string | { code: string; link: string }
       role: string
       entity_link: {
         type: string
@@ -135,7 +135,11 @@
       manager_list: number[]
       last_message_views: {
         message_id: number
-        first_viewers: number[]
+        first_viewers: {
+          user_id: number
+          user_name: string
+          date: ISODate | null
+        }[]
         count_of_viewers: number
       }
       dialog_id: string
@@ -321,7 +325,7 @@ HTTP-статус: **200**
 ```json
 {
     "result": {
-        "id": 1439,
+        "id": 1435,
         "parent_chat_id": 0,
         "parent_message_id": 0,
         "name": "Чат по сделке",
@@ -400,7 +404,7 @@ HTTP-статус: **200**
             "first_viewers": [],
             "count_of_viewers": 0
         },
-        "dialog_id": "chat1439"
+        "dialog_id": "chat1435"
     },
     "time": {
         "start": 1772030091,
@@ -450,7 +454,29 @@ HTTP-статус: **200**
 || **color**
 [`string`](../data-types.md) | Цвет чата в формате HEX ||
 || **type**
-[`string`](../data-types.md) | Тип чата ||
+[`string`](../data-types.md) | Тип чата. Основные значения:
+- `chat` — групповой чат
+- `open` — открытый чат
+- `private` — личный чат
+- `general` — общий чат Битрикс24
+- `channel` — канал
+- `openChannel` — открытый канал
+- `generalChannel` — общий канал Битрикс24
+- `comment` — комментарии к посту канала
+- `collab` — чат группы, проекта или коллабы
+- `lines` — чат открытой линии
+- `copilot` — чат с BitrixGPT
+- `tasksTask` — чат задачи в [новой карточке задач](../tasks/tasks-new.md)
+- `crm` — чат элемента CRM
+- `tasks` — чат задачи в старой карточке задач
+- `calendar` — чат события календаря
+- `mail` — чат письма
+- `call` — чат звонка
+- `videoconf` — чат видеоконференции
+- `announcement` — чат объявлений
+- `sonetGroup` — групповой чат с привязкой `SONET_GROUP`, например созданный методом [im.chat.add](./im-chat-add.md)
+
+Если у группового или открытого чата другой `entity_type`, в поле придет его значение в camelCase, например `thread` для `THREAD` ||
 || **counter**
 [`integer`](../data-types.md) | Счетчик непрочитанных сообщений ||
 || **user_counter**
@@ -484,11 +510,27 @@ HTTP-статус: **200**
 || **date_create**
 [`datetime`](../data-types.md) | Дата создания чата в формате ATOM ||
 || **message_type**
-[`string`](../data-types.md) | Тип сообщений чата ||
+[`string`](../data-types.md) | Код типа чата. Возможные значения:
+- `P` — личный чат
+- `C` — групповой чат
+- `O` — открытый чат
+- `L` — чат открытой линии
+- `N` — канал
+- `J` — открытый канал
+- `T` — комментарии
+- `A` — чат с BitrixGPT
+- `B` — коллаба
+- `E` — открытая коллаба
+- `S` — системный чат
+- `X` — чат внешнего модуля, например чат задачи в новой карточке ||
 || **public**
-[`string`](../data-types.md) | Признак публичности чата ||
+[`string`](../data-types.md) \| [`object`](../data-types.md) | Публичная ссылка на чат. Пустая строка, если ссылки нет. У видеоконференции — объект с кодом `code` и ссылкой `link` ||
 || **role**
-[`string`](../data-types.md) | Роль текущего пользователя в чате ||
+[`string`](../data-types.md) | Роль текущего пользователя в чате:
+- `owner` — владелец
+- `manager` — администратор
+- `member` — участник
+- `guest` — может просматривать чат, но не состоит в нем, например в общем чате Битрикс24 ||
 || **entity_link**
 [`object`](../data-types.md) | Ссылка на связанный объект [(подробное описание)](#entity-link) ||
 || **text_field_enabled**
@@ -533,9 +575,9 @@ HTTP-статус: **200**
 || **user_list**
 [`boolean`](../data-types.md) | Доступность просмотра списка участников ||
 || **path**
-[`string`](../data-types.md) | Ссылка на чат ||
+[`string`](../data-types.md) | Ссылка на чат. Приходит не у всех чатов, например есть у чата CRM ||
 || **path_title**
-[`string`](../data-types.md) | Текст ссылки на чат ||
+[`string`](../data-types.md) | Текст ссылки на чат. Приходит вместе с `path` ||
 |#
 
 #### Объект entity_link {#entity-link}
@@ -621,7 +663,7 @@ HTTP-статус: **400**
 
 #|
 || **Статус** | **Код** | **Описание** | **Значение** ||
-|| `400` | `DIALOG_ID_EMPTY` | Dialog ID can't be empty | Не передан обязательный параметр `DIALOG_ID` ||
+|| `400` | `DIALOG_ID_EMPTY` | Dialog ID can't be empty | Не передан `DIALOG_ID` или значение неверного формата ||
 || `403` | `ACCESS_ERROR` | You do not have access to the specified dialog | Недостаточно прав на просмотр диалога ||
 |#
 

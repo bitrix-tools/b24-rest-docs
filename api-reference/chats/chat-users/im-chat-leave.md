@@ -23,10 +23,20 @@
 || **Название**
 `тип` | **Описание** ||
 || **CHAT_ID***
-[`integer`](../../data-types.md) | Идентификатор чата.
+[`integer`](../../data-types.md) | Идентификатор чата. Передайте число без префикса `chat`. Обязателен, если не передан `DIALOG_ID`.
 
 Идентификатор чата можно получить с помощью метода [im.chat.get](../im-chat-get.md) ||
+|| **DIALOG_ID**
+[`string`](../../data-types.md) | Идентификатор диалога в формате `chatXXX`, где `XXX` — идентификатор чата. Можно передать вместо `CHAT_ID`. Если переданы оба параметра, метод возьмет `DIALOG_ID`.
+
+Метод работает только с групповыми чатами: для личного диалога он вернет ошибку `DIALOG_ID_EMPTY` ||
 |#
+
+{% note warning "" %}
+
+Из общего чата Битрикс24 и из чатов групп и проектов выйти нельзя. Владелец чата CRM не выйдет, пока не передаст роль другому участнику методом [im.chat.setOwner](../chat-update/im-chat-set-owner.md). Подробнее — в разделе [Кто может управлять участниками](./index.md#permissions)
+
+{% endnote %}
 
 ## Примеры кода
 
@@ -244,8 +254,8 @@ HTTP-статус: **200**
         "finish": 1772482559.780171,
         "duration": 0.7801709175109863,
         "processing": 0,
-        "date_start": "2026-03-02T13:15:59+03:00",
-        "date_finish": "2026-03-02T13:15:59+03:00",
+        "date_start": "2026-03-02T23:15:59+03:00",
+        "date_finish": "2026-03-02T23:15:59+03:00",
         "operating_reset_at": 1772483159,
         "operating": 0.10254502296447754
     }
@@ -279,11 +289,13 @@ HTTP-статус: **400**, **403**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `CHAT_ID_EMPTY` | Chat ID can't be empty | Не передан `CHAT_ID` ||
-|| `ACCESS_ERROR` | Action unavailable | Операция недоступна для этого чата ||
-|| `ACCESS_ERROR` | It is forbidden to delete users of this chat | Нельзя выйти из этого чата этим методом ||
-|| `ACCESS_DENIED_KICK` | Access denied to kick user from chat | Пользователь не является участником чата или не может выйти из этого чата ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `CHAT_ID_EMPTY` | Chat ID can't be empty | Не передан `CHAT_ID`, значение не больше нуля или содержит префикс `chat` ||
+|| `400` | `DIALOG_ID_EMPTY` | Dialog ID can't be empty | В `DIALOG_ID` передан личный диалог или неверный формат ||
+|| `403` | `ACCESS_ERROR` | Action unavailable | Чат — общий чат Битрикс24, из него нельзя выйти ||
+|| `403` | `ACCESS_ERROR` | It is forbidden to delete users of this chat | Из этого чата нельзя выйти, например из чата группы или проекта ||
+|| `403` | `LEAVE_OWNER_FORBIDDEN` | Cannot dismiss chat owner. | Владелец не может выйти из этого чата, например из чата CRM. Текст ошибки возвращается на языке Битрикс24 ||
+|| `400` | `ACCESS_DENIED_KICK` | Insufficient permission to kick chat members. | Пользователь не состоит в чате или чата с таким `CHAT_ID` нет. Текст ошибки возвращается на языке Битрикс24 ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
