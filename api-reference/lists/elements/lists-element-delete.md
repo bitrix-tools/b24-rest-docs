@@ -28,15 +28,15 @@
 Стандартные типы:
 - `lists` — универсальные списки
 - `bitrix_processes` — процессы
-- `lists_socnet` — списки групп
+- `lists_socnet` — списки рабочих групп и проектов, нужен параметр `SOCNET_GROUP_ID`
 
 В коробочной версии можно также указать идентификатор произвольного существующего типа инфоблоков. `IBLOCK_ID` или `IBLOCK_CODE` должен указывать на инфоблок этого типа. Доступ к операции определяется стандартными правами пользователя на инфоблок, раздел или элемент ||
 || **IBLOCK_ID***
 [`integer`](../../data-types.md) | Идентификатор инфоблока.
 
 Идентификатор можно получить с помощью метода [lists.get](../lists/lists-get.md) ||
-|| **IBLOCK_CODE*** 
-[`string`](../../data-types.md) | Cимвольный код инфоблока.
+|| **IBLOCK_CODE***
+[`string`](../../data-types.md) | Символьный код инфоблока.
 
 Код можно получить с помощью метода [lists.get](../lists/lists-get.md)
 
@@ -52,6 +52,8 @@
 || **ELEMENT_CODE***
 [`string`](../../data-types.md) | Символьный код элемента.
 
+Если переданы `ELEMENT_ID` и `ELEMENT_CODE`, элемент должен совпасть по обоим значениям, иначе метод вернет ошибку `ERROR_ELEMENT_NOT_FOUND`.
+
 Код можно получить с помощью метода [lists.element.get](./lists-element-get.md)
 
 {% note info "" %}
@@ -59,11 +61,15 @@
 Необходимо указать хотя бы один из параметров: `ELEMENT_ID` или `ELEMENT_CODE`
 
 {% endnote %} ||
+|| **SOCNET_GROUP_ID**
+[`integer`](../../data-types.md) | Идентификатор рабочей группы или проекта. Обязателен для типа `lists_socnet`, в группе должен быть включен инструмент «Списки». Для типов `lists` и `bitrix_processes` не передавайте параметр, иначе метод вернет ошибку доступа.
+
+Идентификатор можно получить с помощью методов [socialnetwork.api.workgroup.list](../../sonet-group/socialnetwork-api-workgroup-list.md), [sonet_group.get](../../sonet-group/sonet-group-get.md) и [sonet_group.user.groups](../../sonet-group/sonet-group-user-groups.md) ||
 |#
 
-{% note info "" %}
+{% note warning "" %}
 
-При удалении элемента файлы из полей типа «Файл (Диск)» удаляются с диска, только если они больше нигде не используются
+Элемент удаляется без возможности восстановления. Привязки к файлам в свойствах типа Файл (Диск) удаляются вместе с элементом, а сами файлы остаются на Диске.
 
 {% endnote %}
 
@@ -191,6 +197,7 @@
     except Exception as error:
         print(f"Непредвиденная ошибка: {error}")
     ```
+
 - PHP
 
     ```php
@@ -211,7 +218,6 @@
             ->getResult();
 
         echo 'Success: ' . print_r($result, true);
-        processData($result);
 
     } catch (Throwable $e) {
         error_log($e->getMessage());
@@ -317,8 +323,8 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error":"ERROR_REQUIRED_PARAMETERS_MISSING",
-    "error_description":"Required parameter is missing"
+    "error": "ERROR_ELEMENT_NOT_FOUND",
+    "error_description": "Element not found"
 }
 ```
 
@@ -327,19 +333,29 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter `X` is missing | Обязательный параметр не передан ||
-|| `ERROR_IBLOCK_NOT_FOUND` | Iblock not found | Инфоблок не найден ||
-|| `ERROR_ELEMENT_NOT_FOUND` | Element not found |  Элемент с таким `ID`/`CODE` не найден ||
-|| `ERROR_DELETE_ELEMENT` | — | Ошибка при удалении элемента ||
-|| `ACCESS_DENIED` | Access denied | Недостаточно прав для обновления элемента ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter "IBLOCK_TYPE_ID" is missing | Не передан параметр `IBLOCK_TYPE_ID` ||
+|| `400` | `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter "IBLOCK_CODE" is missing | Не передан ни `IBLOCK_ID`, ни `IBLOCK_CODE` ||
+|| `400` | `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter "ELEMENT_ID" is missing | Не передан ни `ELEMENT_ID`, ни `ELEMENT_CODE` ||
+|| `400` | `ERROR_IBLOCK_NOT_FOUND` | Iblock not found | Список с указанным `IBLOCK_ID` или `IBLOCK_CODE` не найден ||
+|| `400` | `0` | Неверный тип информационного блока. | Тип из `IBLOCK_TYPE_ID` не существует или не совпадает с типом списка либо `SOCNET_GROUP_ID` передан для списка не типа `lists_socnet` ||
+|| `400` | `ACCESS_DENIED` | Нет прав для просмотра и редактирования списка. | У пользователя нет права изменять элементы списка ||
+|| `400` | `ACCESS_DENIED` | Функционал списков для этой группы отключен. | В группе из `SOCNET_GROUP_ID` выключен инструмент «Списки» ||
+|| `400` | `ACCESS_DENIED` | Access denied | Возможные причины:
+- у пользователя нет права удалять этот элемент
+- у пользователя нет права на просмотр списков группы из `SOCNET_GROUP_ID` или группы, к которой относится список ||
+|| `403` | `ACCESS_DENIED` | Access denied! Available only on extended plans | Универсальные списки или процессы недоступны на тарифе Битрикс24 ||
+|| `400` | `ERROR_ELEMENT_PARAM_VALUE` | Value of the "ELEMENT_CODE" is not correct | В `ELEMENT_CODE` передан массив или объект вместо строки ||
+|| `400` | `ERROR_ELEMENT_NOT_FOUND` | Element not found | Элемент с указанным `ELEMENT_ID` или `ELEMENT_CODE` не найден или уже удален ||
+|| `400` | `ERROR_UPDATE_ELEMENT` | Unknown error | Элемент не удален, причина не передана. Если удаление отменил обработчик события, в описании ошибки приходит его текст ||
+|| `400` | `0` | Internal error deleting list element. Try deleting again. | Внутренняя ошибка при удалении элемента. Повторите запрос ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 
-## Продолжите изучение 
+## Продолжите изучение
 
 - [{#T}](./lists-element-add.md)
-- [{#T}](./lists-element-get.md)
 - [{#T}](./lists-element-update.md)
+- [{#T}](./lists-element-get.md)
 - [{#T}](./lists-element-get-file-url.md)

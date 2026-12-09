@@ -42,9 +42,14 @@
 - `filterable` — признак доступности в фильтре
 - `sortable` — признак доступности в сортировке
 - `editable` — признак редактируемости
+- `editableGroups` — группы редактируемости
 - `multiple` — признак множественного значения
-- `elementType` — тип элемента для составных полей ||
+- `elementType` — тип элемента для составных полей
+
+Если параметр не передан, метод возвращает все поля описания ||
 |#
+
+Метод описывает поля, которые возвращают [mail.mailbox.list](./mail-mailbox-list.md) и [mail.mailbox.get](./mail-mailbox-get.md): `id`, `name`, `email` и `senderName`. Все поля доступны только для чтения (`editable` равно `false`), фильтровать и сортировать по ним нельзя (`filterable` и `sortable` равны `false`). Поля ответа [mail.mailbox.senders](./mail-mailbox-senders.md) метод не описывает.
 
 ## Примеры кода
 
@@ -52,7 +57,7 @@
 
 {% note info "" %}
 
-Вызов нового api отличается добавлением параметра `/api/` в запросе:
+Вызов нового API отличается добавлением параметра `/api/` в запросе:
 
 `https://{адрес_установки}/rest/api/{id_пользователя}/{токен_вебхука}/mail.mailbox.field.list`
 
@@ -179,6 +184,9 @@
     ```python
     from b24pysdk.errors import BitrixAPIError, BitrixSDKException
 
+    # client = Client(bitrix_token, prefer_version=3)
+    # методы mail доступны только у клиента REST 3.0
+
     select = [
         "name",
         "type",
@@ -205,9 +213,10 @@
     except Exception as error:
         print(f"Непредвиденная ошибка: {error}")
     ```
+
 - PHP
 
-    SDK пока не поддерживают в вызовах адрес /rest/api/. Используйте прямые HTTP-запросы, например, через curl, fetch.
+    SDK пока не поддерживает вызовы по адресу `/rest/api/`. Используйте прямой HTTP-запрос, например через cURL или fetch.
 
     ```php
     try {
@@ -240,7 +249,7 @@
 
 - BX24.js
 
-    SDK пока не поддерживают в вызовах адрес /rest/api/. Используйте прямые HTTP-запросы, например, через curl, fetch.
+    SDK пока не поддерживает вызовы по адресу `/rest/api/`. Используйте прямой HTTP-запрос, например через cURL или fetch.
 
     ```js
     BX24.callMethod(
@@ -254,16 +263,18 @@
                 'sortable'
             ]
         },
-        function(result) {
-            console.info(result.data());
-            console.log(result);
+        result => {
+            if (result.error())
+                console.error(result.error());
+            else
+                console.dir(result.data());
         }
     );
     ```
 
 - PHP CRest
 
-    SDK пока не поддерживают в вызовах адрес /rest/api/. Используйте прямые HTTP-запросы, например, через curl, fetch.
+    SDK пока не поддерживает вызовы по адресу `/rest/api/`. Используйте прямой HTTP-запрос, например через cURL или fetch.
 
     ```php
     require_once('crest.php');
@@ -359,13 +370,13 @@ HTTP-статус: **200**
         ]
     },
     "time": {
-        "start": 1779819427,
-        "finish": 1779819427.356922,
-        "duration": 0.356921911239624,
+        "start": 1796745330,
+        "finish": 1796745330.214519,
+        "duration": 0.21451902389526367,
         "processing": 0,
-        "date_start": "2026-05-26T11:17:07+03:00",
-        "date_finish": "2026-05-26T11:17:07+03:00",
-        "operating_reset_at": 1779820027,
+        "date_start": "2026-12-08T18:55:30+03:00",
+        "date_finish": "2026-12-08T18:55:30+03:00",
+        "operating_reset_at": 1796745930,
         "operating": 0
     }
 }
@@ -379,7 +390,31 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../data-types.md) | Объект с данными ответа ||
 || **items**
-[`array`](../../data-types.md) | Массив объектов с описанием полей. Структура ответа зависит от `select` ||
+[`array`](../../data-types.md) | Массив описаний полей. Состав ключей каждого элемента зависит от `select` ||
+|| **name**
+[`string`](../../data-types.md) | Имя поля ||
+|| **type**
+[`string`](../../data-types.md) | Тип данных: `int` у поля `id`, `string` у остальных полей ||
+|| **title**
+[`string`](../../data-types.md) | Заголовок поля. Совпадает с именем поля ||
+|| **description**
+[`string`](../../data-types.md) | Описание поля. У полей почтового ящика приходит `null` ||
+|| **validationRules**
+[`array`](../../data-types.md) | Правила валидации. У полей почтового ящика пустой массив `[]` ||
+|| **requiredGroups**
+[`array`](../../data-types.md) | Группы обязательности. У полей почтового ящика приходит `null` ||
+|| **filterable**
+[`boolean`](../../data-types.md) | Можно ли использовать поле в фильтре. У полей почтового ящика `false` ||
+|| **sortable**
+[`boolean`](../../data-types.md) | Можно ли сортировать по полю. У полей почтового ящика `false` ||
+|| **editable**
+[`boolean`](../../data-types.md) | Можно ли изменять поле. У полей почтового ящика `false` ||
+|| **editableGroups**
+[`array`](../../data-types.md) | Группы редактируемости. У полей почтового ящика приходит `null` ||
+|| **multiple**
+[`boolean`](../../data-types.md) | Множественное ли поле. У полей почтового ящика `false` ||
+|| **elementType**
+[`string`](../../data-types.md) | Тип элемента для составных полей. У полей почтового ящика приходит `null` ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -392,7 +427,7 @@ HTTP-статус: **400**
 {
     "error": {
         "code": "BITRIX_REST_V3_EXCEPTION_UNKNOWNDTOPROPERTYEXCEPTION",
-        "message": "Неизвестное поле `unknownField` для сущности `DtoFieldDto`"
+        "message": "Неизвестное поле `foo` для сущности `DtoFieldDto`"
     }
 }
 ```
@@ -401,29 +436,29 @@ HTTP-статус: **400**
 
 ### Возможные коды ошибок
 
-#### Ошибки доступа
-
-Код ошибки: `BITRIX_REST_V3_EXCEPTION_ACCESSDENIEDEXCEPTION`
-
-#|
-|| **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `-` | Доступ запрещен | Проверьте права пользователя и scope `mail` ||
-|#
-
-#### Ошибки в параметре `select`
+#### Ошибки в параметре select
 
 Код ошибки: `BITRIX_REST_V3_EXCEPTION_UNKNOWNDTOPROPERTYEXCEPTION`
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `select` | Неизвестное поле `#FIELD#` для сущности `DtoFieldDto` | Передайте только поля из списка: `name`, `type`, `title`, `description`, `validationRules`, `requiredGroups`, `filterable`, `sortable`, `editable`, `multiple`, `elementType` ||
+|| `select` | Неизвестное поле `foo` для сущности `DtoFieldDto` | Передайте только поля из списка параметра `select` ||
 |#
 
 Код ошибки: `BITRIX_REST_V3_EXCEPTION_INVALIDSELECTEXCEPTION`
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `select` | Не удается распознать выражение select `#SELECT#` | Передайте `select` как массив строк, например `["name","type"]` ||
+|| `select` | Не удается распознать выражение select `["name"]` | Элемент `select` — массив или объект, например `{"select":[["name"]]}` или `{"select":[{"a":"name"}]}`. Передайте плоский массив строк: `["name","type"]` ||
+|#
+
+#### Ошибки доступа
+
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_ACCESSDENIEDEXCEPTION`
+
+#|
+|| **Поле** | **Описание ошибки** | **Как исправить** ||
+|| `-` | Доступ запрещен | Проверьте, что у приложения или вебхука есть scope `mail` ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
@@ -431,4 +466,6 @@ HTTP-статус: **400**
 ## Продолжите изучение
 
 - [{#T}](./mail-mailbox-field-get.md)
+- [{#T}](./mail-mailbox-get.md)
+- [{#T}](./mail-mailbox-list.md)
 - [{#T}](./index.md)

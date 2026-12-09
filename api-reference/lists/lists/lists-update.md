@@ -11,9 +11,9 @@
 
 > Scope: [`lists`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: пользователь с правом «Полный доступ» для нужного списка
+> Кто может выполнять метод: администратор Битрикс24, пользователь с правом управлять списками этого типа или с правом «Полный доступ» к списку
 
-Метод `lists.update` обновляет универсальный список.
+Метод `lists.update` изменяет настройки и подписи универсального списка и добавляет права доступа к нему.
 
 ## Параметры метода
 
@@ -23,54 +23,51 @@
 || **Название**
 `тип` | **Описание** ||
 || **IBLOCK_TYPE_ID***
-[`string`](../../data-types.md) | Идентификатор типа инфоблока.
+[`string`](../../data-types.md) | Идентификатор типа инфоблока, к которому относится список.
 
 Стандартные типы:
 - `lists` — универсальные списки
 - `bitrix_processes` — процессы
-- `lists_socnet` — списки групп
+- `lists_socnet` — списки рабочих групп и проектов
 
-В коробочной версии можно также указать идентификатор произвольного существующего типа инфоблоков. `IBLOCK_ID` или `IBLOCK_CODE` должен указывать на инфоблок этого типа. Доступ к операции определяется стандартными правами пользователя на инфоблок, раздел или элемент
+Тип должен совпадать с типом списка. В коробочной версии можно указать произвольный существующий тип инфоблоков, тогда доступ определяется правами пользователя на инфоблок.
 
-Идентификатор можно получить с помощью метода [lists.get.iblock.type.id](./lists-get-iblock-type-id.md) ||
-|| **IBLOCK_ID***
-[`integer`](../../data-types.md) | Идентификатор инфоблока.
+Тип списка можно получить методом [lists.get.iblock.type.id](./lists-get-iblock-type-id.md) ||
+|| **IBLOCK_ID**
+[`integer`](../../data-types.md) | Идентификатор списка. Обязателен, если не передан `IBLOCK_CODE`.
 
-Идентификатор можно получить с помощью метода [lists.get](../lists/lists-get.md) ||
-|| **IBLOCK_CODE*** 
-[`string`](../../data-types.md) | Cимвольный код инфоблока.
+Идентификатор можно получить из результата метода [lists.add](./lists-add.md) или методом [lists.get](./lists-get.md) ||
+|| **IBLOCK_CODE**
+[`string`](../../data-types.md) | Символьный код списка. Обязателен, если не передан `IBLOCK_ID`. Изменить код методом нельзя.
 
-Код можно получить с помощью метода [lists.get](../lists/lists-get.md)
+Код можно получить методом [lists.get](./lists-get.md).
 
-{% note info "" %}
-
-Необходимо указать хотя бы один из параметров: `IBLOCK_ID` или `IBLOCK_CODE`
-
-{% endnote %} ||
+Если переданы оба параметра, они должны относиться к одному списку ||
 || **SOCNET_GROUP_ID**
-[`integer`](../../data-types.md) | Идентификатор группы. Для изменения настроек списка указывать не нужно. Используйте параметр, если хотите перенести список в другую группу.
+[`integer`](../../data-types.md) | Идентификатор рабочей группы или проекта, к которой относится список типа `lists_socnet`. Перенести список в другую группу нельзя: если передать другую группу, метод вернет ошибку доступа.
+
+Для типов `lists` и `bitrix_processes` не передавайте параметр.
 
 Идентификатор можно получить с помощью методов [socialnetwork.api.workgroup.list](../../sonet-group/socialnetwork-api-workgroup-list.md), [sonet_group.get](../../sonet-group/sonet-group-get.md) и [sonet_group.user.groups](../../sonet-group/sonet-group-user-groups.md) ||
-|| **FIELDS***
-[`array`](../../data-types.md) | Массив полей списка.
-
-[Подробное описание](#parametr-fields) ||
+|| **FIELDS**
+[`object`](../../data-types.md) | Объект с полями списка, которые нужно изменить. Непереданные поля сохраняют текущие значения [(подробное описание)](#parametr-fields) ||
 || **MESSAGES**
-[`array`](../../data-types.md) | Массив подписей к элементам и разделам списка. Поддерживаемые значения:
+[`object`](../../data-types.md) | Объект с подписями к элементам и разделам списка в формате `{"ключ": "подпись"}`. Непереданные подписи не меняются. Поддерживаемые ключи:
 
-- `ELEMENTS_NAME` — название элементов
-- `ELEMENT_NAME` — название элемента
-- `ELEMENT_ADD` — добавить элемент
-- `ELEMENT_EDIT` — изменить элемент
-- `ELEMENT_DELETE` — удалить элемент
-- `SECTIONS_NAME` — название разделов
-- `SECTION_NAME` — название раздела
-- `SECTION_ADD` — добавить раздел
-- `SECTION_EDIT` — изменить раздел
-- `SECTION_DELETE` — удалить раздел
-||
+- `ELEMENTS_NAME` — название элементов во множественном числе, например «Договоры»
+- `ELEMENT_NAME` — название одного элемента, например «Договор»
+- `ELEMENT_ADD` — подпись кнопки добавления элемента
+- `ELEMENT_EDIT` — подпись действия изменения элемента
+- `ELEMENT_DELETE` — подпись действия удаления элемента
+- `SECTIONS_NAME` — название разделов во множественном числе
+- `SECTION_NAME` — название одного раздела. Сейчас метод не сохраняет этот ключ
+- `SECTION_ADD` — подпись кнопки добавления раздела
+- `SECTION_EDIT` — подпись действия изменения раздела
+- `SECTION_DELETE` — подпись действия удаления раздела
+
+Другие ключи метод пропускает без ошибки ||
 || **RIGHTS**
-[`array`](../../data-types.md) | Настройка прав доступа к списку. Массив в формате ключ-значение, где ключ — это буквенный код пользователя или отдела с идентификатором, а значение — буквенный код права. 
+[`object`](../../data-types.md) | Права доступа к списку в формате `{"код доступа": "буква права"}`.
 
 ```js
 RIGHTS: {
@@ -79,15 +76,15 @@ RIGHTS: {
 }
 ```
 
-Категории пользователей:
-- `U` — пользователь
-- `*` — все пользователи
-- `D` — все сотрудники отдела
-- `DR` — все сотрудники отдела с подотделами
+Коды доступа:
+- `U{ID}` — пользователь
+- `G2` — все пользователи
+- `D{ID}` — сотрудники отдела
+- `DR{ID}` — сотрудники отдела и подотделов
 
 Получить идентификатор пользователя можно с помощью метода [user.get](../../user/user-get.md), идентификатор отдела — методом [department.get](../../departments/department-get.md).
 
-Виды прав:
+Буквы прав:
 - `D` — нет доступа
 - `R` — чтение
 - `E` — добавление
@@ -97,35 +94,37 @@ RIGHTS: {
 - `W` — изменение
 - `X` — полный доступ
 
-{% note info "" %}
+Метод добавляет переданные права к текущим. Изменить или удалить уже назначенные права нельзя. Нестроковые значения, например `{"U1": ["X"]}`, метод пропускает без ошибки.
 
-Назначить права доступа можно только пользователям или отделам, у которых их еще нет. Нельзя изменить уже существующие права
-
-{% endnote %}
-||
+Если параметр не передан, метод добавляет право `X` пользователю, который вызвал метод ||
 |#
 
 ### Параметр FIELDS {#parametr-fields}
 
-{% include [Сноска об обязательных параметрах](../../../_includes/required.md) %}
-
 #|
 || **Название**
 `тип` | **Описание** ||
-|| **NAME***
-[`string`](../../data-types.md) | Название списка ||
+|| **NAME**
+[`string`](../../data-types.md) | Название списка. Пустая строка не допускается ||
 || **DESCRIPTION**
 [`string`](../../data-types.md) | Описание списка ||
 || **SORT**
-[`integer`](../../data-types.md) | Сортировка ||
+[`integer`](../../data-types.md) | Индекс сортировки списка ||
+|| **ACTIVE**
+[`string`](../../data-types.md) | Активность списка. Возможные значения:
+- `Y` — активен
+- `N` — неактивен, метод [lists.get](./lists-get.md) перестает возвращать список ||
 || **PICTURE**
-[`array`](../../data-types.md) | Картинка. Объект в формате `{fileData: [value1, value2]}`, где `value1` — название файла картинки с расширением, `value2` — картинка в формате [base64](../../files/how-to-upload-files.md#kak-kodirovat-fajl-v-base64) ||
+[`array`](../../data-types.md) | Картинка списка в формате `["имя файла с расширением", "содержимое в Base64"]`, например `["logo.png", "iVBORw0KGgo..."]`. Подробнее о формате — в статье [Как загрузить файлы](../../files/how-to-upload-files.md#array).
+
+Объект вида `{"fileData": [...]}` метод не принимает: картинка не меняется, ошибки нет ||
 || **BIZPROC**
-[`string`](../../data-types.md) | Включение поддержки бизнес-процессов. Возможные значения:
+[`string`](../../data-types.md) | Включение бизнес-процессов для элементов списка. Возможные значения:
 - `Y` — да
-- `N` — нет 
-||
+- `N` — нет ||
 |#
+
+Другие поля в `FIELDS` метод пропускает без ошибки. Названия параметров и ключей метод принимает в любом регистре.
 
 ## Примеры кода
 
@@ -139,7 +138,7 @@ RIGHTS: {
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"IBLOCK_TYPE_ID":"lists","IBLOCK_ID":109,"FIELDS":{"NAME":"Обновленный список задач","DESCRIPTION":"Обновленное описание: список для управления ежедневными задачами","SORT":600,"BIZPROC":"N"},"MESSAGES":{"ELEMENTS_NAME":"Пункты","ELEMENT_NAME":"Пункт","ELEMENT_ADD":"Создать пункт","ELEMENT_EDIT":"Редактировать пункт","ELEMENT_DELETE":"Удалить пункт","SECTIONS_NAME":"Категории","SECTION_NAME":"Категория","SECTION_ADD":"Добавить категорию","SECTION_EDIT":"Редактировать категорию","SECTION_DELETE":"Удалить категорию"},"RIGHTS":{"D15":"W"}}' \
+    -d '{"IBLOCK_TYPE_ID":"lists","IBLOCK_ID":253,"FIELDS":{"NAME":"Договоры с контрагентами","DESCRIPTION":"Реестр договоров с поставщиками и покупателями","SORT":600,"BIZPROC":"N"},"MESSAGES":{"ELEMENTS_NAME":"Договоры","ELEMENT_NAME":"Договор","ELEMENT_ADD":"Создать договор","ELEMENT_EDIT":"Редактировать договор","ELEMENT_DELETE":"Удалить договор","SECTIONS_NAME":"Категории","SECTION_ADD":"Добавить категорию","SECTION_EDIT":"Редактировать категорию","SECTION_DELETE":"Удалить категорию"},"RIGHTS":{"D15":"W"}}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/lists.update
     ```
 
@@ -149,7 +148,7 @@ RIGHTS: {
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"IBLOCK_TYPE_ID":"lists","IBLOCK_ID":109,"FIELDS":{"NAME":"Обновленный список задач","DESCRIPTION":"Обновленное описание: список для управления ежедневными задачами","SORT":600,"BIZPROC":"N"},"MESSAGES":{"ELEMENTS_NAME":"Пункты","ELEMENT_NAME":"Пункт","ELEMENT_ADD":"Создать пункт","ELEMENT_EDIT":"Редактировать пункт","ELEMENT_DELETE":"Удалить пункт","SECTIONS_NAME":"Категории","SECTION_NAME":"Категория","SECTION_ADD":"Добавить категорию","SECTION_EDIT":"Редактировать категорию","SECTION_DELETE":"Удалить категорию"},"RIGHTS":{"D15":"W"},"auth":"**put_access_token_here**"}' \
+    -d '{"IBLOCK_TYPE_ID":"lists","IBLOCK_ID":253,"FIELDS":{"NAME":"Договоры с контрагентами","DESCRIPTION":"Реестр договоров с поставщиками и покупателями","SORT":600,"BIZPROC":"N"},"MESSAGES":{"ELEMENTS_NAME":"Договоры","ELEMENT_NAME":"Договор","ELEMENT_ADD":"Создать договор","ELEMENT_EDIT":"Редактировать договор","ELEMENT_DELETE":"Удалить договор","SECTIONS_NAME":"Категории","SECTION_ADD":"Добавить категорию","SECTION_EDIT":"Редактировать категорию","SECTION_DELETE":"Удалить категорию"},"RIGHTS":{"D15":"W"},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/lists.update
     ```
 
@@ -168,24 +167,23 @@ RIGHTS: {
         method: 'lists.update',
         params: {
           IBLOCK_TYPE_ID: 'lists',
-          IBLOCK_ID: 109,
+          IBLOCK_ID: 253,
           FIELDS: {
-            NAME: 'Updated task list',
-            DESCRIPTION: 'Updated description: list for managing daily tasks',
+            NAME: 'Договоры с контрагентами',
+            DESCRIPTION: 'Реестр договоров с поставщиками и покупателями',
             SORT: 600,
             BIZPROC: 'N',
           },
           MESSAGES: {
-            ELEMENTS_NAME: 'Items',
-            ELEMENT_NAME: 'Item',
-            ELEMENT_ADD: 'Create item',
-            ELEMENT_EDIT: 'Edit item',
-            ELEMENT_DELETE: 'Delete item',
-            SECTIONS_NAME: 'Categories',
-            SECTION_NAME: 'Category',
-            SECTION_ADD: 'Add category',
-            SECTION_EDIT: 'Edit category',
-            SECTION_DELETE: 'Delete category',
+            ELEMENTS_NAME: 'Договоры',
+            ELEMENT_NAME: 'Договор',
+            ELEMENT_ADD: 'Создать договор',
+            ELEMENT_EDIT: 'Редактировать договор',
+            ELEMENT_DELETE: 'Удалить договор',
+            SECTIONS_NAME: 'Категории',
+            SECTION_ADD: 'Добавить категорию',
+            SECTION_EDIT: 'Редактировать категорию',
+            SECTION_DELETE: 'Удалить категорию',
           },
           RIGHTS: {
             'D15': 'W',
@@ -222,24 +220,23 @@ RIGHTS: {
             method: 'lists.update',
             params: {
               IBLOCK_TYPE_ID: 'lists',
-              IBLOCK_ID: 109,
+              IBLOCK_ID: 253,
               FIELDS: {
-                NAME: 'Updated task list',
-                DESCRIPTION: 'Updated description: list for managing daily tasks',
+                NAME: 'Договоры с контрагентами',
+                DESCRIPTION: 'Реестр договоров с поставщиками и покупателями',
                 SORT: 600,
                 BIZPROC: 'N',
               },
               MESSAGES: {
-                ELEMENTS_NAME: 'Items',
-                ELEMENT_NAME: 'Item',
-                ELEMENT_ADD: 'Create item',
-                ELEMENT_EDIT: 'Edit item',
-                ELEMENT_DELETE: 'Delete item',
-                SECTIONS_NAME: 'Categories',
-                SECTION_NAME: 'Category',
-                SECTION_ADD: 'Add category',
-                SECTION_EDIT: 'Edit category',
-                SECTION_DELETE: 'Delete category',
+                ELEMENTS_NAME: 'Договоры',
+                ELEMENT_NAME: 'Договор',
+                ELEMENT_ADD: 'Создать договор',
+                ELEMENT_EDIT: 'Редактировать договор',
+                ELEMENT_DELETE: 'Удалить договор',
+                SECTIONS_NAME: 'Категории',
+                SECTION_ADD: 'Добавить категорию',
+                SECTION_EDIT: 'Редактировать категорию',
+                SECTION_DELETE: 'Удалить категорию',
               },
               RIGHTS: {
                 'D15': 'W',
@@ -272,19 +269,18 @@ RIGHTS: {
     from b24pysdk.errors import BitrixAPIError, BitrixSDKException
 
     fields = {
-        "NAME": "Обновленный список задач",
-        "DESCRIPTION": "Обновленное описание: список для управления ежедневными задачами",
+        "NAME": "Договоры с контрагентами",
+        "DESCRIPTION": "Реестр договоров с поставщиками и покупателями",
         "SORT": 600,
         "BIZPROC": "N",
     }
     messages = {
-        "ELEMENTS_NAME": "Пункты",
-        "ELEMENT_NAME": "Пункт",
-        "ELEMENT_ADD": "Создать пункт",
-        "ELEMENT_EDIT": "Редактировать пункт",
-        "ELEMENT_DELETE": "Удалить пункт",
+        "ELEMENTS_NAME": "Договоры",
+        "ELEMENT_NAME": "Договор",
+        "ELEMENT_ADD": "Создать договор",
+        "ELEMENT_EDIT": "Редактировать договор",
+        "ELEMENT_DELETE": "Удалить договор",
         "SECTIONS_NAME": "Категории",
-        "SECTION_NAME": "Категория",
         "SECTION_ADD": "Добавить категорию",
         "SECTION_EDIT": "Редактировать категорию",
         "SECTION_DELETE": "Удалить категорию",
@@ -296,7 +292,7 @@ RIGHTS: {
     try:
         bitrix_response = client.lists.update(
             iblock_type_id="lists",
-            iblock_id=109,
+            iblock_id=253,
             fields=fields,
             messages=messages,
             rights=rights,
@@ -315,6 +311,7 @@ RIGHTS: {
     except Exception as error:
         print(f"Непредвиденная ошибка: {error}")
     ```
+
 - PHP
 
     ```php
@@ -325,21 +322,20 @@ RIGHTS: {
                 'lists.update',
                 [
                     'IBLOCK_TYPE_ID' => 'lists',
-                    'IBLOCK_ID' => 109,
+                    'IBLOCK_ID' => 253,
                     'FIELDS' => [
-                        'NAME' => 'Обновленный список задач',
-                        'DESCRIPTION' => 'Обновленное описание: список для управления ежедневными задачами',
+                        'NAME' => 'Договоры с контрагентами',
+                        'DESCRIPTION' => 'Реестр договоров с поставщиками и покупателями',
                         'SORT' => 600,
                         'BIZPROC' => 'N'
                     ],
                     'MESSAGES' => [
-                        'ELEMENTS_NAME' => 'Пункты',
-                        'ELEMENT_NAME' => 'Пункт',
-                        'ELEMENT_ADD' => 'Создать пункт',
-                        'ELEMENT_EDIT' => 'Редактировать пункт',
-                        'ELEMENT_DELETE' => 'Удалить пункт',
+                        'ELEMENTS_NAME' => 'Договоры',
+                        'ELEMENT_NAME' => 'Договор',
+                        'ELEMENT_ADD' => 'Создать договор',
+                        'ELEMENT_EDIT' => 'Редактировать договор',
+                        'ELEMENT_DELETE' => 'Удалить договор',
                         'SECTIONS_NAME' => 'Категории',
-                        'SECTION_NAME' => 'Категория',
                         'SECTION_ADD' => 'Добавить категорию',
                         'SECTION_EDIT' => 'Редактировать категорию',
                         'SECTION_DELETE' => 'Удалить категорию'
@@ -355,7 +351,6 @@ RIGHTS: {
             ->getResult();
 
         echo 'Success: ' . print_r($result, true);
-        processData($result);
 
     } catch (Throwable $e) {
         error_log($e->getMessage());
@@ -370,21 +365,20 @@ RIGHTS: {
     'lists.update',
     {
        IBLOCK_TYPE_ID: 'lists',
-       IBLOCK_ID: 109,
+       IBLOCK_ID: 253,
        FIELDS: {
-         NAME: 'Обновленный список задач',
-         DESCRIPTION: 'Обновленное описание: список для управления ежедневными задачами',
+         NAME: 'Договоры с контрагентами',
+         DESCRIPTION: 'Реестр договоров с поставщиками и покупателями',
          SORT: 600,
          BIZPROC: 'N' 
        },
        MESSAGES: {
-         ELEMENTS_NAME: 'Пункты',
-         ELEMENT_NAME: 'Пункт',
-         ELEMENT_ADD: 'Создать пункт',
-         ELEMENT_EDIT: 'Редактировать пункт',
-         ELEMENT_DELETE: 'Удалить пункт',
+         ELEMENTS_NAME: 'Договоры',
+         ELEMENT_NAME: 'Договор',
+         ELEMENT_ADD: 'Создать договор',
+         ELEMENT_EDIT: 'Редактировать договор',
+         ELEMENT_DELETE: 'Удалить договор',
          SECTIONS_NAME: 'Категории',
-         SECTION_NAME: 'Категория',
          SECTION_ADD: 'Добавить категорию',
          SECTION_EDIT: 'Редактировать категорию',
          SECTION_DELETE: 'Удалить категорию'
@@ -412,21 +406,20 @@ RIGHTS: {
         'lists.update',
         [
             'IBLOCK_TYPE_ID' => 'lists',
-            'IBLOCK_ID' => 109,
+            'IBLOCK_ID' => 253,
             'FIELDS' => [
-                'NAME' => 'Обновленный список задач',
-                'DESCRIPTION' => 'Обновленное описание: список для управления ежедневными задачами',
+                'NAME' => 'Договоры с контрагентами',
+                'DESCRIPTION' => 'Реестр договоров с поставщиками и покупателями',
                 'SORT' => 600,
                 'BIZPROC' => 'N'
             ],
             'MESSAGES' => [
-                'ELEMENTS_NAME' => 'Пункты',
-                'ELEMENT_NAME' => 'Пункт',
-                'ELEMENT_ADD' => 'Создать пункт',
-                'ELEMENT_EDIT' => 'Редактировать пункт',
-                'ELEMENT_DELETE' => 'Удалить пункт',
+                'ELEMENTS_NAME' => 'Договоры',
+                'ELEMENT_NAME' => 'Договор',
+                'ELEMENT_ADD' => 'Создать договор',
+                'ELEMENT_EDIT' => 'Редактировать договор',
+                'ELEMENT_DELETE' => 'Удалить договор',
                 'SECTIONS_NAME' => 'Категории',
-                'SECTION_NAME' => 'Категория',
                 'SECTION_ADD' => 'Добавить категорию',
                 'SECTION_EDIT' => 'Редактировать категорию',
                 'SECTION_DELETE' => 'Удалить категорию'
@@ -448,21 +441,20 @@ RIGHTS: {
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "lists.update", b24.Params{
     	"IBLOCK_TYPE_ID": "lists",
-    	"IBLOCK_ID":      109,
+    	"IBLOCK_ID":      253,
     	"FIELDS": b24.Params{
-    		"NAME":        "Обновленный список задач",
-    		"DESCRIPTION": "Обновленное описание: список для управления ежедневными задачами",
+    		"NAME":        "Договоры с контрагентами",
+    		"DESCRIPTION": "Реестр договоров с поставщиками и покупателями",
     		"SORT":        600,
     		"BIZPROC":     "N",
     	},
     	"MESSAGES": b24.Params{
-    		"ELEMENTS_NAME":  "Пункты",
-    		"ELEMENT_NAME":   "Пункт",
-    		"ELEMENT_ADD":    "Создать пункт",
-    		"ELEMENT_EDIT":   "Редактировать пункт",
-    		"ELEMENT_DELETE": "Удалить пункт",
+    		"ELEMENTS_NAME":  "Договоры",
+    		"ELEMENT_NAME":   "Договор",
+    		"ELEMENT_ADD":    "Создать договор",
+    		"ELEMENT_EDIT":   "Редактировать договор",
+    		"ELEMENT_DELETE": "Удалить договор",
     		"SECTIONS_NAME":  "Категории",
-    		"SECTION_NAME":   "Категория",
     		"SECTION_ADD":    "Добавить категорию",
     		"SECTION_EDIT":   "Редактировать категорию",
     		"SECTION_DELETE": "Удалить категорию",
@@ -492,13 +484,13 @@ HTTP-статус: **200**
 {
     "result": true,
     "time": {
-        "start": 1764687690,
-        "finish": 1764687690.350469,
-        "duration": 0.35046911239624023,
+        "start": 1796745459,
+        "finish": 1796745459.559218,
+        "duration": 0.5592179298400879,
         "processing": 0,
-        "date_start": "2025-12-02T15:01:30+03:00",
-        "date_finish": "2025-12-02T15:01:30+03:00",
-        "operating_reset_at": 1764688290,
+        "date_start": "2026-12-08T18:57:39+03:00",
+        "date_finish": "2026-12-08T18:57:39+03:00",
+        "operating_reset_at": 1796746059,
         "operating": 0
     }
 }
@@ -510,7 +502,7 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`boolean`](../../data-types.md) | Возвращает `true`, если список обновлен успешно ||
+[`boolean`](../../data-types.md) | Возвращает `true`, если список обновлен. Проверить новые значения можно методом [lists.get](./lists-get.md) ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -521,8 +513,8 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error":"ERROR_IBLOCK_NOT_FOUND",
-    "error_description":"Iblock not found"
+    "error": "ERROR_IBLOCK_NOT_FOUND",
+    "error_description": "Iblock not found"
 }
 ```
 
@@ -531,18 +523,25 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter `X` is missing | Обязательный параметр не передан ||
-|| `ERROR_IBLOCK_NOT_FOUND` | Iblock not found | Список с таким `IBLOCK_ID` или `IBLOCK_CODE` не найден ||
-|| `ERROR_UPDATE_IBLOCK` | — | Ошибка при обновлении списка ||
-|| `ACCESS_DENIED` | Access denied | Недостаточно прав для обновления списка ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter "IBLOCK_CODE" is missing | Не передан ни `IBLOCK_ID`, ни `IBLOCK_CODE` ||
+|| `400` | `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter "IBLOCK_TYPE_ID" is missing | Не передан `IBLOCK_TYPE_ID` ||
+|| `400` | `ERROR_IBLOCK_NOT_FOUND` | Iblock not found | Список с таким `IBLOCK_ID` или `IBLOCK_CODE` не найден или `IBLOCK_ID` и `IBLOCK_CODE` относятся к разным спискам ||
+|| `400` | `0` | Неверный тип информационного блока. | Тип из `IBLOCK_TYPE_ID` не существует или не совпадает с типом списка либо `SOCNET_GROUP_ID` передан для списка не типа `lists_socnet` ||
+|| `400` | `ERROR_UPDATE_IBLOCK` | Не введено название информационного блока.<br> | В `NAME` передана пустая строка. С этим кодом метод возвращает и другие ошибки проверки полей инфоблока ||
+|| `400` | `ACCESS_DENIED` | Нет прав для просмотра и редактирования списка. | У пользователя нет права изменять список или в `SOCNET_GROUP_ID` передана не та группа, к которой относится список ||
+|| `400` | `ACCESS_DENIED` | Функционал списков для этой группы отключен. | В группе из `SOCNET_GROUP_ID` выключен инструмент «Списки» ||
+|| `400` | `ACCESS_DENIED` | Access denied | У пользователя нет права на просмотр списков группы, к которой относится список ||
+|| `403` | `ACCESS_DENIED` | Access denied! Available only on extended plans | Универсальные списки или процессы недоступны на тарифе Битрикс24 ||
+|| `400` | `0` | Internal error updating the list. Try updating again. | Ошибка базы данных при обновлении списка. Повторите запрос ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 
-## Продолжите изучение 
+## Продолжите изучение
 
 - [{#T}](./lists-add.md)
 - [{#T}](./lists-get.md)
 - [{#T}](./lists-delete.md)
 - [{#T}](./lists-get-iblock-type-id.md)
+- [{#T}](../fields/lists-field-update.md)

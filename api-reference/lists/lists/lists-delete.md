@@ -11,9 +11,9 @@
 
 > Scope: [`lists`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: пользователь с правом «Полный доступ» для нужного списка
+> Кто может выполнять метод: администратор Битрикс24, пользователь с правом управлять списками этого типа или с правом «Полный доступ» к списку
 
-Метод `lists.delete` удаляет универсальный список. Удаление нельзя откатить: в отличие от `lists.add` и `lists.update`, метод сразу фиксирует изменения в базе данных, даже если при удалении возникла ошибка.
+Метод `lists.delete` удаляет универсальный список вместе с его элементами, разделами и полями.
 
 ## Параметры метода
 
@@ -23,31 +23,39 @@
 || **Название**
 `тип` | **Описание** ||
 || **IBLOCK_TYPE_ID***
-[`string`](../../data-types.md) | Идентификатор типа инфоблока.
+[`string`](../../data-types.md) | Идентификатор типа инфоблока, к которому относится список.
 
 Стандартные типы:
 - `lists` — универсальные списки
 - `bitrix_processes` — процессы
-- `lists_socnet` — списки групп
+- `lists_socnet` — списки рабочих групп и проектов
 
-В коробочной версии можно также указать идентификатор произвольного существующего типа инфоблоков. `IBLOCK_ID` или `IBLOCK_CODE` должен указывать на инфоблок этого типа. Доступ к операции определяется стандартными правами пользователя на инфоблок, раздел или элемент
+Тип должен совпадать с типом списка. В коробочной версии можно указать произвольный существующий тип инфоблоков, тогда доступ определяется правами пользователя на инфоблок.
 
-Идентификатор можно получить с помощью метода [lists.get.iblock.type.id](./lists-get-iblock-type-id.md) ||
-|| **IBLOCK_ID***
-[`integer`](../../data-types.md) | Идентификатор инфоблока.
+Тип списка можно получить методом [lists.get.iblock.type.id](./lists-get-iblock-type-id.md) ||
+|| **IBLOCK_ID**
+[`integer`](../../data-types.md) | Идентификатор списка. Обязателен, если не передан `IBLOCK_CODE`.
 
-Идентификатор можно получить с помощью метода [lists.get](../lists/lists-get.md) ||
-|| **IBLOCK_CODE*** 
-[`string`](../../data-types.md) | Cимвольный код инфоблока.
+Идентификатор можно получить из результата метода [lists.add](./lists-add.md) или методом [lists.get](./lists-get.md) ||
+|| **IBLOCK_CODE**
+[`string`](../../data-types.md) | Символьный код списка. Обязателен, если не передан `IBLOCK_ID`.
 
-Код можно получить с помощью метода [lists.get](../lists/lists-get.md)
+Код можно получить методом [lists.get](./lists-get.md).
 
-{% note info "" %}
+Если переданы оба параметра, они должны относиться к одному списку ||
+|| **SOCNET_GROUP_ID**
+[`integer`](../../data-types.md) | Идентификатор рабочей группы или проекта, к которой относится список типа `lists_socnet`. Если передать другую группу, метод вернет ошибку доступа.
 
-Необходимо указать хотя бы один из параметров: `IBLOCK_ID` или `IBLOCK_CODE`
+Для типов `lists` и `bitrix_processes` не передавайте параметр.
 
-{% endnote %} ||
+Идентификатор можно получить с помощью методов [socialnetwork.api.workgroup.list](../../sonet-group/socialnetwork-api-workgroup-list.md), [sonet_group.get](../../sonet-group/sonet-group-get.md) и [sonet_group.user.groups](../../sonet-group/sonet-group-user-groups.md) ||
 |#
+
+{% note warning "" %}
+
+Удаление необратимо. Метод выполняет удаление в транзакции, но при удалении списка удаляются служебные таблицы его данных, и это фиксирует изменения в базе. Поэтому если при удалении возникла ошибка, часть данных списка может быть уже удалена.
+
+{% endnote %}
 
 ## Примеры кода
 
@@ -61,7 +69,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"IBLOCK_TYPE_ID":"lists","IBLOCK_ID":109}' \
+    -d '{"IBLOCK_TYPE_ID":"lists","IBLOCK_ID":253}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/lists.delete
     ```
 
@@ -71,7 +79,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"IBLOCK_TYPE_ID":"lists","IBLOCK_ID":109,"auth":"**put_access_token_here**"}' \
+    -d '{"IBLOCK_TYPE_ID":"lists","IBLOCK_ID":253,"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/lists.delete
     ```
 
@@ -90,7 +98,7 @@
         method: 'lists.delete',
         params: {
           IBLOCK_TYPE_ID: 'lists',
-          IBLOCK_ID: 109,
+          IBLOCK_ID: 253,
         },
         requestId: Text.getUuidRfc4122()
       })
@@ -123,7 +131,7 @@
             method: 'lists.delete',
             params: {
               IBLOCK_TYPE_ID: 'lists',
-              IBLOCK_ID: 109,
+              IBLOCK_ID: 253,
             },
             requestId: B24Js.Text.getUuidRfc4122()
           })
@@ -154,7 +162,7 @@
     try:
         bitrix_response = client.lists.delete(
             iblock_type_id="lists",
-            iblock_id=109,
+            iblock_id=253,
         ).response
         result = bitrix_response.result
         print(result)
@@ -170,6 +178,7 @@
     except Exception as error:
         print(f"Непредвиденная ошибка: {error}")
     ```
+
 - PHP
 
     ```php
@@ -180,7 +189,7 @@
                 'lists.delete',
                 [
                     'IBLOCK_TYPE_ID' => 'lists',
-                    'IBLOCK_ID' => 109
+                    'IBLOCK_ID' => 253
                 ]
             );
 
@@ -189,7 +198,6 @@
             ->getResult();
 
         echo 'Success: ' . print_r($result, true);
-        processData($result);
 
     } catch (Throwable $e) {
         error_log($e->getMessage());
@@ -204,7 +212,7 @@
       'lists.delete',
       {
          IBLOCK_TYPE_ID: 'lists',
-         IBLOCK_ID: 109
+         IBLOCK_ID: 253
       },
          function(result) {
             if (result.error()) {
@@ -225,7 +233,7 @@
         'lists.delete',
         [
             'IBLOCK_TYPE_ID' => 'lists',
-            'IBLOCK_ID' => 109
+            'IBLOCK_ID' => 253
         ]
     );
 
@@ -240,7 +248,7 @@
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "lists.delete", b24.Params{
     	"IBLOCK_TYPE_ID": "lists",
-    	"IBLOCK_ID":      109,
+    	"IBLOCK_ID":      253,
     })
     if err != nil {
     	return fmt.Errorf("lists.delete: %w", err)
@@ -263,14 +271,14 @@ HTTP-статус: **200**
 {
     "result": true,
     "time": {
-        "start": 1764698473,
-        "finish": 1764698473.663904,
-        "duration": 0.6639039516448975,
-        "processing": 0,
-        "date_start": "2025-12-02T17:01:13+03:00",
-        "date_finish": "2025-12-02T17:01:13+03:00",
-        "operating_reset_at": 1764699073,
-        "operating": 0.16965889930725098
+        "start": 1796745511,
+        "finish": 1796745512.059698,
+        "duration": 1.0596981048583984,
+        "processing": 1,
+        "date_start": "2026-12-08T18:58:31+03:00",
+        "date_finish": "2026-12-08T18:58:32+03:00",
+        "operating_reset_at": 1796746111,
+        "operating": 0.12390303611755371
     }
 }
 ```
@@ -281,7 +289,7 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`boolean`](../../data-types.md) | Возвращает `true`, если список удален успешно ||
+[`boolean`](../../data-types.md) | Возвращает `true`, если список удален. После удаления [lists.get.iblock.type.id](./lists-get-iblock-type-id.md) возвращает для этого `IBLOCK_ID` значение `null` ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -292,8 +300,8 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error":"ERROR_IBLOCK_NOT_FOUND",
-    "error_description":"Iblock not found"
+    "error": "ERROR_IBLOCK_NOT_FOUND",
+    "error_description": "Iblock not found"
 }
 ```
 
@@ -302,15 +310,22 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter `X` is missing | Обязательный параметр не передан ||
-|| `ERROR_IBLOCK_NOT_FOUND` | Iblock not found | Список с таким `IBLOCK_ID` или `IBLOCK_CODE` не найден ||
-|| `ACCESS_DENIED` | Access denied | Недостаточно прав для удаления списка ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter "IBLOCK_CODE" is missing | Не передан ни `IBLOCK_ID`, ни `IBLOCK_CODE` ||
+|| `400` | `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter "IBLOCK_TYPE_ID" is missing | Не передан `IBLOCK_TYPE_ID` ||
+|| `400` | `ERROR_IBLOCK_NOT_FOUND` | Iblock not found | Список с таким `IBLOCK_ID` или `IBLOCK_CODE` не найден, уже удален или `IBLOCK_ID` и `IBLOCK_CODE` относятся к разным спискам ||
+|| `400` | `0` | Неверный тип информационного блока. | Тип из `IBLOCK_TYPE_ID` не существует или не совпадает с типом списка либо `SOCNET_GROUP_ID` передан для списка не типа `lists_socnet` ||
+|| `400` | `ACCESS_DENIED` | Нет прав для просмотра и редактирования списка. | У пользователя нет права удалять список или в `SOCNET_GROUP_ID` передана не та группа, к которой относится список ||
+|| `400` | `ACCESS_DENIED` | Функционал списков для этой группы отключен. | В группе из `SOCNET_GROUP_ID` выключен инструмент «Списки» ||
+|| `400` | `ACCESS_DENIED` | Access denied | У пользователя нет права на просмотр списков группы, к которой относится список ||
+|| `403` | `ACCESS_DENIED` | Access denied! Available only on extended plans | Универсальные списки или процессы недоступны на тарифе Битрикс24 ||
+|| `400` | `ERROR_NOT_FOUND` | Unknown error | Удаление не выполнено, например его отменил обработчик события модуля «Информационные блоки» ||
+|| `400` | `0` | Internal error deleting list. Try deleting again. | Ошибка базы данных при удалении списка. Повторите запрос ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 
-## Продолжите изучение 
+## Продолжите изучение
 
 - [{#T}](./lists-add.md)
 - [{#T}](./lists-update.md)

@@ -15,12 +15,6 @@
 
 Метод `lists.element.update` обновляет элемент списка.
 
-{% note warning "" %}
-
-Метод перезаписывает элемент полностью. Поля, значения которых не передаются, будут очищаться
-
-{% endnote %}
-
 ## Параметры метода
 
 {% include [Сноска об обязательных параметрах](../../../_includes/required.md) %}
@@ -34,15 +28,15 @@
 Стандартные типы:
 - `lists` — универсальные списки
 - `bitrix_processes` — процессы
-- `lists_socnet` — списки групп
+- `lists_socnet` — списки рабочих групп и проектов, нужен параметр `SOCNET_GROUP_ID`
 
 В коробочной версии можно также указать идентификатор произвольного существующего типа инфоблоков. `IBLOCK_ID` или `IBLOCK_CODE` должен указывать на инфоблок этого типа. Доступ к операции определяется стандартными правами пользователя на инфоблок, раздел или элемент ||
 || **IBLOCK_ID***
 [`integer`](../../data-types.md) | Идентификатор инфоблока.
 
 Идентификатор можно получить с помощью метода [lists.get](../lists/lists-get.md) ||
-|| **IBLOCK_CODE*** 
-[`string`](../../data-types.md) | Cимвольный код инфоблока.
+|| **IBLOCK_CODE***
+[`string`](../../data-types.md) | Символьный код инфоблока.
 
 Код можно получить с помощью метода [lists.get](../lists/lists-get.md)
 
@@ -58,6 +52,10 @@
 || **ELEMENT_CODE***
 [`string`](../../data-types.md) | Символьный код элемента.
 
+Если переданы `ELEMENT_ID` и `ELEMENT_CODE`, элемент ищется по обоим значениям. Если код не совпадает с текущим, метод вернет ошибку `ERROR_ELEMENT_NOT_FOUND`, поэтому задать элементу новый код этим методом нельзя.
+
+Если у элемента есть код, передавайте его в каждом вызове: при поиске только по `ELEMENT_ID` метод сохраняет элемент с пустым кодом.
+
 Код можно получить с помощью метода [lists.element.get](./lists-element-get.md)
 
 {% note info "" %}
@@ -66,14 +64,14 @@
 
 {% endnote %} ||
 || **FIELDS***
-[`array`](../../data-types.md) | Массив полей.
+[`object`](../../data-types.md) | Значения полей элемента в формате `{"поле": "значение"}` [(подробное описание)](#parametr-fields) ||
+|| **SOCNET_GROUP_ID**
+[`integer`](../../data-types.md) | Идентификатор рабочей группы или проекта. Обязателен для типа `lists_socnet`, в группе должен быть включен инструмент «Списки». Для типов `lists` и `bitrix_processes` не передавайте параметр, иначе метод вернет ошибку доступа.
 
-[Подробное описание](#parametr-fields) ||
+Идентификатор можно получить с помощью методов [socialnetwork.api.workgroup.list](../../sonet-group/socialnetwork-api-workgroup-list.md), [sonet_group.get](../../sonet-group/sonet-group-get.md) и [sonet_group.user.groups](../../sonet-group/sonet-group-user-groups.md) ||
 |#
 
 ### Параметр FIELDS {#parametr-fields}
-
-{% include [Сноска об обязательных параметрах](../../../_includes/required.md) %}
 
 #|
 || **Название**
@@ -83,25 +81,38 @@
 || **PREVIEW_PICTURE**
 [`array`](../../data-types.md) \| [`integer`](../../data-types.md) | Изображение для анонса, если поле добавлено в список. Передайте массив из имени файла и его содержимого в [base64](../../files/how-to-upload-files.md), например `["image.png", "iVBORw0KGgo..."]`.
 
-Идентификатор файла можно передать, только если он совпадает с текущим значением поля, — тогда изображение не изменится. Другой идентификатор вызовет ошибку `ERROR_ELEMENT_FIELD_VALUE` ||
+Если поле не передано, текущее изображение сохраняется. Идентификатор файла можно передать, только если он совпадает с текущим значением поля, — тогда изображение не изменится. Другой идентификатор вызовет ошибку `ERROR_ELEMENT_FIELD_VALUE` ||
 || **DETAIL_PICTURE**
 [`array`](../../data-types.md) \| [`integer`](../../data-types.md) | Детальное изображение, если поле добавлено в список. Передается так же, как `PREVIEW_PICTURE` ||
-|| **PROPERTY_PropertyId** | Пользовательские свойства.
+|| **PREVIEW_PICTURE_DEL**
+[`string`](../../data-types.md) | Удаляет изображение для анонса. Передайте `Y` ||
+|| **DETAIL_PICTURE_DEL**
+[`string`](../../data-types.md) | Удаляет детальное изображение. Передайте `Y` ||
+|| **IBLOCK_SECTION_ID**
+[`integer`](../../data-types.md) | Идентификатор раздела, в который нужно перенести элемент. `0` — перенести в корень списка.
 
-Любое свойство элемента можно настроить как множественное. Для множественных свойств передавайте массив, даже если значение только одно.
-  
-Чтобы передать значение в поле типа Файл укажите:
-- для типа Файл — [base64](../../files/how-to-upload-files.md) или массив с названием и base64
-- для типа Файл (Диск) — идентификатор файла с Диска
+Если поле не передано, элемент остается в текущем разделе.
 
-Подробнее о работе с файлами в статье [Как обновить и удалить файлы](../../files/how-to-update-files.md#lists-element-update)
+Идентификатор можно получить с помощью метода [lists.section.get](../sections/lists-section-get.md) ||
+|| **PROPERTY_PropertyId**
+[`string`](../../data-types.md) \| [`array`](../../data-types.md) \| [`object`](../../data-types.md) | Значение пользовательского свойства, где `PropertyId` — числовой идентификатор свойства, например `PROPERTY_951`.
 
-||
+Для множественного свойства передавайте массив, даже если значение одно. Чтобы заменить конкретное значение множественного свойства, передайте объект: ключ — идентификатор значения из ответа [lists.element.get](./lists-element-get.md#property), значение — новое значение, например `{"3743": "15"}`. Значения, которых нет в объекте, удалятся.
+
+Форматы значений для каждого типа свойства описаны в методе [lists.element.add](./lists-element-add.md#parametr-fields).
+
+Свойство типа Файл сохраняет текущие файлы, даже если его не передать. Новые файлы передавайте массивом из имени и содержимого в base64, удаление описано в статье [Как обновить и удалить файлы](../../files/how-to-update-files.md#lists-element-update) ||
 |#
+
+{% note warning "" %}
+
+Метод перезаписывает элемент полностью. Значения полей и свойств, которые не переданы в `FIELDS`, очищаются. Исключения — раздел элемента, изображения `PREVIEW_PICTURE` и `DETAIL_PICTURE` и свойства типа Файл. Свойства типа Файл (Диск) очищаются, как и остальные. Чтобы изменить одно поле, получите текущие значения методом [lists.element.get](./lists-element-get.md) и передайте их вместе с новым значением.
+
+{% endnote %}
 
 {% note info "" %}
 
-Получить данные о полях списка можно с помощью метода [lists.field.get](../fields/lists-field-get.md)
+Кроме `NAME` передайте все поля, которые отмечены в списке как обязательные. Типы и идентификаторы свойств возвращает метод [lists.field.get](../fields/lists-field-get.md).
 
 {% endnote %}
 
@@ -117,7 +128,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"IBLOCK_TYPE_ID":"lists","IBLOCK_ID":47,"ELEMENT_ID":6999,"FIELDS":{"NAME":"Тестовый элемент (обновлен)","PROPERTY_951":["1269"]}}' \
+    -d '{"IBLOCK_TYPE_ID":"lists","IBLOCK_ID":47,"ELEMENT_CODE":"laptop_purchase","FIELDS":{"NAME":"Закупка ноутбуков для отдела продаж","PROPERTY_951":["15"],"PROPERTY_1003":"2024-12-31 23:59:59"}}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/lists.element.update
     ```
 
@@ -127,7 +138,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"IBLOCK_TYPE_ID":"lists","IBLOCK_ID":47,"ELEMENT_ID":6999,"FIELDS":{"NAME":"Тестовый элемент (обновлен)","PROPERTY_951":["1269"]},"auth":"**put_access_token_here**"}' \
+    -d '{"IBLOCK_TYPE_ID":"lists","IBLOCK_ID":47,"ELEMENT_CODE":"laptop_purchase","FIELDS":{"NAME":"Закупка ноутбуков для отдела продаж","PROPERTY_951":["15"],"PROPERTY_1003":"2024-12-31 23:59:59"},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/lists.element.update
     ```
 
@@ -147,10 +158,11 @@
         params: {
           IBLOCK_TYPE_ID: 'lists',
           IBLOCK_ID: 47,
-          ELEMENT_ID: 6999,
+          ELEMENT_CODE: 'laptop_purchase',
           FIELDS: {
-            NAME: 'Test element (updated)',
-            PROPERTY_951: ['1269'],
+            NAME: 'Закупка ноутбуков для отдела продаж',
+            PROPERTY_951: ['15'],
+            PROPERTY_1003: '2024-12-31 23:59:59',
           },
         },
         requestId: Text.getUuidRfc4122()
@@ -185,10 +197,11 @@
             params: {
               IBLOCK_TYPE_ID: 'lists',
               IBLOCK_ID: 47,
-              ELEMENT_ID: 6999,
+              ELEMENT_CODE: 'laptop_purchase',
               FIELDS: {
-                NAME: 'Test element (updated)',
-                PROPERTY_951: ['1269'],
+                NAME: 'Закупка ноутбуков для отдела продаж',
+                PROPERTY_951: ['15'],
+                PROPERTY_1003: '2024-12-31 23:59:59',
               },
             },
             requestId: B24Js.Text.getUuidRfc4122()
@@ -218,17 +231,18 @@
     from b24pysdk.errors import BitrixAPIError, BitrixSDKException
 
     fields = {
-        "NAME": "Тестовый элемент (обновлен)",
+        "NAME": "Закупка ноутбуков для отдела продаж",
         "PROPERTY_951": [
-            "1269",
+            "15",
         ],
+        "PROPERTY_1003": "2024-12-31 23:59:59",
     }
 
     try:
         bitrix_response = client.lists.element.update(
             iblock_type_id="lists",
             iblock_id=47,
-            element_id=6999,
+            element_code="laptop_purchase",
             fields=fields,
         ).response
         result = bitrix_response.result
@@ -245,6 +259,7 @@
     except Exception as error:
         print(f"Непредвиденная ошибка: {error}")
     ```
+
 - PHP
 
     ```php
@@ -256,10 +271,11 @@
                 [
                     'IBLOCK_TYPE_ID' => 'lists',
                     'IBLOCK_ID' => 47,
-                    'ELEMENT_ID' => 6999,
+                    'ELEMENT_CODE' => 'laptop_purchase',
                     'FIELDS' => [
-                        'NAME' => 'Тестовый элемент (обновлен)',
-                        'PROPERTY_951' => ["1269"]
+                        'NAME' => 'Закупка ноутбуков для отдела продаж',
+                        'PROPERTY_951' => ["15"],
+                        'PROPERTY_1003' => "2024-12-31 23:59:59"
                     ]
                 ]
             );
@@ -269,7 +285,6 @@
             ->getResult();
 
         echo 'Success: ' . print_r($result, true);
-        processData($result);
 
     } catch (Throwable $e) {
         error_log($e->getMessage());
@@ -285,17 +300,18 @@
         {
             IBLOCK_TYPE_ID: 'lists',
             IBLOCK_ID: 47,
-            ELEMENT_ID: 6999,
+            ELEMENT_CODE: 'laptop_purchase',
             FIELDS: {
-                NAME: 'Тестовый элемент (обновлен)',
-                PROPERTY_951: ["1269"]
+                NAME: 'Закупка ноутбуков для отдела продаж',
+                PROPERTY_951: ["15"],
+                PROPERTY_1003: "2024-12-31 23:59:59"
             }
         },
         function(res) {
             if (res.error()) {
                 console.error('Ошибка обновления:', res.error());
             } else {
-                console.log('Элемент успешно обновлён:', res.data());
+                console.log('Элемент успешно обновлен:', res.data());
             }
         }
     );
@@ -311,10 +327,11 @@
         [
             'IBLOCK_TYPE_ID' => 'lists',
             'IBLOCK_ID' => 47,
-            'ELEMENT_ID' => 6999,
+            'ELEMENT_CODE' => 'laptop_purchase',
             'FIELDS' => [
-                'NAME' => 'Тестовый элемент (обновлен)',
-                'PROPERTY_951' => ["1269"]
+                'NAME' => 'Закупка ноутбуков для отдела продаж',
+                'PROPERTY_951' => ["15"],
+                'PROPERTY_1003' => "2024-12-31 23:59:59"
             ]
         ]
     );
@@ -331,10 +348,11 @@
     res, err := client.Core().Call(ctx, "lists.element.update", b24.Params{
     	"IBLOCK_TYPE_ID": "lists",
     	"IBLOCK_ID":      47,
-    	"ELEMENT_ID":     6999,
+    	"ELEMENT_CODE":   "laptop_purchase",
     	"FIELDS": b24.Params{
-    		"NAME":         "Тестовый элемент (обновлен)",
-    		"PROPERTY_951": []string{"1269"},
+    		"NAME":          "Закупка ноутбуков для отдела продаж",
+    		"PROPERTY_951":  []string{"15"},
+    		"PROPERTY_1003": "2024-12-31 23:59:59",
     	},
     })
     if err != nil {
@@ -387,8 +405,8 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error":"ERROR_ELEMENT_FIELD_VALUE",
-    "error_description":"Writing file values by ID is not supported"
+    "error": "ERROR_ELEMENT_FIELD_VALUE",
+    "error_description": "Writing file values by ID is not supported"
 }
 ```
 
@@ -397,18 +415,32 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter `X` is missing | Обязательный параметр не передан ||
-|| `ERROR_IBLOCK_NOT_FOUND` | Iblock not found | Инфоблок не найден ||
-|| `ERROR_ELEMENT_NOT_FOUND` | Element not found |  Элемент с таким `ID`/`CODE` не найден ||
-|| `ERROR_UPDATE_ELEMENT` | — | Ошибка при обновлении элемента ||
-|| `ERROR_ELEMENT_FIELD_VALUE` | Writing file values by ID is not supported | В `PREVIEW_PICTURE`, `DETAIL_PICTURE` или свойство типа Файл передан идентификатор файла, который не совпадает с текущим значением поля. Передайте файл массивом из имени и содержимого в base64 ||
-|| `ACCESS_DENIED` | Access denied | Недостаточно прав для обновления элемента ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter "IBLOCK_TYPE_ID" is missing | Не передан параметр `IBLOCK_TYPE_ID` ||
+|| `400` | `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter "IBLOCK_CODE" is missing | Не передан ни `IBLOCK_ID`, ни `IBLOCK_CODE` ||
+|| `400` | `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter "ELEMENT_ID" is missing | Не передан ни `ELEMENT_ID`, ни `ELEMENT_CODE` ||
+|| `400` | `ERROR_IBLOCK_NOT_FOUND` | Iblock not found | Список с указанным `IBLOCK_ID` или `IBLOCK_CODE` не найден ||
+|| `400` | `0` | Неверный тип информационного блока. | Тип из `IBLOCK_TYPE_ID` не существует или не совпадает с типом списка либо `SOCNET_GROUP_ID` передан для списка не типа `lists_socnet` ||
+|| `400` | `ACCESS_DENIED` | Нет прав для просмотра и редактирования списка. | У пользователя нет права изменять элемент ||
+|| `400` | `ACCESS_DENIED` | Access denied | Раздел `FIELDS.IBLOCK_SECTION_ID` не найден в списке, передан не числом или у пользователя нет права добавлять элементы в этот раздел ||
+|| `400` | `ACCESS_DENIED` | Функционал списков для этой группы отключен. | В группе из `SOCNET_GROUP_ID` выключен инструмент «Списки» ||
+|| `400` | `ACCESS_DENIED` | Access denied | У пользователя нет права на просмотр списков группы из `SOCNET_GROUP_ID` или группы, к которой относится список ||
+|| `403` | `ACCESS_DENIED` | Access denied! Available only on extended plans | Универсальные списки или процессы недоступны на тарифе Битрикс24 ||
+|| `400` | `ERROR_ELEMENT_PARAM_VALUE` | Value of the "ELEMENT_CODE" is not correct | В `ELEMENT_CODE` передан массив или объект вместо строки ||
+|| `400` | `ERROR_ELEMENT_NOT_FOUND` | Element not found | Элемент с указанным `ELEMENT_ID` или `ELEMENT_CODE` не найден. Если переданы оба параметра, они указывают на разные элементы или код элемента отличается от `ELEMENT_CODE` ||
+|| `400` | `ERROR_ELEMENT_FIELD_VALUE` | The field "Название" is required | Не передано поле `NAME` или другое обязательное поле списка. В тексте ошибки — название поля ||
+|| `400` | `ERROR_ELEMENT_FIELD_VALUE` | Value of the "Сумма" field is not correct | В свойство типа Число передано не число или в свойство типа Привязка к элементам CRM передан недоступный объект ||
+|| `400` | `ERROR_ELEMENT_FIELD_VALUE` | Wrong format value of field `PROPERTY_1339`. | В одиночное свойство типа Строка, Число, Список или Привязка к элементам передано несколько значений, или значение свойства передано вложенным массивом. В тексте ошибки — ключ свойства ||
+|| `400` | `ERROR_ELEMENT_FIELD_VALUE` | Writing file values by ID is not supported | В `PREVIEW_PICTURE`, `DETAIL_PICTURE` или свойство типа Файл передан идентификатор файла, который не совпадает с текущим значением поля. Передайте файл массивом из имени и содержимого в base64 ||
+|| `400` | `ERROR_UPDATE_ELEMENT` | Неверный формат поля "Привязка к сотруднику" | Значение не прошло проверку при сохранении, например в свойство типа Привязка к сотруднику передан не идентификатор пользователя. В тексте ошибки — название типа поля, в конце текста приходит HTML-тег `<br>` ||
+|| `400` | `ERROR_ADD_ELEMENT` | Workflow constants need to be configured | У списка есть бизнес-процесс с автозапуском при изменении элемента, и в нем не настроены константы ||
+|| `400` | `0` | You do not have enough permissions to edit this record in its current bizproc state | Текущий статус бизнес-процесса не разрешает пользователю изменять элемент. Изменения не сохраняются ||
+|| `400` | `0` | Internal error updating list element. Try updating again. | Внутренняя ошибка при сохранении элемента. Повторите запрос ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 
-## Продолжите изучение 
+## Продолжите изучение
 
 - [{#T}](./lists-element-add.md)
 - [{#T}](./lists-element-get.md)

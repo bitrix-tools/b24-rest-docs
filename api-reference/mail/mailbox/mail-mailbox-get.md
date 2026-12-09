@@ -11,7 +11,7 @@
 
 > Scope: [`mail`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: пользователь с доступом к почтовому ящику
+> Кто может выполнять метод: владелец почтового ящика или пользователь, которому открыт доступ к ящику
 
 {% note info "" %}
 
@@ -33,14 +33,16 @@
 
 Идентификатор можно получить методом [mail.mailbox.list](./mail-mailbox-list.md) ||
 || **select**
-[`array`](../../data-types.md) | Список полей почтового ящика, которые нужно вернуть.
+[`array`](../../data-types.md) | Список полей почтового ящика. Метод проверяет имена полей и возвращает ошибку на неизвестное поле, но в ответе всегда приходят все поля.
 
 Доступные поля:
 - `id` — идентификатор почтового ящика
 - `name` — имя почтового ящика
-- `email` — электронная почта
+- `email` — адрес почтового ящика
 - `senderName` — имя отправителя ||
 |#
+
+Метод находит только активные ящики, подключенные по IMAP, к которым у пользователя есть доступ. Для отключенного ящика, чужого ящика без открытого доступа и несуществующего `id` метод возвращает одну и ту же ошибку `BITRIX_REST_V3_EXCEPTION_ENTITYNOTFOUNDEXCEPTION`.
 
 ## Примеры кода
 
@@ -48,7 +50,7 @@
 
 {% note info "" %}
 
-Вызов нового api отличается добавлением параметра `/api/` в запросе:
+Вызов нового API отличается добавлением параметра `/api/` в запросе:
 
 `https://{адрес_установки}/rest/api/{id_пользователя}/{токен_вебхука}/mail.mailbox.get`
 
@@ -62,7 +64,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":1,"select":["id","name","email","senderName"]}' \
+    -d '{"id":15,"select":["id","name","email","senderName"]}' \
     https://**put_your_bitrix24_address**/rest/api/**put_your_user_id_here**/**put_your_webhook_here**/mail.mailbox.get
     ```
 
@@ -72,7 +74,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":1,"select":["id","name","email","senderName"],"auth":"**put_access_token_here**"}' \
+    -d '{"id":15,"select":["id","name","email","senderName"],"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/api/mail.mailbox.get
     ```
 
@@ -100,7 +102,7 @@
       const response = await $b24.actions.v3.call.make<MailboxGetResult>({
         method: 'mail.mailbox.get',
         params: {
-          id: 1,
+          id: 15,
           select: [
             'id',
             'name',
@@ -138,7 +140,7 @@
           const response = await $b24.actions.v3.call.make({
             method: 'mail.mailbox.get',
             params: {
-              id: 1,
+              id: 15,
               select: [
                 'id',
                 'name',
@@ -172,6 +174,9 @@
     ```python
     from b24pysdk.errors import BitrixAPIError, BitrixSDKException
 
+    # client = Client(bitrix_token, prefer_version=3)
+    # методы mail доступны только у клиента REST 3.0
+
     select = [
         "id",
         "name",
@@ -181,7 +186,7 @@
 
     try:
         bitrix_response = client.mail.mailbox.get(
-            bitrix_id=1,
+            bitrix_id=15,
             select=select,
         ).response
         result = bitrix_response.result
@@ -198,9 +203,10 @@
     except Exception as error:
         print(f"Непредвиденная ошибка: {error}")
     ```
+
 - PHP
 
-    SDK пока не поддерживают в вызовах адрес /rest/api/. Используйте прямые HTTP-запросы, например, через curl, fetch.
+    SDK пока не поддерживает вызовы по адресу `/rest/api/`. Используйте прямой HTTP-запрос, например через cURL или fetch.
 
     ```php
     try {
@@ -209,7 +215,7 @@
             ->call(
                 'mail.mailbox.get',
                 [
-                    'id' => 1,
+                    'id' => 15,
                     'select' => [
                         'id',
                         'name',
@@ -233,13 +239,13 @@
 
 - BX24.js
 
-    SDK пока не поддерживают в вызовах адрес /rest/api/. Используйте прямые HTTP-запросы, например, через curl, fetch.
+    SDK пока не поддерживает вызовы по адресу `/rest/api/`. Используйте прямой HTTP-запрос, например через cURL или fetch.
 
     ```js
     BX24.callMethod(
         'mail.mailbox.get',
         {
-            id: 1,
+            id: 15,
             select: [
                 'id',
                 'name',
@@ -247,16 +253,18 @@
                 'senderName'
             ]
         },
-        function(result){
-            console.info(result.data());
-            console.log(result);
+        result => {
+            if (result.error())
+                console.error(result.error());
+            else
+                console.dir(result.data());
         }
     );
     ```
 
 - PHP CRest
 
-    SDK пока не поддерживают в вызовах адрес /rest/api/. Используйте прямые HTTP-запросы, например, через curl, fetch.
+    SDK пока не поддерживает вызовы по адресу `/rest/api/`. Используйте прямой HTTP-запрос, например через cURL или fetch.
 
     ```php
     require_once('crest.php');
@@ -264,7 +272,7 @@
     $result = CRest::call(
         'mail.mailbox.get',
         [
-            'id' => 1,
+            'id' => 15,
             'select' => [
                 'id',
                 'name',
@@ -284,7 +292,7 @@
     ```go
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "mail.mailbox.get", b24.Params{
-    	"id":     1,
+    	"id":     15,
     	"select": []string{"id", "name", "email", "senderName"},
     }, b24.WithIdempotent())
     if err != nil {
@@ -319,20 +327,20 @@ HTTP-статус: **200**
 {
     "result": {
         "item": {
-            "id": 1,
-            "name": "Рабочая почта",
-            "email": "user@example.com",
-            "senderName": "Иван Петров"
+            "id": 15,
+            "name": "sales@example.com",
+            "email": "sales@example.com",
+            "senderName": "Отдел продаж"
         }
     },
     "time": {
-        "start": 1779819427,
-        "finish": 1779819427.356922,
-        "duration": 0.356921911239624,
+        "start": 1796745315,
+        "finish": 1796745315.412871,
+        "duration": 0.4128708839416504,
         "processing": 0,
-        "date_start": "2026-05-26T21:17:07+03:00",
-        "date_finish": "2026-05-26T21:17:07+03:00",
-        "operating_reset_at": 1779820027,
+        "date_start": "2026-12-08T18:55:15+03:00",
+        "date_finish": "2026-12-08T18:55:15+03:00",
+        "operating_reset_at": 1796745915,
         "operating": 0
     }
 }
@@ -346,7 +354,15 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../data-types.md) | Объект с данными ответа ||
 || **item**
-[`object`](../../data-types.md) | Объект почтового ящика. Структура ответа зависит от `select` ||
+[`object`](../../data-types.md) | Объект почтового ящика. Приходят все поля независимо от `select` ||
+|| **id**
+[`integer`](../../data-types.md) | Идентификатор почтового ящика ||
+|| **name**
+[`string`](../../data-types.md) | Имя почтового ящика. По умолчанию совпадает с адресом ящика ||
+|| **email**
+[`string`](../../data-types.md) | Адрес почтового ящика ||
+|| **senderName**
+[`string`](../../data-types.md) | Имя отправителя, которое задано в настройках ящика. Если имя не задано, приходит пустая строка `""` ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -359,7 +375,7 @@ HTTP-статус: **400**
 {
     "error": {
         "code": "BITRIX_REST_V3_EXCEPTION_ENTITYNOTFOUNDEXCEPTION",
-        "message": "Запись с ID = `1` не найдена"
+        "message": "Запись с ID = `999` не найдена"
     }
 }
 ```
@@ -377,22 +393,38 @@ HTTP-статус: **400**
 || `id` | Обязательное поле `id` не указано | Добавьте `id` в тело запроса ||
 |#
 
-#### Ошибки доступа
-
-Код ошибки: `BITRIX_REST_V3_EXCEPTION_ACCESSDENIEDEXCEPTION`
-
-#|
-|| **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `-` | Доступ запрещен | Проверьте права пользователя и scope `mail` ||
-|#
-
 #### Ошибки нахождения данных
 
 Код ошибки: `BITRIX_REST_V3_EXCEPTION_ENTITYNOTFOUNDEXCEPTION`
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `id` | Запись с указанным идентификатором не найдена | Укажите идентификатор существующего объекта ||
+|| `id` | Запись с ID = `999` не найдена | Ящик не существует, отключен или у пользователя нет к нему доступа. Нечисловое значение `id`, например `abc`, метод считает равным `0` и возвращает эту же ошибку с ID = `0`. Получите идентификатор методом [mail.mailbox.list](./mail-mailbox-list.md) ||
+|#
+
+#### Ошибки в параметре select
+
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_UNKNOWNDTOPROPERTYEXCEPTION`
+
+#|
+|| **Поле** | **Описание ошибки** | **Как исправить** ||
+|| `select` | Неизвестное поле `foo` для сущности `MailboxDto` | Передайте только поля из списка параметра `select` ||
+|#
+
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_INVALIDSELECTEXCEPTION`
+
+#|
+|| **Поле** | **Описание ошибки** | **Как исправить** ||
+|| `select` | Не удается распознать выражение select `["id"]` | Элемент `select` — массив или объект, например `{"select":[["id"]]}` или `{"select":[{"a":"id"}]}`. Передайте плоский массив строк: `["id","email"]` ||
+|#
+
+#### Ошибки доступа
+
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_ACCESSDENIEDEXCEPTION`
+
+#|
+|| **Поле** | **Описание ошибки** | **Как исправить** ||
+|| `-` | Доступ запрещен | Проверьте, что у приложения или вебхука есть scope `mail` ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
@@ -400,5 +432,7 @@ HTTP-статус: **400**
 ## Продолжите изучение
 
 - [{#T}](./mail-mailbox-list.md)
+- [{#T}](./mail-mailbox-senders.md)
 - [{#T}](./mail-mailbox-field-list.md)
+- [{#T}](../message/mail-message-list.md)
 - [{#T}](./index.md)

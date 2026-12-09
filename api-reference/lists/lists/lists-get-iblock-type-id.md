@@ -11,9 +11,9 @@
 
 > Scope: [`lists`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: пользователь с правом «Чтение» для списков
+> Кто может выполнять метод: пользователь с правом на чтение списка
 
-Метод `lists.get.iblock.type.id` возвращает идентификатор типа инфоблока.
+Метод `lists.get.iblock.type.id` возвращает идентификатор типа любого доступного пользователю инфоблока, в том числе списка, по его идентификатору или символьному коду.
 
 ## Параметры метода
 
@@ -22,21 +22,27 @@
 #|
 || **Название**
 `тип` | **Описание** ||
-|| **IBLOCK_ID***
-[`integer`](../../data-types.md) | Идентификатор инфоблока.
+|| **IBLOCK_ID**
+[`integer`](../../data-types.md) | Идентификатор списка или другого инфоблока. Обязателен, если не передан `IBLOCK_CODE`.
 
-Идентификатор можно получить с помощью метода [lists.get](../lists/lists-get.md) ||
-|| **IBLOCK_CODE*** 
-[`string`](../../data-types.md) | Cимвольный код инфоблока.
+Идентификатор можно получить из результата метода [lists.add](./lists-add.md) или методом [lists.get](./lists-get.md) ||
+|| **IBLOCK_CODE**
+[`string`](../../data-types.md) | Символьный код списка или другого инфоблока. Обязателен, если не передан `IBLOCK_ID`.
 
-Код можно получить с помощью метода [lists.get](../lists/lists-get.md)
+Метод [lists.add](./lists-add.md) не создает списки с повторяющимся кодом, но инфоблоки, созданные другими способами, могут иметь одинаковый код. В этом случае метод возвращает тип первого найденного инфоблока.
 
-{% note info "" %}
+Код можно получить методом [lists.get](./lists-get.md).
 
-Необходимо указать хотя бы один из параметров: `IBLOCK_ID` или `IBLOCK_CODE`
-
-{% endnote %} ||
+Передайте только один из параметров ||
 |#
+
+{% note warning "" %}
+
+Не передавайте `IBLOCK_ID` и `IBLOCK_CODE` одновременно. В этом случае метод не фильтрует инфоблоки и возвращает тип первого доступного инфоблока Битрикс24, а не нужного списка.
+
+{% endnote %}
+
+Полученный тип передавайте в параметре `IBLOCK_TYPE_ID` методов [lists.get](./lists-get.md), [lists.update](./lists-update.md), [lists.delete](./lists-delete.md) и других методов `lists.*`.
 
 ## Примеры кода
 
@@ -50,7 +56,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"IBLOCK_ID":87}' \
+    -d '{"IBLOCK_ID":253}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/lists.get.iblock.type.id
     ```
 
@@ -60,7 +66,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"IBLOCK_ID":87,"auth":"**put_access_token_here**"}' \
+    -d '{"IBLOCK_ID":253,"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/lists.get.iblock.type.id
     ```
 
@@ -78,7 +84,7 @@
       const response = await $b24.actions.v2.call.make<string | null>({
         method: 'lists.get.iblock.type.id',
         params: {
-          IBLOCK_ID: 87,
+          IBLOCK_ID: 253,
         },
         requestId: Text.getUuidRfc4122()
       })
@@ -110,7 +116,7 @@
           const response = await $b24.actions.v2.call.make({
             method: 'lists.get.iblock.type.id',
             params: {
-              IBLOCK_ID: 87,
+              IBLOCK_ID: 253,
             },
             requestId: B24Js.Text.getUuidRfc4122()
           })
@@ -140,7 +146,7 @@
 
     try:
         bitrix_response = client.lists.get.iblock.type.id(
-            iblock_id=87,
+            iblock_id=253,
         ).response
         result = bitrix_response.result
         print(result)
@@ -156,6 +162,7 @@
     except Exception as error:
         print(f"Непредвиденная ошибка: {error}")
     ```
+
 - PHP
 
     ```php
@@ -165,7 +172,7 @@
             ->call(
                 'lists.get.iblock.type.id',
                 [
-                    'IBLOCK_ID' => 87
+                    'IBLOCK_ID' => 253
                 ]
             );
 
@@ -174,7 +181,6 @@
             ->getResult();
 
         echo 'Success: ' . print_r($result, true);
-        processData($result);
 
     } catch (Throwable $e) {
         error_log($e->getMessage());
@@ -188,7 +194,7 @@
     BX24.callMethod(
      'lists.get.iblock.type.id',
      {
-        IBLOCK_ID: 87
+        IBLOCK_ID: 253
      },
         function(res) {
             if (res.error()) {
@@ -208,7 +214,7 @@
     $result = CRest::call(
         'lists.get.iblock.type.id',
         [
-            'IBLOCK_ID' => 87
+            'IBLOCK_ID' => 253
         ]
     );
 
@@ -222,17 +228,21 @@
     ```go
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "lists.get.iblock.type.id", b24.Params{
-    	"IBLOCK_ID": 87,
-    })
+    	"IBLOCK_ID": 253,
+    }, b24.WithIdempotent())
     if err != nil {
     	return fmt.Errorf("lists.get.iblock.type.id: %w", err)
     }
 
-    var value string
+    var value *string
     if err := json.Unmarshal(res.Result, &value); err != nil {
     	return fmt.Errorf("разбор ответа: %w", err)
     }
-    fmt.Println("результат:", value)
+    if value == nil {
+    	fmt.Println("инфоблок не найден или нет доступа")
+    } else {
+    	fmt.Println("тип инфоблока:", *value)
+    }
     ```
 
 {% endlist %}
@@ -245,13 +255,13 @@ HTTP-статус: **200**
 {
     "result": "lists",
     "time": {
-        "start": 1764775444,
-        "finish": 1764775444.66342,
-        "duration": 0.6634199619293213,
+        "start": 1796745425,
+        "finish": 1796745425.699608,
+        "duration": 0.6996080875396729,
         "processing": 0,
-        "date_start": "2025-12-03T18:24:04+03:00",
-        "date_finish": "2025-12-03T18:24:04+03:00",
-        "operating_reset_at": 1764776044,
+        "date_start": "2026-12-08T18:57:05+03:00",
+        "date_finish": "2026-12-08T18:57:05+03:00",
+        "operating_reset_at": 1796746025,
         "operating": 0
     }
 }
@@ -263,18 +273,36 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`string`](../../data-types.md) | Идентификатор типа инфоблока.
+[`string`](../../data-types.md) | Идентификатор типа инфоблока, например `lists`, `bitrix_processes` или `lists_socnet`.
 
-Возвращает `null`, если инфоблок не найден или параметры неверны ||
+Возвращает `null`, если список не найден, у пользователя нет права на его чтение или в `IBLOCK_ID` передано не число. Ошибку метод в этих случаях не возвращает ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
 
+HTTP-статус: **400**
+
+```json
+{
+    "error": "ERROR_REQUIRED_PARAMETERS_MISSING",
+    "error_description": "Required parameter \"IBLOCK_ID\" is missing"
+}
+```
+
+{% include notitle [обработка ошибок](../../../_includes/error-info.md) %}
+
+### Возможные коды ошибок
+
+#|
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter "IBLOCK_ID" is missing | Не передан ни `IBLOCK_ID`, ни `IBLOCK_CODE` ||
+|#
+
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 
-## Продолжите изучение 
+## Продолжите изучение
 
 - [{#T}](./lists-add.md)
 - [{#T}](./lists-update.md)

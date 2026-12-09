@@ -28,14 +28,14 @@
 Стандартные типы:
 - `lists` — универсальные списки
 - `bitrix_processes` — процессы
-- `lists_socnet` — списки групп
+- `lists_socnet` — списки рабочих групп и проектов, нужен параметр `SOCNET_GROUP_ID`
 
 В коробочной версии можно также указать идентификатор произвольного существующего типа инфоблоков. `IBLOCK_ID` или `IBLOCK_CODE` должен указывать на инфоблок этого типа. Доступ к операции определяется стандартными правами пользователя на инфоблок, раздел или элемент ||
 || **IBLOCK_ID***
 [`integer`](../../data-types.md) | Идентификатор инфоблока.
 
 Идентификатор можно получить с помощью метода [lists.get](../lists/lists-get.md) ||
-|| **IBLOCK_CODE*** 
+|| **IBLOCK_CODE***
 [`string`](../../data-types.md) | Символьный код инфоблока.
 
 Код можно получить с помощью метода [lists.get](../lists/lists-get.md)
@@ -46,103 +46,85 @@
 
 {% endnote %} ||
 || **ELEMENT_ID**
-[`integer`](../../data-types.md) | Идентификатор элемента.
+[`integer`](../../data-types.md) | Идентификатор элемента. Передайте, чтобы получить один элемент.
 
-Идентификатор можно получить с помощью метода [lists.element.get](./lists-element-get.md) ||
+Идентификатор возвращает метод [lists.element.add](./lists-element-add.md) при создании элемента ||
 || **ELEMENT_CODE**
-[`string`](../../data-types.md) | Символьный код элемента.
+[`string`](../../data-types.md) | Символьный код элемента. Передайте, чтобы получить один элемент по коду.
 
-Код можно получить с помощью метода [lists.element.get](./lists-element-get.md)
+Если переданы `ELEMENT_ID` и `ELEMENT_CODE`, элемент должен совпасть по обоим значениям ||
+|| **SOCNET_GROUP_ID**
+[`integer`](../../data-types.md) | Идентификатор рабочей группы или проекта. Обязателен для типа `lists_socnet`, в группе должен быть включен инструмент «Списки». Для типов `lists` и `bitrix_processes` не передавайте параметр, иначе метод вернет ошибку доступа.
 
-{% note info "" %}
-
-Чтобы получить данные элемента, необходимо указать хотя бы один из параметров: `ELEMENT_ID` и `ELEMENT_CODE`
-
-{% endnote %} ||
+Идентификатор можно получить с помощью методов [socialnetwork.api.workgroup.list](../../sonet-group/socialnetwork-api-workgroup-list.md), [sonet_group.get](../../sonet-group/sonet-group-get.md) и [sonet_group.user.groups](../../sonet-group/sonet-group-user-groups.md) ||
 || **SELECT**
-[`array`](../../data-types.md) | Массив содержит список полей, которые необходимо выбрать. Если поля не указаны, возвращаются все доступные по умолчанию.
+[`array`](../../data-types.md) | Список полей, которые нужно вернуть. Если параметр не передан, возвращаются все поля списка и заполненные свойства.
 
-Доступные поля:
+Поля, которые можно выбрать всегда:
 - `ID` — идентификатор элемента
-- `CODE` — код элемента
+- `IBLOCK_ID` — идентификатор списка
 - `NAME` — название элемента
-- `IBLOCK_SECTION_ID` — идентификатор раздела, в который добавляется элемент
+- `IBLOCK_SECTION_ID` — идентификатор раздела, в котором находится элемент
 - `CREATED_BY` — идентификатор пользователя, создавшего элемент
-- `CREATED_USER_NAME` — имя пользователя, создавшего элемент (устаревшее)
-- `ACTIVE_TO` — дата окончания активности (устаревшее)
-- `BP_PUBLISHED` — публикация в рамках бизнес-процесса (устаревшее)
+- `BP_PUBLISHED` — признак публикации в рамках бизнес-процесса
+- `CODE` — символьный код элемента
+
+Поля, которые приходят, только если они добавлены в список:
 - `DATE_CREATE` — дата создания элемента
-- `PREVIEW_TEXT` — текст анонса (устаревшее)
-- `DETAIL_TEXT` — детальный текст (устаревшее)
-- `SORT` — сортировка
-- `PREVIEW_TEXT_TYPE` — тип текста анонса (устаревшее)
-- `DETAIL_TEXT_TYPE` — тип детального текста (устаревшее)
-- `PROPERTY_PropertyId` — пользовательские свойства
+- `TIMESTAMP_X` — дата изменения элемента
+- `MODIFIED_BY` — идентификатор пользователя, изменившего элемент
+- `CREATED_USER_NAME`, `USER_NAME` — имена создавшего и изменившего элемент пользователей, приходят вместе с полями «Кем создан» и «Кем изменен»
+- `ACTIVE_FROM`, `ACTIVE_TO` — даты начала и окончания активности
+- `SORT` — индекс сортировки
+- `PREVIEW_TEXT`, `DETAIL_TEXT` — текст анонса и детальный текст
+- `PREVIEW_PICTURE`, `DETAIL_PICTURE` — идентификаторы изображений
 
-  Идентификатор свойства можно получить с помощью метода [lists.field.get](../fields/lists-field-get.md).
+Свойства указывайте в формате `PROPERTY_PropertyId`, где `PropertyId` — числовой идентификатор свойства. Символьный код свойства в `SELECT` не поддерживается. Идентификатор свойства можно получить с помощью метода [lists.field.get](../fields/lists-field-get.md).
 
-Поле `ID` приходит всегда. Поля и свойства, которых нет в списке, метод пропускает без ошибки
-||
+Поле `ID` приходит всегда. Поля и свойства, которых нет в списке, метод пропускает без ошибки ||
 || **FILTER**
-[`object`] | Объект для фильтрации полей элементов в формате `{"field_1": "value_1", ... "field_N": "value_N"}`. Фильтруемое поле может принимать значения:
+[`object`](../../data-types.md) | Условия отбора элементов в формате `{"поле": "значение"}`. Если не передать `ELEMENT_ID`, `ELEMENT_CODE` и `FILTER`, метод вернет все элементы списка.
 
+Поля для фильтрации:
 - `ID` — идентификатор элемента
 - `NAME` — название элемента
-- `IBLOCK_SECTION_ID` — идентификатор раздела, в который добавляется элемент
+- `SECTION_ID` — идентификатор раздела. Поле `IBLOCK_SECTION_ID` в фильтре не поддерживается
 - `CREATED_BY` — идентификатор пользователя, создавшего элемент
-- `ACTIVE_TO` — дата окончания активности (устаревшее)
-- `BP_PUBLISHED` — публикация в рамках бизнес-процесса (устаревшее)
+- `MODIFIED_BY` — идентификатор пользователя, изменившего элемент
 - `DATE_CREATE` — дата создания элемента
-- `PREVIEW_TEXT` — текст анонса (устаревшее)
-- `DETAIL_TEXT` — детальный текст (устаревшее)
-- `SORT` — сортировка
-- `PREVIEW_TEXT_TYPE` — тип текста анонса (устаревшее)
-- `DETAIL_TEXT_TYPE` — тип детального текста (устаревшее)
-- `PROPERTY_PropertyId` — пользовательские свойства
+- `TIMESTAMP_X` — дата изменения элемента
+- `SORT` — индекс сортировки
+- `ACTIVE_FROM`, `ACTIVE_TO` — даты начала и окончания активности
+- `PREVIEW_TEXT`, `DETAIL_TEXT` — тексты анонса и детальный текст
+- `PROPERTY_PropertyId` или `PROPERTY_CODE` — пользовательское свойство по числовому идентификатору или символьному коду
 
-  Идентификатор свойства можно получить с помощью метода [lists.field.get](../fields/lists-field-get.md).
+Даты передавайте в формате ISO 8601, например `2025-01-01T00:00:00+03:00`, или `2025-01-01`.
 
-Ключу можно задать дополнительный префикс, уточняющий поведение фильтра. Возможные значения префикса:
-- `>=` — больше либо равно
-- `>` — больше
-- `<=` — меньше либо равно
-- `<` — меньше
-- `=` — равно, точное совпадение. Используется по умолчанию
-- `!=`, `!` — не равно
-- `@` — IN, в качестве значения передается массив
-- `!@` — NOT IN, в качестве значения передается массив
-- `%` — LIKE, поиск по подстроке. Символ `%` в значении фильтра передавать не нужно. Поиск ищет подстроку в любой позиции строки
-- `=%` — LIKE, поиск по подстроке. Символ `%` нужно передавать в значении. Примеры:
-    - `"мол%"` — ищет значения, начинающиеся с «мол»
-    - `"%мол"` — ищет значения, заканчивающиеся на «мол»
-    - `"%мол%"` — ищет значения, где «мол» может быть в любой позиции
-- `!%` — NOT LIKE, поиск по подстроке. Символ `%` в значении фильтра передавать не нужно. Поиск идет с обеих сторон
-- `!=%` — NOT LIKE, поиск по подстроке. Символ `%` нужно передавать в значении. Примеры:
-    - `"мол%"` — ищет значения, не начинающиеся с «мол»
-    - `"%мол"` — ищет значения, не заканчивающиеся на «мол»
-    - `"%мол%"` — ищет значения, где подстроки «мол» нет в любой позиции
+Префикс перед названием поля задает условие:
+- без префикса — равно. Для строк можно использовать маску `%`: `"ноут%"` найдет значения, которые начинаются с «ноут». Если передать массив, метод найдет элементы с любым из значений
+- `=` — точное совпадение
+- `!` — не равно
+- `>`, `>=`, `<`, `<=` — больше, больше или равно, меньше, меньше или равно
+- `><` — в диапазоне, значение передается массивом `[от, до]`
+- `!><` — вне диапазона, значение передается массивом `[от, до]`
+- `%` — содержит подстроку без учета регистра. Символ `%` в значении передавать не нужно
+- `!%` — не содержит подстроку
 
-Для поля `ID` поддерживаются префиксы `=`, `!`, `>`, `>=`, `<`, `<=`. Операторы `!=`, `@`, `!@`, `=%`, `!=%` для него не поддерживаются. Если передать неподдерживаемый оператор, метод вернет ошибку `ERROR_ARGUMENT`.
+Префикс `*` метод принимает без ошибки, но находит только значения, которые полностью совпадают со строкой без учета регистра. Для поиска по части строки используйте `%`.
 
-Фильтр `{"FILTER": {">=ID": 6983}}` вернет элементы с идентификатором `6983` и больше. Чтобы получить один конкретный элемент, укажите его идентификатор в параметре `ELEMENT_ID`.
-
-Если не передать идентификатор элемента и не задать условия для фильтрации, будут возвращены все элементы списка
+Префиксы `!=`, `@`, `!@`, `=%`, `!=%` метод не поддерживает и возвращает ошибку `ERROR_ARGUMENT`. Для отбора по списку значений передайте массив без префикса: `{"ID": [6983, 6999]}`
 ||
 || **ELEMENT_ORDER**
-[`object`](../../data-types.md) | Объект для сортировки полей элементов в формате `{"field_1": "value_1", ... "field_N": "value_N"}`.
+[`object`](../../data-types.md) | Сортировка в формате `{"поле": "направление"}`. По умолчанию элементы сортируются по `ID` по возрастанию.
 
-Направление сортировки может принимать значения:
+Направление сортировки:
 - `asc` — по возрастанию
 - `desc` — по убыванию
-  
-Не поддерживается сортировка множественных свойств, а также свойств:
-- `S:Money` — тип деньги
-- `PREVIEW_TEXT`
-- `DETAIL_TEXT`
-- `S:ECrm` — тип привязка к элементам CRM
-- `S:map_yandex` — тип привязка к Яндекс.Карте
-- `S:DiskFile` — тип Файл (Диск)
-- `IBLOCK_SECTION_ID` ||
+- `nulls,asc`, `asc,nulls`, `nulls,desc`, `desc,nulls` — по возрастанию или убыванию, пустые значения в начале или в конце
+
+Сортировать можно по `ID`, системным полям списка и одиночным свойствам. Не поддерживается сортировка по множественным свойствам, полям `IBLOCK_SECTION_ID`, `PREVIEW_TEXT`, `DETAIL_TEXT`, `PREVIEW_PICTURE`, `DETAIL_PICTURE`, служебным полям `BIZPROC` Бизнес-процессы и `COMMENTS` Комментарии и свойствам типов `S:Money` Деньги, `S:ECrm` Привязка к элементам CRM, `S:map_yandex` Привязка к Яндекс.Карте, `S:DiskFile` Файл (Диск).
+
+Неподдерживаемые поля и направления метод пропускает без ошибки ||
 || **start**
 [`integer`](../../data-types.md) | Параметр используется для управления постраничной навигацией.
 
@@ -167,7 +149,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"IBLOCK_TYPE_ID":"lists","IBLOCK_ID":47,"ELEMENT_ID":6999,"SELECT":["ID","CODE","NAME","IBLOCK_SECTION_ID","DATE_CREATE","PROPERTY_951","PROPERTY_1003"],"FILTER":{"NAME":"%Тестовый%","<=DATE_CREATE":"2025-12-31",">=DATE_CREATE":"2025-01-01"},"ELEMENT_ORDER":{"NAME":"asc"},"start":0}' \
+    -d '{"IBLOCK_TYPE_ID":"lists","IBLOCK_ID":47,"SELECT":["ID","CODE","NAME","IBLOCK_SECTION_ID","DATE_CREATE","PROPERTY_951","PROPERTY_1003"],"FILTER":{"NAME":"%ноутбук%","<=DATE_CREATE":"2025-12-31",">=DATE_CREATE":"2025-01-01"},"ELEMENT_ORDER":{"NAME":"asc"},"start":0}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/lists.element.get
     ```
 
@@ -177,7 +159,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"IBLOCK_TYPE_ID":"lists","IBLOCK_ID":47,"ELEMENT_ID":6999,"SELECT":["ID","CODE","NAME","IBLOCK_SECTION_ID","DATE_CREATE","PROPERTY_951","PROPERTY_1003"],"FILTER":{"NAME":"%Тестовый%","<=DATE_CREATE":"2025-12-31",">=DATE_CREATE":"2025-01-01"},"ELEMENT_ORDER":{"NAME":"asc"},"start":0,"auth":"**put_access_token_here**"}' \
+    -d '{"IBLOCK_TYPE_ID":"lists","IBLOCK_ID":47,"SELECT":["ID","CODE","NAME","IBLOCK_SECTION_ID","DATE_CREATE","PROPERTY_951","PROPERTY_1003"],"FILTER":{"NAME":"%ноутбук%","<=DATE_CREATE":"2025-12-31",">=DATE_CREATE":"2025-01-01"},"ELEMENT_ORDER":{"NAME":"asc"},"start":0,"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/lists.element.get
     ```
 
@@ -195,11 +177,13 @@
     type ElementData = {
       ID: string
       NAME: string
-      CODE: string
+      CODE: string | null
       IBLOCK_SECTION_ID: string | null
-      CREATED_BY: string
-      PROPERTY_951: Record<string, string>
-      PROPERTY_1003: Record<string, string>
+      // Comes only if the list has the "Created on" field
+      DATE_CREATE?: string
+      // Properties without values are not returned
+      PROPERTY_951?: Record<string, string>
+      PROPERTY_1003?: Record<string, string>
     }
 
     try {
@@ -213,7 +197,6 @@
         params: {
           IBLOCK_TYPE_ID: 'lists',
           IBLOCK_ID: 47,
-          ELEMENT_ID: 6999,
           SELECT: [
             'ID',
             'CODE',
@@ -224,7 +207,7 @@
             'PROPERTY_1003',
           ],
           FILTER: {
-            NAME: '%Test%',
+            NAME: '%ноутбук%',
             '>=DATE_CREATE': '2025-01-01',
             '<=DATE_CREATE': '2025-12-31',
           },
@@ -270,7 +253,6 @@
             params: {
               IBLOCK_TYPE_ID: 'lists',
               IBLOCK_ID: 47,
-              ELEMENT_ID: 6999,
               SELECT: [
                 'ID',
                 'CODE',
@@ -281,7 +263,7 @@
                 'PROPERTY_1003',
               ],
               FILTER: {
-                NAME: '%Test%',
+                NAME: '%ноутбук%',
                 '>=DATE_CREATE': '2025-01-01',
                 '<=DATE_CREATE': '2025-12-31',
               },
@@ -313,6 +295,8 @@
 
 - Python
 
+    Пример
+
     ```python
     from b24pysdk.errors import BitrixAPIError, BitrixSDKException
 
@@ -326,8 +310,8 @@
         "PROPERTY_1003",
     ]
 
-    filter = {
-        "NAME": "%Тестовый%",
+    element_filter = {
+        "NAME": "%ноутбук%",
         "<=DATE_CREATE": "2025-12-31",
         ">=DATE_CREATE": "2025-01-01",
     }
@@ -340,9 +324,8 @@
         bitrix_response = client.lists.element.get(
             iblock_type_id='lists',
             iblock_id=47,
-            element_id=6999,
             select=select,
-            filter=filter,
+            filter=element_filter,
             element_order=element_order,
             start=0,
         ).response
@@ -360,6 +343,37 @@
     except Exception as error:
         print(f"Непредвиденная ошибка: {error}")
     ```
+
+    Пример `as_list`: получение всех страниц одним списком
+
+    ```python
+    bitrix_response = client.lists.element.get(
+        iblock_type_id='lists',
+        iblock_id=47,
+        select=select,
+        filter=element_filter,
+        element_order=element_order,
+    ).as_list().response
+
+    for element in bitrix_response.result:
+        print(element["ID"], element["NAME"])
+    ```
+
+    Пример `as_list_fast`: обход по `ID` без своей сортировки
+
+    ```python
+    # ELEMENT_ORDER и start не передавайте: порядок и страницы задает SDK
+    bitrix_response = client.lists.element.get(
+        iblock_type_id='lists',
+        iblock_id=47,
+        select=select,
+        filter=element_filter,
+    ).as_list_fast(descending=True).response
+
+    for element in bitrix_response.result:
+        print(element["ID"], element["NAME"])
+    ```
+
 - PHP
 
     ```php
@@ -371,7 +385,6 @@
                 [
                     'IBLOCK_TYPE_ID' => 'lists',
                     'IBLOCK_ID' => 47,
-                    'ELEMENT_ID' => 6999,
                     'SELECT' => [
                         'ID',
                         'CODE',
@@ -382,7 +395,7 @@
                         'PROPERTY_1003'
                     ],
                     'FILTER' => [
-                        'NAME' => '%Тестовый%',
+                        'NAME' => '%ноутбук%',
                         '>=DATE_CREATE' => '2025-01-01',
                         '<=DATE_CREATE' => '2025-12-31'
                     ],
@@ -398,7 +411,6 @@
             ->getResult();
 
         echo 'Success: ' . print_r($result, true);
-        processData($result);
 
     } catch (Throwable $e) {
         error_log($e->getMessage());
@@ -414,24 +426,24 @@
         {
             IBLOCK_TYPE_ID: 'lists',
             IBLOCK_ID: 47,
-            ELEMENT_ID: 6999,
             SELECT: [
                 'ID',
                 'CODE',
                 'NAME',
-                `IBLOCK_SECTION_ID`,
+                'IBLOCK_SECTION_ID',
                 'DATE_CREATE',
                 'PROPERTY_951',
                 'PROPERTY_1003'
             ],
             FILTER: {
-                NAME: '%Тестовый%',
+                NAME: '%ноутбук%',
                 '>=DATE_CREATE': '2025-01-01',
                 '<=DATE_CREATE': '2025-12-31'
             },
             ELEMENT_ORDER: {
                 NAME: 'asc'
-            }
+            },
+            start: 0
         },
         function(res) {
             if (res.error()) {
@@ -457,7 +469,6 @@
         [
             'IBLOCK_TYPE_ID' => 'lists',
             'IBLOCK_ID' => 47,
-            'ELEMENT_ID' => 6999,
             'SELECT' => [
                 'ID',
                 'CODE',
@@ -468,7 +479,7 @@
                 'PROPERTY_1003'
             ],
             'FILTER' => [
-                'NAME' => '%Тестовый%',
+                'NAME' => '%ноутбук%',
                 '>=DATE_CREATE' => '2025-01-01',
                 '<=DATE_CREATE' => '2025-12-31'
             ],
@@ -491,10 +502,9 @@
     res, err := client.Core().Call(ctx, "lists.element.get", b24.Params{
     	"IBLOCK_TYPE_ID": "lists",
     	"IBLOCK_ID":      47,
-    	"ELEMENT_ID":     6999,
     	"SELECT":         []string{"ID", "CODE", "NAME", "IBLOCK_SECTION_ID", "DATE_CREATE", "PROPERTY_951", "PROPERTY_1003"},
     	"FILTER": b24.Params{
-    		"NAME":          "%Тестовый%",
+    		"NAME":          "%ноутбук%",
     		"<=DATE_CREATE": "2025-12-31",
     		">=DATE_CREATE": "2025-01-01",
     	},
@@ -508,10 +518,13 @@
     }
 
     var items []struct {
-    	ID        b24.ID `json:"ID"`
-    	Name      string `json:"NAME"`
-    	CreatedBy string `json:"CREATED_BY"`
-    	Code      string `json:"CODE"`
+    	ID              b24.ID            `json:"ID"`
+    	Name            string            `json:"NAME"`
+    	Code            *string           `json:"CODE"`
+    	IblockSectionID *string           `json:"IBLOCK_SECTION_ID"`
+    	DateCreate      string            `json:"DATE_CREATE,omitempty"`
+    	Property951     map[string]string `json:"PROPERTY_951,omitempty"`
+    	Property1003    map[string]string `json:"PROPERTY_1003,omitempty"`
     }
     if err := json.Unmarshal(res.Result, &items); err != nil {
     	return fmt.Errorf("разбор ответа: %w", err)
@@ -531,21 +544,31 @@ HTTP-статус: **200**
 {
     "result": [
         {
-        "ID": "6999",
-        "NAME": "Тестовый элемент",
-        "IBLOCK_SECTION_ID": null,
-        "CREATED_BY": "1269",
-        "CODE": "test_element",
-        "PROPERTY_951": {
-            "3743": "1269",
-            "3745": "1271"
+            "ID": "6999",
+            "NAME": "Закупка ноутбуков",
+            "IBLOCK_SECTION_ID": null,
+            "CODE": "laptop_purchase",
+            "DATE_CREATE": "11/19/2025 01:59:20 pm",
+            "PROPERTY_1003": {
+                "3747": "12/31/2024 11:59:59 pm"
+            },
+            "PROPERTY_951": {
+                "3743": "15",
+                "3745": "27"
+            }
         },
-        "PROPERTY_1003": {
-            "3747": "12/31/2024 11:59:59 pm"
-        }
+        {
+            "ID": "7011",
+            "NAME": "Закупка ноутбуков для бухгалтерии",
+            "IBLOCK_SECTION_ID": "13",
+            "CODE": "laptop_purchase_accounting",
+            "DATE_CREATE": "11/18/2025 10:15:42 am",
+            "PROPERTY_951": {
+                "3761": "15"
+            }
         }
     ],
-    "total": 1,
+    "total": 2,
     "time": {
         "start": 1763656328,
         "finish": 1763656328.442951,
@@ -567,7 +590,9 @@ HTTP-статус: **200**
 || **result**
 [`array`](../../data-types.md) | Массив элементов. Если передан `ELEMENT_ID` или `ELEMENT_CODE`, в массиве один элемент [(подробное описание)](#element).
 
-Пустой массив означает, что в списке нет элементов, элементы не соответствуют фильтру или элемента с указанным `ELEMENT_ID` нет. Ошибки в этом случае метод не возвращает ||
+Пустой массив означает, что в списке нет элементов, элементы не соответствуют фильтру или элемента с указанным `ELEMENT_ID` или `ELEMENT_CODE` нет. Для несуществующего элемента пустой массив приходит пользователю с правом чтения всего списка. Если у пользователя есть права только на отдельные элементы, метод вернет ошибку `ACCESS_DENIED` ||
+|| **next**
+[`integer`](../../data-types.md) | Значение `start` для следующей страницы. Приходит, если найдено больше элементов, чем помещается на текущей странице ||
 || **total**
 [`integer`](../../data-types.md) | Общее количество найденных элементов. Если элементов нет, поле не возвращается ||
 || **time**
@@ -602,14 +627,16 @@ HTTP-статус: **200**
 - `Y` — опубликован
 - `N` — не опубликован ||
 || **CODE**
-[`string`](../../data-types.md) | Символьный код элемента. `null`, если код не задан ||
+[`string`](../../data-types.md) | Символьный код элемента. `null` или пустая строка, если код не задан ||
 || **DATE_CREATE**
 [`string`](../../data-types.md) | Дата создания элемента в формате Битрикс24, например `12/09/2025 12:49:30 pm`. Приходит, если в списке есть поле «Дата создания» ||
 || **PROPERTY_PropertyId**
 [`object`](../../data-types.md) | Значения пользовательского свойства с идентификатором `PropertyId` [(подробное описание)](#property) ||
 |#
 
-Поля `ACTIVE_FROM`, `ACTIVE_TO`, `SORT`, `PREVIEW_TEXT`, `DETAIL_TEXT`, `PREVIEW_TEXT_TYPE`, `DETAIL_TEXT_TYPE` приходят, если они добавлены в список.
+Поля `TIMESTAMP_X`, `ACTIVE_FROM`, `ACTIVE_TO`, `SORT`, `PREVIEW_TEXT`, `DETAIL_TEXT`, `PREVIEW_PICTURE`, `DETAIL_PICTURE` приходят, если они добавлены в список.
+
+Если в `ELEMENT_ORDER` указано свойство, в каждый элемент добавляются служебные поля сортировки `PROPERTY_PropertyId_VALUE` и `PROPERTY_PropertyId_VALUE_ID`, для свойства типа Число — еще `PROPERTY_PropertyId_VALUE_NUM`. Они приходят, даже если свойства нет в `SELECT`.
 
 #### Значения свойства PROPERTY_PropertyId {#property}
 
@@ -618,16 +645,16 @@ HTTP-статус: **200**
 ```json
 {
     "PROPERTY_951": {
-        "3743": "1269",
-        "3745": "1271"
+        "3743": "15",
+        "3745": "27"
     }
 }
 ```
 
-В примере свойство `951` типа «Привязка к сотруднику» хранит два значения: сотрудников `1269` и `1271`. У значений идентификаторы `3743` и `3745`.
+В примере свойство `951` типа «Привязка к сотруднику» хранит два значения: сотрудников `15` и `27`. У значений идентификаторы `3743` и `3745`.
 
 Формат значения зависит от типа свойства:
-- `S`, `N`, `L`, `E`, `S:employee`, `S:ECrm` — строка с значением, идентификатором варианта списка, элемента, сотрудника или объекта CRM
+- `S`, `N`, `L`, `E`, `S:employee`, `S:ECrm` — строка со значением, идентификатором варианта списка, элемента, сотрудника или объекта CRM. Число приходит строкой с точкой, например `"12.5"`
 - `S:Date`, `S:DateTime` — строка с датой в формате Битрикс24
 - `F` — строка с идентификатором файла. Ссылку на файл возвращает метод [lists.element.get.file.url](./lists-element-get-file-url.md)
 - `S:DiskFile` — массив идентификаторов прикрепленных файлов Диска
@@ -640,8 +667,8 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error":"ERROR_REQUIRED_PARAMETERS_MISSING",
-    "error_description":"Required parameter is missing"
+    "error": "ERROR_ARGUMENT",
+    "error_description": "Filter operation not allowed: @"
 }
 ```
 
@@ -651,9 +678,16 @@ HTTP-статус: **400**
 
 #|
 || **Статус** | **Код** | **Описание** | **Значение** ||
-|| `400` | `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter `X` is missing | Обязательный параметр не передан ||
-|| `400` | `ERROR_IBLOCK_NOT_FOUND` | Iblock not found | Инфоблок не найден ||
-|| `400` | `ACCESS_DENIED` | Access denied | Недостаточно прав для чтения коллекции элементов или элемента с указанным `ELEMENT_ID`/`ELEMENT_CODE` ||
+|| `400` | `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter "IBLOCK_TYPE_ID" is missing | Не передан параметр `IBLOCK_TYPE_ID` ||
+|| `400` | `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter "IBLOCK_CODE" is missing | Не передан ни `IBLOCK_ID`, ни `IBLOCK_CODE` ||
+|| `400` | `ERROR_IBLOCK_NOT_FOUND` | Iblock not found | Список с указанным `IBLOCK_ID` или `IBLOCK_CODE` не найден ||
+|| `400` | `0` | Неверный тип информационного блока. | Тип из `IBLOCK_TYPE_ID` не существует или не совпадает с типом списка либо `SOCNET_GROUP_ID` передан для списка не типа `lists_socnet` ||
+|| `400` | `ACCESS_DENIED` | Нет прав для просмотра и редактирования списка. | У пользователя нет права читать элементы списка или элемент с указанным `ELEMENT_ID` или `ELEMENT_CODE` ||
+|| `400` | `ACCESS_DENIED` | Функционал списков для этой группы отключен. | В группе из `SOCNET_GROUP_ID` выключен инструмент «Списки» ||
+|| `400` | `ACCESS_DENIED` | Access denied | У пользователя нет права на просмотр списков группы из `SOCNET_GROUP_ID` или группы, к которой относится список ||
+|| `403` | `ACCESS_DENIED` | Access denied! Available only on extended plans | Универсальные списки или процессы недоступны на тарифе Битрикс24 ||
+|| `400` | `ERROR_ARGUMENT` | Filter operation not allowed: @ | В `FILTER` передан неподдерживаемый префикс. В тексте ошибки — переданный префикс ||
+|| `400` | `ERROR_ARGUMENT` | Filter field not allowed: IBLOCK_SECTION_ID | В `FILTER` передано поле, по которому нельзя фильтровать. В тексте ошибки — название поля ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

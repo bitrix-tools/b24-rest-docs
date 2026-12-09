@@ -28,15 +28,15 @@
 Стандартные типы:
 - `lists` — универсальные списки
 - `bitrix_processes` — процессы
-- `lists_socnet` — списки групп
+- `lists_socnet` — списки рабочих групп и проектов, нужен параметр `SOCNET_GROUP_ID`
 
 В коробочной версии можно также указать идентификатор произвольного существующего типа инфоблоков. `IBLOCK_ID` или `IBLOCK_CODE` должен указывать на инфоблок этого типа. Доступ к операции определяется стандартными правами пользователя на инфоблок, раздел или элемент ||
 || **IBLOCK_ID***
 [`integer`](../../data-types.md) | Идентификатор инфоблока.
 
 Идентификатор можно получить с помощью метода [lists.get](../lists/lists-get.md) ||
-|| **IBLOCK_CODE*** 
-[`string`](../../data-types.md) | Cимвольный код инфоблока.
+|| **IBLOCK_CODE***
+[`string`](../../data-types.md) | Символьный код инфоблока.
 
 Код можно получить с помощью метода [lists.get](../lists/lists-get.md)
 
@@ -46,26 +46,28 @@
 
 {% endnote %} ||
 || **ELEMENT_CODE***
-[`string`](../../data-types.md) | Символьный код элемента ||
-|| **FIELDS***
-[`array`](../../data-types.md) | Массив полей.
+[`string`](../../data-types.md) | Символьный код элемента. Должен быть уникальным внутри списка: если элемент с таким кодом уже есть, метод вернет ошибку `ERROR_ELEMENT_ALREADY_EXISTS`.
 
-[Подробное описание](#parametr-fields) ||
+По коду элемент можно получить, изменить и удалить без идентификатора ||
+|| **FIELDS***
+[`object`](../../data-types.md) | Значения полей элемента в формате `{"поле": "значение"}` [(подробное описание)](#parametr-fields) ||
 || **IBLOCK_SECTION_ID**
 [`integer`](../../data-types.md) | Идентификатор раздела, в который добавляется элемент.
 
-Если параметр не передается, элемент создается в корне списка. Значение по умолчанию — `0`.
+Значение по умолчанию — `0`, элемент создается в корне списка. Раздел можно передать и в `FIELDS.IBLOCK_SECTION_ID`, тогда значение из `FIELDS` важнее.
 
 Идентификатор можно получить с помощью метода [lists.section.get](../sections/lists-section-get.md) ||
+|| **SOCNET_GROUP_ID**
+[`integer`](../../data-types.md) | Идентификатор рабочей группы или проекта. Обязателен для типа `lists_socnet`, в группе должен быть включен инструмент «Списки». Для типов `lists` и `bitrix_processes` не передавайте параметр, иначе метод вернет ошибку доступа.
+
+Идентификатор можно получить с помощью методов [socialnetwork.api.workgroup.list](../../sonet-group/socialnetwork-api-workgroup-list.md), [sonet_group.get](../../sonet-group/sonet-group-get.md) и [sonet_group.user.groups](../../sonet-group/sonet-group-user-groups.md) ||
 || **LIST_ELEMENT_URL**
-[`string`](../../data-types.md) | Шаблон адреса к элементам списка.
+[`string`](../../data-types.md) | Шаблон адреса страницы элемента. Сохраняется для всего списка и используется в ссылках на элементы, например в бизнес-процессах.
 
 Поддерживает замены: `#list_id#`, `#section_id#`, `#element_id#`, `#group_id#` ||
 |#
 
 ### Параметр FIELDS {#parametr-fields}
-
-{% include [Сноска об обязательных параметрах](../../../_includes/required.md) %}
 
 #|
 || **Название**
@@ -76,20 +78,32 @@
 [`array`](../../data-types.md) | Изображение для анонса, если поле добавлено в список. Передайте массив из имени файла и его содержимого в [base64](../../files/how-to-upload-files.md), например `["image.png", "iVBORw0KGgo..."]`. Идентификатор файла метод не принимает и возвращает ошибку `ERROR_ELEMENT_FIELD_VALUE` ||
 || **DETAIL_PICTURE**
 [`array`](../../data-types.md) | Детальное изображение, если поле добавлено в список. Передается так же, как `PREVIEW_PICTURE` ||
-|| **PROPERTY_PropertyId** | Пользовательские свойства.
+|| **IBLOCK_SECTION_ID**
+[`integer`](../../data-types.md) | Идентификатор раздела. Если передан, заменяет одноименный параметр метода ||
+|| **PROPERTY_PropertyId**
+[`string`](../../data-types.md) \| [`array`](../../data-types.md) | Значение пользовательского свойства, где `PropertyId` — числовой идентификатор свойства, например `PROPERTY_951`. Символьный код свойства в ключе метод не принимает.
 
-Любое свойство элемента можно настроить как множественное. Для множественных свойств передавайте массив, даже если значение только одно. 
-  
-Чтобы передать значение в поле типа Файл укажите:
-- для типа Файл — [base64](../../files/how-to-upload-files.md) или массив с названием и base64
-- для типа Файл (Диск) — идентификатор файла с Диска
+Для множественного свойства передавайте массив, даже если значение одно.
 
-||
+Формат значения зависит от типа свойства:
+- `S` Строка, `S:HTML` HTML/текст — строка
+- `N` Число — число или строка с числом, запятая допускается как разделитель дробной части
+- `L` Список — идентификатор варианта значения
+- `S:Date` Дата, `S:DateTime` Дата/Время — дата в формате ISO 8601, например `2024-12-31T23:59:59+03:00`, или `2024-12-31 23:59:59`
+- `S:Money` Деньги — строка `сумма|валюта`, например `1500.50|RUB`
+- `S:map_yandex` Привязка к Яндекс.Карте — строка `широта,долгота`, например `55.751244,37.618423`
+- `S:employee` Привязка к сотруднику — идентификатор пользователя
+- `E` Привязка к элементам — идентификатор элемента другого списка
+- `S:ECrm` Привязка к элементам CRM — идентификатор объекта или идентификатор с префиксом, [подробнее](./index.md#relations)
+- `F` Файл — массив из имени файла и содержимого в [base64](../../files/how-to-upload-files.md), например `["contract.pdf", "JVBERi0xLjQ..."]`. Идентификатор файла метод не принимает
+- `S:DiskFile` Файл (Диск) — идентификатор файла Диска с префиксом `n`, например `n4213`
+
+Типы и идентификаторы свойств списка возвращает метод [lists.field.get](../fields/lists-field-get.md) ||
 |#
 
 {% note info "" %}
 
-Получить данные о полях списка можно с помощью метода [lists.field.get](../fields/lists-field-get.md)
+Кроме `NAME` передайте все поля, которые отмечены в списке как обязательные. Если обязательное поле не заполнено, метод вернет ошибку `ERROR_ELEMENT_FIELD_VALUE` с названием поля.
 
 {% endnote %}
 
@@ -105,7 +119,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"IBLOCK_TYPE_ID":"lists","IBLOCK_ID":47,"ELEMENT_CODE":"test_element","LIST_ELEMENT_URL":"#list_id#/element/#section_id#/#element_id#/","FIELDS":{"NAME":"Тестовый элемент","PROPERTY_951":["1269","1271"],"PROPERTY_1003":"2024-12-31 23:59:59"}}' \
+    -d '{"IBLOCK_TYPE_ID":"lists","IBLOCK_ID":47,"ELEMENT_CODE":"laptop_purchase","LIST_ELEMENT_URL":"#list_id#/element/#section_id#/#element_id#/","FIELDS":{"NAME":"Закупка ноутбуков","PROPERTY_951":["15","27"],"PROPERTY_1003":"2024-12-31 23:59:59"}}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/lists.element.add
     ```
 
@@ -115,7 +129,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"IBLOCK_TYPE_ID":"lists","IBLOCK_ID":47,"ELEMENT_CODE":"test_element","LIST_ELEMENT_URL":"#list_id#/element/#section_id#/#element_id#/","FIELDS":{"NAME":"Тестовый элемент","PROPERTY_951":["1269","1271"],"PROPERTY_1003":"2024-12-31 23:59:59"},"auth":"**put_access_token_here**"}' \
+    -d '{"IBLOCK_TYPE_ID":"lists","IBLOCK_ID":47,"ELEMENT_CODE":"laptop_purchase","LIST_ELEMENT_URL":"#list_id#/element/#section_id#/#element_id#/","FIELDS":{"NAME":"Закупка ноутбуков","PROPERTY_951":["15","27"],"PROPERTY_1003":"2024-12-31 23:59:59"},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/lists.element.add
     ```
 
@@ -135,11 +149,11 @@
         params: {
           IBLOCK_TYPE_ID: 'lists',
           IBLOCK_ID: 47,
-          ELEMENT_CODE: 'test_element',
+          ELEMENT_CODE: 'laptop_purchase',
           LIST_ELEMENT_URL: '#list_id#/element/#section_id#/#element_id#/',
           FIELDS: {
-            NAME: 'Test element',
-            PROPERTY_951: ['1269', '1271'],
+            NAME: 'Закупка ноутбуков',
+            PROPERTY_951: ['15', '27'],
             PROPERTY_1003: '2024-12-31 23:59:59',
           },
         },
@@ -175,11 +189,11 @@
             params: {
               IBLOCK_TYPE_ID: 'lists',
               IBLOCK_ID: 47,
-              ELEMENT_CODE: 'test_element',
+              ELEMENT_CODE: 'laptop_purchase',
               LIST_ELEMENT_URL: '#list_id#/element/#section_id#/#element_id#/',
               FIELDS: {
-                NAME: 'Test element',
-                PROPERTY_951: ['1269', '1271'],
+                NAME: 'Закупка ноутбуков',
+                PROPERTY_951: ['15', '27'],
                 PROPERTY_1003: '2024-12-31 23:59:59',
               },
             },
@@ -210,10 +224,10 @@
     from b24pysdk.errors import BitrixAPIError, BitrixSDKException
 
     fields = {
-        "NAME": "Тестовый элемент",
+        "NAME": "Закупка ноутбуков",
         "PROPERTY_951": [
-            "1269",
-            "1271",
+            "15",
+            "27",
         ],
         "PROPERTY_1003": "2024-12-31 23:59:59",
     }
@@ -222,7 +236,7 @@
         bitrix_response = client.lists.element.add(
             iblock_type_id="lists",
             iblock_id=47,
-            element_code="test_element",
+            element_code="laptop_purchase",
             list_element_url="#list_id#/element/#section_id#/#element_id#/",
             fields=fields,
         ).response
@@ -240,6 +254,7 @@
     except Exception as error:
         print(f"Непредвиденная ошибка: {error}")
     ```
+
 - PHP
 
     ```php
@@ -251,11 +266,11 @@
                 [
                     'IBLOCK_TYPE_ID' => 'lists',
                     'IBLOCK_ID' => 47,
-                    'ELEMENT_CODE' => 'test_element',
+                    'ELEMENT_CODE' => 'laptop_purchase',
                     'LIST_ELEMENT_URL' => '#list_id#/element/#section_id#/#element_id#/',
                     'FIELDS' => [
-                        'NAME' => 'Тестовый элемент',
-                        'PROPERTY_951' => ["1269", "1271"],
+                        'NAME' => 'Закупка ноутбуков',
+                        'PROPERTY_951' => ["15", "27"],
                         'PROPERTY_1003' => "2024-12-31 23:59:59"
                     ]
                 ]
@@ -266,7 +281,6 @@
             ->getResult();
 
         echo 'Success: ' . print_r($result, true);
-        processData($result);
 
     } catch (Throwable $e) {
         error_log($e->getMessage());
@@ -282,11 +296,11 @@
         {
             IBLOCK_TYPE_ID: 'lists',
             IBLOCK_ID: 47,
-            ELEMENT_CODE: 'test_element',
+            ELEMENT_CODE: 'laptop_purchase',
             LIST_ELEMENT_URL: '#list_id#/element/#section_id#/#element_id#/',
             FIELDS: {
-                NAME: 'Тестовый элемент',
-                PROPERTY_951: ["1269", "1271"], // Пользовательское свойство типа Строка (множественное)
+                NAME: 'Закупка ноутбуков',
+                PROPERTY_951: ["15", "27"], // Свойство типа Привязка к сотруднику (множественное)
                 PROPERTY_1003: "2024-12-31 23:59:59" // Пользовательское свойство типа Дата/Время
             }
         },
@@ -310,11 +324,11 @@
         [
             'IBLOCK_TYPE_ID' => 'lists',
             'IBLOCK_ID' => 47,
-            'ELEMENT_CODE' => 'test_element',
+            'ELEMENT_CODE' => 'laptop_purchase',
             'LIST_ELEMENT_URL' => '#list_id#/element/#section_id#/#element_id#/',
             'FIELDS' => [
-                'NAME' => 'Тестовый элемент',
-                'PROPERTY_951' => ["1269", "1271"],
+                'NAME' => 'Закупка ноутбуков',
+                'PROPERTY_951' => ["15", "27"],
                 'PROPERTY_1003' => "2024-12-31 23:59:59"
             ]
         ]
@@ -332,11 +346,11 @@
     res, err := client.Core().Call(ctx, "lists.element.add", b24.Params{
     	"IBLOCK_TYPE_ID":   "lists",
     	"IBLOCK_ID":        47,
-    	"ELEMENT_CODE":     "test_element",
+    	"ELEMENT_CODE":     "laptop_purchase",
     	"LIST_ELEMENT_URL": "#list_id#/element/#section_id#/#element_id#/",
     	"FIELDS": b24.Params{
-    		"NAME":          "Тестовый элемент",
-    		"PROPERTY_951":  []string{"1269", "1271"},
+    		"NAME":          "Закупка ноутбуков",
+    		"PROPERTY_951":  []string{"15", "27"},
     		"PROPERTY_1003": "2024-12-31 23:59:59",
     	},
     })
@@ -390,8 +404,8 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error":"ERROR_ELEMENT_FIELD_VALUE",
-    "error_description":"Writing file values by ID is not supported"
+    "error": "ERROR_ELEMENT_FIELD_VALUE",
+    "error_description": "Writing file values by ID is not supported"
 }
 ```
 
@@ -400,20 +414,35 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter `X` is missing | Обязательный параметр не передан ||
-|| `ERROR_IBLOCK_NOT_FOUND` | Iblock not found | Инфоблок не найден ||
-|| `ERROR_ELEMENT_ALREADY_EXISTS` | Element already exists | Элемент с таким `CODE` уже существует ||
-|| `ERROR_ADD_ELEMENT` | — | Ошибка при добавлении элемента ||
-|| `ERROR_ELEMENT_FIELD_VALUE` | Writing file values by ID is not supported | В `PREVIEW_PICTURE`, `DETAIL_PICTURE` или свойство типа Файл передан идентификатор файла. Передайте файл массивом из имени и содержимого в base64 ||
-|| `ACCESS_DENIED` | Access denied | Недостаточно прав для добавления элемента ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter "IBLOCK_TYPE_ID" is missing | Не передан параметр `IBLOCK_TYPE_ID` ||
+|| `400` | `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter "IBLOCK_CODE" is missing | Не передан ни `IBLOCK_ID`, ни `IBLOCK_CODE` ||
+|| `400` | `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter "ELEMENT_CODE" is missing | Не передан параметр `ELEMENT_CODE` ||
+|| `400` | `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter "NAME" is missing | В `FIELDS` не передано поле `NAME` ||
+|| `400` | `ERROR_IBLOCK_NOT_FOUND` | Iblock not found | Список с указанным `IBLOCK_ID` или `IBLOCK_CODE` не найден ||
+|| `400` | `0` | Неверный тип информационного блока. | Тип из `IBLOCK_TYPE_ID` не существует или не совпадает с типом списка либо `SOCNET_GROUP_ID` передан для списка не типа `lists_socnet` ||
+|| `400` | `ACCESS_DENIED` | Нет прав для просмотра и редактирования списка. | У пользователя нет права добавлять элементы в список ||
+|| `400` | `ACCESS_DENIED` | Access denied | Раздел `IBLOCK_SECTION_ID` не найден в списке или передан не числом ||
+|| `400` | `ACCESS_DENIED` | Функционал списков для этой группы отключен. | В группе из `SOCNET_GROUP_ID` выключен инструмент «Списки» ||
+|| `400` | `ACCESS_DENIED` | Access denied | У пользователя нет права на просмотр списков группы из `SOCNET_GROUP_ID` или группы, к которой относится список ||
+|| `403` | `ACCESS_DENIED` | Access denied! Available only on extended plans | Универсальные списки или процессы недоступны на тарифе Битрикс24 ||
+|| `400` | `ERROR_ELEMENT_PARAM_VALUE` | Value of the "ELEMENT_CODE" is not correct | В `ELEMENT_CODE` передан массив или объект вместо строки ||
+|| `400` | `ERROR_ELEMENT_ALREADY_EXISTS` | Element already exists | В списке уже есть элемент с таким `ELEMENT_CODE` ||
+|| `400` | `ERROR_ELEMENT_FIELD_VALUE` | The field "Ответственный" is required | Не заполнено обязательное поле списка. В тексте ошибки — название поля ||
+|| `400` | `ERROR_ELEMENT_FIELD_VALUE` | Value of the "Сумма" field is not correct | В свойство типа Число передано не число или в свойство типа Привязка к элементам CRM передан недоступный объект ||
+|| `400` | `ERROR_ELEMENT_FIELD_VALUE` | Wrong format value of field `PROPERTY_1339`. | В одиночное свойство типа Строка, Число, Список или Привязка к элементам передано несколько значений, или значение свойства передано вложенным массивом. В тексте ошибки — ключ свойства ||
+|| `400` | `ERROR_ELEMENT_FIELD_VALUE` | Writing file values by ID is not supported | В `PREVIEW_PICTURE`, `DETAIL_PICTURE` или свойство типа Файл передан идентификатор файла. Передайте файл массивом из имени и содержимого в base64 ||
+|| `400` | `ERROR_ADD_ELEMENT` | Неверный формат поля "Привязка к сотруднику" | Значение не прошло проверку при сохранении, например в свойство типа Привязка к сотруднику передан не идентификатор пользователя. В тексте ошибки — название типа поля, в конце текста приходит HTML-тег `<br>` ||
+|| `400` | `ERROR_ADD_ELEMENT` | Workflow constants need to be configured | У списка есть бизнес-процесс с автозапуском при создании элемента, и в нем не настроены константы ||
+|| `400` | `0` | Internal error adding list element. Try adding again. | Внутренняя ошибка при сохранении элемента. Повторите запрос ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 
-## Продолжите изучение 
+## Продолжите изучение
 
 - [{#T}](./lists-element-update.md)
 - [{#T}](./lists-element-get.md)
 - [{#T}](./lists-element-delete.md)
 - [{#T}](./lists-element-get-file-url.md)
+- [{#T}](../fields/lists-field-get.md)
