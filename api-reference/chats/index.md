@@ -49,7 +49,7 @@
 || `sgXXX` | Чат рабочей группы или проекта, где `XXX` — идентификатор группы | `sg17` ||
 |#
 
-Часть методов принимает не `DIALOG_ID`, а числовой `CHAT_ID` — то же значение без префикса `chat`.
+Часть методов принимает не `DIALOG_ID`, а числовой `CHAT_ID`. У группового чата `CHAT_ID` — это `DIALOG_ID` без префикса `chat`: `chat2935` → `2935`. `CHAT_ID` личного диалога и чата рабочей группы возвращает метод [im.dialog.get](./im-dialog-get.md) в поле `id`.
 
 Чаты, связанные с CRM, задачами, календарем и открытыми линиями, находят по паре `ENTITY_TYPE` и `ENTITY_ID` методом [im.chat.get](./im-chat-get.md).
 
@@ -57,11 +57,27 @@
 
 - методы `im.*` и `im.v2.*` работают в scope `im`. Исключение — методы `imbot.app.*` из подраздела [Устаревшее](./outdated/index.md), им нужен scope `imbot`
 - методы отправки уведомлений [im.notify](./notifications/im-notify.md), [im.notify.personal.add](./notifications/im-notify-personal-add.md) и [im.notify.system.add](./notifications/im-notify-system-add.md) нельзя вызвать с сессионной авторизацией — вызывайте их через вебхук или с токеном приложения
-- при вызове через вебхук теги `TAG` и `SUB_TAG` передаются вместе с `CLIENT_ID`
+- теги уведомлений `TAG` и `SUB_TAG` сохраняются, только если метод отправки вызывает приложение. При вызове через вебхук теги игнорируются без ошибки
 - размер сериализованного вложения `ATTACH` ограничен 60 000 символов
-- в методах поиска поисковая фраза — не короче двух символов, `LIMIT` — максимум 50
 - аватар чата передается строкой Base64, максимальный размер изображения — 5000×5000 пикселей
-- содержимое файла для загрузки в чат передается строкой Base64, максимальный размер — 100 МБ
+- метод [im.v2.File.upload](../chat-bots/chat-bots-v2/im.v2/files/file-upload.md) принимает содержимое файла строкой Base64, максимальный размер файла — 100 МБ
+- в [im.search.chat.list](./search/im-search-chat-list.md) и [im.search.user.list](./search/im-search-user-list.md) поисковая фраза — не короче двух символов
+
+## Ответ методов и пагинация
+
+- регистр имен полей в ответе зависит от метода и даже от уровня ответа: поля чата в [im.dialog.get](./im-dialog-get.md) и в элементах `items` метода [im.recent.list](./im-recent-list.md) приходят в нижнем регистре, например `chat_id`, а у [im.counters.get](./im-counters-get.md) без `JSON=Y` и у [im.disk.file.commit](./files/im-disk-file-commit.md) — в верхнем, например `CHAT_UNREAD`. Точные имена берите со страницы метода
+- [im.search.user.list](./search/im-search-user-list.md) возвращает объект, где ключ — идентификатор пользователя. Остальные методы поиска возвращают массив
+- методы поиска листаются по `OFFSET` и `LIMIT`, `LIMIT` — максимум 50. В ответе `total` — сколько всего найдено, `next` — смещение для следующей страницы. На последней странице `next` нет
+- [im.recent.list](./im-recent-list.md) листается по `OFFSET` и `LIMIT`. Выборка закончена, когда в ответе пришло `hasMore` = `false`. Подробнее — в разделе [Как получить все чаты](./im-recent-list.md#pagination)
+- [im.dialog.messages.get](./messages/im-dialog-messages-get.md) листается по `LAST_ID` — к более старым сообщениям — или по `FIRST_ID` — к более новым. Подробнее — в разделе [Как получить всю историю](./messages/im-dialog-messages-get.md#pagination)
+- [im.notify.get](./notifications/im-notify-get.md) листается по `LAST_ID` вместе с `LAST_TYPE`
+
+## Типовые ошибки
+
+- если не передан идентификатор чата, метод возвращает HTTP-статус **400** и ошибку `DIALOG_ID_EMPTY` или `CHAT_ID_EMPTY` — по имени параметра, который ожидает метод
+- если чата нет или он недоступен пользователю, методы, которые работают с чатом по `DIALOG_ID` или `CHAT_ID`, обычно возвращают ошибку `ACCESS_ERROR`. HTTP-статус и текст ошибки зависят от метода: статус — **403** или **400**, текст — например, `You do not have access to the specified dialog` или `You don't have access to this chat`
+
+Системные ошибки авторизации, доступа и лимитов описаны в статье [Коды ошибок](../../error-codes.md). Остальные коды и причины приведены на страницах методов.
 
 ## Как начать работу
 
@@ -240,7 +256,7 @@
 || **Метод** | **Описание** ||
 || [im.recent.pin](./special-operations/im-recent-pin.md) | Закрепляет чат вверху списка ||
 || [im.recent.unread](./special-operations/im-recent-unread.md) | Ставит или снимает у чата метку «не прочитано» ||
-|| [im.dialog.read.all](./special-operations/im-dialog-read-all.md) | Устанавливает признак «прочитано» для всех чатов пользователя ||
+|| [im.dialog.read.all](./special-operations/im-dialog-read-all.md) | Отмечает прочитанными все чаты и уведомления пользователя ||
 || [im.chat.mute](./special-operations/im-chat-mute.md) | Отключает уведомления от чата ||
 || [im.recent.hide](./special-operations/im-recent-hide.md) | Удаляет чат из списка последних ||
 |#
