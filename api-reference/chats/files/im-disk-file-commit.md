@@ -25,9 +25,9 @@
 - один из параметров идентификатора чата — `CHAT_ID` или `DIALOG_ID`
 - один из параметров идентификатора файла — `FILE_ID` или `UPLOAD_ID`
 
-Если передать несколько параметров одновременно, метод обрабатывает только первый.
+Если передать оба параметра из пары, метод берет `DIALOG_ID`, а не `CHAT_ID`, и `FILE_ID`, а не `UPLOAD_ID`.
 
-Получить идентификатор нового файла можно после загрузки методом [disk.folder.upload.file](../../disk/folder/disk-folder-upload-file.md). Получить идентификатор существующего файла можно методом:
+Получить идентификатор нового файла можно после загрузки методом [disk.folder.uploadfile](../../disk/folder/disk-folder-upload-file.md). Получить идентификатор существующего файла можно методом:
 - [disk.storage.getchildren](../../disk/storage/disk-storage-get-children.md) — если файл находится в корне хранилища
 - [disk.folder.getchildren](../../disk/folder/disk-folder-get-children.md) — если файл находится в папке
 
@@ -52,13 +52,17 @@
 
 Обязателен, если не передан `CHAT_ID` ||
 || **FILE_ID***
-[`integer`](../../data-types.md) | Идентификатор файла на Диске. Можно передать массив.
+[`integer`](../../data-types.md)
+[`array`](../../data-types.md) | Идентификатор файла, который лежит на Диске вне папки чата, например на личном Диске пользователя. Можно передать массив идентификаторов.
+
+Метод копирует файл в папку чата и отправляет копию с новым идентификатором.
 
 Обязателен, если не передан `UPLOAD_ID` ||
 || **UPLOAD_ID***
-[`integer`](../../data-types.md) | Идентификатор файла на Диске. Можно передать массив.
+[`integer`](../../data-types.md)
+[`array`](../../data-types.md) | Идентификатор файла, который уже загружен в папку чата, например методом [disk.folder.uploadfile](../../disk/folder/disk-folder-upload-file.md). Папку чата возвращает [im.disk.folder.get](./im-disk-folder-get.md). Можно передать массив идентификаторов.
 
-Поддерживает дополнительный параметр `AS_FILE`, который позволяет отправить изображение без сжатия, в виде файла.
+Метод отправляет файл без копирования — идентификатор не меняется. Файл должен быть загружен текущим пользователем.
 
 Обязателен, если не передан `FILE_ID` ||
 || **MESSAGE**
@@ -69,10 +73,10 @@
 [`string`](../../data-types.md) | Параметр для чата Открытых линий
 
 Возможные значения:
-- `Y` — отправлять уведомление клиенту
-- `N` — не отправлять уведомление клиенту ||
+- `Y` — не отправлять сообщение с файлом клиенту
+- `N` — отправлять сообщение клиенту ||
 || **AS_FILE**
-[`string`](../../data-types.md) | Отправить как файл. Только для `UPLOAD_ID`.
+[`string`](../../data-types.md) | Отправить изображение как файл, без сжатия. Только для `UPLOAD_ID`.
 
 Возможные значения:
 - `Y` — да
@@ -91,7 +95,7 @@
     curl -X POST \
       -H "Content-Type: application/json" \
       -H "Accept: application/json" \
-      -d '{"CHAT_ID":1489,"FILE_ID":[5249,5250],"MESSAGE":"Документы по проекту"}' \
+      -d '{"CHAT_ID":1489,"UPLOAD_ID":5249,"MESSAGE":"Документы по проекту"}' \
       https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/im.disk.file.commit
     ```
 
@@ -101,7 +105,7 @@
     curl -X POST \
       -H "Content-Type: application/json" \
       -H "Accept: application/json" \
-      -d '{"CHAT_ID":1489,"FILE_ID":[5249,5250],"MESSAGE":"Документы по проекту","auth":"**put_access_token_here**"}' \
+      -d '{"CHAT_ID":1489,"UPLOAD_ID":5249,"MESSAGE":"Документы по проекту","auth":"**put_access_token_here**"}' \
       https://**put_your_bitrix24_address**/rest/im.disk.file.commit
     ```
 
@@ -130,6 +134,7 @@
       isTranscribable: boolean
       isVideoNote: boolean
       isVoiceNote: boolean
+      duration: number | null
     }
 
     type FileModelItem = {
@@ -141,14 +146,14 @@
       links: {
         download: string
         showInGrid: string
-        preview: string
+        preview?: string
       }
     }
 
     // Shape of the payload returned in result (match the "response handling" section of the page)
     type ImDiskFileCommitResult = {
       FILES: Record<string, FileUploadItem>
-      DISK_ID: string[]
+      DISK_ID: Array<string | number>
       FILE_MODELS: Record<string, FileModelItem>
       MESSAGE_ID: number
     }
@@ -158,8 +163,8 @@
         method: 'im.disk.file.commit',
         params: {
           CHAT_ID: 1489,
-          FILE_ID: [5249, 5250],
-          MESSAGE: 'Project documents',
+          UPLOAD_ID: 5249,
+          MESSAGE: 'Документы по проекту',
         },
         requestId: Text.getUuidRfc4122()
       })
@@ -192,8 +197,8 @@
             method: 'im.disk.file.commit',
             params: {
               CHAT_ID: 1489,
-              FILE_ID: [5249, 5250],
-              MESSAGE: 'Project documents',
+              UPLOAD_ID: 5249,
+              MESSAGE: 'Документы по проекту',
             },
             requestId: B24Js.Text.getUuidRfc4122()
           })
@@ -224,10 +229,7 @@
     try:
         bitrix_response = client.im.disk.file.commit(
             chat_id=1489,
-            file_id=[
-                5249,
-                5250,
-            ],
+            upload_id=5249,
             message="Документы по проекту",
         ).response
         result = bitrix_response.result
@@ -255,7 +257,7 @@
                 'im.disk.file.commit',
                 [
                     'CHAT_ID' => 1489,
-                    'FILE_ID' => [5249, 5250],
+                    'UPLOAD_ID' => 5249,
                     'MESSAGE' => 'Документы по проекту',
                 ]
             );
@@ -278,7 +280,7 @@
         'im.disk.file.commit',
         {
             CHAT_ID: 1489,
-            FILE_ID: [5249, 5250],
+            UPLOAD_ID: 5249,
             MESSAGE: 'Документы по проекту',
         },
         function(result)
@@ -304,7 +306,7 @@
         'im.disk.file.commit',
         [
             'CHAT_ID' => 1489,
-            'FILE_ID' => [5249, 5250],
+            'UPLOAD_ID' => 5249,
             'MESSAGE' => 'Документы по проекту',
         ]
     );
@@ -320,7 +322,7 @@
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "im.disk.file.commit", b24.Params{
     	"CHAT_ID": 1489,
-    	"FILE_ID": []int{5249, 5250},
+    	"UPLOAD_ID": 5249,
     	"MESSAGE": "Документы по проекту",
     })
     if err != nil {
@@ -383,7 +385,8 @@ HTTP-статус: **200**
                 },
                 "isTranscribable": false,
                 "isVideoNote": false,
-                "isVoiceNote": false
+                "isVoiceNote": false,
+                "duration": null
             }
         },
         "DISK_ID": [
@@ -452,7 +455,7 @@ HTTP-статус: **200**
 || **FILES**
 [`object`](../../data-types.md) | Данные добавленных файлов [(подробное описание)](#files-item) ||
 || **DISK_ID**
-[`array`](../../data-types.md) | Массив идентификаторов файлов на Диске ||
+[`array`](../../data-types.md) | Идентификаторы отправленных файлов на Диске. Для `FILE_ID` это идентификаторы копий в папке чата ||
 || **FILE_MODELS**
 [`object`](../../data-types.md) | Модели добавленных файлов на Диске [(подробное описание)](#file-models-item) ||
 || **MESSAGE_ID**
@@ -465,7 +468,7 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **upload{id}**
-[`object`](../../data-types.md) | Объект файла, где `id` — идентификатор файла загрузки [(подробное описание)](#files-upload-item) ||
+[`object`](../../data-types.md) | Объект файла. Ключ — `upload{id}`, если файл передан в `UPLOAD_ID`, или `disk{id}`, если в `FILE_ID`. `id` в ключе — переданный идентификатор [(подробное описание)](#files-upload-item) ||
 |#
 
 #### Объект FILES.upload\{id\} {#files-upload-item}
@@ -488,7 +491,8 @@ HTTP-статус: **200**
 || **size**
 [`integer`](../../data-types.md) | Размер файла в байтах ||
 || **image**
-[`object`](../../data-types.md) | Параметры изображения [(подробное описание)](#files-upload-image) ||
+[`object`](../../data-types.md)
+[`boolean`](../../data-types.md) | Размеры изображения или превью видео [(подробное описание)](#files-upload-image). Если размеров нет, например у документа, — `false` ||
 || **status**
 [`string`](../../data-types.md) | Статус обработки файла ||
 || **progress**
@@ -504,7 +508,8 @@ HTTP-статус: **200**
 || **urlDownload**
 [`string`](../../data-types.md) | Ссылка на скачивание файла ||
 || **viewerAttrs**
-[`object`](../../data-types.md) | Параметры просмотрщика файла [(подробное описание)](#files-upload-viewer-attrs) ||
+[`object`](../../data-types.md)
+[`null`](../../data-types.md) | Параметры просмотрщика файла [(подробное описание)](#files-upload-viewer-attrs). Если параметры получить не удалось — `null` ||
 || **mediaUrl**
 [`object`](../../data-types.md) | Ссылки на медиафайл [(подробное описание)](#files-upload-media-url) ||
 || **isTranscribable**
@@ -513,6 +518,8 @@ HTTP-статус: **200**
 [`boolean`](../../data-types.md) | Является ли файл видеосообщением ||
 || **isVoiceNote**
 [`boolean`](../../data-types.md) | Является ли файл голосовым сообщением ||
+|| **duration**
+[`integer`](../../data-types.md) | Длительность аудио или видео. У остальных файлов — `null` ||
 |#
 
 #### Объект image {#files-upload-image}
@@ -575,7 +582,7 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **upload{id}**
-[`object`](../../data-types.md) | Объект модели файла, где `id` — идентификатор файла загрузки [(подробное описание)](#file-models-upload-item) ||
+[`object`](../../data-types.md) | Объект модели файла. Ключ строится так же, как в `FILES`: `upload{id}` или `disk{id}` [(подробное описание)](#file-models-upload-item) ||
 |#
 
 #### Объект FILE_MODELS.upload\{id\} {#file-models-upload-item}
@@ -592,7 +599,7 @@ HTTP-статус: **200**
 || **updateTime**
 [`object`](../../data-types.md) | Дата обновления файла ||
 || **deleteTime**
-[`string`](../../data-types.md) | Дата удаления файла, может быть `null` ||
+[`null`](../../data-types.md) | Дата удаления файла. У только что отправленного файла — `null` ||
 || **code**
 [`string`](../../data-types.md) | Код типа файла ||
 || **xmlId**
@@ -637,7 +644,7 @@ HTTP-статус: **200**
 || **showInGrid**
 [`string`](../../data-types.md) | Ссылка на показ файла в сетке ||
 || **preview**
-[`string`](../../data-types.md) | Ссылка на превью файла ||
+[`string`](../../data-types.md) | Ссылка на превью файла. Есть только у файлов с превью, например у изображений ||
 |#
 
 ## Обработка ошибок
@@ -661,16 +668,16 @@ HTTP-статус: **400**
 - не передан один из обязательных параметров `CHAT_ID` или `DIALOG_ID`
 - передан пустой `CHAT_ID` ||
 || `400` | `DIALOG_ID_EMPTY` | Dialog ID can't be empty | Передан пустой или некорректный `DIALOG_ID` ||
-|| `400` | `FILES_ERROR` | List of files in not specified | Не передан один из обязательных параметров `FILE_ID` или `UPLOAD_ID` ||
-|| `400` | `SAVE_ERROR` | Error during saving file to chat | Возможные причины:
-- передан пустым `FILE_ID` или `UPLOAD_ID`
-- переданы несуществующие идентификаторы файлов ||
+|| `400` | `FILES_ERROR` | List of files in not specified | Не передан ни `FILE_ID`, ни `UPLOAD_ID`, или передан пустой массив ||
+|| `400` | `SAVE_ERROR` | Error during saving file to chat | Не удалось сохранить файл в чат, например файл из `UPLOAD_ID` загрузил другой пользователь ||
 || `400` | `DISK_QUOTA_EXCEEDED` | Disk quota exceeded | На Диске не хватает места, чтобы скопировать файлы из `FILE_ID` в папку чата. В ответе дополнительно приходит поле `infoHelperCode` ||
 || `400` | `INVALID_FILE_FORMAT` | — | Формат файла не поддерживается в чате BitrixGPT ||
 || `400` | `FILE_TOO_LARGE` | — | Превышен допустимый размер файла в чате BitrixGPT: 5 МиБ для обычного файла или 25 МиБ для голосового ||
 || `400` | `TOO_MANY_FILES` | — | В сообщение чата BitrixGPT добавлено больше 10 файлов ||
 || `400` | `FILE_METADATA_UNAVAILABLE` | — | Не удалось получить данные файла для проверки в чате BitrixGPT ||
-|| `403` | `ACCESS_ERROR` | You do not have access to the specified dialog | Недостаточно прав на просмотр диалога или передан несуществующий диалог ||
+|| `400` | `ACCESS_ERROR` | You don't have access to this chat | Пользователь не состоит в чате или чат не существует ||
+|| `403` | `FILE_ACCESS_ERROR` | You don't have access to the specified file | У пользователя нет доступа к файлу из `FILE_ID` или `UPLOAD_ID`, или файла с таким идентификатором нет ||
+|| `403` | `ACCESS_ERROR` | Action unavailable | Отправлять сообщения в общий чат запрещено настройками Битрикс24 ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

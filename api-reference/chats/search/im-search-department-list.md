@@ -82,26 +82,28 @@
       name: string
       first_name: string
       last_name: string
-      work_position: string
+      work_position: string | null
       color: string
       avatar: string
       avatar_hr: string
-      gender: string
+      gender: 'M' | 'F'
       birthday: string
       extranet: boolean
       network: boolean
       bot: boolean
       connector: boolean
       external_auth_id: string
+      internal_account: boolean
+      intranet_user: boolean
       status: string
-      idle: ISODate | false
-      last_activity_date: ISODate
+      idle: boolean
+      last_activity_date: ISODate | false
       mobile_last_date: ISODate | false
       desktop_last_date: ISODate | false
       absent: ISODate | false
       departments: number[]
-      phones: { work_phone?: string; inner_phone?: string } | false
-      bot_data: object | null
+      phones: { work_phone?: string; personal_mobile?: string; personal_phone?: string; inner_phone?: string } | false
+      bot_data: Record<string, unknown> | null
       type: string
       website: string
       email: string
@@ -117,15 +119,12 @@
     }
 
     try {
-      // im.search.department.list returns a single page (max 50 records). For the whole result set
-      // use a list helper: $b24.actions.v2.callList.make() returns every record as one
-      // array, $b24.actions.v2.fetchList.make() yields them in chunks (async generator).
-      // NOTE: the list helpers do not accept `order` (it is excluded from their params, so
-      // passing it is a TS error) — keep this call.make + `start` variant when sort matters.
+      // im.search.department.list returns one page (max 50 records). For the next page call it
+      // again with OFFSET increased by LIMIT while OFFSET is less than total.
       const response = await $b24.actions.v2.call.make<DepartmentItem[]>({
         method: 'im.search.department.list',
         params: {
-          FIND: 'Department',
+          FIND: 'Отдел',
           USER_DATA: 'Y',
           OFFSET: 0,
           LIMIT: 10,
@@ -157,15 +156,12 @@
           // Initialize the SDK inside a Bitrix24 frame
           const $b24 = await B24Js.initializeB24Frame()
 
-          // im.search.department.list returns a single page (max 50 records). For the whole result set
-          // use a list helper: $b24.actions.v2.callList.make() returns every record as one
-          // array, $b24.actions.v2.fetchList.make() yields them in chunks (async generator).
-          // NOTE: the list helpers do not accept `order` (it is excluded from their params, so
-          // passing it is a TS error) — keep this call.make + `start` variant when sort matters.
+          // im.search.department.list returns one page (max 50 records). For the next page call it
+          // again with OFFSET increased by LIMIT while OFFSET is less than total.
           const response = await $b24.actions.v2.call.make({
             method: 'im.search.department.list',
             params: {
-              FIND: 'Department',
+              FIND: 'Отдел',
               USER_DATA: 'Y',
               OFFSET: 0,
               LIMIT: 10,
@@ -198,7 +194,7 @@
 
     try:
         bitrix_response = client.im.search.department.list(
-            find="отдел",
+            find="Отдел",
             user_data=True,
             offset=0,
             limit=10,
@@ -333,6 +329,8 @@ HTTP-статус: **200**
                 "bot": false,
                 "connector": false,
                 "external_auth_id": "socservices",
+                "internal_account": true,
+                "intranet_user": true,
                 "status": "online",
                 "idle": false,
                 "last_activity_date": "2026-03-04T22:08:29+03:00",
@@ -351,7 +349,7 @@ HTTP-статус: **200**
             }
         }
     ],
-    "total": 2,
+    "total": 1,
     "time": {
         "start": 1772651443,
         "finish": 1772651443.378436,
@@ -377,7 +375,7 @@ HTTP-статус: **200**
 || **total**
 [`integer`](../../data-types.md) | Общее количество найденных подразделений ||
 || **next**
-[`integer`](../../data-types.md) | Смещение следующей страницы. Поле возвращается, если есть следующая страница ||
+[`integer`](../../data-types.md) | Поле возвращается, если есть следующая страница. В этом методе `next` считается без учета `OFFSET` и верен только на первой странице. Смещение следующей страницы вычисляйте сами: `OFFSET` + `LIMIT` ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -394,11 +392,11 @@ HTTP-статус: **200**
 || **full_name**
 [`string`](../../data-types.md) | Полное название подразделения ||
 || **manager_user_id**
-[`integer`](../../data-types.md) | Идентификатор руководителя подразделения ||
+[`integer`](../../data-types.md) | Идентификатор руководителя подразделения. Если руководителя нет — `0` ||
 || **manager_user_data**
-[`object`](../../data-types.md) | Данные руководителя подразделения. Объект возвращается только при `USER_DATA = 'Y'`.
+[`object`](../../data-types.md) | Данные руководителя подразделения [(подробное описание)](#manager_user_data). Возвращается только при `USER_DATA = 'Y'`.
 
-Структура объекта руководителя подробно описана [ниже](#manager_user_data) ||
+Если у подразделения нет руководителя, `manager_user_id` равен `0`, а в `manager_user_data` приходят данные текущего пользователя — проверяйте `manager_user_id` ||
 |#
 
 #### Объект manager_user_data {#manager_user_data}
@@ -417,7 +415,7 @@ HTTP-статус: **200**
 || **last_name**
 [`string`](../../data-types.md) | Фамилия пользователя ||
 || **work_position**
-[`string`](../../data-types.md) | Должность пользователя ||
+[`string`](../../data-types.md) | Должность пользователя или `null`, если должность не указана ||
 || **color**
 [`string`](../../data-types.md) | Цвет пользователя в формате hex ||
 || **avatar**
@@ -425,7 +423,9 @@ HTTP-статус: **200**
 || **avatar_hr**
 [`string`](../../data-types.md) | Ссылка на аватар высокого разрешения ||
 || **gender**
-[`string`](../../data-types.md) | Пол пользователя ||
+[`string`](../../data-types.md) | Пол пользователя. Возможные значения:
+- `F` — женский
+- `M` — мужской или не указан ||
 || **birthday**
 [`string`](../../data-types.md) | День рождения в формате `DD-MM` или пустая строка ||
 || **extranet**
@@ -438,12 +438,16 @@ HTTP-статус: **200**
 [`boolean`](../../data-types.md) | Признак пользователя открытых линий ||
 || **external_auth_id**
 [`string`](../../data-types.md) | Код внешней авторизации ||
+|| **internal_account**
+[`boolean`](../../data-types.md) | Признак обычной учетной записи Битрикс24. `false` — у служебных пользователей: чат-ботов, пользователей открытых линий, гостей ||
+|| **intranet_user**
+[`boolean`](../../data-types.md) | Признак пользователя из структуры компании. `true`, если пользователь состоит в подразделении. Чат-бот, добавленный в подразделение, тоже получает `true` ||
 || **status**
-[`string`](../../data-types.md) | Статус пользователя ||
+[`string`](../../data-types.md) | Всегда `online`. Настоящий статус текущего пользователя возвращает метод [im.user.status.get](../users/im-user-status-get.md) ||
 || **idle**
-[`datetime`](../../data-types.md) | Дата бездействия пользователя или `false` ||
+[`boolean`](../../data-types.md) | Всегда `false` ||
 || **last_activity_date**
-[`datetime`](../../data-types.md) | Дата последней активности пользователя ||
+[`datetime`](../../data-types.md) | Дата последней активности пользователя или `false`, если пользователь ни разу не входил в Битрикс24. У чат-ботов — `false` ||
 || **mobile_last_date**
 [`datetime`](../../data-types.md) | Дата последней активности в мобильном приложении или `false` ||
 || **desktop_last_date**
@@ -453,11 +457,16 @@ HTTP-статус: **200**
 || **departments**
 [`array`](../../data-types.md) | Массив идентификаторов подразделений ||
 || **phones**
-[`object`](../../data-types.md) | Телефоны пользователя или `false` [(подробное описание)](#phones) ||
+[`object`](../../data-types.md) | Телефоны пользователя [(подробное описание)](#phones). В объект попадают только заполненные телефоны. Если не заполнен ни один — `false` ||
 || **bot_data**
-[`object`](../../data-types.md) | Данные бота или `null` ||
+[`object`](../../data-types.md) | Данные чат-бота: код, тип и настройки. У пользователя, который не является чат-ботом, — `null` ||
 || **type**
-[`string`](../../data-types.md) | Тип пользователя ||
+[`string`](../../data-types.md) | Тип пользователя. Возможные значения:
+- `user` — сотрудник или пользователь открытых линий
+- `bot` — чат-бот
+- `extranet` — экстранет-пользователь
+- `collaber` — участник коллабы
+- `guest` — гость ||
 || **website**
 [`string`](../../data-types.md) | Сайт пользователя ||
 || **email**
@@ -473,6 +482,8 @@ HTTP-статус: **200**
 [`string`](../../data-types.md) | Рабочий телефон ||
 || **personal_mobile**
 [`string`](../../data-types.md) | Мобильный телефон ||
+|| **personal_phone**
+[`string`](../../data-types.md) | Личный телефон ||
 || **inner_phone**
 [`string`](../../data-types.md) | Внутренний телефон ||
 |#
@@ -493,8 +504,8 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `FIND_SHORT` | Too short a search phrase | Не передан параметр `FIND` ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `FIND_SHORT` | Too short a search phrase. | Не передан параметр `FIND` ||
 |#
 
 {% include [Системные ошибки](../../../_includes/system-errors.md) %}

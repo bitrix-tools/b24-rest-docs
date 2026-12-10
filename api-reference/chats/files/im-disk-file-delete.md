@@ -11,17 +11,17 @@
 
 > Scope: [`im`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: участник чата, который отправил файл
+> Кто может выполнять метод: участник чата. Файл удаляется, только если метод вызвал автор файла или администратор Битрикс24
 
 {% note info "" %}
 
-Метод относится к группе `im.disk.*` предыдущего поколения API мессенджера. Замены в `im.v2` у него пока нет — используйте этот метод.
+Метод относится к группе [im.disk.*](./index.md#all-methods) предыдущего поколения API мессенджера. Замены в `im.v2` у него пока нет — используйте этот метод.
 
 {% endnote %}
 
-Метод `im.disk.file.delete` удаляет файл из папки чата. Удалить файл может только пользователь — участник чата, который отправил файл. Другие участники чата не могут удалить файл.
+Метод `im.disk.file.delete` удаляет файл из папки чата. Чужой файл может удалить только администратор Битрикс24. Если это делает обычный участник чата, метод вернет `true`, но файл останется в чате.
 
-После удаления в чате вместо файла отображается текст *Сообщение удалено*.
+Файл пропадает из сообщения. Если в сообщении кроме файла ничего не было, сообщение удаляется. Сообщение с текстом или другими файлами остается в чате.
 
 ## Параметры метода
 
@@ -33,7 +33,7 @@
 || **CHAT_ID***
 [`integer`](../../data-types.md) | Идентификатор чата ||
 || **FILE_ID***
-[`integer`](../../data-types.md) | Идентификатор файла ||
+[`integer`](../../data-types.md) | Идентификатор файла на Диске. Его возвращает метод [im.dialog.messages.get](../messages/im-dialog-messages-get.md) в поле `result.files[].id` ||
 |#
 
 ## Примеры кода
@@ -87,7 +87,7 @@
         console.error(response.getErrorMessages().join('; '))
       } else {
         const result = response.getData()!.result
-        console.info('File deleted:', result)
+        console.info('File delete result:', result)
       }
     } catch (error) {
       // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
@@ -122,7 +122,7 @@
           }
 
           const result = response.getData().result
-          console.info('File deleted:', result)
+          console.info('File delete result:', result)
         } catch (error) {
           // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
           console.error(error)
@@ -277,7 +277,7 @@ HTTP-статус: **200**
 
 Метод возвращает `false`:
 - если у пользователя нет доступа к чату,
-- указан неверный `CHAT_ID` или `FILE_ID` ||
+- файла с таким `FILE_ID` нет в папке чата `CHAT_ID` ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#

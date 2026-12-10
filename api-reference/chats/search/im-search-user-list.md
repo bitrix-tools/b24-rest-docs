@@ -25,7 +25,7 @@
 || **FIND***
 [`string`](../../data-types.md) | Поисковая фраза. Минимальное количество символов для поиска — `2` ||
 || **BUSINESS**
-[`string`](../../data-types.md) | Искать только среди бизнес-пользователей.
+[`string`](../../data-types.md) | Искать только среди бизнес-пользователей. Фильтр действует, только если на тарифе число бизнес-пользователей ограничено, иначе метод ищет среди всех.
 
 Допустимые значения:
 - `Y` — да
@@ -74,42 +74,44 @@
 
     declare const $b24: B24Frame
 
-    // Shape of each user returned in result[]
+    // Shape of each user in result. result is an object keyed by user ID,
+    // or an empty array when nothing is found
     type UserResult = {
       id: number
       name: string
       first_name: string
       last_name: string
-      work_position: string
+      work_position: string | null
       color: string
       avatar: string | null
-      gender: string
+      gender: 'M' | 'F'
       birthday: string | false
       extranet: boolean
       network: boolean
       bot: boolean
       connector: boolean
       external_auth_id: string
-      status: string
+      status: string | null
       idle: ISODate | false
       last_activity_date: ISODate | false
       mobile_last_date: ISODate | false
       departments: number[]
       absent: ISODate | false
-      phones: {
-        work_phone: string
-        personal_mobile: string
-        inner_phone: string
-      } | false
+      phones?: {
+        work_phone?: string
+        personal_mobile?: string
+        personal_phone?: string
+        inner_phone?: string
+      }
     }
 
+    type SearchUserResult = Record<string, UserResult> | []
+
     try {
-      // use a list helper: $b24.actions.v2.callList.make() returns every record as one
-      // array, $b24.actions.v2.fetchList.make() yields them in chunks (async generator).
-      const response = await $b24.actions.v2.call.make<UserResult[]>({
+      const response = await $b24.actions.v2.call.make<SearchUserResult>({
         method: 'im.search.user.list',
         params: {
-          FIND: 'Ivan',
+          FIND: 'Иван',
           BUSINESS: 'N',
           OFFSET: 0,
           LIMIT: 10,
@@ -121,8 +123,9 @@
       if (!response.isSuccess) {
         console.error(response.getErrorMessages().join('; '))
       } else {
-        const result = response.getData()!.result
-        console.info('Found users:', result.length, result[0]?.name)
+        // result is an object keyed by user ID, not an array
+        const users = Object.values(response.getData()!.result)
+        console.info('Found users:', users.length, users[0]?.name)
       }
     } catch (error) {
       // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
@@ -141,12 +144,10 @@
           // Initialize the SDK inside a Bitrix24 frame
           const $b24 = await B24Js.initializeB24Frame()
 
-          // use a list helper: $b24.actions.v2.callList.make() returns every record as one
-          // array, $b24.actions.v2.fetchList.make() yields them in chunks (async generator).
           const response = await $b24.actions.v2.call.make({
             method: 'im.search.user.list',
             params: {
-              FIND: 'Ivan',
+              FIND: 'Иван',
               BUSINESS: 'N',
               OFFSET: 0,
               LIMIT: 10,
@@ -160,8 +161,9 @@
             return
           }
 
-          const result = response.getData().result
-          console.info('Found users:', result.length, result[0]?.name)
+          // result is an object keyed by user ID, not an array
+          const users = Object.values(response.getData().result)
+          console.info('Found users:', users.length, users[0]?.name)
         } catch (error) {
           // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
           console.error(error)
@@ -320,7 +322,7 @@ HTTP-статус: **200**
             }
         }
     },
-    "total": 2,
+    "total": 1,
     "time": {
         "start": 1772628089,
         "finish": 1772628089.061656,
@@ -365,7 +367,7 @@ HTTP-статус: **200**
 || **last_name**
 [`string`](../../data-types.md) | Фамилия пользователя ||
 || **work_position**
-[`string`](../../data-types.md) | Должность пользователя ||
+[`string`](../../data-types.md) | Должность пользователя или `null`, если должность не указана ||
 || **color**
 [`string`](../../data-types.md) | Цвет пользователя в формате HEX ||
 || **avatar**
@@ -385,27 +387,26 @@ HTTP-статус: **200**
 || **connector**
 [`boolean`](../../data-types.md) | Признак пользователя-коннектора открытых линий ||
 || **external_auth_id**
-[`string`](../../data-types.md) | Идентификатор внешней авторизации ||
+[`string`](../../data-types.md) | Идентификатор внешней авторизации. Если он не задан — `default` ||
 || **status**
-[`string`](../../data-types.md) | Текущий статус пользователя ||
+[`string`](../../data-types.md)
+[`null`](../../data-types.md) | Сохраненный статус пользователя, например `online` или `dnd`. Если пользователь ни разу не менял статус, приходит `null`. Другие методы чатов в этом поле всегда возвращают `online` ||
 || **idle**
 [`string`](../../data-types.md)
 [`boolean`](../../data-types.md) | Время перехода в статус «Отошел» в формате ISO 8601 (RFC3339) или `false` ||
 || **last_activity_date**
 [`string`](../../data-types.md)
-[`boolean`](../../data-types.md) | Время последней активности в формате ISO 8601 (RFC3339) или `false` ||
+[`boolean`](../../data-types.md) | Время последней активности в мобильном приложении в формате ISO 8601 (RFC3339) или `false`. В этом методе значения `last_activity_date` и `mobile_last_date` переставлены: общее время последней активности приходит в `mobile_last_date` ||
 || **mobile_last_date**
 [`string`](../../data-types.md)
-[`boolean`](../../data-types.md) | Время последней мобильной активности в формате ISO 8601 (RFC3339) или `false` ||
+[`boolean`](../../data-types.md) | Время последней активности пользователя в Битрикс24 в формате ISO 8601 (RFC3339) или `false`. То же значение метод [im.user.get](../users/im-user-get.md) возвращает в `last_activity_date` ||
 || **departments**
 [`array`](../../data-types.md) | Массив идентификаторов подразделений ||
 || **absent**
 [`string`](../../data-types.md)
 [`boolean`](../../data-types.md) | Дата окончания отсутствия в формате ISO 8601 (RFC3339) или `false` ||
 || **phones**
-[`object`](../../data-types.md) | Телефоны пользователя или `false`.
-
-Структура объекта подробно описана [ниже](#phones) ||
+[`object`](../../data-types.md) | Телефоны пользователя [(подробное описание)](#phones). В объект попадают только заполненные телефоны. Если не заполнен ни один, поля `phones` в ответе нет ||
 |#
 
 #### Объект phones {#phones}
@@ -417,6 +418,8 @@ HTTP-статус: **200**
 [`string`](../../data-types.md) | Рабочий телефон ||
 || **personal_mobile**
 [`string`](../../data-types.md) | Мобильный телефон ||
+|| **personal_phone**
+[`string`](../../data-types.md) | Личный телефон ||
 || **inner_phone**
 [`string`](../../data-types.md) | Внутренний телефон ||
 |#
@@ -437,8 +440,8 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `FIND_SHORT` | Too short a search phrase | Поисковая фраза не передана или слишком короткая для внутреннего фильтра поиска ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `FIND_SHORT` | Too short a search phrase. | Параметр `FIND` не передан или фраза короче двух символов ||
 |#
 
 {% include [Системные ошибки](../../../_includes/system-errors.md) %}

@@ -25,20 +25,18 @@
 || **Название**
 `тип` | **Описание** ||
 || **FIND**
-[`string`](../../data-types.md) | Поисковая фраза для поиска по индексируемым данным чата. Минимальное количество символов для поиска — `2` ||
+[`string`](../../data-types.md) | Фраза для поиска по названию чата и именам участников. Минимальное количество символов для поиска — `2`.
+
+Обязателен, если не передан `FIND_LINES` ||
 || **FIND_LINES**
-[`string`](../../data-types.md) | Поисковая фраза для поиска чатов среди Открытых линий. Минимальное количество символов для поиска — `2` ||
+[`string`](../../data-types.md) | Поисковая фраза для поиска чатов среди Открытых линий. Минимальное количество символов для поиска — `2`.
+
+Обязателен, если не передан `FIND`. Для поиска по Открытым линиям не передавайте `FIND` совсем: если он есть в запросе, даже пустой, метод ищет только по нему, а `FIND_LINES` не учитывает. Пустой `FIND` вернет ошибку `FIND_SHORT` ||
 || **OFFSET**
 [`integer`](../../data-types.md) | Смещение выборки чатов. По умолчанию `0` ||
 || **LIMIT**
 [`integer`](../../data-types.md) | Количество элементов в выборке. По умолчанию `10`. Максимальное значение `50` ||
 |#
-
-{% note info "" %}
-
-Нужно передать хотя бы один параметр: `FIND` или `FIND_LINES`. Если передать оба, приоритет у `FIND`, а поиск по Открытым линиям не выполняется.
-
-{% endnote %}
 
 ## Примеры кода
 
@@ -102,8 +100,8 @@
         leave_owner: boolean
         send: boolean
         user_list: boolean
-        path: string
-        path_title: string
+        path?: string
+        path_title?: string
       }
       last_message_id: number
       last_id: number
@@ -138,15 +136,12 @@
     }
 
     try {
-      // im.search.chat.list returns a single page (max 50 records). For the whole result set
-      // use a list helper: $b24.actions.v2.callList.make() returns every record as one
-      // array, $b24.actions.v2.fetchList.make() yields them in chunks (async generator).
-      // NOTE: the list helpers do not accept `order` (it is excluded from their params, so
-      // passing it is a TS error) — keep this call.make + `start` variant when sort matters.
+      // im.search.chat.list returns one page (max 50 records). For the next page call it
+      // again with OFFSET increased by LIMIT while OFFSET is less than total.
       const response = await $b24.actions.v2.call.make<ChatItem[]>({
         method: 'im.search.chat.list',
         params: {
-          FIND: 'Project',
+          FIND: 'Проект',
           OFFSET: 0,
           LIMIT: 10,
         },
@@ -177,15 +172,12 @@
           // Initialize the SDK inside a Bitrix24 frame
           const $b24 = await B24Js.initializeB24Frame()
 
-          // im.search.chat.list returns a single page (max 50 records). For the whole result set
-          // use a list helper: $b24.actions.v2.callList.make() returns every record as one
-          // array, $b24.actions.v2.fetchList.make() yields them in chunks (async generator).
-          // NOTE: the list helpers do not accept `order` (it is excluded from their params, so
-          // passing it is a TS error) — keep this call.make + `start` variant when sort matters.
+          // im.search.chat.list returns one page (max 50 records). For the next page call it
+          // again with OFFSET increased by LIMIT while OFFSET is less than total.
           const response = await $b24.actions.v2.call.make({
             method: 'im.search.chat.list',
             params: {
-              FIND: 'Project',
+              FIND: 'Проект',
               OFFSET: 0,
               LIMIT: 10,
             },
@@ -217,8 +209,7 @@
 
     try:
         bitrix_response = client.im.search.chat.list(
-            find="точно",
-            find_lines="отдел",
+            find="Проект",
             offset=0,
             limit=10,
         ).response
@@ -386,7 +377,7 @@ HTTP-статус: **200**
             "is_new": false
         }
     ],
-    "total": 2,
+    "total": 1,
     "time": {
         "start": 1772645157,
         "finish": 1772645157.558317,
@@ -475,8 +466,7 @@ HTTP-статус: **200**
 || **entity_data_3**
 [`string`](../../data-types.md) | Дополнительные данные объекта чата — поле 3 ||
 || **mute_list**
-[`array`](../../data-types.md)
-[`object`](../../data-types.md) | Список пользователей с выключенными уведомлениями ||
+[`array`](../../data-types.md) | Массив с идентификатором текущего пользователя, если он выключил уведомления в чате. Иначе пустой массив ||
 || **date_create**
 [`string`](../../data-types.md) | Дата создания чата в формате ISO 8601 (RFC3339) ||
 || **message_type**
@@ -498,7 +488,7 @@ HTTP-статус: **200**
 [`integer`](../../data-types.md)
 [`null`](../../data-types.md) | Идентификатор фона чата ||
 || **permissions**
-[`object`](../../data-types.md) | Права текущего пользователя.
+[`object`](../../data-types.md) | Настройки прав чата: для каждого действия — минимальная роль участника, например `member`, `manager` или `owner`.
 
 Структура объекта подробно описана [ниже](#permissions-object) ||
 || **is_new**
@@ -594,8 +584,8 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `FIND_SHORT` | Too short a search phrase | Не передан ни один поисковый параметр или фраза меньше двух символов ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `FIND_SHORT` | Too short a search phrase. | Не передан ни `FIND`, ни `FIND_LINES`, или поисковая фраза короче двух символов ||
 |#
 
 {% include [Системные ошибки](../../../_includes/system-errors.md) %}
