@@ -15,6 +15,8 @@
 
 Метод `im.recent.get` получает список последних чатов пользователя.
 
+Метод возвращает чаты, которые обновлялись за последние 30 дней, одним массивом, без деления на страницы. Чтобы обновить уже загруженный список, передайте `LAST_SYNC_DATE`: метод вернет только изменения с этой даты, но не старше 7 дней. Чаты из очереди открытых линий попадают в результат независимо от даты обновления и `LAST_SYNC_DATE`. Список по страницам или с фильтрами, например только непрочитанные чаты или каналы, возвращает метод [im.recent.list](./im-recent-list.md).
+
 ## Параметры метода
 
 #|
@@ -31,7 +33,9 @@
 
 Возможные значения:
 - `Y` — да
-- `N` — нет ||
+- `N` — нет
+
+Параметр убирает только обычные групповые чаты. Чаты коллаб, задач и открытых линий остаются в списке ||
 || **SKIP_DIALOG**
 [`string`](../data-types.md) | Пропустить диалоги один-на-один.
 
@@ -39,13 +43,15 @@
 - `Y` — да
 - `N` — нет ||
 || **LAST_UPDATE**
-[`datetime`](../data-types.md) | Сделать выборку с указанной даты в формате [ATOM](https://www.php.net/manual/ru/class.datetimeinterface.php#datetimeinterface.constants.atom) (ISO-8601) ||
+[`datetime`](../data-types.md) | Устаревший синоним `LAST_SYNC_DATE`. Если переданы оба параметра, метод учитывает `LAST_UPDATE` ||
 || **ONLY_OPENLINES**
 [`string`](../data-types.md) | Выбрать только чаты открытых линий.
 
 Возможные значения:
 - `Y` — да
-- `N` — нет ||
+- `N` — нет
+
+Если передать `Y`, метод не учитывает `SKIP_OPENLINES`, `SKIP_CHAT`, `SKIP_DIALOG` и `LAST_SYNC_DATE` и не ограничивает список 30 днями ||
 || **LAST_SYNC_DATE**
 [`datetime`](../data-types.md) | Дата предыдущей выборки в формате [ATOM](https://www.php.net/manual/ru/class.datetimeinterface.php#datetimeinterface.constants.atom) (ISO-8601) для загрузки изменений, которые произошли в списке с указанной даты.
 
@@ -90,7 +96,7 @@
 
     // Shape of each item returned in result[]
     type ImRecentItem = {
-      id: string
+      id: string | number
       chat_id: number
       type: string
       title: string
@@ -108,13 +114,14 @@
       message: {
         id: number
         text: string
-        file: boolean
+        file: boolean | { id: number; type: string; name: string; is_voice_note: boolean; duration: number | null }
         author_id: number
-        attach: boolean
-        sticker: number | null
+        attach: boolean | string
+        sticker: Record<string, unknown> | null
         date: ISODate
         status: string
-        uuid: string | null
+        uuid?: string | null
+        block: boolean
       }
       chat: Record<string, unknown>
       user: { id: number }
@@ -286,7 +293,7 @@
     }
 
     var items []struct {
-    	ID      string `json:"id"`
+    	ID      any    `json:"id"`
     	ChatID  int    `json:"chat_id"`
     	Type    string `json:"type"`
     	Title   string `json:"title"`
@@ -328,7 +335,8 @@ HTTP-статус: **200**
                 "sticker": null,
                 "date": "2026-02-26T00:01:26+03:00",
                 "status": "received",
-                "uuid": null
+                "uuid": null,
+                "block": false
             },
             "counter": 0,
             "last_id": 84501,
@@ -412,7 +420,8 @@ HTTP-статус: **200**
                 "sticker": null,
                 "date": "2026-02-26T00:01:25+03:00",
                 "status": "received",
-                "uuid": null
+                "uuid": null,
+                "block": false
             },
             "counter": 0,
             "last_id": 84499,
@@ -509,7 +518,7 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **id**
-[`string`](../data-types.md) | Идентификатор диалога: число для пользователя, `chatXXX` для чата ||
+[`string`\|`integer`](../data-types.md) | Идентификатор диалога. У личного диалога это число — идентификатор собеседника, у чата — строка `chatXXX` ||
 || **type**
 [`string`](../data-types.md) | Тип записи: `user` для пользователя, `chat` для чата ||
 || **avatar**
@@ -535,9 +544,9 @@ HTTP-статус: **200**
 || **date_last_activity**
 [`datetime`](../data-types.md) | Дата последней активности в диалоге в формате ATOM ||
 || **user**
-[`object`](../data-types.md) | Объект описания пользователя. Недоступен для записей типа `chat`. [(подробное описание)](#user) ||
+[`object`](../data-types.md) | Объект описания пользователя [(подробное описание)](#user). У записи типа `user` — собеседник, у записи типа `chat` — автор последнего сообщения. Если последнее сообщение системное или чат стоит в очереди открытых линий, в объекте только `id` = `0` ||
 || **chat**
-[`object`](../data-types.md) | Объект описания чата. Недоступен для записей типа `user`. [(подробное описание)](#chat) ||
+[`object`](../data-types.md) | Объект описания чата [(подробное описание)](#chat). У записи типа `user` в объекте только поля `text_field_enabled`, `background_id` и `mute_list` ||
 || **options**
 [`array`](../data-types.md) | Дополнительные параметры записи ||
 |#
@@ -563,19 +572,21 @@ HTTP-статус: **200**
 || **text**
 [`string`](../data-types.md) | Текст сообщения без BB-кодов и переносов строк ||
 || **file**
-[`boolean`](../data-types.md) | Признак наличия файлов ||
+[`boolean`\|`object`](../data-types.md) | Файл сообщения: объект с полями `id`, `type`, `name`, `is_voice_note`, `duration`. Если файла нет — `false` ||
 || **attach**
-[`boolean`](../data-types.md) | Признак наличия вложений ||
+[`boolean`\|`string`](../data-types.md) | Признак наличия вложений. Иногда вместо `true` приходит строка с описанием вложения ||
 || **author_id**
 [`integer`](../data-types.md) | Идентификатор автора сообщения ||
 || **date**
 [`datetime`](../data-types.md) | Дата сообщения в формате ATOM ||
 || **sticker**
-[`integer`](../data-types.md) | Идентификатор стикера. Если стикера нет, значение `null` ||
+[`object`](../data-types.md) | Данные стикера. Если стикера нет, значение `null` ||
 || **status**
 [`string`](../data-types.md) | Статус доставки сообщения ||
 || **uuid**
-[`string`](../data-types.md) | Внешний идентификатор сообщения. Если не задан, значение `null` ||
+[`string`](../data-types.md) | Внешний идентификатор сообщения. Если не задан, значение `null`. У записи без сообщения поля нет в ответе ||
+|| **block**
+[`boolean`](../data-types.md) | Служебный признак мессенджера. У обычного сообщения — `false` ||
 |#
 
 #### Объект user {#user}
@@ -611,14 +622,18 @@ HTTP-статус: **200**
 [`boolean`](../data-types.md) | Признак пользователя открытых линий ||
 || **external_auth_id**
 [`string`](../data-types.md) | Код внешней авторизации ||
+|| **internal_account**
+[`boolean`](../data-types.md) | Признак обычной учетной записи Битрикс24. `false` — у служебных пользователей: чат-ботов, пользователей открытых линий, гостей ||
+|| **intranet_user**
+[`boolean`](../data-types.md) | Признак пользователя из структуры компании. `true`, если пользователь состоит в подразделении. Чат-бот, добавленный в подразделение, тоже получает `true` ||
 || **status**
 [`string`](../data-types.md) | Выбранный статус пользователя ||
 || **idle**
-[`datetime`](../data-types.md) | Дата, когда пользователь отошел от компьютера, в формате ATOM. Если не задано, `false` ||
+[`boolean`](../data-types.md) | В этом методе всегда `false` ||
 || **last_activity_date**
-[`datetime`](../data-types.md) | Дата последнего действия пользователя в формате ATOM ||
+[`datetime`](../data-types.md) | Дата последнего действия пользователя в формате ATOM. Если пользователь ни разу не входил в Битрикс24 — `false` ||
 || **mobile_last_date**
-[`datetime`](../data-types.md) | Дата последнего действия в мобильном приложении в формате ATOM. Если не задано, `false` ||
+[`boolean`](../data-types.md) | В этом методе всегда `false` ||
 || **absent**
 [`datetime`](../data-types.md) | Дата, по какое число у пользователя отпуск, в формате ATOM. Если не задано, `false` ||
 |#
@@ -630,10 +645,8 @@ HTTP-статус: **200**
 `тип` | **Описание** ||
 || **id**
 [`integer`](../data-types.md) | Идентификатор чата ||
-|| **title**
-[`string`](../data-types.md) | Название чата ||
 || **name**
-[`string`](../data-types.md) | Название чата (поле из ответа) ||
+[`string`](../data-types.md) | Название чата ||
 || **owner**
 [`integer`](../data-types.md) | Идентификатор владельца чата ||
 || **extranet**
@@ -665,9 +678,9 @@ HTTP-статус: **200**
 || **message_type**
 [`string`](../data-types.md) | Тип сообщений чата ||
 || **mute_list**
-[`array`](../data-types.md) | Список пользователей, отключивших уведомления ||
+[`object`\|`array`](../data-types.md) | Отключены ли уведомления у текущего пользователя: объект вида `{"503": true}`, где ключ — идентификатор пользователя. Если уведомления включены — пустой массив `[]` ||
 || **manager_list**
-[`array`](../data-types.md) | Список идентификаторов менеджеров чата ||
+[`array`](../data-types.md) | Идентификатор текущего пользователя в массиве, если он владелец или администратор чата. Иначе — пустой массив ||
 || **user_counter**
 [`integer`](../data-types.md) | Количество участников чата ||
 || **restrictions**
@@ -677,13 +690,13 @@ HTTP-статус: **200**
 || **text_field_enabled**
 [`boolean`](../data-types.md) | Доступность поля ввода сообщений ||
 || **background_id**
-[`integer`](../data-types.md) | Идентификатор фона чата. Если не задан, значение `null` ||
+[`string`](../data-types.md) | Идентификатор фона чата. Если не задан, значение `null` ||
 || **entity_link**
 [`object`](../data-types.md) | Ссылка на связанный объект [(подробное описание)](#chat-entity-link) ||
 || **permissions**
 [`object`](../data-types.md) | Права действий в чате [(подробное описание)](#chat-permissions) ||
 || **public**
-[`string`](../data-types.md) | Признак публичности чата ||
+[`string`\|`object`](../data-types.md) | У видеоконференции — объект с кодом `code` и публичной ссылкой `link`. У других чатов — пустая строка ||
 |#
 
 #### Объект restrictions {#chat-restrictions}

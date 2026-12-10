@@ -39,7 +39,9 @@
 - `Y` — да
 - `N` — нет ||
 || **LAST_MESSAGE_DATE**
-[`datetime`](../data-types.md) | Дата последнего элемента предыдущей выборки в формате [ATOM](https://www.php.net/manual/ru/class.datetimeinterface.php#datetimeinterface.constants.atom) (ISO-8601) ||
+[`datetime`](../data-types.md) | Дата последнего элемента предыдущей выборки в формате [ATOM](https://www.php.net/manual/ru/class.datetimeinterface.php#datetimeinterface.constants.atom) (ISO-8601). Метод вернет диалоги с `date_last_activity` до этой даты включительно.
+
+С этим параметром метод не учитывает `OFFSET` ||
 || **UNREAD_ONLY**
 [`string`](../data-types.md) | Возвращать только диалоги с непрочитанными сообщениями.
 
@@ -53,7 +55,7 @@
 - `Y` — да
 - `N` — нет ||
 || **GET_ORIGINAL_TEXT**
-[`string`](../data-types.md) | Вернуть оригинальный текст сообщения без преобразований.
+[`string`](../data-types.md) | Вернуть текст последнего сообщения с BB-кодами. В теги упоминаний `[USER=…]` метод подставит имена пользователей. Если передан `PARSE_TEXT` = `Y`, параметр не учитывается.
 
 Возможные значения:
 - `Y` — да
@@ -96,15 +98,17 @@
 [`integer`](../data-types.md) | Количество элементов на страницу. По умолчанию: `50`. Максимальное значение: `200` ||
 |#
 
-## Рекомендации по пагинации
+### Как получить все чаты {#pagination}
 
-- Для перехода на следующую страницу увеличивайте `OFFSET` на значение `LIMIT` (`0`, `50`, `100`), а не на количество элементов в ответе.
+1. Запросите первую страницу с `OFFSET` = `0`
+2. Для следующей страницы прибавьте к `OFFSET` значение `LIMIT`, а не число элементов в ответе: при `LIMIT` = `50` `OFFSET` будет `0`, `50`, `100`
+3. Повторяйте шаг 2, пока в ответе не придет `hasMore` = `false`
 
-- Между страницами могут повторяться одни и те же диалоги, потому что выборка сначала строится по внутренним записям, а затем сворачивается в уникальные диалоги. Из-за этого границы страниц могут пересекаться.
+Шаги работают без `LAST_MESSAGE_DATE`. С этим параметром метод не учитывает `OFFSET` и на любое смещение вернет ту же страницу.
 
-- Если чаты открытых линий не нужны, передавайте `SKIP_OPENLINES = Y` — это снижает вероятность пересечений между страницами.
+Один и тот же диалог может прийти на двух соседних страницах. Метод сначала выбирает внутренние записи, а затем сворачивает их в диалоги, поэтому границы страниц могут пересекаться. Повторы отбрасывайте по полю `id`. Если чаты открытых линий не нужны, передайте `SKIP_OPENLINES` = `Y` — повторов станет меньше.
 
-- Если список небольшой, запрашивайте его одним вызовом с увеличенным `LIMIT`, максимальное значение `200`.
+Если диалогов немного, запросите `LIMIT` = `200`: если придет `hasMore` = `false`, второй вызов не нужен.
 
 ## Примеры кода
 
@@ -159,7 +163,7 @@
       hasMorePages: boolean
       hasMore: boolean
       copilot: object | null
-      messagesAutoDeleteConfigs: object[]
+      messagesAutoDeleteConfigs: Array<{ delay: number; chatId: number }>
     }
 
     try {
@@ -436,7 +440,8 @@ HTTP-статус: **200**
                     "sticker": null,
                     "date": "2026-02-25T12:07:10+03:00",
                     "status": "received",
-                    "uuid": "0c3c5ad6-a1b8-4d4d-9234-f137ef862a77"
+                    "uuid": "0c3c5ad6-a1b8-4d4d-9234-f137ef862a77",
+                    "block": false
                 },
                 "counter": 1,
                 "last_id": 82363,
@@ -462,6 +467,8 @@ HTTP-статус: **200**
                     "bot": false,
                     "connector": false,
                     "external_auth_id": "socservices",
+                    "internal_account": true,
+                    "intranet_user": true,
                     "status": "online",
                     "idle": false,
                     "last_activity_date": "2026-02-25T17:42:27+03:00",
@@ -503,7 +510,8 @@ HTTP-статус: **200**
                     "sticker": null,
                     "date": "2026-02-25T12:07:05+03:00",
                     "status": "received",
-                    "uuid": "f4721d3d-68c6-473e-a899-3b96b0ee18db"
+                    "uuid": "f4721d3d-68c6-473e-a899-3b96b0ee18db",
+                    "block": false
                 },
                 "counter": 1,
                 "last_id": 82447,
@@ -581,6 +589,8 @@ HTTP-статус: **200**
                     "bot": false,
                     "connector": false,
                     "external_auth_id": "socservices",
+                    "internal_account": true,
+                    "intranet_user": true,
                     "status": "online",
                     "idle": false,
                     "last_activity_date": "2026-02-25T17:42:27+03:00",
@@ -679,6 +689,8 @@ HTTP-статус: **200**
 `тип` | **Описание** ||
 || **result**
 [`object`](../data-types.md) | Корневой объект результата [(подробное описание)](#result-item) ||
+|| **next**
+[`integer`](../data-types.md) | `OFFSET` плюс количество элементов в `items`. Приходит, только если `hasMore` = `true`. Не передавайте это значение в `OFFSET` следующего запроса: в `items` может прийти меньше элементов, чем `LIMIT`. Следующую страницу запрашивайте по шагам из раздела [Как получить все чаты](#pagination) ||
 || **total**
 [`integer`](../data-types.md) | Общее количество элементов. В текущей реализации обычно `-1` ||
 || **time**
@@ -699,7 +711,7 @@ HTTP-статус: **200**
 || **copilot**
 [`object`](../data-types.md) | Дополнительные данные для элементов BitrixGPT [(подробное описание)](#copilot) ||
 || **messagesAutoDeleteConfigs**
-[`array`](../data-types.md) | Настройки автоудаления сообщений по чатам ||
+[`array`](../data-types.md) | Настройки автоудаления сообщений для чатов страницы [(подробное описание)](#messages-auto-delete-configs). В массив попадают только чаты, в которых включено автоудаление. Если таких нет — пустой массив ||
 |#
 
 #### Объект items {#items-item}
@@ -708,7 +720,7 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **id**
-[`string`](../data-types.md) | Идентификатор диалога: число для пользователя, `chatXXX` для чата ||
+[`string`\|`integer`](../data-types.md) | Идентификатор диалога. У личного диалога это число — идентификатор собеседника, у чата — строка `chatXXX` ||
 || **chat_id**
 [`integer`](../data-types.md) | Идентификатор чата ||
 || **type**
@@ -764,19 +776,21 @@ HTTP-статус: **200**
 || **text**
 [`string`](../data-types.md) | Текст сообщения ||
 || **file**
-[`boolean`](../data-types.md) | Признак наличия файлов ||
+[`boolean`\|`object`](../data-types.md) | Файл сообщения: объект с полями `id`, `type`, `name`, `is_voice_note`, `duration`. Если файла нет — `false` ||
 || **author_id**
 [`integer`](../data-types.md) | Идентификатор автора сообщения ||
 || **attach**
-[`boolean`](../data-types.md) | Признак наличия вложений ||
+[`boolean`\|`string`](../data-types.md) | Признак наличия вложений. Иногда вместо `true` приходит строка с описанием вложения ||
 || **date**
 [`datetime`](../data-types.md) | Дата сообщения в формате ATOM ||
 || **status**
 [`string`](../data-types.md) | Статус доставки сообщения ||
 || **sticker**
-[`integer`](../data-types.md) | Идентификатор стикера. Если стикера нет, значение `null` ||
+[`object`](../data-types.md) | Данные стикера. Если стикера нет, значение `null` ||
 || **uuid**
 [`string`](../data-types.md) | Внешний идентификатор сообщения. Если не задан, значение `null` ||
+|| **block**
+[`boolean`](../data-types.md) | Служебный признак мессенджера. У обычного сообщения — `false` ||
 |#
 
 #### Объект user {#items-item-user}
@@ -816,16 +830,20 @@ HTTP-статус: **200**
 [`boolean`](../data-types.md) | Признак пользователя открытых линий ||
 || **external_auth_id**
 [`string`](../data-types.md) | Код внешней авторизации ||
+|| **internal_account**
+[`boolean`](../data-types.md) | Признак обычной учетной записи Битрикс24. `false` — у служебных пользователей: чат-ботов, пользователей открытых линий, гостей ||
+|| **intranet_user**
+[`boolean`](../data-types.md) | Признак пользователя из структуры компании. `true`, если пользователь состоит в подразделении. Чат-бот, добавленный в подразделение, тоже получает `true` ||
 || **status**
 [`string`](../data-types.md) | Статус пользователя ||
 || **idle**
-[`datetime`](../data-types.md) | Дата, когда пользователь отошел от компьютера. Если не задано, `false` ||
+[`boolean`](../data-types.md) | В этом методе всегда `false` ||
 || **last_activity_date**
-[`datetime`](../data-types.md) | Дата последней активности пользователя ||
+[`datetime`](../data-types.md) | Дата последней активности пользователя. Если пользователь ни разу не входил в Битрикс24 — `false` ||
 || **mobile_last_date**
-[`datetime`](../data-types.md) | Дата последней активности в мобильном приложении. Если не задано, `false` ||
+[`boolean`](../data-types.md) | В этом методе всегда `false` ||
 || **desktop_last_date**
-[`datetime`](../data-types.md) | Дата последней активности в десктоп-приложении. Если не задано, `false` ||
+[`boolean`](../data-types.md) | В этом методе всегда `false` ||
 || **absent**
 [`datetime`](../data-types.md) | Дата отпуска пользователя. Если не задано, `false` ||
 || **departments**
@@ -878,9 +896,9 @@ HTTP-статус: **200**
 || **entity_data_3**
 [`string`](../data-types.md) | Внешние данные 3 для чата ||
 || **mute_list**
-[`array`](../data-types.md) | Список пользователей с отключенными уведомлениями ||
+[`object`\|`array`](../data-types.md) | Отключены ли уведомления у текущего пользователя: объект вида `{"503": true}`, где ключ — идентификатор пользователя. Если уведомления включены — пустой массив `[]` ||
 || **manager_list**
-[`array`](../data-types.md) | Список идентификаторов менеджеров чата ||
+[`array`](../data-types.md) | Идентификатор текущего пользователя в массиве, если он владелец или администратор чата. Иначе — пустой массив ||
 || **date_create**
 [`datetime`](../data-types.md) | Дата создания чата в формате ATOM ||
 || **message_type**
@@ -894,13 +912,13 @@ HTTP-статус: **200**
 || **text_field_enabled**
 [`boolean`](../data-types.md) | Доступность поля ввода сообщений ||
 || **background_id**
-[`integer`](../data-types.md) | Идентификатор фона чата. Если не задан, значение `null` ||
+[`string`](../data-types.md) | Идентификатор фона чата. Если не задан, значение `null` ||
 || **entity_link**
 [`object`](../data-types.md) | Ссылка на связанный объект [(подробное описание)](#items-item-chat-entity-link) ||
 || **permissions**
 [`object`](../data-types.md) | Права действий в чате [(подробное описание)](#items-item-chat-permissions) ||
 || **public**
-[`string`](../data-types.md) | Признак публичности чата ||
+[`string`\|`object`](../data-types.md) | У видеоконференции — объект с кодом `code` и публичной ссылкой `link`. У других чатов — пустая строка ||
 |#
 
 #### Объект lines {#items-item-lines}
@@ -909,11 +927,11 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **id**
-[`integer`](../data-types.md) | Идентификатор открытой линии ||
+[`integer`](../data-types.md) | Идентификатор сессии открытой линии ||
 || **status**
-[`integer`](../data-types.md) | Статус открытой линии ||
+[`integer`](../data-types.md) | Статус сессии открытой линии ||
 || **date_create**
-[`datetime`](../data-types.md) | Дата создания открытой линии в формате ATOM ||
+[`datetime`](../data-types.md) | Дата создания сессии открытой линии в формате ATOM ||
 |#
 
 #### Объект restrictions {#items-item-chat-restrictions}
@@ -979,13 +997,60 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **chats**
-[`object`](../data-types.md) | Данные BitrixGPT-чатов. Может быть `null` ||
+[`array`](../data-types.md) | Данные BitrixGPT-чатов. Может быть `null` ||
 || **messages**
-[`object`](../data-types.md) | Данные BitrixGPT-сообщений. Может быть `null` ||
+[`array`](../data-types.md) | Данные BitrixGPT-сообщений. Может быть `null` ||
 || **roles**
-[`object`](../data-types.md) | Описание доступных ролей BitrixGPT ||
+[`object`](../data-types.md) | Роли BitrixGPT. Ключ — код роли, значение — объект роли [(подробное описание)](#copilot-roles) ||
 || **recommendedRoles**
-[`array`](../data-types.md) | Список рекомендуемых ролей BitrixGPT ||
+[`array`](../data-types.md) | Коды рекомендуемых ролей BitrixGPT ||
+|#
+
+#### Объект roles {#copilot-roles}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **code**
+[`string`](../data-types.md) | Код роли, например `copilot_assistant` ||
+|| **name**
+[`string`](../data-types.md) | Название роли ||
+|| **desc**
+[`string`](../data-types.md) | Описание роли ||
+|| **avatar**
+[`object`](../data-types.md) | Ссылки на аватар роли в трех размерах: `small`, `medium`, `large` ||
+|| **default**
+[`boolean`](../data-types.md) | Признак роли по умолчанию ||
+|| **prompts**
+[`array`](../data-types.md) | Готовые запросы к роли [(подробное описание)](#copilot-prompts) ||
+|#
+
+#### Объект prompts {#copilot-prompts}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **code**
+[`string`](../data-types.md) | Код запроса ||
+|| **promptType**
+[`string`](../data-types.md) | Тип запроса, например `default` ||
+|| **title**
+[`string`](../data-types.md) | Заголовок запроса ||
+|| **text**
+[`string`](../data-types.md) | Текст запроса ||
+|| **isNew**
+[`boolean`](../data-types.md) | Признак нового запроса ||
+|#
+
+#### Объект messagesAutoDeleteConfigs {#messages-auto-delete-configs}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **chatId**
+[`integer`](../data-types.md) | Идентификатор чата ||
+|| **delay**
+[`integer`](../data-types.md) | Через сколько часов после отправки сообщения удаляются ||
 |#
 
 ## Обработка ошибок

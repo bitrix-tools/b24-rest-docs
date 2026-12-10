@@ -5,7 +5,7 @@ items:
     href: index.md
   - name: Закрепить чат вверху списка
     href: im-recent-pin.md
-  - name: Установить или снять признак «прочитано» у чата
+  - name: Поставить или снять метку «не прочитано» у чата
     href: im-recent-unread.md
   - name: Установить признак «прочитано» у всех чатов
     href: im-dialog-read-all.md

@@ -252,19 +252,26 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`object`](../data-types.md) | Корневой объект с ревизиями API ||
-|| **result.rest**
-[`integer`](../data-types.md) | Ревизия REST API IM ||
-|| **result.web**
-[`integer`](../data-types.md) | Ревизия web API IM ||
-|| **result.mobile**
-[`integer`](../data-types.md) | Ревизия mobile API IM ||
-|| **result.desktop**
-[`integer`](../data-types.md) | Ревизия desktop API IM ||
-|| **result.im_revision_mobile**
-[`integer`](../data-types.md) | Дополнительное поле совместимости, дублирует `result.mobile` ||
+[`object`](../data-types.md) | Объект с ревизиями API [(подробное описание)](#result-object) ||
 || **time**
 [`time`](../data-types.md#time) | Информация о времени выполнения запроса ||
+|#
+
+#### Объект result {#result-object}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **rest**
+[`integer`](../data-types.md) | Ревизия REST API IM ||
+|| **web**
+[`integer`](../data-types.md) | Ревизия web API IM ||
+|| **mobile**
+[`integer`](../data-types.md) | Ревизия mobile API IM ||
+|| **desktop**
+[`integer`](../data-types.md) | Ревизия desktop API IM ||
+|| **im_revision_mobile**
+[`integer`](../data-types.md) | Дополнительное поле совместимости, дублирует `mobile` ||
 |#
 
 ## Обработка ошибок
@@ -280,14 +287,12 @@ HTTP-статус: **401**
 
 У метода нет собственных кодов ошибок — возможны только системные ошибки REST API.
 
-Специальных бизнес-ошибок у метода нет.
-
 {% include notitle [обработка ошибок](../../_includes/error-info.md) %}
 
 {% include [Системные ошибки](../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 
-- [im.counters.get](./im-counters-get.md)
-- [im.recent.get](./im-recent-get.md)
-- [im.dialog.get](./im-dialog-get.md)
+- [{#T}](./im-counters-get.md)
+- [{#T}](./im-recent-get.md)
+- [{#T}](./im-dialog-get.md)
