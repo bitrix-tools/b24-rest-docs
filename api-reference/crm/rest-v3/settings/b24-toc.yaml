@@ -1,0 +1,15 @@
+title: Настройки CRM
+href: index.md
+items:
+  - name: Обзор методов
+    href: index.md
+  - name: Получить список настроек CRM
+    href: crm-settings-list-rest-v3.md
+  - name: Получить настройку CRM по id
+    href: crm-settings-get-rest-v3.md
+  - name: Изменить настройку CRM
+    href: crm-settings-set-rest-v3.md
+  - name: Получить список полей настройки CRM
+    href: crm-settings-field-list-rest-v3.md
+  - name: Получить описание поля настройки CRM
+    href: crm-settings-field-get-rest-v3.md

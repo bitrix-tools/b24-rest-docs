@@ -34,14 +34,36 @@
 #|
 || **Название**
 `тип` | **Описание** ||
+|| **filter***
+[`array`](../../data-types.md) | Условия поиска: массив пар `["поле", "значение"]`, например `[["query", "рецепт борща"], ["collectionId", 123]]`. [Описание полей фильтра](#filter) ||
+|| **pagination**
+[`object`](../../data-types.md) | Объект постраничной навигации. [Описание структуры объекта](#pagination) ||
+|| **select**
+[`array`](../../data-types.md) | Список полей найденного документа, которые нужно вернуть в ответе, например `["documentId", "title"]`. Имена полей совпадают с полями из раздела [Возвращаемые данные](#returned-data).
+
+По умолчанию возвращаются все поля ||
+|| **query**
+[`string`](../../data-types.md) | Устаревший параметр. Поисковый запрос, который передавался отдельным параметром. Метод его принимает, чтобы не сломать существующие интеграции, но параметр будет удален. Передавайте строку поиска в `filter`, поле `query`.
+
+Если переданы оба параметра, используется значение из `filter` ||
+|#
+
+### Параметр filter {#filter}
+
+#|
+|| **Поле** | **Описание** ||
 || **query***
 [`string`](../../data-types.md) | Поисковый запрос.
 
 Минимальная длина: `3` символа
 
 Максимальная длина: `200` символов ||
-|| **pagination**
-[`object`](../../data-types.md) | Объект постраничной навигации. [Описание структуры объекта](#pagination) ||
+|| **collectionId**
+[`integer`](../../data-types.md) | Идентификатор базы знаний, в которой нужно искать. Если у пользователя нет доступа к базе знаний, метод возвращает пустой список.
+
+Идентификатор можно получить методом [note.collection.list](../collection/note-collection-list.md).
+
+По умолчанию поиск идет по всем доступным базам знаний ||
 |#
 
 ### Параметр pagination {#pagination}
@@ -55,11 +77,17 @@
 Допустимые значения: от `1` до `200`
 
 По умолчанию: `50` ||
+|| **offset**
+[`integer`](../../data-types.md) | Сколько наиболее релевантных совпадений пропустить от начала выдачи. Отрицательное значение считается `0`.
+
+Максимальное значение: `10000`
+
+По умолчанию: `0` ||
 |#
 
 {% note info "" %}
 
-Метод возвращает только первую страницу результатов: поле `hasMore` в ответе показывает, есть ли дополнительные совпадения, но курсора на следующую страницу нет. Чтобы получить больше совпадений, уточняйте `query` или увеличивайте `limit`.
+Результаты отсортированы по релевантности. Чтобы получить следующую страницу, передайте тот же `limit` и увеличьте `offset` на `limit`. Поле `hasMore` в ответе показывает, есть ли совпадения за пределами текущей страницы. Если нужное совпадение глубже `10000`, уточните поисковый запрос.
 
 {% endnote %}
 
@@ -83,7 +111,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"query":"рецепт борща","pagination":{"limit":50}}' \
+    -d '{"filter":[["query","рецепт борща"]],"pagination":{"limit":50}}' \
     https://**put_your_bitrix24_address**/rest/api/**put_your_user_id_here**/**put_your_webhook_here**/note.document.search.list
     ```
 
@@ -93,7 +121,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"query":"рецепт борща","pagination":{"limit":50},"auth":"**put_access_token_here**"}' \
+    -d '{"filter":[["query","рецепт борща"]],"pagination":{"limit":50},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/api/note.document.search.list
     ```
 
@@ -121,7 +149,7 @@
       const response = await $b24.actions.v3.call.make<DocumentSearchListResult>({
         method: 'note.document.search.list',
         params: {
-          query: 'рецепт борща',
+          filter: [['query', 'рецепт борща']],
           pagination: {
             limit: 50,
           },
@@ -152,7 +180,7 @@
           const response = await $b24.actions.v3.call.make({
             method: 'note.document.search.list',
             params: {
-              query: 'рецепт борща',
+              filter: [['query', 'рецепт борща']],
               pagination: {
                 limit: 50,
               },
@@ -187,7 +215,7 @@
 
     try:
         bitrix_response = client.note.document.search.list(
-            query='рецепт борща',
+            filter=[["query", "рецепт борща"]],
             pagination=pagination,
         ).response
         result = bitrix_response.result
@@ -215,7 +243,7 @@
             ->call(
                 'note.document.search.list',
                 [
-                    'query' => 'рецепт борща',
+                    'filter' => [['query', 'рецепт борща']],
                     'pagination' => [
                         'limit' => 50,
                     ],
@@ -242,7 +270,7 @@
     BX24.callMethod(
         'note.document.search.list',
         {
-            query: 'рецепт борща',
+            filter: [['query', 'рецепт борща']],
             pagination: {
                 limit: 50
             }
@@ -264,7 +292,7 @@
     $result = CRest::call(
         'note.document.search.list',
         [
-            'query' => 'рецепт борща',
+            'filter' => [['query', 'рецепт борща']],
             'pagination' => [
                 'limit' => 50
             ]
@@ -281,7 +309,7 @@
     ```go
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "note.document.search.list", b24.Params{
-    	"query": "рецепт борща",
+    	"filter": []any{[]any{"query", "рецепт борща"}},
     	"pagination": b24.Params{
     		"limit": 50,
     	},
@@ -326,7 +354,7 @@ HTTP-статус: **200**
                 "collectionId": 123,
                 "title": "Традиционный рецепт",
                 "score": 0.853,
-                "snippet": "...классический <b>рецепт</b> украинского <b>борща</b>...",
+                "snippet": "...классический <mark>рецепт</mark> украинского <mark>борща</mark>...",
                 "sharedAccess": false
             },
             {
@@ -334,7 +362,7 @@ HTTP-статус: **200**
                 "collectionId": null,
                 "title": "Рецепт из общего доступа",
                 "score": 0.791,
-                "snippet": "...быстрый <b>рецепт</b>...",
+                "snippet": "...быстрый <mark>рецепт</mark>...",
                 "sharedAccess": true
             }
         ],
@@ -353,7 +381,7 @@ HTTP-статус: **200**
 }
 ```
 
-### Возвращаемые данные
+### Возвращаемые данные {#returned-data}
 
 #|
 || **Название**
@@ -373,7 +401,7 @@ HTTP-статус: **200**
 || **result.items[].score**
 [`double`](../../data-types.md) | Относительная релевантность совпадения ||
 || **result.items[].snippet**
-[`string`](../../data-types.md) | HTML-фрагмент с выделением совпадений (теги <b>…</b>) ||
+[`string`](../../data-types.md) | HTML-фрагмент с выделением совпадений: совпадающие слова обернуты в тег `<mark>` ||
 || **result.items[].sharedAccess**
 [`boolean`](../../data-types.md) | Признак прямого доступа к документу без доступа ко всей базе знаний.
 
@@ -395,7 +423,7 @@ HTTP-статус: **400**
 {
     "error": {
         "code": "NOTE_SEARCH_QUERY_TOO_SHORT",
-        "message": "Поисковый запрос слишком короткий"
+        "message": "Поисковый запрос слишком короткий. Минимальная длина — 3 символа"
     }
 }
 ```
@@ -410,23 +438,42 @@ HTTP-статус: **400**
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `query` | Обязательное поле `query` не указано | Добавьте `query` в тело запроса ||
-|| `query`
-`pagination` | В поле `#FIELD#` требуется тип данных `#TYPE#` для такого запроса | Убедитесь, что передаваемое значение нужного типа ||
+|| `filter` | The search string is required: pass filter.query. | Передайте поисковый запрос в `filter`, например `[["query", "рецепт борща"]]` ||
+|| `query` | В поле `query` требуется тип данных `string` для такого запроса | Передайте поисковый запрос строкой ||
+|| `pagination` | The offset of the search may not exceed 10000: narrow the question instead of walking deeper. | Передайте `pagination.offset` не больше `10000` или уточните поисковый запрос ||
 |#
 
 Код ошибки: `NOTE_SEARCH_QUERY_TOO_SHORT`
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `query` | Поисковый запрос слишком короткий | Передайте строку длиной не менее `3` символов ||
+|| `query` | Поисковый запрос слишком короткий. Минимальная длина — 3 символа | Передайте строку длиной не менее `3` символов ||
 |#
 
 Код ошибки: `NOTE_SEARCH_QUERY_TOO_LONG`
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `query` | Поисковый запрос слишком длинный | Сократите строку до `200` символов ||
+|| `query` | Поисковый запрос слишком длинный. Максимальная длина — 200 символов | Сократите строку до `200` символов ||
+|#
+
+#### Ошибка формата фильтра
+
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_INVALIDFILTEREXCEPTION`
+
+#|
+|| **Поле** | **Описание ошибки** | **Как исправить** ||
+|| `filter` | Не удается распознать выражение фильтра `Unknown filter condition` | Передайте `filter` массивом пар, например `[["query", "рецепт борща"]]` ||
+|#
+
+#### Ошибка неизвестного поля
+
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_UNKNOWNDTOPROPERTYEXCEPTION`
+
+#|
+|| **Поле** | **Описание ошибки** | **Как исправить** ||
+|| `select`
+`filter` | Неизвестное поле `foo` для сущности `SearchResultItemDto` | Укажите в `select` только поля из раздела [Возвращаемые данные](#returned-data), в `filter` — только поля `query` и `collectionId` ||
 |#
 
 #### Ошибки доступа

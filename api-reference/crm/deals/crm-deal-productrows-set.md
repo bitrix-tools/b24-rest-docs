@@ -98,7 +98,7 @@
 По умолчанию - `0.0`
 ||
 || **TAX_RATE**
-[`double`](../../data-types.md) | Ставка налога в процентах ||
+[`double`](../../data-types.md) | Ставка налога в процентах. Значение должно совпадать со ставкой НДС из каталога, список ставок вернет метод [catalog.vat.list](../../catalog/vat/catalog-vat-list.md). Можно передать `0`, `null` или пустое значение: `0` означает нулевую ставку, `null` и пустое значение — отсутствие налога ||
 || **TAX_INCLUDED**
 [`char`](../../data-types.md) | Индикатор того, включен ли налог в стоимость
 Возможные значения:
@@ -143,7 +143,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":5,"rows":[{"PRODUCT_ID":456,"PRICE":1000,"QUANTITY":10,"DISCOUNT_TYPE_ID":1,"DISCOUNT_SUM":100,"TAX_RATE":13,"MEASURE_CODE":796,"MEASURE_NAME":"шт","SORT":10},{"PRODUCT_NAME":"Товар #2","PRICE":500,"QUANTITY":5,"DISCOUNT_TYPE_ID":2,"DISCOUNT_RATE":10,"TAX_RATE":10,"MEASURE_CODE":166,"MEASURE_NAME":"кг","SORT":20}]}' \
+    -d '{"id":5,"rows":[{"PRODUCT_ID":456,"PRICE":1000,"QUANTITY":10,"DISCOUNT_TYPE_ID":1,"DISCOUNT_SUM":100,"TAX_RATE":22,"MEASURE_CODE":796,"MEASURE_NAME":"шт","SORT":10},{"PRODUCT_NAME":"Товар #2","PRICE":500,"QUANTITY":5,"DISCOUNT_TYPE_ID":2,"DISCOUNT_RATE":10,"TAX_RATE":22,"MEASURE_CODE":166,"MEASURE_NAME":"кг","SORT":20}]}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/crm.deal.productrows.set
     ```
 
@@ -153,7 +153,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":5,"rows":[{"PRODUCT_ID":456,"PRICE":1000,"QUANTITY":10,"DISCOUNT_TYPE_ID":1,"DISCOUNT_SUM":100,"TAX_RATE":13,"MEASURE_CODE":796,"MEASURE_NAME":"шт","SORT":10},{"PRODUCT_NAME":"Товар #2","PRICE":500,"QUANTITY":5,"DISCOUNT_TYPE_ID":2,"DISCOUNT_RATE":10,"TAX_RATE":10,"MEASURE_CODE":166,"MEASURE_NAME":"кг","SORT":20}],"auth":"**put_access_token_here**"}' \
+    -d '{"id":5,"rows":[{"PRODUCT_ID":456,"PRICE":1000,"QUANTITY":10,"DISCOUNT_TYPE_ID":1,"DISCOUNT_SUM":100,"TAX_RATE":22,"MEASURE_CODE":796,"MEASURE_NAME":"шт","SORT":10},{"PRODUCT_NAME":"Товар #2","PRICE":500,"QUANTITY":5,"DISCOUNT_TYPE_ID":2,"DISCOUNT_RATE":10,"TAX_RATE":22,"MEASURE_CODE":166,"MEASURE_NAME":"кг","SORT":20}],"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/crm.deal.productrows.set
     ```
 
@@ -179,7 +179,7 @@
               QUANTITY: 10,
               DISCOUNT_TYPE_ID: 1,
               DISCOUNT_SUM: 100,
-              TAX_RATE: 13,
+              TAX_RATE: 22,
               MEASURE_CODE: 796,
               MEASURE_NAME: 'pcs',
               SORT: 10,
@@ -190,7 +190,7 @@
               QUANTITY: 5,
               DISCOUNT_TYPE_ID: 2,
               DISCOUNT_RATE: 10,
-              TAX_RATE: 10,
+              TAX_RATE: 22,
               MEASURE_CODE: 166,
               MEASURE_NAME: 'kg',
               SORT: 20,
@@ -235,7 +235,7 @@
                   QUANTITY: 10,
                   DISCOUNT_TYPE_ID: 1,
                   DISCOUNT_SUM: 100,
-                  TAX_RATE: 13,
+                  TAX_RATE: 22,
                   MEASURE_CODE: 796,
                   MEASURE_NAME: 'pcs',
                   SORT: 10,
@@ -246,7 +246,7 @@
                   QUANTITY: 5,
                   DISCOUNT_TYPE_ID: 2,
                   DISCOUNT_RATE: 10,
-                  TAX_RATE: 10,
+                  TAX_RATE: 22,
                   MEASURE_CODE: 166,
                   MEASURE_NAME: 'kg',
                   SORT: 20,
@@ -283,7 +283,7 @@
         bitrix_response = client.crm.deal.productrows.set(
             bitrix_id=123,
             rows=[
-                {"PRODUCT_ID": 1001, "PRICE": 1200, "QUANTITY": 2, "CURRENCY_ID": "USD", "TAX_RATE": 20},
+                {"PRODUCT_ID": 1001, "PRICE": 1200, "QUANTITY": 2, "CURRENCY_ID": "USD", "TAX_RATE": 22},
                 {"PRODUCT_NAME": "Implementation Service", "PRICE": 5000, "QUANTITY": 1, "CURRENCY_ID": "USD", "TAX_RATE": 0},
             ],
         ).response
@@ -320,7 +320,7 @@
                             'QUANTITY'        => 10,
                             'DISCOUNT_TYPE_ID' => 1,
                             'DISCOUNT_SUM'    => 100,
-                            'TAX_RATE'        => 13,
+                            'TAX_RATE'        => 22,
                             'MEASURE_CODE'    => 796,
                             'MEASURE_NAME'    => "шт",
                             'SORT'            => 10,
@@ -331,7 +331,7 @@
                             'QUANTITY'        => 5,
                             'DISCOUNT_TYPE_ID' => 2,
                             'DISCOUNT_RATE'   => 10,
-                            'TAX_RATE'        => 10,
+                            'TAX_RATE'        => 22,
                             'MEASURE_CODE'    => 166,
                             'MEASURE_NAME'    => "кг",
                             'SORT'            => 20,
@@ -371,7 +371,7 @@
                     QUANTITY: 10,
                     DISCOUNT_TYPE_ID: 1,
                     DISCOUNT_SUM: 100,
-                    TAX_RATE: 13,
+                    TAX_RATE: 22,
                     MEASURE_CODE: 796,
                     MEASURE_NAME: "шт",
                     SORT: 10,
@@ -382,7 +382,7 @@
                     QUANTITY: 5,
                     DISCOUNT_TYPE_ID: 2,
                     DISCOUNT_RATE: 10,
-                    TAX_RATE: 10,
+                    TAX_RATE: 22,
                     MEASURE_CODE: 166,
                     MEASURE_NAME: "кг",
                     SORT: 20,
@@ -414,7 +414,7 @@
                     'QUANTITY' => 10,
                     'DISCOUNT_TYPE_ID' => 1,
                     'DISCOUNT_SUM' => 100,
-                    'TAX_RATE' => 13,
+                    'TAX_RATE' => 22,
                     'MEASURE_CODE' => 796,
                     'MEASURE_NAME' => "шт",
                     'SORT' => 10,
@@ -425,7 +425,7 @@
                     'QUANTITY' => 5,
                     'DISCOUNT_TYPE_ID' => 2,
                     'DISCOUNT_RATE' => 10,
-                    'TAX_RATE' => 10,
+                    'TAX_RATE' => 22,
                     'MEASURE_CODE' => 166,
                     'MEASURE_NAME' => "кг",
                     'SORT' => 20,
@@ -452,7 +452,7 @@
     			"QUANTITY":         10,
     			"DISCOUNT_TYPE_ID": 1,
     			"DISCOUNT_SUM":     100,
-    			"TAX_RATE":         13,
+    			"TAX_RATE":         22,
     			"MEASURE_CODE":     796,
     			"MEASURE_NAME":     "шт",
     			"SORT":             10,
@@ -463,7 +463,7 @@
     			"QUANTITY":         5,
     			"DISCOUNT_TYPE_ID": 2,
     			"DISCOUNT_RATE":    10,
-    			"TAX_RATE":         10,
+    			"TAX_RATE":         22,
     			"MEASURE_CODE":     166,
     			"MEASURE_NAME":     "кг",
     			"SORT":             20,
@@ -536,6 +536,7 @@ HTTP-статус: **400**
 || Discount Rate (`DISCOUNT_RATE`) is required if Percentage Discount Type (`DISCOUNT_TYPE_ID`) is defined | Было передано `DISCOUNT_TYPE_ID = 2` и не передано `DISCOUNT_RATE` ||
 || Discount Sum (`DISCOUNT_SUM`) is required if Percentage Discount Type (`DISCOUNT_TYPE_ID`) is defined and Discount Rate (`DISCOUNT_RATE`) is 100% | Было передано `DISCOUNT_RATE = 100` и `DISCOUNT_TYPE_ID = 2` и не передано `DISCOUNT_SUM` ||
 || Discount Sum (`DISCOUNT_SUM`) is required if Monetary Discount Type (`DISCOUNT_TYPE_ID`) is defined | Было передано `DISCOUNT_TYPE_ID = 1` и не передано `DISCOUNT_SUM` ||
+|| Неверное значение поля "Налог" | В `TAX_RATE` передана ставка, которой нет среди ставок НДС каталога ||
 || Не удалось зарезервировать товар Test product: такого склада нет, выберите другой | В `STORE_ID` передан идентификатор несуществующего склада. В тексте ошибки перечислены названия товаров. Если товаров несколько, текст начинается со слов «Не удалось зарезервировать товары» ||
 |#
 

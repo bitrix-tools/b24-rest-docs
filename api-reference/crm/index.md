@@ -21,7 +21,7 @@
 
 #|
 || **Если вам нужно** | **Открывайте раздел** ||
-|| Начать новую интеграцию: работать с элементами CRM и смарт-процессов, типами смарт-процессов, их полями, воронками и стадиями, товарами, реквизитами, адресами, делами, историей изменений, корзиной и видами карточки | [Методы REST 3.0](#method-groups) ||
+|| Начать новую интеграцию: работать с элементами CRM и смарт-процессов, типами смарт-процессов, их полями, воронками и стадиями, товарами, реквизитами, адресами, делами, историей изменений, корзиной, видами карточки и настройками CRM | [Методы REST 3.0](#method-groups) ||
 || Принимать заявки с сайта и создавать по ним объекты CRM | [CRM-формы](./form/index.md) ||
 || Работать с таймлайном, документами, автоматизацией и другими разделами, которых нет в REST 3.0 | [Разделы только в предыдущей версии](#no-rest-v3) ||
 || Поддерживать существующую интеграцию на методах по адресу `/rest/` | [Предыдущая версия API](./previous-api.md) ||
@@ -122,7 +122,7 @@
 || [История стадий](./rest-v3/history/index.md) | + | + | — | — | — | + | — | — | — | + ||
 |#
 
-[Типы смарт-процессов](./rest-v3/smart-process-types/index.md), [справочники](./rest-v3/dictionaries/index.md), [корзина CRM](./rest-v3/recyclebin/index.md), [режим лидов](./rest-v3/lead-mode/index.md), [поиск организации по ИНН](./rest-v3/requisites/crm-requisite-lookup-rest-v3.md), [цифровые рабочие места](./automated-solution/index.md), [почтовые шаблоны](./rest-v3/email-templates/index.md) и [сегменты повторных продаж](./rest-v3/repeat-sale-segments/index.md) не привязаны к типу объекта: `crm.smartprocess.*`, `crm.dictionary.<справочник>.*`, `crm.recyclebin.*`, `crm.lead.isenabled`, `crm.lead.enable`, `crm.lead.disable`, `crm.requisite.lookup`, `crm.automatedsolution.*`, `crm.emailtemplate.*`, `crm.repeatsale.segment.*`.
+[Типы смарт-процессов](./rest-v3/smart-process-types/index.md), [справочники](./rest-v3/dictionaries/index.md), [корзина CRM](./rest-v3/recyclebin/index.md), [режим лидов](./rest-v3/lead-mode/index.md), [поиск организации по ИНН](./rest-v3/requisites/crm-requisite-lookup-rest-v3.md), [цифровые рабочие места](./automated-solution/index.md), [почтовые шаблоны](./rest-v3/email-templates/index.md), [сегменты повторных продаж](./rest-v3/repeat-sale-segments/index.md) и [настройки CRM](./rest-v3/settings/index.md) не привязаны к типу объекта: `crm.smartprocess.*`, `crm.dictionary.<справочник>.*`, `crm.recyclebin.*`, `crm.lead.isenabled`, `crm.lead.enable`, `crm.lead.disable`, `crm.requisite.lookup`, `crm.automatedsolution.*`, `crm.emailtemplate.*`, `crm.repeatsale.segment.*`, `crm.settings.*`.
 
 Точный перечень методов вашего Битрикс24 возвращает [OpenAPI-документация](../rest-v3.md#openapi).
 
@@ -201,6 +201,7 @@
 || [Режим лидов](./rest-v3/lead-mode/index.md) | Проверяют, включают и выключают лиды в CRM ||
 || [Почтовые шаблоны](./rest-v3/email-templates/index.md) | Возвращают почтовые шаблоны CRM, доступные пользователю для типа объекта ||
 || [Сегменты повторных продаж](./rest-v3/repeat-sale-segments/index.md) | Возвращают сегменты повторных продаж с AI, по которым создаются сделки ||
+|| [Настройки CRM](./rest-v3/settings/index.md) | Возвращают и изменяют общие настройки CRM: вид раздела по умолчанию, доступ к новым элементам, корзину, контроль дубликатов, функции BitrixGPT и другие ||
 || [Цифровые рабочие места](./automated-solution/index.md) | Создают, изменяют, удаляют и возвращают цифровые рабочие места и их смарт-процессы ||
 || [CRM-формы](./form/index.md) | Создают, настраивают, включают и удаляют CRM-формы, получают код для размещения на сайте ||
 |#

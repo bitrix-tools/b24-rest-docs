@@ -143,10 +143,13 @@
 - `PHONE` — `WORK`, `MOBILE`, `FAX`, `HOME`, `PAGER`, `MAILING`, `OTHER`
 - `EMAIL` — `WORK`, `HOME`, `MAILING`, `OTHER`
 - `WEB` — `WORK`, `HOME`, `FACEBOOK`, `VK`, `LIVEJOURNAL`, `TWITTER`, `OTHER`
-- `IM` — `TELEGRAM`, `VK`, `FACEBOOK`, `INSTAGRAM`, `VIBER`, `BITRIX24`, `OPENLINE`, `IMOL`, `OTHER`. Устаревшие `SKYPE`, `ICQ`, `MSN`, `JABBER` доступны, только если уже используются в Битрикс24
+- `IM` — `TELEGRAM`, `VK`, `FACEBOOK`, `INSTAGRAM`, `VIBER`, `BITRIX24`, `OPENLINE`, `IMOL`, `WHATSAPP_BSUID`, `OTHER`. `WHATSAPP_BSUID` — идентификатор клиента WhatsApp\* (BSUID), сохраняется у контакта, компании и лида. Устаревшие `SKYPE`, `ICQ`, `MSN`, `JABBER` доступны, только если уже используются в Битрикс24
 - `LINK` — `USER`
 ||
 |#
+
+\
+**Принадлежит компании Meta Platforms, Inc., которая признана экстремистской и запрещена на территории Российской Федерации.*
 
 ### crm_item_product_row {#crm_item_product_row}
 

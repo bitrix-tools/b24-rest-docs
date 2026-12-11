@@ -70,7 +70,7 @@
 || **discountSum**
 [`double`](../../../data-types.md) | Абсолютное значение скидки (если используется тип скидки с абсолютным значением) ||
 || **taxRate**
-[`double`](../../../data-types.md) | Ставка налога в процентах ||
+[`double`](../../../data-types.md) | Ставка налога в процентах. Значение должно совпадать со ставкой НДС из каталога, список ставок вернет метод [catalog.vat.list](../../../catalog/vat/catalog-vat-list.md). Можно передать `0`, `null` или пустое значение: `0` означает нулевую ставку, `null` и пустое значение — отсутствие налога ||
 || **taxIncluded**
 [`string`](../../../data-types.md) | Индикатор того, включен ли налог в стоимость.
 Возможные значения:
@@ -98,7 +98,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":17648,"fields":{"productId":9621,"price":90000,"quantity":3,"discountTypeId":2,"discountRate":10,"taxRate":10,"taxIncluded":"Y","measureCode":796,"sort":20}}' \
+    -d '{"id":17648,"fields":{"productId":9621,"price":90000,"quantity":3,"discountTypeId":2,"discountRate":10,"taxRate":22,"taxIncluded":"Y","measureCode":796,"sort":20}}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/crm.item.productrow.update
     ```
 
@@ -108,7 +108,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":17648,"fields":{"productId":9621,"price":90000,"quantity":3,"discountTypeId":2,"discountRate":10,"taxRate":10,"taxIncluded":"Y","measureCode":796,"sort":20},"auth":"**put_access_token_here**"}' \
+    -d '{"id":17648,"fields":{"productId":9621,"price":90000,"quantity":3,"discountTypeId":2,"discountRate":10,"taxRate":22,"taxIncluded":"Y","measureCode":796,"sort":20},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/crm.item.productrow.update
     ```
 
@@ -162,7 +162,7 @@
             quantity: 3,
             discountTypeId: 2,
             discountRate: 10,
-            taxRate: 10,
+            taxRate: 22,
             taxIncluded: 'Y',
             measureCode: 796,
             sort: 20,
@@ -205,7 +205,7 @@
                 quantity: 3,
                 discountTypeId: 2,
                 discountRate: 10,
-                taxRate: 10,
+                taxRate: 22,
                 taxIncluded: 'Y',
                 measureCode: 796,
                 sort: 20,
@@ -246,7 +246,7 @@
                 "quantity": 3,
                 "discountTypeId": 2,
                 "discountRate": 10,
-                "taxRate": 10,
+                "taxRate": 22,
                 "taxIncluded": "Y",
                 "measureCode": 796,
                 "sort": 20,
@@ -284,7 +284,7 @@
                         'quantity'       => 3,
                         'discountTypeId' => 2,
                         'discountRate'   => 10,
-                        'taxRate'        => 10,
+                        'taxRate'        => 22,
                         'taxIncluded'    => 'Y',
                         'measureCode'    => 796,
                         'sort'           => 20,
@@ -316,7 +316,7 @@
                 quantity: 3,
                 discountTypeId: 2,
                 discountRate: 10,
-                taxRate: 10,
+                taxRate: 22,
                 taxIncluded: 'Y',
                 measureCode: 796,
                 sort: 20,
@@ -347,7 +347,7 @@
                 'quantity' => 3,
                 'discountTypeId' => 2,
                 'discountRate' => 10,
-                'taxRate' => 10,
+                'taxRate' => 22,
                 'taxIncluded' => 'Y',
                 'measureCode' => 796,
                 'sort' => 20,
@@ -372,7 +372,7 @@
     		"quantity":       3,
     		"discountTypeId": 2,
     		"discountRate":   10,
-    		"taxRate":        10,
+    		"taxRate":        22,
     		"taxIncluded":    "Y",
     		"measureCode":    796,
     		"sort":           20,
@@ -419,16 +419,16 @@ HTTP-статус: **200**
          "productName":"iphone 14",
          "price":90000,
          "priceAccount":90000,
-         "priceExclusive":81818.18181818,
-         "priceNetto":90909.09090909,
+         "priceExclusive":73770.49180328,
+         "priceNetto":81967.21311475,
          "priceBrutto":100000,
          "quantity":3,
          "discountTypeId":2,
          "discountRate":10,
-         "discountSum":9090.90909091,
-         "taxRate":10,
+         "discountSum":8196.72131148,
+         "taxRate":22,
          "taxIncluded":"Y",
-         "taxName":"НДС 10",
+         "taxName":"НДС 22%",
          "customized":"Y",
          "measureCode":796,
          "measureName":"шт",
@@ -491,6 +491,7 @@ HTTP-статус: **400**
 || `NOT_FOUND` | Товарная позиция не найдена ||
 || `INVALID_ARG_VALUE` | Все переданные в `fields` поля неизвестны или недоступны для обновления.
 Эту же ошибку метод вернет, если товар с переданным `productId` не найден в каталоге ||
+|| `CRM_PRODUCTROW_TAX_RATE_INVALID` | `Неверное значение поля "Налог"` — в `taxRate` передана ставка, которой нет среди ставок НДС каталога ||
 || `100` | Не переданы обязательные параметры ||
 || `0` | `Недостаточно прав для изменения цены товара` — у пользователя нет права Торгового каталога на изменение цены товара, а переданная цена отличается от цены в каталоге или от текущей цены позиции ||
 || `0` | `Недостаточно прав для изменения скидки товара` — у пользователя нет права Торгового каталога на установку скидки, а переданная скидка отличается от текущей ||

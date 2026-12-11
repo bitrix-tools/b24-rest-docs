@@ -564,7 +564,7 @@ https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_
 || **imol**
 [`string`](../../data-types.md#standart-types) | Только в ответе | Идентификатор открытой линии из мультиполя `fm` ||
 || **industry**
-[`crm_status`](../data-types.md#tipy-dannyh) | Чтение и запись | Строковый идентификатор сферы деятельности ||
+[`crm_status`](../data-types.md#tipy-dannyh) | Чтение и запись | Строковый идентификатор сферы деятельности. Если при создании элемента поле не передать или передать значение не из справочника, поле сохраняется пустым ||
 || **isMyCompany**
 [`boolean`](../../data-types.md#standart-types) | Только при создании | Является ли компания «моей» компанией ||
 || **leadId**

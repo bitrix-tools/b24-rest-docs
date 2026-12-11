@@ -328,7 +328,7 @@ HTTP-статус: **400**
 || **Статус** | **Код** | **Описание** | **Значение** ||
 || `400` | `100` | Could not find value for parameter {targetEntityId} | Не передан обязательный параметр `activityId`, `sourceEntityTypeId`, `sourceEntityId`, `targetEntityTypeId` или `targetEntityId`. В описании указано имя параметра ||
 || `400` | `100` | Invalid value {abc} to match with parameter {activityId}. Should be value of type int. | Значение параметра не целое число. В описании указано имя параметра ||
-|| `400` | `NOT_FOUND` | Элемент не найден | Дело с идентификатором `activityId` не найдено. В облачном Битрикс24 ошибка возникает и для несуществующего элемента CRM ||
+|| `400` | `NOT_FOUND` | Элемент не найден | Дело с идентификатором `activityId` не найдено. Ошибка возникает и для несуществующего элемента CRM ||
 || `400` | `ACCESS_DENIED` | Доступ запрещен | У пользователя нет права редактирования исходного или целевого элемента CRM ||
 || `400` | `SOURCE_AND_TARGET_ENTITY_TYPES_ARE_NOT_EQUAL_ERROR` | Source and target entity types are not equal | Значения `sourceEntityTypeId` и `targetEntityTypeId` отличаются ||
 || `400` | `SOURCE_AND_TARGET_ENTITY_ID_ARE_EQUAL_ERROR` | Source and target entity ID cannot be equal | Значения `sourceEntityId` и `targetEntityId` совпадают ||

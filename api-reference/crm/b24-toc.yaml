@@ -69,6 +69,10 @@ items:
     include:
       path: rest-v3/repeat-sale-segments/b24-toc.yaml
       mode: link
+  - name: Настройки CRM
+    include:
+      path: rest-v3/settings/b24-toc.yaml
+      mode: link
   - name: CRM-формы
     include:
       path: form/b24-toc.yaml

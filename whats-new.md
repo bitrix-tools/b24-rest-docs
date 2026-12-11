@@ -2,6 +2,10 @@
 
 ## 2026
 
+### 11 декабря, 2026
+
+- Добавили методы CRM в REST 3.0: [настройки CRM](./api-reference/crm/rest-v3/settings/index.md) `crm.settings.*` — список настроек с текущими значениями и схемой значения [crm.settings.list](./api-reference/crm/rest-v3/settings/crm-settings-list-rest-v3.md), настройка по идентификатору [crm.settings.get](./api-reference/crm/rest-v3/settings/crm-settings-get-rest-v3.md) и изменение настройки [crm.settings.set](./api-reference/crm/rest-v3/settings/crm-settings-set-rest-v3.md), включая методы получения схемы полей `field.list` и `field.get`
+
 ### 9 декабря, 2026
 
 - Добавили методы CRM в REST 3.0: счет или предложение из сделки [crm.deal.convert](./api-reference/crm/rest-v3/items/crm-deal-convert-rest-v3.md), создание, изменение и удаление цифровых рабочих мест [crm.automatedsolution.add](./api-reference/crm/automated-solution/crm-automated-solution-add-rest-v3.md), [crm.automatedsolution.update](./api-reference/crm/automated-solution/crm-automated-solution-update-rest-v3.md) и [crm.automatedsolution.delete](./api-reference/crm/automated-solution/crm-automated-solution-delete-rest-v3.md), [почтовые шаблоны](./api-reference/crm/rest-v3/email-templates/index.md) `crm.emailtemplate.*` и [сегменты повторных продаж](./api-reference/crm/rest-v3/repeat-sale-segments/index.md) `crm.repeatsale.segment.*`, включая методы получения схемы полей `field.list` и `field.get`
