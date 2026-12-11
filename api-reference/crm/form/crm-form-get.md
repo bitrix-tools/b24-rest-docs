@@ -323,7 +323,8 @@ HTTP-статус: **200**
                 "dealCategoryId": null,
                 "dealDuplicateControlEnabled": true,
                 "smartProcessCategoryId": null,
-                "smartProcessDuplicateControlEnabled": false
+                "smartProcessDuplicateControlEnabled": false,
+                "leadCategoryId": null
             },
             "fields": [
                 {

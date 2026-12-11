@@ -489,9 +489,11 @@
 
 - текстовые поля реквизита, например `requisite.inn`, `requisite.kpp`, `requisite.companyTitle`, `requisite.firstName`, `requisite.lastName`, `requisite.emailAddress`, `requisite.phoneNumber`, — операторы `=`, `!=`, `in`, `like`
 - `requisite.vatPayer` — операторы `=` и `in` со значением `true` или `false`
-- `requisite.countryId` — только оператор `=`
+- `requisite.countryId` — только оператор `=` и целое число, например `1`. Строка `"1"` вызовет ошибку
 - поля адреса `requisite.addresses.address1`, `requisite.addresses.city`, `requisite.addresses.region`, `requisite.addresses.province`, `requisite.addresses.postalCode`, `requisite.addresses.country` — операторы `=`, `!=`, `in`, `like`
 - `requisite.addresses.typeId` — только оператор `=`
+
+В одном запросе допустимо не больше 8 условий по реквизитам и адресам. При превышении метод вернет ошибку `BITRIX_REST_V3_EXCEPTION_INVALIDFILTEREXCEPTION` с текстом «Не удается распознать выражение фильтра `Too many requisite filter conditions`».
 
 Контакт попадает в результат, если условию соответствует хотя бы один его реквизит или адрес. По полям `requisite.id`, `requisite.name`, `requisite.presetId`, `requisite.addresses.address2` и `requisite.addresses.countryCode` фильтр не работает: метод вернет ошибку «Неизвестное поле». Сортировать по реквизитам нельзя.
 

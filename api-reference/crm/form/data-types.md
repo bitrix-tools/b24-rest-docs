@@ -34,6 +34,7 @@
 || [`crm_form.updatedTime`](#crm_form) | Версия формы — дата и время последнего изменения в формате ISO 8601, например `2026-10-21T17:44:00+03:00`. Получить можно методом [crm.form.get](./crm-form-get.md). Обязательна в [crm.form.update](./crm-form-update.md) и [crm.form.embedding.update](./placement/crm-form-embedding-update.md) ||
 || [`crm_form_configuration.entitySchemes.id`](#entity-schemes) | Целочисленный идентификатор схемы CRM, например `1` — лид. Передается в `crm.entityScheme`. Получить можно методом [crm.form.configuration.get](./setup/crm-form-configuration-get.md) ||
 || [`crm_form_configuration.dealCategories.id`](#crm_form_configuration) | Целочисленный идентификатор воронки сделок, `0` — общая воронка. Передается в `crm.dealCategoryId` ||
+|| [`crm_form_configuration.lead.categories.id`](#crm_form_configuration) | Целочисленный идентификатор воронки лидов. Передается в `crm.leadCategoryId` ||
 || [`crm_form_configuration.smartProcesses.categories.id`](#smart-processes) | Целочисленный идентификатор воронки смарт-процесса. Передается в `crm.smartProcessCategoryId` ||
 || [`crm_form_configuration.fieldTypes.id`](#field-types) | Строковый код типа поля формы, например `string` или `phone`. Передается в `fields[].type` ||
 || [`crm_form_configuration.languages.id`](#crm_form_configuration) | Строковый код языка формы, например `ru`. Передается в `languageId` ||
@@ -178,6 +179,8 @@ CRM-форма. Возвращается методами [crm.form.get](./crm-f
 - `REPLACE` — заменять данные | Да ||
 || **dealCategoryId**
 [`integer`](../../data-types.md) | Воронка сделок. `0` — общая воронка, `null` — воронка не указана. Идентификаторы воронок возвращает метод [crm.form.configuration.get](./setup/crm-form-configuration-get.md) в ключе `dealCategories` | Да ||
+|| **leadCategoryId**
+[`integer`](../../data-types.md) | Воронка лидов, если в CRM включены воронки лидов. `null` — воронка не указана. Передается только для схемы, которая создает лид. Идентификаторы воронок возвращает метод [crm.form.configuration.get](./setup/crm-form-configuration-get.md) в ключе `lead.categories` | Да ||
 || **dealDuplicateControlEnabled**
 [`boolean`](../../data-types.md) | Контроль дублей для сделок.
 
@@ -414,9 +417,11 @@ CRM-форма. Возвращается методами [crm.form.get](./crm-f
 
 Значение `id` передается в поле `crm.duplicateMode`. На тестовом Битрикс24 возвращаются `MERGE` — объединять и `REPLACE` — заменять ||
 || **lead**
-[`object`](../../data-types.md) | Объект с полем `enabled` типа `boolean`:
-- `true` — в CRM включены лиды
-- `false` — CRM работает в простом режиме без лидов ||
+[`object`](../../data-types.md) | Настройки лидов:
+- `enabled` [`boolean`](../../data-types.md) — `true`, если в CRM включены лиды, `false` — CRM работает в простом режиме без лидов
+- `categories` [`object[]`](../../data-types.md) — воронки лидов: элементы с полями `id`, `name` и `stages`. В `stages` — стадии воронки с полями `id` и `name`. В список попадают воронки, в которых пользователь может работать. Если воронки лидов в CRM не включены — `null`
+
+Значение `categories[].id` передается в поле `crm.leadCategoryId` ||
 || **dealCategories**
 [`object[]`](../../data-types.md) | Воронки сделок: элементы с полями `id` и `name`.
 

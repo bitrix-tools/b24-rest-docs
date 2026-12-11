@@ -121,7 +121,7 @@ https://**put_your_bitrix24_address**/rest/api/**put_your_user_id_here**/**put_y
 || Работать с пользовательскими полями реквизитов | [crm.requisite.userfield.*](./requisites/user-fields/index.md) ||
 || Создавать и изменять шаблоны реквизитов | [crm.requisite.preset.*](./requisites/presets/index.md) ||
 || Выбрать реквизит моей компании в предложении или смарт-процессе | [crm.requisite.link.*](./requisites/links/index.md) ||
-|| Получить все поля дела, в том числе настройки и данные провайдера, получить список дел без прав администратора | [crm.activity.get](./timeline/activities/activity-base/crm-activity-get.md), [crm.activity.list](./timeline/activities/activity-base/crm-activity-list.md) ||
+|| Получить все поля дела, в том числе настройки и данные провайдера, в одном элементе или списком | [crm.activity.get](./timeline/activities/activity-base/crm-activity-get.md), [crm.activity.list](./timeline/activities/activity-base/crm-activity-list.md) ||
 || Создать дело, кроме письма и СМС, или изменить дело | [Таймлайн и дела](./timeline/index.md) ||
 || Изменить или удалить комментарий таймлайна, прикрепить к комментарию файлы | [crm.timeline.comment.*](./timeline/comments/index.md) ||
 || Сбросить вид карточки к настройкам по умолчанию | `crm.deal.details.configuration.reset`, `crm.lead.details.configuration.reset`, `crm.contact.details.configuration.reset`, `crm.company.details.configuration.reset`, `crm.item.details.configuration.reset` ||

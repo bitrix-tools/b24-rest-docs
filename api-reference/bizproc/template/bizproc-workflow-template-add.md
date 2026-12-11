@@ -304,6 +304,7 @@ HTTP-статус: **400**
 || `ERROR_TEMPLATE_VALIDATION_FAILURE` | Empty template name! | Не указано название шаблона ||
 || `ERROR_TEMPLATE_VALIDATION_FAILURE` | Incorrect field AUTO_EXECUTE! | Указан неверный код автозапуска ||
 || `ERROR_TEMPLATE_VALIDATION_FAILURE` | Incorrect field TEMPLATE_DATA! | Указаны неверные данные шаблона ||
+|| Пустая строка | Некорректный шаблон бизнес-процесса | Файл в `TEMPLATE_DATA` не является экспортированным шаблоном бизнес-процесса или поврежден. Экспортируйте шаблон заново ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

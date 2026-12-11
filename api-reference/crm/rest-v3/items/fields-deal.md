@@ -183,7 +183,7 @@
 || **repeatSaleSegmentId**
 [`integer[]`](../../../data-types.md) | Идентификаторы сценариев повторной продажи, по которым создана сделка. Если сделка создана не повторной продажей — пустой массив. Список сценариев возвращает метод [crm.repeatsale.segment.list](../repeat-sale-segments/crm-repeat-sale-segment-list-rest-v3.md).
 
-Только чтение. Поле есть только в методах [crm.deal.list](./crm-entity-list-rest-v3.md) и [crm.deal.aggregate](./crm-entity-aggregate-rest-v3.md), в ответ без `select` не входит. Метод `get` вернет ошибку «Неизвестное поле `repeatSaleSegmentId`». Можно фильтровать операторами `=` и `in`, например `["repeatSaleSegmentId", "in", [5, 9]]`, и сортировать. Если у пользователя нет права на сценарии повторной продажи, выборка, фильтр и сортировка по полю завершаются ошибкой ||
+Только чтение. Поле есть только в методах [crm.deal.list](./crm-entity-list-rest-v3.md) и [crm.deal.aggregate](./crm-entity-aggregate-rest-v3.md), в ответ без `select` не входит. В `crm.deal.aggregate` поле работает только в `filter`. Метод `get` вернет ошибку «Неизвестное поле `repeatSaleSegmentId`». Можно фильтровать операторами `=` и `in`, например `["repeatSaleSegmentId", "in", [5, 9]]`, и сортировать в `crm.deal.list`. Если у пользователя нет права на сценарии повторной продажи, выборка, фильтр и сортировка по полю завершаются ошибкой ||
 || **entityTypeId**
 [`integer`](../../../data-types.md) | Идентификатор типа объекта. Для сделки — `2`.
 

@@ -50,7 +50,7 @@
 || **crm***
 [`object`](../../data-types.md) | Настройки CRM. Обязательно поле `entityScheme` — схема CRM, то есть какие объекты создаст заполнение формы. Идентификаторы схем возвращает метод [crm.form.configuration.get](./setup/crm-form-configuration-get.md) в ключе `entitySchemes`.
 
-Необязательные поля раздела — `duplicateMode`, `dealCategoryId`, `smartProcessCategoryId`, `dealDuplicateControlEnabled`, `smartProcessDuplicateControlEnabled` — описаны в [структуре раздела crm](./data-types.md#crm) ||
+Необязательные поля раздела — `duplicateMode`, `dealCategoryId`, `leadCategoryId`, `smartProcessCategoryId`, `dealDuplicateControlEnabled`, `smartProcessDuplicateControlEnabled` — описаны в [структуре раздела crm](./data-types.md#crm) ||
 || **active**
 [`boolean`](../../data-types.md) | Активность формы.
 
@@ -584,6 +584,8 @@ HTTP-статус: **400**
 || `name` | Name of the CRM form is longer than 50 characters | Сократите название до 50 символов ||
 || `crm.entityScheme` | CRM scheme of the form is required | Передайте схему CRM ||
 || `crm.entityScheme` | CRM scheme of the form can not be used | Возьмите идентификатор схемы из ответа [crm.form.configuration.get](./setup/crm-form-configuration-get.md) ||
+|| `crm.leadCategoryId` | Funnel of leads belongs to a CRM scheme creating a lead, and this one does not | Передавайте воронку лидов только со схемой, которая создает лид ||
+|| `crm.leadCategoryId` | This funnel of leads can not be used in the form | Возьмите воронку из ключа `lead.categories` ответа [crm.form.configuration.get](./setup/crm-form-configuration-get.md) ||
 || `fields[N].type` | A field of type `list` can not be created through this contract: the variants it offers are not part of it | Не добавляйте через REST поля типов `list`, `checkbox`, `radio`, `product`, `booking` ||
 || `fields[N].name` | Form field `LEAD_NAME` is specified more than once | Укажите каждый код поля один раз ||
 || `fields[N].name` | CRM field `#NAME#` is not part of the scheme of the form | Используйте поля объектов выбранной схемы из ответа [crm.form.entityfield.list](./setup/crm-form-entityfield-list.md) ||

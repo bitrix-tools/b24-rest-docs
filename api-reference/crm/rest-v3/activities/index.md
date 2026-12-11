@@ -28,7 +28,7 @@
 #|
 || **Вариант** | **Пример** | **Когда использовать** ||
 || В контексте типа объекта | `crm.deal.activity.get`, `crm.smartprocess1038.activity.list` | Работа с делами одного элемента CRM. Метод находит только дела, привязанные к элементу этого типа. Список дел элемента — [crm.<тип>.activity.list](./crm-entity-activity-list-rest-v3.md) ||
-|| Без типа объекта | `crm.activity.get`, `crm.activity.list` | Дело известно по идентификатору, а к чему оно привязано — неважно. [crm.activity.list](./crm-activity-list-rest-v3.md) возвращает дела всего Битрикс24 и доступен только администратору ||
+|| Без типа объекта | `crm.activity.get`, `crm.activity.list` | Дело известно по идентификатору, а к чему оно привязано — неважно. [crm.activity.list](./crm-activity-list-rest-v3.md) возвращает дела всего Битрикс24, которые может видеть пользователь ||
 |#
 
 Тип объекта задает сегмент `<тип>` в имени метода:
@@ -182,7 +182,7 @@
 #|
 || **Метод** | **Описание** ||
 || [crm.activity.get](./crm-activity-get-rest-v3.md) | Возвращает дело по идентификатору ||
-|| [crm.activity.list](./crm-activity-list-rest-v3.md) | Возвращает дела всего Битрикс24, только для администратора ||
+|| [crm.activity.list](./crm-activity-list-rest-v3.md) | Возвращает дела всего Битрикс24 в пределах прав пользователя ||
 || [crm.activity.delete](./crm-activity-delete-rest-v3.md) | Удаляет дело ||
 || [crm.activity.complete](./crm-activity-complete-rest-v3.md) | Завершает дело ||
 || [crm.activity.uncomplete](./crm-activity-uncomplete-rest-v3.md) | Возвращает дело в работу ||

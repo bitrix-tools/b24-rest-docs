@@ -31,7 +31,7 @@
 
 ## Порядок использования при создании формы
 
-1. Получите конфигурацию конструктора методом [crm.form.configuration.get](./crm-form-configuration-get.md). Проверьте `permissions.canEdit` и лимит `limits.activeForms`, выберите схему из `entitySchemes` и при необходимости воронку из `dealCategories` или `smartProcesses[].categories`
+1. Получите конфигурацию конструктора методом [crm.form.configuration.get](./crm-form-configuration-get.md). Проверьте `permissions.canEdit` и лимит `limits.activeForms`, выберите схему из `entitySchemes` и при необходимости воронку из `dealCategories`, `lead.categories` или `smartProcesses[].categories`
 2. Если форма создается по готовой заготовке, выберите сценарий методом [crm.form.scenario.list](./crm-form-scenario-list.md). Для группировки сценариев используйте [crm.form.scenariocategory.list](./crm-form-scenariocategory-list.md)
 3. Получите поля объектов схемы методом [crm.form.entityfield.list](./crm-form-entityfield-list.md). В фильтр передайте коды из `entitySchemes[].entityNames` выбранной схемы
 4. Соберите конфигурацию формы и проверьте ее методом [crm.form.validate](../crm-form-validate.md), затем создайте форму методом [crm.form.add](../crm-form-add.md)
@@ -43,6 +43,7 @@
 || `entitySchemes[].id` из [crm.form.configuration.get](./crm-form-configuration-get.md) | `crm.entityScheme` ||
 || `duplicateModes[].id` | `crm.duplicateMode` ||
 || `dealCategories[].id` | `crm.dealCategoryId` ||
+|| `lead.categories[].id` | `crm.leadCategoryId` ||
 || `smartProcesses[].categories[].id` | `crm.smartProcessCategoryId` ||
 || `languages[].id` | `languageId` ||
 || `fieldTypes[].id` | `fields[].type` ||

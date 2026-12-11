@@ -87,7 +87,10 @@
           dynamic: boolean
         }>
         duplicateModes: NamedCode[]
-        lead: { enabled: boolean }
+        lead: {
+          enabled: boolean
+          categories: Array<{ id: number, name: string, stages: NamedCode[] }> | null
+        }
         dealCategories: NamedId[]
         smartProcesses: Array<{
           entityTypeId: number
@@ -350,7 +353,8 @@ HTTP-статус: **200**
                 }
             ],
             "lead": {
-                "enabled": true
+                "enabled": true,
+                "categories": null
             },
             "dealCategories": [
                 {
@@ -480,9 +484,11 @@ HTTP-статус: **200**
 
 Значение `id` передается в поле `crm.duplicateMode`. На тестовом Битрикс24 возвращаются `MERGE` — объединять и `REPLACE` — заменять ||
 || **lead**
-[`object`](../../../data-types.md) | Объект с полем `enabled` типа `boolean`:
-- `true` — в CRM включены лиды
-- `false` — CRM работает в простом режиме без лидов ||
+[`object`](../../../data-types.md) | Настройки лидов:
+- `enabled` [`boolean`](../../../data-types.md) — `true`, если в CRM включены лиды, `false` — CRM работает в простом режиме без лидов
+- `categories` [`object[]`](../../../data-types.md) — воронки лидов: элементы с полями `id`, `name` и `stages`. В `stages` — стадии воронки с полями `id` и `name`. В список попадают воронки, в которых пользователь может работать. Если воронки лидов в CRM не включены — `null`
+
+Значение `categories[].id` передается в поле `crm.leadCategoryId` ||
 || **dealCategories**
 [`object[]`](../../../data-types.md) | Воронки сделок: элементы с полями `id` и `name`.
 

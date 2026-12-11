@@ -127,7 +127,7 @@
 || **nearestActivity**
 [```object | null```](#nearest-activity) | Ближайшее незавершенное дело элемента. Объект типа [ближайшее дело](#nearest-activity). Если дел нет — `null`.
 
-Только чтение. Поле есть только в методе [crm.smartprocess<entityTypeId>.list](./crm-entity-list-rest-v3.md): метод `get` вернет ошибку «Неизвестное поле `nearestActivity`». Запрашивается в `select` целиком или по полям через точку, например `nearestActivity.deadlineTime`. Можно сортировать: `{"nearestActivity": "ASC"}`. Фильтровать нельзя ||
+Только чтение. Поле есть только в методе [crm.smartprocess<entityTypeId>.list](./crm-entity-list-rest-v3.md): метод `get` вернет ошибку «Неизвестное поле `nearestActivity`». Запрашивается в `select` целиком или по полям через точку, например `nearestActivity.deadlineTime`. Можно сортировать: `{"nearestActivity": "ASC"}`, если у типа включены счетчики и не превышено ограничение тарифа на поле дел. Фильтровать нельзя ||
 || **entityTypeId**
 [`integer`](../../../data-types.md) | Идентификатор типа смарт-процесса, например `1038`.
 
