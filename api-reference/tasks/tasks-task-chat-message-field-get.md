@@ -138,8 +138,7 @@
 - JS (UMD)
 
     ```html
-    <!-- Load the SDK (UMD build); it is exposed as the global B24Js -->
-    <script src="https://unpkg.com/@bitrix24/b24jssdk@1/dist/umd/index.min.js"></script>
+    <script src="https://unpkg.com/@bitrix24/b24jssdk@3/dist/umd/index.min.js"></script>
     <script>
       async function getTaskChatMessageField() {
         try {
@@ -217,9 +216,9 @@
     ```
 - PHP
 
-    SDK пока не поддерживают в вызовах адрес /rest/api/. Используйте прямые HTTP-запросы, например, через curl, fetch.
-
     ```php
+    use Bitrix24\SDK\Core\Contracts\ApiVersion;
+
     try {
         $response = $b24Service
             ->core
@@ -236,7 +235,8 @@
                         'sortable',
                         'multiple'
                     ]
-                ]
+                ],
+                ApiVersion::v3
             );
 
         $result = $response
@@ -308,7 +308,7 @@
 - Go
 
     ```go
-    // client и ctx уже созданы — см. раздел «SDK для Go»
+    // client и ctx уже созданы, базовый адрес клиента содержит /rest/api/
     res, err := client.Core().Call(ctx, "tasks.task.chat.message.field.get", b24.Params{
     	"name":   "taskId",
     	"select": []string{"name", "type", "title", "description", "filterable", "sortable", "multiple"},

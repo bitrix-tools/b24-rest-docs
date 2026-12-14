@@ -152,7 +152,7 @@
 - JS (UMD)
 
     ```html
-    <script src="https://unpkg.com/@bitrix24/b24jssdk@1/dist/umd/index.min.js"></script>
+    <script src="https://unpkg.com/@bitrix24/b24jssdk@3/dist/umd/index.min.js"></script>
     <script>
       async function updatePriceType() {
         try {
@@ -189,24 +189,35 @@
 
 - Python
 
+    У метода нет готовой обертки в `b24pysdk`, которая вызывает его в REST 3.0: SDK отправляет в REST 3.0 только методы из списка `Config().api_v3_methods`. Добавьте метод в этот список и вызовите его через `bitrix_token.call_method` с `prefer_version=3`.
+
     ```python
-    from b24pysdk.errors import BitrixAPIError, BitrixSDKException
+    from b24pysdk import Config
+    from b24pysdk.errors import BitrixSDKException
+    from b24pysdk.errors.v3 import BitrixAPIError
+
+    method = "catalog.pricetype.update"
+    Config().configure(api_v3_methods=Config().api_v3_methods | {method})
 
     try:
-        bitrix_response = client.catalog.pricetype.update(
-            bitrix_id=31,
-            fields={
-                "name": "Оптовая цена для партнеров",
-                "sort": 150,
+        response = bitrix_token.call_method(
+            api_method=method,
+            params={
+                "id": 31,
+                "fields": {
+                    "name": "Оптовая цена для партнеров",
+                    "sort": 150,
+                },
             },
-        ).response
-        result = bitrix_response.result
+            prefer_version=3,
+        )
+        result = response["result"]
         print(result)
     except BitrixAPIError as error:
         print(
             "Ошибка Bitrix API",
-            f"error: {error.error}",
-            f"error_description: {error.error_description}",
+            f"code: {error.code}",
+            f"message: {error.error.message}",
             sep="\n",
         )
     except BitrixSDKException as error:
@@ -217,9 +228,9 @@
 
 - PHP
 
-    SDK пока не поддерживает вызовы по адресу `/rest/api/`. Используйте прямой HTTP-запрос, например через cURL или fetch.
-
     ```php
+    use Bitrix24\SDK\Core\Contracts\ApiVersion;
+
     try {
         $response = $b24Service
             ->core
@@ -231,7 +242,8 @@
                         'name' => 'Оптовая цена для партнеров',
                         'sort' => 150,
                     ],
-                ]
+                ],
+                ApiVersion::v3
             );
 
         $result = $response
@@ -293,7 +305,7 @@
 - Go
 
     ```go
-    // client и ctx уже созданы — см. раздел «SDK для Go»
+    // client и ctx уже созданы, базовый адрес клиента содержит /rest/api/
     res, err := client.Core().Call(ctx, "catalog.pricetype.update", b24.Params{
     	"id": 31,
     	"fields": b24.Params{

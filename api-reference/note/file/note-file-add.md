@@ -133,7 +133,7 @@
 - JS (UMD)
 
     ```html
-    <script src="https://unpkg.com/@bitrix24/b24jssdk@1/dist/umd/index.min.js"></script>
+    <script src="https://unpkg.com/@bitrix24/b24jssdk@3/dist/umd/index.min.js"></script>
     <script>
       async function addFile() {
         try {
@@ -167,22 +167,33 @@
 
 - Python
 
+    У метода нет готовой обертки в `b24pysdk`, которая вызывает его в REST 3.0: SDK отправляет в REST 3.0 только методы из списка `Config().api_v3_methods`. Добавьте метод в этот список и вызовите его через `bitrix_token.call_method` с `prefer_version=3`.
+
     ```python
-    from b24pysdk.errors import BitrixAPIError, BitrixSDKException
+    from b24pysdk import Config
+    from b24pysdk.errors import BitrixSDKException
+    from b24pysdk.errors.v3 import BitrixAPIError
+
+    method = "note.file.add"
+    Config().configure(api_v3_methods=Config().api_v3_methods | {method})
 
     try:
-        bitrix_response = client.note.file.add(
-            document_id=77,
-            file_name='diagram.png',
-            file_content='iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=',
-        ).response
-        result = bitrix_response.result
+        response = bitrix_token.call_method(
+            api_method=method,
+            params={
+                "documentId": 77,
+                "fileName": "diagram.png",
+                "fileContent": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=",
+            },
+            prefer_version=3,
+        )
+        result = response["result"]
         print(result)
     except BitrixAPIError as error:
         print(
             "Ошибка Bitrix API",
-            f"error: {error.error}",
-            f"error_description: {error.error_description}",
+            f"code: {error.code}",
+            f"message: {error.error.message}",
             sep="\n",
         )
     except BitrixSDKException as error:
@@ -190,11 +201,12 @@
     except Exception as error:
         print(f"Непредвиденная ошибка: {error}")
     ```
+
 - PHP
 
-    SDK пока не поддерживают в вызовах адрес /rest/api/. Используйте прямые HTTP-запросы, например, через curl, fetch.
-
     ```php
+    use Bitrix24\SDK\Core\Contracts\ApiVersion;
+
     try {
         $response = $b24Service
             ->core
@@ -204,7 +216,8 @@
                     'documentId' => 77,
                     'fileName' => 'diagram.png',
                     'fileContent' => 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=',
-                ]
+                ],
+                ApiVersion::v3
             );
 
         $result = $response
@@ -262,7 +275,7 @@
 - Go
 
     ```go
-    // client и ctx уже созданы — см. раздел «SDK для Go»
+    // client и ctx уже созданы, базовый адрес клиента содержит /rest/api/
     res, err := client.Core().Call(ctx, "note.file.add", b24.Params{
     	"documentId":  77,
     	"fileName":    "diagram.png",

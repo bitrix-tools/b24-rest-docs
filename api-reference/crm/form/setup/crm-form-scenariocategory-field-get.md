@@ -92,12 +92,10 @@
 
 - JS (TS)
 
-    Методы CRM пока не входят в список методов REST 3.0, который знает `$b24.actions.v3.call.make`: такой вызов вернет ошибку SDK `JSSDK_CORE_METHOD_NOT_SUPPORT_IN_API_V3`. Вызывайте метод через HTTP-клиент REST 3.0 — `$b24.getHttpClient(ApiVersion.v3).call`.
-
     ```ts
     // This snippet is an ES module: top-level await requires type="module" or a bundler.
     // $b24 is an already-initialized SDK instance (see the SDK "Get started" guide).
-    import { ApiVersion, Text } from '@bitrix24/b24jssdk'
+    import { Text } from '@bitrix24/b24jssdk'
     import type { B24Frame } from '@bitrix24/b24jssdk'
 
     declare const $b24: B24Frame
@@ -112,9 +110,9 @@
     }
 
     try {
-      const response = await $b24.getHttpClient(ApiVersion.v3).call<FormScenarioCategoryFieldGetResult>(
-        'crm.form.scenariocategory.field.get',
-        {
+      const response = await $b24.actions.v3.call.make<FormScenarioCategoryFieldGetResult>({
+        method: 'crm.form.scenariocategory.field.get',
+        params: {
           name: 'title',
           select: [
             'name',
@@ -122,8 +120,8 @@
             'title',
           ],
         },
-        Text.getUuidRfc4122()
-      )
+        requestId: Text.getUuidRfc4122()
+      })
 
       // The payload is available only on a successful response
       if (!response.isSuccess) {
@@ -140,20 +138,17 @@
 
 - JS (UMD)
 
-    Методы CRM пока не входят в список методов REST 3.0, который знает `$b24.actions.v3.call.make`. Вызывайте метод через HTTP-клиент REST 3.0 — `$b24.getHttpClient(B24Js.ApiVersion.v3).call`.
-
     ```html
-    <!-- Load the SDK (UMD build); it is exposed as the global B24Js -->
-    <script src="https://unpkg.com/@bitrix24/b24jssdk@1/dist/umd/index.min.js"></script>
+    <script src="https://unpkg.com/@bitrix24/b24jssdk@3/dist/umd/index.min.js"></script>
     <script>
       async function callFormScenariocategoryFieldGet() {
         try {
           // Initialize the SDK inside a Bitrix24 frame
           const $b24 = await B24Js.initializeB24Frame()
 
-          const response = await $b24.getHttpClient(B24Js.ApiVersion.v3).call(
-            'crm.form.scenariocategory.field.get',
-            {
+          const response = await $b24.actions.v3.call.make({
+            method: 'crm.form.scenariocategory.field.get',
+            params: {
               name: 'title',
               select: [
                 'name',
@@ -161,8 +156,8 @@
                 'title',
               ],
             },
-            B24Js.Text.getUuidRfc4122()
-          )
+            requestId: B24Js.Text.getUuidRfc4122()
+          })
 
           // The payload is available only on a successful response
           if (!response.isSuccess) {
@@ -224,9 +219,9 @@
 
 - PHP
 
-    SDK пока не поддерживает вызовы по адресу `/rest/api/`. Используйте прямой HTTP-запрос, например через cURL или fetch.
-
     ```php
+    use Bitrix24\SDK\Core\Contracts\ApiVersion;
+
     try {
         $response = $b24Service
             ->core
@@ -239,7 +234,8 @@
                         'type',
                         'title',
                     ],
-                ]
+                ],
+                ApiVersion::v3
             );
 
         $result = $response
@@ -305,7 +301,7 @@
 - Go
 
     ```go
-    // client и ctx уже созданы — см. раздел «SDK для Go»
+    // client и ctx уже созданы, базовый адрес клиента содержит /rest/api/
     res, err := client.Core().Call(ctx, "crm.form.scenariocategory.field.get", b24.Params{
     	"name":   "title",
     	"select": []string{"name", "type", "title"},

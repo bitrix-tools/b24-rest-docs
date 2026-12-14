@@ -162,8 +162,7 @@
 - JS (UMD)
 
     ```html
-    <!-- Load the SDK (UMD build); it is exposed as the global B24Js -->
-    <script src="https://unpkg.com/@bitrix24/b24jssdk@1/dist/umd/index.min.js"></script>
+    <script src="https://unpkg.com/@bitrix24/b24jssdk@3/dist/umd/index.min.js"></script>
     <script>
       async function getFollowUp() {
         try {
@@ -199,26 +198,34 @@
 
 - Python
 
+    У метода нет готовой обертки в `b24pysdk`, которая вызывает его в REST 3.0: SDK отправляет в REST 3.0 только методы из списка `Config().api_v3_methods`. Добавьте метод в этот список и вызовите его через `bitrix_token.call_method` с `prefer_version=3`.
+
     ```python
+    from b24pysdk import Config
     from b24pysdk.errors import BitrixSDKException
     from b24pysdk.errors.v3 import BitrixAPIError
 
+    method = "call.followup.get"
+    Config().configure(api_v3_methods=Config().api_v3_methods | {method})
+
     try:
-        bitrix_response = client.call.followup.get(
-            call_id=12345,
-            mention_format="html",
-        ).response
-        result = bitrix_response.result
+        response = bitrix_token.call_method(
+            api_method=method,
+            params={
+                "callId": 12345,
+                "mentionFormat": "html",
+            },
+            prefer_version=3,
+        )
+        result = response["result"]
         print(result)
     except BitrixAPIError as error:
         print(
-            "Ошибка Bitrix API v3",
+            "Ошибка Bitrix API",
             f"code: {error.code}",
             f"message: {error.error.message}",
             sep="\n",
         )
-        if error.has_validation:
-            print(f"validation: {error.validation}")
     except BitrixSDKException as error:
         print(f"Ошибка Bitrix SDK: {error.message}")
     except Exception as error:
@@ -227,9 +234,9 @@
 
 - PHP
 
-    SDK пока не поддерживают в вызовах адрес /rest/api/. Используйте прямые HTTP-запросы, например, через curl, fetch.
-
     ```php
+    use Bitrix24\SDK\Core\Contracts\ApiVersion;
+
     try {
         $response = $b24Service
             ->core
@@ -238,7 +245,8 @@
                 [
                     'callId' => 12345,
                     'mentionFormat' => 'html',
-                ]
+                ],
+                ApiVersion::v3
             );
 
         $result = $response
@@ -293,7 +301,7 @@
 - Go
 
     ```go
-    // client и ctx уже созданы — см. раздел «SDK для Go»
+    // client и ctx уже созданы, базовый адрес клиента содержит /rest/api/
     res, err := client.Core().Call(ctx, "call.followup.get", b24.Params{
     	"callId":        12345,
     	"mentionFormat": "html",

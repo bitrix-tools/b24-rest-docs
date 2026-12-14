@@ -95,7 +95,7 @@
 - JS (UMD)
 
     ```html
-    <script src="https://unpkg.com/@bitrix24/b24jssdk@1/dist/umd/index.min.js"></script>
+    <script src="https://unpkg.com/@bitrix24/b24jssdk@3/dist/umd/index.min.js"></script>
     <script>
       async function getContent() {
         try {
@@ -148,7 +148,29 @@
 
 - PHP
 
-    SDK пока не поддерживает вызовы по адресу `/rest/api/`. Используйте прямые HTTP-запросы, например через curl или fetch.
+    ```php
+    use Bitrix24\SDK\Core\Contracts\ApiVersion;
+
+    try {
+        $response = $b24Service
+            ->core
+            ->call(
+                'note.document.content.get',
+                [
+                    'id' => 42,
+                ],
+                ApiVersion::v3
+            );
+
+        $result = $response
+            ->getResponseData()
+            ->getResult();
+
+        print_r($result);
+    } catch (Throwable $e) {
+        echo $e->getMessage();
+    }
+    ```
 
 - BX24.js
 
@@ -160,7 +182,26 @@
 
 - Go
 
-    SDK пока не поддерживает вызовы по адресу `/rest/api/`. Используйте прямой HTTP-запрос.
+    ```go
+    // client и ctx уже созданы, базовый адрес клиента содержит /rest/api/
+    res, err := client.Core().Call(ctx, "note.document.content.get", b24.Params{
+    	"id": 42,
+    })
+    if err != nil {
+    	return fmt.Errorf("note.document.content.get: %w", err)
+    }
+
+    var result struct {
+    	Item struct {
+    		Markdown string `json:"markdown"`
+    		Lossless bool   `json:"lossless"`
+    	} `json:"item"`
+    }
+    if err := json.Unmarshal(res.Result, &result); err != nil {
+    	return fmt.Errorf("разбор ответа: %w", err)
+    }
+    fmt.Println(result.Item.Markdown, result.Item.Lossless)
+    ```
 
 {% endlist %}
 

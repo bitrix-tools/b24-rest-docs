@@ -129,8 +129,7 @@
 - JS (UMD)
 
     ```html
-    <!-- Load the SDK (UMD build); it is exposed as the global B24Js -->
-    <script src="https://unpkg.com/@bitrix24/b24jssdk@1/dist/umd/index.min.js"></script>
+    <script src="https://unpkg.com/@bitrix24/b24jssdk@3/dist/umd/index.min.js"></script>
     <script>
       async function createCalendarEvent() {
         try {
@@ -194,9 +193,9 @@
     ```
 - PHP
 
-    SDK пока не поддерживает вызовы по адресу `/rest/api/`. Используйте прямой HTTP-запрос, например через cURL или fetch.
-
     ```php
+    use Bitrix24\SDK\Core\Contracts\ApiVersion;
+
     try {
         $response = $b24Service
             ->core
@@ -207,7 +206,8 @@
                     'dateFrom' => '2026-04-15 10:00:00',
                     'dateTo' => '2026-04-15 11:00:00',
                     'name' => 'Встреча по договору'
-                ]
+                ],
+                ApiVersion::v3
             );
 
         $result = $response
@@ -267,7 +267,7 @@
 - Go
 
     ```go
-    // client и ctx уже созданы — см. раздел «SDK для Go»
+    // client и ctx уже созданы, базовый адрес клиента содержит /rest/api/
     res, err := client.Core().Call(ctx, "mail.message.createcalendarevent", b24.Params{
     	"messageId": 15,
     	"dateFrom":  "2026-04-15 10:00:00",

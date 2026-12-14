@@ -143,10 +143,8 @@
 
 - JS (TS)
 
-    Методы CRM пока не входят в список методов REST 3.0, который знает `$b24.actions.v3.call.make`: такой вызов вернет ошибку SDK `JSSDK_CORE_METHOD_NOT_SUPPORT_IN_API_V3`. Вызывайте метод через HTTP-клиент REST 3.0 — `$b24.getHttpClient(ApiVersion.v3).call`.
-
     ```ts
-    import { ApiVersion, Text } from '@bitrix24/b24jssdk'
+    import { Text } from '@bitrix24/b24jssdk'
     import type { B24Frame } from '@bitrix24/b24jssdk'
 
     declare const $b24: B24Frame
@@ -159,9 +157,9 @@
     }
 
     try {
-      const response = await $b24.getHttpClient(ApiVersion.v3).call<EmailTemplateListResult>(
-        'crm.emailtemplate.list',
-        {
+      const response = await $b24.actions.v3.call.make<EmailTemplateListResult>({
+        method: 'crm.emailtemplate.list',
+        params: {
           filter: [
             ['entityTypeId', '=', 2],
           ],
@@ -170,8 +168,8 @@
             limit: 20,
           },
         },
-        Text.getUuidRfc4122()
-      )
+        requestId: Text.getUuidRfc4122()
+      })
 
       if (!response.isSuccess) {
         console.error(response.getErrorMessages().join('; '))
@@ -187,18 +185,16 @@
 
 - JS (UMD)
 
-    Методы CRM пока не входят в список методов REST 3.0, который знает `$b24.actions.v3.call.make`. Вызывайте метод через HTTP-клиент REST 3.0 — `$b24.getHttpClient(B24Js.ApiVersion.v3).call`.
-
     ```html
-    <script src="https://unpkg.com/@bitrix24/b24jssdk@1/dist/umd/index.min.js"></script>
+    <script src="https://unpkg.com/@bitrix24/b24jssdk@3/dist/umd/index.min.js"></script>
     <script>
       async function listEmailTemplates() {
         try {
           const $b24 = await B24Js.initializeB24Frame()
 
-          const response = await $b24.getHttpClient(B24Js.ApiVersion.v3).call(
-            'crm.emailtemplate.list',
-            {
+          const response = await $b24.actions.v3.call.make({
+            method: 'crm.emailtemplate.list',
+            params: {
               filter: [
                 ['entityTypeId', '=', 2],
               ],
@@ -207,8 +203,8 @@
                 limit: 20,
               },
             },
-            B24Js.Text.getUuidRfc4122()
-          )
+            requestId: B24Js.Text.getUuidRfc4122()
+          })
 
           if (!response.isSuccess) {
             console.error(response.getErrorMessages().join('; '))
@@ -270,9 +266,9 @@
 
 - PHP
 
-    SDK пока не поддерживает вызовы по адресу `/rest/api/`. Используйте прямой HTTP-запрос, например через cURL или fetch.
-
     ```php
+    use Bitrix24\SDK\Core\Contracts\ApiVersion;
+
     try {
         $response = $b24Service
             ->core
@@ -286,7 +282,8 @@
                     'pagination' => [
                         'limit' => 20,
                     ],
-                ]
+                ],
+                ApiVersion::v3
             );
 
         $result = $response
@@ -352,7 +349,7 @@
 - Go
 
     ```go
-    // client и ctx уже созданы — см. раздел «SDK для Go»
+    // client и ctx уже созданы, базовый адрес клиента содержит /rest/api/
     res, err := client.Core().Call(ctx, "crm.emailtemplate.list", b24.Params{
     	"filter": []any{
     		[]any{"entityTypeId", "=", 2},

@@ -104,12 +104,10 @@
 
 - JS (TS)
 
-    Методы `stafftrack.*` REST 3.0 пока не входят в список методов, который знает `$b24.actions.v3.call.make`: такой вызов вернет ошибку SDK `JSSDK_CORE_METHOD_NOT_SUPPORT_IN_API_V3`. Вызывайте метод через HTTP-клиент REST 3.0 — `$b24.getHttpClient(ApiVersion.v3).call`.
-
     ```ts
     // This snippet is an ES module: top-level await requires type="module" or a bundler.
     // $b24 is an already-initialized SDK instance (see the SDK "Get started" guide).
-    import { ApiVersion, Text } from '@bitrix24/b24jssdk'
+    import { Text } from '@bitrix24/b24jssdk'
     import type { B24Frame } from '@bitrix24/b24jssdk'
 
     declare const $b24: B24Frame
@@ -128,9 +126,9 @@
     }
 
     try {
-      const response = await $b24.getHttpClient(ApiVersion.v3).call<CheckInFieldGetResult>(
-        'stafftrack.checkin.field.get',
-        {
+      const response = await $b24.actions.v3.call.make<CheckInFieldGetResult>({
+        method: 'stafftrack.checkin.field.get',
+        params: {
           name: 'kind',
           select: [
             'name',
@@ -140,8 +138,8 @@
             'sortable',
           ],
         },
-        Text.getUuidRfc4122()
-      )
+        requestId: Text.getUuidRfc4122()
+      })
 
       // The payload is available only on a successful response
       if (!response.isSuccess) {
@@ -158,20 +156,17 @@
 
 - JS (UMD)
 
-    Методы `stafftrack.*` REST 3.0 пока не входят в список методов, который знает `$b24.actions.v3.call.make`. Вызывайте метод через HTTP-клиент REST 3.0 — `$b24.getHttpClient(B24Js.ApiVersion.v3).call`.
-
     ```html
-    <!-- Load the SDK (UMD build); it is exposed as the global B24Js -->
-    <script src="https://unpkg.com/@bitrix24/b24jssdk@1/dist/umd/index.min.js"></script>
+    <script src="https://unpkg.com/@bitrix24/b24jssdk@3/dist/umd/index.min.js"></script>
     <script>
       async function fetchCheckInField() {
         try {
           // Initialize the SDK inside a Bitrix24 frame
           const $b24 = await B24Js.initializeB24Frame()
 
-          const response = await $b24.getHttpClient(B24Js.ApiVersion.v3).call(
-            'stafftrack.checkin.field.get',
-            {
+          const response = await $b24.actions.v3.call.make({
+            method: 'stafftrack.checkin.field.get',
+            params: {
               name: 'kind',
               select: [
                 'name',
@@ -181,8 +176,8 @@
                 'sortable',
               ],
             },
-            B24Js.Text.getUuidRfc4122()
-          )
+            requestId: B24Js.Text.getUuidRfc4122()
+          })
 
           // The payload is available only on a successful response
           if (!response.isSuccess) {
@@ -240,9 +235,9 @@
 
 - PHP
 
-    SDK пока не поддерживает вызовы по адресу `/rest/api/`. Используйте прямой HTTP-запрос, например через cURL или fetch.
-
     ```php
+    use Bitrix24\SDK\Core\Contracts\ApiVersion;
+
     try {
         $response = $b24Service
             ->core
@@ -257,7 +252,8 @@
                         'filterable',
                         'sortable',
                     ],
-                ]
+                ],
+                ApiVersion::v3
             );
 
         $result = $response
@@ -325,7 +321,7 @@
 - Go
 
     ```go
-    // client и ctx уже созданы — см. раздел «SDK для Go»
+    // client и ctx уже созданы, базовый адрес клиента содержит /rest/api/
     res, err := client.Core().Call(ctx, "stafftrack.checkin.field.get", b24.Params{
     	"name":   "kind",
     	"select": []string{"name", "type", "title", "filterable", "sortable"},

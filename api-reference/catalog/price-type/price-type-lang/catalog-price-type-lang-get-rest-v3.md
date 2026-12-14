@@ -123,7 +123,7 @@
 - JS (UMD)
 
     ```html
-    <script src="https://unpkg.com/@bitrix24/b24jssdk@1/dist/umd/index.min.js"></script>
+    <script src="https://unpkg.com/@bitrix24/b24jssdk@3/dist/umd/index.min.js"></script>
     <script>
       async function getPriceTypeLang() {
         try {
@@ -194,9 +194,9 @@
 
 - PHP
 
-    SDK пока не поддерживает вызовы по адресу `/rest/api/`. Используйте прямой HTTP-запрос, например через cURL или fetch.
-
     ```php
+    use Bitrix24\SDK\Core\Contracts\ApiVersion;
+
     try {
         $response = $b24Service
             ->core
@@ -205,7 +205,8 @@
                 [
                     'id' => 267,
                     'select' => ['catalogGroupId', 'lang', 'name'],
-                ]
+                ],
+                ApiVersion::v3
             );
 
         $result = $response
@@ -261,7 +262,7 @@
 - Go
 
     ```go
-    // client и ctx уже созданы — см. раздел «SDK для Go»
+    // client и ctx уже созданы, базовый адрес клиента содержит /rest/api/
     res, err := client.Core().Call(ctx, "catalog.pricetype.lang.get", b24.Params{
     	"id":     267,
     	"select": []string{"catalogGroupId", "lang", "name"},
