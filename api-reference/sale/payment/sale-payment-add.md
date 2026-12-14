@@ -11,9 +11,9 @@
 
 > Scope: [`sale`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: администратор
+> Кто может выполнять метод: пользователь с правом изменять данные Интернет-магазина
 
-Метод `sale.payment.add` добавляет новую оплату.
+Метод `sale.payment.add` добавляет оплату в заказ.
 
 ## Параметры метода
 
@@ -23,7 +23,7 @@
 || **Название**
 `тип` | **Описание** ||
 || **fields***
-[`object`](../../data-types.md) | Поля для создания оплаты [(подробное описание)](#fields) ||
+[`object`](../../data-types.md) | Значения полей для создания оплаты [(подробное описание)](#fields) ||
 |#
 
 ### Параметр fields {#fields}
@@ -34,25 +34,59 @@
 || **Название**
 `тип` | **Описание** ||
 || **orderId***
-[`sale_order.id`](../data-types.md#sale_order) | Идентификатор заказа ||
+[`sale_order.id`](../data-types.md#sale_order) | Идентификатор заказа. Получить идентификаторы заказов можно методом [sale.order.list](../order/sale-order-list.md) ||
 || **paySystemId***
-[`sale_paysystem.id`](../data-types.md#sale_paysystem) | Идентификатор платежной системы ||
+[`sale_paysystem.id`](../data-types.md#sale_paysystem) | Идентификатор платежной системы. Получить идентификаторы платежных систем можно методом [sale.paysystem.list](../../pay-system/sale-pay-system-list.md).
+
+Передавайте идентификатор существующей платежной системы. Значение `0` метод принимает без ошибки, но оплату не создает, см. [Обработка ответа](#response-zero-paysystem) ||
+|| **sum**
+[`double`](../../data-types.md) | Сумма оплаты в валюте заказа.
+
+По умолчанию — `0` ||
 || **paid**
-[`string`](../../data-types.md) | Признак оплаты:
+[`string`](../../data-types.md) | Признак оплаты. Возможные значения:
 
-- `Y` — да
-- `N` — нет
+- `Y` — оплачена
+- `N` — не оплачена
 
-По умолчанию устанавливается `N` ||
+При `Y` Битрикс24 записывает в `empPaidId` идентификатор текущего пользователя, а в `datePaid` — текущие дату и время, если `datePaid` не передан.
+
+По умолчанию — `N` ||
 || **datePaid**
-[`datetime`](../../data-types.md) | Дата оплаты ||
+[`datetime`](../../data-types.md) | Дата оплаты в формате ISO 8601, например `2026-12-10T15:30:00+03:00` ||
 || **empPaidId**
-[`user.id`](../../data-types.md) | Идентификатор пользователя, который отметил оплату как оплаченную. Если передан `paid` = `Y`, поле заполняется идентификатором текущего пользователя ||
-|| **psStatus**
-[`string`](../../data-types.md) | Признак успешной оплаты по данным платежной системы. Варианты:
+[`user`](../../data-types.md#standart-objects) | Идентификатор пользователя, который отметил оплату как оплаченную. При `paid` = `Y` значение заменяется идентификатором текущего пользователя ||
+|| **datePayBefore**
+[`datetime`](../../data-types.md) | Дата, до которой нужно оплатить счет, в формате ISO 8601. Сохраняется только дата, время обнуляется: `2026-12-20T18:00:00+03:00` сохранится как `2026-12-20T00:00:00+03:00` ||
+|| **dateBill**
+[`datetime`](../../data-types.md) | Дата выставления счета в формате ISO 8601.
 
-- `Y` — да
-- `N` — нет ||
+По умолчанию — текущие дата и время ||
+|| **companyId**
+[`integer`](../../data-types.md) | Идентификатор компании из модуля Интернет-магазин, которая принимает оплату. Отдельного REST-метода для списка таких компаний нет: компания заказа приходит в поле `companyId` ответа [sale.order.get](../order/sale-order-get.md).
+
+По умолчанию — компания заказа, если у заказа нет компании — `null` ||
+|| **responsibleId**
+[`user`](../../data-types.md#standart-objects) | Идентификатор пользователя, ответственного за оплату. Получить идентификаторы пользователей можно методом [user.get](../../user/user-get.md).
+
+По умолчанию — ответственный за заказ ||
+|| **empResponsibleId**
+[`user`](../../data-types.md#standart-objects) | Идентификатор пользователя, назначившего ответственного.
+
+По умолчанию — текущий пользователь ||
+|| **comments**
+[`string`](../../data-types.md) | Комментарий к оплате ||
+|| **xmlId**
+[`string`](../../data-types.md) | Внешний идентификатор оплаты для синхронизации с внешней системой.
+
+По умолчанию Битрикс24 генерирует значение вида `bx_6b1af74034b0c` ||
+|| **psStatus**
+[`string`](../../data-types.md) | Признак успешной оплаты по данным платежной системы. Возможные значения:
+
+- `Y` — оплата прошла успешно
+- `N` — оплата не прошла
+
+По умолчанию — пустая строка ||
 || **psStatusCode**
 [`string`](../../data-types.md) | Код статуса платежной системы ||
 || **psStatusDescription**
@@ -60,78 +94,74 @@
 || **psStatusMessage**
 [`string`](../../data-types.md) | Сообщение от платежной системы ||
 || **psSum**
-[`double`](../../data-types.md) | Сумма платежной системы ||
+[`double`](../../data-types.md) | Сумма, которую вернула платежная система. По умолчанию — `null` ||
 || **psCurrency**
-[`string`](../../data-types.md) | Валюта платежной системы ||
+[`string`](../../data-types.md) | Валюта, которую вернула платежная система, например `RUB` ||
 || **psResponseDate**
-[`datetime`](../../data-types.md) | Дата ответа платежной системы ||
+[`datetime`](../../data-types.md) | Дата ответа платежной системы в формате ISO 8601 ||
+|| **psInvoiceId**
+[`string`](../../data-types.md) | Идентификатор оплаты в платежной системе ||
 || **payVoucherNum**
 [`string`](../../data-types.md) | Номер платежного документа ||
 || **payVoucherDate**
-[`datetime`](../../data-types.md) | Дата платежного документа ||
-|| **datePayBefore**
-[`datetime`](../../data-types.md) | Дата, до которой необходимо оплатить счет ||
-|| **dateBill**
-[`datetime`](../../data-types.md) | Дата выставления счета. По умолчанию — текущая дата и время ||
-|| **xmlId**
-[`string`](../../data-types.md) | Внешний идентификатор. Если не передан, генерируется автоматически ||
-|| **sum**
-[`double`](../../data-types.md) | Сумма оплаты в валюте заказа. По умолчанию — `0` ||
-|| **companyId**
-[`integer`](../../data-types.md) | Идентификатор компании, которая будет принимать оплату. Если не передан или равен `0`, берется из заказа ||
-|| **payReturnNum**
-[`string`](../../data-types.md) | Номер документа возврата ||
+[`datetime`](../../data-types.md) | Дата платежного документа в формате ISO 8601 ||
 || **priceCod**
-[`double`](../../data-types.md) | Стоимость оплаты при доставке. Используется для наложенного платежа ||
-|| **payReturnDate**
-[`date`](../../data-types.md) | Дата документа возврата ||
-|| **empReturnId**
-[`user.id`](../../data-types.md) | Идентификатор пользователя, который выполнял возврат ||
-|| **payReturnComment**
-[`string`](../../data-types.md) | Комментарий к возврату ||
-|| **responsibleId**
-[`user.id`](../../data-types.md) | Идентификатор пользователя, ответственного за оплату ||
-|| **empResponsibleId**
-[`user.id`](../../data-types.md) | Идентификатор пользователя, назначившего ответственного ||
+[`double`](../../data-types.md) | Стоимость оплаты при доставке. Используется для наложенного платежа. По умолчанию — `0` ||
 || **isReturn**
-[`string`](../../data-types.md) | Тип возврата:
+[`string`](../../data-types.md) | Тип возврата. Возможные значения:
 
 - `Y` — на внутренний счет покупателя
 - `P` — через платежную систему
 - `N` — без возврата
 
-По умолчанию устанавливается `N` ||
-|| **comments**
-[`string`](../../data-types.md) | Комментарии к оплате ||
-|| **updated1c**
-[`string`](../../data-types.md) | Оплата обновлена через 1С:
+По умолчанию — `N` ||
+|| **payReturnNum**
+[`string`](../../data-types.md) | Номер документа возврата ||
+|| **payReturnDate**
+[`date`](../../data-types.md) | Дата документа возврата, например `2026-12-15` ||
+|| **payReturnComment**
+[`string`](../../data-types.md) | Комментарий к возврату ||
+|| **empReturnId**
+[`user`](../../data-types.md#standart-objects) | Идентификатор пользователя, который выполнил возврат ||
+|| **marked**
+[`string`](../../data-types.md) | Признак проблемной оплаты. Возможные значения:
 
-- `Y` — да
-- `N` — нет ||
+- `Y` — оплата отмечена как проблемная
+- `N` — оплата не отмечена
+
+По умолчанию — `N` ||
+|| **reasonMarked**
+[`string`](../../data-types.md) | Причина, по которой оплата отмечена как проблемная ||
+|| **empMarkedId**
+[`user`](../../data-types.md#standart-objects) | Идентификатор пользователя, который отметил оплату как проблемную ||
+|| **updated1c**
+[`string`](../../data-types.md) | Признак обновления оплаты через 1С. Возможные значения:
+
+- `Y` — обновлена
+- `N` — не обновлена
+
+По умолчанию — `N` ||
 || **id1c**
-[`string`](../../data-types.md) | Идентификатор в 1С ||
+[`string`](../../data-types.md) | Идентификатор оплаты в 1С ||
 || **version1c**
 [`string`](../../data-types.md) | Версия документа оплаты от 1С ||
 || **externalPayment**
-[`string`](../../data-types.md) | Внешняя оплата или нет. Используется для импорта из 1С через XML
+[`string`](../../data-types.md) | Признак внешней оплаты. Используется при импорте из 1С через XML. Возможные значения:
 
-- `Y` — да
-- `F` — да, загружена вместе с заказом
-- `N` — нет ||
-|| **psInvoiceId**
-[`string`](../../data-types.md) | Идентификатор оплаты в платежной системе ||
-|| **marked**
-[`string`](../../data-types.md) | Признак того, отмечена ли оплата как проблемная:
+- `Y` — внешняя оплата
+- `F` — внешняя оплата, загружена вместе с заказом
+- `N` — не внешняя оплата
 
-- `Y` — да
-- `N` — нет
-
-По умолчанию устанавливается `N` ||
-|| **reasonMarked**
-[`string`](../../data-types.md) | Причина маркировки ||
-|| **empMarkedId**
-[`user.id`](../../data-types.md) | Идентификатор пользователя, промаркировавшего оплату ||
+По умолчанию — `N` ||
 |#
+
+Если необязательное поле не передано и значение по умолчанию у него не указано, оплата сохраняется с пустым значением: строковые поля `psStatusCode`, `psStatusDescription`, `psStatusMessage`, `psCurrency`, `psInvoiceId`, `payVoucherNum`, `payReturnNum`, `payReturnComment`, `reasonMarked`, `id1c`, `version1c` — пустая строка, даты `psResponseDate`, `payVoucherDate`, `payReturnDate`, `datePaid` и пользователи `empPaidId`, `empReturnId`, `empMarkedId` — `null`. Так их возвращает [sale.payment.get](./sale-payment-get.md).
+
+{% note info "" %}
+
+Если у новой оплаты нет своих привязок, метод сам привязывает ее ко всем несистемным отгрузкам заказа, которые уже есть. Проверить привязки можно методом [sale.paymentitemshipment.list](../payment-item-shipment/sale-payment-item-shipment-list.md). Отгрузку, добавленную позже оплаты, привяжите методом [sale.paymentitemshipment.add](../payment-item-shipment/sale-payment-item-shipment-add.md).
+
+{% endnote %}
 
 ## Примеры кода
 
@@ -145,7 +175,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"fields":{"orderId":200,"paySystemId":1,"paid":"Y","datePaid":"2024-04-10T10:00:00","empPaidId":1,"psStatus":"Y","psStatusCode":"","psStatusDescription":"","psStatusMessage":"","psSum":100,"psCurrency":"RUB","psResponseDate":"2024-04-10T10:00:00","payVoucherNum":"","payVoucherDate":"2024-04-10T10:00:00","datePayBefore":"2024-04-10T10:00:00","dateBill":"2024-04-10T10:00:00","xmlId":"","sum":100,"companyId":1,"payReturnNum":"","priceCod":100,"payReturnDate":"2024-04-10","empReturnId":1,"payReturnComment":"","responsibleId":1,"empResponsibleId":1,"isReturn":"N","comments":"","updated1c":"N","id1c":"","version1c":"","externalPayment":"N","psInvoiceId":"1","marked":"N","reasonMarked":"","empMarkedId":1}}' \
+    -d '{"fields":{"orderId":1161,"paySystemId":11,"sum":1500,"datePayBefore":"2026-12-20T00:00:00+03:00","comments":"Предоплата по счету"}}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/sale.payment.add
     ```
 
@@ -155,7 +185,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"fields":{"orderId":200,"paySystemId":1,"paid":"Y","datePaid":"2024-04-10T10:00:00","empPaidId":1,"psStatus":"Y","psStatusCode":"","psStatusDescription":"","psStatusMessage":"","psSum":100,"psCurrency":"RUB","psResponseDate":"2024-04-10T10:00:00","payVoucherNum":"","payVoucherDate":"2024-04-10T10:00:00","datePayBefore":"2024-04-10T10:00:00","dateBill":"2024-04-10T10:00:00","xmlId":"","sum":100,"companyId":1,"payReturnNum":"","priceCod":100,"payReturnDate":"2024-04-10","empReturnId":1,"payReturnComment":"","responsibleId":1,"empResponsibleId":1,"isReturn":"N","comments":"","updated1c":"N","id1c":"","version1c":"","externalPayment":"N","psInvoiceId":"1","marked":"N","reasonMarked":"","empMarkedId":1},"auth":"**put_access_token_here**"}' \
+    -d '{"fields":{"orderId":1161,"paySystemId":11,"sum":1500,"datePayBefore":"2026-12-20T00:00:00+03:00","comments":"Предоплата по счету"},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/sale.payment.add
     ```
 
@@ -169,52 +199,29 @@
 
     declare const $b24: B24Frame
 
-    // Shape of the payload returned in result (match the "response handling" section of the page)
+    // Shape of the payload returned in result (match the "response handling" section of the page).
+    // The response contains only the fields that got a value on creation.
     type PaymentAddResult = {
       payment: {
-        accountNumber: string
-        comments: string
-        companyId: number | null
-        currency: string
-        dateBill: ISODate | null
-        dateMarked: ISODate | null
-        datePaid: ISODate | null
-        datePayBefore: ISODate | null
-        dateResponsibleId: ISODate | null
-        empMarkedId: number | null
-        empPaidId: number | null
-        empResponsibleId: number | null
-        empReturnId: number | null
-        externalPayment: string
         id: number
-        id1c: string
-        isReturn: string
-        marked: string
         orderId: number
-        paid: string
-        payReturnComment: string
-        payReturnDate: ISODate | null
-        payReturnNum: string
+        accountNumber: string
         paySystemId: number
-        paySystemIsCash: string
         paySystemName: string
         paySystemXmlId: string
-        payVoucherDate: ISODate | null
-        payVoucherNum: string
-        priceCod: number
-        psCurrency: string
-        psInvoiceId: string
-        psResponseDate: ISODate | null
-        psStatus: string
-        psStatusCode: string
-        psStatusDescription: string
-        psStatusMessage: string
-        psSum: number | null
-        reasonMarked: string
-        responsibleId: number | null
+        paySystemIsCash: string
         sum: number
-        updated1c: string
-        version1c: string
+        currency: string
+        paid: string
+        isReturn: string
+        dateBill: ISODate
+        datePayBefore?: ISODate
+        datePaid?: ISODate
+        empPaidId?: number
+        responsibleId: number
+        empResponsibleId: number
+        dateResponsibleId: ISODate
+        comments?: string
         xmlId: string
       }
     }
@@ -224,42 +231,11 @@
         method: 'sale.payment.add',
         params: {
           fields: {
-            orderId: 200,
-            paySystemId: 1,
-            paid: 'Y',
-            datePaid: '2024-04-10T10:00:00',
-            empPaidId: 1,
-            psStatus: 'Y',
-            psStatusCode: '',
-            psStatusDescription: '',
-            psStatusMessage: '',
-            psSum: 100,
-            psCurrency: 'RUB',
-            psResponseDate: '2024-04-10T10:00:00',
-            payVoucherNum: '',
-            payVoucherDate: '2024-04-10T10:00:00',
-            datePayBefore: '2024-04-10T10:00:00',
-            dateBill: '2024-04-10T10:00:00',
-            xmlId: '',
-            sum: 100,
-            companyId: 1,
-            payReturnNum: '',
-            priceCod: 100,
-            payReturnDate: '2024-04-10',
-            empReturnId: 1,
-            payReturnComment: '',
-            responsibleId: 1,
-            empResponsibleId: 1,
-            isReturn: 'N',
-            comments: '',
-            updated1c: 'N',
-            id1c: '',
-            version1c: '',
-            externalPayment: 'N',
-            psInvoiceId: '1',
-            marked: 'N',
-            reasonMarked: '',
-            empMarkedId: 1,
+            orderId: 1161,
+            paySystemId: 11,
+            sum: 1500,
+            datePayBefore: '2026-12-20T00:00:00+03:00',
+            comments: 'Предоплата по счету',
           },
         },
         requestId: Text.getUuidRfc4122()
@@ -270,7 +246,7 @@
         console.error(response.getErrorMessages().join('; '))
       } else {
         const result = response.getData()!.result
-        console.info('Added payment id:', result.payment.id, 'order:', result.payment.orderId)
+        console.info('Added payment id:', result.payment.id, 'number:', result.payment.accountNumber)
       }
     } catch (error) {
       // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
@@ -293,42 +269,11 @@
             method: 'sale.payment.add',
             params: {
               fields: {
-                orderId: 200,
-                paySystemId: 1,
-                paid: 'Y',
-                datePaid: '2024-04-10T10:00:00',
-                empPaidId: 1,
-                psStatus: 'Y',
-                psStatusCode: '',
-                psStatusDescription: '',
-                psStatusMessage: '',
-                psSum: 100,
-                psCurrency: 'RUB',
-                psResponseDate: '2024-04-10T10:00:00',
-                payVoucherNum: '',
-                payVoucherDate: '2024-04-10T10:00:00',
-                datePayBefore: '2024-04-10T10:00:00',
-                dateBill: '2024-04-10T10:00:00',
-                xmlId: '',
-                sum: 100,
-                companyId: 1,
-                payReturnNum: '',
-                priceCod: 100,
-                payReturnDate: '2024-04-10',
-                empReturnId: 1,
-                payReturnComment: '',
-                responsibleId: 1,
-                empResponsibleId: 1,
-                isReturn: 'N',
-                comments: '',
-                updated1c: 'N',
-                id1c: '',
-                version1c: '',
-                externalPayment: 'N',
-                psInvoiceId: '1',
-                marked: 'N',
-                reasonMarked: '',
-                empMarkedId: 1,
+                orderId: 1161,
+                paySystemId: 11,
+                sum: 1500,
+                datePayBefore: '2026-12-20T00:00:00+03:00',
+                comments: 'Предоплата по счету',
               },
             },
             requestId: B24Js.Text.getUuidRfc4122()
@@ -341,7 +286,7 @@
           }
 
           const result = response.getData().result
-          console.info('Added payment id:', result.payment.id, 'order:', result.payment.orderId)
+          console.info('Added payment id:', result.payment.id, 'number:', result.payment.accountNumber)
         } catch (error) {
           // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
           console.error(error)
@@ -358,42 +303,11 @@
     from b24pysdk.errors import BitrixAPIError, BitrixSDKException
 
     fields = {
-        "orderId": 200,
-        "paySystemId": 1,
-        "paid": "Y",
-        "datePaid": "2024-04-10T10:00:00",
-        "empPaidId": 1,
-        "psStatus": "Y",
-        "psStatusCode": "",
-        "psStatusDescription": "",
-        "psStatusMessage": "",
-        "psSum": 100,
-        "psCurrency": "RUB",
-        "psResponseDate": "2024-04-10T10:00:00",
-        "payVoucherNum": "",
-        "payVoucherDate": "2024-04-10T10:00:00",
-        "datePayBefore": "2024-04-10T10:00:00",
-        "dateBill": "2024-04-10T10:00:00",
-        "xmlId": "",
-        "sum": 100,
-        "companyId": 1,
-        "payReturnNum": "",
-        "priceCod": 100,
-        "payReturnDate": "2024-04-10",
-        "empReturnId": 1,
-        "payReturnComment": "",
-        "responsibleId": 1,
-        "empResponsibleId": 1,
-        "isReturn": "N",
-        "comments": "",
-        "updated1c": "N",
-        "id1c": "",
-        "version1c": "",
-        "externalPayment": "N",
-        "psInvoiceId": "1",
-        "marked": "N",
-        "reasonMarked": "",
-        "empMarkedId": 1,
+        "orderId": 1161,
+        "paySystemId": 11,
+        "sum": 1500,
+        "datePayBefore": "2026-12-20T00:00:00+03:00",
+        "comments": "Предоплата по счету",
     }
 
     try:
@@ -401,7 +315,7 @@
             fields=fields,
         ).response
         result = bitrix_response.result
-        print(result)
+        print(result["payment"]["id"])
     except BitrixAPIError as error:
         print(
             "Ошибка Bitrix API",
@@ -414,8 +328,8 @@
     except Exception as error:
         print(f"Непредвиденная ошибка: {error}")
     ```
-- PHP
 
+- PHP
 
     ```php
     try {
@@ -425,52 +339,21 @@
                 'sale.payment.add',
                 [
                     'fields' => [
-                        'orderId'             => 200,
-                        'paySystemId'         => 1,
-                        'paid'               => 'Y',
-                        'datePaid'           => '2024-04-10T10:00:00',
-                        'empPaidId'          => 1,
-                        'psStatus'           => 'Y',
-                        'psStatusCode'       => '',
-                        'psStatusDescription' => '',
-                        'psStatusMessage'    => '',
-                        'psSum'              => 100,
-                        'psCurrency'         => 'RUB',
-                        'psResponseDate'     => '2024-04-10T10:00:00',
-                        'payVoucherNum'      => '',
-                        'payVoucherDate'     => '2024-04-10T10:00:00',
-                        'datePayBefore'      => '2024-04-10T10:00:00',
-                        'dateBill'           => '2024-04-10T10:00:00',
-                        'xmlId'              => '',
-                        'sum'                => 100,
-                        'companyId'          => 1,
-                        'payReturnNum'       => '',
-                        'priceCod'           => 100,
-                        'payReturnDate'      => '2024-04-10',
-                        'empReturnId'        => 1,
-                        'payReturnComment'   => '',
-                        'responsibleId'      => 1,
-                        'empResponsibleId'   => 1,
-                        'isReturn'           => 'N',
-                        'comments'           => '',
-                        'updated1c'          => 'N',
-                        'id1c'               => '',
-                        'version1c'          => '',
-                        'externalPayment'    => 'N',
-                        'psInvoiceId'        => '1',
-                        'marked'             => 'N',
-                        'reasonMarked'       => '',
-                        'empMarkedId'        => 1,
+                        'orderId'       => 1161,
+                        'paySystemId'   => 11,
+                        'sum'           => 1500,
+                        'datePayBefore' => '2026-12-20T00:00:00+03:00',
+                        'comments'      => 'Предоплата по счету',
                     ],
                 ]
             );
-    
+
         $result = $response
             ->getResponseData()
             ->getResult();
-    
+
         echo 'Success: ' . print_r($result, true);
-    
+
     } catch (Throwable $e) {
         error_log($e->getMessage());
         echo 'Error adding payment: ' . $e->getMessage();
@@ -484,42 +367,11 @@
         'sale.payment.add',
         {
             fields: {
-                orderId: 200,
-                paySystemId: 1,
-                paid: 'Y',
-                datePaid: '2024-04-10T10:00:00',
-                empPaidId: 1,
-                psStatus: 'Y',
-                psStatusCode: '',
-                psStatusDescription: '',
-                psStatusMessage: '',
-                psSum: 100,
-                psCurrency: 'RUB',
-                psResponseDate: '2024-04-10T10:00:00',
-                payVoucherNum: '',
-                payVoucherDate: '2024-04-10T10:00:00',
-                datePayBefore: '2024-04-10T10:00:00',
-                dateBill: '2024-04-10T10:00:00',
-                xmlId: '',
-                sum: 100,
-                companyId: 1,
-                payReturnNum: '',
-                priceCod: 100,
-                payReturnDate: '2024-04-10',
-                empReturnId: 1,
-                payReturnComment: '',
-                responsibleId: 1,
-                empResponsibleId: 1,
-                isReturn: 'N',
-                comments: '',
-                updated1c: 'N',
-                id1c: '',
-                version1c: '',
-                externalPayment: 'N',
-                psInvoiceId: '1',
-                marked: 'N',
-                reasonMarked: '',
-                empMarkedId: 1,
+                orderId: 1161,
+                paySystemId: 11,
+                sum: 1500,
+                datePayBefore: '2026-12-20T00:00:00+03:00',
+                comments: 'Предоплата по счету',
             }
         },
         function(result) {
@@ -541,42 +393,11 @@
         'sale.payment.add',
         [
             'fields' => [
-                'orderId' => 200,
-                'paySystemId' => 1,
-                'paid' => 'Y',
-                'datePaid' => '2024-04-10T10:00:00',
-                'empPaidId' => 1,
-                'psStatus' => 'Y',
-                'psStatusCode' => '',
-                'psStatusDescription' => '',
-                'psStatusMessage' => '',
-                'psSum' => 100,
-                'psCurrency' => 'RUB',
-                'psResponseDate' => '2024-04-10T10:00:00',
-                'payVoucherNum' => '',
-                'payVoucherDate' => '2024-04-10T10:00:00',
-                'datePayBefore' => '2024-04-10T10:00:00',
-                'dateBill' => '2024-04-10T10:00:00',
-                'xmlId' => '',
-                'sum' => 100,
-                'companyId' => 1,
-                'payReturnNum' => '',
-                'priceCod' => 100,
-                'payReturnDate' => '2024-04-10',
-                'empReturnId' => 1,
-                'payReturnComment' => '',
-                'responsibleId' => 1,
-                'empResponsibleId' => 1,
-                'isReturn' => 'N',
-                'comments' => '',
-                'updated1c' => 'N',
-                'id1c' => '',
-                'version1c' => '',
-                'externalPayment' => 'N',
-                'psInvoiceId' => '1',
-                'marked' => 'N',
-                'reasonMarked' => '',
-                'empMarkedId' => 1,
+                'orderId' => 1161,
+                'paySystemId' => 11,
+                'sum' => 1500,
+                'datePayBefore' => '2026-12-20T00:00:00+03:00',
+                'comments' => 'Предоплата по счету',
             ]
         ]
     );
@@ -592,42 +413,11 @@
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "sale.payment.add", b24.Params{
         "fields": b24.Params{
-            "orderId":             200,
-            "paySystemId":         1,
-            "paid":                "Y",
-            "datePaid":            "2024-04-10T10:00:00",
-            "empPaidId":           1,
-            "psStatus":            "Y",
-            "psStatusCode":        "",
-            "psStatusDescription": "",
-            "psStatusMessage":     "",
-            "psSum":               100,
-            "psCurrency":          "RUB",
-            "psResponseDate":      "2024-04-10T10:00:00",
-            "payVoucherNum":       "",
-            "payVoucherDate":      "2024-04-10T10:00:00",
-            "datePayBefore":       "2024-04-10T10:00:00",
-            "dateBill":            "2024-04-10T10:00:00",
-            "xmlId":               "",
-            "sum":                 100,
-            "companyId":           1,
-            "payReturnNum":        "",
-            "priceCod":            100,
-            "payReturnDate":       "2024-04-10",
-            "empReturnId":         1,
-            "payReturnComment":    "",
-            "responsibleId":       1,
-            "empResponsibleId":    1,
-            "isReturn":            "N",
-            "comments":            "",
-            "updated1c":           "N",
-            "id1c":                "",
-            "version1c":           "",
-            "externalPayment":     "N",
-            "psInvoiceId":         "1",
-            "marked":              "N",
-            "reasonMarked":        "",
-            "empMarkedId":         1,
+            "orderId":       1161,
+            "paySystemId":   11,
+            "sum":           1500,
+            "datePayBefore": "2026-12-20T00:00:00+03:00",
+            "comments":      "Предоплата по счету",
         },
     })
     if err != nil {
@@ -641,17 +431,18 @@
     }
 
     var item struct {
-        AccountNumber string `json:"accountNumber"`
-        Comments      string `json:"comments"`
-        CompanyID     b24.ID `json:"companyId"`
-        Currency      string `json:"currency"`
-        DateBill      string `json:"dateBill"`
-        DateMarked    string `json:"dateMarked"`
+        ID            b24.ID  `json:"id"`
+        OrderID       b24.ID  `json:"orderId"`
+        AccountNumber string  `json:"accountNumber"`
+        PaySystemID   b24.ID  `json:"paySystemId"`
+        Sum           float64 `json:"sum"`
+        Currency      string  `json:"currency"`
+        Paid          string  `json:"paid"`
     }
     if err := json.Unmarshal(raw, &item); err != nil {
         return fmt.Errorf("разбор ответа: %w", err)
     }
-    fmt.Println(item.AccountNumber, item.Comments)
+    fmt.Println(item.ID, item.AccountNumber, item.Sum, item.Currency)
     ```
 
 {% endlist %}
@@ -664,59 +455,71 @@ HTTP-статус: **200**
 {
     "result": {
         "payment": {
-            "accountNumber": "356\/1",
-            "comments": "",
-            "companyId": 1,
+            "accountNumber": "1161\/1",
+            "comments": "Предоплата по счету",
             "currency": "RUB",
-            "dateBill": "2024-04-10T10:00:00+03:00",
-            "dateMarked": "2024-04-16T16:32:49+03:00",
-            "datePaid": "2024-04-10T10:00:00+03:00",
-            "datePayBefore": "2024-04-10T10:00:00+03:00",
-            "dateResponsibleId": "2024-04-16T16:32:49+03:00",
-            "empMarkedId": 1,
-            "empPaidId": 1,
-            "empResponsibleId": 1,
-            "empReturnId": 1,
-            "externalPayment": "N",
-            "id": 144,
-            "id1c": "",
+            "dateBill": "2026-12-10T22:02:24+03:00",
+            "datePayBefore": "2026-12-20T00:00:00+03:00",
+            "dateResponsibleId": "2026-12-10T22:02:24+03:00",
+            "empResponsibleId": 1269,
+            "id": 655,
             "isReturn": "N",
-            "marked": "N",
-            "orderId": 200,
-            "paid": "Y",
-            "payReturnComment": "",
-            "payReturnDate": "2024-04-10T03:00:00+03:00",
-            "payReturnNum": "",
-            "paySystemId": 1,
-            "paySystemIsCash": "N",
-            "paySystemName": "Банковский перевод (Компании)",
-            "paySystemXmlId": "",
-            "payVoucherDate": "2024-04-10T10:00:00+03:00",
-            "payVoucherNum": "",
-            "priceCod": 100,
-            "psCurrency": "RUB",
-            "psInvoiceId": "1",
-            "psResponseDate": "2024-04-10T10:00:00+03:00",
-            "psStatus": "Y",
-            "psStatusCode": "",
-            "psStatusDescription": "",
-            "psStatusMessage": "",
-            "psSum": 100,
-            "reasonMarked": "",
-            "responsibleId": 1,
-            "sum": 100,
-            "updated1c": "N",
-            "version1c": "",
-            "xmlId": ""
+            "orderId": 1161,
+            "paid": "N",
+            "paySystemId": 11,
+            "paySystemIsCash": "Y",
+            "paySystemName": "Наличные",
+            "paySystemXmlId": "bx_61372545d32ae",
+            "responsibleId": 29,
+            "sum": 1500,
+            "xmlId": "bx_6b1af74034b0c"
         }
     },
     "time": {
-        "start": 1713277968.822151,
-        "finish": 1713277972.577136,
-        "duration": 3.7549850940704346,
-        "processing": 3.3574018478393555,
-        "date_start": "2024-04-16T17:32:48+03:00",
-        "date_finish": "2024-04-16T17:32:52+03:00"
+        "start": 1796929344,
+        "finish": 1796929344.412372,
+        "duration": 0.4123721122741699,
+        "processing": 0,
+        "date_start": "2026-12-10T22:02:24+03:00",
+        "date_finish": "2026-12-10T22:02:24+03:00",
+        "operating_reset_at": 1796929920,
+        "operating": 0.21367788314819336
+    }
+}
+```
+
+### Ответ при paySystemId = 0 {#response-zero-paysystem}
+
+Если в `paySystemId` передан `0`, метод возвращает HTTP-статус 200 и объект `payment`, но оплату не сохраняет. В объекте нет `id` и `accountNumber`, `paySystemId` равен `0`, а `paySystemIsCash` и `paySystemXmlId` — пустые строки. Проверяйте наличие `id` в ответе, чтобы убедиться, что оплата создана.
+
+```json
+{
+    "result": {
+        "payment": {
+            "currency": "RUB",
+            "dateBill": "2026-12-10T22:29:42+03:00",
+            "dateResponsibleId": "2026-12-10T22:29:42+03:00",
+            "empResponsibleId": 1269,
+            "isReturn": "N",
+            "orderId": 1167,
+            "paid": "N",
+            "paySystemId": 0,
+            "paySystemIsCash": "",
+            "paySystemXmlId": "",
+            "responsibleId": 29,
+            "sum": 0,
+            "xmlId": "bx_6b1afda68a613"
+        }
+    },
+    "time": {
+        "start": 1796930982,
+        "finish": 1796930982.719134,
+        "duration": 0.7191340923309326,
+        "processing": 0,
+        "date_start": "2026-12-10T22:29:42+03:00",
+        "date_finish": "2026-12-10T22:29:42+03:00",
+        "operating_reset_at": 1796931540,
+        "operating": 0.34458184242248535
     }
 }
 ```
@@ -727,37 +530,61 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`object`](../../data-types.md) | Корневой элемент ответа ||
-|| **payment**
-[`sale_order_payment`](../data-types.md#sale_order_payment) | Добавленная оплата в `result.payment`. Полное описание полей — в справочнике типа; дополнительные поля ответа перечислены [ниже](#payment-response) ||
+[`object`](../../data-types.md) | Корневой элемент ответа. Содержит ключ `payment` — созданную оплату [(подробное описание)](#payment) ||
 || **time**
-[`time`](../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
-#### Дополнительные поля payment {#payment-response}
+#### Объект payment {#payment}
 
-Остальные поля соответствуют [параметру fields](#fields). Поля ниже доступны только для чтения.
+Объект содержит только поля, которые получили значение при создании. Поля без значения, например `companyId`, `psStatus` или `marked`, в ответ не попадают. Полный набор полей возвращает метод [sale.payment.get](./sale-payment-get.md), описание всех полей — в типе [sale_order_payment](../data-types.md#sale_order_payment).
 
 #|
 || **Название**
 `тип` | **Описание** ||
 || **id**
-[`integer`](../../data-types.md) | Идентификатор созданной оплаты ||
+[`sale_order_payment.id`](../data-types.md#sale_order_payment) | Идентификатор созданной оплаты ||
+|| **orderId**
+[`sale_order.id`](../data-types.md#sale_order) | Идентификатор заказа ||
 || **accountNumber**
-[`string`](../../data-types.md) | Системный номер оплаты ||
-|| **currency**
-[`string`](../../data-types.md) | Валюта заказа ||
+[`string`](../../data-types.md) | Номер оплаты в формате `<номер заказа>/<порядковый номер>`, например `1161/1` ||
+|| **paySystemId**
+[`sale_paysystem.id`](../data-types.md#sale_paysystem) | Идентификатор платежной системы ||
 || **paySystemName**
 [`string`](../../data-types.md) | Название платежной системы ||
 || **paySystemXmlId**
-[`string`](../../data-types.md) | Внешний идентификатор платежной системы ||
+[`string`](../../data-types.md) | Внешний идентификатор платежной системы. Приходит всегда, если значения нет — пустая строка ||
 || **paySystemIsCash**
-[`string`](../../data-types.md) | Тип оплаты платежной системы — поле `IS_CASH` в [sale_paysystem](../data-types.md#sale_paysystem) ||
-|| **dateMarked**
-[`datetime`](../../data-types.md) | Дата изменения отметки о проблеме ||
+[`string`](../../data-types.md) | Тип оплаты платежной системы — поле `IS_CASH` в [sale_paysystem](../data-types.md#sale_paysystem). Например, `Y` — наличный расчет ||
+|| **sum**
+[`double`](../../data-types.md) | Сумма оплаты ||
+|| **currency**
+[`string`](../../data-types.md) | Валюта оплаты, совпадает с валютой заказа ||
+|| **paid**
+[`string`](../../data-types.md) | Признак оплаты: `Y` или `N` ||
+|| **datePaid**
+[`datetime`](../../data-types.md) | Дата оплаты. Есть в ответе, если `paid` = `Y` или дата передана ||
+|| **empPaidId**
+[`user`](../../data-types.md#standart-objects) | Идентификатор пользователя, который отметил оплату. Есть в ответе, если `paid` = `Y` ||
+|| **dateBill**
+[`datetime`](../../data-types.md) | Дата выставления счета ||
+|| **datePayBefore**
+[`datetime`](../../data-types.md) | Дата, до которой нужно оплатить счет. Есть в ответе, если передана ||
+|| **isReturn**
+[`string`](../../data-types.md) | Тип возврата, у новой оплаты `N` ||
+|| **responsibleId**
+[`user`](../../data-types.md#standart-objects) | Идентификатор ответственного за оплату ||
+|| **empResponsibleId**
+[`user`](../../data-types.md#standart-objects) | Идентификатор пользователя, который назначил ответственного ||
 || **dateResponsibleId**
-[`datetime`](../../data-types.md) | Дата изменения ответственного ||
+[`datetime`](../../data-types.md) | Дата назначения ответственного ||
+|| **comments**
+[`string`](../../data-types.md) | Комментарий к оплате. Есть в ответе, если передан ||
+|| **xmlId**
+[`string`](../../data-types.md) | Внешний идентификатор оплаты ||
 |#
+
+Остальные поля из [параметра fields](#fields), например `psStatus`, `payVoucherNum` или `marked`, есть в ответе, если их передали.
 
 ## Обработка ошибок
 
@@ -765,8 +592,8 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error": "200040300020",
-    "error_description":"Access Denied"
+    "error": "0",
+    "error_description": "Required fields: orderId, paySystemId"
 }
 ```
 
@@ -775,24 +602,17 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `200040300020` | `Access Denied`
-
-Недостаточно прав для добавления оплаты ||
-|| `100` | `Could not find value for parameter {fields}`
-
-Не указан параметр `fields` ||
-|| `0` | `Required fields: orderId, paySystemId`
-
-Не переданы обязательные поля в `fields`. В сообщении перечислены отсутствующие поля ||
-|| `0` | `Не удается загрузить заказ`
-
-Заказ с указанным `orderId` не найден ||
-|| `SALE_PAYMENT_WRONG_PAYMENT_SERVICE` | `Указана неверная платежная система`
-
-В `paySystemId` передан положительный идентификатор несуществующей платежной системы ||
-|| `0` | Другие ошибки (например, фатальные ошибки) ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `100` | Could not find value for parameter {fields} | Не передан параметр `fields` ||
+|| `400` | `100` | Invalid value {abc} to match with parameter {fields}. Should be value of type array. | В `fields` передан не объект. В тексте указано переданное значение ||
+|| `400` | `0` | Required fields: orderId, paySystemId | Не переданы обязательные поля. В тексте перечислены недостающие поля, например `Required fields: paySystemId` ||
+|| `400` | `0` | Не удается загрузить заказ | Заказ с указанным `orderId` не найден ||
+|| `400` | `0` | Не указан SITE_ID | В `orderId` передано нечисловое значение ||
+|| `400` | `SALE_PAYMENT_WRONG_PAYMENT_SERVICE` | Указана неверная платежная система | Платежная система с указанным `paySystemId` не найдена ||
+|| `400` | `200040300020` | Access Denied | Нет права изменять данные Интернет-магазина ||
 |#
+
+У трех ошибок код `0`. Различайте их по тексту в `error_description`.
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 
@@ -804,3 +624,4 @@ HTTP-статус: **400**
 - [{#T}](./sale-payment-list.md)
 - [{#T}](./sale-payment-delete.md)
 - [{#T}](./sale-payment-get-fields.md)
+- [{#T}](../payment-item-shipment/sale-payment-item-shipment-add.md)

@@ -11,44 +11,67 @@
 
 > Scope: [`sale`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: администратор
+> Кто может выполнять метод: пользователь с доступом к Интернет-магазину
 
-Метод `sale.propertygroup.list` получает список групп свойств.
+Метод `sale.propertygroup.list` возвращает список групп свойств с фильтрацией, сортировкой и постраничной навигацией.
 
 ## Параметры метода
+
+{% include [Сноска об обязательных параметрах](../../../_includes/required.md) %}
 
 #|
 || **Название**
 `тип` | **Описание** ||
 || **select**
-[`array`](../../data-types.md) | Массив со списком полей, которые необходимо выбрать (смотрите поля объекта [sale_order_property_group](../data-types.md)).
+[`array`](../../data-types.md) | Массив полей, которые нужно вернуть. Доступные поля:
+- `id` — идентификатор группы
+- `name` — название группы
+- `personTypeId` — идентификатор типа плательщика
+- `sort` — порядок вывода группы
 
-Если массив не передан или же передан пустой массив, то будут выбраны все доступные поля групп свойств
-||
+Если параметр не передан, передан пустой массив или в массиве нет ни одного известного поля, возвращаются все поля ||
 || **filter**
-[`object`](../../data-types.md) | Объект для фильтрации выбранных групп свойств в формате `{"field_1": "value_1", ... "field_N": "value_N"}`.
+[`object`](../../data-types.md) | Объект для фильтрации групп свойств в формате `{"field_1": "value_1", ... "field_N": "value_N"}`.
 
-Возможные значения для `field` соответствуют полям объекта [sale_order_property_group](../data-types.md). 
+Доступные поля те же, что в `select`. Имена полей передавайте в camelCase: неизвестные поля и поля в верхнем регистре, например `PERSON_TYPE_ID`, молча пропускаются, и метод возвращает группы без этого условия.
 
-Ключу можно задать дополнительный префикс, уточняющий поведение фильтра. Возможные значения префикса:
-- `+` — фильтрация по точному значению заданного поля; при этом в выборку также попадают и те элементы, у которых значение поля не определено (NULL)
+Ключу может быть задан префикс, уточняющий поведение фильтра:
+- без префикса — равно, точное совпадение
+- `!` — не равно
 - `>=` — больше либо равно
 - `>` — больше
 - `<=` — меньше либо равно
 - `<` — меньше
-- `%` — LIKE, поиск по подстроке. Символ % в значении фильтра передавать не нужно. Поиск ищет подстроку в любой позиции строки
-- `!=` — не равно
-- `!` — не равно
-||
-|| **order**
-[`object`](../../data-types.md) | Объект для сортировки выбранных групп свойств в формате `{"field_1": "order_1", ... "field_N": "order_N"}`.
+- `@` — входит в список, значение передается массивом
+- `!@` — не входит в список, значение передается массивом
+- `%` — содержит подстроку без учета регистра, символ `%` в значении передавать не нужно
+- `+` — равно или значение не задано (`null`)
 
-Возможные значения для `field` соответствуют полям объекта [sale_order_property_group](../data-types.md).
+Другие префиксы, например `!=`, `~`, `=%`, `><`, не поддерживаются: условие молча пропускается. Префикс `!%` работает как `%`, отрицание не применяется ||
+|| **order**
+[`object`](../../data-types.md) | Объект для сортировки групп свойств в формате `{"field_1": "order_1", ... "field_N": "order_N"}`.
+
+Доступные поля те же, что в `select`. По умолчанию сортировка по `id` по возрастанию.
 
 Возможные значения для `order`:
 - `asc` — в порядке возрастания
 - `desc` — в порядке убывания
-||
+
+Неизвестные поля молча пропускаются. Любое значение, кроме `asc`, сортирует по убыванию без ошибки. Если `order` или `filter` переданы не объектом, параметр молча игнорируется ||
+|| **start**
+[`integer`](../../data-types.md) | Параметр используется для управления постраничной навигацией.
+
+Размер страницы результатов всегда статичный: 50 записей.
+
+Чтобы выбрать вторую страницу результатов, необходимо передавать значение `50`. Чтобы выбрать третью страницу результатов — значение `100` и так далее.
+
+Формула расчета значения параметра `start`:
+
+`start = (N-1) * 50`, где `N` — номер нужной страницы.
+
+Значение для следующей страницы приходит в поле `next` ответа. Если поля `next` в ответе нет, текущая страница последняя.
+
+Значение, не кратное 50, округляется вниз до начала страницы: `start = 70` вернет вторую страницу. При `start = -1` метод возвращает первые 50 записей без подсчета `total` ||
 |#
 
 ## Примеры кода
@@ -59,21 +82,21 @@
 
 - cURL (Webhook)
 
-    ```http
+    ```bash
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"select":["id","name","personTypeId","sort"],"filter":{">=id":14},"order":{"name":"asc","id":"desc"}}' \
+    -d '{"select":["id","name","personTypeId","sort"],"filter":{"personTypeId":7},"order":{"name":"asc","id":"desc"},"start":0}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/sale.propertygroup.list
     ```
 
 - cURL (OAuth)
 
-    ```http
+    ```bash
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"select":["id","name","personTypeId","sort"],"filter":{">=id":14},"order":{"name":"asc","id":"desc"},"auth":"**put_access_token_here**"}' \
+    -d '{"select":["id","name","personTypeId","sort"],"filter":{"personTypeId":7},"order":{"name":"asc","id":"desc"},"start":0,"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/sale.propertygroup.list
     ```
 
@@ -91,7 +114,7 @@
       id: number
       name: string
       personTypeId: number
-      sort: number
+      sort: number | null
     }
 
     // Shape of the payload returned in result (match the "response handling" section of the page)
@@ -110,7 +133,7 @@
         params: {
           select: ['id', 'name', 'personTypeId', 'sort'],
           filter: {
-            '>=id': 14,
+            personTypeId: 7,
           },
           order: {
             name: 'asc',
@@ -155,7 +178,7 @@
             params: {
               select: ['id', 'name', 'personTypeId', 'sort'],
               filter: {
-                '>=id': 14,
+                personTypeId: 7,
               },
               order: {
                 name: 'asc',
@@ -186,6 +209,8 @@
 
 - Python
 
+    Пример
+
     ```python
     from b24pysdk.errors import BitrixAPIError, BitrixSDKException
 
@@ -198,12 +223,13 @@
                 "sort",
             ],
             filter={
-                ">=id": 14,
+                "personTypeId": 7,
             },
             order={
                 "name": "asc",
                 "id": "desc",
             },
+            start=0,
         ).response
         result = bitrix_response.result
         print(result)
@@ -220,8 +246,77 @@
         print(f"Непредвиденная ошибка: {error}")
     ```
 
-- PHP
+    Пример `as_list`
 
+    ```python
+    from b24pysdk.errors import BitrixAPIError, BitrixSDKException
+
+    try:
+        bitrix_response = client.sale.propertygroup.list(
+            select=[
+                "id",
+                "name",
+                "personTypeId",
+                "sort",
+            ],
+            filter={
+                "personTypeId": 7,
+            },
+            order={
+                "name": "asc",
+                "id": "desc",
+            },
+        ).as_list().response
+        result = bitrix_response.result
+        for item in result:
+            print(item)
+    except BitrixAPIError as error:
+        print(
+            "Ошибка Bitrix API",
+            f"error: {error.error}",
+            f"error_description: {error.error_description}",
+            sep="\n",
+        )
+    except BitrixSDKException as error:
+        print(f"Ошибка Bitrix SDK: {error.message}")
+    except Exception as error:
+        print(f"Непредвиденная ошибка: {error}")
+    ```
+
+    Пример `as_list_fast`
+
+    ```python
+    from b24pysdk.errors import BitrixAPIError, BitrixSDKException
+
+    try:
+        bitrix_response = client.sale.propertygroup.list(
+            select=[
+                "id",
+                "name",
+                "personTypeId",
+                "sort",
+            ],
+            filter={
+                "personTypeId": 7,
+            },
+        ).as_list_fast(descending=True).response
+        result = bitrix_response.result
+        for item in result:
+            print(item)
+    except BitrixAPIError as error:
+        print(
+            "Ошибка Bitrix API",
+            f"error: {error.error}",
+            f"error_description: {error.error_description}",
+            sep="\n",
+        )
+    except BitrixSDKException as error:
+        print(f"Ошибка Bitrix SDK: {error.message}")
+    except Exception as error:
+        print(f"Непредвиденная ошибка: {error}")
+    ```
+
+- PHP
 
     ```php
     try {
@@ -232,12 +327,13 @@
                 [
                     'select' => ['id', 'name', 'personTypeId', 'sort'],
                     'filter' => [
-                        '>=id' => 14,
+                        'personTypeId' => 7,
                     ],
                     'order' => [
                         'name' => 'asc',
                         'id'   => 'desc',
                     ],
+                    'start' => 0,
                 ]
             );
     
@@ -262,12 +358,13 @@
         "sale.propertygroup.list", {
             "select": ["id", "name", "personTypeId", "sort"],
             "filter": {
-                ">=id": 14,
+                "personTypeId": 7,
             },
             "order": {
                 "name": "asc",
                 "id": "desc",
-            }
+            },
+            "start": 0
         },
         function(result) {
             if (result.error()) {
@@ -288,11 +385,12 @@
         'sale.propertygroup.list',
         [
             'select' => ['id', 'name', 'personTypeId', 'sort'],
-            'filter' => ['>=id' => 14],
+            'filter' => ['personTypeId' => 7],
             'order' => [
                 'name' => 'asc',
                 'id' => 'desc',
-            ]
+            ],
+            'start' => 0,
         ]
     );
 
@@ -308,12 +406,13 @@
     res, err := client.Core().Call(ctx, "sale.propertygroup.list", b24.Params{
     	"select": []string{"id", "name", "personTypeId", "sort"},
     	"filter": b24.Params{
-    		">=id": 14,
+    		"personTypeId": 7,
     	},
     	"order": b24.Params{
     		"name": "asc",
     		"id":   "desc",
     	},
+    	"start": 0,
     }, b24.WithIdempotent())
     if err != nil {
     	return fmt.Errorf("sale.propertygroup.list: %w", err)
@@ -329,7 +428,7 @@
     	ID           b24.ID `json:"id"`
     	Name         string `json:"name"`
     	PersonTypeID b24.ID `json:"personTypeId"`
-    	Sort         int    `json:"sort"`
+    	Sort         *int   `json:"sort"`
     }
     if err := json.Unmarshal(raw, &items); err != nil {
     	return fmt.Errorf("разбор ответа: %w", err)
@@ -347,30 +446,32 @@ HTTP-статус: **200**
 
 ```json
 {
-    "result":{
-        "propertyGroups":[
+    "result": {
+        "propertyGroups": [
             {
-                "id":18,
-                "name":"Новая группа свойств 2",
-                "personTypeId":3,
-                "sort":100
+                "id": 14,
+                "name": "Данные компании",
+                "personTypeId": 7,
+                "sort": 300
             },
             {
-                "id":14,
-                "name":"Новая группа свойств 1",
-                "personTypeId":3,
-                "sort":100
+                "id": 15,
+                "name": "Контактная информация",
+                "personTypeId": 7,
+                "sort": 400
             }
         ]
     },
-    "total":2,
-    "time":{
-        "start":1711544498.747502,
-        "finish":1711544498.987554,
-        "duration":0.2400519847869873,
-        "processing":0.010115861892700195,
-        "date_start":"2024-03-27T16:01:38+03:00",
-        "date_finish":"2024-03-27T16:01:38+03:00"
+    "total": 2,
+    "time": {
+        "start": 1796891328,
+        "finish": 1796891328.632952,
+        "duration": 0.6329519748687744,
+        "processing": 0,
+        "date_start": "2026-12-10T11:28:48+03:00",
+        "date_finish": "2026-12-10T11:28:48+03:00",
+        "operating_reset_at": 1796891880,
+        "operating": 0
     }
 }
 ```
@@ -383,9 +484,17 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../data-types.md) | Корневой элемент ответа ||
 || **propertyGroups**
-[`sale_order_property_group[]`](../data-types.md) | Массив объектов с информацией о выбранных группах свойств ||
+[`sale_order_property_group[]`](../data-types.md#sale_order_property_group) | Массив объектов с данными групп свойств. Особенности:
+- каждый объект содержит поля из `select`
+- если ничего не найдено, массив пустой
+- список может содержать группы типов плательщиков, которых уже нет в [sale.persontype.list](../person-type/sale-person-type-list.md)
+- чтобы отфильтровать группы, у которых `sort` приходит `null`, передайте в фильтре `"sort": 0` ||
+|| **total**
+[`integer`](../../data-types.md) | Общее количество найденных групп. Не возвращается при `start = -1` ||
+|| **next**
+[`integer`](../../data-types.md) | Значение `start` для следующей страницы. Приходит, только если найдено больше записей, чем вернулось в ответе ||
 || **time**
-[`time`](../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
@@ -394,8 +503,8 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error":0,
-    "error_description":"error"
+    "error": "200040300010",
+    "error_description": "Access Denied"
 }
 ```
 
@@ -404,9 +513,9 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `200040300010` | Недостаточно прав для чтения групп свойств ||
-|| `0` | Другие ошибки (например, фатальные ошибки) ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `0` | Internal server error. | В `select` передана строка вместо массива ||
+|| `400` | `200040300010` | Access Denied | Нет права на чтение в модуле Интернет-магазин ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

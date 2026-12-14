@@ -1,4 +1,4 @@
-# Добавить привязку оплаты к отгрузке sale.paymentItemShipment.add
+# Добавить привязку оплаты к отгрузке sale.paymentitemshipment.add
 
 {% note tip "" %}
 
@@ -11,9 +11,9 @@
 
 > Scope: [`sale`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: администратор
+> Кто может выполнять метод: пользователь с правом изменять данные Интернет-магазина
 
-Метод `sale.paymentItemShipment.add` добавляет привязку оплаты к отгрузке.
+Метод `sale.paymentitemshipment.add` добавляет привязку оплаты к отгрузке.
 
 ## Параметры метода
 
@@ -23,33 +23,27 @@
 || **Название**
 `тип` | **Описание** ||
 || **fields***
-[`object`](../../data-types.md) | Значения полей (подробное описание приведено [ниже](#parametr-fields)) для создания привязки оплаты к отгрузке в виде структуры:
-
-```js
-fields: {
-    shipmentId: значение,
-    paymentId: значение,
-    xmlId: 'значение'
-}
-```
-
-||
+[`object`](../../data-types.md) | Значения полей для создания привязки оплаты к отгрузке [(подробное описание)](#fields) ||
 |#
 
-### Параметр fields
-
-{% include [Сноска об обязательных параметрах](../../../_includes/required.md) %}
+### Параметр fields {#fields}
 
 #|
 || **Название**
 `тип` | **Описание** ||
 || **shipmentId***
-[`sale_order_shipment.id`](../data-types.md) | Идентификатор отгрузки ||
+[`sale_order_shipment.id`](../data-types.md#sale_order_shipment) | Идентификатор отгрузки. Получить идентификатор можно методом [sale.shipment.list](../shipment/sale-shipment-list.md) ||
 || **paymentId***
-[`sale_order_payment.id`](../data-types.md) | Идентификатор оплаты ||
+[`sale_order_payment.id`](../data-types.md#sale_order_payment) | Идентификатор оплаты того же заказа, что и отгрузка. Получить идентификатор можно методом [sale.payment.list](../payment/sale-payment-list.md) ||
 || **xmlId**
-[`string`](../../data-types.md) | Внешний идентификатор записи ||
+[`string`](../../data-types.md) | Внешний идентификатор привязки, например код записи во внешней учетной системе. Если не передан, генерируется автоматически в формате `bx_6b1a62a4c0417` ||
 |#
+
+{% note info "" %}
+
+Если у новой оплаты нет своих привязок, метод [sale.payment.add](../payment/sale-payment-add.md) сам привязывает ее ко всем несистемным отгрузкам заказа, которые уже есть. Проверьте привязки методом [sale.paymentitemshipment.list](./sale-payment-item-shipment-list.md): повторная привязка той же пары вернет ошибку `201250000001`. Отгрузку, добавленную позже оплаты, нужно привязать этим методом.
+
+{% endnote %}
 
 ## Примеры кода
 
@@ -63,7 +57,7 @@ fields: {
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"fields":{"shipmentId":2471,"paymentId":1025,"xmlId":"myXmlId"}}' \
+    -d '{"fields":{"shipmentId":2471,"paymentId":1025,"xmlId":"1c-shipment-2471"}}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/sale.paymentitemshipment.add
     ```
 
@@ -73,7 +67,7 @@ fields: {
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"fields":{"shipmentId":2471,"paymentId":1025,"xmlId":"myXmlId"},"auth":"**put_access_token_here**"}' \
+    -d '{"fields":{"shipmentId":2471,"paymentId":1025,"xmlId":"1c-shipment-2471"},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/sale.paymentitemshipment.add
     ```
 
@@ -94,7 +88,7 @@ fields: {
         id: number
         paymentId: number
         shipmentId: number
-        xmlId: string
+        xmlId: string | null
       }
     }
 
@@ -105,7 +99,7 @@ fields: {
           fields: {
             shipmentId: 2471,
             paymentId: 1025,
-            xmlId: 'myXmlId',
+            xmlId: '1c-shipment-2471',
           },
         },
         requestId: Text.getUuidRfc4122()
@@ -141,7 +135,7 @@ fields: {
               fields: {
                 shipmentId: 2471,
                 paymentId: 1025,
-                xmlId: 'myXmlId',
+                xmlId: '1c-shipment-2471',
               },
             },
             requestId: B24Js.Text.getUuidRfc4122()
@@ -173,7 +167,7 @@ fields: {
     fields = {
         "shipmentId": 2471,
         "paymentId": 1025,
-        "xmlId": "myXmlId",
+        "xmlId": "1c-shipment-2471",
     }
 
     try:
@@ -197,7 +191,6 @@ fields: {
 
 - PHP
 
-
     ```php
     try {
         $response = $b24Service
@@ -208,19 +201,19 @@ fields: {
                     'fields' => [
                         'shipmentId' => 2471,
                         'paymentId' => 1025,
-                        'xmlId'     => 'myXmlId',
+                        'xmlId'     => '1c-shipment-2471',
                     ],
                 ]
             );
-    
+
         $result = $response
             ->getResponseData()
             ->getResult();
-    
+
         echo 'Success: ' . print_r($result, true);
         // Нужная вам логика обработки данных
         processData($result);
-    
+
     } catch (Throwable $e) {
         error_log($e->getMessage());
         echo 'Error adding payment item shipment: ' . $e->getMessage();
@@ -235,7 +228,7 @@ fields: {
             fields: {
                 shipmentId: 2471,
                 paymentId: 1025,
-                xmlId: 'myXmlId',
+                xmlId: '1c-shipment-2471',
             }
         },
         function(result) {
@@ -259,7 +252,7 @@ fields: {
             'fields' => [
                 'shipmentId' => 2471,
                 'paymentId' => 1025,
-                'xmlId' => 'myXmlId',
+                'xmlId' => '1c-shipment-2471',
             ]
         ]
     );
@@ -277,7 +270,7 @@ fields: {
     	"fields": b24.Params{
     		"shipmentId": 2471,
     		"paymentId":  1025,
-    		"xmlId":      "myXmlId",
+    		"xmlId":      "1c-shipment-2471",
     	},
     })
     if err != nil {
@@ -313,20 +306,22 @@ HTTP-статус: **200**
 {
     "result":{
         "paymentItemShipment":{
-            "dateInsert":"2024-04-15T09:22:26+03:00",
+            "dateInsert":"2026-12-10T11:27:56+03:00",
             "id":1181,
             "paymentId":1025,
             "shipmentId":2471,
-            "xmlId":"myXmlId"
+            "xmlId":"1c-shipment-2471"
         }
     },
     "time":{
-        "start":1713165816.941795,
-        "finish":1713165817.220281,
-        "duration":0.2784857749938965,
-        "processing":0.045699119567871094,
-        "date_start":"2024-04-15T10:23:36+03:00",
-        "date_finish":"2024-04-15T10:23:37+03:00"
+        "start":1796891276.418251,
+        "finish":1796891276.987504,
+        "duration":0.5692529678344727,
+        "processing":0,
+        "date_start":"2026-12-10T11:27:56+03:00",
+        "date_finish":"2026-12-10T11:27:56+03:00",
+        "operating_reset_at":1796891876,
+        "operating":0.3105630874633789
     }
 }
 ```
@@ -339,9 +334,9 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../data-types.md) | Корневой элемент ответа ||
 || **paymentItemShipment**
-[`sale_payment_item_shipment`](../data-types.md) | Объект с информацией о добавленной привязке оплаты к отгрузке ||
+[`sale_payment_item_shipment`](../data-types.md#sale_payment_item_shipment) | Объект с данными созданной привязки оплаты к отгрузке. Идентификатор `id` передавайте в методы [sale.paymentitemshipment.get](./sale-payment-item-shipment-get.md), [sale.paymentitemshipment.update](./sale-payment-item-shipment-update.md) и [sale.paymentitemshipment.delete](./sale-payment-item-shipment-delete.md) ||
 || **time**
-[`time`](../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
@@ -350,8 +345,8 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error":201240400003,
-    "error_description":"shipment not exists"
+    "error":"201250000001",
+    "error_description":"Duplicate entry for key [shipmentId, paymentId]"
 }
 ```
 
@@ -360,22 +355,19 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `201250000001` | Элемент с указанными значениями полей `shipmentId` и `paymentId` уже существует.
- 
-В случае, если требуется изменить указанный ранее внешний идентификатор привязки, нужно воспользоваться методом [sale.paymentitemshipment.update](./sale-payment-item-shipment-update.md)
-||
-|| `201240400002` | Оплата не найдена. Некорректное значение переданного параметра `paymentId` ||
-|| `201240400003` | Отгрузка не найдена. Некорректное значение переданного параметра `shipmentId` ||
-|| `200040300020` | Недостаточно прав для добавления привязки оплаты к отгрузке ||
-|| `100` | Не указан или пустой параметр `fields` ||
-|| `0` | Не переданы обязательные поля ||
-|| `0` | Другие ошибки (например, фатальные ошибки) ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `201250000001` | Duplicate entry for key [shipmentId, paymentId] | Оплата уже привязана к этой отгрузке. Чтобы изменить `xmlId` существующей привязки, используйте метод [sale.paymentitemshipment.update](./sale-payment-item-shipment-update.md) ||
+|| `400` | `201240400002` | payment not exists | Оплата не найдена, относится к другому заказу, чем отгрузка, или в `paymentId` передано нечисловое значение ||
+|| `400` | `201240400003` | shipment not exists | Отгрузка не найдена или в `shipmentId` передано нечисловое значение ||
+|| `400` | `0` | Required fields: paymentId, shipmentId | Не переданы обязательные поля. В тексте перечислены пропущенные поля, например `Required fields: paymentId` ||
+|| `400` | `100` | Could not find value for parameter {fields} | Не передан параметр `fields` ||
+|| `400` | `100` | Invalid value {abc} to match with parameter {fields}. Should be value of type array. | В `fields` передан не объект. В тексте указано переданное значение ||
+|| `400` | `200040300020` | Access Denied | Нет права на изменение в Интернет-магазине ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 
-## Продолжите изучение 
+## Продолжите изучение
 
 - [{#T}](./index.md)
 - [{#T}](./sale-payment-item-shipment-update.md)

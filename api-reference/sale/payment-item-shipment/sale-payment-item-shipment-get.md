@@ -1,4 +1,4 @@
-# Получить привязку по Id sale.paymentItemShipment.get
+# Получить привязку оплаты к отгрузке по id sale.paymentitemshipment.get
 
 {% note tip "" %}
 
@@ -11,9 +11,9 @@
 
 > Scope: [`sale`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: администратор
+> Кто может выполнять метод: пользователь с доступом к Интернет-магазину
 
-Метод `sale.paymentItemShipment.get` получает привязку оплаты к отгрузке по идентификатору.
+Метод `sale.paymentitemshipment.get` возвращает привязку оплаты к отгрузке по идентификатору.
 
 ## Параметры метода
 
@@ -23,7 +23,7 @@
 || **Название**
 `тип` | **Описание** ||
 || **id***
-[`sale_payment_item_shipment.id`](../data-types.md) | Идентификатор привязки оплаты к отгрузке ||
+[`sale_payment_item_shipment.id`](../data-types.md#sale_payment_item_shipment) | Идентификатор привязки оплаты к отгрузке. Получить идентификатор можно методом [sale.paymentitemshipment.list](./sale-payment-item-shipment-list.md) ||
 |#
 
 ## Примеры кода
@@ -69,7 +69,7 @@
         id: number
         paymentId: number
         shipmentId: number
-        xmlId: string
+        xmlId: string | null
       }
     }
 
@@ -158,7 +158,6 @@
 
 - PHP
 
-
     ```php
     try {
         $response = $b24Service
@@ -169,15 +168,15 @@
                     'id' => 1183,
                 ]
             );
-    
+
         $result = $response
             ->getResponseData()
             ->getResult();
-    
+
         echo 'Success: ' . print_r($result, true);
         // Нужная вам логика обработки данных
         processData($result);
-    
+
     } catch (Throwable $e) {
         error_log($e->getMessage());
         echo 'Error getting payment item shipment: ' . $e->getMessage();
@@ -188,9 +187,9 @@
 
     ```js
     BX24.callMethod(
-        "sale.paymentitemshipment.get",
+        'sale.paymentitemshipment.get',
         {
-            "id": 1183
+            id: 1183
         },
         function(result) {
             if (result.error()) {
@@ -259,20 +258,22 @@ HTTP-статус: **200**
 {
     "result":{
         "paymentItemShipment":{
-            "dateInsert":"2024-04-15T10:53:42+03:00",
+            "dateInsert":"2026-12-10T11:28:20+03:00",
             "id":1183,
             "paymentId":1025,
-            "shipmentId":2471,
-            "xmlId":"myXmlId"
+            "shipmentId":2472,
+            "xmlId":"bx_6b1a62a4c0417"
         }
     },
     "time":{
-        "start":1713171284.974848,
-        "finish":1713171285.256904,
-        "duration":0.2820558547973633,
-        "processing":0.035675048828125,
-        "date_start":"2024-04-15T11:54:44+03:00",
-        "date_finish":"2024-04-15T11:54:45+03:00"
+        "start":1796891305.537116,
+        "finish":1796891305.812904,
+        "duration":0.2757880687713623,
+        "processing":0,
+        "date_start":"2026-12-10T11:28:25+03:00",
+        "date_finish":"2026-12-10T11:28:25+03:00",
+        "operating_reset_at":1796891905,
+        "operating":0
     }
 }
 ```
@@ -285,9 +286,11 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../data-types.md) | Корневой элемент ответа ||
 || **paymentItemShipment**
-[`sale_payment_item_shipment`](../data-types.md) | Информация о привязке оплаты к отгрузке ||
+[`sale_payment_item_shipment`](../data-types.md#sale_payment_item_shipment) | Объект с данными привязки оплаты к отгрузке:
+- данные оплаты `paymentId` возвращает метод [sale.payment.get](../payment/sale-payment-get.md)
+- данные отгрузки `shipmentId` возвращает метод [sale.shipment.get](../shipment/sale-shipment-get.md) ||
 || **time**
-[`time`](../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
@@ -296,7 +299,7 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error":201240400001,
+    "error":"201240400001",
     "error_description":"payment item is not exists"
 }
 ```
@@ -306,16 +309,15 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `201240400001` | Привязка оплаты к отгрузке не найдена ||
-|| `200040300010` | Недостаточно прав для чтения данных о привязке оплаты к отгрузке ||
-|| `100` | Не указан параметр `id` ||
-|| `0` | Другие ошибки (например, фатальные ошибки) ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `201240400001` | payment item is not exists | Привязка с переданным `id` не найдена. Ошибка возвращается и для нечислового `id`, и для идентификатора привязки элемента корзины к оплате ||
+|| `400` | `100` | Could not find value for parameter {id} | Не передан параметр `id` ||
+|| `400` | `200040300010` | Access Denied | Нет доступа на чтение к Интернет-магазину ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 
-## Продолжите изучение 
+## Продолжите изучение
 
 - [{#T}](./index.md)
 - [{#T}](./sale-payment-item-shipment-add.md)

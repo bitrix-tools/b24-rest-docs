@@ -11,7 +11,7 @@
 
 > Scope: [`sale`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: администратор
+> Кто может выполнять метод: пользователь с правом изменять данные Интернет-магазина
 
 Метод `sale.propertygroup.delete` удаляет группу свойств.
 
@@ -23,8 +23,23 @@
 || **Название**
 `тип` | **Описание** ||
 || **id***
-[`sale_order_property_group.id`](../data-types.md) | Идентификатор группы свойств ||
+[`sale_order_property_group.id`](../data-types.md#sale_order_property_group) | Идентификатор группы свойств. Получить его можно методом [sale.propertygroup.list](./sale-property-group-list.md) ||
 |#
+
+{% note warning "" %}
+
+Метод удаляет группу, даже если в ней есть свойства, и не запрашивает подтверждения. Для каждого свойства группы:
+
+- свойство остается, но теряет группу: в `propsGroupId` приходит `0`
+- удаляются варианты значений свойства, см. [sale.propertyvariant.*](../property-variant/index.md)
+- удаляются привязки свойства, см. [sale.propertyRelation.*](../property-relation/index.md)
+- значения свойства в существующих заказах отвязываются от свойства
+
+Также метод удаляет все профили покупателей, в которых нет ни одного сохраненного значения.
+
+Перед удалением проверьте свойства группы методом [sale.property.list](../property/sale-property-list.md) с фильтром по `propsGroupId`. Перепривязать свойство к другой группе методом [sale.property.update](../property/sale-property-update.md) нельзя.
+
+{% endnote %}
 
 ## Примеры кода
 
@@ -34,7 +49,7 @@
 
 - cURL (Webhook)
 
-    ```http
+    ```bash
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
@@ -44,7 +59,7 @@
 
 - cURL (OAuth)
 
-    ```http
+    ```bash
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
@@ -147,7 +162,6 @@
 
 - PHP
 
-
     ```php
     try {
         $response = $b24Service
@@ -233,14 +247,16 @@ HTTP-статус: **200**
 
 ```json
 {
-    "result":true,
-    "time":{
-        "start":1711454254.569172,
-        "finish":1711454254.795907,
-        "duration":0.22673511505126953,
-        "processing":0.03125,
-        "date_start":"2024-03-26T14:57:34+03:00",
-        "date_finish":"2024-03-26T14:57:34+03:00"
+    "result": true,
+    "time": {
+        "start": 1796891368,
+        "finish": 1796891368.633057,
+        "duration": 0.6330571174621582,
+        "processing": 0,
+        "date_start": "2026-12-10T11:29:28+03:00",
+        "date_finish": "2026-12-10T11:29:28+03:00",
+        "operating_reset_at": 1796891940,
+        "operating": 0
     }
 }
 ```
@@ -251,9 +267,9 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`boolean`](../../data-types.md) | Результат удаления группы свойств ||
+[`boolean`](../../data-types.md) | `true`, если группа удалена ||
 || **time**
-[`time`](../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
@@ -261,9 +277,9 @@ HTTP-статус: **200**
 HTTP-статус: **400**
 
 ```json
-{ 
-    "error":200940400001,
-    "error_description":"property group is not exists"
+{
+    "error": "200940400001",
+    "error_description": "property group is not exists"
 }
 ```
 
@@ -272,11 +288,10 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `200940400001` | Удаляемая группа свойств не найдена ||
-|| `200040300020` | Недостаточно прав для удаления группы свойств ||
-|| `100` | Не указан параметр `id` ||
-|| `0` | Другие ошибки (например, фатальные ошибки) ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `200940400001` | property group is not exists | Группа свойств с переданным `id` не найдена, уже удалена или в `id` передано нечисловое значение ||
+|| `400` | `100` | Could not find value for parameter {id} | Не передан параметр `id` ||
+|| `400` | `200040300020` | Access Denied | Нет права на изменение в модуле Интернет-магазин ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
@@ -289,3 +304,4 @@ HTTP-статус: **400**
 - [{#T}](./sale-property-group-get.md)
 - [{#T}](./sale-property-group-list.md)
 - [{#T}](./sale-property-group-get-fields.md)
+- [{#T}](../property/sale-property-list.md)

@@ -45,7 +45,7 @@ items:
     include:
       path: person-type/b24-toc.yaml
       mode: link
-  - name: Статусы типов плательщиков
+  - name: Физическое или юридическое лицо для типа плательщика
     include:
       path: business-value-person-domain/b24-toc.yaml
       mode: link

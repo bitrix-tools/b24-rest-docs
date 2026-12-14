@@ -1,17 +1,21 @@
-title: Записи о рабочем времени REST 3.0
+title: Записи о рабочем времени
 href: index.md
 items:
   - name: Обзор методов
     href: index.md
+  - name: Получить запись о рабочем времени
+    href: timeman-worktimerecord-get.md
   - name: Получить список записей о рабочем времени
+    href: timeman-worktimerecord-list.md
+  - name: Получить список записей о рабочем времени v 3.0
     href: timeman-record-list.md
-  - name: Получить список комментариев к рабочим дням
+  - name: Получить список комментариев к рабочим дням v 3.0
     href: timeman-record-comment-list.md
-  - name: Получить список полей записи о рабочем времени
+  - name: Получить список полей записи о рабочем времени v 3.0
     href: timeman-record-field-list.md
-  - name: Получить поле записи о рабочем времени
+  - name: Получить поле записи о рабочем времени v 3.0
     href: timeman-record-field-get.md
-  - name: Получить список полей комментария к рабочему дню
+  - name: Получить список полей комментария к рабочему дню v 3.0
     href: timeman-record-comment-field-list.md
-  - name: Получить поле комментария к рабочему дню
+  - name: Получить поле комментария к рабочему дню v 3.0
     href: timeman-record-comment-field-get.md

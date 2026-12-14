@@ -1,4 +1,4 @@
-# Получить поля отгрузки sale.shipment.get
+# Получить отгрузку по id sale.shipment.get
 
 {% note tip "" %}
 
@@ -11,9 +11,9 @@
 
 > Scope: [`sale`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: администратор
+> Кто может выполнять метод: пользователь с доступом к Интернет-магазину и правом на чтение заказа в CRM
 
-Метод `sale.shipment.get` получает значения всех полей отгрузки.
+Метод `sale.shipment.get` получает значения всех полей отгрузки и состав ее товаров.
 
 ## Параметры метода
 
@@ -23,7 +23,9 @@
 || **Название**
 `тип` | **Описание** ||
 || **id***
-[`sale_order_shipment.id`](../data-types.md) | Идентификатор отгрузки ||
+[`sale_order_shipment.id`](../data-types.md#sale_order_shipment) | Идентификатор отгрузки.
+
+Получить идентификаторы отгрузок можно методом [sale.shipment.list](./sale-shipment-list.md) или из ответа метода [sale.shipment.add](./sale-shipment-add.md). Системные отгрузки недоступны: для них метод вернет ошибку `201140400001` ||
 |#
 
 ## Примеры кода
@@ -34,7 +36,7 @@
 
 - cURL (Webhook)
 
-    ```http
+    ```bash
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
@@ -44,7 +46,7 @@
 
 - cURL (OAuth)
 
-    ```http
+    ```bash
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
@@ -70,7 +72,7 @@
         basePriceDelivery: number
         canceled: string
         comments: string
-        companyId: number
+        companyId: number | null
         currency: string
         customPriceDelivery: string
         dateAllowDelivery: ISODate | null
@@ -207,7 +209,6 @@
 
 - PHP
 
-
     ```php
     try {
         $response = $b24Service
@@ -224,8 +225,6 @@
             ->getResult();
     
         echo 'Success: ' . print_r($result, true);
-        // Нужная вам логика обработки данных
-        processData($result);
     
     } catch (Throwable $e) {
         error_log($e->getMessage());
@@ -285,17 +284,23 @@
     }
 
     var item struct {
-    	AccountNumber     string `json:"accountNumber"`
-    	AllowDelivery     string `json:"allowDelivery"`
-    	BasePriceDelivery int    `json:"basePriceDelivery"`
-    	Canceled          string `json:"canceled"`
-    	Comments          string `json:"comments"`
-    	CompanyID         b24.ID `json:"companyId"`
+    	ID            b24.ID  `json:"id"`
+    	OrderID       b24.ID  `json:"orderId"`
+    	AccountNumber string  `json:"accountNumber"`
+    	DeliveryID    b24.ID  `json:"deliveryId"`
+    	StatusID      string  `json:"statusId"`
+    	Deducted      string  `json:"deducted"`
+    	PriceDelivery float64 `json:"priceDelivery"`
+    	ShipmentItems []struct {
+    		ID       b24.ID  `json:"id"`
+    		BasketID b24.ID  `json:"basketId"`
+    		Quantity float64 `json:"quantity"`
+    	} `json:"shipmentItems"`
     }
     if err := json.Unmarshal(raw, &item); err != nil {
     	return fmt.Errorf("разбор ответа: %w", err)
     }
-    fmt.Println(item.AccountNumber, item.AllowDelivery)
+    fmt.Println(item.ID, item.AccountNumber, item.StatusID, len(item.ShipmentItems))
     ```
 
 {% endlist %}
@@ -313,15 +318,15 @@ HTTP-статус: **200**
          "basePriceDelivery":600,
          "canceled":"N",
          "comments":"",
-         "companyId":0,
+         "companyId":null,
          "currency":"RUB",
          "customPriceDelivery":"N",
          "dateAllowDelivery":null,
          "dateCanceled":null,
          "dateDeducted":null,
-         "dateInsert":"2024-04-11T15:05:48+03:00",
+         "dateInsert":"2024-04-11T16:05:48+03:00",
          "dateMarked":null,
-         "dateResponsibleId":"2024-04-11T15:05:48+03:00",
+         "dateResponsibleId":"2024-04-11T16:05:48+03:00",
          "deducted":"N",
          "deliveryDocDate":null,
          "deliveryDocNum":"",
@@ -333,7 +338,7 @@ HTTP-статус: **200**
          "empCanceledId":null,
          "empDeductedId":null,
          "empMarkedId":null,
-         "empResponsibleId":null,
+         "empResponsibleId":1,
          "externalDelivery":"N",
          "id":2465,
          "id1c":"",
@@ -342,11 +347,11 @@ HTTP-статус: **200**
          "priceDelivery":600,
          "reasonMarked":"",
          "reasonUndoDeducted":"",
-         "responsibleId":0,
+         "responsibleId":1,
          "shipmentItems":[
             {
                "basketId":2721,
-               "dateInsert":"2024-04-11T15:05:51+03:00",
+               "dateInsert":"2024-04-11T16:05:48+03:00",
                "id":10,
                "orderDeliveryId":2465,
                "quantity":1,
@@ -384,10 +389,14 @@ HTTP-статус: **200**
 `тип` | **Описание** ||
 || **result**
 [`object`](../../data-types.md) | Корневой элемент ответа ||
-|| **property**
-[`sale_order_shipment`](../data-types.md) | Информация об отгрузке ||
+|| **shipment**
+[`sale_order_shipment`](../data-types.md#sale_order_shipment) | Объект с данными отгрузки. Особенности ответа:
+- `discountPrice` — если скидки нет, `0`. Метод [sale.shipment.list](./sale-shipment-list.md) для той же отгрузки может вернуть `null`
+- `shipmentItems` — массив [товаров отгрузки](../data-types.md#sale_order_shipment_item). Если товаров нет, возвращается пустой массив
+
+Описание всех полей — в типе [sale_order_shipment](../data-types.md#sale_order_shipment) ||
 || **time**
-[`time`](../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
@@ -396,8 +405,8 @@ HTTP-статус: **400**
 
 ```json
 {
-   "error":201140400001,
-   "error_description":"shipment is not exists"
+    "error": "201140400001",
+    "error_description": "shipment is not exists"
 }
 ```
 
@@ -406,14 +415,13 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `201140400001` | Отгрузка не найдена ||
-|| `200040300010` | Недостаточно прав для чтения отгрузки ||
-|| `100` | Не указан параметр `id` ||
-|| `0` | Другие ошибки (например, фатальные ошибки) ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `100` | Could not find value for parameter {id} | Не передан параметр `id` ||
+|| `400` | `201140400001` | shipment is not exists | Отгрузка с указанным `id` не найдена, `id` не является числом или отгрузка системная ||
+|| `400` | `200040300010` | Access Denied | Нет права на чтение в модуле Интернет-магазин или нет права на чтение заказа отгрузки в CRM ||
 |#
 
-{% include notitle [системные ошибки](../../../_includes/system-errors.md) %}
+{% include [системные ошибки](../../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 

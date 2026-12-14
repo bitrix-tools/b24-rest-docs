@@ -1,17 +1,17 @@
 title: Свойства корзины
 href: index.md
-items: 
+items:
   - name: Обзор методов
-    href: index.md 
-  - name: Добавить свойство корзины
+    href: index.md
+  - name: Добавить свойство позиции корзины
     href: sale-basket-properties-add.md
-  - name: Обновить свойство корзины
+  - name: Обновить свойство позиции корзины
     href: sale-basket-properties-update.md
-  - name: Получить значение свойства корзины
+  - name: Получить свойство позиции корзины
     href: sale-basket-properties-get.md
-  - name: Получить список свойств корзины
+  - name: Получить список свойств позиции корзины
     href: sale-basket-properties-list.md
-  - name: Удалить свойство корзины
+  - name: Удалить свойство позиции корзины
     href: sale-basket-properties-delete.md
-  - name: Получить поля элементов свойств корзины
+  - name: Получить описание полей свойства позиции корзины
     href: sale-basket-properties-get-fields.md

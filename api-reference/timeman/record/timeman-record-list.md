@@ -1,4 +1,4 @@
-# Получить список записей о рабочем времени timeman.record.list
+# Получить список записей о рабочем времени v 3.0 timeman.record.list
 
 {% note tip "" %}
 
@@ -672,6 +672,7 @@ HTTP-статус: **400**
 
 ## Продолжите изучение
 
+- [{#T}](./timeman-worktimerecord-list.md)
 - [{#T}](./timeman-record-comment-list.md)
 - [{#T}](./timeman-record-field-list.md)
 - [{#T}](./timeman-record-field-get.md)

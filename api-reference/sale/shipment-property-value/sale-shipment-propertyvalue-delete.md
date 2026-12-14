@@ -1,4 +1,4 @@
-# Удалить значения свойства отгрузки sale.shipmentpropertyvalue.delete
+# Удалить значение свойства отгрузки sale.shipmentpropertyvalue.delete
 
 {% note tip "" %}
 
@@ -11,9 +11,9 @@
 
 > Scope: [`sale`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: администратор
+> Кто может выполнять метод: пользователь с правом изменять данные Интернет-магазина
 
-Метод `sale.shipmentpropertyvalue.delete` удаляет значения свойства отгрузки.
+Метод `sale.shipmentpropertyvalue.delete` удаляет значение свойства отгрузки по его идентификатору.
 
 ## Параметры метода
 
@@ -23,8 +23,16 @@
 || **Название**
 `тип` | **Описание** ||
 || **id***
-[`sale_shipment_property_value.id`](../data-types.md#sale_shipment_property_value) | Идентификатор значения свойства отгрузки ||
+[`sale_shipment_property_value.id`](../data-types.md#sale_shipment_property_value) | Идентификатор значения свойства отгрузки, целое число.
+
+Получить идентификаторы можно методом [sale.shipmentpropertyvalue.list](./sale-shipment-property-value-list.md) с фильтром по `shipmentId` ||
 |#
+
+{% note tip "" %}
+
+Метод удаляет только значение в отгрузке, само свойство отгрузки остается. Если позже передать это свойство в [sale.shipmentpropertyvalue.modify](./sale-shipment-property-value-modify.md), Битрикс24 создаст значение заново с новым `id`. Чтобы очистить значение без удаления, передайте в `modify` пустую строку в `value`.
+
+{% endnote %}
 
 ## Примеры кода
 
@@ -147,7 +155,6 @@
 
 - PHP
 
-
     ```php
     try {
         $response = $b24Service
@@ -158,15 +165,13 @@
                     'id' => 38165,
                 ]
             );
-    
+
         $result = $response
             ->getResponseData()
             ->getResult();
-    
+
         echo 'Success: ' . print_r($result, true);
-        // Нужная вам логика обработки данных
-        processData($result);
-    
+
     } catch (Throwable $e) {
         error_log($e->getMessage());
         echo 'Error deleting shipment property value: ' . $e->getMessage();
@@ -235,12 +240,14 @@ HTTP-статус: **200**
 {
     "result":true,
     "time":{
-        "start":1718022651.487441,
-        "finish":1718022652.140667,
-        "duration":0.6532258987426758,
-        "processing":0.41815900802612305,
-        "date_start":"2024-06-10T15:30:51+03:00",
-        "date_finish":"2024-06-10T15:30:52+03:00"
+        "start":1796891785,
+        "finish":1796891786.02958,
+        "duration":1.0295801162719727,
+        "processing":1,
+        "date_start":"2026-12-10T11:36:25+03:00",
+        "date_finish":"2026-12-10T11:36:26+03:00",
+        "operating_reset_at":1796892060,
+        "operating":0.39643001556396484
     }
 }
 ```
@@ -251,9 +258,9 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`boolean`](../../data-types.md) | Результат удаления значения свойства ||
+[`boolean`](../../data-types.md) | `true`, если значение свойства удалено. `true` возвращается, даже если заказ не удалось сохранить ||
 || **time**
-[`time`](../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
@@ -262,7 +269,7 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error":201040400001,
+    "error":"201040400001",
     "error_description":"Property value has not been found"
 }
 ```
@@ -272,17 +279,21 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `201040400001` | Удаляемое значение свойства не найдено ||
-|| `200040300020` | Недостаточно прав для удаления значения свойства ||
-|| `100` | Не указан параметр `id` ||
-|| `0` | Другие ошибки (например, фатальные ошибки) ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `100` | Could not find value for parameter {id} | Не передан параметр `id` ||
+|| `400` | `100` | Invalid value {abc} to match with parameter {id}. Should be value of type int. | В `id` передано не целое число ||
+|| `400` | `200040300020` | Access Denied | Нет права на изменение в модуле Интернет-магазин ||
+|| `400` | `201040400001` | Property value has not been found | Значение свойства отгрузки с таким `id` не найдено: уже удалено, не существует или это идентификатор значения свойства заказа ||
+|| `400` | `20104040002` | Shipment has not been found | Отгрузка, к которой относится значение, не найдена. Код состоит из 11 цифр — именно такой его возвращает метод ||
+|| `400` | `201040400003` | Property value has not been found | Значение не найдено в коллекции свойств отгрузки ||
+|| `400` | `201040400004` | Property value delete error | Не удалось удалить значение свойства ||
 |#
 
-{% include notitle [системные ошибки](../../../_includes/system-errors.md) %}
+{% include [системные ошибки](../../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 
+- [{#T}](./index.md)
 - [{#T}](./sale-shipment-property-value-modify.md)
 - [{#T}](./sale-shipment-property-value-get.md)
 - [{#T}](./sale-shipment-property-value-list.md)

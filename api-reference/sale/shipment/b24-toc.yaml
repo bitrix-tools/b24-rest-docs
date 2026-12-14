@@ -1,13 +1,13 @@
 title: Отгрузки
 href: index.md
-items: 
+items:
   - name: Обзор методов
     href: index.md
   - name: Добавить отгрузку
     href: sale-shipment-add.md
   - name: Обновить отгрузку
     href: sale-shipment-update.md
-  - name: Получить значение полей отгрузки
+  - name: Получить отгрузку по id
     href: sale-shipment-get.md
   - name: Получить список отгрузок
     href: sale-shipment-list.md

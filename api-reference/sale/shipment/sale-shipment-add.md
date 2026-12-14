@@ -11,9 +11,9 @@
 
 > Scope: [`sale`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: администратор
+> Кто может выполнять метод: пользователь с правом изменять данные Интернет-магазина
 
-Метод `sale.shipment.add` добавляет отгрузку.
+Метод `sale.shipment.add` добавляет отгрузку в заказ.
 
 ## Параметры метода
 
@@ -23,10 +23,10 @@
 || **Название**
 `тип` | **Описание** ||
 || **fields***
-[`object`](../../data-types.md) | Значения полей для создания отгрузки ||
+[`object`](../../data-types.md) | Значения полей для создания отгрузки [(подробное описание)](#fields) ||
 |#
 
-### Параметр fields
+### Параметр fields {#fields}
 
 {% include [Сноска об обязательных параметрах](../../../_includes/required.md) %}
 
@@ -34,60 +34,68 @@
 || **Название**
 `тип` | **Описание** ||
 || **orderId***
-[`sale_order.id`](../data-types.md) | Идентификатор заказа ||
+[`sale_order.id`](../data-types.md#sale_order) | Идентификатор заказа. Получить идентификаторы заказов можно методом [sale.order.list](../order/sale-order-list.md) ||
 || **allowDelivery***
-[`string`](../../data-types.md) | Признак разрешения доставки
-Возможные значения:
-- `Y` – да (доставка разрешена)
-- `N` – нет (доставка не разрешена) ||
-|| **deducted***
-[`string`](../../data-types.md) | Признак того, является ли отгрузка отгруженной
-Возможные значения:
-- `Y` – да (отгружена)
-- `N` – нет (не отгружена) ||
-|| **deliveryId***
-[`sale_delivery_service.id`](../data-types.md) | Идентификатор службы доставки ||
-|| **statusId**
-[`sale_status`](../data-types.md) | Идентификатор статуса доставки
+[`string`](../../data-types.md) | Признак разрешения доставки. Возможные значения:
+- `Y` — доставка разрешена
+- `N` — доставка не разрешена
 
-Если не передан, то используется статус DN (см. таблицу статусов по умолчанию из документации по [`sale.status.*`](../status/index.md)) ||
+При `Y` Битрикс24 заполняет `dateAllowDelivery` и `empAllowDeliveryId`. Любое другое значение сохраняется как `N` ||
+|| **deducted***
+[`string`](../../data-types.md) | Признак отгруженности. Возможные значения:
+- `Y` — отгружена
+- `N` — не отгружена
+
+При `Y` Битрикс24 заполняет `dateDeducted` и `empDeductedId` ||
+|| **deliveryId***
+[`sale_delivery_service.id`](../data-types.md#sale_delivery_service) | Идентификатор службы доставки. Получить идентификаторы служб доставки можно методом [sale.delivery.getlist](../delivery/delivery/sale-delivery-get-list.md) ||
+|| **statusId**
+[`sale_status.id`](../data-types.md#sale_status) | Идентификатор статуса доставки. Получить статусы доставки можно методом [sale.status.list](../status/sale-status-list.md) с фильтром `{"type": "D"}`. Существование статуса метод не проверяет.
+
+По умолчанию — `DN` ||
 || **deliveryDocDate**
-[`datetime`](../../data-types.md) | Дата документа отгрузки ||
+[`datetime`](../../data-types.md) | Дата документа отгрузки в формате ISO 8601, например `2026-12-10T14:05:48+03:00`. Значение, которое не удается распознать как дату, молча пропускается ||
 || **deliveryDocNum**
 [`string`](../../data-types.md) | Номер документа отгрузки ||
 || **trackingNumber**
 [`string`](../../data-types.md) | Идентификатор отправления ||
 || **basePriceDelivery**
-[`double`](../../data-types.md) | Базовая стоимость доставки (без скидок / наценок).
+[`double`](../../data-types.md) | Базовая стоимость доставки без скидок и наценок.
 
-Если передана, то значение будет использовано и в качестве стоимости доставки (поле отгрузки `priceDelivery`).
+Если передана при `customPriceDelivery` = `N`, это же значение записывается в `priceDelivery`. Если не передана, обе цены рассчитываются по службе доставки.
 
-Если не передана, то и базовая стоимость доставки, и стоимость доставки будут рассчитаны автоматически на основе выбранной службы доставки.
-
-При `customPriceDelivery` = `Y` поле не заменяет `priceDelivery`: передайте стоимость в `priceDelivery` ||
+При `customPriceDelivery` = `Y` поле игнорируется: в обе цены записывается `priceDelivery` ||
 || **customPriceDelivery**
-[`string`](../../data-types.md) | Признак своей стоимости доставки. Возможные значения:
-- `Y` — стоимость доставки задается вручную в поле `priceDelivery`
-- `N` — стоимость рассчитывается по `basePriceDelivery` или по службе доставки
+[`string`](../../data-types.md) | Признак стоимости доставки, заданной вручную. Возможные значения:
+- `Y` — стоимость доставки берется из `priceDelivery`
+- `N` — стоимость берется из `basePriceDelivery` или рассчитывается по службе доставки
 
 По умолчанию — `N` ||
 || **priceDelivery**
-[`double`](../../data-types.md) | Стоимость доставки. Учитывается, только если `customPriceDelivery` = `Y`, и тогда обязательна: передайте конечное число. Это же значение сохраняется в `basePriceDelivery`, если она не передана.
+[`double`](../../data-types.md) | Стоимость доставки. Обязательна при `customPriceDelivery` = `Y`: передайте число. Значение записывается и в `priceDelivery`, и в `basePriceDelivery`.
 
-Если `customPriceDelivery` не равен `Y`, переданное значение игнорируется ||
+При `customPriceDelivery` = `N` поле игнорируется ||
 || **comments**
 [`string`](../../data-types.md) | Комментарий менеджера ||
 || **companyId**
-[`integer`](../../data-types.md) | Идентификатор компании из модуля «Интернет-магазин».
+[`integer`](../../data-types.md) | Идентификатор компании из модуля Интернет-магазин. Значение сохраняется без проверки существования компании.
 
-В настоящий момент не используется ||
+Если не передан, берется компания заказа. Если у заказа нет компании, в отгрузке сохраняется `null` ||
 || **responsibleId**
-[`user`](../../data-types.md) | Идентификатор пользователя, ответственного за отгрузку ||
-|| **xmlId**
-[`string`](../../data-types.md) | Внешний идентификатор отгрузки.
+[`user`](../../data-types.md#standart-objects) | Идентификатор пользователя, ответственного за отгрузку. Получить идентификаторы пользователей можно методом [user.get](../../user/user-get.md). Существование пользователя метод не проверяет.
 
-Можно использовать для синхронизации отгрузки с внешней системой ||
+По умолчанию — ответственный за заказ ||
+|| **xmlId**
+[`string`](../../data-types.md) | Внешний идентификатор отгрузки для синхронизации с внешней системой.
+
+По умолчанию Битрикс24 генерирует значение вида `bx_6617e02cae2a1` ||
 |#
+
+{% note tip "" %}
+
+Поля, которых нет в таблице, метод молча пропускает. Товары в отгрузку добавляйте после ее создания методом [sale.shipmentitem.add](../shipment-item/sale-shipment-item-add.md). Если в заказе уже есть оплата, привяжите к ней новую отгрузку вручную методом [sale.paymentitemshipment.add](../payment-item-shipment/sale-payment-item-shipment-add.md).
+
+{% endnote %}
 
 ## Примеры кода
 
@@ -97,21 +105,21 @@
 
 - cURL (Webhook)
 
-    ```http
+    ```bash
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"fields":{"orderId":2068,"allowDelivery":"Y","deducted":"Y","deliveryId":2,"statusId":"DN","deliveryDocDate":"2024-02-13T14:05:48","deliveryDocNum":"DocumentNumber123456","trackingNumber":"trackingNumber","basePriceDelivery":999.99,"comments":"My comment for manager","responsibleId":25,"xmlId":"myXmlId"}}' \
+    -d '{"fields":{"orderId":1163,"allowDelivery":"Y","deducted":"Y","deliveryId":1,"statusId":"DN","deliveryDocDate":"2026-12-10T14:05:48+03:00","deliveryDocNum":"DOC-000125","trackingNumber":"TRK-4815162342","basePriceDelivery":999.99,"comments":"Deliver after 18:00","responsibleId":25,"xmlId":"shipment-ext-1001"}}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/sale.shipment.add
     ```
 
 - cURL (OAuth)
 
-    ```http
+    ```bash
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"fields":{"orderId":2068,"allowDelivery":"Y","deducted":"Y","deliveryId":2,"statusId":"DN","deliveryDocDate":"2024-02-13T14:05:48","deliveryDocNum":"DocumentNumber123456","trackingNumber":"trackingNumber","basePriceDelivery":999.99,"comments":"My comment for manager","responsibleId":25,"xmlId":"myXmlId"},"auth":"**put_access_token_here**"}' \
+    -d '{"fields":{"orderId":1163,"allowDelivery":"Y","deducted":"Y","deliveryId":1,"statusId":"DN","deliveryDocDate":"2026-12-10T14:05:48+03:00","deliveryDocNum":"DOC-000125","trackingNumber":"TRK-4815162342","basePriceDelivery":999.99,"comments":"Deliver after 18:00","responsibleId":25,"xmlId":"shipment-ext-1001"},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/sale.shipment.add
     ```
 
@@ -133,6 +141,7 @@
         basePriceDelivery: number
         canceled: string
         comments: string
+        companyId?: number
         currency: string
         customPriceDelivery: string
         dateAllowDelivery: ISODate | null
@@ -167,18 +176,18 @@
         method: 'sale.shipment.add',
         params: {
           fields: {
-            orderId: 2068,
+            orderId: 1163,
             allowDelivery: 'Y',
             deducted: 'Y',
-            deliveryId: 2,
+            deliveryId: 1,
             statusId: 'DN',
-            deliveryDocDate: '2024-02-13T14:05:48',
-            deliveryDocNum: 'DocumentNumber123456',
-            trackingNumber: 'trackingNumber',
+            deliveryDocDate: '2026-12-10T14:05:48+03:00',
+            deliveryDocNum: 'DOC-000125',
+            trackingNumber: 'TRK-4815162342',
             basePriceDelivery: 999.99,
-            comments: 'My comment for manager',
+            comments: 'Deliver after 18:00',
             responsibleId: 25,
-            xmlId: 'myXmlId',
+            xmlId: 'shipment-ext-1001',
           },
         },
         requestId: Text.getUuidRfc4122()
@@ -212,18 +221,18 @@
             method: 'sale.shipment.add',
             params: {
               fields: {
-                orderId: 2068,
+                orderId: 1163,
                 allowDelivery: 'Y',
                 deducted: 'Y',
-                deliveryId: 2,
+                deliveryId: 1,
                 statusId: 'DN',
-                deliveryDocDate: '2024-02-13T14:05:48',
-                deliveryDocNum: 'DocumentNumber123456',
-                trackingNumber: 'trackingNumber',
+                deliveryDocDate: '2026-12-10T14:05:48+03:00',
+                deliveryDocNum: 'DOC-000125',
+                trackingNumber: 'TRK-4815162342',
                 basePriceDelivery: 999.99,
-                comments: 'My comment for manager',
+                comments: 'Deliver after 18:00',
                 responsibleId: 25,
-                xmlId: 'myXmlId',
+                xmlId: 'shipment-ext-1001',
               },
             },
             requestId: B24Js.Text.getUuidRfc4122()
@@ -253,18 +262,18 @@
     from b24pysdk.errors import BitrixAPIError, BitrixSDKException
 
     fields = {
-        "orderId": 2068,
+        "orderId": 1163,
         "allowDelivery": "Y",
         "deducted": "Y",
-        "deliveryId": 2,
+        "deliveryId": 1,
         "statusId": "DN",
-        "deliveryDocDate": "2024-02-13T14:05:48",
-        "deliveryDocNum": "DocumentNumber123456",
-        "trackingNumber": "trackingNumber",
+        "deliveryDocDate": "2026-12-10T14:05:48+03:00",
+        "deliveryDocNum": "DOC-000125",
+        "trackingNumber": "TRK-4815162342",
         "basePriceDelivery": 999.99,
-        "comments": "My comment for manager",
+        "comments": "Deliver after 18:00",
         "responsibleId": 25,
-        "xmlId": "myXmlId",
+        "xmlId": "shipment-ext-1001",
     }
 
     try:
@@ -288,7 +297,6 @@
 
 - PHP
 
-
     ```php
     try {
         $response = $b24Service
@@ -297,18 +305,18 @@
                 'sale.shipment.add',
                 [
                     'fields' => [
-                        'orderId'           => 2068,
+                        'orderId'           => 1163,
                         'allowDelivery'     => 'Y',
                         'deducted'          => 'Y',
-                        'deliveryId'        => 2,
+                        'deliveryId'        => 1,
                         'statusId'          => 'DN',
-                        'deliveryDocDate'   => '2024-02-13T14:05:48',
-                        'deliveryDocNum'    => 'DocumentNumber123456',
-                        'trackingNumber'    => 'trackingNumber',
+                        'deliveryDocDate'   => '2026-12-10T14:05:48+03:00',
+                        'deliveryDocNum'    => 'DOC-000125',
+                        'trackingNumber'    => 'TRK-4815162342',
                         'basePriceDelivery' => 999.99,
-                        'comments'          => 'My comment for manager',
+                        'comments'          => 'Deliver after 18:00',
                         'responsibleId'     => 25,
-                        'xmlId'             => 'myXmlId',
+                        'xmlId'             => 'shipment-ext-1001',
                     ],
                 ]
             );
@@ -331,18 +339,18 @@
     BX24.callMethod(
         'sale.shipment.add', {
             fields: {
-                orderId: 2068,
+                orderId: 1163,
                 allowDelivery: 'Y',
                 deducted: 'Y',
-                deliveryId: 2,
+                deliveryId: 1,
                 statusId: 'DN',
-                deliveryDocDate: '2024-02-13T14:05:48',
-                deliveryDocNum: 'DocumentNumber123456',
-                trackingNumber: 'trackingNumber',
+                deliveryDocDate: '2026-12-10T14:05:48+03:00',
+                deliveryDocNum: 'DOC-000125',
+                trackingNumber: 'TRK-4815162342',
                 basePriceDelivery: 999.99,
-                comments: 'My comment for manager',
+                comments: 'Deliver after 18:00',
                 responsibleId: 25,
-                xmlId: 'myXmlId',
+                xmlId: 'shipment-ext-1001',
             }
         },
         function(result) {
@@ -364,18 +372,18 @@
         'sale.shipment.add',
         [
             'fields' => [
-                'orderId' => 2068,
+                'orderId' => 1163,
                 'allowDelivery' => 'Y',
                 'deducted' => 'Y',
-                'deliveryId' => 2,
+                'deliveryId' => 1,
                 'statusId' => 'DN',
-                'deliveryDocDate' => '2024-02-13T14:05:48',
-                'deliveryDocNum' => 'DocumentNumber123456',
-                'trackingNumber' => 'trackingNumber',
+                'deliveryDocDate' => '2026-12-10T14:05:48+03:00',
+                'deliveryDocNum' => 'DOC-000125',
+                'trackingNumber' => 'TRK-4815162342',
                 'basePriceDelivery' => 999.99,
-                'comments' => 'My comment for manager',
+                'comments' => 'Deliver after 18:00',
                 'responsibleId' => 25,
-                'xmlId' => 'myXmlId',
+                'xmlId' => 'shipment-ext-1001',
             ]
         ]
     );
@@ -391,18 +399,18 @@
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "sale.shipment.add", b24.Params{
     	"fields": b24.Params{
-    		"orderId":           2068,
+    		"orderId":           1163,
     		"allowDelivery":     "Y",
     		"deducted":          "Y",
-    		"deliveryId":        2,
+    		"deliveryId":        1,
     		"statusId":          "DN",
-    		"deliveryDocDate":   "2024-02-13T14:05:48",
-    		"deliveryDocNum":    "DocumentNumber123456",
-    		"trackingNumber":    "trackingNumber",
+    		"deliveryDocDate":   "2026-12-10T14:05:48+03:00",
+    		"deliveryDocNum":    "DOC-000125",
+    		"trackingNumber":    "TRK-4815162342",
     		"basePriceDelivery": 999.99,
-    		"comments":          "My comment for manager",
+    		"comments":          "Deliver after 18:00",
     		"responsibleId":     25,
-    		"xmlId":             "myXmlId",
+    		"xmlId":             "shipment-ext-1001",
     	},
     })
     if err != nil {
@@ -416,17 +424,17 @@
     }
 
     var item struct {
-    	AccountNumber     string  `json:"accountNumber"`
-    	AllowDelivery     string  `json:"allowDelivery"`
-    	BasePriceDelivery float64 `json:"basePriceDelivery"`
-    	Canceled          string  `json:"canceled"`
-    	Comments          string  `json:"comments"`
-    	Currency          string  `json:"currency"`
+    	ID            b24.ID  `json:"id"`
+    	OrderID       b24.ID  `json:"orderId"`
+    	AccountNumber string  `json:"accountNumber"`
+    	StatusID      string  `json:"statusId"`
+    	PriceDelivery float64 `json:"priceDelivery"`
+    	Currency      string  `json:"currency"`
     }
     if err := json.Unmarshal(raw, &item); err != nil {
     	return fmt.Errorf("разбор ответа: %w", err)
     }
-    fmt.Println(item.AccountNumber, item.AllowDelivery)
+    fmt.Println(item.ID, item.AccountNumber, item.PriceDelivery)
     ```
 
 {% endlist %}
@@ -437,51 +445,52 @@ HTTP-статус: **200**
 
 ```json
 {
-   "result":{
-      "shipment":{
-         "accountNumber":"2068\/19",
-         "allowDelivery":"Y",
-         "basePriceDelivery":999.99,
-         "canceled":"N",
-         "comments":"My comment for manager",
-         "currency":"RUB",
-         "customPriceDelivery":"N",
-         "dateAllowDelivery":"2024-04-11T14:17:52+03:00",
-         "dateDeducted":"2024-04-11T14:17:52+03:00",
-         "dateInsert":"2024-04-11T14:17:52+03:00",
-         "dateResponsibleId":"2024-04-11T14:17:52+03:00",
-         "deducted":"Y",
-         "deliveryDocDate":"2024-02-13T14:05:48+03:00",
-         "deliveryDocNum":"DocumentNumber123456",
-         "deliveryId":2,
-         "deliveryName":"Доставка курьером",
-         "deliveryXmlId":"",
-         "empAllowDeliveryId":1,
-         "empDeductedId":1,
-         "empResponsibleId":1,
-         "id":2452,
-         "marked":"N",
-         "orderId":2068,
-         "priceDelivery":999.99,
-         "responsibleId":25,
-         "shipmentItems":[
-            
-         ],
-         "statusId":"DN",
-         "statusXmlId":"FFdddd",
-         "system":"N",
-         "trackingNumber":"trackingNumber",
-         "xmlId":"myXmlId"
-      }
-   },
-   "time":{
-      "start":1712837872.459187,
-      "finish":1712837873.462857,
-      "duration":1.0036699771881104,
-      "processing":0.8182649612426758,
-      "date_start":"2024-04-11T15:17:52+03:00",
-      "date_finish":"2024-04-11T15:17:53+03:00"
-   }
+    "result": {
+        "shipment": {
+            "accountNumber": "1163/5",
+            "allowDelivery": "Y",
+            "basePriceDelivery": 999.99,
+            "canceled": "N",
+            "comments": "Deliver after 18:00",
+            "companyId": 1,
+            "currency": "RUB",
+            "customPriceDelivery": "N",
+            "dateAllowDelivery": "2026-12-10T22:27:11+03:00",
+            "dateDeducted": "2026-12-10T22:27:11+03:00",
+            "dateInsert": "2026-12-10T22:27:11+03:00",
+            "dateResponsibleId": "2026-12-10T22:27:11+03:00",
+            "deducted": "Y",
+            "deliveryDocDate": "2026-12-10T14:05:48+03:00",
+            "deliveryDocNum": "DOC-000125",
+            "deliveryId": 1,
+            "deliveryName": "Доставка курьером",
+            "deliveryXmlId": "",
+            "empAllowDeliveryId": 1,
+            "empDeductedId": 1,
+            "empResponsibleId": 1,
+            "id": 1333,
+            "marked": "N",
+            "orderId": 1163,
+            "priceDelivery": 999.99,
+            "responsibleId": 25,
+            "shipmentItems": [],
+            "statusId": "DN",
+            "statusXmlId": "",
+            "system": "N",
+            "trackingNumber": "TRK-4815162342",
+            "xmlId": "shipment-ext-1001"
+        }
+    },
+    "time": {
+        "start": 1796930831,
+        "finish": 1796930831.658797,
+        "duration": 0.658797025680542,
+        "processing": 0,
+        "date_start": "2026-12-10T22:27:11+03:00",
+        "date_finish": "2026-12-10T22:27:11+03:00",
+        "operating_reset_at": 1796931360,
+        "operating": 1.4294729232788086
+    }
 }
 ```
 
@@ -493,9 +502,18 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../data-types.md) | Корневой элемент ответа ||
 || **shipment**
-[`sale_order_shipment`](../data-types.md) | Объект с информацией о добавленной отгрузке ||
+[`sale_order_shipment`](../data-types.md#sale_order_shipment) | Объект с данными созданной отгрузки. Особенности ответа:
+- в объекте только поля, которые получили значение при создании. Поля без значения, например `dateCanceled`, `discountPrice` или `companyId` у заказа без компании, в ответ не попадают. Полный набор полей возвращает метод [sale.shipment.get](./sale-shipment-get.md)
+- `dateAllowDelivery`, `empAllowDeliveryId` — есть в ответе, если `allowDelivery` = `Y`
+- `dateDeducted`, `empDeductedId` — есть в ответе, если `deducted` = `Y`
+- `deliveryDocDate` — есть в ответе, если передана
+- `deliveryXmlId`, `statusXmlId` — приходят всегда, если значения нет — пустая строка
+- `canceled`, `marked` — у новой отгрузки `N`
+- `shipmentItems` — у новой отгрузки всегда пустой массив
+
+Описание всех полей — в типе [sale_order_shipment](../data-types.md#sale_order_shipment) ||
 || **time**
-[`time`](../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
@@ -504,8 +522,8 @@ HTTP-статус: **400**
 
 ```json
 {
-   "error":0,
-   "error_description":"Не удается загрузить заказ"
+    "error": "0",
+    "error_description": "Required fields: allowDelivery, deducted"
 }
 ```
 
@@ -514,18 +532,17 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `200040300020` | Недостаточно прав для добавления отгрузки ||
-|| `100` | Не указан или пустой параметр `fields` ||
-|| `0` | Заказ не найден ||
-|| `SALE_SHIPMENT_WRONG_DELIVERY_SERVICE` | Не найдена служба доставки ||
-|| `BX_INVALID_VALUE` | Значение одного из полей не прошло валидацию перед сохранением ||
-|| `0` | Не переданы обязательные поля ||
-|| `0` | `priceDelivery must be a finite number when customPriceDelivery is Y.` — при `customPriceDelivery` = `Y` поле `priceDelivery` не передано или не число ||
-|| `0` | Другие ошибки (например, фатальные ошибки) ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `100` | Could not find value for parameter {fields} | Не передан параметр `fields` ||
+|| `400` | `0` | Required fields: allowDelivery, deducted | Не переданы обязательные поля. В тексте перечислены недостающие поля из `orderId`, `allowDelivery`, `deducted`, `deliveryId` ||
+|| `400` | `0` | priceDelivery must be a finite number when customPriceDelivery is Y. | При `customPriceDelivery` = `Y` поле `priceDelivery` не передано или не является числом ||
+|| `400` | `0` | Не удается загрузить заказ | Заказ с указанным `orderId` не найден ||
+|| `400` | `SALE_SHIPMENT_WRONG_DELIVERY_SERVICE` | Указана неверная служба доставки | Служба доставки с указанным `deliveryId` не найдена ||
+|| `400` | `OB_DELIVERY_NOT_FOUND` | Служба доставки не найдена | В `deliveryId` передан `0` ||
+|| `400` | `200040300020` | Access Denied | Нет права изменять данные Интернет-магазина ||
 |#
 
-{% include notitle [системные ошибки](../../../_includes/system-errors.md) %}
+{% include [системные ошибки](../../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 

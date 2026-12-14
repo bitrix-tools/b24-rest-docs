@@ -1,4 +1,4 @@
-# Получить список полей комментария к рабочему дню timeman.record.comment.field.list
+# Получить список полей комментария к рабочему дню v 3.0 timeman.record.comment.field.list
 
 {% note tip "" %}
 

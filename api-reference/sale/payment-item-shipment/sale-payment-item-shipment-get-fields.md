@@ -1,4 +1,4 @@
-# Получить поля привязки sale.paymentItemShipment.getFields
+# Получить поля привязки оплаты к отгрузке sale.paymentitemshipment.getfields
 
 {% note tip "" %}
 
@@ -11,9 +11,9 @@
 
 > Scope: [`sale`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: администратор
+> Кто может выполнять метод: пользователь с доступом к Интернет-магазину
 
-Метод `sale.paymentItemShipment.getFields` получает доступные поля элементов табличной части привязки оплаты к отгрузке.
+Метод `sale.paymentitemshipment.getfields` возвращает описание полей привязки оплаты к отгрузке: тип, обязательность и доступность для изменения.
 
 ## Параметры метода
 
@@ -146,7 +146,6 @@
 
 - PHP
 
-
     ```php
     try {
         $response = $b24Service
@@ -155,15 +154,15 @@
                 'sale.paymentitemshipment.getfields',
                 []
             );
-    
+
         $result = $response
             ->getResponseData()
             ->getResult();
-    
+
         echo 'Success: ' . print_r($result, true);
         // Нужная вам логика обработки данных
         processData($result);
-    
+
     } catch (Throwable $e) {
         error_log($e->getMessage());
         echo 'Error getting payment item shipment fields: ' . $e->getMessage();
@@ -174,7 +173,7 @@
 
     ```js
     BX24.callMethod(
-        "sale.paymentitemshipment.getfields",
+        'sale.paymentitemshipment.getfields',
         {},
         function(result) {
             if (result.error()) {
@@ -262,12 +261,14 @@ HTTP-статус: **200**
         }
     },
     "time":{
-        "start":1713171556.275477,
-        "finish":1713171556.555498,
-        "duration":0.28002095222473145,
-        "processing":0.008104085922241211,
-        "date_start":"2024-04-15T11:59:16+03:00",
-        "date_finish":"2024-04-15T11:59:16+03:00"
+        "start":1796891358.204117,
+        "finish":1796891358.431565,
+        "duration":0.2274479866027832,
+        "processing":0,
+        "date_start":"2026-12-10T11:29:18+03:00",
+        "date_finish":"2026-12-10T11:29:18+03:00",
+        "operating_reset_at":1796891958,
+        "operating":0
     }
 }
 ```
@@ -278,11 +279,37 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`object`](../../data-types.md) | Корневой элемент ответа ||
-|| **paymentItemShipment**
-[`object`](../../data-types.md) | Объект в формате `{"field_1": "value_1", ... "field_N": "value_N"}`. Где `field` — идентификатор поля объекта [sale_payment_item_shipment](../data-types.md), а `value` — объект типа [rest_field_description](../data-types.md#rest_field_description) ||
+[`object`](../../data-types.md) | Корневой элемент ответа. Содержит ключ `paymentItemShipment` — описание полей привязки [(подробное описание)](#result) ||
 || **time**
-[`time`](../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
+|#
+
+#### Объект result {#result}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **paymentItemShipment**
+[`object`](../../data-types.md) | Объект в формате `{"field_1": "value_1", ... "field_N": "value_N"}`, где `field` — имя поля привязки [sale_payment_item_shipment](../data-types.md#sale_payment_item_shipment), а `value` — описание поля в формате [rest_field_description](../data-types.md#rest_field_description).
+
+Оплату и отгрузку в существующей привязке изменить методом [sale.paymentitemshipment.update](./sale-payment-item-shipment-update.md) нельзя: переданные `paymentId` и `shipmentId` игнорируются ||
+|#
+
+#### Описание поля {#field-description}
+
+Каждое значение в `paymentItemShipment` — объект [rest_field_description](../data-types.md#rest_field_description) с ключами:
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **type**
+[`string`](../../data-types.md) | Тип поля: `integer`, `string` или `datetime` ||
+|| **isRequired**
+[`boolean`](../../data-types.md) | `true`, если поле обязательно при создании привязки ||
+|| **isReadOnly**
+[`boolean`](../../data-types.md) | `true`, если значение поля задает система и передать его нельзя ||
+|| **isImmutable**
+[`boolean`](../../data-types.md) | `true`, если значение можно передать только при создании привязки. Метод [sale.paymentitemshipment.update](./sale-payment-item-shipment-update.md) молча игнорирует такие поля ||
 |#
 
 ## Обработка ошибок
@@ -291,8 +318,8 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error":0,
-    "error_description":"error"
+    "error":"200040300010",
+    "error_description":"Access Denied"
 }
 ```
 
@@ -301,9 +328,8 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `200040300010` | Недостаточно прав для чтения доступных полей привязок оплат к отгрузкам ||
-|| `0` | Другие ошибки (например, фатальные ошибки) ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `200040300010` | Access Denied | Нет доступа на чтение к Интернет-магазину ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

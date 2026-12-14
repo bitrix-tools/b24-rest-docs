@@ -11,9 +11,9 @@
 
 > Scope: [`sale`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: администратор
+> Кто может выполнять метод: пользователь с правом изменять данные Интернет-магазина
 
-Метод `sale.shipment.update` обновляет отгрузку.
+Метод `sale.shipment.update` изменяет поля отгрузки.
 
 ## Параметры метода
 
@@ -23,14 +23,12 @@
 || **Название**
 `тип` | **Описание** ||
 || **id***
-[`sale_order_shipment.id`](../data-types.md) | Идентификатор отгрузки ||
+[`sale_order_shipment.id`](../data-types.md#sale_order_shipment) | Идентификатор отгрузки. Получить идентификаторы отгрузок можно методом [sale.shipment.list](./sale-shipment-list.md) ||
 || **fields***
-[`object`](../../data-types.md) | Значения полей для обновления отгрузки ||
+[`object`](../../data-types.md) | Значения полей отгрузки [(подробное описание)](#fields) ||
 |#
 
-### Параметр fields
-
-Общие параметры, актуальные для свойств отгрузки любого типа:
+### Параметр fields {#fields}
 
 {% include [Сноска об обязательных параметрах](../../../_includes/required.md) %}
 
@@ -38,60 +36,88 @@
 || **Название**
 `тип` | **Описание** ||
 || **allowDelivery***
-[`string`](../../data-types.md) | Признак разрешения доставки.
-Возможные значения:
-- `Y` – да (доставка разрешена)
-- `N` – нет (доставка не разрешена) ||
+[`string`](../../data-types.md) | Признак разрешения доставки. Возможные значения:
+- `Y` — доставка разрешена
+- `N` — доставка не разрешена
+
+Любое другое значение сохраняется как `N` ||
 || **deducted***
-[`string`](../../data-types.md) | Признак того, является ли отгрузка отгруженной.
-Возможные значения:
-- `Y` – да (отгружена)
-- `N` – нет (не отгружена) ||
+[`string`](../../data-types.md) | Признак отгруженности. Возможные значения:
+- `Y` — отгружена
+- `N` — не отгружена
+
+При смене значения Битрикс24 обновляет `dateDeducted` и `empDeductedId` ||
 || **deliveryId***
-[`sale_delivery_service`](../data-types.md) | Идентификатор службы доставки ||
+[`sale_delivery_service.id`](../data-types.md#sale_delivery_service) | Идентификатор службы доставки. Получить идентификаторы служб доставки можно методом [sale.delivery.getlist](../delivery/delivery/sale-delivery-get-list.md) ||
 || **statusId**
-[`sale_status`](../data-types.md) | Идентификатор статуса доставки.
+[`sale_status.id`](../data-types.md#sale_status) | Идентификатор статуса доставки. Получить статусы доставки можно методом [sale.status.list](../status/sale-status-list.md) с фильтром `{"type": "D"}`. Существование статуса метод не проверяет.
 
-Если не передан, то используется статус DN (см. таблицу статусов по умолчанию из документации по [`sale.status.*`](../status/index.md)) ||
+Если не передан, текущий статус сохраняется ||
 || **deliveryDocDate**
-[`datetime`](../../data-types.md) | Дата документа отгрузки ||
+[`datetime`](../../data-types.md) | Дата документа отгрузки в формате ISO 8601, например `2024-02-13T15:05:49+03:00`. Значение, которое не удается распознать как дату, молча пропускается.
+
+Если не передана, текущее значение сохраняется ||
 || **deliveryDocNum**
-[`string`](../../data-types.md) | Номер документа отгрузки ||
+[`string`](../../data-types.md) | Номер документа отгрузки.
+
+Если не передан, значение очищается ||
 || **trackingNumber**
-[`string`](../../data-types.md) | Идентификатор отправления ||
+[`string`](../../data-types.md) | Идентификатор отправления.
+
+Если не передан, значение очищается ||
+|| **customPriceDelivery**
+[`string`](../../data-types.md) | Признак стоимости доставки, заданной вручную. Возможные значения:
+- `Y` — стоимость задана вручную, приоритет у `priceDelivery`: `basePriceDelivery` используется, только если `priceDelivery` не передана
+- `N` — приоритет у `basePriceDelivery`: `priceDelivery` используется, только если `basePriceDelivery` не передана
+
+В обоих режимах значение поля с приоритетом записывается одновременно в `basePriceDelivery` и в `priceDelivery`.
+
+Логика отличается от [sale.shipment.add](./sale-shipment-add.md): там при `Y` поле `basePriceDelivery` игнорируется, а в `update` служит запасным значением.
+
+Если не передан, значение сбрасывается в `N` ||
 || **basePriceDelivery**
-[`double`](../../data-types.md) | Базовая стоимость доставки (без скидок / наценок).
+[`double`](../../data-types.md) | Базовая стоимость доставки без скидок и наценок.
 
-Если передана, то используется и для выставления значения `priceDelivery`. Переданное значение `priceDelivery` в этом случае игнорируется.
+При `customPriceDelivery` = `N` значение записывается и в `basePriceDelivery`, и в `priceDelivery`. Если переданы оба поля, используется `basePriceDelivery`.
 
-Если не передана ни basePriceDelivery, ни priceDelivery, то обе цены выставляются в 0.
-
-При `customPriceDelivery` = `Y` приоритет обратный: в обе цены записывается `priceDelivery`, а `basePriceDelivery` используется, только если `priceDelivery` не передана ||
+При `customPriceDelivery` = `Y` поле используется, только если `priceDelivery` не передана ||
 || **priceDelivery**
 [`double`](../../data-types.md) | Стоимость доставки.
 
-Если передана и не выставлена `basePriceDelivery`, то используется и для выставления значения `basePriceDelivery`.
+При `customPriceDelivery` = `N` значение записывается в обе цены, только если `basePriceDelivery` не передана.
 
-Если не передана ни `basePriceDelivery`, ни `priceDelivery`, то обе цены выставляются в 0 ||
-|| **customPriceDelivery**
-[`string`](../../data-types.md) | Признак своей стоимости доставки. Возможные значения:
-- `Y` — стоимость доставки задается вручную
-- `N` — стоимость рассчитывается по `basePriceDelivery` или по службе доставки
+При `customPriceDelivery` = `Y` значение записывается в обе цены. В этом режиме нужно передать число в `priceDelivery` или `basePriceDelivery`.
 
-При `Y` нужно передать конечное число в `priceDelivery` или `basePriceDelivery`. Если переданы оба поля, в обе цены записывается `priceDelivery`, а `basePriceDelivery` игнорируется. Если передана только `basePriceDelivery`, ее значение записывается и в `priceDelivery` ||
+Если не передана ни `basePriceDelivery`, ни `priceDelivery`, обе цены становятся равны `0` ||
 || **comments**
-[`string`](../../data-types.md) | Комментарий менеджера ||
-|| **companyId**
-[`integer`](../../data-types.md) | Идентификатор компании из модуля «Интернет-магазин».
+[`string`](../../data-types.md) | Комментарий менеджера.
 
-В настоящий момент не используется ||
+Если не передан, значение очищается ||
+|| **companyId**
+[`integer`](../../data-types.md) | Идентификатор компании из модуля Интернет-магазин. Значение сохраняется без проверки существования компании.
+
+Если не передан или передан `0`, подставляется компания заказа. Если у заказа нет компании — `null` ||
 || **responsibleId**
-[`user`](../../data-types.md) | Идентификатор пользователя ответственного за отгрузку ||
+[`user`](../../data-types.md#standart-objects) | Идентификатор пользователя, ответственного за отгрузку. Получить идентификаторы пользователей можно методом [user.get](../../user/user-get.md). Существование пользователя метод не проверяет.
+
+Если не передан, подставляется ответственный за заказ ||
 || **xmlId**
 [`string`](../../data-types.md) | Внешний идентификатор отгрузки.
 
-Можно использовать для синхронизации отгрузки с внешней системой ||
+Если не передан, текущее значение сохраняется ||
 |#
+
+{% note warning "" %}
+
+Метод не обновляет поля частично. В каждом вызове передавайте `allowDelivery`, `deducted`, `deliveryId` и все поля, значения которых нужно сохранить: `deliveryDocNum`, `trackingNumber`, `comments`, `responsibleId`, `companyId`, `customPriceDelivery`, а также стоимость доставки. Текущие значения можно получить методом [sale.shipment.get](./sale-shipment-get.md).
+
+{% endnote %}
+
+{% note tip "" %}
+
+Заказ отгрузки изменить нельзя: поле `orderId` метод молча пропускает. Поля, которых нет в таблице, тоже молча пропускаются. Товары отгрузки метод не меняет — используйте методы [sale.shipmentitem.*](../shipment-item/index.md).
+
+{% endnote %}
 
 ## Примеры кода
 
@@ -101,7 +127,7 @@
 
 - cURL (Webhook)
 
-    ```http
+    ```bash
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
@@ -111,7 +137,7 @@
 
 - cURL (OAuth)
 
-    ```http
+    ```bash
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
@@ -286,7 +312,6 @@
 
 - PHP
 
-
     ```php
     try {
         $response = $b24Service
@@ -344,10 +369,11 @@
             }
         },
         function(result) {
-            if (result.error())
-                console.error(result.error().ex);
-            else
-                console.log(result.data());
+            if (result.error()) {
+                console.error(result.error());
+            } else {
+                console.info(result.data());
+            }
         }
     );
     ```
@@ -413,17 +439,17 @@
     }
 
     var item struct {
-    	AccountNumber     string  `json:"accountNumber"`
-    	AllowDelivery     string  `json:"allowDelivery"`
-    	BasePriceDelivery float64 `json:"basePriceDelivery"`
-    	Canceled          string  `json:"canceled"`
-    	Comments          string  `json:"comments"`
-    	Currency          string  `json:"currency"`
+    	ID            b24.ID  `json:"id"`
+    	AccountNumber string  `json:"accountNumber"`
+    	StatusID      string  `json:"statusId"`
+    	Deducted      string  `json:"deducted"`
+    	PriceDelivery float64 `json:"priceDelivery"`
+    	Comments      string  `json:"comments"`
     }
     if err := json.Unmarshal(raw, &item); err != nil {
     	return fmt.Errorf("разбор ответа: %w", err)
     }
-    fmt.Println(item.AccountNumber, item.AllowDelivery)
+    fmt.Println(item.ID, item.StatusID, item.PriceDelivery)
     ```
 
 {% endlist %}
@@ -444,12 +470,12 @@ HTTP-статус: **200**
          "companyId":null,
          "currency":"RUB",
          "customPriceDelivery":"N",
-         "dateAllowDelivery":"2024-04-12T10:01:23+03:00",
+         "dateAllowDelivery":"2024-04-12T16:31:18+03:00",
          "dateCanceled":null,
-         "dateDeducted":"2024-04-12T10:01:23+03:00",
-         "dateInsert":"2024-04-11T14:17:52+03:00",
+         "dateDeducted":"2024-04-12T16:31:18+03:00",
+         "dateInsert":"2024-04-11T15:17:52+03:00",
          "dateMarked":null,
-         "dateResponsibleId":"2024-04-12T10:01:23+03:00",
+         "dateResponsibleId":"2024-04-12T16:31:18+03:00",
          "deducted":"N",
          "deliveryDocDate":"2024-02-13T15:05:49+03:00",
          "deliveryDocNum":"MyDocumentNumber",
@@ -505,9 +531,13 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../data-types.md) | Корневой элемент ответа ||
 || **shipment**
-[`sale_order_shipment`](../data-types.md) | Объект с информацией об обновленной отгрузке ||
+[`sale_order_shipment`](../data-types.md#sale_order_shipment) | Объект с данными отгрузки после изменения. Особенности ответа:
+- в объекте все поля отгрузки, включая поля без значения
+- `shipmentItems` — массив [товаров отгрузки](../data-types.md#sale_order_shipment_item). Если товаров нет, возвращается пустой массив
+
+Описание всех полей — в типе [sale_order_shipment](../data-types.md#sale_order_shipment) ||
 || **time**
-[`time`](../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
@@ -516,8 +546,8 @@ HTTP-статус: **400**
 
 ```json
 {
-   "error":0,
-   "error_description":"Required fields: name"
+    "error": "0",
+    "error_description": "Required fields: allowDelivery, deducted, deliveryId"
 }
 ```
 
@@ -526,19 +556,19 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `201140400001` | Отгрузка не найдена ||
-|| `200040300020` | Недостаточно прав для обновления отгрузки ||
-|| `BX_INVALID_VALUE` | Значение одного из полей не прошло валидацию перед сохранением ||
-|| `100` | Не указан параметр `id` ||
-|| `100` | Не указан или пустой параметр `fields` ||
-|| `0` | Не переданы обязательные поля структуры `fields` ||
-|| `0` | `priceDelivery must be a finite number when customPriceDelivery is Y.` — при `customPriceDelivery` = `Y` в `priceDelivery` передано не число ||
-|| `0` | `priceDelivery or basePriceDelivery must be a finite number when customPriceDelivery is Y.` — при `customPriceDelivery` = `Y` не передана ни `priceDelivery`, ни `basePriceDelivery` ||
-|| `0` | Другие ошибки (например, фатальные ошибки) ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `100` | Could not find value for parameter {id} | Не передан параметр `id` ||
+|| `400` | `100` | Could not find value for parameter {fields} | Не передан параметр `fields` ||
+|| `400` | `201140400001` | shipment is not exists | Отгрузка с указанным `id` не найдена или отгрузка системная ||
+|| `400` | `0` | Required fields: allowDelivery, deducted, deliveryId | Не переданы обязательные поля. В тексте перечислены недостающие поля ||
+|| `400` | `0` | priceDelivery must be a finite number when customPriceDelivery is Y. | При `customPriceDelivery` = `Y` в `priceDelivery` передано не число ||
+|| `400` | `0` | priceDelivery or basePriceDelivery must be a finite number when customPriceDelivery is Y. | При `customPriceDelivery` = `Y` не передана ни `priceDelivery`, ни `basePriceDelivery` ||
+|| `400` | `SALE_SHIPMENT_WRONG_DELIVERY_SERVICE` | Указана неверная служба доставки | Служба доставки с указанным `deliveryId` не найдена ||
+|| `400` | `OB_DELIVERY_NOT_FOUND` | Служба доставки не найдена | В `deliveryId` передан `0` ||
+|| `400` | `200040300020` | Access Denied | Нет права изменять данные Интернет-магазина ||
 |#
 
-{% include notitle [системные ошибки](../../../_includes/system-errors.md) %}
+{% include [системные ошибки](../../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 

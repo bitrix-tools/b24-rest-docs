@@ -1,4 +1,4 @@
-# Удалить свойство корзины sale.basketproperties.delete
+# Удалить свойство позиции корзины sale.basketproperties.delete
 
 {% note tip "" %}
 
@@ -11,9 +11,9 @@
 
 > Scope: [`sale`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: администратор
+> Кто может выполнять метод: пользователь с правом изменять данные Интернет-магазина
 
-Метод `sale.basketproperties.delete` удаляет свойство для элемента корзины в заказе.
+Метод `sale.basketproperties.delete` удаляет свойство позиции корзины в заказе.
 
 ## Параметры метода
 
@@ -23,9 +23,7 @@
 || **Название**
 `тип` | **Описание** ||
 || **id***
-[`sale_basket_item_property.id`](../data-types.md) | Идентификатор свойства элемента (позиции) корзины.
-
-Можно получить методом [`sale.basketproperties.list`](sale-basket-properties-list.md) ||
+[`sale_basket_item_property.id`](../data-types.md#sale_basket_item_property) | Идентификатор свойства позиции корзины. Его возвращает метод [sale.basketproperties.add](./sale-basket-properties-add.md), найти свойство можно методом [sale.basketproperties.list](./sale-basket-properties-list.md) ||
 |#
 
 ## Примеры кода
@@ -36,7 +34,7 @@
 
 - cURL (Webhook)
 
-    ```http
+    ```bash
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
@@ -46,7 +44,7 @@
 
 - cURL (OAuth)
 
-    ```http
+    ```bash
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
@@ -146,8 +144,8 @@
     except Exception as error:
         print(f"Непредвиденная ошибка: {error}")
     ```
-- PHP
 
+- PHP
 
     ```php
     try {
@@ -165,8 +163,6 @@
             ->getResult();
     
         echo 'Success: ' . print_r($result, true);
-        // Нужная вам логика обработки данных
-        processData($result);
     
     } catch (Throwable $e) {
         error_log($e->getMessage());
@@ -241,13 +237,14 @@ HTTP-статус: **200**
 {
     "result": true,
     "time": {
-        "start": 1715855099.692296,
-        "finish": 1715855106.851055,
-        "duration": 7.158758878707886,
-        "processing": 6.254581928253174,
-        "date_start": "2024-05-16T12:24:59+02:00",
-        "date_finish": "2024-05-16T12:25:06+02:00",
-        "operating": 0
+        "start": 1796891710,
+        "finish": 1796891710.8388,
+        "duration": 0.8387999534606934,
+        "processing": 0,
+        "date_start": "2026-12-10T11:35:10+03:00",
+        "date_finish": "2026-12-10T11:35:10+03:00",
+        "operating_reset_at": 1796892300,
+        "operating": 0.13854002952575684
     }
 }
 ```
@@ -258,9 +255,9 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`boolean`](../../data-types.md) | Результат операции удаления ||
+[`boolean`](../../data-types.md) | `true` — свойство удалено. Удаление сохраняет заказ целиком: если заказ не сохранится, метод вернет ошибку и свойство останется у позиции. При ошибке метод возвращает `error` и `error_description` вместо `result` ||
 || **time**
-[`time`](../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
@@ -279,11 +276,11 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `200240400003` | `basket property is not exists` — свойства с таким `id` нет ||
-|| `100` | `Bitrix\Sale\BasketPropertyItem constructor must be is public` — не передан параметр `id` ||
-|| `200040300020` | `Access Denied` — недостаточно прав для удаления ||
-|| `0` | Другие ошибки (например, фатальные ошибки) ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `200240400003` | basket property is not exists | Свойства с таким `id` нет, оно уже удалено или в `id` передано не число ||
+|| `400` | `100` | Could not find value for parameter {id} | Не передан параметр `id` ||
+|| `400` | `200040300020` | Access Denied | Нет права изменять данные Интернет-магазина ||
+|| `400` | Код ошибки заказа, например `SALE_EVENT_ON_BEFORE_ORDER_SAVED_ERROR` | Текст ошибки сохранения заказа | Битрикс24 не смог сохранить заказ, в который входит позиция: например, сохранение отменил обработчик события. Описано по исходному коду метода ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

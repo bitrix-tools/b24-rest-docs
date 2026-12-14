@@ -11,9 +11,9 @@
 
 > Scope: [`sale`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: администратор
+> Кто может выполнять метод: любой пользователь
 
-Метод `sale.shipment.getFields` получает доступные поля отгрузки.
+Метод `sale.shipment.getFields` получает описание полей отгрузки: тип, обязательность и возможность изменения.
 
 ## Параметры метода
 
@@ -27,7 +27,7 @@
 
 - cURL (Webhook)
 
-    ```http
+    ```bash
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
@@ -37,7 +37,7 @@
 
 - cURL (OAuth)
 
-    ```http
+    ```bash
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
@@ -146,7 +146,6 @@
 
 - PHP
 
-
     ```php
     try {
         $response = $b24Service
@@ -202,7 +201,7 @@
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "sale.shipment.getFields", nil, b24.WithIdempotent())
     if err != nil {
-        return fmt.Errorf("sale.shipment.getFields: %w", err)
+    	return fmt.Errorf("sale.shipment.getFields: %w", err)
     }
 
     // Метод заворачивает ответ в объект с ключом "shipment".
@@ -506,41 +505,51 @@ HTTP-статус: **200**
    }
 }
 ```
+
 ### Возвращаемые данные
 
 #|
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`object`](../../data-types.md) | Корневой элемент ответа ||
-|| **shipment**
-[`object`](../../data-types.md) | Объект в формате `{"field_1": "value_1", ... "field_N": "value_N"}`, где `field` — идентификатор поля объекта [`sale_order_shipment`](../data-types.md#sale_order_shipment) , а `value` — объект типа [`rest_field_description`](../data-types.md#rest_field_description) ||
+[`object`](../../data-types.md) | Корневой элемент ответа [(подробное описание)](#result) ||
 || **time**
-[`time`](../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
+|#
+
+#### Объект result {#result}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **shipment**
+[`object`](../../data-types.md) | Объект в формате `{"field_1": "value_1", ... "field_N": "value_N"}`, где `field` — имя поля отгрузки [sale_order_shipment](../data-types.md#sale_order_shipment), а `value` — описание поля в формате [rest_field_description](../data-types.md#rest_field_description).
+
+Поле `shipmentItems` метод не возвращает: состав отгрузки меняется методами [sale.shipmentitem.*](../shipment-item/index.md) ||
+|#
+
+#### Описание поля {#field-description}
+
+Каждое значение в `shipment` — объект [rest_field_description](../data-types.md#rest_field_description) с ключами:
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **type**
+[`string`](../../data-types.md) | Тип данных поля. У полей отгрузки приходит `integer`, `double`, `string`, `char` или `datetime` ||
+|| **isRequired**
+[`boolean`](../../data-types.md) | `true`, если поле нужно передать в [sale.shipment.add](./sale-shipment-add.md). Поля с `isRequired: true` и `isImmutable: false` обязательны и в [sale.shipment.update](./sale-shipment-update.md) ||
+|| **isReadOnly**
+[`boolean`](../../data-types.md) | `true`, если значение формируется автоматически и не передается в `add` и `update` ||
+|| **isImmutable**
+[`boolean`](../../data-types.md) | `true`, если значение задается при создании и не меняется при обновлении ||
 |#
 
 ## Обработка ошибок
 
-HTTP-статус: **400**
-
-```json
-{
-   "error":0,
-   "error_description":"error"
-}
-```
-
 {% include notitle [обработка ошибок](../../../_includes/error-info.md) %}
 
-### Возможные коды ошибок
-
-#|
-|| **Код** | **Описание** ||
-|| `200040300010` | Недостаточно прав для чтения доступных полей отгрузки ||
-|| `0` | Другие ошибки (например, фатальные ошибки) ||
-|#
-
-{% include notitle [системные ошибки](../../../_includes/system-errors.md) %}
+{% include [системные ошибки](../../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 

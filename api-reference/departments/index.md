@@ -22,7 +22,7 @@
 
 {% note info "" %}
 
-Методы `humanresources.*` вызываются по адресу с `/rest/api/`. PHP SDK, BX24.js и PHP CRest такой адрес пока не поддерживают — используйте прямые HTTP-запросы. Какие SDK работают с REST 3.0, описано в [обзоре REST 3.0](../rest-v3.md#sdk).
+Методы `humanresources.*` вызываются по адресу с `/rest/api/`. BX24.js и PHP CRest такой адрес пока не поддерживают — используйте прямые HTTP-запросы. Какие SDK работают с REST 3.0, описано в [обзоре REST 3.0](../rest-v3.md#sdk).
 
 {% endnote %}
 

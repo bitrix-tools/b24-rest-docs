@@ -11,9 +11,9 @@
 
 > Scope: [`sale`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: администратор
+> Кто может выполнять метод: пользователь с доступом к Интернет-магазину
 
-Метод `sale.shipmentpropertyvalue.getFields` возвращает доступные поля значений свойств отгрузки.
+Метод `sale.shipmentpropertyvalue.getFields` возвращает описание полей значения свойства отгрузки: тип и признаки обязательности, только чтения и неизменяемости.
 
 ## Параметры метода
 
@@ -146,7 +146,6 @@
 
 - PHP
 
-
     ```php
     try {
         $response = $b24Service
@@ -155,15 +154,13 @@
                 'sale.shipmentpropertyvalue.getFields',
                 []
             );
-    
+
         $result = $response
             ->getResponseData()
             ->getResult();
-    
+
         echo 'Success: ' . print_r($result, true);
-        // Нужная вам логика обработки данных
-        processData($result);
-    
+
     } catch (Throwable $e) {
         error_log($e->getMessage());
         echo 'Error getting shipment property fields: ' . $e->getMessage();
@@ -206,7 +203,7 @@
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "sale.shipmentpropertyvalue.getFields", nil, b24.WithIdempotent())
     if err != nil {
-        return fmt.Errorf("sale.shipmentpropertyvalue.getFields: %w", err)
+    	return fmt.Errorf("sale.shipmentpropertyvalue.getFields: %w", err)
     }
 
     // Метод заворачивает ответ в объект с ключом "propertyValue".
@@ -273,12 +270,14 @@ HTTP-статус: **200**
         }
     },
     "time":{
-        "start":1718024003.807242,
-        "finish":1718024003.98344,
-        "duration":0.17619800567626953,
-        "processing":0.005009889602661133,
-        "date_start":"2024-06-10T15:53:23+03:00",
-        "date_finish":"2024-06-10T15:53:23+03:00"
+        "start":1796891334,
+        "finish":1796891334.274947,
+        "duration":0.274946928024292,
+        "processing":0,
+        "date_start":"2026-12-10T11:28:54+03:00",
+        "date_finish":"2026-12-10T11:28:54+03:00",
+        "operating_reset_at":1796891880,
+        "operating":0
     }
 }
 ```
@@ -289,11 +288,37 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`object`](../../data-types.md) | Корневой элемент ответа ||
-|| **propertyValue**
-[`object`](../../data-types.md) | Объект в формате `{"field_1": "value_1", ... "field_N": "value_N"}`, где `field` — идентификатор поля объекта [sale_shipment_property_value](../data-types.md#sale_shipment_property_value), а `value` — объект типа [rest_field_description](../data-types.md) ||
+[`object`](../../data-types.md) | Корневой элемент ответа. Содержит ключ `propertyValue` — описание полей значения свойства отгрузки [(подробное описание)](#result) ||
 || **time**
-[`time`](../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
+|#
+
+#### Объект result {#result}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **propertyValue**
+[`object`](../../data-types.md) | Объект в формате `{"field_1": "value_1", ... "field_N": "value_N"}`, где `field` — имя поля значения свойства отгрузки [sale_shipment_property_value](../data-types.md#sale_shipment_property_value), а `value` — описание поля в формате [rest_field_description](../data-types.md#rest_field_description) [(подробное описание)](#field-description).
+
+У `value` метод всегда указывает тип `string`, но для множественного свойства приходит массив строк, а для свойства типа `ADDRESS` — объект адреса ||
+|#
+
+#### Описание поля {#field-description}
+
+Каждое значение в `propertyValue` — объект [rest_field_description](../data-types.md#rest_field_description) с ключами:
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **type**
+[`string`](../../data-types.md) | Тип поля: `integer` или `string` ||
+|| **isRequired**
+[`boolean`](../../data-types.md) | `true`, если поле обязательно. Для `shipmentPropsId` и `value` это значит, что их нужно передать в каждом элементе `propertyValues` метода [sale.shipmentpropertyvalue.modify](./sale-shipment-property-value-modify.md) ||
+|| **isReadOnly**
+[`boolean`](../../data-types.md) | `true`, если значение поля задает система и передать его нельзя ||
+|| **isImmutable**
+[`boolean`](../../data-types.md) | `true`, если значение поля не меняется после создания значения свойства ||
 |#
 
 ## Обработка ошибок
@@ -302,8 +327,8 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error":0,
-    "error_description":"error"
+    "error":"200040300010",
+    "error_description":"Access Denied"
 }
 ```
 
@@ -312,15 +337,15 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `200040300020` | Недостаточно прав для чтения доступных полей значений свойств ||
-|| `0` | Другие ошибки (например, фатальные ошибки) ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `200040300010` | Access Denied | Нет права на чтение в модуле Интернет-магазин ||
 |#
 
-{% include notitle [системные ошибки](../../../_includes/system-errors.md) %}
+{% include [системные ошибки](../../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 
+- [{#T}](./index.md)
 - [{#T}](./sale-shipment-property-value-modify.md)
 - [{#T}](./sale-shipment-property-value-get.md)
 - [{#T}](./sale-shipment-property-value-list.md)

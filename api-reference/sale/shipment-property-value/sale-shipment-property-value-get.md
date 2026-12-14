@@ -1,4 +1,4 @@
-# Получить значения свойства отгрузки по id sale.shipmentpropertyvalue.get
+# Получить значение свойства отгрузки по id sale.shipmentpropertyvalue.get
 
 {% note tip "" %}
 
@@ -11,9 +11,9 @@
 
 > Scope: [`sale`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: администратор
+> Кто может выполнять метод: пользователь с доступом к Интернет-магазину
 
-Метод `sale.shipmentpropertyvalue.get` возвращает значения свойства отгрузки.
+Метод `sale.shipmentpropertyvalue.get` возвращает значение свойства отгрузки по его идентификатору.
 
 ## Параметры метода
 
@@ -23,7 +23,11 @@
 || **Название**
 `тип` | **Описание** ||
 || **id***
-[`sale_shipment_property_value.id`](../data-types.md#sale_shipment_property_value) | Идентификатор значения свойства отгрузки ||
+[`sale_shipment_property_value.id`](../data-types.md#sale_shipment_property_value) | Идентификатор значения свойства отгрузки, целое число.
+
+Получить идентификаторы можно методом [sale.shipmentpropertyvalue.list](./sale-shipment-property-value-list.md) с фильтром по `shipmentId` или из ответа метода [sale.shipmentpropertyvalue.modify](./sale-shipment-property-value-modify.md).
+
+Идентификатор значения свойства заказа метод не принимает и возвращает ошибку `201040400001` ||
 |#
 
 ## Примеры кода
@@ -69,7 +73,7 @@
         id: number
         name: string
         shipmentPropsId: number
-        value: string | null
+        value: string | string[] | Record<string, unknown> | null
       }
     }
 
@@ -158,7 +162,6 @@
 
 - PHP
 
-
     ```php
     try {
         $response = $b24Service
@@ -169,15 +172,13 @@
                     'id' => 38164,
                 ]
             );
-    
+
         $result = $response
             ->getResponseData()
             ->getResult();
-    
+
         echo 'Success: ' . print_r($result, true);
-        // Нужная вам логика обработки данных
-        processData($result);
-    
+
     } catch (Throwable $e) {
         error_log($e->getMessage());
         echo 'Error getting shipment property value: ' . $e->getMessage();
@@ -239,7 +240,7 @@
     	ID              b24.ID `json:"id"`
     	Name            string `json:"name"`
     	ShipmentPropsID b24.ID `json:"shipmentPropsId"`
-    	Value           string `json:"value"`
+    	Value           json.RawMessage `json:"value"` // строка, массив или объект — зависит от типа свойства
     }
     if err := json.Unmarshal(raw, &item); err != nil {
     	return fmt.Errorf("разбор ответа: %w", err)
@@ -257,20 +258,22 @@ HTTP-статус: **200**
 {
     "result":{
         "propertyValue":{
-            "code":null,
+            "code":"COURIER_COMMENT",
             "id":38164,
-            "name":"Comments",
+            "name":"Комментарий для курьера",
             "shipmentPropsId":105,
-            "value":"Comments value"
+            "value":"Позвонить за час до доставки"
         }
     },
     "time":{
-        "start":1718023082.525679,
-        "finish":1718023082.798483,
-        "duration":0.27280378341674805,
-        "processing":0.055876970291137695,
-        "date_start":"2024-06-10T15:38:02+03:00",
-        "date_finish":"2024-06-10T15:38:02+03:00"
+        "start":1796892557,
+        "finish":1796892557.845233,
+        "duration":0.8452329635620117,
+        "processing":0,
+        "date_start":"2026-12-10T11:49:17+03:00",
+        "date_finish":"2026-12-10T11:49:17+03:00",
+        "operating_reset_at":1796893140,
+        "operating":0
     }
 }
 ```
@@ -283,9 +286,13 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../data-types.md) | Корневой элемент ответа ||
 || **propertyValue**
-[`sale_shipment_property_value.id`](../data-types.md#sale_shipment_property_value) | Информация о значении свойства отгрузки ||
+[`sale_shipment_property_value`](../data-types.md#sale_shipment_property_value) | Объект с данными значения свойства отгрузки. Особенности ответа метода:
+- приходят ключи `code`, `id`, `name`, `shipmentPropsId`, `value`
+- идентификатор отгрузки `shipmentId` и внешний код свойства `shipmentPropsXmlId` метод не возвращает. Чтобы получить их, вызовите [sale.shipmentpropertyvalue.list](./sale-shipment-property-value-list.md) с фильтром `{"id": 38164}`
+
+Описание всех полей — в типе [sale_shipment_property_value](../data-types.md#sale_shipment_property_value) ||
 || **time**
-[`time`](../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
@@ -294,7 +301,7 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error":201040400001,
+    "error":"201040400001",
     "error_description":"Property value has not been found"
 }
 ```
@@ -304,17 +311,20 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `201040400001` | Значение свойства не найдено ||
-|| `200040300010` | Недостаточно прав для чтения значения свойства ||
-|| `100` | Не указан параметр `id` ||
-|| `0` | Другие ошибки (например, фатальные ошибки) ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `100` | Could not find value for parameter {id} | Не передан параметр `id` ||
+|| `400` | `100` | Invalid value {abc} to match with parameter {id}. Should be value of type int. | В `id` передано не целое число ||
+|| `400` | `200040300010` | Access Denied | Нет права на чтение в модуле Интернет-магазин ||
+|| `400` | `201040400001` | Property value has not been found | Значение свойства отгрузки с таким `id` не найдено. Ошибка возвращается и для `id`, равного `0`, и для идентификатора значения свойства заказа ||
+|| `400` | `20104040002` | Shipment has not been found | Отгрузка, к которой относится значение, не найдена. Код состоит из 11 цифр — именно такой его возвращает метод ||
+|| `400` | `201040400003` | Property value has not been found | Значение есть в базе, но его нет среди свойств загруженной отгрузки ||
 |#
 
-{% include notitle [системные ошибки](../../../_includes/system-errors.md) %}
+{% include [системные ошибки](../../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 
+- [{#T}](./index.md)
 - [{#T}](./sale-shipment-property-value-modify.md)
 - [{#T}](./sale-shipment-property-value-list.md)
 - [{#T}](./sale-shipment-propertyvalue-delete.md)

@@ -11,9 +11,9 @@
 
 > Scope: [`sale`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: администратор
+> Кто может выполнять метод: пользователь с правом изменять данные Интернет-магазина
 
-Метод `sale.shipment.delete` удаляет отгрузку.
+Метод `sale.shipment.delete` удаляет отгрузку вместе с ее табличной частью.
 
 ## Параметры метода
 
@@ -23,8 +23,16 @@
 || **Название**
 `тип` | **Описание** ||
 || **id***
-[`sale_order_shipment.id`](../data-types.md) | Идентификатор отгрузки ||
+[`sale_order_shipment.id`](../data-types.md#sale_order_shipment) | Идентификатор отгрузки. Получить идентификаторы отгрузок можно методом [sale.shipment.list](./sale-shipment-list.md) ||
 |#
+
+{% note tip "" %}
+
+Отгрузку с признаком `deducted` = `Y` удалить нельзя. Сначала снимите признак методом [sale.shipment.update](./sale-shipment-update.md), передав `deducted` = `N`.
+
+Товары удаленной отгрузки остаются в заказе нераспределенными, в системной отгрузке. Их можно добавить в другую отгрузку методом [sale.shipmentitem.add](../shipment-item/sale-shipment-item-add.md). Привязки оплат к удаленной отгрузке не удаляются — проверьте и удалите их методами [sale.paymentitemshipment.*](../payment-item-shipment/index.md).
+
+{% endnote %}
 
 ## Примеры кода
 
@@ -34,7 +42,7 @@
 
 - cURL (Webhook)
 
-    ```http
+    ```bash
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
@@ -44,7 +52,7 @@
 
 - cURL (OAuth)
 
-    ```http
+    ```bash
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
@@ -147,7 +155,6 @@
 
 - PHP
 
-
     ```php
     try {
         $response = $b24Service
@@ -164,8 +171,6 @@
             ->getResult();
     
         echo 'Success: ' . print_r($result, true);
-        // Нужная вам логика обработки данных
-        processData($result);
     
     } catch (Throwable $e) {
         error_log($e->getMessage());
@@ -251,9 +256,9 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`boolean`](../../data-types.md) | Результат удаления отгрузки ||
+[`boolean`](../../data-types.md) | Результат удаления: `true` — отгрузка удалена ||
 || **time**
-[`time`](../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
@@ -262,8 +267,8 @@ HTTP-статус: **400**
 
 ```json
 {
-   "error":"SALE_SHIPMENT_EXIST_SHIPPED",
-   "error_description":"Отгрузка уже отгружена. Отмените отгрузку"
+    "error": "SALE_SHIPMENT_EXIST_SHIPPED",
+    "error_description": "Отгрузка уже отгружена. Отмените отгрузку"
 }
 ```
 
@@ -272,21 +277,20 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `201140400001` | Удаляемая отгрузка не найдена ||
-|| `200040300020` | Недостаточно прав для удаления отгрузки ||
-|| `SALE_SHIPMENT_EXIST_SHIPPED` | Попытка удалить отгруженную отгрузку ||
-|| `100` | Не указан параметр `id` ||
-|| `0` | Другие ошибки (например, фатальные ошибки) ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `100` | Could not find value for parameter {id} | Не передан параметр `id` ||
+|| `400` | `201140400001` | shipment is not exists | Отгрузка с указанным `id` не найдена или отгрузка системная ||
+|| `400` | `SALE_SHIPMENT_EXIST_SHIPPED` | Отгрузка уже отгружена. Отмените отгрузку | У отгрузки `deducted` = `Y` ||
+|| `400` | `200040300020` | Access Denied | Нет права изменять данные Интернет-магазина ||
 |#
 
-{% include notitle [системные ошибки](../../../_includes/system-errors.md) %}
+{% include [системные ошибки](../../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 
 - [{#T}](./index.md)
 - [{#T}](./sale-shipment-add.md)
+- [{#T}](./sale-shipment-update.md)
 - [{#T}](./sale-shipment-get.md)
 - [{#T}](./sale-shipment-list.md)
-- [{#T}](./sale-shipment-update.md)
 - [{#T}](./sale-shipment-get-fields.md)

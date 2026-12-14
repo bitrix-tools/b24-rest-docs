@@ -1,4 +1,4 @@
-# Получить список полей записи о рабочем времени timeman.record.field.list
+# Получить список полей записи о рабочем времени v 3.0 timeman.record.field.list
 
 {% note tip "" %}
 

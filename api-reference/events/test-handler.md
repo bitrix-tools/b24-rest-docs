@@ -68,7 +68,7 @@
 
 {% note warning "" %}
 
-Обработчик записывает весь запрос целиком, включая блок `auth` с токенами приложения, а папка `log` лежит в веб-каталоге рядом с `handler.php`. Закройте папку от доступа извне до первого вызова `event.test` — иначе токены окажутся в открытом доступе уже с первым событием. Используйте такой код только для разовой проверки: сразу после нее удалите файлы из папки `log`. В рабочем обработчике токены в лог не пишите.
+Обработчик записывает весь запрос целиком, включая блок `auth` с токенами приложения, а папка `log` лежит в веб-каталоге рядом с `handler.php`. Закройте папку от доступа извне до первого вызова `event.test` — иначе токены окажутся в открытом доступе уже с первым событием. Например, на Apache положите в папку `log` файл `.htaccess` со строкой `Require all denied`, на nginx запретите доступ к ней директивой `deny all` в блоке `location`. Используйте такой код только для разовой проверки: сразу после нее удалите файлы из папки `log`. В рабочем обработчике токены в лог не пишите.
 
 {% endnote %}
 
@@ -133,7 +133,7 @@
 
     ```html
     <!-- Load the SDK (UMD build); it is exposed as the global B24Js -->
-    <script src="https://unpkg.com/@bitrix24/b24jssdk@1/dist/umd/index.min.js"></script>
+    <script src="https://unpkg.com/@bitrix24/b24jssdk@2/dist/umd/index.min.js"></script>
     <script>
       async function bindEvent() {
         try {
@@ -206,7 +206,7 @@
 
 {% endlist %}
 
-Успешная регистрация возвращает `true`.
+Успешная регистрация возвращает `true`. Регистрируйте обработчик один раз: повторный вызов с той же парой «событие — URL» вернет ошибку `Handler already binded`. В примере JS (UMD) регистрация запускается при каждом открытии приложения, поэтому перед ней проверяйте подписки методом [event.get](./event-get.md).
 
 ```json
 {
@@ -268,7 +268,7 @@
 
     ```html
     <!-- Load the SDK (UMD build); it is exposed as the global B24Js -->
-    <script src="https://unpkg.com/@bitrix24/b24jssdk@1/dist/umd/index.min.js"></script>
+    <script src="https://unpkg.com/@bitrix24/b24jssdk@2/dist/umd/index.min.js"></script>
     <script>
       async function testEvent() {
         try {
@@ -346,11 +346,72 @@
 }
 ```
 
-## Проверим результат
+## Что получает обработчик
+
+Данные передаются в виде POST-запроса {.b24-info}
+
+Битрикс24 отправляет запрос с content-type `application/x-www-form-urlencoded`, все значения приходят строками. В примере ниже та же структура показана в формате JSON.
+
+```json
+{
+    "event": "ONAPPTEST",
+    "event_handler_id": "1",
+    "data": {
+        "QUERY": {
+            "any": "data"
+        },
+        "LANGUAGE_ID": "ru"
+    },
+    "ts": "1573120286",
+    "auth": {
+        "access_token": "s6p6eclrvim6da22ft9ch94ekreb52lv",
+        "expires_in": "3600",
+        "scope": "crm",
+        "domain": "some-domain.bitrix24.ru",
+        "server_endpoint": "https://oauth.bitrix24.tech/rest/",
+        "status": "L",
+        "client_endpoint": "https://some-domain.bitrix24.ru/rest/",
+        "member_id": "d897063e1ce7c5eb9f04b9751eef5915",
+        "application_token": "51856fefc120afa4b628cc82d3935cce"
+    }
+}
+```
+
+#|
+|| **Параметр**
+`тип` | **Описание** ||
+|| **event**
+[`string`](../data-types.md) | Символьный код события — `ONAPPTEST` ||
+|| **event_handler_id**
+[`integer`](../data-types.md) | Идентификатор подписки, который Битрикс24 присвоил при регистрации обработчика. Через REST он не возвращается — используйте его как метку в логах, чтобы различать подписки ||
+|| **data**
+[`object`](../data-types.md) | Данные события.
+
+Структура описана [ниже](#data) ||
+|| **ts**
+[`timestamp`](../data-types.md) | Дата и время отправки события из очереди в формате Unix, в секундах ||
+|| **auth**
+[`object`](../data-types.md) | Параметры авторизации и данные о Битрикс24, из которого пришло событие. Значение `scope` — список скоупов приложения, событие `ONAPPTEST` отдельного скоупа не требует.
+
+Структура описана в статье [{#T}](./index.md#auth) ||
+|#
+
+### Параметр data {#data}
+
+#|
+|| **Параметр**
+`тип` | **Описание** ||
+|| **QUERY**
+[`object`](../data-types.md) | Параметры, переданные в вызов `event.test`, без изменений. В примере это `any` со значением `data` ||
+|| **LANGUAGE_ID**
+[`string`](../data-types.md) | Код языка Битрикс24, с которого пришло событие, например `ru` ||
+|#
+
+## Проверьте результат
 
 Откройте папку `log` рядом с файлом `handler.php`. При успешном выполнении сценария в ней появится файл с данными события.
 
-Содержимое файла — результат `var_export`, а не исполняемый код. Блок `auth` в примере свернут, его ключи разобраны в статье [{#T}](./index.md#auth).
+Обработчик из примера сохраняет запрос через `var_export`, поэтому в файле данные выглядят как PHP-массив, а не как JSON. Это не исполняемый код. Блок `auth` в примере свернут.
 
 ```
 array (
@@ -369,17 +430,10 @@ array (
 )
 ```
 
-Сверьте ключи файла с тем, что вы отправляли:
+Сверьте файл с тем, что вы отправляли:
 
-#|
-|| **Ключ** | **Что проверить** ||
-|| `event` | Значение `ONAPPTEST` — пришло именно тестовое событие ||
-|| `event_handler_id` | Идентификатор подписки, который Битрикс24 присвоил при регистрации обработчика. Через REST он не возвращается — используйте его как метку в логах, чтобы различать подписки ||
-|| `data.QUERY` | Параметры вызова `event.test`. В примере это `any` со значением `data` ||
-|| `data.LANGUAGE_ID` | Язык интерфейса Битрикс24, с которого пришло событие ||
-|| `ts` | Дата и время отправки события из очереди в формате Unix ||
-|| `auth` | Данные авторизации события. Структура описана в статье [{#T}](./index.md#auth) ||
-|#
+- в `event` пришло `ONAPPTEST` — это именно тестовое событие
+- в `data.QUERY` лежат те же пары «ключ — значение», что вы передали в `event.test`
 
 Если файл создан и содержит `data.QUERY.any`, обработчик доступен из Битрикс24 и принимает данные событий. Тем же способом можно проверять обработчики реальных событий: замените `ONAPPTEST` на нужный код события и выполните в Битрикс24 действие, которое его запускает.
 
@@ -396,6 +450,7 @@ array (
 || `ERROR_UNSUPPORTED_PROTOCOL` | Адрес обработчика указан не по протоколу `http` или `https` ||
 || `ERROR_ARGUMENT` с текстом `Argument 'EVENT' is null or empty` или `Argument 'HANDLER' is null or empty` | Не передан параметр `event` или `handler` ||
 || `ERROR_CORE` с текстом `Handler already binded` | Обработчик с такой же парой «событие — URL» уже зарегистрирован. Проверьте подписки методом [event.get](./event-get.md) и при необходимости удалите лишнюю методом [event.unbind](./event-unbind.md) ||
+|| `ERROR_CORE` с текстом `Process of binding the handler has already started` | Тот же обработчик регистрируется параллельным запросом. Дождитесь ответа на первый вызов и проверьте подписку методом [event.get](./event-get.md) ||
 |#
 
 Если метод `event.bind` вернул `true` и метод `event.test` вернул `1`, но файл в папке `log` не появился, проверьте по порядку:
@@ -425,6 +480,78 @@ array (
     -H "Accept: application/json" \
     -d '{"event":"ONAPPTEST","handler":"https://example.com/handler.php","auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/event.unbind
+    ```
+
+- JS (TS)
+
+    ```ts
+    // This snippet is an ES module: top-level await requires type="module" or a bundler.
+    // $b24 is an already-initialized SDK instance (see the SDK "Get started" guide).
+    import { Text } from '@bitrix24/b24jssdk'
+    import type { B24Frame } from '@bitrix24/b24jssdk'
+
+    declare const $b24: B24Frame
+
+    try {
+      const response = await $b24.actions.v2.call.make<{ count: number }>({
+        method: 'event.unbind',
+        params: {
+          event: 'ONAPPTEST',
+          handler: 'https://example.com/handler.php',
+        },
+        requestId: Text.getUuidRfc4122()
+      })
+
+      // The payload is available only on a successful response
+      if (!response.isSuccess) {
+        console.error(response.getErrorMessages().join('; '))
+      } else {
+        const result = response.getData()!.result
+        console.info('event.unbind removed:', result.count)
+      }
+    } catch (error) {
+      // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
+      console.error(error)
+    }
+    ```
+
+- PHP CRest
+
+    ```php
+    require_once('crest.php');
+
+    $result = CRest::call(
+        'event.unbind',
+        [
+            'event' => 'ONAPPTEST',
+            'handler' => 'https://example.com/handler.php'
+        ]
+    );
+
+    if (isset($result['result']['count'])) {
+        echo 'removed: ' . $result['result']['count'];
+    }
+    ```
+
+- Go
+
+    ```go
+    // client и ctx уже созданы — см. раздел «SDK для Go»
+    res, err := client.Core().Call(ctx, "event.unbind", b24.Params{
+    	"event":   "ONAPPTEST",
+    	"handler": "https://example.com/handler.php",
+    })
+    if err != nil {
+    	return fmt.Errorf("event.unbind: %w", err)
+    }
+
+    var out struct {
+    	Count int `json:"count"`
+    }
+    if err := json.Unmarshal(res.Result, &out); err != nil {
+    	return fmt.Errorf("разбор ответа: %w", err)
+    }
+    fmt.Println("удалено:", out.Count)
     ```
 
 {% endlist %}

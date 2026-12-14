@@ -9,47 +9,48 @@
 
 {% endnote %}
 
-Заказ может включать несколько независимых отгрузок. Чтобы указать, к каким отгрузкам относится оплата, используйте привязки оплат к отгрузкам.
+Заказ может включать несколько оплат и несколько отгрузок. Привязка показывает, к какой отгрузке относится оплата: она хранит идентификатор оплаты `paymentId`, идентификатор отгрузки `shipmentId` и внешний идентификатор `xmlId`. Суммы и количества в привязке нет — она фиксирует только связь.
 
 > Быстрый переход: [все методы](#all-methods)
 >
 > Пользовательская документация: [Как принять оплату по ссылке и оформить доставку в карточке сделки](https://helpdesk.bitrix24.ru/open/28102982/)
 
-## Как начать работу с привязкой оплаты к отгрузке
+## Как начать работу
 
-1. Получите идентификатор оплаты методом [sale.payment.list](../payment/sale-payment-list.md).
-2. Получите идентификатор отгрузки методом [sale.shipment.list](../shipment/sale-shipment-list.md).
-3. Проверьте доступные поля привязки методом [sale.paymentItemShipment.getFields](./sale-payment-item-shipment-get-fields.md).
-4. Создайте привязку методом [sale.paymentItemShipment.add](./sale-payment-item-shipment-add.md).
-5. Используйте [sale.paymentItemShipment.list](./sale-payment-item-shipment-list.md), чтобы проверить связи оплат с отгрузками.
+1. Получите идентификатор заказа методом [sale.order.list](../order/sale-order-list.md).
+2. Получите оплаты заказа методом [sale.payment.list](../payment/sale-payment-list.md) и отгрузки методом [sale.shipment.list](../shipment/sale-shipment-list.md) — в обоих методах отфильтруйте по `orderId`.
+3. Проверьте, какие привязки уже есть, методом [sale.paymentitemshipment.list](./sale-payment-item-shipment-list.md) с фильтром по `paymentId`.
+4. Создайте недостающую привязку методом [sale.paymentitemshipment.add](./sale-payment-item-shipment-add.md): передайте `paymentId` и `shipmentId`. Чтобы связать оплату с несколькими отгрузками, вызовите метод для каждой отгрузки отдельно.
+5. Идентификатор привязки `id` из ответа методов добавления или списка передавайте в методы [sale.paymentitemshipment.get](./sale-payment-item-shipment-get.md), [sale.paymentitemshipment.update](./sale-payment-item-shipment-update.md) и [sale.paymentitemshipment.delete](./sale-payment-item-shipment-delete.md).
 
-## Как устроена привязка
+## Связь с другими объектами
 
-Привязка хранит идентификатор оплаты `paymentId`, идентификатор отгрузки `shipmentId` и необязательный внешний идентификатор `xmlId`. Поля суммы или количества в привязке нет: она указывает на связь оплаты и отгрузки, но не хранит распределенную между ними сумму.
+Привязка соединяет оплату и отгрузку одного заказа. Поля объекта привязки описаны в справочнике [sale_payment_item_shipment](../data-types.md#sale_payment_item_shipment).
 
-Чтобы связать одну оплату с двумя отгрузками, создайте две привязки с одинаковым `paymentId` и разными `shipmentId`:
+**Заказ.** Оплата из `paymentId` и отгрузка из `shipmentId` должны принадлежать одному заказу. Если оплата относится к другому заказу, метод [sale.paymentitemshipment.add](./sale-payment-item-shipment-add.md) вернет ошибку. При удалении заказа методом [sale.order.delete](../order/sale-order-delete.md) его привязки удаляются автоматически.
 
-```json
-[
-    { "fields": { "paymentId": 1025, "shipmentId": 2471 } },
-    { "fields": { "paymentId": 1025, "shipmentId": 2472 } }
-]
-```
+**Оплата.** Одна оплата может относиться к нескольким отгрузкам, а одна отгрузка — к нескольким оплатам. Пара «оплата + отгрузка» уникальна: повторная привязка методом [sale.paymentitemshipment.add](./sale-payment-item-shipment-add.md) вернет ошибку. Если у новой оплаты нет своих привязок, метод [sale.payment.add](../payment/sale-payment-add.md) сам привязывает ее ко всем несистемным отгрузкам заказа, которые уже есть. При удалении оплаты методом [sale.payment.delete](../payment/sale-payment-delete.md) ее привязки удаляются.
 
-Каждый элемент примера передайте отдельным вызовом [sale.paymentItemShipment.add](./sale-payment-item-shipment-add.md), а не одним массивом. Идентификаторы оплат получите методом [sale.payment.list](../payment/sale-payment-list.md), идентификаторы отгрузок — методом [sale.shipment.list](../shipment/sale-shipment-list.md). Одна и та же пара `paymentId` + `shipmentId` может существовать только один раз.
+**Отгрузка.** Отгрузку, добавленную методом [sale.shipment.add](../shipment/sale-shipment-add.md) после оплаты, привяжите методом [sale.paymentitemshipment.add](./sale-payment-item-shipment-add.md). При удалении отгрузки методом [sale.shipment.delete](../shipment/sale-shipment-delete.md) привязки к ней остаются, их нужно удалить методом [sale.paymentitemshipment.delete](./sale-payment-item-shipment-delete.md).
+
+**Элементы корзины.** Какие товары входят в оплату, показывают привязки элементов корзины к оплатам — методы [sale.paymentitembasket.*](../payment-item-basket/index.md).
+
+## Ограничения и особенности
+
+- Оплату и отгрузку в привязке не изменить: удалите привязку методом [sale.paymentitemshipment.delete](./sale-payment-item-shipment-delete.md) и создайте новую методом [sale.paymentitemshipment.add](./sale-payment-item-shipment-add.md)
 
 ## Обзор методов {#all-methods}
 
 > Scope: [`sale`](../../scopes/permissions.md)
 >
-> Кто может выполнять методы: администратор
+> Кто может выполнять методы: получать привязки и описание полей — пользователь с доступом к Интернет-магазину, добавлять, изменять и удалять привязки — пользователь с правом изменять данные Интернет-магазина
 
 #|
 || **Метод** | **Описание** ||
-|| [sale.paymentItemShipment.add](./sale-payment-item-shipment-add.md) | Добавляет привязку оплаты к отгрузке ||
-|| [sale.paymentItemShipment.update](./sale-payment-item-shipment-update.md) | Изменяет привязку оплаты к отгрузке ||
-|| [sale.paymentItemShipment.get](./sale-payment-item-shipment-get.md) | Возвращает значения полей привязки оплаты к отгрузке по ее идентификатору ||
-|| [sale.paymentItemShipment.list](./sale-payment-item-shipment-list.md) | Возвращает список привязок оплат к отгрузкам по фильтру ||
-|| [sale.paymentItemShipment.delete](./sale-payment-item-shipment-delete.md) | Удаляет привязку оплаты к отгрузке ||
-|| [sale.paymentItemShipment.getFields](./sale-payment-item-shipment-get-fields.md) | Возвращает поля привязки оплаты к отгрузке ||
+|| [sale.paymentitemshipment.add](./sale-payment-item-shipment-add.md) | Добавляет привязку оплаты к отгрузке ||
+|| [sale.paymentitemshipment.update](./sale-payment-item-shipment-update.md) | Изменяет внешний идентификатор привязки оплаты к отгрузке ||
+|| [sale.paymentitemshipment.get](./sale-payment-item-shipment-get.md) | Возвращает привязку оплаты к отгрузке по идентификатору ||
+|| [sale.paymentitemshipment.list](./sale-payment-item-shipment-list.md) | Возвращает список привязок оплат к отгрузкам по фильтру ||
+|| [sale.paymentitemshipment.delete](./sale-payment-item-shipment-delete.md) | Удаляет привязку оплаты к отгрузке ||
+|| [sale.paymentitemshipment.getfields](./sale-payment-item-shipment-get-fields.md) | Возвращает описание полей привязки оплаты к отгрузке ||
 |#

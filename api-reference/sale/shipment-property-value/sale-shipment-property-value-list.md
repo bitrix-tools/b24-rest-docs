@@ -11,26 +11,39 @@
 
 > Scope: [`sale`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: администратор
+> Кто может выполнять метод: пользователь с доступом к Интернет-магазину
 
-Метод `sale.shipmentpropertyvalue.list` возвращает список значений свойств отгрузки.
+Метод `sale.shipmentpropertyvalue.list` возвращает список значений свойств отгрузок с фильтрацией, сортировкой и постраничной навигацией.
 
 ## Параметры метода
+
+{% include [Сноска об обязательных параметрах](../../../_includes/required.md) %}
 
 #|
 || **Название**
 `тип` | **Описание** ||
 || **select**
-[`array`](../../data-types.md) | Массив со списком полей, которые необходимо выбрать (смотрите поля объекта [sale_shipment_property_value](../data-types.md#sale_shipment_property_value)).
+[`array`](../../data-types.md) | Массив полей, которые нужно вернуть. Доступные поля:
+- `id` — идентификатор значения свойства отгрузки
+- `shipmentId` — идентификатор отгрузки
+- `shipmentPropsId` — идентификатор свойства отгрузки
+- `shipmentPropsXmlId` — внешний код свойства отгрузки
+- `name` — название свойства
+- `code` — символьный код свойства
+- `value` — значение свойства
 
-Если массив не передан или же передан пустой массив, то будут выбраны все доступные поля значений свойств
-||
+Неизвестные поля молча пропускаются. Если параметр не передан или передан пустой массив, возвращаются все поля ||
 || **filter**
-[`object`](../../data-types.md) | Объект для фильтрации выбранных значений свойств в формате `{"field_1": "value_1", ... "field_N": "value_N"}`.
+[`object`](../../data-types.md) | Объект для фильтрации значений свойств в формате `{"field_1": "value_1", ... "field_N": "value_N"}`.
 
-Возможные значения для `field`соответствуют полям объекта [sale_shipment_property_value](../data-types.md#sale_shipment_property_value).
+Доступные поля: `id`, `shipmentId`, `shipmentPropsId`, `name`, `code`, `value`. Неизвестные поля молча пропускаются, и метод возвращает значения без этого условия. Фильтр по `shipmentPropsXmlId` возвращает ошибку `100`.
 
-Ключу может быть задан дополнительный префикс, уточняющий поведение фильтра. Возможные значения префикса:
+Чтобы получить значения свойств отгрузки, передайте `{"@shipmentId": [4120]}` — в массиве можно указать несколько отгрузок.
+
+Ключу можно задать дополнительный префикс, уточняющий поведение фильтра. Возможные значения префикса:
+- `@` — IN, значение в списке. Значение передайте массивом, например `{"@shipmentId": [4120, 4121]}`
+- `!@` — NOT IN, значение не входит в список. Значение передайте массивом
+- `><` — BETWEEN, значение в диапазоне. Значение передайте массивом из двух элементов, например `{"><id": [38100, 38200]}`
 - `>=` — больше либо равно
 - `>` — больше
 - `<=` — меньше либо равно
@@ -41,7 +54,7 @@
     - `"%мол"` — ищет значения, заканчивающиеся на «мол»
     - `"%мол%"` — ищет значения, где «мол» может быть в любой позиции
 - `%=` — LIKE (аналогично `=%`)
-- `!%` — NOT LIKE, поиск по подстроке. Символ `%` в значении фильтра передавать не нужно. Поиск идет с обеих сторон
+- `!%` — NOT LIKE, поиск по подстроке. Символ `%` в значении фильтра передавать не нужно. Поиск ищет подстроку в любой позиции строки
 - `!=%` — NOT LIKE, поиск по подстроке. Символ `%` нужно передавать в значении. Примеры:
     - `"мол%"` — ищет значения, не начинающиеся с «мол»
     - `"%мол"` — ищет значения, не заканчивающиеся на «мол»
@@ -52,26 +65,34 @@
 - `!` — не равно
 ||
 || **order**
-[`object`](../../data-types.md) | Объект для сортировки выбранных значений свойств в формате `{"field_1": "order_1", ... "field_N": "order_N"}`.
+[`object`](../../data-types.md) | Объект для сортировки значений свойств в формате `{"field_1": "order_1", ... "field_N": "order_N"}`.
 
-Возможные значения для `field` соответствуют полям объекта [sale_shipment_property_value](../data-types.md#sale_shipment_property_value).
+Доступные поля те же, что в `select`. По умолчанию сортировка по `id` по возрастанию.
 
 Возможные значения для `order`:
 - `asc` — в порядке возрастания
 - `desc` — в порядке убывания
-||
+
+Другое значение направления возвращает ошибку `100` ||
 || **start**
 [`integer`](../../data-types.md) | Параметр используется для управления постраничной навигацией.
 
-Размер страницы результатов всегда статичный: 50 записей.
+Размер страницы результатов всегда статичный — 50 записей.
 
-Чтобы выбрать вторую страницу результатов, передайте значение `50`. Чтобы выбрать третью страницу результатов — значение `100` и так далее.
+Чтобы выбрать вторую страницу результатов, передайте значение `50`. Чтобы выбрать третью страницу результатов — значение `100` и так далее. Значение, не кратное 50, округляется вниз до начала страницы: `start` от `0` до `49` вернет первую страницу.
 
 Формула расчета значения параметра `start`:
 
-`start = (N-1) * 50`, где `N` – номер нужной страницы
-||
+`start = (N-1) * 50`, где `N` — номер нужной страницы ||
 |#
+
+{% note tip "" %}
+
+Поле `total` считает не только значения свойств отгрузок, но и значения свойств заказов, подходящие под фильтр. Поэтому `total` может быть больше числа значений, которые вернет метод. Например, запрос без фильтра может вернуть 16 значений и `total`, равный `3153`, а фильтр `{"shipmentId": 1151}` — пустой `propertyValues` и `total`, равный `14`: это значения свойств заказа с тем же идентификатором.
+
+Чтобы обойти все страницы, запрашивайте следующую, пока в ответе приходит 50 записей. Точное число значений дает, например, фильтр по `shipmentPropsId`. В Python SDK используйте `as_list_fast`: он не опирается на `total`. Режим `as_list` строит запросы до `total` и при завышенном значении отправляет лишние запросы с пустым результатом.
+
+{% endnote %}
 
 ## Примеры кода
 
@@ -85,7 +106,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"select":["code","id","name","shipmentId","shipmentPropsId","shipmentPropsXmlId","value"],"filter":{"@shipmentId":[4120]},"order":{"shipmentId":"desc"}}' \
+    -d '{"select":["code","id","name","shipmentId","shipmentPropsId","shipmentPropsXmlId","value"],"filter":{"@shipmentId":[4120]},"order":{"id":"asc"},"start":0}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/sale.shipmentpropertyvalue.list
     ```
 
@@ -95,7 +116,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"select":["code","id","name","shipmentId","shipmentPropsId","shipmentPropsXmlId","value"],"filter":{"@shipmentId":[4120]},"order":{"shipmentId":"desc"},"auth":"**put_access_token_here**"}' \
+    -d '{"select":["code","id","name","shipmentId","shipmentPropsId","shipmentPropsXmlId","value"],"filter":{"@shipmentId":[4120]},"order":{"id":"asc"},"start":0,"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/sale.shipmentpropertyvalue.list
     ```
 
@@ -118,7 +139,7 @@
         shipmentId: number
         shipmentPropsId: number
         shipmentPropsXmlId: string
-        value: string
+        value: string | string[] | Record<string, unknown> | null
       }[]
     }
 
@@ -144,7 +165,7 @@
             '@shipmentId': [4120],
           },
           order: {
-            shipmentId: 'desc',
+            id: 'asc',
           },
           start: 0,
         },
@@ -196,7 +217,7 @@
                 '@shipmentId': [4120],
               },
               order: {
-                shipmentId: 'desc',
+                id: 'asc',
               },
               start: 0,
             },
@@ -223,6 +244,8 @@
 
 - Python
 
+    Пример
+
     ```python
     from b24pysdk.errors import BitrixAPIError, BitrixSDKException
 
@@ -243,9 +266,9 @@
                 ],
             },
             order={
-                "shipmentId": "desc",
+                "id": "asc",
             },
-            start='1718023945.124614',
+            start=0,
         ).response
         result = bitrix_response.result
         print(result)
@@ -262,8 +285,86 @@
         print(f"Непредвиденная ошибка: {error}")
     ```
 
-- PHP
+    Пример `as_list`
 
+    ```python
+    from b24pysdk.errors import BitrixAPIError, BitrixSDKException
+
+    try:
+        bitrix_response = client.sale.shipmentpropertyvalue.list(
+            select=[
+                "code",
+                "id",
+                "name",
+                "shipmentId",
+                "shipmentPropsId",
+                "shipmentPropsXmlId",
+                "value",
+            ],
+            filter={
+                "@shipmentId": [
+                    4120,
+                ],
+            },
+            order={
+                "id": "asc",
+            },
+        ).as_list().response
+        result = bitrix_response.result
+        for item in result:
+            print(item)
+    except BitrixAPIError as error:
+        print(
+            "Ошибка Bitrix API",
+            f"error: {error.error}",
+            f"error_description: {error.error_description}",
+            sep="\n",
+        )
+    except BitrixSDKException as error:
+        print(f"Ошибка Bitrix SDK: {error.message}")
+    except Exception as error:
+        print(f"Непредвиденная ошибка: {error}")
+    ```
+
+    Пример `as_list_fast`
+
+    ```python
+    from b24pysdk.errors import BitrixAPIError, BitrixSDKException
+
+    try:
+        bitrix_response = client.sale.shipmentpropertyvalue.list(
+            select=[
+                "code",
+                "id",
+                "name",
+                "shipmentId",
+                "shipmentPropsId",
+                "shipmentPropsXmlId",
+                "value",
+            ],
+            filter={
+                "@shipmentId": [
+                    4120,
+                ],
+            },
+        ).as_list_fast(descending=True).response
+        result = bitrix_response.result
+        for item in result:
+            print(item)
+    except BitrixAPIError as error:
+        print(
+            "Ошибка Bitrix API",
+            f"error: {error.error}",
+            f"error_description: {error.error_description}",
+            sep="\n",
+        )
+    except BitrixSDKException as error:
+        print(f"Ошибка Bitrix SDK: {error.message}")
+    except Exception as error:
+        print(f"Непредвиденная ошибка: {error}")
+    ```
+
+- PHP
 
     ```php
     try {
@@ -285,17 +386,18 @@
                         '@shipmentId' => [4120],
                     ],
                     'order' => [
-                        'shipmentId' => 'desc',
+                        'id' => 'asc',
                     ],
+                    'start' => 0,
                 ]
             );
-    
+
         $result = $response
             ->getResponseData()
             ->getResult();
-    
+
         echo 'Success: ' . print_r($result, true);
-    
+
     } catch (Throwable $e) {
         error_log($e->getMessage());
         echo 'Error fetching shipment property values: ' . $e->getMessage();
@@ -320,8 +422,9 @@
                 "@shipmentId": [4120],
             },
             "order": {
-                "shipmentId": "desc",
+                "id": "asc",
             },
+            "start": 0,
         },
         function(result) {
             if (result.error()) {
@@ -354,8 +457,9 @@
                 "@shipmentId" => [4120],
             ],
             'order' => [
-                "shipmentId" => "desc",
-            ]
+                "id" => "asc",
+            ],
+            'start' => 0,
         ]
     );
 
@@ -374,8 +478,9 @@
     		"@shipmentId": []int{4120},
     	},
     	"order": b24.Params{
-    		"shipmentId": "desc",
+    		"id": "asc",
     	},
+    	"start": 0,
     }, b24.WithIdempotent())
     if err != nil {
     	return fmt.Errorf("sale.shipmentpropertyvalue.list: %w", err)
@@ -393,7 +498,8 @@
     	ShipmentID         b24.ID `json:"shipmentId"`
     	ShipmentPropsID    b24.ID `json:"shipmentPropsId"`
     	ShipmentPropsXmlID string `json:"shipmentPropsXmlId"`
-    	Value              string `json:"value"`
+    	// value: строка, массив или объект — зависит от типа свойства
+    	Value              json.RawMessage `json:"value"`
     }
     if err := json.Unmarshal(raw, &items); err != nil {
     	return fmt.Errorf("разбор ответа: %w", err)
@@ -414,33 +520,35 @@ HTTP-статус: **200**
     "result":{
         "propertyValues":[
             {
-                "code":null,
+                "code":"COURIER_COMMENT",
                 "id":38164,
-                "name":"Comments",
+                "name":"Комментарий для курьера",
                 "shipmentId":4120,
                 "shipmentPropsId":105,
                 "shipmentPropsXmlId":"bx_6661d1b6690d5",
-                "value":"Comments value"
+                "value":"Позвонить за час до доставки"
             },
             {
                 "code":null,
-                "id":38166,
-                "name":"Description",
+                "id":38165,
+                "name":"Этаж",
                 "shipmentId":4120,
                 "shipmentPropsId":106,
                 "shipmentPropsXmlId":"bx_6666cc212db52",
-                "value":"Description value"
+                "value":"5"
             }
         ]
     },
     "total":2,
     "time":{
-        "start":1718023945.124614,
-        "finish":1718023945.312019,
-        "duration":0.18740510940551758,
-        "processing":0.016345977783203125,
-        "date_start":"2024-06-10T15:52:25+03:00",
-        "date_finish":"2024-06-10T15:52:25+03:00"
+        "start":1796891378,
+        "finish":1796891378.387753,
+        "duration":0.3877530097961426,
+        "processing":0,
+        "date_start":"2026-12-10T11:29:38+03:00",
+        "date_finish":"2026-12-10T11:29:38+03:00",
+        "operating_reset_at":1796891940,
+        "operating":0
     }
 }
 ```
@@ -453,11 +561,15 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../data-types.md) | Корневой элемент ответа ||
 || **propertyValues**
-[`sale_shipment_property_value[]`](../data-types.md#sale_shipment_property_value) | Массив объектов с информацией о выбранных значениях свойств отгрузки ||
+[`sale_shipment_property_value[]`](../data-types.md#sale_shipment_property_value) | Массив объектов с данными значений свойств отгрузок. Каждый элемент содержит поля из `select`.
+
+Описание всех полей — в типе [sale_shipment_property_value](../data-types.md#sale_shipment_property_value) ||
+|| **next**
+[`integer`](../../data-types.md) | Значение `start` для следующего запроса. Приходит, если `total` больше числа уже полученных записей. Из-за завышенного `total` может прийти и на последней странице ||
 || **total**
-[`integer`](../../data-types.md) | Общее количество найденных записей ||
+[`integer`](../../data-types.md) | Количество найденных записей. Может быть больше фактического числа значений свойств отгрузок, подробнее — в плашке после таблицы параметров ||
 || **time**
-[`time`](../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
@@ -466,8 +578,8 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error":0,
-    "error_description":"error"
+    "error":"100",
+    "error_description":"Invalid order \"WRONG\""
 }
 ```
 
@@ -476,15 +588,20 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `200040300010` | Недостаточно прав для чтения значений свойств ||
-|| `0` | Другие ошибки (например, фатальные ошибки) ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `100` | Invalid value {id} to match with parameter {select}. Should be value of type array. | `select` передан строкой, а не массивом ||
+|| `400` | `100` | Invalid value {id} to match with parameter {filter}. Should be value of type array. | `filter` передан строкой, а не объектом ||
+|| `400` | `100` | Invalid value {id} to match with parameter {order}. Should be value of type array. | `order` передан строкой, а не объектом ||
+|| `400` | `100` | Invalid order "WRONG" | В `order` передано направление сортировки, отличное от `asc` и `desc` ||
+|| `400` | `100` | Unknown field definition `ORDER_PROPS` (ORDER_PROPS.XML_ID) for \Bitrix\Sale\Internals\OrderPropsValue Entity. | В `filter` передано поле `shipmentPropsXmlId` ||
+|| `400` | `200040300010` | Access Denied | Нет права на чтение в модуле Интернет-магазин ||
 |#
 
-{% include notitle [системные ошибки](../../../_includes/system-errors.md) %}
+{% include [системные ошибки](../../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 
+- [{#T}](./index.md)
 - [{#T}](./sale-shipment-property-value-modify.md)
 - [{#T}](./sale-shipment-property-value-get.md)
 - [{#T}](./sale-shipment-propertyvalue-delete.md)

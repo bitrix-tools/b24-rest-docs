@@ -1,4 +1,4 @@
-# Удалить привязку sale.paymentItemShipment.delete
+# Удалить привязку оплаты к отгрузке sale.paymentitemshipment.delete
 
 {% note tip "" %}
 
@@ -11,9 +11,9 @@
 
 > Scope: [`sale`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: администратор
+> Кто может выполнять метод: пользователь с правом изменять данные Интернет-магазина
 
-Метод `sale.paymentItemShipment.delete` удаляет привязку оплаты к отгрузке.
+Метод `sale.paymentitemshipment.delete` удаляет привязку оплаты к отгрузке.
 
 ## Параметры метода
 
@@ -23,8 +23,14 @@
 || **Название**
 `тип` | **Описание** ||
 || **id***
-[`sale_payment_item_shipment.id`](../data-types.md) | Идентификатор привязки оплаты к отгрузке ||
+[`sale_payment_item_shipment.id`](../data-types.md#sale_payment_item_shipment) | Идентификатор привязки оплаты к отгрузке. Получить идентификатор можно методом [sale.paymentitemshipment.list](./sale-payment-item-shipment-list.md) ||
 |#
+
+{% note tip "" %}
+
+Оплата и отгрузка при удалении привязки не удаляются. При удалении оплаты методом [sale.payment.delete](../payment/sale-payment-delete.md) или заказа методом [sale.order.delete](../order/sale-order-delete.md) привязки удаляются автоматически. При удалении отгрузки методом [sale.shipment.delete](../shipment/sale-shipment-delete.md) привязки к ней остаются — удалите их этим методом.
+
+{% endnote %}
 
 ## Примеры кода
 
@@ -147,7 +153,6 @@
 
 - PHP
 
-
     ```php
     try {
         $response = $b24Service
@@ -158,15 +163,15 @@
                     'id' => 1182
                 ]
             );
-    
+
         $result = $response
             ->getResponseData()
             ->getResult();
-    
+
         echo 'Success: ' . print_r($result, true);
         // Нужная вам логика обработки данных
         processData($result);
-    
+
     } catch (Throwable $e) {
         error_log($e->getMessage());
         echo 'Error deleting payment item shipment: ' . $e->getMessage();
@@ -236,12 +241,14 @@ HTTP-статус: **200**
 {
     "result":true,
     "time":{
-        "start":1713169441.44016,
-        "finish":1713169442.182851,
-        "duration":0.7426910400390625,
-        "processing":0.5059871673583984,
-        "date_start":"2024-04-15T11:24:01+03:00",
-        "date_finish":"2024-04-15T11:24:02+03:00"
+        "start":1796891325.093225,
+        "finish":1796891325.884511,
+        "duration":0.7912859916687012,
+        "processing":0,
+        "date_start":"2026-12-10T11:28:45+03:00",
+        "date_finish":"2026-12-10T11:28:45+03:00",
+        "operating_reset_at":1796891925,
+        "operating":0.5421040058135986
     }
 }
 ```
@@ -252,9 +259,9 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`boolean`](../../data-types.md) | Результат удаления привязки оплаты к отгрузке ||
+[`boolean`](../../data-types.md) | `true`, если привязка удалена ||
 || **time**
-[`time`](../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
@@ -263,7 +270,7 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error":201240400001,
+    "error":"201240400001",
     "error_description":"payment item is not exists"
 }
 ```
@@ -273,16 +280,15 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `201240400001` | Привязка оплаты к отгрузке не найдена ||
-|| `200040300020` | Недостаточно прав для удаления привязки оплаты к отгрузке ||
-|| `100` | Не указан параметр `id` ||
-|| `0` | Другие ошибки (например, фатальные ошибки) ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `201240400001` | payment item is not exists | Привязка с переданным `id` не найдена, в том числе уже удалена. Ошибка возвращается и для нечислового `id`, и для идентификатора привязки элемента корзины к оплате ||
+|| `400` | `100` | Could not find value for parameter {id} | Не передан параметр `id` ||
+|| `400` | `200040300020` | Access Denied | Нет права на изменение в Интернет-магазине ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 
-## Продолжите изучение 
+## Продолжите изучение
 
 - [{#T}](./index.md)
 - [{#T}](./sale-payment-item-shipment-add.md)

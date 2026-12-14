@@ -1,4 +1,4 @@
-# Получить список комментариев к рабочим дням timeman.record.comment.list
+# Получить список комментариев к рабочим дням v 3.0 timeman.record.comment.list
 
 {% note tip "" %}
 

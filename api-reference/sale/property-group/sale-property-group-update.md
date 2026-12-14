@@ -11,9 +11,9 @@
 
 > Scope: [`sale`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: администратор
+> Кто может выполнять метод: пользователь с правом изменять данные Интернет-магазина
 
-Метод `sale.propertygroup.update` обновляет поля группы свойств.
+Метод `sale.propertygroup.update` изменяет название и порядок вывода группы свойств.
 
 ## Параметры метода
 
@@ -23,24 +23,33 @@
 || **Название**
 `тип` | **Описание** ||
 || **id***
-[`sale_order_property_group.id`](../data-types.md) | Идентификатор группы свойств ||
+[`sale_order_property_group.id`](../data-types.md#sale_order_property_group) | Идентификатор группы свойств. Получить его можно методом [sale.propertygroup.list](./sale-property-group-list.md) ||
 || **fields***
-[`object`](../../data-types.md) | Значения полей для обновления группы свойств ||
+[`object`](../../data-types.md) | Поля группы свойств [(подробное описание)](#fields).
+
+Поля `personTypeId` и `name` передавайте в каждом вызове, даже если меняете только `sort`. Непереданное поле `sort` сохраняет текущее значение ||
 |#
 
-## Параметр fields
+### Параметр fields {#fields}
 
 {% include [Сноска об обязательных параметрах](../../../_includes/required.md) %}
 
 #|
-|| **Параметр** / **Тип** | **Описание** ||
+|| **Название**
+`тип` | **Описание** ||
 || **personTypeId***
-[`sale_person_type.id`](../data-types.md) | Идентификатор типа плательщика. Так как свойство отмечено индикатором `isImmutable`, то изменить его не получится. Значение свойства же передавать обязательно ||
+[`sale_person_type.id`](../data-types.md#sale_person_type) | Идентификатор типа плательщика. Поле обязательно, но его значение не проверяется и не сохраняется: тип плательщика группы изменить нельзя, даже `0` или несуществующий идентификатор принимается без ошибки. Передайте текущее значение из [sale.propertygroup.get](./sale-property-group-get.md) ||
 || **name***
-[`string`](../../data-types.md) | Название группы свойств ||
+[`string`](../../data-types.md) | Название группы. Передайте текущее название, если не меняете его. Пустая строка не принимается, строка из одних пробелов сохраняется без ошибки ||
 || **sort**
-[`integer`](../../data-types.md) | Сортировка ||
+[`integer`](../../data-types.md) | Порядок вывода группы среди групп типа плательщика. Значение `0` и нечисловое значение сохраняются как `0`, а в ответах методов приходит `null` ||
 |#
+
+{% note tip "" %}
+
+Имена полей передавайте в camelCase. Чтобы получить такую же группу для другого типа плательщика, создайте новую группу методом [sale.propertygroup.add](./sale-property-group-add.md).
+
+{% endnote %}
 
 ## Примеры кода
 
@@ -50,21 +59,21 @@
 
 - cURL (Webhook)
 
-    ```http
+    ```bash
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":10,"fields":{"personTypeId":3,"name":"Обновленная группа свойств","sort":100}}' \
+    -d '{"id":10,"fields":{"personTypeId":5,"name":"Обновленная группа свойств","sort":100}}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/sale.propertygroup.update
     ```
 
 - cURL (OAuth)
 
-    ```http
+    ```bash
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":10,"fields":{"personTypeId":3,"name":"Обновленная группа свойств","sort":100},"auth":"**put_access_token_here**"}' \
+    -d '{"id":10,"fields":{"personTypeId":5,"name":"Обновленная группа свойств","sort":100},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/sale.propertygroup.update
     ```
 
@@ -84,7 +93,7 @@
         id: number
         name: string
         personTypeId: number
-        sort: number
+        sort: number | null
       }
     }
 
@@ -94,8 +103,8 @@
         params: {
           id: 10,
           fields: {
-            personTypeId: 3,
-            name: 'Updated property group',
+            personTypeId: 5,
+            name: 'Обновленная группа свойств',
             sort: 100,
           },
         },
@@ -131,8 +140,8 @@
             params: {
               id: 10,
               fields: {
-                personTypeId: 3,
-                name: 'Updated property group',
+                personTypeId: 5,
+                name: 'Обновленная группа свойств',
                 sort: 100,
               },
             },
@@ -163,7 +172,7 @@
     from b24pysdk.errors import BitrixAPIError, BitrixSDKException
 
     fields = {
-        "personTypeId": 3,
+        "personTypeId": 5,
         "name": "Обновленная группа свойств",
         "sort": 100,
     }
@@ -190,7 +199,6 @@
 
 - PHP
 
-
     ```php
     try {
         $response = $b24Service
@@ -200,7 +208,7 @@
                 [
                     'id' => 10,
                     'fields' => [
-                        'personTypeId' => 3,
+                        'personTypeId' => 5,
                         'name' => 'Обновленная группа свойств',
                         'sort' => 100,
                     ],
@@ -228,7 +236,7 @@
         "sale.propertygroup.update", {
             "id": 10,
             "fields": {
-                "personTypeId": 3,
+                "personTypeId": 5,
                 "name": "Обновленная группа свойств",
                 "sort": 100,
             }
@@ -253,7 +261,7 @@
         [
             'id' => 10,
             'fields' => [
-                'personTypeId' => 3,
+                'personTypeId' => 5,
                 'name' => 'Обновленная группа свойств',
                 'sort' => 100,
             ]
@@ -272,7 +280,7 @@
     res, err := client.Core().Call(ctx, "sale.propertygroup.update", b24.Params{
     	"id": 10,
     	"fields": b24.Params{
-    		"personTypeId": 3,
+    		"personTypeId": 5,
     		"name":         "Обновленная группа свойств",
     		"sort":         100,
     	},
@@ -291,7 +299,7 @@
     	ID           b24.ID `json:"id"`
     	Name         string `json:"name"`
     	PersonTypeID b24.ID `json:"personTypeId"`
-    	Sort         int    `json:"sort"`
+    	Sort         *int   `json:"sort"`
     }
     if err := json.Unmarshal(raw, &item); err != nil {
     	return fmt.Errorf("разбор ответа: %w", err)
@@ -307,21 +315,23 @@ HTTP-статус: **200**
 
 ```json
 {
-    "result":{
-        "propertyGroup":{
-            "id":10,
-            "name":"Обновленная группа свойств",
-            "personTypeId":3,
-            "sort":100
+    "result": {
+        "propertyGroup": {
+            "id": 10,
+            "name": "Обновленная группа свойств",
+            "personTypeId": 5,
+            "sort": 100
         }
     },
-    "time":{
-        "start":1711451989.729911,
-        "finish":1711451989.907491,
-        "duration":0.1775798797607422,
-        "processing":0.008534908294677734,
-        "date_start":"2024-03-26T14:19:49+03:00",
-        "date_finish":"2024-03-26T14:19:49+03:00"
+    "time": {
+        "start": 1796891303,
+        "finish": 1796891303.525992,
+        "duration": 0.5259919166564941,
+        "processing": 0,
+        "date_start": "2026-12-10T11:28:23+03:00",
+        "date_finish": "2026-12-10T11:28:23+03:00",
+        "operating_reset_at": 1796891880,
+        "operating": 0
     }
 }
 ```
@@ -334,9 +344,9 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../data-types.md) | Корневой элемент ответа ||
 || **propertyGroup**
-[`sale_order_property_group`](../data-types.md) | Объект с информацией об обновленной группе свойств ||
+[`sale_order_property_group`](../data-types.md#sale_order_property_group) | Объект с данными группы свойств после изменения ||
 || **time**
-[`time`](../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
@@ -345,8 +355,8 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error":0,
-    "error_description":"Required fields: name"
+    "error": "0",
+    "error_description": "Required fields: personTypeId"
 }
 ```
 
@@ -355,14 +365,13 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `200940400001` | Обновляемая группа свойств не найдена ||
-|| `200040300020` | Недостаточно прав для обновления группы свойств ||
-|| `200950000008` | Передано пустое значение одного из обязательных полей ||
-|| `100` | Не указан параметр `id` ||
-|| `100` | Не указан или пустой параметр `fields` ||
-|| `0` | Не переданы обязательные поля структуры `fields` ||
-|| `0` | Другие ошибки (например, фатальные ошибки) ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `0` | Required fields: `список полей` | В `fields` нет `personTypeId` или `name`. Оба поля обязательны в каждом вызове. Проверка полей выполняется раньше проверки `id`, поэтому при несуществующем `id` и неполных `fields` приходит эта ошибка ||
+|| `400` | `200950000008` | Не установлено название группы свойств | В `name` передана пустая строка ||
+|| `400` | `200940400001` | property group is not exists | Группа свойств с переданным `id` не найдена или в `id` передано нечисловое значение ||
+|| `400` | `100` | Could not find value for parameter {id} | Не передан параметр `id` ||
+|| `400` | `100` | Could not find value for parameter {fields} | Не передан параметр `fields` ||
+|| `400` | `200040300020` | Access Denied | Нет права на изменение в модуле Интернет-магазин ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

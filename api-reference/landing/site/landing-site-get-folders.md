@@ -72,9 +72,9 @@
 || **MODIFIED_BY_ID**
 [`integer`](../../data-types.md) | Идентификатор пользователя, изменившего папку ||
 || **DATE_CREATE**
-[`datetime`](../../data-types.md) | Дата и время создания папки в формате поля `DATE_CREATE` из ответа, например `12/28/2021 03:04:04 pm` ||
+[`string`](../../data-types.md) | Дата и время создания папки в формате поля `DATE_CREATE` из ответа, например `12/28/2021 03:04:04 pm` ||
 || **DATE_MODIFY**
-[`datetime`](../../data-types.md) | Дата и время изменения папки в формате поля `DATE_MODIFY` из ответа ||
+[`string`](../../data-types.md) | Дата и время изменения папки в формате поля `DATE_MODIFY` из ответа ||
 |#
 
 {% note warning "" %}
@@ -151,11 +151,7 @@
     }
 
     try {
-      // landing.site.getFolders returns a single page (max 50 records). For the whole result set
-      // use a list helper: $b24.actions.v2.callList.make() returns every record as one
-      // array, $b24.actions.v2.fetchList.make() yields them in chunks (async generator).
-      // NOTE: the list helpers do not accept `order` (it is excluded from their params, so
-      // passing it is a TS error) — keep this call.make + `start` variant when sort matters.
+      // landing.site.getFolders has no pagination: it returns all matching folders in one response
       const response = await $b24.actions.v2.call.make<Folder[]>({
         method: 'landing.site.getFolders',
         params: {
@@ -165,7 +161,6 @@
             '=DELETED': 'N',
             ACTIVE: 'Y',
           },
-          start: 0,
         },
         requestId: Text.getUuidRfc4122()
       })
@@ -194,11 +189,7 @@
           // Initialize the SDK inside a Bitrix24 frame
           const $b24 = await B24Js.initializeB24Frame()
 
-          // landing.site.getFolders returns a single page (max 50 records). For the whole result set
-          // use a list helper: $b24.actions.v2.callList.make() returns every record as one
-          // array, $b24.actions.v2.fetchList.make() yields them in chunks (async generator).
-          // NOTE: the list helpers do not accept `order` (it is excluded from their params, so
-          // passing it is a TS error) — keep this call.make + `start` variant when sort matters.
+          // landing.site.getFolders has no pagination: it returns all matching folders in one response
           const response = await $b24.actions.v2.call.make({
             method: 'landing.site.getFolders',
             params: {
@@ -208,7 +199,6 @@
                 '=DELETED': 'N',
                 ACTIVE: 'Y',
               },
-              start: 0,
             },
             requestId: B24Js.Text.getUuidRfc4122()
           })
@@ -456,7 +446,7 @@ HTTP-статус: **200**
 || **result**
 [`object[]`](../../data-types.md) | Список папок сайта [(подробное описание)](#folder). Папки отсортированы по `DATE_MODIFY` от новых к старым. Постраничной навигации нет: метод возвращает все подходящие папки.
 
-Метод возвращает `result: []` без ошибки, если подходящих папок нет, сайта с `siteId` нет или у пользователя нет права «просмотр» этого сайта ||
+Метод возвращает `result: []` без ошибки, если подходящих папок нет, сайта с `siteId` нет или у пользователя нет права «просмотр» этого сайта. Для базы знаний пустой массив также вернется, если `scope` не передан или не совпадает с типом сайта [(подробнее)](../types.md) ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -487,9 +477,9 @@ HTTP-статус: **200**
 || **MODIFIED_BY_ID**
 [`string`](../../data-types.md) | Идентификатор пользователя, изменившего папку ||
 || **DATE_CREATE**
-[`string`](../../data-types.md) | Дата и время создания в строковом формате ||
+[`string`](../../data-types.md) | Дата и время создания в формате, который задан в настройках портала, например `11/12/2021 08:39:53 pm`. Для разбора используйте `DATE_CREATE_ISO` ||
 || **DATE_MODIFY**
-[`string`](../../data-types.md) | Дата и время изменения в строковом формате ||
+[`string`](../../data-types.md) | Дата и время изменения в формате, который задан в настройках портала. Для разбора используйте `DATE_MODIFY_ISO` ||
 || **DATE_CREATE_ISO**
 [`string`](../../data-types.md) | Дата и время создания в формате ISO 8601 с часовым поясом, например `2021-11-12T20:39:53+03:00` ||
 || **DATE_MODIFY_ISO**

@@ -11,9 +11,9 @@
 
 > Scope: [`sale`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: администратор
+> Кто может выполнять метод: пользователь с доступом к Интернет-магазину
 
-Метод `sale.propertygroup.getFields` получает доступные поля групп свойств.
+Метод `sale.propertygroup.getFields` возвращает описание полей группы свойств: тип, обязательность и доступность для изменения.
 
 ## Параметры метода
 
@@ -27,7 +27,7 @@
 
 - cURL (Webhook)
 
-    ```http
+    ```bash
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
@@ -37,7 +37,7 @@
 
 - cURL (OAuth)
 
-    ```http
+    ```bash
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
@@ -146,7 +146,6 @@
 
 - PHP
 
-
     ```php
     try {
         $response = $b24Service
@@ -222,41 +221,43 @@ HTTP-статус: **200**
 
 ```json
 {
-    "result":{
-        "propertyGroup":{
-            "id":{
-                "isImmutable":false,
-                "isReadOnly":true,
-                "isRequired":false,
-                "type":"integer"
+    "result": {
+        "propertyGroup": {
+            "id": {
+                "isImmutable": false,
+                "isReadOnly": true,
+                "isRequired": false,
+                "type": "integer"
             },
-            "name":{
-                "isImmutable":false,
-                "isReadOnly":false,
-                "isRequired":true,
-                "type":"string"
+            "name": {
+                "isImmutable": false,
+                "isReadOnly": false,
+                "isRequired": true,
+                "type": "string"
             },
-            "personTypeId":{
-                "isImmutable":false,
-                "isReadOnly":false,
-                "isRequired":true,
-                "type":"integer"
+            "personTypeId": {
+                "isImmutable": false,
+                "isReadOnly": false,
+                "isRequired": true,
+                "type": "integer"
             },
-            "sort":{
-                "isImmutable":false,
-                "isReadOnly":false,
-                "isRequired":false,
-                "type":"integer"
+            "sort": {
+                "isImmutable": false,
+                "isReadOnly": false,
+                "isRequired": false,
+                "type": "integer"
             }
         }
     },
-    "time":{
-        "start":1711455574.780152,
-        "finish":1711455574.977252,
-        "duration":0.19709992408752441,
-        "processing":0.002568960189819336,
-        "date_start":"2024-03-26T15:19:34+03:00",
-        "date_finish":"2024-03-26T15:19:34+03:00"
+    "time": {
+        "start": 1796891221,
+        "finish": 1796891221.511099,
+        "duration": 0.511099100112915,
+        "processing": 0,
+        "date_start": "2026-12-10T11:27:01+03:00",
+        "date_finish": "2026-12-10T11:27:01+03:00",
+        "operating_reset_at": 1796891820,
+        "operating": 0
     }
 }
 ```
@@ -267,11 +268,37 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`object`](../../data-types.md) | Корневой элемент ответа ||
-|| **propertyGroup**
-[`object`](../../data-types.md) | Объект в формате `{"field_1": "value_1", ... "field_N": "value_N"}`, где `field` — идентификатор поля объекта [sale_order_property_group](../data-types.md), а `value` — объект типа [rest_field_description](../data-types.md) ||
+[`object`](../../data-types.md) | Корневой элемент ответа. Содержит ключ `propertyGroup` — описание полей группы свойств [(подробное описание)](#result) ||
 || **time**
-[`time`](../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
+|#
+
+#### Объект result {#result}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **propertyGroup**
+[`object`](../../data-types.md) | Объект в формате `{"field_1": "value_1", ... "field_N": "value_N"}`, где `field` — имя поля группы свойств [sale_order_property_group](../data-types.md#sale_order_property_group), а `value` — описание поля в формате [rest_field_description](../data-types.md#rest_field_description).
+
+У `personTypeId` признак `isImmutable` равен `false`, но изменить тип плательщика методом [sale.propertygroup.update](./sale-property-group-update.md) нельзя: переданное значение игнорируется ||
+|#
+
+#### Описание поля {#field-description}
+
+Каждое значение в `propertyGroup` — объект [rest_field_description](../data-types.md#rest_field_description) с ключами:
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **type**
+[`string`](../../data-types.md) | Тип данных поля. У полей группы свойств приходит `integer` или `string` ||
+|| **isRequired**
+[`boolean`](../../data-types.md) | `true`, если поле нужно передать в `add` и `update` ||
+|| **isReadOnly**
+[`boolean`](../../data-types.md) | `true`, если значение формируется автоматически и не передается в `add` и `update` ||
+|| **isImmutable**
+[`boolean`](../../data-types.md) | `true`, если значение задается при создании и не меняется при обновлении ||
 |#
 
 ## Обработка ошибок
@@ -280,8 +307,8 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error":0,
-    "error_description":"error"
+    "error": "200040300010",
+    "error_description": "Access Denied"
 }
 ```
 
@@ -290,9 +317,8 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `200040300010` | Недостаточно прав для чтения доступных полей групп  свойств ||
-|| `0` | Другие ошибки (например, фатальные ошибки) ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `200040300010` | Access Denied | Нет права на чтение в модуле Интернет-магазин ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

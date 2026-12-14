@@ -1,4 +1,4 @@
-# Изменить привязку оплаты к отгрузке sale.paymentItemShipment.update
+# Изменить привязку оплаты к отгрузке sale.paymentitemshipment.update
 
 {% note tip "" %}
 
@@ -11,9 +11,9 @@
 
 > Scope: [`sale`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: администратор
+> Кто может выполнять метод: пользователь с правом изменять данные Интернет-магазина
 
-Метод `sale.paymentItemShipment.update` изменяет привязку оплаты к отгрузке.
+Метод `sale.paymentitemshipment.update` изменяет внешний идентификатор привязки оплаты к отгрузке.
 
 ## Параметры метода
 
@@ -23,27 +23,25 @@
 || **Название**
 `тип` | **Описание** ||
 || **id***
-[`sale_payment_item_shipment.id`](../data-types.md) | Идентификатор привязки оплаты к отгрузке ||
+[`sale_payment_item_shipment.id`](../data-types.md#sale_payment_item_shipment) | Идентификатор привязки оплаты к отгрузке. Получить идентификатор можно методом [sale.paymentitemshipment.list](./sale-payment-item-shipment-list.md) ||
 || **fields***
-[`object`](../../data-types.md) | Значения полей (подробное описание приведено [ниже](#parametr-fields)) для создания привязки оплаты к отгрузке в виде структуры:
-
-```js
-fields: {
-    xmlId: 'значение'
-}
-```
-
-||
+[`object`](../../data-types.md) | Значения полей для изменения привязки [(подробное описание)](#fields) ||
 |#
 
-### Параметр fields
+### Параметр fields {#fields}
 
 #|
 || **Название**
 `тип` | **Описание** ||
 || **xmlId**
-[`string`](../../data-types.md) | Внешний идентификатор записи ||
+[`string`](../../data-types.md) | Новый внешний идентификатор привязки. Пустая строка очищает значение: в ответе `xmlId` станет `null` ||
 |#
+
+{% note info "" %}
+
+Оплату и отгрузку в существующей привязке изменить нельзя: переданные `paymentId` и `shipmentId` молча игнорируются, метод вернет привязку без изменений. Чтобы перепривязать оплату, удалите привязку методом [sale.paymentitemshipment.delete](./sale-payment-item-shipment-delete.md) и создайте новую методом [sale.paymentitemshipment.add](./sale-payment-item-shipment-add.md).
+
+{% endnote %}
 
 ## Примеры кода
 
@@ -57,7 +55,7 @@ fields: {
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":1181,"fields":{"xmlId":"myNewXmlId"}}' \
+    -d '{"id":1181,"fields":{"xmlId":"1c-shipment-2471-v2"}}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/sale.paymentitemshipment.update
     ```
 
@@ -67,7 +65,7 @@ fields: {
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":1181,"fields":{"xmlId":"myNewXmlId"},"auth":"**put_access_token_here**"}' \
+    -d '{"id":1181,"fields":{"xmlId":"1c-shipment-2471-v2"},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/sale.paymentitemshipment.update
     ```
 
@@ -88,7 +86,7 @@ fields: {
         id: number
         paymentId: number
         shipmentId: number
-        xmlId: string
+        xmlId: string | null
       }
     }
 
@@ -98,7 +96,7 @@ fields: {
         params: {
           id: 1181,
           fields: {
-            xmlId: 'myNewXmlId',
+            xmlId: '1c-shipment-2471-v2',
           },
         },
         requestId: Text.getUuidRfc4122()
@@ -133,7 +131,7 @@ fields: {
             params: {
               id: 1181,
               fields: {
-                xmlId: 'myNewXmlId',
+                xmlId: '1c-shipment-2471-v2',
               },
             },
             requestId: B24Js.Text.getUuidRfc4122()
@@ -163,7 +161,7 @@ fields: {
     from b24pysdk.errors import BitrixAPIError, BitrixSDKException
 
     fields = {
-        "xmlId": "myNewXmlId",
+        "xmlId": "1c-shipment-2471-v2",
     }
 
     try:
@@ -188,7 +186,6 @@ fields: {
 
 - PHP
 
-
     ```php
     try {
         $response = $b24Service
@@ -198,19 +195,19 @@ fields: {
                 [
                     'id' => 1181,
                     'fields' => [
-                        'xmlId' => 'myNewXmlId',
+                        'xmlId' => '1c-shipment-2471-v2',
                     ],
                 ]
             );
-    
+
         $result = $response
             ->getResponseData()
             ->getResult();
-    
+
         echo 'Success: ' . print_r($result, true);
         // Нужная вам логика обработки данных
         processData($result);
-    
+
     } catch (Throwable $e) {
         error_log($e->getMessage());
         echo 'Error updating payment item shipment: ' . $e->getMessage();
@@ -224,7 +221,7 @@ fields: {
         'sale.paymentitemshipment.update', {
             id: 1181,
             fields: {
-                xmlId: 'myNewXmlId',
+                xmlId: '1c-shipment-2471-v2',
             }
         },
         function(result) {
@@ -247,7 +244,7 @@ fields: {
         [
             'id' => 1181,
             'fields' => [
-                'xmlId' => 'myNewXmlId',
+                'xmlId' => '1c-shipment-2471-v2',
             ]
         ]
     );
@@ -264,7 +261,7 @@ fields: {
     res, err := client.Core().Call(ctx, "sale.paymentitemshipment.update", b24.Params{
     	"id": 1181,
     	"fields": b24.Params{
-    		"xmlId": "myNewXmlId",
+    		"xmlId": "1c-shipment-2471-v2",
     	},
     })
     if err != nil {
@@ -300,20 +297,22 @@ HTTP-статус: **200**
 {
     "result":{
         "paymentItemShipment":{
-            "dateInsert":"2024-04-15T09:22:26+03:00",
+            "dateInsert":"2026-12-10T11:27:56+03:00",
             "id":1181,
             "paymentId":1025,
             "shipmentId":2471,
-            "xmlId":"myNewXmlId"
+            "xmlId":"1c-shipment-2471-v2"
         }
     },
     "time":{
-        "start":1713167192.849789,
-        "finish":1713167193.547071,
-        "duration":0.697282075881958,
-        "processing":0.4292449951171875,
-        "date_start":"2024-04-15T10:46:32+03:00",
-        "date_finish":"2024-04-15T10:46:33+03:00"
+        "start":1796891311.205317,
+        "finish":1796891311.702843,
+        "duration":0.4975259304046631,
+        "processing":0,
+        "date_start":"2026-12-10T11:28:31+03:00",
+        "date_finish":"2026-12-10T11:28:31+03:00",
+        "operating_reset_at":1796891911,
+        "operating":0.2617049217224121
     }
 }
 ```
@@ -326,9 +325,9 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../data-types.md) | Корневой элемент ответа ||
 || **paymentItemShipment**
-[`sale_payment_item_shipment`](../data-types.md) | Объект с информацией об обновленной привязке оплаты к отгрузке ||
+[`sale_payment_item_shipment`](../data-types.md#sale_payment_item_shipment) | Объект с данными привязки оплаты к отгрузке после изменения ||
 || **time**
-[`time`](../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
@@ -337,7 +336,7 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error":201240400001,
+    "error":"201240400001",
     "error_description":"payment item is not exists"
 }
 ```
@@ -347,18 +346,17 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `201240400001` | Обновляемая привязка оплаты к отгрузке не найдена ||
-|| `200040300020` | Недостаточно прав для обновления привязки оплаты к отгрузке ||
-|| `100` | Не указан параметр `id` ||
-|| `100` | Не указан или пустой параметр `fields` ||
-|| `0` | Не переданы обязательные поля структуры `fields` ||
-|| `0` | Другие ошибки (например, фатальные ошибки) ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `201240400001` | payment item is not exists | Привязка с переданным `id` не найдена. Ошибка возвращается и для нечислового `id`, и для идентификатора привязки элемента корзины к оплате ||
+|| `400` | `100` | Could not find value for parameter {id} | Не передан параметр `id` ||
+|| `400` | `100` | Could not find value for parameter {fields} | Не передан параметр `fields` ||
+|| `400` | `100` | Invalid value {abc} to match with parameter {fields}. Should be value of type array. | В `fields` передан не объект. В тексте указано переданное значение ||
+|| `400` | `200040300020` | Access Denied | Нет права на изменение в Интернет-магазине ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 
-## Продолжите изучение 
+## Продолжите изучение
 
 - [{#T}](./index.md)
 - [{#T}](./sale-payment-item-shipment-add.md)

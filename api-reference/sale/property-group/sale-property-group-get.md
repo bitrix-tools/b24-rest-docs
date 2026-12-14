@@ -11,9 +11,9 @@
 
 > Scope: [`sale`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: администратор
+> Кто может выполнять метод: пользователь с доступом к Интернет-магазину
 
-Метод `sale.propertygroup.get` получает значения всех полей группы свойств.
+Метод `sale.propertygroup.get` возвращает значения всех полей группы свойств по идентификатору.
 
 ## Параметры метода
 
@@ -23,7 +23,7 @@
 || **Название**
 `тип` | **Описание** ||
 || **id***
-[`sale_order_property_group.id`](../data-types.md) | Идентификатор группы свойств ||
+[`sale_order_property_group.id`](../data-types.md#sale_order_property_group) | Идентификатор группы свойств. Получить его можно методом [sale.propertygroup.list](./sale-property-group-list.md) ||
 |#
 
 ## Примеры кода
@@ -34,7 +34,7 @@
 
 - cURL (Webhook)
 
-    ```http
+    ```bash
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
@@ -44,7 +44,7 @@
 
 - cURL (OAuth)
 
-    ```http
+    ```bash
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
@@ -68,7 +68,7 @@
         id: number
         name: string
         personTypeId: number
-        sort: number
+        sort: number | null
       }
     }
 
@@ -157,7 +157,6 @@
 
 - PHP
 
-
     ```php
     try {
         $response = $b24Service
@@ -238,7 +237,7 @@
     	ID           b24.ID `json:"id"`
     	Name         string `json:"name"`
     	PersonTypeID b24.ID `json:"personTypeId"`
-    	Sort         int    `json:"sort"`
+    	Sort         *int   `json:"sort"`
     }
     if err := json.Unmarshal(raw, &item); err != nil {
     	return fmt.Errorf("разбор ответа: %w", err)
@@ -254,21 +253,23 @@ HTTP-статус: **200**
 
 ```json
 {
-    "result":{
-        "propertyGroup":{
-            "id":10,
-            "name":"Служба доставки",
-            "personTypeId":4,
-            "sort":100
+    "result": {
+        "propertyGroup": {
+            "id": 10,
+            "name": "Данные для доставки",
+            "personTypeId": 5,
+            "sort": 200
         }
     },
-    "time":{
-        "start":1711455022.718165,
-        "finish":1711455022.90226,
-        "duration":0.18409514427185059,
-        "processing":0.018402099609375,
-        "date_start":"2024-03-26T15:10:22+03:00",
-        "date_finish":"2024-03-26T15:10:22+03:00"
+    "time": {
+        "start": 1796891295,
+        "finish": 1796891295.294916,
+        "duration": 0.29491591453552246,
+        "processing": 0,
+        "date_start": "2026-12-10T11:28:15+03:00",
+        "date_finish": "2026-12-10T11:28:15+03:00",
+        "operating_reset_at": 1796891880,
+        "operating": 0
     }
 }
 ```
@@ -281,9 +282,9 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../data-types.md) | Корневой элемент ответа ||
 || **propertyGroup**
-[`sale_order_property_group`](../data-types.md) | Информация о группе свойств ||
+[`sale_order_property_group`](../data-types.md#sale_order_property_group) | Объект с данными группы свойств ||
 || **time**
-[`time`](../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
@@ -292,8 +293,8 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error":200940400001,
-    "error_description":"property group is not exists"
+    "error": "200940400001",
+    "error_description": "property group is not exists"
 }
 ```
 
@@ -302,11 +303,10 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `200940400001` | Группа свойств не найдена ||
-|| `200040300010` | Недостаточно прав для чтения группы свойств ||
-|| `100` | Не указан параметр `id` ||
-|| `0` | Другие ошибки (например, фатальные ошибки) ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `200940400001` | property group is not exists | Группа свойств с переданным `id` не найдена или в `id` передано нечисловое значение ||
+|| `400` | `100` | Could not find value for parameter {id} | Не передан параметр `id` ||
+|| `400` | `200040300010` | Access Denied | Нет права на чтение в модуле Интернет-магазин ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
@@ -319,3 +319,5 @@ HTTP-статус: **400**
 - [{#T}](./sale-property-group-list.md)
 - [{#T}](./sale-property-group-delete.md)
 - [{#T}](./sale-property-group-get-fields.md)
+- [{#T}](../property/sale-property-list.md)
+- [{#T}](../shipment-property/sale-shipment-property-list.md)

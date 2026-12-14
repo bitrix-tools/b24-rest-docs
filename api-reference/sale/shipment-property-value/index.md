@@ -9,36 +9,46 @@
 
 {% endnote %}
 
-При создании [свойства отгрузки](../shipment-property/index.md) можно сразу задать значения. В заказе три книги, которые нужно отправить по разным адресам. Создайте свойство отгрузки «Адрес доставки» с тремя значениями. Если адрес доставки поменялся, измените значение свойства отгрузки с помощью методов `sale.shipmentpropertyvalue.*`.
+Значение свойства отгрузки — это данные конкретной отгрузки по одному [свойству отгрузки](../shipment-property/index.md): например, комментарий для курьера или этаж доставки. Свойство задает поле для всех отгрузок, а значение хранит то, что заполнено в одной отгрузке. Методы `sale.shipmentpropertyvalue.*` читают, задают, очищают и удаляют такие значения.
 
 > Быстрый переход: [все методы](#all-methods)
->
-> Пользовательская документация: [Что такое персональный раздел покупателя в интернет-магазине](https://helpdesk.bitrix24.ru/open/28803756/)
 
-## Связь значений свойств отгрузки с другими объектами
+## Связь с другими объектами
 
-**Отгрузки.** Укажите идентификатор отгрузки. Список идентификаторов можно получить методом [sale.shipment.list](../shipment/sale-shipment-list.md).
+Значение связывает отгрузку и свойство отгрузки. Поля значения описаны в справочнике [sale_shipment_property_value](../data-types.md#sale_shipment_property_value).
 
-**Свойства отгрузки.** Создайте свойства отгрузки с помощью методов [sale.shipmentproperty.*](../shipment-property/index.md).
+**Отгрузка.** Значение принадлежит одной отгрузке — поле `shipmentId`. В метод [sale.shipmentpropertyvalue.modify](./sale-shipment-property-value-modify.md) идентификатор отгрузки передается в `fields.shipment.id`. Получить его можно методом [sale.shipment.list](../shipment/sale-shipment-list.md) с фильтром по `orderId`.
+
+**Свойство отгрузки.** Значение относится к одному свойству — поле `shipmentPropsId`. Свойства создают и настраивают методы [sale.shipmentproperty.*](../shipment-property/index.md), список с идентификаторами возвращает [sale.shipmentproperty.list](../shipment-property/sale-shipment-property-list.md).
+
+**Заказ.** Отгрузка входит в заказ. Значения свойств самого заказа — это другой объект, с ним работают методы [sale.propertyvalue.*](../property-value/index.md).
 
 ## Как начать работу
 
 1. Получите идентификатор отгрузки методом [sale.shipment.list](../shipment/sale-shipment-list.md).
-2. Получите идентификатор свойства отгрузки методом [sale.shipmentproperty.list](../shipment-property/sale-shipment-property-list.md).
-3. Измените значения свойства методом [sale.shipmentpropertyvalue.modify](./sale-shipment-property-value-modify.md).
-4. Проверьте значения методом [sale.shipmentpropertyvalue.get](./sale-shipment-property-value-get.md) или [sale.shipmentpropertyvalue.list](./sale-shipment-property-value-list.md).
+2. Получите текущие значения свойств отгрузки методом [sale.shipmentpropertyvalue.list](./sale-shipment-property-value-list.md) с фильтром `{"@shipmentId": [4120]}`, где `4120` — идентификатор отгрузки. В ответе есть `shipmentPropsId` каждого свойства.
+3. Задайте новые значения методом [sale.shipmentpropertyvalue.modify](./sale-shipment-property-value-modify.md): передайте идентификатор отгрузки и пары `shipmentPropsId` + `value`.
+4. Проверьте одно значение по его `id` методом [sale.shipmentpropertyvalue.get](./sale-shipment-property-value-get.md).
+
+## Формат значения
+
+Формат `value` зависит от типа свойства отгрузки — поля `type` и `multiple` в ответе [sale.shipmentproperty.get](../shipment-property/sale-shipment-property-get.md). Что передавать для каждого типа, описано в таблице [Формат value](./sale-shipment-property-value-modify.md#value).
+
+## Ограничения и особенности
+
+Значения создаются автоматически при создании отгрузки — по одному на каждое свойство, подходящее отгрузке. Отдельного метода `add` нет. Особенности изменения, удаления и постраничного обхода описаны на страницах [sale.shipmentpropertyvalue.modify](./sale-shipment-property-value-modify.md), [sale.shipmentpropertyvalue.delete](./sale-shipment-propertyvalue-delete.md) и [sale.shipmentpropertyvalue.list](./sale-shipment-property-value-list.md).
 
 ## Обзор методов {#all-methods}
 
 > Scope: [`sale`](../../scopes/permissions.md)
 >
-> Кто может выполнять методы: администратор
+> Кто может выполнять методы: получать значения и описание полей — пользователь с доступом к Интернет-магазину, изменять и удалять значения — пользователь с правом изменять данные Интернет-магазина
 
 #|
 || **Метод** | **Описание** ||
-|| [sale.shipmentpropertyvalue.modify](./sale-shipment-property-value-modify.md) | Обновляет значения свойства отгрузки ||
-|| [sale.shipmentpropertyvalue.get](./sale-shipment-property-value-get.md) | Возвращает значения свойства отгрузки ||
-|| [sale.shipmentpropertyvalue.list](./sale-shipment-property-value-list.md) | Возвращает список значений свойства отгрузки ||
-|| [sale.shipmentpropertyvalue.delete](./sale-shipment-propertyvalue-delete.md) | Удаляет значения свойства отгрузки ||
-|| [sale.shipmentpropertyvalue.getFields](./sale-shipment-property-value-get-fields.md) | Возвращает доступные поля значений свойства отгрузки ||
+|| [sale.shipmentpropertyvalue.modify](./sale-shipment-property-value-modify.md) | Обновляет значения свойств отгрузки ||
+|| [sale.shipmentpropertyvalue.get](./sale-shipment-property-value-get.md) | Возвращает значение свойства отгрузки по идентификатору ||
+|| [sale.shipmentpropertyvalue.list](./sale-shipment-property-value-list.md) | Возвращает список значений свойств отгрузки ||
+|| [sale.shipmentpropertyvalue.delete](./sale-shipment-propertyvalue-delete.md) | Удаляет значение свойства отгрузки ||
+|| [sale.shipmentpropertyvalue.getFields](./sale-shipment-property-value-get-fields.md) | Возвращает описание полей значения свойства отгрузки ||
 |#

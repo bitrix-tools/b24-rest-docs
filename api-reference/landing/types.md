@@ -55,18 +55,26 @@
 
 ## Что меняется в специальных скоупах
 
-Специальные скоупы меняют не только выборку сайтов и страниц, но и набор доступных блоков и настроек сайта.
+Специальные скоупы меняют не только выборку сайтов и страниц, но и набор доступных блоков и [дополнительных полей сайта](./site/additional-fields.md). Поля недоступных групп методы молча пропускают при записи и не возвращают при чтении.
 
 #|
-|| **Скоуп** | **Что меняется для пользователя** ||
-|| `KNOWLEDGE` | Методы работают только с базами знаний. Часть настроек сайта недоступна, например SEO-поля, аналитика, пиксели, пользовательский код, favicon, баннер cookies, виджет Битрикс24, настройки каталога и оптимизации ||
-|| `GROUP` | Методы работают только с базами знаний групп. Ограничения по настройкам такие же, как у `KNOWLEDGE` ||
-|| `VIBE` | Методы работают только с главной страницей и вайбом. Кроме общих ограничений, недоступна часть настроек оформления, например темы шрифтов, анимация появления страницы и кнопка возврата вверх ||
+|| **Скоуп** | **Что меняется** | **Недоступные группы полей `ADDITIONAL_FIELDS`** ||
+|| `KNOWLEDGE` | Методы работают только с базами знаний | `B24BUTTON_*` — виджет Битрикс24, `COOKIES_*` — баннер cookies, `COPYRIGHT_*` — подпись Битрикс24, `CSSBLOCK_*` и `HEADBLOCK_*` — пользовательский код, `FAVICON_*`, `GACOUNTER_*`, `GTM_*`, `YACOUNTER_*`, `PIXELFB_*`, `PIXELVK_*` — аналитика и пиксели, `METAMAIN_*`, `METAROBOTS_*`, `METAGOOGLEVERIFICATION_*`, `METAYANDEXVERIFICATION_*`, `ROBOTS_*` — SEO, `SETTINGS_*` — настройки магазина, `SPEED_*` — оптимизация ||
+|| `GROUP` | Методы работают только с базами знаний групп | Те же группы, что у `KNOWLEDGE` ||
+|| `VIBE` | Методы работают только с главной страницей и вайбом | Все группы, недоступные в `KNOWLEDGE`, а также `THEMEFONTS_*` — шрифты, `TRANSITION_*` — анимация перехода между страницами, `UP_*` — кнопка возврата вверх ||
 |#
 
 ## Что важно знать
 
-- При создании сайта `fields.TYPE` должен быть доступен в текущем `scope`, иначе метод [landing.site.add](./site/landing-site-add.md) вернет ошибку `ACCESS_DENIED`. Для баз знаний значение `scope` должно совпадать с `fields.TYPE`
+- При создании сайта `fields.TYPE` должен быть доступен в текущем `scope`, иначе метод [landing.site.add](./site/landing-site-add.md) вернет ошибку `ACCESS_DENIED`. Для баз знаний значение `scope` должно совпадать с `fields.TYPE`. Например, запрос с `"scope": "KNOWLEDGE"` и `"TYPE": "PAGE"` вернет HTTP-статус 400 и ответ:
+
+  ```json
+  {
+      "error": "ACCESS_DENIED",
+      "error_description": "Доступ на создание сайта запрещен."
+  }
+  ```
+
 - Метод [landing.site.update](./site/landing-site-update.md) новый `fields.TYPE` с `scope` не сверяет: тип можно сменить, например, с `PAGE` на `KNOWLEDGE`, и после этого сайт доступен только с `scope` равным `KNOWLEDGE`
 - Значение `MAINPAGE` принимает только параметр `scope`. В `fields.TYPE` оно не работает: [landing.site.add](./site/landing-site-add.md) вернет ошибку `ACCESS_DENIED`, [landing.site.update](./site/landing-site-update.md) — ошибку `BX_INVALID_VALUE`. Для главной страницы передавайте в `fields.TYPE` значение `VIBE`
 - В фильтре по типу точное значение работает, только если оно одно и доступно в текущем `scope`. Если передан массив или тип вне текущего `scope`, фильтр по типу не применяется и метод возвращает все типы этого `scope`. Для баз знаний передавайте `scope` с тем же значением, что и в фильтре по типу
@@ -111,6 +119,187 @@
     }
 }
 ```
+
+### Полный пример запроса со scope
+
+Запрос получает первые две страницы базы знаний с идентификатором `45` методом [landing.landing.getList](./page/methods/landing-landing-get-list.md). Параметр `scope` передается на верхнем уровне тела запроса, рядом с `params`.
+
+{% list tabs %}
+
+- cURL (Webhook)
+
+    ```bash
+    curl -X POST \
+      -H "Content-Type: application/json" \
+      -H "Accept: application/json" \
+      -d '{
+        "scope": "KNOWLEDGE",
+        "params": {
+          "select": ["ID", "TITLE", "SITE_ID"],
+          "filter": {"SITE_ID": 45},
+          "order": {"ID": "asc"},
+          "limit": 2
+        }
+      }' \
+      https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/landing.landing.getList
+    ```
+
+- cURL (OAuth)
+
+    ```bash
+    curl -X POST \
+      -H "Content-Type: application/json" \
+      -H "Accept: application/json" \
+      -d '{
+        "scope": "KNOWLEDGE",
+        "params": {
+          "select": ["ID", "TITLE", "SITE_ID"],
+          "filter": {"SITE_ID": 45},
+          "order": {"ID": "asc"},
+          "limit": 2
+        },
+        "auth": "**put_access_token_here**"
+      }' \
+      https://**put_your_bitrix24_address**/rest/landing.landing.getList
+    ```
+
+- JS (TS)
+
+    ```ts
+    // This snippet is an ES module: top-level await requires type="module" or a bundler.
+    // $b24 is an already-initialized SDK instance (see the SDK "Get started" guide).
+    import { Text } from '@bitrix24/b24jssdk'
+    import type { B24Frame } from '@bitrix24/b24jssdk'
+
+    declare const $b24: B24Frame
+
+    type KnowledgePage = {
+      ID: string
+      TITLE: string
+      SITE_ID: string
+      DOMAIN_ID: string
+    }
+
+    try {
+      const response = await $b24.actions.v2.call.make<KnowledgePage[]>({
+        method: 'landing.landing.getList',
+        params: {
+          // scope is a top-level parameter, next to params
+          scope: 'KNOWLEDGE',
+          params: {
+            select: ['ID', 'TITLE', 'SITE_ID'],
+            filter: { SITE_ID: 45 },
+            order: { ID: 'asc' },
+            limit: 2,
+          },
+        },
+        requestId: Text.getUuidRfc4122()
+      })
+
+      if (!response.isSuccess) {
+        console.error(response.getErrorMessages().join('; '))
+      } else {
+        // An empty array usually means that scope is missing or does not match the site type
+        console.info(response.getData()!.result)
+      }
+    } catch (error) {
+      console.error(error)
+    }
+    ```
+
+- PHP
+
+    ```php
+    try {
+        $response = $b24Service
+            ->core
+            ->call(
+                'landing.landing.getList',
+                [
+                    // scope передается на верхнем уровне, рядом с params
+                    'scope' => 'KNOWLEDGE',
+                    'params' => [
+                        'select' => ['ID', 'TITLE', 'SITE_ID'],
+                        'filter' => ['SITE_ID' => 45],
+                        'order' => ['ID' => 'asc'],
+                        'limit' => 2,
+                    ],
+                ]
+            );
+
+        $result = $response
+            ->getResponseData()
+            ->getResult();
+
+        print_r($result);
+    } catch (Throwable $e) {
+        error_log($e->getMessage());
+        echo 'Error getting pages: ' . $e->getMessage();
+    }
+    ```
+
+- BX24.js
+
+    ```js
+    BX24.callMethod(
+        'landing.landing.getList',
+        {
+            scope: 'KNOWLEDGE',
+            params: {
+                select: ['ID', 'TITLE', 'SITE_ID'],
+                filter: { SITE_ID: 45 },
+                order: { ID: 'asc' },
+                limit: 2
+            }
+        },
+        function(result)
+        {
+            if (result.error())
+            {
+                console.error(result.error());
+            }
+            else
+            {
+                console.info(result.data());
+            }
+        }
+    );
+    ```
+
+{% endlist %}
+
+Ответ со страницами базы знаний:
+
+```json
+{
+    "result": [
+        {
+            "ID": "287",
+            "TITLE": "База знаний в светлой теме",
+            "SITE_ID": "45",
+            "DOMAIN_ID": "0"
+        },
+        {
+            "ID": "289",
+            "TITLE": "Результаты поиска",
+            "SITE_ID": "45",
+            "DOMAIN_ID": "0"
+        }
+    ],
+    "time": {
+        "start": 1796928379,
+        "finish": 1796928379.871743,
+        "duration": 0.8717429637908936,
+        "processing": 0,
+        "date_start": "2026-12-10T21:46:19+03:00",
+        "date_finish": "2026-12-10T21:46:19+03:00",
+        "operating_reset_at": 1796928960,
+        "operating": 0
+    }
+}
+```
+
+Если тот же запрос отправить без `scope`, метод не найдет страницы базы знаний и вернет пустой массив `"result": []`. Ошибки при этом не будет, поэтому пустой результат для базы знаний обычно означает, что `scope` не передан или не совпадает с типом сайта.
 
 ## Продолжите изучение
 

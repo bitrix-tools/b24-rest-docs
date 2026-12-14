@@ -11,9 +11,9 @@
 
 > Scope: [`sale`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: администратор
+> Кто может выполнять метод: пользователь с правом изменять данные Интернет-магазина
 
-Метод `sale.propertygroup.add` создает группу свойств.
+Метод `sale.propertygroup.add` создает группу свойств для типа плательщика.
 
 ## Параметры метода
 
@@ -23,10 +23,10 @@
 || **Название**
 `тип` | **Описание** ||
 || **fields***
-[`object`](../../data-types.md) | Значения полей для создания группы свойств ||
+[`object`](../../data-types.md) | Поля новой группы свойств [(подробное описание)](#fields) ||
 |#
 
-### Параметр fields
+### Параметр fields {#fields}
 
 {% include [Сноска об обязательных параметрах](../../../_includes/required.md) %}
 
@@ -34,12 +34,22 @@
 || **Название**
 `тип` | **Описание** ||
 || **personTypeId***
-[`sale_person_type.id`](../data-types.md) | Идентификатор типа плательщика ||
+[`sale_person_type.id`](../data-types.md#sale_person_type) | Идентификатор типа плательщика, для которого создается группа. Получить идентификатор можно методом [sale.persontype.list](../person-type/sale-person-type-list.md).
+
+Изменить тип плательщика после создания группы нельзя ||
 || **name***
-[`string`](../../data-types.md) | Название группы свойств ||
+[`string`](../../data-types.md) | Название группы, которое видит покупатель при оформлении заказа, например `Данные для доставки`. Пустая строка и строка из одних пробелов не принимаются ||
 || **sort**
-[`integer`](../../data-types.md) | Сортировка ||
+[`integer`](../../data-types.md) | Порядок вывода группы среди групп типа плательщика. По умолчанию `100`.
+
+Значение `0` и нечисловое значение сохраняются как `0`, а в ответах методов приходит `null` ||
 |#
+
+{% note tip "" %}
+
+Имена полей передавайте в camelCase. Поле `id` назначается автоматически: переданное значение игнорируется. Поля, которых нет в таблице, игнорируются без ошибки.
+
+{% endnote %}
 
 ## Примеры кода
 
@@ -49,21 +59,21 @@
 
 - cURL (Webhook)
 
-    ```http
+    ```bash
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"fields":{"personTypeId":3,"name":"Новая группа свойств","sort":100}}' \
+    -d '{"fields":{"personTypeId":5,"name":"Новая группа свойств","sort":100}}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/sale.propertygroup.add
     ```
 
 - cURL (OAuth)
 
-    ```http
+    ```bash
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"fields":{"personTypeId":3,"name":"Новая группа свойств","sort":100},"auth":"**put_access_token_here**"}' \
+    -d '{"fields":{"personTypeId":5,"name":"Новая группа свойств","sort":100},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/sale.propertygroup.add
     ```
 
@@ -83,7 +93,7 @@
         id: number
         name: string
         personTypeId: number
-        sort: number
+        sort: number | null
       }
     }
 
@@ -92,8 +102,8 @@
         method: 'sale.propertygroup.add',
         params: {
           fields: {
-            personTypeId: 3,
-            name: 'New property group',
+            personTypeId: 5,
+            name: 'Новая группа свойств',
             sort: 100,
           },
         },
@@ -128,8 +138,8 @@
             method: 'sale.propertygroup.add',
             params: {
               fields: {
-                personTypeId: 3,
-                name: 'New property group',
+                personTypeId: 5,
+                name: 'Новая группа свойств',
                 sort: 100,
               },
             },
@@ -160,7 +170,7 @@
     from b24pysdk.errors import BitrixAPIError, BitrixSDKException
 
     fields = {
-        "personTypeId": 3,
+        "personTypeId": 5,
         "name": "Новая группа свойств",
         "sort": 100,
     }
@@ -186,7 +196,6 @@
 
 - PHP
 
-
     ```php
     try {
         $response = $b24Service
@@ -195,7 +204,7 @@
                 'sale.propertygroup.add',
                 [
                     'fields' => [
-                        'personTypeId' => 3,
+                        'personTypeId' => 5,
                         'name'        => 'Новая группа свойств',
                         'sort'        => 100,
                     ],
@@ -222,7 +231,7 @@
     BX24.callMethod(
         "sale.propertygroup.add", {
             "fields": {
-                "personTypeId": 3,
+                "personTypeId": 5,
                 "name": "Новая группа свойств",
                 "sort": 100,
             }
@@ -246,7 +255,7 @@
         'sale.propertygroup.add',
         [
             'fields' => [
-                'personTypeId' => 3,
+                'personTypeId' => 5,
                 'name' => 'Новая группа свойств',
                 'sort' => 100,
             ]
@@ -264,7 +273,7 @@
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "sale.propertygroup.add", b24.Params{
     	"fields": b24.Params{
-    		"personTypeId": 3,
+    		"personTypeId": 5,
     		"name":         "Новая группа свойств",
     		"sort":         100,
     	},
@@ -283,7 +292,7 @@
     	ID           b24.ID `json:"id"`
     	Name         string `json:"name"`
     	PersonTypeID b24.ID `json:"personTypeId"`
-    	Sort         int    `json:"sort"`
+    	Sort         *int   `json:"sort"`
     }
     if err := json.Unmarshal(raw, &item); err != nil {
     	return fmt.Errorf("разбор ответа: %w", err)
@@ -299,21 +308,23 @@ HTTP-статус: **200**
 
 ```json
 {
-    "result":{
-        "propertyGroup":{
-            "id":16,
-            "name":"Новая группа свойств",
-            "personTypeId":3,
-            "sort":100
+    "result": {
+        "propertyGroup": {
+            "id": 16,
+            "name": "Новая группа свойств",
+            "personTypeId": 5,
+            "sort": 100
         }
     },
-    "time":{
-        "start":1711451989.729911,
-        "finish":1711451989.907491,
-        "duration":0.1775798797607422,
-        "processing":0.008534908294677734,
-        "date_start":"2024-03-26T14:19:49+03:00",
-        "date_finish":"2024-03-26T14:19:49+03:00"
+    "time": {
+        "start": 1796891233,
+        "finish": 1796891235.104967,
+        "duration": 2.1049671173095703,
+        "processing": 2,
+        "date_start": "2026-12-10T11:27:13+03:00",
+        "date_finish": "2026-12-10T11:27:15+03:00",
+        "operating_reset_at": 1796891820,
+        "operating": 1.281113862991333
     }
 }
 ```
@@ -326,9 +337,10 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../data-types.md) | Корневой элемент ответа ||
 || **propertyGroup**
-[`sale_order_property_group`](../data-types.md) | Объект с информацией о добавленной группе свойств ||
+[`sale_order_property_group`](../data-types.md#sale_order_property_group) | Объект с данными созданной группы свойств:
+- `id` — идентификатор созданной группы. Передавайте его в поле `propsGroupId` при создании свойств заказа ||
 || **time**
-[`time`](../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
@@ -337,8 +349,8 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error":0,
-    "error_description":"Required fields: name"
+    "error": "ERROR_NO_PERSON_TYPE",
+    "error_description": "Тип плательщика с кодом 99 не найден"
 }
 ```
 
@@ -347,12 +359,12 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `200950000006` | Передано пустое значение одного из обязательных полей ||
-|| `200040300020` | Недостаточно прав для добавления группы свойств ||
-|| `100` | Не указан или пустой параметр `fields` ||
-|| `0` | Не переданы обязательные поля ||
-|| `0` | Другие ошибки (например, фатальные ошибки) ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `ERROR_NO_PERSON_TYPE` | Тип плательщика с кодом `ID` не найден | Тип плательщика с переданным `personTypeId` не существует ||
+|| `400` | `200950000006` | Пустое значение | В `personTypeId` передано `0`, отрицательное или нечисловое значение, или `name` — пустая строка или строка из одних пробелов ||
+|| `400` | `0` | Required fields: `список полей` | В `fields` нет `personTypeId` или `name`, в тексте перечислены пропущенные поля. Ошибка возникает и при передаче имен полей в верхнем регистре, например `PERSON_TYPE_ID` ||
+|| `400` | `100` | Could not find value for parameter {fields} | Не передан параметр `fields` ||
+|| `400` | `200040300020` | Access Denied | Нет права на изменение в модуле Интернет-магазин ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
@@ -365,3 +377,5 @@ HTTP-статус: **400**
 - [{#T}](./sale-property-group-list.md)
 - [{#T}](./sale-property-group-delete.md)
 - [{#T}](./sale-property-group-get-fields.md)
+- [{#T}](../property/sale-property-add.md)
+- [{#T}](../shipment-property/sale-shipment-property-add.md)

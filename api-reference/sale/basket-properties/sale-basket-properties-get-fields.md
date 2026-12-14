@@ -1,4 +1,4 @@
-# Получить поля элементов свойств корзины sale.basketproperties.getFields
+# Получить описание полей свойства позиции корзины sale.basketproperties.getFields
 
 {% note tip "" %}
 
@@ -13,7 +13,7 @@
 >
 > Кто может выполнять метод: любой пользователь
 
-Метод `sale.basketproperties.getFields` возвращает описание полей свойства элемента (позиции) корзины. Каждое поле описывается в виде структуры настроек (`rest_field_description`).
+Метод `sale.basketproperties.getFields` возвращает описание полей свойства позиции корзины: тип, обязательность и возможность изменения.
 
 ## Параметры метода
 
@@ -27,7 +27,7 @@
 
 - cURL (Webhook)
 
-    ```http
+    ```bash
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
@@ -37,7 +37,7 @@
 
 - cURL (OAuth)
 
-    ```http
+    ```bash
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
@@ -143,8 +143,8 @@
     except Exception as error:
         print(f"Непредвиденная ошибка: {error}")
     ```
-- PHP
 
+- PHP
 
     ```php
     try {
@@ -160,8 +160,6 @@
             ->getResult();
     
         echo 'Success: ' . print_r($result, true);
-        // Нужная вам логика обработки данных
-        processData($result);
     
     } catch (Throwable $e) {
         error_log($e->getMessage());
@@ -277,12 +275,13 @@ HTTP-статус: **200**
         }
     },
     "time": {
-        "start": 1714036549.130012,
-        "finish": 1714036550.38785,
-        "duration": 1.2578380107879639,
-        "processing": 0.042649030685424805,
-        "date_start": "2024-04-25T11:15:49+02:00",
-        "date_finish": "2024-04-25T11:15:50+02:00",
+        "start": 1796891217,
+        "finish": 1796891217.971281,
+        "duration": 0.9712810516357422,
+        "processing": 0,
+        "date_start": "2026-12-10T11:26:57+03:00",
+        "date_finish": "2026-12-10T11:26:57+03:00",
+        "operating_reset_at": 1796891760,
         "operating": 0
     }
 }
@@ -294,27 +293,42 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`object`](../../data-types.md) | Корневой элемент ответа ||
-|| **basketProperties**
-[`object`](../../data-types.md) | Объект в формате `{"field_1": "value_1", ... "field_N": "value_N"}`. Где `field` — идентификатор поля объекта [`sale_basket_item_property`](../data-types.md#sale_basket_item_property), а `value` — объект типа [rest_field_description](../data-types.md#rest_field_description) ||
+[`object`](../../data-types.md) | Корневой элемент ответа. Содержит ключ `basketProperties` — описание полей свойства позиции корзины [(подробное описание)](#result) ||
 || **time**
-[`time`](../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
+|#
+
+#### Объект result {#result}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **basketProperties**
+[`object`](../../data-types.md) | Объект в формате `{"field_1": "value_1", ... "field_N": "value_N"}`, где `field` — имя поля свойства позиции корзины [sale_basket_item_property](../data-types.md#sale_basket_item_property), а `value` — описание поля в формате [rest_field_description](../data-types.md#rest_field_description).
+
+Изменить `basketId` методом [sale.basketproperties.update](./sale-basket-properties-update.md) нельзя: переданное значение игнорируется ||
+|#
+
+#### Описание поля {#field-description}
+
+Каждое значение в `basketProperties` — объект [rest_field_description](../data-types.md#rest_field_description) с ключами:
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **type**
+[`string`](../../data-types.md) | Тип данных поля. У полей свойства позиции корзины приходит `integer` или `string` ||
+|| **isRequired**
+[`boolean`](../../data-types.md) | `true`, если поле нужно передать в [sale.basketproperties.add](./sale-basket-properties-add.md). Поля с `isRequired: true` и `isImmutable: false` обязательны и в [sale.basketproperties.update](./sale-basket-properties-update.md) ||
+|| **isReadOnly**
+[`boolean`](../../data-types.md) | `true`, если значение формируется автоматически и не передается в `add` и `update` ||
+|| **isImmutable**
+[`boolean`](../../data-types.md) | `true`, если значение задается при создании и не меняется при обновлении ||
 |#
 
 ## Обработка ошибок
 
-HTTP-статус: **401**
-
-```json
-{
-    "error": "insufficient_scope",
-    "error_description": "The request requires higher privileges than provided by the access token"
-}
-```
-
 {% include notitle [обработка ошибок](../../../_includes/error-info.md) %}
-
-Своих ошибок у метода нет. Возможны только общие ошибки REST, например `insufficient_scope`, если у приложения или вебхука нет scope `sale`.
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 

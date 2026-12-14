@@ -19,8 +19,6 @@
 
 {% note info "" %}
 
-Метод `landing.site.getadditionalfields` возвращает только поля с непустым значением: заполненные поля сайта и поля [настроек магазина](#settings) `SETTINGS_*`, у которых есть значение по умолчанию. Незаполненные поля в ответ не попадают.
-
 Для записи используйте коды полей в объекте `ADDITIONAL_FIELDS`, например:
 
 ```json
@@ -40,15 +38,207 @@
 - код поля состоит из кода группы настроек и кода параметра через `_`, например `THEME_CODE`, `BACKGROUND_COLOR`
 - все значения передаются строками, кроме полей с типом `integer` и массивов, указанных в таблицах
 - для полей-флагов используются значения `Y` и `N`
-- по умолчанию поля вне [настроек магазина](#settings) не заданы и не сохраняются, пока их не передали. Если у поля есть значение по умолчанию, оно указано в описании поля
+- по умолчанию поля вне [настроек магазина](#settings) не заданы и не сохраняются, пока их не передали, и метод `landing.site.getadditionalfields` их не возвращает. «По умолчанию» в описании такого поля — это значение, которое сайт использует, пока поле не задано
 - флаги `*_USE` и `UP_SHOW` без значения работают как `N`. Исключения:
   - `SPEED_USE_LAZY`, `SPEED_USE_WEBPACK` и `COPYRIGHT_SHOW` без значения работают как `Y`, отключить их можно только значением `N`
   - `B24BUTTON_USE` без значения: виджет подключается, если заполнено поле `B24BUTTON_CODE`
-- набор полей зависит от типа сайта, тарифа и установленных модулей. Для баз знаний `KNOWLEDGE`, `GROUP` и главной страницы `VIBE` часть групп недоступна, список — в статье [Работа с типами сайтов и скоупами](../types.md)
+- набор полей зависит от типа сайта, тарифа и установленных модулей. В специальных [скоупах](../types.md) часть групп недоступна, и поля этих групп методы молча пропускают:
+  - `KNOWLEDGE` и `GROUP` — `B24BUTTON_*`, `COOKIES_*`, `COPYRIGHT_*`, `CSSBLOCK_*`, `FAVICON_*`, `GACOUNTER_*`, `GTM_*`, `HEADBLOCK_*`, `METAGOOGLEVERIFICATION_*`, `METAMAIN_*`, `METAROBOTS_*`, `METAYANDEXVERIFICATION_*`, `PIXELFB_*`, `PIXELVK_*`, `ROBOTS_*`, `SETTINGS_*`, `SPEED_*`, `YACOUNTER_*`
+  - `VIBE` — те же группы, а также `THEMEFONTS_*`, `TRANSITION_*` и `UP_*`
 - метод `landing.site.update` меняет только переданные в `ADDITIONAL_FIELDS` коды, остальные дополнительные поля сохраняются
+- значения полей не проверяются. Неизвестный код поля методы `landing.site.add` и `landing.site.update` молча пропускают, а недопустимое значение перечислимого поля сохраняют как есть и не возвращают ошибку. Сайт с таким значением может работать не так, как ожидается, поэтому после записи проверьте поля методом `landing.site.getadditionalfields`
 - поля SEO и мета-тегов `METAMAIN_*`, `METAOG_*`, `METAROBOTS_INDEX` описаны в статье [Дополнительные поля страницы](../page/additional-fields.md)
 - поля с файлами `BACKGROUND_PICTURE` и `FAVICON_PICTURE` при записи принимают идентификатор файла. При чтении методом `landing.site.getadditionalfields` из приложения возвращается URL файла, при вызове через вебхук — идентификатор файла
 - в полях с HTML-кодом, например `HEADBLOCK_CODE` и `METAGOOGLEVERIFICATION_META`, при вызове через вебхук фильтр безопасности портала может изменить теги: `<script>` сохраняется как `<sc ript>`, `<meta` — как `<met a`. Такой код не работает на сайте, поэтому после записи проверьте значение методом `landing.site.getadditionalfields`
+
+## Пример записи и чтения полей
+
+Запрос меняет шрифт основного текста и включает кнопку возврата вверх у сайта с идентификатором `333` методом [landing.site.update](./landing-site-update.md). Остальные дополнительные поля сайта не меняются.
+
+{% list tabs %}
+
+- cURL (Webhook)
+
+    ```bash
+    curl -X POST \
+      -H "Content-Type: application/json" \
+      -H "Accept: application/json" \
+      -d '{
+        "id": 333,
+        "fields": {
+          "ADDITIONAL_FIELDS": {
+            "THEMEFONTS_CODE": "Roboto",
+            "UP_SHOW": "Y"
+          }
+        }
+      }' \
+      https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/landing.site.update
+    ```
+
+- cURL (OAuth)
+
+    ```bash
+    curl -X POST \
+      -H "Content-Type: application/json" \
+      -H "Accept: application/json" \
+      -d '{
+        "id": 333,
+        "fields": {
+          "ADDITIONAL_FIELDS": {
+            "THEMEFONTS_CODE": "Roboto",
+            "UP_SHOW": "Y"
+          }
+        },
+        "auth": "**put_access_token_here**"
+      }' \
+      https://**put_your_bitrix24_address**/rest/landing.site.update
+    ```
+
+- JS (TS)
+
+    ```ts
+    // This snippet is an ES module: top-level await requires type="module" or a bundler.
+    // $b24 is an already-initialized SDK instance (see the SDK "Get started" guide).
+    import { Text } from '@bitrix24/b24jssdk'
+    import type { B24Frame } from '@bitrix24/b24jssdk'
+
+    declare const $b24: B24Frame
+
+    try {
+      const response = await $b24.actions.v2.call.make<boolean>({
+        method: 'landing.site.update',
+        params: {
+          id: 333,
+          fields: {
+            ADDITIONAL_FIELDS: {
+              THEMEFONTS_CODE: 'Roboto',
+              UP_SHOW: 'Y',
+            },
+          },
+        },
+        requestId: Text.getUuidRfc4122()
+      })
+
+      if (!response.isSuccess) {
+        console.error(response.getErrorMessages().join('; '))
+      } else {
+        // Values are not validated: read the fields back with landing.site.getadditionalfields
+        console.info('Site updated:', response.getData()!.result)
+      }
+    } catch (error) {
+      console.error(error)
+    }
+    ```
+
+- Python
+
+    ```python
+    from b24pysdk.errors import BitrixAPIError, BitrixSDKException
+
+    try:
+        bitrix_response = client.landing.site.update(
+            bitrix_id=333,
+            fields={
+                "ADDITIONAL_FIELDS": {
+                    "THEMEFONTS_CODE": "Roboto",
+                    "UP_SHOW": "Y",
+                },
+            },
+        ).response
+        print(bitrix_response.result)
+    except BitrixAPIError as error:
+        print(
+            "Ошибка Bitrix API",
+            f"error: {error.error}",
+            f"error_description: {error.error_description}",
+            sep="\n",
+        )
+    except BitrixSDKException as error:
+        print(f"Ошибка Bitrix SDK: {error.message}")
+    ```
+
+- PHP
+
+    ```php
+    try {
+        $response = $b24Service
+            ->core
+            ->call(
+                'landing.site.update',
+                [
+                    'id' => 333,
+                    'fields' => [
+                        'ADDITIONAL_FIELDS' => [
+                            'THEMEFONTS_CODE' => 'Roboto',
+                            'UP_SHOW' => 'Y',
+                        ],
+                    ],
+                ]
+            );
+
+        $result = $response
+            ->getResponseData()
+            ->getResult();
+
+        echo 'Success: ' . var_export($result, true);
+    } catch (Throwable $e) {
+        error_log($e->getMessage());
+        echo 'Error updating site: ' . $e->getMessage();
+    }
+    ```
+
+{% endlist %}
+
+Метод вернет `"result": true`. Ответ метода [landing.site.getadditionalfields](./landing-site-get-additional-fields.md) для этого сайта после записи — в нем заполненные поля сайта и поля `SETTINGS_*` со значениями по умолчанию:
+
+```json
+{
+    "result": {
+        "BACKGROUND_USE": "Y",
+        "BACKGROUND_COLOR": "#f4f7fb",
+        "SETTINGS_HIDE_NOT_AVAILABLE": "L",
+        "SETTINGS_HIDE_NOT_AVAILABLE_OFFERS": "N",
+        "SETTINGS_PRODUCT_SUBSCRIPTION": "Y",
+        "SETTINGS_USE_PRODUCT_QUANTITY": "Y",
+        "SETTINGS_DISPLAY_COMPARE": "Y",
+        "SETTINGS_PRICE_CODE": ["BASE"],
+        "SETTINGS_USE_PRICE_COUNT": "N",
+        "SETTINGS_SHOW_PRICE_COUNT": 1,
+        "SETTINGS_CURRENCY_ID": "RUB",
+        "SETTINGS_PRICE_VAT_INCLUDE": "Y",
+        "SETTINGS_SHOW_OLD_PRICE": "Y",
+        "SETTINGS_SHOW_DISCOUNT_PERCENT": "Y",
+        "SETTINGS_USE_ENHANCED_ECOMMERCE": "Y",
+        "SETTINGS_DATA_LAYER_NAME": "dataLayer",
+        "SETTINGS_BRAND_PROPERTY": "BRAND_REF",
+        "SETTINGS_CART_POSITION": "BL",
+        "THEME_CODE": "1construction",
+        "THEMEFONTS_CODE": "Roboto",
+        "UP_SHOW": "Y"
+    },
+    "time": {
+        "start": 1796928471,
+        "finish": 1796928471.119262,
+        "duration": 0.1192619800567627,
+        "processing": 0,
+        "date_start": "2026-12-10T21:47:51+03:00",
+        "date_finish": "2026-12-10T21:47:51+03:00",
+        "operating_reset_at": 1796929020,
+        "operating": 0
+    }
+}
+```
+
+Если сайта с таким `id` нет, у пользователя нет права «изменение настроек» сайта или сайт не относится к переданному `scope`, метод `landing.site.update` не сохранит поля и вернет HTTP-статус 400:
+
+```json
+{
+    "error": "ACCESS_DENIED",
+    "error_description": "Доступ на изменение сайта запрещен."
+}
+```
+
+Остальные ошибки записи приведены на странице метода [landing.site.update](./landing-site-update.md).
 
 ## Тема и шрифты
 
@@ -91,7 +281,7 @@
 || **B24BUTTON_CODE**
 [`string`](../../data-types.md) | URL скрипта виджета Битрикс24, например `https://cdn-ru.bitrix24.ru/b123456/crm/site_button/loader_3_abcdef.js`. Его можно получить в настройках виджета в CRM. Значение `N` — виджет не выбран ||
 || **B24BUTTON_COLOR**
-[`string`](../../data-types.md) | Источник цвета виджета: `site` — цвет темы сайта, `button` — цвет из настроек виджета, `custom` — цвет из `B24BUTTON_COLOR_VALUE` ||
+[`string`](../../data-types.md) | Источник цвета виджета: `site` — цвет темы сайта, `button` — цвет из настроек виджета, `custom` — цвет из `B24BUTTON_COLOR_VALUE`. Без значения работает как `site` ||
 || **B24BUTTON_COLOR_VALUE**
 [`string`](../../data-types.md) | Пользовательский цвет виджета в формате HEX. Используется, если `B24BUTTON_COLOR = custom`. По умолчанию `#03c1fe` ||
 |#
@@ -115,7 +305,7 @@
 || **BACKGROUND_PICTURE**
 [`string`](../../data-types.md) \| [`integer`](../../data-types.md) | Фоновое изображение сайта. При записи передается идентификатор файла. При чтении из приложения возвращается URL файла, при вызове через вебхук — идентификатор файла, например `"27849"` ||
 || **BACKGROUND_POSITION**
-[`string`](../../data-types.md) | Режим вывода фонового изображения: `center` — на весь экран, `repeat` — мозаика, `center_repeat_y` — по ширине, `no_repeat` — без повторов ||
+[`string`](../../data-types.md) | Режим вывода фонового изображения: `center` — на весь экран, `repeat` — мозаика, `center_repeat_y` — по ширине, `no_repeat` — без повторов. Без значения работает как `center_repeat_y` ||
 || **BACKGROUND_COLOR**
 [`string`](../../data-types.md) | Цвет фона сайта в формате HEX, например `#ffffff` ||
 |#
@@ -140,7 +330,7 @@
 || **GACOUNTER_SEND_CLICK**
 [`string`](../../data-types.md) | Отправлять события по кликам: `Y` или `N` ||
 || **GACOUNTER_CLICK_TYPE**
-[`string`](../../data-types.md) | Какие данные передавать в событии клика: `href` — адрес ссылки, `text` — текст ссылки ||
+[`string`](../../data-types.md) | Какие данные передавать в событии клика: `href` — адрес ссылки, `text` — текст ссылки. Без значения работает как `text` ||
 || **GACOUNTER_SEND_SHOW**
 [`string`](../../data-types.md) | Отправлять события показа блоков: `Y` или `N` ||
 || **GTM_USE**
@@ -180,7 +370,7 @@
 || **VIEW_USE**
 [`string`](../../data-types.md) | Включить индивидуальное представление страниц сайта: `Y` или `N` ||
 || **VIEW_TYPE**
-[`string`](../../data-types.md) | Тип представления: `no` — без отступов, `ltr` — отступ вверху и по бокам, `all` — отступы со всех сторон, `mobile` — для мобильных устройств, `adaptive` — адаптивный контейнер. Применяется, если `VIEW_USE = Y` ||
+[`string`](../../data-types.md) | Тип представления: `no` — без отступов, `ltr` — отступ вверху и по бокам, `all` — отступы со всех сторон, `mobile` — для мобильных устройств, `adaptive` — адаптивный контейнер. Применяется, если `VIEW_USE = Y`. Без значения работает как `no` ||
 |#
 
 ## Подтверждение прав на сайт
@@ -197,7 +387,7 @@
 || **METAYANDEXVERIFICATION_USE**
 [`string`](../../data-types.md) | Подключить мета-тег Яндекс Вебмастера: `Y` или `N` ||
 || **METAYANDEXVERIFICATION_META**
-[`string`](../../data-types.md) | Мета-тег Яндекс Вебмастера в формате `<meta name="yandex-verification" content="код" />` ||
+[`string`](../../data-types.md) | Мета-тег Яндекс Вебмастера в формате `<meta name="yandex-verification" content="код" />`. Код может содержать латинские буквы, цифры, `_` и `-` ||
 |#
 
 ## Robots.txt
@@ -227,7 +417,7 @@
 || **CSSBLOCK_CODE**
 [`string`](../../data-types.md) | Произвольный CSS-код сайта ||
 || **CSSBLOCK_FILE**
-[`string`](../../data-types.md) | Ссылка на внешний CSS-файл ||
+[`string`](../../data-types.md) | URL внешнего CSS-файла, например `https://example.com/styles.css`. Файл подключается на страницах сайта тегом `<link rel="stylesheet">` ||
 |#
 
 ## Иконка и переход между страницами
@@ -321,7 +511,7 @@
 || **SETTINGS_CART_POSITION**
 [`string`](../../data-types.md) | Положение кнопки корзины на странице: `TL` — слева вверху, `TC` — вверху по центру, `TR` — справа вверху, `CL` — слева по центру, `CR` — справа по центру, `BL` — слева внизу, `BC` — внизу по центру, `BR` — справа внизу. По умолчанию `BL` ||
 || **SETTINGS_AGREEMENT_USE**
-[`string`](../../data-types.md) | Запрашивать согласие покупателя при оформлении заказа: `Y` или `N` ||
+[`string`](../../data-types.md) | Запрашивать согласие покупателя при оформлении заказа: `Y` или `N`. Без значения работает как `Y`, если задано соглашение в `SETTINGS_AGREEMENT_ID` или `SETTINGS_AGREEMENTS`, иначе как `N`. При `N` соглашения сбрасываются ||
 || **SETTINGS_AGREEMENTS**
 [`object[]`](../../data-types.md) | Список соглашений, которые показываются при оформлении заказа, например `[{"ID": 30, "CHECKED": "Y", "REQUIRED": "N"}]`. Элементы с пустым или повторяющимся `ID` не сохраняются [(подробное описание)](#agreements) ||
 || **SETTINGS_AGREEMENT_ID**

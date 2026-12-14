@@ -1,4 +1,4 @@
-# Получить поле записи о рабочем времени timeman.record.field.get
+# Получить поле записи о рабочем времени v 3.0 timeman.record.field.get
 
 {% note tip "" %}
 

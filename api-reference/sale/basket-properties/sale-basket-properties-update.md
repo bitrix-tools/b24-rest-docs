@@ -1,4 +1,4 @@
-# Изменить свойство элемента корзины sale.basketproperties.update
+# Обновить свойство позиции корзины sale.basketproperties.update
 
 {% note tip "" %}
 
@@ -11,9 +11,9 @@
 
 > Scope: [`sale`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: администратор
+> Кто может выполнять метод: пользователь с правом изменять данные Интернет-магазина
 
-Метод `sale.basketproperties.update` изменяет свойство для элемента корзины в заказе.
+Метод `sale.basketproperties.update` изменяет свойство позиции корзины в заказе.
 
 ## Параметры метода
 
@@ -23,47 +23,39 @@
 || **Название**
 `тип` | **Описание** ||
 || **id***
-[`sale_basket_item_property.id`](../data-types.md#sale_basket_item_property) | Идентификатор свойства элемента (позиции) корзины.
-Можно получить методом [`sale.basketproperties.list`](./sale-basket-properties-list.md) ||
+[`sale_basket_item_property.id`](../data-types.md#sale_basket_item_property) | Идентификатор свойства позиции корзины. Его возвращает метод [sale.basketproperties.add](./sale-basket-properties-add.md), найти свойство можно методом [sale.basketproperties.list](./sale-basket-properties-list.md) ||
 || **fields***
-[`object`](../../data-types.md) | Значения изменяемых полей (подробное описание приведено [ниже](#parametr-fields)) свойства элемента (позиции) корзины:
-
-```js
-fields: {
-    name: "значение",
-    value: "значение",
-    code: "значение",
-    sort: "значение",
-    xmlId: "значение",
-}
-```
- ||
+[`object`](../../data-types.md) | Новые значения полей свойства: `name`, `value`, `code`, `sort`, `xmlId` [(подробное описание)](#parametr-fields) ||
 |#
 
 ### Параметр fields {#parametr-fields}
 
 {% include [Сноска об обязательных параметрах](../../../_includes/required.md) %}
 
-Поля `name`, `value` и `code` передавайте при каждом вызове, даже если меняете только одно из них. Строковые поля хранят до 255 символов: более длинное значение Битрикс24 обрежет без ошибки.
-
 #|
 || **Название**
 `тип` | **Описание** ||
 || **name***
-[`string`](../../data-types.md) | Название свойства ||
+[`string`](../../data-types.md) | Название свойства, до 255 символов ||
 || **value***
-[`string`](../../data-types.md) | Значение свойства ||
+[`string`](../../data-types.md) | Значение свойства, до 255 символов ||
 || **code***
-[`string`](../../data-types.md) | Символьный код свойства ||
+[`string`](../../data-types.md) | Символьный код свойства, до 255 символов ||
 || **sort**
-[`integer`](../../data-types.md) | Положение в списке свойств ||
+[`integer`](../../data-types.md) | Порядок сортировки свойства у позиции. Если не передать, значение не изменится. Нечисловое значение, например `"abc"`, сохранится как `0` ||
 || **xmlId**
-[`string`](../../data-types.md) | Внешний код свойства ||
+[`string`](../../data-types.md) | Внешний код свойства, до 255 символов. Если не передать, значение не изменится ||
 |#
+
+{% note tip "" %}
+
+Поля `name`, `value` и `code` передавайте при каждом вызове, даже если меняете только одно из них. Поля `sort` и `xmlId` можно не передавать: метод сохранит их прежние значения. Строки длиннее 255 символов Битрикс24 обрежет без ошибки, при этом в ответе метода значение придет полностью.
+
+{% endnote %}
 
 {% note warning "" %}
 
-Перенести свойство на другую позицию корзины нельзя. Если передать в `fields` новый `basketId`, метод не вернет ошибку, но свойство останется у прежней позиции. Чтобы свойство появилось у нужной позиции, удалите его методом [sale.basketproperties.delete](./sale-basket-properties-delete.md) и создайте заново методом [sale.basketproperties.add](./sale-basket-properties-add.md).
+Перенести свойство на другую позицию корзины нельзя. Если передать в `fields` поле `basketId`, метод не вернет ошибку, но свойство останется у прежней позиции. Чтобы свойство появилось у нужной позиции, удалите его методом [sale.basketproperties.delete](./sale-basket-properties-delete.md) и создайте заново методом [sale.basketproperties.add](./sale-basket-properties-add.md).
 
 {% endnote %}
 
@@ -75,7 +67,7 @@ fields: {
 
 - cURL (Webhook)
 
-    ```http
+    ```bash
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
@@ -85,7 +77,7 @@ fields: {
 
 - cURL (OAuth)
 
-    ```http
+    ```bash
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
@@ -122,7 +114,7 @@ fields: {
         params: {
           id: 17,
           fields: {
-            name: 'Articul',
+            name: 'Артикул',
             value: '123-456-789',
             code: 'ARTICUL',
           },
@@ -159,7 +151,7 @@ fields: {
             params: {
               id: 17,
               fields: {
-                name: 'Articul',
+                name: 'Артикул',
                 value: '123-456-789',
                 code: 'ARTICUL',
               },
@@ -215,8 +207,8 @@ fields: {
     except Exception as error:
         print(f"Непредвиденная ошибка: {error}")
     ```
-- PHP
 
+- PHP
 
     ```php
     try {
@@ -325,6 +317,7 @@ fields: {
     	Name     string `json:"name"`
     	Sort     int    `json:"sort"`
     	Value    string `json:"value"`
+    	XmlID    string `json:"xmlId"`
     }
     if err := json.Unmarshal(raw, &item); err != nil {
     	return fmt.Errorf("разбор ответа: %w", err)
@@ -348,18 +341,18 @@ HTTP-статус: **200**
             "name": "Артикул",
             "sort": 100,
             "value": "123-456-789",
-            "xmlId": "bx_662a44cff2b81"
+            "xmlId": "bx_6b1a627972130"
         }
     },
-    "total": 1,
     "time": {
-        "start": 1714049553.754992,
-        "finish": 1714049555.158799,
-        "duration": 1.4038069248199463,
-        "processing": 0.67576003074646,
-        "date_start": "2024-04-25T14:52:33+02:00",
-        "date_finish": "2024-04-25T14:52:35+02:00",
-        "operating": 0
+        "start": 1796891328,
+        "finish": 1796891328.437055,
+        "duration": 0.4370551109313965,
+        "processing": 0,
+        "date_start": "2026-12-10T11:28:48+03:00",
+        "date_finish": "2026-12-10T11:28:48+03:00",
+        "operating_reset_at": 1796891880,
+        "operating": 0.2256031036376953
     }
 }
 ```
@@ -370,13 +363,19 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`object`](../../data-types.md) | Корневой элемент ответа ||
-|| **basketProperty**
-[`sale_basket_item_property`](../data-types.md#sale_basket_item_property) | Объект с данными измененного свойства элемента (позиции) корзины ||
-|| **total**
-[`integer`](../../data-types.md) | Число обработанных записей ||
+[`object`](../../data-types.md) | Корневой элемент ответа. Содержит ключ `basketProperty` [(подробное описание)](#result) ||
 || **time**
-[`time`](../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
+|#
+
+#### Объект result {#result}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **basketProperty**
+[`sale_basket_item_property`](../data-types.md#sale_basket_item_property) | Объект с данными свойства позиции корзины после изменения:
+- `sort` — приходит всегда: переданное значение или сохраненное ранее ||
 |#
 
 ## Обработка ошибок
@@ -395,13 +394,13 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `0` | `Required fields: name, code` — в `fields` не переданы обязательные поля `name`, `value` или `code`. Имена пропущенных полей перечислены в `error_description` ||
-|| `200240400003` | `basket property is not exists` — свойства с таким `id` нет ||
-|| `100` | `Could not find value for parameter {fields}` — не передан параметр `fields` ||
-|| `100` | `Bitrix\Sale\BasketPropertyItem constructor must be is public` — не передан параметр `id` ||
-|| `200040300020` | `Access Denied` — недостаточно прав для изменения ||
-|| `0` | Другие ошибки (например, фатальные ошибки) ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `0` | Required fields: name, value, code | В `fields` нет обязательных полей. В тексте перечислены только пропущенные поля, например `Required fields: name, code` ||
+|| `400` | `200240400003` | basket property is not exists | Свойства с таким `id` нет или в `id` передано не число ||
+|| `400` | `100` | Could not find value for parameter {id} | Не передан параметр `id` ||
+|| `400` | `100` | Could not find value for parameter {fields} | Не передан параметр `fields` ||
+|| `400` | `200040300020` | Access Denied | Нет права изменять данные Интернет-магазина ||
+|| `400` | Код ошибки заказа, например `SALE_EVENT_ON_BEFORE_ORDER_SAVED_ERROR` | Текст ошибки сохранения заказа | Битрикс24 не смог сохранить заказ, в который входит позиция: например, сохранение отменил обработчик события. Описано по исходному коду метода ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

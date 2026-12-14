@@ -1,4 +1,4 @@
-# Получить значение свойства корзины sale.basketproperties.get
+# Получить свойство позиции корзины sale.basketproperties.get
 
 {% note tip "" %}
 
@@ -11,9 +11,9 @@
 
 > Scope: [`sale`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: менеджер магазина
+> Кто может выполнять метод: пользователь с доступом к Интернет-магазину
 
-Метод `sale.basketproperties.get` возвращает свойство для элемента корзины в заказе по его идентификатору.
+Метод `sale.basketproperties.get` возвращает свойство позиции корзины по идентификатору.
 
 ## Параметры метода
 
@@ -23,7 +23,7 @@
 || **Название**
 `тип` | **Описание** ||
 || **id***
-[`sale_basket_item_property.id`](../data-types.md#sale_basket_item_property) | Идентификатор свойства элемента (позиции) корзины ||
+[`sale_basket_item_property.id`](../data-types.md#sale_basket_item_property) | Идентификатор свойства позиции корзины. Его возвращает метод [sale.basketproperties.add](./sale-basket-properties-add.md), найти свойство можно методом [sale.basketproperties.list](./sale-basket-properties-list.md) ||
 |#
 
 ## Примеры кода
@@ -34,7 +34,7 @@
 
 - cURL (Webhook)
 
-    ```http
+    ```bash
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
@@ -44,7 +44,7 @@
 
 - cURL (OAuth)
 
-    ```http
+    ```bash
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
@@ -157,8 +157,8 @@
     except Exception as error:
         print(f"Непредвиденная ошибка: {error}")
     ```
-- PHP
 
+- PHP
 
     ```php
     try {
@@ -176,8 +176,6 @@
             ->getResult();
     
         echo 'Success: ' . print_r($result, true);
-        // Нужная вам логика обработки данных
-        processData($result);
     
     } catch (Throwable $e) {
         error_log($e->getMessage());
@@ -248,6 +246,7 @@
     	Name     string `json:"name"`
     	Sort     int    `json:"sort"`
     	Value    string `json:"value"`
+    	XmlID    string `json:"xmlId"`
     }
     if err := json.Unmarshal(raw, &item); err != nil {
     	return fmt.Errorf("разбор ответа: %w", err)
@@ -270,18 +269,19 @@ HTTP-статус: **200**
             "id": 17,
             "name": "Артикул",
             "sort": 100,
-            "value": "123-456-789",
-            "xmlId": "bx_662a44cff2b81"
+            "value": "4653-4877",
+            "xmlId": "bx_6b1a627972130"
         }
     },
     "time": {
-        "start": 1714050273.999413,
-        "finish": 1714050274.990796,
-        "duration": 0.9913830757141113,
-        "processing": 0.17636895179748535,
-        "date_start": "2024-04-25T15:04:33+02:00",
-        "date_finish": "2024-04-25T15:04:34+02:00",
-        "operating": 0
+        "start": 1796891263,
+        "finish": 1796891263.234201,
+        "duration": 0.23420095443725586,
+        "processing": 0,
+        "date_start": "2026-12-10T11:27:43+03:00",
+        "date_finish": "2026-12-10T11:27:43+03:00",
+        "operating_reset_at": 1796891820,
+        "operating": 0.14027690887451172
     }
 }
 ```
@@ -292,11 +292,18 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`object`](../../data-types.md) | Корневой элемент ответа ||
-|| **basketProperty**
-[`sale_basket_item_property`](../data-types.md#sale_basket_item_property) | Объект с данными свойства элемента (позиции) корзины ||
+[`object`](../../data-types.md) | Корневой элемент ответа. Содержит ключ `basketProperty` [(подробное описание)](#result) ||
 || **time**
-[`time`](../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
+|#
+
+#### Объект result {#result}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **basketProperty**
+[`sale_basket_item_property`](../data-types.md#sale_basket_item_property) | Объект с данными свойства позиции корзины. Данные позиции по `basketId` возвращает метод [sale.basketitem.get](../basket-item/sale-basket-item-get.md) ||
 |#
 
 ## Обработка ошибок
@@ -315,11 +322,10 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `200240400003` | `basket property is not exists` — свойства с таким `id` нет или в `id` передано не число ||
-|| `100` | `Bitrix\Sale\BasketPropertyItem constructor must be is public` — не передан параметр `id` ||
-|| `200040300010` | `Access Denied` — недостаточно прав для чтения ||
-|| `0` | Другие ошибки (например, фатальные ошибки) ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `200240400003` | basket property is not exists | Свойства с таким `id` нет или в `id` передано не число ||
+|| `400` | `100` | Could not find value for parameter {id} | Не передан параметр `id` ||
+|| `400` | `200040300010` | Access Denied | Нет доступа к Интернет-магазину ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

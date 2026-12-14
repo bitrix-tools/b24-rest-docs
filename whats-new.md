@@ -5,6 +5,7 @@
 ### 14 декабря, 2026
 
 - Добавили методы чатов: [стикеры](./api-reference/chats/stickers/index.md) `im.v2.Sticker.*` — загрузка файла стикера [im.v2.Sticker.upload](./api-reference/chats/stickers/im-v2-sticker-upload.md), создание набора [im.v2.Sticker.Pack.add](./api-reference/chats/stickers/im-v2-sticker-pack-add.md), добавление стикеров в набор [im.v2.Sticker.add](./api-reference/chats/stickers/im-v2-sticker-add.md), получение набора [im.v2.Sticker.Pack.get](./api-reference/chats/stickers/im-v2-sticker-pack-get.md) и удаление набора [im.v2.Sticker.Pack.delete](./api-reference/chats/stickers/im-v2-sticker-pack-delete.md)
+- Добавили методы прошлой версии для [записей о рабочем времени](./api-reference/timeman/record/index.md): список записей с фильтром и сортировкой по любому полю [timeman.worktimerecord.list](./api-reference/timeman/record/timeman-worktimerecord-list.md) и запись по идентификатору [timeman.worktimerecord.get](./api-reference/timeman/record/timeman-worktimerecord-get.md)
 
 ### 11 декабря, 2026
 
