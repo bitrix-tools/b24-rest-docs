@@ -2,6 +2,10 @@
 
 ## 2026
 
+### 14 декабря, 2026
+
+- Добавили методы чатов: [стикеры](./api-reference/chats/stickers/index.md) `im.v2.Sticker.*` — загрузка файла стикера [im.v2.Sticker.upload](./api-reference/chats/stickers/im-v2-sticker-upload.md), создание набора [im.v2.Sticker.Pack.add](./api-reference/chats/stickers/im-v2-sticker-pack-add.md), добавление стикеров в набор [im.v2.Sticker.add](./api-reference/chats/stickers/im-v2-sticker-add.md), получение набора [im.v2.Sticker.Pack.get](./api-reference/chats/stickers/im-v2-sticker-pack-get.md) и удаление набора [im.v2.Sticker.Pack.delete](./api-reference/chats/stickers/im-v2-sticker-pack-delete.md)
+
 ### 11 декабря, 2026
 
 - Добавили методы CRM в REST 3.0: [настройки CRM](./api-reference/crm/rest-v3/settings/index.md) `crm.settings.*` — список настроек с текущими значениями и схемой значения [crm.settings.list](./api-reference/crm/rest-v3/settings/crm-settings-list-rest-v3.md), настройка по идентификатору [crm.settings.get](./api-reference/crm/rest-v3/settings/crm-settings-get-rest-v3.md) и изменение настройки [crm.settings.set](./api-reference/crm/rest-v3/settings/crm-settings-set-rest-v3.md), включая методы получения схемы полей `field.list` и `field.get`
