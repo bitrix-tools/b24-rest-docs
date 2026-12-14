@@ -38,7 +38,7 @@
 
 Названия полей для `select` совпадают с ключами объекта задачи из блока [Объект задачи](./fields-rest-v3.md#taskdto).
 
-Метод возвращает вложенные объекты `creator`, `responsible`, `accomplices`, `auditors`, `changedBy`, `statusChangedBy`, `group`, `stage`, `flow`, `tags`, `userFields`, `crmItems`. Можно запросить отдельные поля объекта, например `["group.id", "group.name"]`. Объекты `parent`, `chat`, `email`, `elapsedTime`, `source`, `forkedByTemplate` метод не возвращает, запрашивайте их в [tasks.task.get](./tasks-task-get-rest-v3.md).
+Метод возвращает вложенные объекты `creator`, `responsible`, `accomplices`, `auditors`, `changedBy`, `statusChangedBy`, `group`, `stage`, `flow`, `tags`, `userFields`, `crmItems`, `elapsedTimes`. Можно запросить отдельные поля объекта, например `["group.id", "group.name"]`. Объекты `parent`, `chat`, `email`, `source`, `forkedByTemplate` метод не возвращает, запрашивайте их в [tasks.task.get](./tasks-task-get-rest-v3.md).
 
 Если запросить связанные объекты, метод учитывает доступ пользователя:
 - группа без доступа приходит только с полями `id`, `name`, `image`, `type`, поле `isVisible` равно `null`
@@ -522,6 +522,15 @@ HTTP-статус: **400**
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
 || `-` | Доступ запрещен | Проверьте права пользователя и scope `tasks` ||
+|#
+
+#### Ошибки учета времени
+
+Код ошибки: `ELAPSED_TIMES_LIMIT_EXCEEDED`
+
+#|
+|| **Поле** | **Описание ошибки** | **Как исправить** ||
+|| `-` | История учета времени превышает 50 записей. Используйте task.elapseditem.getlist для постраничного чтения | Метод вернет ошибку, если хотя бы у одной задачи в выборке больше 50 записей. Уберите `elapsedTimes` из `select` и получите записи методом [task.elapseditem.getlist](./elapsed-item/task-elapsed-item-get-list.md) ||
 |#
 
 #### Ошибки фильтрации

@@ -229,8 +229,10 @@
 [`integer`](../data-types.md) | Идентификатор письма, из которого создана задача. Поле возвращает [tasks.task.list](./tasks-task-list-rest-v3.md), в ответе [tasks.task.get](./tasks-task-get-rest-v3.md) вместо него запрашивайте объект `email` ||
 || **email**
 [`object`](#email) | Письмо, из которого создана задача. Объект типа [письмо](#email). Используйте для запроса данных в параметре `select` [tasks.task.get](./tasks-task-get-rest-v3.md) ||
-|| **elapsedTime**
-[`object`](#elapsed-time) | Учет времени. Объект типа [учет времени](#elapsed-time). Используйте для запроса данных в параметре `select` [tasks.task.get](./tasks-task-get-rest-v3.md) ||
+|| **elapsedTimes**
+[`array<object>`](#elapsed-time) | Записи учета времени, сначала новые. Массив объектов типа [учет времени](#elapsed-time). Используйте для запроса данных в параметре `select` [tasks.task.get](./tasks-task-get-rest-v3.md) и [tasks.task.list](./tasks-task-list-rest-v3.md), например `["elapsedTimes.minutes", "elapsedTimes.text"]`.
+
+В поле приходит не больше 50 записей на задачу. Если записей больше, метод вернет ошибку `ELAPSED_TIMES_LIMIT_EXCEEDED`. Всю историю получите постранично методом [task.elapseditem.getlist](./elapsed-item/task-elapsed-item-get-list.md) ||
 || **requireResult**
 [`boolean`](../data-types.md) | Требовать результат: задачу нельзя завершить без записи о результате ||
 || **matchesSubTasksTime**

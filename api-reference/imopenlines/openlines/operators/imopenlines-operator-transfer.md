@@ -304,7 +304,14 @@ HTTP-статус: **400**
 || `400` | `USER_ID_EMPTY` | User ID can't be empty | `USER_ID` или числовой `TRANSFER_ID` не число или меньше `1` ||
 || `400` | `QUEUE_ID_EMPTY` | QUEUE ID can't be empty | `QUEUE_ID` или номер линии в `TRANSFER_ID` вида `queue<ID линии>` не число или меньше `1` ||
 || `400` | `TRANSFER_ID_EMPTY` | Queue ID or User ID can't be empty | Не переданы `TRANSFER_ID`, `USER_ID` и `QUEUE_ID` ||
-|| `400` | `OPERATOR_WRONG` | You can not redirect to this operator | Чат не найден или не является чатом открытой линии, у пользователя нет доступа к диалогу, в чате нет активного диалога, сотрудник неактивен или линия не найдена ||
+|| `400` | `OPERATOR_WRONG` | You can not redirect to this operator | Перевести диалог нельзя, если:
+- чат не найден или не является чатом открытой линии
+- у пользователя нет доступа к диалогу
+- в чате нет активного диалога
+- получатель — не активный сотрудник, например бот или пользователь экстранета
+- линия не найдена, неактивна или недоступна пользователю
+
+Вернуть диалог в очередь его текущей линии можно всегда ||
 || `400` | `SELF_TRANSFER_FAIL` | You can not redirect the dialog to yourself, use imopenlines.operator.answer to take it | В `USER_ID` или `TRANSFER_ID` передан идентификатор пользователя, который вызывает метод ||
 |#
 

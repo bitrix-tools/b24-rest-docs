@@ -351,6 +351,7 @@ HTTP-статус: **200**
             "GLOBAL_CONTENT_VERSION": "5",
             "CREATE_TIME": "2026-02-17T12:21:22+03:00",
             "CREATED_BY": "1271",
+            "IS_PASSWORD_PROTECTED": false,
             "DOWNLOAD_URL": "https://test.bitrix24.ru/rest/download.json?..."
         },
         {
@@ -361,6 +362,7 @@ HTTP-статус: **200**
             "GLOBAL_CONTENT_VERSION": "3",
             "CREATE_TIME": "2026-02-17T12:15:06+03:00",
             "CREATED_BY": "1269",
+            "IS_PASSWORD_PROTECTED": false,
             "DOWNLOAD_URL": "https://test.bitrix24.ru/rest/download.json?..."
         }
     ],
@@ -401,6 +403,8 @@ HTTP-статус: **200**
 [`datetime`](../../data-types.md) | Дата и время создания версии ||
 || **CREATED_BY**
 [`integer`](../../data-types.md) | Идентификатор пользователя, который создал версию ||
+|| **IS_PASSWORD_PROTECTED**
+[`boolean`](../../data-types.md) | Признак, что версия файла защищена паролем. Битрикс24 проверяет только документы Word, Excel и PowerPoint в форматах DOCX, XLSX, PPTX и похожих. Для остальных файлов и для документов, которые еще не проверены, приходит `false` ||
 || **DOWNLOAD_URL**
 [`string`](../../data-types.md) | Ссылка на скачивание версии ||
 || **total**

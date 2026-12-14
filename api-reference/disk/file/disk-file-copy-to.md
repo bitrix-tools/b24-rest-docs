@@ -296,7 +296,8 @@ HTTP-статус: **200**
         "UPDATED_BY": "1269",
         "DELETED_BY": null,
         "DOWNLOAD_URL": "https://test.bitrix24.ru/rest/download.json?...",
-        "DETAIL_URL": "https://test.bitrix24.ru/company/personal/user/1269/disk/file/Папка/Папка в папке/picture.png"
+        "DETAIL_URL": "https://test.bitrix24.ru/company/personal/user/1269/disk/file/Папка/Папка в папке/picture.png",
+        "IS_PASSWORD_PROTECTED": false
     },
     "time": {
         "start": 1770647749,
@@ -357,6 +358,8 @@ HTTP-статус: **200**
 [`string`](../../data-types.md) | Ссылка для скачивания файла ||
 || **DETAIL_URL**
 [`string`](../../data-types.md) \| `null` | Ссылка для открытия файла в интерфейсе. Для файлов из хранилищ приложений и других модулей, например чатов или CRM, приходит `null` ||
+|| **IS_PASSWORD_PROTECTED**
+[`boolean`](../../data-types.md) | Признак, что файл защищен паролем. Битрикс24 проверяет только документы Word, Excel и PowerPoint в форматах DOCX, XLSX, PPTX и похожих. Для остальных файлов и для документов, которые еще не проверены, приходит `false` ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#

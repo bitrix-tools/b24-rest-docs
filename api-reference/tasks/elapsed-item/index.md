@@ -45,7 +45,7 @@
 || Дата создания | `CREATED_DATE` | `createdAtTs` ||
 |#
 
-В REST 3.0 данные учета времени можно получить вместе с задачей методом [tasks.task.get](../tasks-task-get-rest-v3.md). Передайте нужные вложенные поля `elapsedTime` в параметре `select`, например `elapsedTime.minutes`, `elapsedTime.text`, `elapsedTime.createdAtTs` и `elapsedTime.userId`. Полный состав полей приведен в описании [объекта учета времени](../fields-rest-v3.md#elapsed-time).
+В REST 3.0 записи учета времени можно получить вместе с задачей методами [tasks.task.get](../tasks-task-get-rest-v3.md) и [tasks.task.list](../tasks-task-list-rest-v3.md). Передайте нужные вложенные поля `elapsedTimes` в параметре `select`, например `elapsedTimes.minutes`, `elapsedTimes.text`, `elapsedTimes.createdAtTs` и `elapsedTimes.userId`. Методы вернут не больше 50 записей на задачу. Если записей больше, придет ошибка `ELAPSED_TIMES_LIMIT_EXCEEDED`. Полный состав полей приведен в описании [объекта учета времени](../fields-rest-v3.md#elapsed-time).
 
 ## Как начать работу
 

@@ -501,6 +501,15 @@ HTTP-статус: **400**
 || `-` | Неизвестное поле `status` для сущности `TaskDto` | Укажите в `select` существующие поля для выборки полей связанных объектов ||
 |#
 
+#### Ошибки учета времени
+
+Код ошибки: `ELAPSED_TIMES_LIMIT_EXCEEDED`
+
+#|
+|| **Поле** | **Описание ошибки** | **Как исправить** ||
+|| `-` | История учета времени превышает 50 записей. Используйте task.elapseditem.getlist для постраничного чтения | Уберите `elapsedTimes` из `select` и получите записи методом [task.elapseditem.getlist](./elapsed-item/task-elapsed-item-get-list.md) ||
+|#
+
 
 {% include [системные ошибки](../../_includes/system-errors.md) %}
 

@@ -98,7 +98,7 @@
 
 В REST 3.0 связи передаются в новой модели полей: `parentId`, `groupId`, `crmItemIds`, `emailId`, `flowId`, `chatId`. Также в новой модели отдельно доступны связи с пользователями через поля `creatorId`, `responsibleId`, `accomplices`, `auditors`, `changedById`, `statusChangedById`, `closedById`.
 
-Метод [tasks.task.get](./tasks-task-get-rest-v3.md) позволяет получать данные связанных объектов через `select`, например `"select": ["parent.title", "responsible.name", "group.name", "chat.id"]`. Данные учета времени также доступны в новой модели через `elapsedTime`.
+Метод [tasks.task.get](./tasks-task-get-rest-v3.md) позволяет получать данные связанных объектов через `select`, например `"select": ["parent.title", "responsible.name", "group.name", "chat.id"]`. Записи учета времени также доступны в новой модели через `elapsedTimes`.
 
 {% note tip "Пользовательская документация" %}
 
@@ -205,7 +205,7 @@
 ## Обзор методов и событий {#all-methods}
 
 > Scope:
-> - [`task`](../scopes/permissions.md) — для методов прежней версии API
+> - [`task`](../scopes/permissions.md) — для методов прежней версии API и REST 3.0
 > - [`tasks`](../scopes/permissions.md) — для методов REST 3.0
 >
 > Кто может выполнять метод: в зависимости от метода

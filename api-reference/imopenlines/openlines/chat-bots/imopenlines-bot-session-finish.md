@@ -287,6 +287,7 @@ HTTP-статус: **400**, **403**
 || `400` | `CHAT_ID_EMPTY` | Chat ID can't be empty | Не передан `CHAT_ID` или передано значение `<= 0` ||
 || `400` | `BOT_ID_ERROR` | Bot not found | В приложении или по переданному `CLIENT_ID` не найден зарегистрированный чат-бот ||
 || `403` | `ACCESS_DENIED` | Access denied! Client ID not specified. | Метод вызван через вебхук без параметра `CLIENT_ID` ||
+|| `403` | `ACCESS_DENIED` | Access denied! Bot of the application is not a member of the chat. | Бота приложения нет в чате, чат не найден или не относится к открытой линии, в чате нет открытого диалога или диалог ведет не бот приложения ||
 || `403` | `WRONG_AUTH_TYPE` | Access for this method not allowed by session authorization. | Метод вызван с сессионной авторизацией пользователя. Вызывайте метод через вебхук или с OAuth-токеном приложения ||
 |#
 

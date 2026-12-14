@@ -332,6 +332,7 @@ HTTP-статус: **400**, **403**
 || `400` | `ERROR_ARGUMENT` | Argument 'CHAT_ID' is null or empty | Не передан обязательный параметр `CHAT_ID` ||
 || `400` | `ERROR_ARGUMENT` | The value of an argument 'CHAT_ID' has an invalid type | Параметр `CHAT_ID` передан в неверном формате ||
 || `400` | `ERROR_ARGUMENT` | Argument 'MESSAGE' is null or empty | Не передан обязательный параметр `MESSAGE` ||
+|| `400` | `ERROR_ARGUMENT` | The value of an argument 'MESSAGE' has an invalid type | Параметр `MESSAGE` передан не строкой, например массивом ||
 || `400` | `MESSAGE_ADD_ERROR` | Message isn't added | Сообщение не отправлено, например автор `USER_ID` не может писать в этот чат ||
 || `403` | `ACCESS_DENIED` | Access denied! You dont have access to this action | У текущего пользователя нет права чтения объекта CRM или в `CRM_ENTITY_TYPE` передан неизвестный тип ||
 || `403` | `ACCESS_DENIED` | Access denied! User dont have access to this entity | У пользователя `USER_ID` нет права чтения объекта CRM ||

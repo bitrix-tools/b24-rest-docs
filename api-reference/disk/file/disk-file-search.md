@@ -380,7 +380,8 @@ HTTP-статус: **200**
             "UPDATED_BY": "1",
             "DELETED_BY": "0",
             "DOWNLOAD_URL": "https://test.bitrix24.ru/rest/download.json?...",
-            "DETAIL_URL": "https://test.bitrix24.ru/company/personal/user/1/disk/file/Загруженные файлы/Файлы из Google Drive/Роман Савин - Тестирование Дот Ком.pdf"
+            "DETAIL_URL": "https://test.bitrix24.ru/company/personal/user/1/disk/file/Загруженные файлы/Файлы из Google Drive/Роман Савин - Тестирование Дот Ком.pdf",
+            "IS_PASSWORD_PROTECTED": false
         }
     ],
     "time": {
@@ -429,7 +430,7 @@ HTTP-статус: **200**
 
 #### Объект в массиве result {#result}
 
-Набор полей зависит от типа объекта. Поля `GLOBAL_CONTENT_VERSION`, `FILE_ID`, `SIZE` и `DOWNLOAD_URL` приходят только для файлов, поле `REAL_OBJECT_ID` — только для папок.
+Набор полей зависит от типа объекта. Поля `GLOBAL_CONTENT_VERSION`, `FILE_ID`, `SIZE`, `DOWNLOAD_URL` и `IS_PASSWORD_PROTECTED` приходят только для файлов, поле `REAL_OBJECT_ID` — только для папок.
 
 #|
 || **Название**
@@ -472,6 +473,8 @@ HTTP-статус: **200**
 [`string`](../../data-types.md) | Ссылка для скачивания файла. Приходит только для файлов ||
 || **DETAIL_URL**
 [`string`](../../data-types.md) \| `null` | Ссылка для открытия объекта в интерфейсе. Для объектов из хранилищ, которые не относятся к Диску, приходит `null` ||
+|| **IS_PASSWORD_PROTECTED**
+[`boolean`](../../data-types.md) | Признак, что файл защищен паролем. Битрикс24 проверяет только документы Word, Excel и PowerPoint в форматах DOCX, XLSX, PPTX и похожих. Для остальных файлов и для документов, которые еще не проверены, приходит `false`. Приходит только для файлов ||
 |#
 
 Объекты отсортированы по дате последнего изменения, от новых к старым.
@@ -503,7 +506,8 @@ HTTP-статус: **200**
             "UPDATED_BY": "1",
             "DELETED_BY": "0",
             "DOWNLOAD_URL": "https://test.bitrix24.ru/rest/download.json?...",
-            "DETAIL_URL": "https://test.bitrix24.ru/company/personal/user/1/disk/file/Отчеты/отчет-51.txt"
+            "DETAIL_URL": "https://test.bitrix24.ru/company/personal/user/1/disk/file/Отчеты/отчет-51.txt",
+            "IS_PASSWORD_PROTECTED": false
         },
         {
             "ID": "9737",
@@ -523,7 +527,8 @@ HTTP-статус: **200**
             "UPDATED_BY": "1",
             "DELETED_BY": "0",
             "DOWNLOAD_URL": "https://test.bitrix24.ru/rest/download.json?...",
-            "DETAIL_URL": "https://test.bitrix24.ru/company/personal/user/1/disk/file/Отчеты/отчет-50.txt"
+            "DETAIL_URL": "https://test.bitrix24.ru/company/personal/user/1/disk/file/Отчеты/отчет-50.txt",
+            "IS_PASSWORD_PROTECTED": false
         }
     ],
     "next": 50,
@@ -573,7 +578,8 @@ https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_
             "UPDATED_BY": "1",
             "DELETED_BY": "0",
             "DOWNLOAD_URL": "https://test.bitrix24.ru/rest/download.json?...",
-            "DETAIL_URL": "https://test.bitrix24.ru/company/personal/user/1/disk/file/Отчеты/отчет-01.txt"
+            "DETAIL_URL": "https://test.bitrix24.ru/company/personal/user/1/disk/file/Отчеты/отчет-01.txt",
+            "IS_PASSWORD_PROTECTED": false
         }
     ],
     "time": {
