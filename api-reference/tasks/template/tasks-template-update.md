@@ -33,6 +33,8 @@
 
 Передавайте только поля, которые нужно изменить. Автор шаблона не меняется: `CREATED_BY` из запроса игнорируется. Исключение — шаблоны новых сотрудников с `TPARAM_TYPE: 1`: в них `CREATED_BY` меняет автора. Пустое значение или `0` в `CREATED_BY` вернет ошибку `TASKS_TEMPLATE_AUTHOR_CREATOR_INVALID`. Другого сотрудника может указать только администратор, иначе метод вернет ошибку `TASKS_TEMPLATE_AUTHOR_ASSIGN_OTHER_DENIED`. Пустое значение `TITLE` метод тоже игнорирует.
 
+Поля `STATUS`, `STAGE_ID`, `ADD_IN_REPORT`, `XML_ID` и `TEMPLATE_CHILDREN_COUNT` метод игнорирует без ошибки.
+
 Изменить `TASK_ID` можно, только если пользователь может редактировать и новую, и прежнюю задачу ||
 |#
 
@@ -61,7 +63,6 @@
         "DESCRIPTION": "Обновленный шаблон задачи для подготовки еженедельного статуса по проекту и финального согласования перед отправкой",
         "PRIORITY": 1,
         "TASK_CONTROL": "Y",
-        "ADD_IN_REPORT": "Y",
         "UF_CRM_TASK": ["L_1179", "D_1833"]
       }
     }' \
@@ -81,7 +82,6 @@
         "DESCRIPTION": "Обновленный шаблон задачи для подготовки еженедельного статуса по проекту и финального согласования перед отправкой",
         "PRIORITY": 1,
         "TASK_CONTROL": "Y",
-        "ADD_IN_REPORT": "Y",
         "UF_CRM_TASK": ["L_1179", "D_1833"]
       },
       "auth": "**put_access_token_here**"
@@ -112,7 +112,6 @@
             DESCRIPTION: 'Updated task template for preparing weekly project status and final approval before sending',
             PRIORITY: 1,
             TASK_CONTROL: 'Y',
-            ADD_IN_REPORT: 'Y',
             UF_CRM_TASK: ['L_1179', 'D_1833'],
           },
         },
@@ -152,7 +151,6 @@
                 DESCRIPTION: 'Updated task template for preparing weekly project status and final approval before sending',
                 PRIORITY: 1,
                 TASK_CONTROL: 'Y',
-                ADD_IN_REPORT: 'Y',
                 UF_CRM_TASK: ['L_1179', 'D_1833'],
               },
             },
@@ -187,7 +185,6 @@
         "DESCRIPTION": "Обновленный шаблон задачи для подготовки еженедельного статуса по проекту и финального согласования перед отправкой",
         "PRIORITY": 1,
         "TASK_CONTROL": "Y",
-        "ADD_IN_REPORT": "Y",
         "UF_CRM_TASK": [
             "L_1179",
             "D_1833",
@@ -229,7 +226,6 @@
                         'DESCRIPTION' => 'Обновленный шаблон задачи для подготовки еженедельного статуса по проекту и финального согласования перед отправкой',
                         'PRIORITY' => 1,
                         'TASK_CONTROL' => 'Y',
-                        'ADD_IN_REPORT' => 'Y',
                         'UF_CRM_TASK' => ['L_1179', 'D_1833']
                     ]
                 ]
@@ -258,7 +254,6 @@
                 DESCRIPTION: 'Обновленный шаблон задачи для подготовки еженедельного статуса по проекту и финального согласования перед отправкой',
                 PRIORITY: 1,
                 TASK_CONTROL: 'Y',
-                ADD_IN_REPORT: 'Y',
                 UF_CRM_TASK: ['L_1179', 'D_1833']
             }
         },
@@ -290,7 +285,6 @@
                 'DESCRIPTION' => 'Обновленный шаблон задачи для подготовки еженедельного статуса по проекту и финального согласования перед отправкой',
                 'PRIORITY' => 1,
                 'TASK_CONTROL' => 'Y',
-                'ADD_IN_REPORT' => 'Y',
                 'UF_CRM_TASK' => ['L_1179', 'D_1833']
             ]
         ]
@@ -310,7 +304,6 @@
     		"DESCRIPTION":   "Обновленный шаблон задачи для подготовки еженедельного статуса по проекту и финального согласования перед отправкой",
     		"PRIORITY":      1,
     		"TASK_CONTROL":  "Y",
-    		"ADD_IN_REPORT": "Y",
     		"UF_CRM_TASK":   []string{"L_1179", "D_1833"},
     	},
     })

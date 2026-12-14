@@ -355,7 +355,7 @@ HTTP-статус: **200**
       "CATEGORY_NAME": "Вторая воронка",
       "CATEGORY_SORT": 500,
       "IS_DEFAULT_CATEGORY": false
-    },
+    }
   ],
   "time": {
     "start": 1752142616.128453,

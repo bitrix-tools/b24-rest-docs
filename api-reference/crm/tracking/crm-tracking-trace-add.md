@@ -215,16 +215,6 @@
 
     try:
         bitrix_response = client.crm.tracking.trace.add(
-            trace='{"SOURCE_ID":"6","SOURCE_DESC":"Direct sale","PAGES":[{"URL":"https://example.com/","DATE":"2024-04-03T10:26:32+03:00"}]}',
-            entities=[
-                {
-                    "TYPE": "CONTACT",
-                    "ID": 3215,
-                },
-                {
-                    "TYPE": "LEAD",
-                    "ID": 1,
-                },
             trace="{\"tags\":{\"list\":{\"utm_source\":\"yandex-maps\"}}}",
             entities=[
                 {

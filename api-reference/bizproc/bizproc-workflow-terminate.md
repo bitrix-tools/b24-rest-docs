@@ -199,8 +199,8 @@ HTTP-статус: **200**
         "date_start": "2024-09-16T08:41:00+00:00",
         "date_finish": "2024-09-16T08:41:00+00:00",
         "operating_reset_at": 1726476660,
-        "operating": 0,
-    },
+        "operating": 0
+    }
 }
 ```
 
@@ -224,7 +224,7 @@ HTTP-статус: **400**, **403**
 ```json
 {
     "error": "ACCESS_DENIED",
-    "error_description": "Access denied!",
+    "error_description": "Access denied!"
 }
 ```
 

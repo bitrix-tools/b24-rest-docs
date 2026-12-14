@@ -29,13 +29,14 @@
 
 ```json
 {
-    "order":
-    {
+    "order": {
         "id": "значение",
-        "propertyValues": {
-            "orderPropsId": "значение",
-            "value": "значение"
-        },
+        "propertyValues": [
+            {
+                "orderPropsId": "значение",
+                "value": "значение"
+            }
+        ]
     }
 }
 ```
@@ -54,11 +55,15 @@
 [`object`](../../data-types.md) | Объект, содержащий значения идентификатора заказа и значения свойств заказа в виде структуры:
 
 ```json
-"id": "значение",
-"propertyValues": {
-    "orderPropsId": "значение",
-    "value": "значение"
-},
+{
+    "id": "значение",
+    "propertyValues": [
+        {
+            "orderPropsId": "значение",
+            "value": "значение"
+        }
+    ]
+}
 ```
 
 ||
@@ -409,11 +414,11 @@
                         },
                         {
                             orderPropsId: 53,
-                            value: ‘948’
+                            value: '948'
                         },
                         {
                             orderPropsId: 54,
-                            value: ‘10’
+                            value: '10'
                         },
                     ],
                 },

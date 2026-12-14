@@ -179,15 +179,15 @@
   - `text` — текст
   - `user` — пользователь  ||
 || **Options**
-[`array`](../../data-types.md) | Массив значений параметра типа список `'TYPE': select'` вида:
+[`object`](../../data-types.md) | Значения параметра типа список `'Type': 'select'` в виде объекта, где ключ — значение, а значение — его название:
 
 ```js
-[
+{
     'value1': 'title1',
     'value2': 'title2',
     'value3': 'title3',
     'value4': 'title4'
-]
+}
 ```
 ||
 || **Required**
