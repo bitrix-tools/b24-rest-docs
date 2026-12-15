@@ -43,6 +43,6 @@
 #|
 || **Событие** | **Вызывается** ||
 || [onBookingResourceAdd](./on-booking-resource-add.md) | При создании ресурса вручную или методом [booking.v1.resource.add](../booking-v1-resource-add.md) ||
-|| [onBookingResourceUpdate](./on-booking-resource-update.md) | При обновлении ресурса вручную или методами [booking.v1.resource.update](../booking-v1-resource-update.md), [booking.v1.resource.slots.set](../slots/booking-v1-resource-slots-set.md), [booking.v1.resource.slots.unset](../slots/booking-v1-resource-slots-unset.md) ||
+|| [onBookingResourceUpdate](./on-booking-resource-update.md) | При обновлении ресурса вручную или методами [booking.v1.resource.update](../booking-v1-resource-update.md) и [booking.v1.resource.slots.set](../slots/booking-v1-resource-slots-set.md) ||
 || [onBookingResourceDelete](./on-booking-resource-delete.md) | При удалении ресурса вручную или методом [booking.v1.resource.delete](../booking-v1-resource-delete.md) ||
 |#

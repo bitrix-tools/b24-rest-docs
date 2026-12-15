@@ -30,7 +30,7 @@
    - задать полный состав по ролям — [humanresources.node.member.set](./humanresources-node-member-set.md). Участники, которых нет в запросе, удаляются из отдела или команды
    - перевести сотрудников в другое место — [humanresources.node.member.move](./humanresources-node-member-move.md). Сотрудники убираются из всех своих отделов и остаются только в целевом
    - убрать пользователей — [humanresources.node.member.remove](./humanresources-node-member-remove.md). Остальные участники не меняются
-4. Проверьте состав отдела или команды методом [humanresources.node.get](../node/humanresources-node-get.md): передайте `members` в `select`
+4. Проверьте состав отдела или команды методом [humanresources.node.member.list](./humanresources-node-member-list.md) — он возвращает участников постранично, с ролями и должностями. Состав можно получить и методом [humanresources.node.get](../node/humanresources-node-get.md): передайте `members` в `select`
 
 ## Ограничения раздела
 
@@ -75,6 +75,7 @@
 
 #|
 || **Метод** | **Описание** ||
+|| [humanresources.node.member.list](./humanresources-node-member-list.md) | Возвращает участников отдела или команды ||
 || [humanresources.node.member.add](./humanresources-node-member-add.md) | Добавляет пользователей в отдел или команду ||
 || [humanresources.node.member.set](./humanresources-node-member-set.md) | Обновляет состав участников отдела или команды по ролям ||
 || [humanresources.node.member.move](./humanresources-node-member-move.md) | Переносит пользователей в другой отдел или команду ||

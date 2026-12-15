@@ -70,9 +70,12 @@
           to: { timestamp: number; timezone: string }
         }
         description: string | null
+        groupId: number | null
         id: number
         name: string
         resourceIds: number[]
+        visitStatus: 'unknown' | 'visited' | 'notVisited'
+        isConfirmed: 'Y' | 'N'
       }
     }
 
@@ -266,12 +269,15 @@ HTTP-статус: **200**
         }
      },
      "description": null,
+     "groupId": null,
      "id": 15,
+     "isConfirmed": "Y",
      "name": "бронирование 1",
      "resourceIds": [
         1,
         2
-     ]
+     ],
+     "visitStatus": "unknown"
     }
 },
 "time": {
@@ -304,12 +310,23 @@ HTTP-статус: **200**
 [`object`](../../data-types.md) | Период времени бронирования. Структура описана [ниже](#date-period) ||
 || **description**
 [`string`](../../data-types.md) | Описание бронирования. Может быть `null` ||
+|| **groupId**
+[`integer`](../../data-types.md) | Идентификатор группового занятия, в которое входит бронирование. `null` — бронирование не входит в групповое занятие ||
 || **id**
 [`integer`](../../data-types.md) | Идентификатор бронирования ||
+|| **isConfirmed**
+[`string`](../../data-types.md) | Подтверждено ли бронирование. Возможные значения:
+- `Y` — подтверждено
+- `N` — не подтверждено ||
 || **name**
 [`string`](../../data-types.md) | Название бронирования ||
 || **resourceIds**
 [`array`](../../data-types.md) | Массив идентификаторов ресурсов, связанных с бронированием. Описание ресурсов можно получить методом [booking.v1.resource.get](../resource/booking-v1-resource-get.md) ||
+|| **visitStatus**
+[`string`](../../data-types.md) | Статус посещения. Возможные значения:
+- `unknown` — неизвестно, пришел ли клиент
+- `visited` — клиент пришел
+- `notVisited` — клиент не пришел ||
 |#
 
 #### Поля datePeriod {#date-period}

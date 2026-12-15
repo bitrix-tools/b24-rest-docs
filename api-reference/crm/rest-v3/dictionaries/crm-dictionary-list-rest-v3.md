@@ -43,6 +43,8 @@
 || Группы стадий | `crm.dictionary.stagesemantic.list` | Поле `stageSemanticId` ||
 || Провайдеры дел | `crm.dictionary.activityprovider.list` | Поле `providerId` дела ||
 || Типы пользовательских полей | `crm.dictionary.customfieldtype.list` | Поле `userTypeId` в методе [crm.<тип>.field.custom.add](../fields/crm-entity-field-custom-add-rest-v3.md) ||
+|| Типы дел для фильтра элементов | `crm.dictionary.activitytypecode.list` | Условие `activity.typeCode` в фильтре метода [crm.<тип>.list](../items/crm-entity-list-rest-v3.md) ||
+|| Каналы пути клиента | `crm.dictionary.trackingpathchannel.list` | Условие `trackingTrace.channelCode` в фильтре метода [crm.<тип>.list](../items/crm-entity-list-rest-v3.md) ||
 |#
 
 Имя метода пишется в нижнем регистре: `crm.dictionary.dealtype.list`, а не `crm.dictionary.dealType.list`. На имя в другом регистре или с неизвестным справочником метод отвечает ошибкой [«Метод не найден»](#method-not-found).
@@ -309,6 +311,36 @@
 |#
 
 Фильтровать можно только по полям `id` и `name` операторами `=`, `!=`, `in`, без `negative` в группах условий. Сортировать можно только по `id` и `name`. Право на чтение объектов CRM для этого справочника не проверяется: его может получить любой пользователь.
+
+### Типы дел для фильтра элементов {#activity-type-codes}
+
+Справочник `activitytypecode` — типы дел, которые принимает условие `activity.typeCode` в фильтре метода [crm.<тип>.list](../items/crm-entity-list-rest-v3.md). В справочнике стандартные типы, например встреча, входящий звонок или универсальное дело To-do, и типы подключенных каналов: СМС, чаты открытых линий, CRM-формы. Типы дел, которые зарегистрировали приложения, приложение видит только свои, а вебхук не видит совсем: на такой код метод [crm.dictionary.activitytypecode.get](./crm-dictionary-get-rest-v3.md) отвечает ошибкой [«Значение не найдено»](./crm-dictionary-get-rest-v3.md#not-found).
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **id**
+[`string`](../../../data-types.md) | Код типа дела, например `1` — встреча, `2.1` — входящий звонок, `CRM_TODO.*.*` — универсальное дело To-do ||
+|| **name**
+[`string`](../../../data-types.md) | Название типа дела на языке ответа ||
+|#
+
+Фильтровать можно только по полю `id` операторами `=`, `!=`, `in`, без `negative` в группах условий. Сортировать можно только по `id`. Регистр кода важен: `CRM_TODO.*.*` найдет универсальное дело To-do, а `crm_todo.*.*` — нет.
+
+### Каналы пути клиента {#tracking-path-channels}
+
+Справочник `trackingpathchannel` — каналы, по которым клиент пришел в CRM, из сквозной аналитики: почта, звонок, открытая линия, сайт, CRM-форма, приложение. Код канала передают в условии `trackingTrace.channelCode` фильтра метода [crm.<тип>.list](../items/crm-entity-list-rest-v3.md).
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **id**
+[`string`](../../../data-types.md) | Код канала в нижнем регистре, например `mail`, `call`, `imol`, `form`, `rest` ||
+|| **name**
+[`string`](../../../data-types.md) | Название канала на языке ответа ||
+|#
+
+Фильтровать и сортировать значения нельзя: условие `filter` или `order` вызывает ошибку валидации. Метод возвращает каналы в том порядке, в котором их хранит Битрикс24. Постраничная навигация `pagination` работает.
 
 ## Примеры кода
 

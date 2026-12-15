@@ -35,10 +35,16 @@ items:
     href: crm-quote-convert-rest-v3.md
   - name: Создать счет или предложение из сделки
     href: crm-deal-convert-rest-v3.md
+  - name: Конвертировать лид
+    href: crm-lead-convert-rest-v3.md
   - name: Получить реквизиты и контакты моей компании
     href: crm-my-company-basic-get-rest-v3.md
   - name: Получить список моих компаний с реквизитами и контактами
     href: crm-my-company-basic-list-rest-v3.md
+  - name: Получить основную мою компанию
+    href: crm-my-company-get-default-rest-v3.md
+  - name: Назначить основную мою компанию
+    href: crm-my-company-set-default-rest-v3.md
   - name: Поля объектов
     items:
       - name: Поля сделки

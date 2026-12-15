@@ -9,7 +9,7 @@
 
 {% endnote %}
 
-Дела — звонки, встречи, письма, задачи и другие действия, которые сотрудники выполняют с клиентом. Дело привязано к одному или нескольким элементам CRM и показывается в их карточках. Методы REST 3.0 читают дела, завершают их и возвращают в работу, удаляют, меняют привязки к элементам и работают с письмами CRM: читают текст, цепочку, отправляют письмо и ответ. Отдельные методы читают звонки телефонии и чаты открытых линий элемента вместе с данными звонка и сессии, отправляют и читают СМС элемента.
+Дела — звонки, встречи, письма, задачи и другие действия, которые сотрудники выполняют с клиентом. Дело привязано к одному или нескольким элементам CRM и показывается в их карточках. Методы REST 3.0 читают дела, завершают их и возвращают в работу, удаляют, меняют привязки к элементам. Отдельные методы создают и изменяют универсальные дела To-do и возвращают счетчики дел над списком элементов. Методы для писем CRM читают текст и цепочку, отправляют письмо и ответ. Отдельные методы читают звонки телефонии и чаты открытых линий элемента вместе с данными звонка и сессии, отправляют и читают СМС элемента.
 
 > Быстрый переход: [все методы](#all-methods)
 >
@@ -17,7 +17,7 @@
 
 {% note warning "" %}
 
-Методы REST 3.0 создают только письма и СМС: письмо отправляет [crm.<тип>.activity.email.send](./crm-entity-activity-email-send-rest-v3.md), СМС — [crm.<тип>.activity.sms.send](./crm-entity-activity-sms-send-rest-v3.md) и [crm.<тип>.activity.sms.add](./crm-entity-activity-sms-add-rest-v3.md). Изменять дела методы REST 3.0 не умеют. Для дел других типов используйте методы прошлой версии: [crm.activity.todo.add](../../timeline/activities/todo/crm-activity-todo-add.md) для универсального дела и [crm.activity.add](../../timeline/activities/activity-base/crm-activity-add.md) для остальных.
+Методы REST 3.0 создают универсальные дела To-do, письма и СМС: дело To-do создает [crm.<тип>.activity.todo.add](./crm-entity-activity-todo-add-rest-v3.md), письмо отправляет [crm.<тип>.activity.email.send](./crm-entity-activity-email-send-rest-v3.md), СМС — [crm.<тип>.activity.sms.send](./crm-entity-activity-sms-send-rest-v3.md) и [crm.<тип>.activity.sms.add](./crm-entity-activity-sms-add-rest-v3.md). Изменить в REST 3.0 можно только дело To-do — методом [crm.<тип>.activity.todo.update](./crm-entity-activity-todo-update-rest-v3.md). Для дел других типов используйте метод прошлой версии [crm.activity.add](../../timeline/activities/activity-base/crm-activity-add.md).
 
 {% endnote %}
 
@@ -57,6 +57,10 @@
 
 **Почта.** Письма CRM — дела с `providerId` равным `CRM_EMAIL`. Письмо возвращает [crm.activity.email.get](./crm-activity-email-get-rest-v3.md), переписку — [crm.activity.email.getthread](./crm-activity-email-get-thread-rest-v3.md), ответ отправляет [crm.activity.email.reply](./crm-activity-email-reply-rest-v3.md). Устаревший метод [crm.activity.mail.reply](./crm-activity-mail-reply-rest-v3.md) тоже отвечает на письмо, но его развитие остановлено. Получить и отправить письмо от имени элемента можно методами `crm.<тип>.activity.email.*`.
 
+**Дела To-do.** Универсальные дела To-do — дела с `providerId` равным `CRM_TODO`. Кроме полей дела, у них есть цвет карточки, напоминания, клиенты, адрес, ссылка и событие календаря. Методы [crm.<тип>.activity.todo.add](./crm-entity-activity-todo-add-rest-v3.md), [update](./crm-entity-activity-todo-update-rest-v3.md), [get](./crm-entity-activity-todo-get-rest-v3.md) и [list](./crm-entity-activity-todo-list-rest-v3.md) создают, изменяют и возвращают такие дела. У предложений, документов CRM, моей компании и документов КЭДО методов дел To-do нет.
+
+**Счетчики дел.** Метод [crm.<тип>.activitycounter.list](./crm-entity-activity-counter-list-rest-v3.md) возвращает счетчики над списком элементов: сколько у пользователя входящих, запланированных и других дел.
+
 **СМС.** СМС — дела с `providerId` равным `CRM_SMS`. Каналы, номера отправителей и получателей для элемента возвращает метод [crm.<тип>.activity.sms.sendconfig](./crm-entity-activity-sms-send-config-rest-v3.md). Метод [crm.<тип>.activity.sms.send](./crm-entity-activity-sms-send-rest-v3.md) отправляет сообщение через выбранный канал и сохраняет его делом, а [crm.<тип>.activity.sms.add](./crm-entity-activity-sms-add-rest-v3.md) только сохраняет делом СМС, отправленное другим способом. Методы [crm.<тип>.activity.sms.get](./crm-entity-activity-sms-get-rest-v3.md) и [crm.<тип>.activity.sms.list](./crm-entity-activity-sms-list-rest-v3.md) возвращают СМС с каналом, отправителем и статусом доставки. У моей компании и документов КЭДО методов СМС нет.
 
 **Телефония.** Звонки — дела с `providerId` равным `VOXIMPLANT_CALL`. Кроме полей дела, методы [crm.<тип>.activity.call.get](./crm-entity-activity-call-get-rest-v3.md) и [crm.<тип>.activity.call.list](./crm-entity-activity-call-list-rest-v3.md) возвращают направление, длительность, исход звонка, запись, комментарий, оценку, линию и номер. Методы работают только на чтение. У моей компании и документов КЭДО их нет.
@@ -65,7 +69,7 @@
 
 ## Поля дела {#fields}
 
-Методы `get` и `list` без `select` возвращают все поля из таблицы. Чтобы получить часть полей, перечислите их в `select`. Поля только для чтения: методы REST 3.0 не меняют поля дела.
+Методы `get` и `list` без `select` возвращают все поля из таблицы. Чтобы получить часть полей, перечислите их в `select`. Поля в таблице только для чтения: методы чтения, завершения и привязок их не меняют. Поля дела To-do меняет метод [crm.<тип>.activity.todo.update](./crm-entity-activity-todo-update-rest-v3.md), их поля описаны на странице метода [crm.<тип>.activity.todo.get](./crm-entity-activity-todo-get-rest-v3.md#item).
 
 #|
 || **Поле**
@@ -133,7 +137,7 @@
 
 Чтобы найти дела без крайнего срока, используйте условие `["deadlineTime","=",null]`. При сортировке по `deadlineTime` дела без срока могут оказаться и в начале, и в конце списка.
 
-Описание полей с признаками `filterable` и `sortable` возвращают методы `crm.<тип>.activity.field.list` и `crm.<тип>.activity.field.get`, для методов без типа — `crm.activity.field.list` и `crm.activity.field.get`. Они устроены как остальные методы полей REST 3.0: `field.list` принимает `select` со списком признаков, `field.get` — еще и `name` с именем поля, например `{"name":"deadlineTime"}`. Описание полей привязки возвращают `crm.activity.binding.field.list` и `crm.activity.binding.field.get`.
+Описание полей с признаками `filterable` и `sortable` возвращают методы `crm.<тип>.activity.field.list` и `crm.<тип>.activity.field.get`, для методов без типа — `crm.activity.field.list` и `crm.activity.field.get`. Они устроены как остальные методы полей REST 3.0: `field.list` принимает `select` со списком признаков, `field.get` — еще и `name` с именем поля, например `{"name":"deadlineTime"}`. Описание полей привязки возвращают `crm.activity.binding.field.list` и `crm.activity.binding.field.get`, полей дела To-do — `crm.<тип>.activity.todo.field.list` и `crm.<тип>.activity.todo.field.get`, полей счетчика — `crm.<тип>.activitycounter.field.list` и `crm.<тип>.activitycounter.field.get`.
 
 ## Обзор методов {#all-methods}
 
@@ -152,6 +156,27 @@
 || [crm.<тип>.activity.uncomplete](./crm-entity-activity-uncomplete-rest-v3.md) | Возвращает дело в работу ||
 || `crm.<тип>.activity.field.list` | Возвращает описание полей дела ||
 || `crm.<тип>.activity.field.get` | Возвращает описание поля дела по имени ||
+|#
+
+### Дела To-do элемента
+
+#|
+|| **Метод** | **Описание** ||
+|| [crm.<тип>.activity.todo.add](./crm-entity-activity-todo-add-rest-v3.md) | Создает дело To-do в элементе ||
+|| [crm.<тип>.activity.todo.update](./crm-entity-activity-todo-update-rest-v3.md) | Изменяет незавершенное дело To-do ||
+|| [crm.<тип>.activity.todo.get](./crm-entity-activity-todo-get-rest-v3.md) | Возвращает дело To-do с цветом, напоминаниями и событием календаря ||
+|| [crm.<тип>.activity.todo.list](./crm-entity-activity-todo-list-rest-v3.md) | Возвращает дела To-do одного элемента ||
+|| `crm.<тип>.activity.todo.field.list` | Возвращает описание полей дела To-do ||
+|| `crm.<тип>.activity.todo.field.get` | Возвращает описание поля дела To-do по имени ||
+|#
+
+### Счетчики дел
+
+#|
+|| **Метод** | **Описание** ||
+|| [crm.<тип>.activitycounter.list](./crm-entity-activity-counter-list-rest-v3.md) | Возвращает счетчики дел текущего пользователя над списком элементов ||
+|| `crm.<тип>.activitycounter.field.list` | Возвращает описание полей счетчика ||
+|| `crm.<тип>.activitycounter.field.get` | Возвращает описание поля счетчика по имени ||
 |#
 
 ### Звонки и чаты открытых линий элемента

@@ -3,6 +3,8 @@ href: index.md
 items:
   - name: Обзор методов
     href: index.md
+  - name: Получить участников
+    href: humanresources-node-member-list.md
   - name: Добавить участников
     href: humanresources-node-member-add.md
   - name: Обновить состав участников

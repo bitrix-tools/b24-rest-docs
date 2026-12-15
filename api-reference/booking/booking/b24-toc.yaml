@@ -5,6 +5,8 @@ items:
     href: index.md
   - name: Добавить бронирование
     href: booking-v1-booking-add.md
+  - name: Создать сделку по бронированию
+    href: booking-v1-booking-createdeal.md
   - name: Создать бронирование из листа ожидания
     href: booking-v1-booking-createfromwaitlist.md      
   - name: Обновить бронирование 

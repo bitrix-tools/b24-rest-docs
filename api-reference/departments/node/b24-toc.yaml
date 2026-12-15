@@ -19,6 +19,14 @@ items:
     href: humanresources-node-count.md
   - name: Переместить отдел
     href: humanresources-node-move.md
+  - name: Изменить порядок отдела
+    href: humanresources-node-changeorder.md
+  - name: Удалить отдел
+    href: humanresources-node-delete.md
+  - name: Получить настройки отдела
+    href: humanresources-node-settings-get.md
+  - name: Изменить настройки отдела
+    href: humanresources-node-settings-update.md
   - name: Получить список полей отдела
     href: humanresources-node-field-list.md
   - name: Получить поле отдела

@@ -20,7 +20,7 @@
 1. Получите или создайте ресурс методами группы [booking.v1.resource.*](../resource/index.md). Его идентификатор понадобится в параметре `resourceIds`
 2. Создайте бронь методом [booking.v1.booking.add](./booking-v1-booking-add.md) и передайте идентификаторы ресурсов и временной интервал. Если запись уже находится в листе ожидания, используйте метод [booking.v1.booking.createfromwaitlist](./booking-v1-booking-createfromwaitlist.md)
 3. Привяжите к брони контакт или компанию методами [booking.v1.booking.client.*](./client/index.md)
-4. При необходимости свяжите бронь со сделкой CRM методами [booking.v1.booking.externalData.*](./external-data/index.md)
+4. При необходимости создайте по брони сделку CRM методом [booking.v1.booking.createDeal](./booking-v1-booking-createdeal.md) или привяжите существующую сделку методами [booking.v1.booking.externalData.*](./external-data/index.md)
 5. Получайте и изменяйте бронь методами [booking.v1.booking.get](./booking-v1-booking-get.md), [booking.v1.booking.list](./booking-v1-booking-list.md) и [booking.v1.booking.update](./booking-v1-booking-update.md)
 
 ## Постраничная навигация
@@ -35,7 +35,7 @@
 
 **Клиент.** К брони можно прикрепить [контакт](../../crm/contacts/index.md) или [компанию](../../crm/companies/index.md) из CRM. Передавайте `id` контакта или компании в методах [booking.v1.booking.client.*](./client/index.md).
 
-**Сделка.** К брони можно прикрепить [сделку](../../crm/deals/index.md) CRM. Передавайте `id` сделки в методах [booking.v1.booking.externalData.*](./external-data/index.md).
+**Сделка.** К брони можно прикрепить [сделку](../../crm/deals/index.md) CRM. Новую сделку по брони создает метод [booking.v1.booking.createDeal](./booking-v1-booking-createdeal.md), существующую привязывают методы [booking.v1.booking.externalData.*](./external-data/index.md).
 
 ## События
 
@@ -50,6 +50,7 @@
 #|
 || **Метод** | **Описание** ||
 || [booking.v1.booking.add](./booking-v1-booking-add.md) | Добавляет бронирование ||
+|| [booking.v1.booking.createDeal](./booking-v1-booking-createdeal.md) | Создает сделку по бронированию ||
 || [booking.v1.booking.createfromwaitlist](./booking-v1-booking-createfromwaitlist.md) | Создает бронирование из листа ожидания ||
 || [booking.v1.booking.delete](./booking-v1-booking-delete.md) | Удаляет бронирование ||
 || [booking.v1.booking.get](./booking-v1-booking-get.md) | Получает информацию о бронировании ||

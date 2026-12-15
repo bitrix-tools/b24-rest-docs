@@ -43,6 +43,8 @@
 || Группы стадий | `stagesemantic` | Нет ||
 || Провайдеры дел | `activityprovider` | Нет ||
 || Типы пользовательских полей | `customfieldtype` | Нет ||
+|| Типы дел для фильтра элементов | `activitytypecode` | Нет ||
+|| Каналы пути клиента | `trackingpathchannel` | Нет ||
 |#
 
 Имя метода пишется в нижнем регистре: `crm.dictionary.dealtype.list`, а не `crm.dictionary.dealType.list`.
@@ -75,6 +77,8 @@
 
 **Типы объектов.** Справочник [`entitytype`](./crm-dictionary-list-rest-v3.md#entity-types) хранит `entityTypeId` системных типов: лида, сделки, контакта, компании и других. Смарт-процессов в нем нет, их `entityTypeId` возвращает метод [crm.smartprocess.list](../smart-process-types/crm-smart-process-list-rest-v3.md).
 
+**Фильтр элементов по делам и сквозной аналитике.** Справочник [`activitytypecode`](./crm-dictionary-list-rest-v3.md#activity-type-codes) хранит типы дел для условия `activity.typeCode`, а справочник [`trackingpathchannel`](./crm-dictionary-list-rest-v3.md#tracking-path-channels) — каналы пути клиента для условия `trackingTrace.channelCode`. Оба условия передают в фильтр метода [crm.<тип>.list](../items/crm-entity-list-rest-v3.md).
+
 **Пользовательские поля.** Справочник [`customfieldtype`](./crm-dictionary-list-rest-v3.md#custom-field-types) перечисляет типы полей, которые можно создать методом [crm.<тип>.field.custom.add](../fields/crm-entity-field-custom-add-rest-v3.md): строку, число, дату, деньги, привязки к CRM и другие. Идентификатор типа передается в поле `userTypeId`.
 
 ## Методы предыдущей версии
@@ -100,7 +104,7 @@
 
 ### Чтение
 
-Методы есть у всех 16 справочников. Вызвать их может пользователь с правом на чтение лидов, сделок или других объектов CRM. Справочник `customfieldtype` доступен любому пользователю.
+Методы есть у всех 18 справочников. Вызвать их может пользователь с правом на чтение лидов, сделок или других объектов CRM. Справочник `customfieldtype` доступен любому пользователю.
 
 #|
 || **Метод** | **Описание** ||

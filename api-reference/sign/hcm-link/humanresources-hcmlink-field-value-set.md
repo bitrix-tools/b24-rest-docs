@@ -35,7 +35,9 @@
 || **job**
 [`object`](../../data-types.md) | Данные для обновления задания синхронизации [(подробное описание)](#job). 
 
-Передавайте параметр, если метод выполняется в ответ на событие `OnHumanResourcesHcmLinkFieldValueRequested`, `OnHumanResourcesHcmLinkPinRequested` или `OnHumanResourcesHcmLinkSalaryVacationRequested`. Идентификатор задания приходит в событии в поле `jobId` ||
+Передавайте параметр, если метод выполняется в ответ на событие `OnHumanResourcesHcmLinkFieldValueRequested`, `OnHumanResourcesHcmLinkPinRequested` или `OnHumanResourcesHcmLinkSalaryVacationRequested`. Идентификатор задания приходит в событии в поле `jobId`.
+
+Для задания на расчетный листок или остатки отпусков сохраняется первый ответ: повторный вызов с тем же заданием его не заменяет ||
 |#
 
 ### Элемент массива data {#data}
@@ -442,6 +444,8 @@ HTTP-статус: **200**, **403**
 || `-` | Item #... does not match PIN request job '...' | Значение не соответствует заданию запроса ПИН-кода ||
 || `-` | Item #... does not match salary/vacation request job '...' | Значение не соответствует заданию запроса расчетных листков или остатков отпусков ||
 || `-` | Job '...' result is incomplete | Для задания передан статус `DONE`, но в ответе нет всех запрошенных значений ||
+|| `-` | Payroll job is no longer active | Задание на запрос ПИН-кода, расчетного листка или остатков отпусков уже не активно: оно отменено или истекло. Эту же ошибку метод вернет, если для завершенного задания на расчетный листок или остатки отпусков передан статус `CANCELED`. Значения не сохраняются ||
+|| `-` | Job '...' result exceeds the storage limit | Расчетный листок не помещается в хранилище задания даже после сжатия. Значения не сохраняются ||
 || `ACCESS_DENIED` | Access denied! Access denied. | Пользователь не является администратором ||
 || `WRONG_AUTH_TYPE` | Application context required | Метод вызван не в контексте приложения ||
 |#

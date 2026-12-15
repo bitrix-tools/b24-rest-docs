@@ -1,0 +1,17 @@
+title: Нумераторы шаблонов документов
+href: index.md
+items:
+  - name: Обзор методов
+    href: index.md
+  - name: Создать нумератор
+    href: crm-document-template-numerator-add-rest-v3.md
+  - name: Изменить нумератор
+    href: crm-document-template-numerator-update-rest-v3.md
+  - name: Получить нумератор по id
+    href: crm-document-template-numerator-get-rest-v3.md
+  - name: Получить список нумераторов
+    href: crm-document-template-numerator-list-rest-v3.md
+  - name: Посчитать нумераторы
+    href: crm-document-template-numerator-aggregate-rest-v3.md
+  - name: Удалить нумератор
+    href: crm-document-template-numerator-delete-rest-v3.md

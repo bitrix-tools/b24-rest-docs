@@ -9,3 +9,9 @@ items:
     href: booking-v1-resource-slots-list.md
   - name: Удалить слоты для ресурса
     href: booking-v1-resource-slots-unset.md
+  - name: Установить расписание ресурса на даты
+    href: booking-v1-resource-dateslots-set.md
+  - name: Получить расписание ресурса на даты
+    href: booking-v1-resource-dateslots-list.md
+  - name: Удалить расписание ресурса на даты
+    href: booking-v1-resource-dateslots-unset.md

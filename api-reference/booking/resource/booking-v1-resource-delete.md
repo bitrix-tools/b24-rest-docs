@@ -277,6 +277,7 @@ HTTP-статус: **400**
 || `1008` | `Resource not found` | Ресурс с таким `id` не найден ||
 || `1008` | `The resource can not be deleted. There are future bookings with that resource.` | В ресурсе есть будущие брони ||
 || `1008` | `Failed removing resource` | Ресурс не удалось удалить ||
+|| `1063` | `Failed locking resource schedule for writing` | Расписание ресурса в этот момент меняет другой запрос. Повторите вызов позже ||
 || `0` | `Booking tool is disabled. Please contact your administrator.` | В настройках Битрикс24 отключен инструмент «Бронирование» ||
 |#
 

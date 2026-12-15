@@ -15,6 +15,8 @@
 
 Метод `booking.v1.resource.slots.list` возвращает настройку временных слотов для указанного ресурса.
 
+Метод возвращает недельный шаблон — слоты, которые повторяются каждую неделю. Расписание на отдельные даты возвращает метод [booking.v1.resource.dateslots.list](./booking-v1-resource-dateslots-list.md).
+
 ## Параметры метода
 
 {% include [Сноска об обязательных параметрах](../../../../_includes/required.md) %}
@@ -72,8 +74,6 @@
         to: number
         timezone: string
         weekDays: string[]
-        slotSize: number
-        isCompanySchedule: 'Y' | 'N'
       }[]
     }
 
@@ -238,13 +238,11 @@
 
     // Числовые поля со значением 0 приходят как null, поэтому указатели
     var items []struct {
-    	From              *int     `json:"from"`
-    	ID                b24.ID   `json:"id"`
-    	IsCompanySchedule string   `json:"isCompanySchedule"`
-    	SlotSize          *int     `json:"slotSize"`
-    	Timezone          string   `json:"timezone"`
-    	To                int      `json:"to"`
-    	WeekDays          []string `json:"weekDays"`
+    	From     *int     `json:"from"`
+    	ID       b24.ID   `json:"id"`
+    	Timezone string   `json:"timezone"`
+    	To       int      `json:"to"`
+    	WeekDays []string `json:"weekDays"`
     }
     if err := json.Unmarshal(raw, &items); err != nil {
     	return fmt.Errorf("разбор ответа: %w", err)
@@ -267,8 +265,6 @@ HTTP-статус: **200**
             {
                 "from": 540,
                 "id": 11,
-                "isCompanySchedule": "N",
-                "slotSize": 60,
                 "timezone": "Europe/Moscow",
                 "to": 1080,
                 "weekDays": [
@@ -311,7 +307,9 @@ HTTP-статус: **200**
 
 Если ресурсу не заданы слоты, метод возвращает пустой массив.
 
-Числовые поля со значением `0` возвращаются как `null`. Это касается и `from` для слота с начала суток, и `slotSize`.
+Числовые поля со значением `0` возвращаются как `null`. Например, `from` для слота, который начинается в 0:00.
+
+Метод не возвращает длительность записи: это поле ресурса `slotSize`, его возвращают методы [booking.v1.resource.get](../booking-v1-resource-get.md) и [booking.v1.resource.list](../booking-v1-resource-list.md).
 
 #|
 || **Название**
@@ -333,14 +331,6 @@ HTTP-статус: **200**
 - `Fri` — пятница
 - `Sat` — суббота
 - `Sun` — воскресенье ||
-|| **slotSize**
-[`integer`](../../../data-types.md) | Длительность записи в минутах ||
-|| **isCompanySchedule**
-[`string`](../../../data-types.md) | Использует ли ресурс рабочее время из расписания компании. Возможные значения:
-- `Y` — рабочие часы и дни берутся из расписания компании
-- `N` — у слота собственное расписание
-
-Если значение `Y`, поля `from`, `to` и `weekDays` содержат актуальное расписание компании на момент запроса. Они меняются вместе с расписанием компании без повторного вызова [booking.v1.resource.slots.set](./booking-v1-resource-slots-set.md). Поля `timezone` и `slotSize` — настройки самого ресурса ||
 |#
 
 ## Обработка ошибок

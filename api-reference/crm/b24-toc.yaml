@@ -25,6 +25,10 @@ items:
     include:
       path: rest-v3/product-rows/b24-toc.yaml
       mode: link
+  - name: Регулярные элементы
+    include:
+      path: rest-v3/recurring/b24-toc.yaml
+      mode: link
   - name: Реквизиты
     include:
       path: rest-v3/requisites/b24-toc.yaml
@@ -72,6 +76,10 @@ items:
   - name: Настройки CRM
     include:
       path: rest-v3/settings/b24-toc.yaml
+      mode: link
+  - name: Нумераторы шаблонов документов
+    include:
+      path: rest-v3/document-template-numerators/b24-toc.yaml
       mode: link
   - name: CRM-формы
     include:

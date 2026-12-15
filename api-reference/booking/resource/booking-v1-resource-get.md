@@ -90,6 +90,8 @@
         name: string | null,
         reminderNotificationDelay: number | null,
         senderCode: string,
+        skuIds: number[] | null,
+        slotSize: number,
         templateTypeConfirmation: string,
         templateTypeDelayed: string,
         templateTypeFeedback: string,
@@ -303,6 +305,8 @@ HTTP-статус: **200**
             "name": "Название",
             "reminderNotificationDelay": -1,
             "senderCode": "bitrix24",
+            "skuIds": null,
+            "slotSize": 60,
             "templateTypeConfirmation": "animate",
             "templateTypeDelayed": "animate",
             "templateTypeFeedback": "animate",
@@ -418,6 +422,10 @@ HTTP-статус: **200**
 [`string`](../../data-types.md) | Код сервиса, который отправляет клиенту сообщения. Возможные значения:
 - `bitrix24` — уведомления Битрикс24
 - `ai_call` — звонок AI-агента ||
+|| **skuIds**
+[`array`](../../data-types.md) | Идентификаторы услуг каталога, которые оказывает ресурс. `null` — услуги не привязаны ||
+|| **slotSize**
+[`integer`](../../data-types.md) | Длительность записи в минутах — шаг, с которым Битрикс24 предлагает время для записи в расписании ресурса ||
 || **templateTypeConfirmation**
 [`string`](../../data-types.md) | Тип шаблона сообщения о подтверждении записи. Возможные значения:
 - `inanimate` — шаблон для бронирования оборудования и помещений

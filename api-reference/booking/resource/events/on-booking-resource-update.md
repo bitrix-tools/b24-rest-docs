@@ -13,7 +13,7 @@
 >
 > Кто может подписаться: любой пользователь
 
-Событие `ONBOOKINGRESOURCEUPDATE` сработает при обновлении ресурса вручную или методом [booking.v1.resource.update](../booking-v1-resource-update.md). Событие вызывают и методы настройки слотов — [booking.v1.resource.slots.set](../slots/booking-v1-resource-slots-set.md) и [booking.v1.resource.slots.unset](../slots/booking-v1-resource-slots-unset.md): слоты хранятся в самом ресурсе. В обработчик приходит только идентификатор — остальные поля ресурса получайте методом [booking.v1.resource.get](../booking-v1-resource-get.md).
+Событие `ONBOOKINGRESOURCEUPDATE` сработает при обновлении ресурса вручную или методом [booking.v1.resource.update](../booking-v1-resource-update.md). Событие вызывает и метод настройки слотов [booking.v1.resource.slots.set](../slots/booking-v1-resource-slots-set.md): слоты хранятся в самом ресурсе. В обработчик приходит только идентификатор — остальные поля ресурса получайте методом [booking.v1.resource.get](../booking-v1-resource-get.md).
 
 {% note info "" %}
 

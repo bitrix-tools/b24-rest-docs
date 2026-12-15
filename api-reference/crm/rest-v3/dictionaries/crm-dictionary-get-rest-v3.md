@@ -41,6 +41,8 @@
 || Группы стадий | `crm.dictionary.stagesemantic.get` ||
 || Провайдеры дел | `crm.dictionary.activityprovider.get` ||
 || Типы пользовательских полей | `crm.dictionary.customfieldtype.get` ||
+|| Типы дел для фильтра элементов | `crm.dictionary.activitytypecode.get` ||
+|| Каналы пути клиента | `crm.dictionary.trackingpathchannel.get` ||
 |#
 
 Имя метода пишется в нижнем регистре: `crm.dictionary.dealtype.get`, а не `crm.dictionary.dealType.get`. На имя в другом регистре или с неизвестным справочником метод отвечает ошибкой [«Метод не найден»](#method-not-found).

@@ -77,13 +77,17 @@
 [`integer`](../../data-types.md) \| [`array`](../../data-types.md) | Идентификатор типа ресурса или массив идентификаторов. По массиву метод вернет ресурсы всех перечисленных типов.
 
 Список доступных типов можно узнать с помощью метода [booking.v1.resourceType.list](./resource-type/booking-v1-resourcetype-list.md) ||
+|| **skuId**
+[`integer`](../../data-types.md) \| [`array`](../../data-types.md) | Идентификатор услуги каталога или массив идентификаторов, не больше 50. По массиву метод вернет ресурсы, которые оказывают каждую из перечисленных услуг.
+
+Идентификаторы услуг возвращает метод [catalog.product.service.list](../../catalog/product/service/catalog-product-service-list.md) ||
 || **name**
 [`string`](../../data-types.md) | Название ресурса. Метод ищет по полному совпадению ||
 || **description**
 [`string`](../../data-types.md) | Описание ресурса. Метод ищет по полному совпадению ||
 |#
 
-Операторы сравнения, например `%name` или `>id`, метод не поддерживает. Остальные поля фильтра принимают одно значение.
+Операторы сравнения, например `%name` или `>id`, метод не поддерживает. Массив принимают только поля `typeId` и `skuId`, остальные поля фильтра принимают одно значение.
 
 ### Параметры order {#order}
 
@@ -411,6 +415,8 @@ HTTP-статус: **200**
                 "name": "Легковой автомобиль 1",
                 "reminderNotificationDelay": -1,
                 "senderCode": "bitrix24",
+                "skuIds": null,
+                "slotSize": 60,
                 "templateTypeConfirmation": "inanimate",
                 "templateTypeDelayed": "inanimate",
                 "templateTypeFeedback": "inanimate",
@@ -444,6 +450,8 @@ HTTP-статус: **200**
                 "name": "Легковой автомобиль 2",
                 "reminderNotificationDelay": -1,
                 "senderCode": "bitrix24",
+                "skuIds": null,
+                "slotSize": 60,
                 "templateTypeConfirmation": "inanimate",
                 "templateTypeDelayed": "inanimate",
                 "templateTypeFeedback": "inanimate",
@@ -565,6 +573,10 @@ HTTP-статус: **200**
 [`string`](../../data-types.md) | Код сервиса, который отправляет клиенту сообщения. Возможные значения:
 - `bitrix24` — уведомления Битрикс24
 - `ai_call` — звонок AI-агента ||
+|| **skuIds**
+[`array`](../../data-types.md) | Идентификаторы услуг каталога, которые оказывает ресурс. `null` — услуги не привязаны ||
+|| **slotSize**
+[`integer`](../../data-types.md) | Длительность записи в минутах — шаг, с которым Битрикс24 предлагает время для записи в расписании ресурса ||
 || **templateTypeConfirmation**
 [`string`](../../data-types.md) | Тип шаблона сообщения о подтверждении записи. Возможные значения:
 - `inanimate` — шаблон для бронирования оборудования и помещений
@@ -619,6 +631,7 @@ HTTP-статус: **400**
 || `100` | `Invalid value {value} to match with parameter {order}. Should be value of type array.` | В параметр `order` передан не объект ||
 || `100` | `Invalid value {value} to match with parameter {filter}. Should be value of type array.` | В параметр `filter` передан не объект ||
 || `100` | `Invalid order "XXX"` | В параметре `order` передано направление сортировки, отличное от `asc` и `desc` ||
+|| `422` | `Invalid value of the skuId field` | В фильтре `skuId` передано больше 50 идентификаторов ||
 || `0` | `Booking tool is disabled. Please contact your administrator.` | В настройках Битрикс24 отключен инструмент «Бронирование» ||
 |#
 

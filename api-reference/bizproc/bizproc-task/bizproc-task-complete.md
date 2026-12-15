@@ -99,6 +99,8 @@
 
 Подробнее о работе с файлами в статье [{#T}](../../files/how-to-upload-files.md)
 
+Если `FIELDS` передан не объектом, например строкой или числом, метод вернет ошибку `incorrect FIELDS`, а задание останется невыполненным
+
 ||
 |#
 
@@ -339,6 +341,7 @@ HTTP-статус: **400**
 || **Код** | **Сообщение об ошибке** | **Описание** ||
 || `ERROR_TASK_VALIDATION` | empty TASK_ID | Не указан `ID` задания ||
 || `ERROR_TASK_VALIDATION` | incorrect STATUS | Указан некорректный статус задания ||
+|| `ERROR_TASK_VALIDATION` | incorrect FIELDS | Параметр `FIELDS` передан не объектом. Передайте поля задания объектом `{"field_1": "value_1"}` ||
 || `ERROR_TASK_NOT_FOUND` | Task not found | Не найдено задание с заданным `ID` ||
 || `ERROR_TASK_COMPLETED` | Task already completed | Задание уже выполнено ранее ||
 || `ERROR_TASK_TYPE` | Incorrect task type | Некорректный тип задания. Такое задание нельзя выполнить через REST ||

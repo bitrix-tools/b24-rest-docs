@@ -436,6 +436,7 @@ HTTP-статус: **400**
 #|
 || **Статус** | **Код** | **Описание** | **Значение** ||
 || `400` | `1040` | Wait list not found | Запись с указанным `waitListId` не найдена. Проверьте идентификатор методом [booking.v1.waitlist.list](../booking-v1-waitlist-list.md) ||
+|| `400` | `422` | client not found | Контакт или компания CRM не найдены или недоступны пользователю на чтение. Метод не различает эти случаи и не меняет клиентов записи ||
 || `400` | `1025` | Client type not found | Передан неизвестный тип клиента или код в нижнем регистре. Проверьте сочетание `module` и `code` методом [booking.v1.clienttype.list](../../booking-v1-clienttype-list.md) ||
 || `400` | `0` | Required fields: id | В элементе `clients` не передан `id` ||
 || `400` | `0` | Required fields: type | В элементе `clients` не передан объект `type` ||

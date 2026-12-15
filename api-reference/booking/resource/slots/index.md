@@ -20,7 +20,7 @@
 1. Получите `id` ресурса методом [booking.v1.resource.list](../booking-v1-resource-list.md)
 2. Установите слоты методом [booking.v1.resource.slots.set](./booking-v1-resource-slots-set.md)
 3. Проверьте настройку методом [booking.v1.resource.slots.list](./booking-v1-resource-slots-list.md)
-4. Удалите настройку методом [booking.v1.resource.slots.unset](./booking-v1-resource-slots-unset.md), если ресурс больше не должен использовать эти слоты
+4. Задайте расписание на отдельные даты методом [booking.v1.resource.dateslots.set](./booking-v1-resource-dateslots-set.md), если в отдельные дни ресурс работает по другим часам или закрыт
 
 ## Связь слотов с другими объектами
 
@@ -30,17 +30,22 @@
 
 ## Особенности слотов
 
-У слота пять обязательных настроек: период доступности `from` и `to`, длительность записи `slotSize`, часовой пояс `timezone` и дни недели `weekDays`. Первые три принимают и возвращают значение в минутах, отсчет идет в указанном часовом поясе.
+У слота четыре обязательные настройки: период доступности `from` и `to`, часовой пояс `timezone` и дни недели `weekDays`. Поля `from` и `to` принимают и возвращают значение в минутах, отсчет идет в указанном часовом поясе. Длительность записи задает поле ресурса `slotSize`, его меняет метод [booking.v1.resource.update](../booking-v1-resource-update.md).
 
 Отсчитывайте время от начала суток 0:00. Для перевода часов в минуты используйте формулу `часы × 60 = минуты`. Например, 14:00 = 14 × 60 = 840 минут.
 
 - `from: 540` — время для бронирования доступно с 9:00
 - `to: 1080` — время для бронирования доступно до 18:00
-- `slotSize: 60` — длительность записи один час
 
-Слоты повторяются еженедельно в те дни недели, которые перечислены в поле `weekDays`. Дат начала и окончания, а также исключений у слота нет.
+Слоты повторяются еженедельно в те дни недели, которые перечислены в поле `weekDays`, — это недельный шаблон ресурса. Новый ресурс получает шаблон по расписанию компании.
 
-Метод [booking.v1.resource.slots.set](./booking-v1-resource-slots-set.md) заменяет весь набор слотов ресурса целиком, а не добавляет новый слот к существующим.
+Метод [booking.v1.resource.slots.set](./booking-v1-resource-slots-set.md) заменяет весь шаблон целиком, а не добавляет новый слот к существующим. Оставить ресурс без шаблона нельзя: пустой массив `slots` и метод [booking.v1.resource.slots.unset](./booking-v1-resource-slots-unset.md) возвращают ошибку `1060`.
+
+## Расписание на отдельные даты
+
+Если в какой-то день ресурс работает по-другому — сокращенный день, выходной, праздник, — задайте расписание на эту дату методом [booking.v1.resource.dateslots.set](./booking-v1-resource-dateslots-set.md). Расписание на дату заменяет недельный шаблон. Пустой массив слотов закрывает день. Получить такие даты можно методом [booking.v1.resource.dateslots.list](./booking-v1-resource-dateslots-list.md), вернуть дате недельный шаблон — методом [booking.v1.resource.dateslots.unset](./booking-v1-resource-dateslots-unset.md).
+
+Свободное время с учетом шаблона, расписания на даты и записей возвращает метод [booking.v1.availability.slots](../../booking-v1-availability-slots.md).
 
 ## Обзор методов {#all-methods}
 
@@ -52,5 +57,8 @@
 || **Метод** | **Описание** ||
 || [booking.v1.resource.slots.set](./booking-v1-resource-slots-set.md) | Устанавливает слоты для ресурса ||
 || [booking.v1.resource.slots.list](./booking-v1-resource-slots-list.md) | Получает настройку слотов для ресурса ||
-|| [booking.v1.resource.slots.unset](./booking-v1-resource-slots-unset.md) | Удаляет слоты для ресурса ||
+|| [booking.v1.resource.slots.unset](./booking-v1-resource-slots-unset.md) | Не удаляет слоты: для существующего ресурса возвращает ошибку `1060` ||
+|| [booking.v1.resource.dateslots.set](./booking-v1-resource-dateslots-set.md) | Устанавливает расписание ресурса на даты ||
+|| [booking.v1.resource.dateslots.list](./booking-v1-resource-dateslots-list.md) | Получает расписание ресурса на даты ||
+|| [booking.v1.resource.dateslots.unset](./booking-v1-resource-dateslots-unset.md) | Удаляет расписание ресурса на даты ||
 |#

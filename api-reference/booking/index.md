@@ -23,6 +23,12 @@
 
 {% note info "" %}
 
+Для новой интеграции используйте методы [REST 3.0](./rest-v3/index.md): они работают с теми же ресурсами, бронированиями и листом ожидания. Методы `booking.v1.*` продолжают работать.
+
+{% endnote %}
+
+{% note info "" %}
+
 В коробочных Битрикс24 методы можно использовать с [версии модуля](../../settings/cloud-and-on-premise/on-premise/versions.md) `booking 25.300.0`.
 
 {% endnote %}
@@ -31,9 +37,9 @@
 
 1. Создайте тип ресурса — [booking.v1.resourceType.add](./resource/resource-type/booking-v1-resourcetype-add.md). Без типа ресурс создать нельзя: в методе создания ресурса параметр `typeId` обязательный.
 2. Создайте ресурс — [booking.v1.resource.add](./resource/booking-v1-resource-add.md).
-3. Настройте доступность ресурса по времени — [booking.v1.resource.slots.set](./resource/slots/booking-v1-resource-slots-set.md).
-4. Создайте бронирование — [booking.v1.booking.add](./booking/booking-v1-booking-add.md). Если подходящего времени нет, добавьте запись в лист ожидания — [booking.v1.waitlist.add](./waitlist/booking-v1-waitlist-add.md), а позже перенесите ее в бронь — [booking.v1.booking.createfromwaitlist](./booking/booking-v1-booking-createfromwaitlist.md).
-5. Привяжите к брони клиента — [booking.v1.booking.client.set](./booking/client/booking-v1-booking-client-set.md), и сделку CRM — [booking.v1.booking.externalData.set](./booking/external-data/booking-v1-booking-externaldata-set.md).
+3. Настройте часы работы ресурса — недельный шаблон слотов — [booking.v1.resource.slots.set](./resource/slots/booking-v1-resource-slots-set.md), если они отличаются от расписания компании: новый ресурс уже работает по нему. Сокращенные дни и выходные задайте расписанием на даты — [booking.v1.resource.dateslots.set](./resource/slots/booking-v1-resource-dateslots-set.md).
+4. Найдите свободное время — [booking.v1.availability.slots](./booking-v1-availability-slots.md), и создайте бронирование — [booking.v1.booking.add](./booking/booking-v1-booking-add.md). Если подходящего времени нет, добавьте запись в лист ожидания — [booking.v1.waitlist.add](./waitlist/booking-v1-waitlist-add.md), а позже перенесите ее в бронь — [booking.v1.booking.createfromwaitlist](./booking/booking-v1-booking-createfromwaitlist.md).
+5. Привяжите к брони клиента — [booking.v1.booking.client.set](./booking/client/booking-v1-booking-client-set.md). Чтобы вести продажу в CRM, создайте сделку по брони — [booking.v1.booking.createDeal](./booking/booking-v1-booking-createdeal.md), или привяжите существующую — [booking.v1.booking.externalData.set](./booking/external-data/booking-v1-booking-externaldata-set.md).
 6. Подпишитесь на [события раздела](#all-methods), чтобы приложение узнавало о создании, изменении и удалении объектов.
 
 ## Настройка ресурсов
@@ -42,7 +48,8 @@
 
 - создавать, изменять и удалять ресурсы — [booking.v1.resource.*](./resource/index.md)
 - настраивать типы ресурсов, например, «комната», «автомобиль», «специалист» — [booking.v1.resourceType.*](./resource/resource-type/index.md)
-- настраивать доступность ресурса по времени — [booking.v1.resource.slots.*](./resource/slots/index.md)
+- настраивать недельный шаблон и расписание ресурса на даты — [booking.v1.resource.slots.*](./resource/slots/index.md)
+- искать свободное время по ресурсам и услугам каталога — [booking.v1.availability.*](#all-methods)
 
 ## Работа с листом ожидания
 
@@ -58,6 +65,7 @@
 
 - создавать, изменять и отменять бронирования — [booking.v1.booking.*](./booking/index.md)
 - создавать бронь из записи в лист ожидания — [booking.v1.booking.createfromwaitlist](./booking/booking-v1-booking-createfromwaitlist.md)
+- создавать сделку CRM по брони — [booking.v1.booking.createDeal](./booking/booking-v1-booking-createdeal.md)
 - управлять связями брони с клиентами CRM — [booking.v1.booking.client.*](./booking/client/index.md) и другими объектами — [booking.v1.booking.externalData.*](./booking/external-data/index.md)
 
 ## Ошибки и ограничения
@@ -67,6 +75,7 @@
 - ошибки авторизации и доступа возникают, если токен недействителен, у приложения или вебхука нет скоупа `booking` либо пользователю закрыт доступ к приложению
 - ошибка `Booking tool is disabled. Please contact your administrator.` означает, что администратор отключил инструмент «Онлайн-запись»
 - код `1018` при создании брони означает, что передан пустой массив ресурсов или ресурсов с такими ID не существует. При изменении брони в этих случаях приходят ошибки `Empty resource collection` и `1019`
+- код `1060` означает, что в метод передан пустой недельный шаблон ресурса: ресурс без шаблона закрыт для записи, шаблон можно только заменить
 - код `1026` означает, что время новой или измененной брони пересекается с существующими бронированиями и правила ресурса не разрешают такое пересечение
 
 Системные ошибки авторизации, доступа и лимитов описаны в статье [Коды ошибок](../../error-codes.md). Остальные коды и причины приведены на страницах конкретных методов.
@@ -105,7 +114,10 @@
 || **Метод** | **Описание** ||
 || [booking.v1.resource.slots.list](./resource/slots/booking-v1-resource-slots-list.md) | Получает настройку слотов для ресурса ||
 || [booking.v1.resource.slots.set](./resource/slots/booking-v1-resource-slots-set.md) | Устанавливает слоты для ресурса ||
-|| [booking.v1.resource.slots.unset](./resource/slots/booking-v1-resource-slots-unset.md) | Удаляет слоты для ресурса ||
+|| [booking.v1.resource.slots.unset](./resource/slots/booking-v1-resource-slots-unset.md) | Не удаляет слоты: для существующего ресурса возвращает ошибку `1060` ||
+|| [booking.v1.resource.dateslots.list](./resource/slots/booking-v1-resource-dateslots-list.md) | Получает расписание ресурса на даты ||
+|| [booking.v1.resource.dateslots.set](./resource/slots/booking-v1-resource-dateslots-set.md) | Устанавливает расписание ресурса на даты ||
+|| [booking.v1.resource.dateslots.unset](./resource/slots/booking-v1-resource-dateslots-unset.md) | Удаляет расписание ресурса на даты ||
 |#
 
 ### Лист ожидания
@@ -143,6 +155,7 @@
 #|
 || **Метод** | **Описание** ||
 || [booking.v1.booking.add](./booking/booking-v1-booking-add.md) | Добавляет бронирование ||
+|| [booking.v1.booking.createDeal](./booking/booking-v1-booking-createdeal.md) | Создает сделку по бронированию ||
 || [booking.v1.booking.createfromwaitlist](./booking/booking-v1-booking-createfromwaitlist.md) | Создает бронирование из листа ожидания ||
 || [booking.v1.booking.delete](./booking/booking-v1-booking-delete.md) | Удаляет бронирование ||
 || [booking.v1.booking.get](./booking/booking-v1-booking-get.md) | Получает информацию о бронировании ||
@@ -168,6 +181,14 @@
 || [booking.v1.booking.externalData.unset](./booking/external-data/booking-v1-booking-externaldata-unset.md) | Удаляет связи для бронирования ||
 |#
 
+#### Свободное время
+
+#|
+|| **Метод** | **Описание** ||
+|| [booking.v1.availability.slots](./booking-v1-availability-slots.md) | Находит свободное время для записи ||
+|| [booking.v1.availability.dates](./booking-v1-availability-dates.md) | Находит даты со свободным временем ||
+|#
+
 #### Вспомогательные методы
 
 #|
@@ -183,7 +204,7 @@
 || [onBookingResourceTypeUpdate](./resource/resource-type/events/on-booking-resource-type-update.md) | При обновлении типа ресурса вручную или методом [booking.v1.resourceType.update](./resource/resource-type/booking-v1-resourcetype-update.md) ||
 || [onBookingResourceTypeDelete](./resource/resource-type/events/on-booking-resource-type-delete.md) | При удалении типа ресурса методом [booking.v1.resourceType.delete](./resource/resource-type/booking-v1-resourcetype-delete.md) ||
 || [onBookingResourceAdd](./resource/events/on-booking-resource-add.md) | При создании ресурса вручную или методом [booking.v1.resource.add](./resource/booking-v1-resource-add.md) ||
-|| [onBookingResourceUpdate](./resource/events/on-booking-resource-update.md) | При обновлении ресурса вручную или методами [booking.v1.resource.update](./resource/booking-v1-resource-update.md), [booking.v1.resource.slots.set](./resource/slots/booking-v1-resource-slots-set.md), [booking.v1.resource.slots.unset](./resource/slots/booking-v1-resource-slots-unset.md) ||
+|| [onBookingResourceUpdate](./resource/events/on-booking-resource-update.md) | При обновлении ресурса вручную или методами [booking.v1.resource.update](./resource/booking-v1-resource-update.md) и [booking.v1.resource.slots.set](./resource/slots/booking-v1-resource-slots-set.md) ||
 || [onBookingResourceDelete](./resource/events/on-booking-resource-delete.md) | При удалении ресурса вручную или методом [booking.v1.resource.delete](./resource/booking-v1-resource-delete.md) ||
 || [onBookingWaitListItemAdd](./waitlist/events/on-booking-waitlistitem-add.md) | При создании записи в листе ожидания вручную или методом [booking.v1.waitlist.add](./waitlist/booking-v1-waitlist-add.md) ||
 || [onBookingWaitListItemUpdate](./waitlist/events/on-booking-waitlistitem-update.md) | При обновлении записи в листе ожидания вручную или методом [booking.v1.waitlist.update](./waitlist/booking-v1-waitlist-update.md) ||

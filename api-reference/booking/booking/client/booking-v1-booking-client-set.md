@@ -431,6 +431,7 @@ HTTP-статус: **400**
 || `100` | `Invalid value {abc} to match with parameter {clients}. Should be value of type array.` | В `clients` передан не массив ||
 || `0` | `Required fields: id, type` | В элементе `clients` не передан `id`, `type`, `type.module` или `type.code`, либо ключи переданы в верхнем регистре. В тексте ошибки перечислены недостающие поля ||
 || `1021` | `Booking not found` | Бронирование с указанным `bookingId` не найдено ||
+|| `422` | `client not found` | Контакт или компания CRM не найдены или недоступны пользователю на чтение. Метод не различает эти случаи и не меняет клиентов бронирования ||
 || `1025` | `Client type not found` | В `type` передана неизвестная пара `module` и `code`, например `"code": "LEAD"` ||
 |#
 

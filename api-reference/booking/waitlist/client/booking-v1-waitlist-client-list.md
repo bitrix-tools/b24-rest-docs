@@ -73,6 +73,7 @@
           code: string
           module: string
         }
+        visitStatus: 'unknown' | 'visited' | 'notVisited'
       }>
     }
 
@@ -261,14 +262,16 @@ HTTP-статус: **200**
                 "type": {
                     "code": "CONTACT",
                     "module": "crm"
-                }
+                },
+                "visitStatus": "unknown"
             },
             {
                 "id": 3063,
                 "type": {
                     "code": "COMPANY",
                     "module": "crm"
-                }
+                },
+                "visitStatus": "unknown"
             }
         ]
     },
@@ -317,6 +320,11 @@ HTTP-статус: **200**
 [`integer`](../../../data-types.md) | Идентификатор контакта или компании CRM. Для получения данных через [crm.item.get](../../../crm/universal/crm-item-get.md) передайте `entityTypeId: 3` для контакта или `entityTypeId: 4` для компании ||
 || **type**
 [`object`](../../../data-types.md) | Тип клиента [(подробное описание)](#client-type) ||
+|| **visitStatus**
+[`string`](../../../data-types.md) | Статус посещения клиента. Возможные значения:
+- `unknown` — неизвестно, пришел ли клиент
+- `visited` — клиент пришел
+- `notVisited` — клиент не пришел ||
 |#
 
 #### Объект type {#client-type}

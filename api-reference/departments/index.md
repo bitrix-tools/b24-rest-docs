@@ -28,7 +28,7 @@
 
 ## Как выбрать группу методов
 
-Обе группы методов доступны. Для новой интеграции берите методы REST 3.0: они работают и с командами, и с участниками. Методы `department.*` нужны, чтобы удалить подразделение: в REST 3.0 такого метода нет. Раздел выбирайте по задаче:
+Обе группы методов доступны. Для новой интеграции берите методы REST 3.0: они работают и с командами, и с участниками. Раздел выбирайте по задаче:
 
 #|
 || **Если нужно** | **Открывайте раздел** ||
@@ -48,7 +48,7 @@
 || [department.add](department-add.md) | [humanresources.node.add](./node/humanresources-node-add.md) ||
 || [department.update](department-update.md) | [humanresources.node.edit](./node/humanresources-node-edit.md) — название и описание, [humanresources.node.move](./node/humanresources-node-move.md) — перенос в другое родительское подразделение, [методы участников](./node-member/index.md) — руководитель ||
 || [department.get](department-get.md) | [humanresources.node.list](./node/humanresources-node-list.md), [humanresources.node.get](./node/humanresources-node-get.md) ||
-|| [department.delete](department-delete.md) | Аналога нет: удалить отдел или команду методами REST 3.0 нельзя ||
+|| [department.delete](department-delete.md) | [humanresources.node.delete](./node/humanresources-node-delete.md) ||
 || [department.fields](department-fields.md) | [humanresources.node.field.list](./node/humanresources-node-field-list.md), [humanresources.node.field.get](./node/humanresources-node-field-get.md) ||
 |#
 
@@ -79,7 +79,7 @@ https://**put_your_bitrix24_address**/rest/api/**put_your_user_id_here**/**put_y
 ### Если работаете с REST 3.0
 
 1. Найдите `id` отдела или команды методом [humanresources.node.list](./node/humanresources-node-list.md). Если `id` уже известен, получите данные методом [humanresources.node.get](./node/humanresources-node-get.md)
-2. Создайте новый отдел или команду методом [humanresources.node.add](./node/humanresources-node-add.md) или измените их свойства методом [humanresources.node.edit](./node/humanresources-node-edit.md)
+2. Создайте новый отдел или команду методом [humanresources.node.add](./node/humanresources-node-add.md) или измените их свойства методом [humanresources.node.edit](./node/humanresources-node-edit.md). Удалить отдел или команду можно методом [humanresources.node.delete](./node/humanresources-node-delete.md)
 3. Получите идентификаторы пользователей методом [user.get](../user/user-get.md), если нужно подготовить состав участников
 4. Добавьте участников методом [humanresources.node.member.add](./node-member/humanresources-node-member-add.md) или задайте полный состав методом [humanresources.node.member.set](./node-member/humanresources-node-member-set.md)
 5. Если отделу или команде нужны свои чаты, каналы или коллабы, настройте их методом [humanresources.node.communication.edit](./node-communication/humanresources-node-communication-edit.md)
@@ -145,6 +145,10 @@ https://**put_your_bitrix24_address**/rest/api/**put_your_user_id_here**/**put_y
 || [humanresources.node.children](./node/humanresources-node-children.md) | Возвращает дочерние отделы и команды ||
 || [humanresources.node.count](./node/humanresources-node-count.md) | Возвращает количество отделов и команд ||
 || [humanresources.node.move](./node/humanresources-node-move.md) | Перемещает отдел или команду к новому родителю ||
+|| [humanresources.node.changeorder](./node/humanresources-node-changeorder.md) | Изменяет положение отдела или команды среди соседних ||
+|| [humanresources.node.delete](./node/humanresources-node-delete.md) | Удаляет отдел или команду ||
+|| [humanresources.node.settings.get](./node/humanresources-node-settings-get.md) | Возвращает полномочия руководителей отдела или команды ||
+|| [humanresources.node.settings.update](./node/humanresources-node-settings-update.md) | Изменяет полномочия руководителей отдела или команды ||
 || [humanresources.node.field.list](./node/humanresources-node-field-list.md) | Возвращает список полей отдела или команды ||
 || [humanresources.node.field.get](./node/humanresources-node-field-get.md) | Возвращает описание поля отдела или команды ||
 |#
@@ -153,6 +157,7 @@ https://**put_your_bitrix24_address**/rest/api/**put_your_user_id_here**/**put_y
 
 #|
 || **Метод** | **Описание** ||
+|| [humanresources.node.member.list](./node-member/humanresources-node-member-list.md) | Возвращает участников отдела или команды ||
 || [humanresources.node.member.add](./node-member/humanresources-node-member-add.md) | Добавляет пользователей в отдел или команду ||
 || [humanresources.node.member.set](./node-member/humanresources-node-member-set.md) | Обновляет состав участников отдела или команды по ролям ||
 || [humanresources.node.member.move](./node-member/humanresources-node-member-move.md) | Переносит пользователей в другой отдел или команду ||

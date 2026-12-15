@@ -34,7 +34,9 @@
 
 **Тип ресурса.** У типа есть собственные настройки уведомлений, но ресурс их не наследует: при создании ресурс получает свои значения по умолчанию. Настройки уведомлений задавайте прямо в [booking.v1.resource.add](./booking-v1-resource-add.md).
 
-**Слоты.** Слоты задают время, когда ресурс доступен для бронирования: например, только по вторникам и четвергам с 11:00 до 15:00. Слоты хранятся в самом ресурсе, поэтому их изменение вызывает событие [onBookingResourceUpdate](./events/on-booking-resource-update.md), как и обновление ресурса.
+**Слоты.** Слоты задают время, когда ресурс доступен для бронирования: например, только по вторникам и четвергам с 11:00 до 15:00. Новый ресурс сразу получает слоты по расписанию компании. Длительность записи задает поле ресурса `slotSize`. Слоты хранятся в самом ресурсе, поэтому их изменение вызывает событие [onBookingResourceUpdate](./events/on-booking-resource-update.md), как и обновление ресурса.
+
+**Услуги каталога.** Услуги, которые оказывает ресурс, привязывают полем `skuIds` в методах [booking.v1.resource.add](./booking-v1-resource-add.md) и [booking.v1.resource.update](./booking-v1-resource-update.md). По услугам метод [booking.v1.resource.list](./booking-v1-resource-list.md) находит ресурсы фильтром `skuId`, а метод [booking.v1.availability.slots](../booking-v1-availability-slots.md) — свободное время.
 
 **Сделка CRM.** Ресурс задает, создавать ли сделку по его бронированиям и в какой воронке. Для этого используйте поля `isDealCreationEnabled` и `dealCategoryId` в методах [booking.v1.resource.add](./booking-v1-resource-add.md) и [booking.v1.resource.update](./booking-v1-resource-update.md).
 
@@ -76,7 +78,10 @@
 || **Метод** | **Описание** ||
 || [booking.v1.resource.slots.set](./slots/booking-v1-resource-slots-set.md) | Устанавливает слоты для ресурса ||
 || [booking.v1.resource.slots.list](./slots/booking-v1-resource-slots-list.md) | Получает настройку слотов для ресурса ||
-|| [booking.v1.resource.slots.unset](./slots/booking-v1-resource-slots-unset.md) | Удаляет слоты для ресурса ||
+|| [booking.v1.resource.slots.unset](./slots/booking-v1-resource-slots-unset.md) | Не удаляет слоты: для существующего ресурса возвращает ошибку `1060` ||
+|| [booking.v1.resource.dateslots.set](./slots/booking-v1-resource-dateslots-set.md) | Устанавливает расписание ресурса на даты ||
+|| [booking.v1.resource.dateslots.list](./slots/booking-v1-resource-dateslots-list.md) | Получает расписание ресурса на даты ||
+|| [booking.v1.resource.dateslots.unset](./slots/booking-v1-resource-dateslots-unset.md) | Удаляет расписание ресурса на даты ||
 |#
 
 ### События
@@ -86,7 +91,7 @@
 #|
 || **Событие** | **Вызывается** ||
 || [onBookingResourceAdd](./events/on-booking-resource-add.md) | При создании ресурса вручную или методом [booking.v1.resource.add](./booking-v1-resource-add.md) ||
-|| [onBookingResourceUpdate](./events/on-booking-resource-update.md) | При обновлении ресурса вручную или методами [booking.v1.resource.update](./booking-v1-resource-update.md), [booking.v1.resource.slots.set](./slots/booking-v1-resource-slots-set.md), [booking.v1.resource.slots.unset](./slots/booking-v1-resource-slots-unset.md) ||
+|| [onBookingResourceUpdate](./events/on-booking-resource-update.md) | При обновлении ресурса вручную или методами [booking.v1.resource.update](./booking-v1-resource-update.md) и [booking.v1.resource.slots.set](./slots/booking-v1-resource-slots-set.md) ||
 || [onBookingResourceDelete](./events/on-booking-resource-delete.md) | При удалении ресурса вручную или методом [booking.v1.resource.delete](./booking-v1-resource-delete.md) ||
 || [onBookingResourceTypeAdd](./resource-type/events/on-booking-resource-type-add.md) | При создании типа ресурса вручную или методом [booking.v1.resourceType.add](./resource-type/booking-v1-resourcetype-add.md) ||
 || [onBookingResourceTypeUpdate](./resource-type/events/on-booking-resource-type-update.md) | При обновлении типа ресурса вручную или методом [booking.v1.resourceType.update](./resource-type/booking-v1-resourcetype-update.md) ||

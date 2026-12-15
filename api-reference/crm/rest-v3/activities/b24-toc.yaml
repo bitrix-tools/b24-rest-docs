@@ -15,6 +15,20 @@ items:
         href: crm-entity-activity-complete-rest-v3.md
       - name: Вернуть дело в работу
         href: crm-entity-activity-uncomplete-rest-v3.md
+  - name: Дела To-do элемента
+    items:
+      - name: Создать дело To-do
+        href: crm-entity-activity-todo-add-rest-v3.md
+      - name: Изменить дело To-do
+        href: crm-entity-activity-todo-update-rest-v3.md
+      - name: Получить дело To-do
+        href: crm-entity-activity-todo-get-rest-v3.md
+      - name: Получить список дел To-do элемента
+        href: crm-entity-activity-todo-list-rest-v3.md
+  - name: Счетчики дел
+    items:
+      - name: Получить счетчики дел
+        href: crm-entity-activity-counter-list-rest-v3.md
   - name: Звонки элемента
     items:
       - name: Получить звонок
