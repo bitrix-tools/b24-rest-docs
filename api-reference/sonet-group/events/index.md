@@ -32,7 +32,7 @@
 
 ## Обзор событий {#all-events}
 
-> Scope: [`sonet`](../../scopes/permissions.md)
+> Scope: [`sonet_group`](../../scopes/permissions.md)
 >
 > Кто может подписаться: любой пользователь
 

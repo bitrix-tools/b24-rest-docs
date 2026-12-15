@@ -9,7 +9,7 @@
 
 {% endnote %}
 
-> Scope: [`sonet`](../scopes/permissions.md)
+> Scope: [`sonet_group`](../scopes/permissions.md)
 >
 > Кто может выполнять метод: пользователь с правом создания группы или проекта
 

@@ -84,7 +84,15 @@
 
 [Скачать архив](https://helpdesk.bitrix24.ru/examples/local-server-ui-index.zip)
 
-Класс-наследник берет токены прямо из запроса, которым Битрикс24 открыл страницу. Поэтому `user.current` возвращает данные текущего сотрудника. Код `index.php`:
+Класс-наследник берет токены прямо из запроса, которым Битрикс24 открыл страницу. Поэтому `user.current` возвращает данные текущего сотрудника.
+
+{% note warning "" %}
+
+Учебный `index.php` не проверяет источник запроса и печатает токены на страницу, чтобы показать только вызов метода. В рабочем приложении не выводите токены и добавьте проверку `APPLICATION_TOKEN` по разделу [Как проверить источник запроса](#check-source).
+
+{% endnote %}
+
+Код `index.php` из архива:
 
 ```php
 <?php
@@ -101,6 +109,20 @@ echo '<pre>';
     print_r($result);
 echo '</pre>';
 ```
+
+Если вызов не выполнился, CRest вернет массив с ключами `error` и `error_description` вместо `result`. Чтобы обработать ошибку, замените вывод результата проверкой:
+
+```php
+$result = CRestCurrent::call('user.current');
+
+if (isset($result['error'])) {
+    echo 'Ошибка: ' . htmlspecialchars($result['error']) . ' — ' . htmlspecialchars($result['error_description'] ?? '');
+} else {
+    echo 'Приложение открыл сотрудник: ' . htmlspecialchars($result['result']['NAME'] . ' ' . $result['result']['LAST_NAME']);
+}
+```
+
+Коды ошибок разобраны в разделе [Что делать при ошибках](#errors).
 
 Пример собран на CRest, но сам вид приложения к этой библиотеке и к PHP не привязан. Для PHP есть и [B24PhpSDK](../sdk/b24phpsdk/index.md). Он оформляет вызовы как PHP-классы и методы, но требует Composer и PHP 8.2 или новее. CRest подключают файлами из архива. Остальные библиотеки перечислены в [обзоре SDK](../sdk/index.md).
 
@@ -254,9 +276,35 @@ Array
 1. Сохраняйте `APPLICATION_TOKEN` из запроса в `install.php` — например, в свою таблицу или файл рядом с приложением.
 2. Сравнивайте на странице приложения сохраненное значение с `APPLICATION_TOKEN` из входящего запроса и отвечайте кодом `403`, если они не совпали.
 
+Фрагмент проверки. Функции `getStoredApplicationToken` и `saveApplicationToken` — ваше хранилище, ключ в нем — `member_id`:
+
+```php
+// install.php: сохранить эталон, если его еще нет
+$memberId = $_REQUEST['member_id'] ?? '';
+$applicationToken = $_REQUEST['APPLICATION_TOKEN'] ?? '';
+
+if ($memberId !== '' && $applicationToken !== '' && getStoredApplicationToken($memberId) === '') {
+    saveApplicationToken($memberId, $applicationToken);
+}
+
+// index.php: сравнить с эталоном до работы с токенами
+$memberId = $_REQUEST['member_id'] ?? '';
+$storedApplicationToken = getStoredApplicationToken($memberId);
+$incomingApplicationToken = $_REQUEST['APPLICATION_TOKEN'] ?? '';
+
+if ($storedApplicationToken === '' || $incomingApplicationToken !== $storedApplicationToken) {
+    http_response_code(403);
+    exit;
+}
+```
+
 Адрес `install.php` тоже доступен из внешней сети. Храните эталон в недоступном извне месте и не перезаписывайте сохраненное значение при каждом обращении к странице установки.
 
 Обработчики событий приложения проверяют источник так же, но берут значение из параметра `auth.application_token`, а сохраненный эталон ищут по `auth.member_id` — идентификатору Битрикс24. Правила хранения токена описаны в статье [{#T}](../api-reference/events/safe-event-handlers.md).
+
+## Как добавить виджеты и события
+
+Чтобы встроить приложение в карточку CRM или другое место интерфейса, зарегистрируйте виджет методом [placement.bind](../api-reference/widgets/placement-bind.md). Чтобы получать события Битрикс24, зарегистрируйте обработчик методом [event.bind](../api-reference/events/event-bind.md).
 
 ## Продолжите изучение
 
