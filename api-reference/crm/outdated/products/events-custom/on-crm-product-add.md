@@ -9,6 +9,12 @@
 
 {% endnote %}
 
+{% note warning "DEPRECATED" %}
+
+Развитие события остановлено. Используйте [CATALOG.PRODUCT.ON.ADD](../../../../catalog/product/events/catalog-product-on-add.md).
+
+{% endnote %}
+
 {% note warning "Развитие события остановлено" %}
 
 Событие `onCrmProductAdd` продолжает работать, но у него есть более актуальный аналог [CATALOG.PRODUCT.ON.ADD](../../../../catalog/product/events/catalog-product-on-add.md).

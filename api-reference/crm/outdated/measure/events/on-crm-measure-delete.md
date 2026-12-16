@@ -13,6 +13,12 @@
 >
 > Кто может подписаться: `любой пользователь`
 
+{% note warning "DEPRECATED" %}
+
+Развитие события остановлено. Используйте [CATALOG.MEASURE.ON.DELETE](../../../../catalog/measure/events/catalog-measure-on-delete.md).
+
+{% endnote %}
+
 Событие `onCrmMeasureDelete` вызывается после удаления единицы измерения на портале.
 
 ## Обработка ответа

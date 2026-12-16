@@ -9,6 +9,12 @@
 
 {% endnote %}
 
+{% note warning "DEPRECATED" %}
+
+Развитие события остановлено. Используйте [onCrmDynamicItemAdd](../../../universal/events/on-crm-dynamic-item-add.md): оно срабатывает и при создании [новых счетов](../../../universal/invoice.md).
+
+{% endnote %}
+
 Событие вызывается при создании счёта.
 
 ## Параметры

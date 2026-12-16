@@ -9,6 +9,12 @@
 
 {% endnote %}
 
+{% note warning "DEPRECATED" %}
+
+Развитие метода [imbot.dialog.get](imbot-dialog-get.md) остановлено. Данные чата возвращает [imbot.v2.Chat.get](../../chat-bots-v2/imbot.v2/chats/chat-get.md).
+
+{% endnote %}
+
 Данные о чате, которые можно получить с помощью метода [imbot.dialog.get](./imbot-dialog-get.md).
 
 #|

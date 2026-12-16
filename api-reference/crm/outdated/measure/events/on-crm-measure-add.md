@@ -13,6 +13,12 @@
 >
 > Кто может подписаться: `любой пользователь`
 
+{% note warning "DEPRECATED" %}
+
+Развитие события остановлено. Используйте [CATALOG.MEASURE.ON.ADD](../../../../catalog/measure/events/catalog-measure-on-add.md).
+
+{% endnote %}
+
 Событие `onCrmMeasureAdd` вызывается после добавления новой единицы измерения на портале. 
 
 ## Обработка ответа

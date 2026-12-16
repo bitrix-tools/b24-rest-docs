@@ -183,17 +183,17 @@ HTTP-статус: **200**
             ]
         },
         "createdTimestamp": 1585317659000,
-        "htmlDescription": "Упоминание пользователя с ид 1 <a class=\"blog-p-user-name\" id=\"bp_K6r6vvp7\" href=\"/company/personal/user/1/\" bx-tooltip-user-id=\"1\">Anton Gorbylev</a> ",
-        "textDescription": "Упоминание пользователя с ид 1 Anton",
+        "htmlDescription": "Упоминание пользователя с ид 1 <a class=\"blog-p-user-name\" id=\"bp_K6r6vvp7\" href=\"/company/personal/user/1/\" bx-tooltip-user-id=\"1\">Иван Иванов</a> ",
+        "textDescription": "Упоминание пользователя с ид 1 Иван Иванов",
         "users": {
             "1": {
                 "id": "1",
-                "name": "Anton",
+                "name": "Иван",
                 "secondName": "",
-                "lastName": "",
+                "lastName": "Иванов",
                 "title": null,
                 "workPosition": "",
-                "fullName": "Anton",
+                "fullName": "Иван Иванов",
                 "link": "/company/personal/user/1/"
             }
         }

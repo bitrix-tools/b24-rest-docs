@@ -9,6 +9,12 @@
 
 {% endnote %}
 
+{% note warning "DEPRECATED" %}
+
+Развитие события остановлено. Используйте [onCrmDynamicItemDelete](../../../universal/events/on-crm-dynamic-item-delete.md): оно срабатывает и при удалении [новых счетов](../../../universal/invoice.md).
+
+{% endnote %}
+
 Событие вызывается при удалении счёта.
 
 ## Параметры

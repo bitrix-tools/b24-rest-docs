@@ -98,7 +98,7 @@ HTTP-статус: **200**
     ```json
     {
         "filter": {
-            "!=UF_RPA_1_STRING": "",
+            "!=UF_RPA_1_STRING": ""
         }
     }
     ```

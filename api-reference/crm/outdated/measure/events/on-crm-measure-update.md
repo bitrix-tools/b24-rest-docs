@@ -13,6 +13,12 @@
 >
 > Кто может подписаться: `любой пользователь`
 
+{% note warning "DEPRECATED" %}
+
+Развитие события остановлено. Используйте [CATALOG.MEASURE.ON.UPDATE](../../../../catalog/measure/events/catalog-measure-on-update.md).
+
+{% endnote %}
+
 Событие `onCrmMeasureUpdate` вызывается после изменения единицы измерения на портале.
 
 ## Обработка ответа

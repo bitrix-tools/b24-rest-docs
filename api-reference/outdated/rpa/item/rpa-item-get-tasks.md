@@ -76,12 +76,12 @@ HTTP-статус: **200**
             "users": {
                 "1": {
                     "id": "1",
-                    "name": "Anton",
+                    "name": "Иван",
                     "secondName": "",
-                    "lastName": "Gorbylev",
+                    "lastName": "Иванов",
                     "title": null,
                     "workPosition": "",
-                    "fullName": "Anton Gorbylev",
+                    "fullName": "Иван Иванов",
                     "link": "/company/personal/user/1/"
                 }
             }    

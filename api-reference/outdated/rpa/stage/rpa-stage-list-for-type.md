@@ -61,7 +61,7 @@ HTTP-статус: **200**
             "typeId": 1,
             "isFirst": true,
             "isSuccess": false,
-            "isFail": false,
+            "isFail": false
         }
     ]
 }

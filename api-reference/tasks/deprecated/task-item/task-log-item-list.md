@@ -206,52 +206,43 @@
 HTTP-статус: **200**
 
 ```json
-Array
-(
-    [result] => Array
-        (
-            [0] => Array
-                (
-                    [CREATED_DATE] => 2022-12-09T11:10:49+02:00
-                    [USER_ID] => 1
-                    [TASK_ID] => 1223
-                    [FIELD] => NEW
-                    [FROM_VALUE] =>
-                    [TO_VALUE] =>
-                )
-
-            [1] => Array
-                (
-                    [CREATED_DATE] => 2022-12-09T11:11:29+02:00
-                    [USER_ID] => 1
-                    [TASK_ID] => 1223
-                    [FIELD] => COMMENT
-                    [FROM_VALUE] =>
-                    [TO_VALUE] => 1247
-                )
-
-            [2] => Array
-                (
-                    [CREATED_DATE] => 2022-12-09T11:11:40+02:00
-                    [USER_ID] => 1
-                    [TASK_ID] => 1223
-                    [FIELD] => TAGS
-                    [FROM_VALUE] =>
-                    [TO_VALUE] => это секретно
-                )
-        )
-
-    [time] => Array
-        (
-            [start] => 1670577445.3012
-            [finish] => 1670577447.9552
-            [duration] => 2.6539649963379
-            [processing] => 2.2574801445007
-            [date_start] => 2022-12-09T11:17:25+02:00
-            [date_finish] => 2022-12-09T11:17:27+02:00
-            [operating] => 2.2573609352112
-        )
-)
+{
+    "result": [
+        {
+            "CREATED_DATE": "2022-12-09T11:10:49+02:00",
+            "USER_ID": 1,
+            "TASK_ID": 1223,
+            "FIELD": "NEW",
+            "FROM_VALUE": null,
+            "TO_VALUE": null
+        },
+        {
+            "CREATED_DATE": "2022-12-09T11:11:29+02:00",
+            "USER_ID": 1,
+            "TASK_ID": 1223,
+            "FIELD": "COMMENT",
+            "FROM_VALUE": null,
+            "TO_VALUE": "1247"
+        },
+        {
+            "CREATED_DATE": "2022-12-09T11:11:40+02:00",
+            "USER_ID": 1,
+            "TASK_ID": 1223,
+            "FIELD": "TAGS",
+            "FROM_VALUE": null,
+            "TO_VALUE": "это секретно"
+        }
+    ],
+    "time": {
+        "start": 1670577445.3012,
+        "finish": 1670577447.9552,
+        "duration": 2.6539649963379,
+        "processing": 2.2574801445007,
+        "date_start": "2022-12-09T11:17:25+02:00",
+        "date_finish": "2022-12-09T11:17:27+02:00",
+        "operating": 2.2573609352112
+    }
+}
 ```
 
 

@@ -9,6 +9,12 @@
 
 {% endnote %}
 
+{% note warning "DEPRECATED" %}
+
+Развитие события остановлено. Используйте [onCrmDynamicItemUpdate](../../../universal/events/on-crm-dynamic-item-update.md): оно срабатывает и при изменении [новых счетов](../../../universal/invoice.md).
+
+{% endnote %}
+
 Событие вызывается при обновлении счета.
 
 ## Параметры

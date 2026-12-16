@@ -9,6 +9,12 @@
 
 {% endnote %}
 
+{% note warning "DEPRECATED" %}
+
+Развитие события остановлено. Используйте [CATALOG.PRODUCT.ON.DELETE](../../../../catalog/product/events/catalog-product-on-delete.md).
+
+{% endnote %}
+
 {% note warning "Развитие события остановлено" %}
 
 Событие `onCrmProductDelete` продолжает работать, но у него есть более актуальный аналог [CATALOG.PRODUCT.ON.DELETE](../../../../catalog/product/events/catalog-product-on-delete.md).
