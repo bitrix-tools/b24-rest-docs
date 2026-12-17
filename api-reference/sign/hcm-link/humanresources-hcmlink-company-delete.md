@@ -30,6 +30,12 @@
 Получить идентификатор можно методом [humanresources.hcmlink.company.list](./humanresources-hcmlink-company-list.md) ||
 |#
 
+{% note warning "" %}
+
+Метод в одной транзакции удаляет компанию, ее поля и исключения пользователей из сопоставления. Сопоставленные сотрудники, сохраненные значения полей и задания синхронизации остаются в базе, но методы раздела их больше не возвращают: они ищут данные по компании. Если подключить компанию заново, она получит новый `id`, и сотрудников нужно передать повторно методом [humanresources.hcmlink.employee.set](./humanresources-hcmlink-employee-set.md).
+
+{% endnote %}
+
 ## Примеры кода
 
 {% include [Сноска о примерах](../../../_includes/examples.md) %}
@@ -257,15 +263,17 @@ HTTP-статус: **200**, **403**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Когда возникает** ||
-|| `510` | Operation failed | Компания не найдена или произошла ошибка удаления ||
-|| `ACCESS_DENIED` | Access denied! Access denied. | Пользователь не является администратором ||
-|| `WRONG_AUTH_TYPE` | Application context required | Метод вызван не в контексте приложения ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `200` | `0` | Operation failed | Ошибка при удалении компании или ее полей. Изменения отменяются, компания остается в интеграции. Ошибка приходит внутри `result`: `{"result": {"error": 0, "error_description": "Operation failed"}}` ||
+|| `200` | `510` | Operation failed | Компания с переданным `id` не найдена. Так же метод ответит, если `id` не передан или равен `0`. Ошибка приходит в корне ответа ||
+|| `403` | `ACCESS_DENIED` | Access denied! Access denied. | Пользователь, от имени которого работает приложение, не администратор ||
+|| `403` | `WRONG_AUTH_TYPE` | Current authorization type is denied for this method Application context required | Метод вызван не из приложения с OAuth-авторизацией, например через вебхук ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 
+- [{#T}](./index.md)
 - [{#T}](./humanresources-hcmlink-company-add.md)
 - [{#T}](./humanresources-hcmlink-company-list.md)

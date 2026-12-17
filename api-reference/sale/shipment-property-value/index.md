@@ -9,7 +9,7 @@
 
 {% endnote %}
 
-Значение свойства отгрузки — это данные конкретной отгрузки по одному [свойству отгрузки](../shipment-property/index.md): например, комментарий для курьера или этаж доставки. Свойство задает поле для всех отгрузок, а значение хранит то, что заполнено в одной отгрузке. Методы `sale.shipmentpropertyvalue.*` читают, задают, очищают и удаляют такие значения.
+Значение свойства отгрузки — это данные конкретной отгрузки по одному [свойству отгрузки](../shipment-property/index.md): например, комментарий для курьера или этаж доставки. Свойство задает поле для всех отгрузок, а значение хранит то, что заполнено в одной отгрузке. Методы `sale.shipmentpropertyvalue.*` читают, задают, очищают и удаляют такие значения. Создать или перезаписать значение можно только методом [sale.shipmentpropertyvalue.modify](./sale-shipment-property-value-modify.md): отдельных методов `add` и `update` нет.
 
 > Быстрый переход: [все методы](#all-methods)
 
@@ -25,10 +25,10 @@
 
 ## Как начать работу
 
-1. Получите идентификатор отгрузки методом [sale.shipment.list](../shipment/sale-shipment-list.md).
-2. Получите текущие значения свойств отгрузки методом [sale.shipmentpropertyvalue.list](./sale-shipment-property-value-list.md) с фильтром `{"@shipmentId": [4120]}`, где `4120` — идентификатор отгрузки. В ответе есть `shipmentPropsId` каждого свойства.
-3. Задайте новые значения методом [sale.shipmentpropertyvalue.modify](./sale-shipment-property-value-modify.md): передайте идентификатор отгрузки и пары `shipmentPropsId` + `value`.
-4. Проверьте одно значение по его `id` методом [sale.shipmentpropertyvalue.get](./sale-shipment-property-value-get.md).
+1. Получите идентификатор отгрузки методом [sale.shipment.list](../shipment/sale-shipment-list.md)
+2. Получите текущие значения свойств отгрузки методом [sale.shipmentpropertyvalue.list](./sale-shipment-property-value-list.md) с фильтром `{"@shipmentId": [4120]}`, где `4120` — идентификатор отгрузки. В ответе есть `shipmentPropsId` каждого свойства
+3. Задайте новые значения методом [sale.shipmentpropertyvalue.modify](./sale-shipment-property-value-modify.md): передайте идентификатор отгрузки и пары `shipmentPropsId` + `value`
+4. Проверьте одно значение по его `id` методом [sale.shipmentpropertyvalue.get](./sale-shipment-property-value-get.md)
 
 ## Формат значения
 
@@ -36,7 +36,7 @@
 
 ## Ограничения и особенности
 
-Значения создаются автоматически при создании отгрузки — по одному на каждое свойство, подходящее отгрузке. Отдельного метода `add` нет. Особенности изменения, удаления и постраничного обхода описаны на страницах [sale.shipmentpropertyvalue.modify](./sale-shipment-property-value-modify.md), [sale.shipmentpropertyvalue.delete](./sale-shipment-propertyvalue-delete.md) и [sale.shipmentpropertyvalue.list](./sale-shipment-property-value-list.md).
+Значения создаются автоматически при создании отгрузки — по одному на каждое свойство, подходящее отгрузке. Особенности изменения, удаления и постраничного обхода описаны на страницах [sale.shipmentpropertyvalue.modify](./sale-shipment-property-value-modify.md), [sale.shipmentpropertyvalue.delete](./sale-shipment-propertyvalue-delete.md) и [sale.shipmentpropertyvalue.list](./sale-shipment-property-value-list.md).
 
 ## Обзор методов {#all-methods}
 

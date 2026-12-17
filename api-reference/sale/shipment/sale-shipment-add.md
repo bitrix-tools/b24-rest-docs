@@ -40,13 +40,13 @@
 - `Y` — доставка разрешена
 - `N` — доставка не разрешена
 
-При `Y` Битрикс24 заполняет `dateAllowDelivery` и `empAllowDeliveryId`. Любое другое значение сохраняется как `N` ||
+Новая отгрузка создается со значением `N`, поэтому при `Y` значение меняется и Битрикс24 заполняет `dateAllowDelivery` и `empAllowDeliveryId`. При `N` эти поля остаются `null`. Любое другое значение сохраняется как `N` ||
 || **deducted***
 [`string`](../../data-types.md) | Признак отгруженности. Возможные значения:
 - `Y` — отгружена
 - `N` — не отгружена
 
-При `Y` Битрикс24 заполняет `dateDeducted` и `empDeductedId` ||
+Новая отгрузка создается со значением `N`, поэтому при `Y` значение меняется и Битрикс24 заполняет `dateDeducted` и `empDeductedId`. При `N` эти поля остаются `null` ||
 || **deliveryId***
 [`sale_delivery_service.id`](../data-types.md#sale_delivery_service) | Идентификатор службы доставки. Получить идентификаторы служб доставки можно методом [sale.delivery.getlist](../delivery/delivery/sale-delivery-get-list.md) ||
 || **statusId**
@@ -144,18 +144,18 @@
         companyId?: number
         currency: string
         customPriceDelivery: string
-        dateAllowDelivery: ISODate | null
-        dateDeducted: ISODate | null
+        dateAllowDelivery?: ISODate
+        dateDeducted?: ISODate
         dateInsert: ISODate | null
         dateResponsibleId: ISODate | null
         deducted: string
-        deliveryDocDate: ISODate | null
+        deliveryDocDate?: ISODate
         deliveryDocNum: string
         deliveryId: number
         deliveryName: string
         deliveryXmlId: string
-        empAllowDeliveryId: number
-        empDeductedId: number
+        empAllowDeliveryId?: number
+        empDeductedId?: number
         empResponsibleId: number
         id: number
         marked: string
@@ -541,6 +541,8 @@ HTTP-статус: **400**
 || `400` | `OB_DELIVERY_NOT_FOUND` | Служба доставки не найдена | В `deliveryId` передан `0` ||
 || `400` | `200040300020` | Access Denied | Нет права изменять данные Интернет-магазина ||
 |#
+
+У трех ошибок код `0`. Различайте их по тексту в `error_description`.
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 

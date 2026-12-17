@@ -29,13 +29,10 @@
 || **Название**
 `тип` | **Описание** ||
 || **fields***
-[`object`](../data-types.md) | Поля задачи. Для создания задачи заполните [обязательные поля](#fields), без них операция создания не будет выполнена
-||
+[`object`](../data-types.md) | Поля задачи. Для создания задачи заполните [обязательные поля](#fields), без них операция создания не будет выполнена ||
 |#
 
 ### Параметр fields {#fields}
-
-{% include [Сноска об обязательных параметрах](../../_includes/required.md) %}
 
 #|
 || **Название**
@@ -43,18 +40,49 @@
 || **title***
 [`string`](../data-types.md) | Название задачи ||
 || **creatorId***
-[`integer`](../data-types.md)  | Идентификатор постановщика. 
+[`integer`](../data-types.md) | Идентификатор постановщика.
 Идентификатор сотрудника можно получить методом [user.get](../user/user-get.md) ||
 || **responsibleId***
-[`integer`](../data-types.md)  | Идентификатор исполнителя.
+[`integer`](../data-types.md) | Идентификатор исполнителя.
 Идентификатор сотрудника можно получить методом [user.get](../user/user-get.md) ||
+|| **description**
+[`string`](../data-types.md) | Описание задачи ||
+|| **deadline**
+[```datetime | null```](../data-types.md) | Крайний срок в формате ISO 8601, например `2025-12-31T23:59:59+02:00` ||
+|| **startPlan**
+[```datetime | null```](../data-types.md) | Плановая дата начала в формате ISO 8601 ||
+|| **endPlan**
+[```datetime | null```](../data-types.md) | Плановая дата окончания в формате ISO 8601. Должна быть позже `startPlan` ||
+|| **priority**
+[`string`](../data-types.md) | Приоритет задачи. Возможные значения:
+- `high` — высокий
+- `average` — средний
+- `low` — низкий
+
+По умолчанию `average` ||
+|| **needsControl**
+[`boolean`](../data-types.md) | Контроль задачи постановщиком:
+- `true` — после завершения исполнителем задача ждет проверки постановщика
+- `false` — задача завершается без проверки
+
+По умолчанию `false` ||
+|| **groupId**
+[`integer`](../data-types.md) | Идентификатор группы или проекта. `0` — задача без группы. Получить идентификатор можно методом [sonet_group.get](../sonet-group/sonet-group-get.md) ||
+|| **stageId**
+[`integer`](../data-types.md) | Идентификатор стадии канбана группы из `groupId`. Стадия должна относиться к этой группе, иначе метод вернет [ошибку стадии](#stage-errors) ||
+|| **parentId**
+[```integer | null```](../data-types.md) | Идентификатор родительской задачи ||
+|| **crmItemIds**
+[`array<string>`](../data-types.md) | Идентификаторы связанных объектов CRM, например `["L_1000959"]`. Формат элемента:
+- `L_XX` — лид
+- `D_XX` — сделка
+- `C_XX` — контакт
+- `CO_XX` — компания
+- `SI_XX` — счет
+- `TXX_XX` — смарт-процесс ||
 |#
 
-{% note info "" %}
-
-[Описание всех полей задачи](./fields-rest-v3.md)
-
-{% endnote %}
+Соисполнителей и наблюдателей этим методом указать нельзя: поля `accomplices` и `auditors` вызывают ошибку `Поле "accomplices" не доступно к заполнению`. Полный список полей — в [описании полей задачи](./fields-rest-v3.md).
 
 ## Примеры кода
 
@@ -62,7 +90,7 @@
 
 {% note info "" %}
 
-Вызов нового api отличается добавлением параметра `/api/` в запросе:
+Вызов нового API отличается добавлением параметра `/api/` в запросе:
 
 `https://{адрес_установки}/rest/api/{id_пользователя}/{токен_вебхука}/tasks.task.add`
 
@@ -119,7 +147,7 @@
         method: 'tasks.task.add',
         params: {
           fields: {
-            title: 'Task title',
+            title: 'Название задачи',
             deadline: '2025-12-31T23:59:59+02:00',
             creatorId: 29,
             responsibleId: 1,
@@ -156,7 +184,7 @@
             method: 'tasks.task.add',
             params: {
               fields: {
-                title: 'Task title',
+                title: 'Название задачи',
                 deadline: '2025-12-31T23:59:59+02:00',
                 creatorId: 29,
                 responsibleId: 1,
@@ -189,6 +217,9 @@
     ```python
     from b24pysdk.errors import BitrixAPIError, BitrixSDKException
 
+    # client = Client(bitrix_token, prefer_version=3)
+    # без prefer_version=3 вызов уйдет в метод прошлой версии
+
     fields = {
         "title": "Название задачи",
         "deadline": "2025-12-31T23:59:59+02:00",
@@ -217,6 +248,7 @@
     except Exception as error:
         print(f"Непредвиденная ошибка: {error}")
     ```
+
 - PHP
 
     ```php
@@ -253,7 +285,7 @@
 
 - BX24.js
 
-    SDK пока не поддерживают в вызовах адрес /rest/api/. Используйте прямые HTTP-запросы, например, через curl, fetch. 
+    SDK пока не поддерживает вызовы по адресу `/rest/api/`. Используйте прямой HTTP-запрос, например через cURL или fetch.
 
     ```js
     BX24.callMethod(
@@ -264,19 +296,21 @@
                 deadline: '2025-12-31T23:59:59+02:00',
                 creatorId: 29,
                 responsibleId: 1,
-                crmItemIds: ['L_1000959']
-            }
+                crmItemIds: ['L_1000959'],
+            },
         },
-        function(result){
-            console.info(result.data());
-            console.log(result);
+        result => {
+            if (result.error())
+                console.error(result.error());
+            else
+                console.dir(result.data());
         }
     );
     ```
 
 - PHP CRest
 
-    SDK пока не поддерживают в вызовах адрес /rest/api/. Используйте прямые HTTP-запросы, например, через curl, fetch. 
+    SDK пока не поддерживает вызовы по адресу `/rest/api/`. Используйте прямой HTTP-запрос, например через cURL или fetch.
 
     ```php
     require_once('crest.php');
@@ -349,6 +383,8 @@ HTTP-статус: **200**
             "id": 3839,
             "title": "Название задачи",
             "description": "",
+            "creatorId": 29,
+            "responsibleId": 1,
             "deadline": "2026-01-01T00:59:59+03:00",
             "needsControl": false,
             "startPlan": null,
@@ -481,13 +517,19 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`object`](../data-types.md) | Объект с данными ответа ||
-|| **item**
-[`object`](../data-types.md) | Объект со значениями полей задачи. [Описание полей задачи со связанными объектами](./fields-rest-v3.md) ||
+[`object`](../data-types.md) | Объект с данными ответа. Структура описана [ниже](#result) ||
 || **time**
 [`time`](../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
+#### Объект result {#result}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **item**
+[`object`](../data-types.md) | Созданная задача со значениями всех полей, включая идентификатор `id`. [Описание полей задачи со связанными объектами](./fields-rest-v3.md) ||
+|#
 
 ## Обработка ошибок
 
@@ -512,25 +554,61 @@ HTTP-статус: **400**
 
 ### Возможные коды ошибок
 
-#### Ошибки валидации запроса  
+#### Ошибки валидации запроса
+
+HTTP-статус: **400**
 
 Код ошибки: `BITRIX_REST_V3_EXCEPTION_VALIDATION_REQUESTVALIDATIONEXCEPTION`
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `title`
-`responsibleId`
-`creatorId`
-`fields` | Обязательное поле `#FIELD#` не указано | Добавьте указанное поле в тело запроса ||
-|| `#FIELD#` | В поле `#FIELD#` требуется тип данных `#TYPE#` для такого запроса | Убедитесь, что передаваемое значение нужного типа ||
-|| `responsibleId` | Пользователь указанный в поле \"Исполнитель\" не найден | Укажите идентификатор существующего пользователя в поле `responsibleId` ||
-|| `creatorId` | "" | Укажите идентификатор существующего пользователя в поле `creatorId` ||
-|| `parentId` | Задача указанная в поле \"Надзадача\" не найдена | Укажите идентификатор существующей задачи в поле `parentId` ||
-|| `endPlan` | В планировании сроков указана дата окончания меньшая даты старта | Укажите дату `endPlan` больше `startPlan` ||
-|| `endPlan` | В планировании сроков указана слишком большая длительность задачи | Уменьшите дату в поле `endPlan` ||
+|| `fields` | Обязательное поле `fields` не указано | Передайте объект `fields` с полями задачи ||
+|| `title` | В поле `title` требуется тип данных `string` для такого запроса | Передайте название задачи строкой ||
+|| `creatorId`
+`responsibleId` | В поле `creatorId` требуется тип данных `int` для такого запроса | Передайте идентификатор пользователя числом ||
+|| `deadline`
+`startPlan`
+`endPlan` | В поле `deadline` требуется тип данных `DateTime` для такого запроса | Передайте дату в формате ISO 8601, например `2025-12-31T23:59:59+02:00` ||
+|| `needsControl` и другие флаги | В поле `needsControl` требуется тип данных `bool` для такого запроса | Передайте `true` или `false` ||
+|| `crmItemIds` | В поле `crmItemIds` требуется тип данных `array` для такого запроса | Передайте массив, например `["L_1000959"]` ||
+|| `creatorId` | `Creator not found` | Укажите идентификатор существующего пользователя в поле `creatorId` ||
+|| `responsibleId` | `Пользователь указанный в поле &quot;Исполнитель&quot; не найден` | Укажите идентификатор существующего пользователя в поле `responsibleId` ||
+|| `parentId` | `Задача указанная в поле &quot;Надзадача&quot; не найдена` | Укажите идентификатор существующей задачи в поле `parentId` ||
+|| `startPlan`
+`endPlan` | В планировании сроков указана дата окончания меньшая даты старта | Укажите дату `endPlan` больше `startPlan` ||
+|| `startPlan`
+`endPlan` | В планировании сроков указана слишком большая длительность задачи | Уменьшите дату в поле `endPlan` ||
 |#
 
-#### Ошибки стадии
+В ошибках о несуществующем постановщике, исполнителе, надзадаче и о плановых сроках ключа `field` в ответе нет. Сообщения об исполнителе и надзадаче приходят с HTML-кодом `&quot;` вместо кавычек. В [tasks.task.update](./tasks-task-update-rest-v3.md) эти же ошибки приходят с кодом `BITRIX_REST_V3_EXCEPTION_VALIDATION_DTOVALIDATIONEXCEPTION`.
+
+#### Ошибки значений полей
+
+HTTP-статус: **400**
+
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_VALIDATION_DTOVALIDATIONEXCEPTION`
+
+#|
+|| **Поле** | **Описание ошибки** | **Как исправить** ||
+|| `title` | Не заполнено обязательное поле "title" | Добавьте `title` в `fields` ||
+|| `creatorId` | Не заполнено обязательное поле "creatorId" | Добавьте `creatorId` в `fields` ||
+|| `responsibleId` | Не заполнено обязательное поле "responsibleId" | Добавьте `responsibleId` в `fields` ||
+|| `accomplices`
+`auditors` | Поле "accomplices" не доступно к заполнению | Уберите `accomplices` и `auditors` из `fields`: соисполнителей и наблюдателей этим методом указать нельзя ||
+|#
+
+#### Неизвестное поле
+
+HTTP-статус: **400**
+
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_UNKNOWNDTOPROPERTYEXCEPTION`
+
+#|
+|| **Описание ошибки** | **Как исправить** ||
+|| ``Неизвестное поле `unknownField` для сущности `TaskDto` `` | Проверьте имя поля по [описанию полей задачи](./fields-rest-v3.md). Имена полей пишутся в camelCase ||
+|#
+
+#### Ошибки стадии {#stage-errors}
 
 HTTP-статус: **400**
 
@@ -545,7 +623,11 @@ HTTP-статус: **400**
 ## Продолжите изучение
 
 - [{#T}](./tasks-task-update-rest-v3.md)
-- [{#T}](./tasks-task-chat-message-send.md)
+- [{#T}](./tasks-task-get-rest-v3.md)
+- [{#T}](./tasks-task-list-rest-v3.md)
 - [{#T}](./tasks-task-delete-rest-v3.md)
+- [{#T}](./tasks-task-access-get.md)
 - [{#T}](./tasks-task-file-attach.md)
+- [{#T}](./tasks-task-chat-message-send.md)
+- [{#T}](./fields-rest-v3.md)
 

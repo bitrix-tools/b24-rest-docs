@@ -40,7 +40,7 @@
 - `Y` — доставка разрешена
 - `N` — доставка не разрешена
 
-Любое другое значение сохраняется как `N` ||
+Любое другое значение сохраняется как `N`. При смене значения Битрикс24 обновляет `dateAllowDelivery` и `empAllowDeliveryId` ||
 || **deducted***
 [`string`](../../data-types.md) | Признак отгруженности. Возможные значения:
 - `Y` — отгружена
@@ -460,66 +460,66 @@ HTTP-статус: **200**
 
 ```json
 {
-   "result":{
-      "shipment":{
-         "accountNumber":"2068\/19",
-         "allowDelivery":"N",
-         "basePriceDelivery":1999.99,
-         "canceled":"N",
-         "comments":"My new comment for manager",
-         "companyId":null,
-         "currency":"RUB",
-         "customPriceDelivery":"N",
-         "dateAllowDelivery":"2024-04-12T16:31:18+03:00",
-         "dateCanceled":null,
-         "dateDeducted":"2024-04-12T16:31:18+03:00",
-         "dateInsert":"2024-04-11T15:17:52+03:00",
-         "dateMarked":null,
-         "dateResponsibleId":"2024-04-12T16:31:18+03:00",
-         "deducted":"N",
-         "deliveryDocDate":"2024-02-13T15:05:49+03:00",
-         "deliveryDocNum":"MyDocumentNumber",
-         "deliveryId":3,
-         "deliveryName":"Самовывоз",
-         "deliveryXmlId":"",
-         "discountPrice":0,
-         "empAllowDeliveryId":1,
-         "empCanceledId":null,
-         "empDeductedId":1,
-         "empMarkedId":null,
-         "empResponsibleId":1,
-         "externalDelivery":"N",
-         "id":2452,
-         "id1c":"",
-         "marked":"N",
-         "orderId":2068,
-         "priceDelivery":1999.99,
-         "reasonMarked":"",
-         "reasonUndoDeducted":"",
-         "responsibleId":1,
-         "shipmentItems":[
-            
-         ],
-         "statusId":"DD",
-         "statusXmlId":"",
-         "system":"N",
-         "trackingDescription":"",
-         "trackingLastCheck":"",
-         "trackingNumber":"MyTrackingNumber",
-         "trackingStatus":"",
-         "updated1c":"N",
-         "version1c":"",
-         "xmlId":"myNewXmlId"
-      }
-   },
-   "time":{
-      "start":1712928678.417617,
-      "finish":1712928679.68092,
-      "duration":1.2633028030395508,
-      "processing":1.0808379650115967,
-      "date_start":"2024-04-12T16:31:18+03:00",
-      "date_finish":"2024-04-12T16:31:19+03:00"
-   }
+    "result": {
+        "shipment": {
+            "accountNumber": "2068/1",
+            "allowDelivery": "N",
+            "basePriceDelivery": 1999.99,
+            "canceled": "N",
+            "comments": "My new comment for manager",
+            "companyId": null,
+            "currency": "RUB",
+            "customPriceDelivery": "N",
+            "dateAllowDelivery": "2026-12-16T15:32:23+03:00",
+            "dateCanceled": null,
+            "dateDeducted": null,
+            "dateInsert": "2026-12-16T15:32:15+03:00",
+            "dateMarked": null,
+            "dateResponsibleId": "2026-12-16T15:32:23+03:00",
+            "deducted": "N",
+            "deliveryDocDate": "2024-02-13T15:05:49+03:00",
+            "deliveryDocNum": "MyDocumentNumber",
+            "deliveryId": 3,
+            "deliveryName": "Самовывоз",
+            "deliveryXmlId": "",
+            "discountPrice": 0,
+            "empAllowDeliveryId": 1,
+            "empCanceledId": null,
+            "empDeductedId": null,
+            "empMarkedId": null,
+            "empResponsibleId": 1,
+            "externalDelivery": "N",
+            "id": 2452,
+            "id1c": "",
+            "marked": "N",
+            "orderId": 2068,
+            "priceDelivery": 1999.99,
+            "reasonMarked": "",
+            "reasonUndoDeducted": "",
+            "responsibleId": 1,
+            "shipmentItems": [],
+            "statusId": "DD",
+            "statusXmlId": "",
+            "system": "N",
+            "trackingDescription": "",
+            "trackingLastCheck": "",
+            "trackingNumber": "MyTrackingNumber",
+            "trackingStatus": "",
+            "updated1c": "N",
+            "version1c": "",
+            "xmlId": "myNewXmlId"
+        }
+    },
+    "time": {
+        "start": 1797424343,
+        "finish": 1797424343.712408,
+        "duration": 0.7124080657958984,
+        "processing": 0,
+        "date_start": "2026-12-16T15:32:23+03:00",
+        "date_finish": "2026-12-16T15:32:23+03:00",
+        "operating_reset_at": 1797424943,
+        "operating": 0.41377806663513184
+    }
 }
 ```
 
@@ -539,6 +539,8 @@ HTTP-статус: **200**
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
+
+В примере запрос меняет `allowDelivery` с `Y` на `N`, поэтому `dateAllowDelivery` и `empAllowDeliveryId` заполнены: Битрикс24 записывает в них дату и автора каждой смены значения — и на `Y`, и на `N`. Так же смена `deducted` обновляет `dateDeducted` и `empDeductedId`. Новая отгрузка создается со значением `N`, поэтому при создании с `Y` эти поля тоже заполняются. Если отгрузку создали с `N` и значение не меняли, в полях приходит `null` — как `dateDeducted` и `empDeductedId` в примере.
 
 ## Обработка ошибок
 
@@ -567,6 +569,8 @@ HTTP-статус: **400**
 || `400` | `OB_DELIVERY_NOT_FOUND` | Служба доставки не найдена | В `deliveryId` передан `0` ||
 || `400` | `200040300020` | Access Denied | Нет права изменять данные Интернет-магазина ||
 |#
+
+У трех ошибок код `0`. Различайте их по тексту в `error_description`.
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 

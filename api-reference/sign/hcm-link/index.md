@@ -18,43 +18,40 @@
 - передавать значения полей системы кадрового учета для заполнения документов КЭДО
 - обновлять задания синхронизации и отслеживать их статус
 
-Методы работают только в контексте авторизации [приложения](../../../settings/app-installation/index.md). Для большинства методов пользователь должен быть администратором.
+Методы работают только в контексте авторизации [приложения](../../../settings/app-installation/index.md). Все методы, кроме [humanresources.hcmlink.company.user.list](./humanresources-hcmlink-company-user-list.md), доступны только администратору. `company.user.list` может вызвать любой пользователь, метод возвращает его собственные компании.
 
 > Быстрый переход: [все методы](#all-methods)
-
-## Интеграция с 1С
-
-Интеграция Битрикс24 КЭДО + 1С настраивается в интерфейсе Битрикс24. Методы `humanresources.hcmlink.*` позволяют управлять данными интеграции через HCM Link: компаниями, сотрудниками, сопоставлениями и значениями полей.
-
-{% note tip "Пользовательская документация" %}
-
-- [Как настроить интеграцию Битрикс24 КЭДО + 1С](https://helpdesk.bitrix24.ru/open/20911412/)
-- [Как синхронизировать данные сотрудников Битрикс24 с 1С](https://helpdesk.bitrix24.ru/open/23264608/)
-- [Как использовать данные из 1С](https://helpdesk.bitrix24.ru/open/23250096/)
-- [Как добавить регистрационный номер и дату из 1С](https://helpdesk.bitrix24.ru/open/25347998/)
-- [Как настроить раздел Зарплата и отпуск](https://helpdesk.bitrix24.ru/open/23343028/)
-
-{% endnote %}
+>
+> Пользовательская документация:
+> - [Как настроить интеграцию Битрикс24 КЭДО + 1С](https://helpdesk.bitrix24.ru/open/20911412/)
+> - [Как синхронизировать данные сотрудников Битрикс24 с 1С](https://helpdesk.bitrix24.ru/open/23264608/)
+> - [Как использовать данные из 1С](https://helpdesk.bitrix24.ru/open/23250096/)
+> - [Как добавить регистрационный номер и дату из 1С](https://helpdesk.bitrix24.ru/open/25347998/)
+> - [Как настроить раздел Зарплата и отпуск](https://helpdesk.bitrix24.ru/open/23343028/)
 
 ## Как связаны sign.b2e и humanresources.hcmlink
 
-`sign.b2e` управляет документами КЭДО: отправляет документ на подписание, получает документ, возвращает провайдеров подписи и списки подписанных документов.
-
-`humanresources.hcmlink` обслуживает интеграцию КЭДО с системой кадрового учета. Эти методы создают связку с компанией в системе кадрового учета, загружают сотрудников, возвращают сопоставленных сотрудников и передают значения полей, которые затем используются при заполнении документов КЭДО.
+Интеграция Битрикс24 КЭДО + 1С настраивается в интерфейсе Битрикс24. Методы `humanresources.hcmlink.*` передают данные интеграции, а методы `sign.b2e.*` работают с самими документами КЭДО: отправляют их на подписание, возвращают документы, провайдеров подписи и подписанные файлы.
 
 ## Основной сценарий обмена
 
 **Подключение компании.** Приложение добавляет компанию из системы кадрового учета методом [humanresources.hcmlink.company.add](./humanresources-hcmlink-company-add.md). В параметре `fields.crmCompanyId` передается идентификатор компании CRM, а в `fields.fields` — поля системы кадрового учета, которые будут доступны для заполнения документов КЭДО.
 
-**Синхронизация сотрудников.** Когда в интерфейсе запускается синхронизация, приложение получает событие `OnHumanResourcesHcmLinkEmployeeListRequested` с идентификатором задания `jobId`, кодом компании `company` и датой запроса. После этого приложение передает список сотрудников методом [humanresources.hcmlink.employee.set](./humanresources-hcmlink-employee-set.md) и завершает задание методом [humanresources.hcmlink.job.update](./humanresources-hcmlink-job-update.md).
+**Синхронизация сотрудников.** Когда в интерфейсе запускается синхронизация, приложение получает событие `OnHumanResourcesHcmLinkEmployeeListRequested` с идентификатором задания `jobId`, кодом компании `company` и датой запроса. После этого приложение передает список сотрудников методом [humanresources.hcmlink.employee.set](./humanresources-hcmlink-employee-set.md) и завершает задание: в параметре `job` того же метода или отдельно методом [humanresources.hcmlink.job.update](./humanresources-hcmlink-job-update.md).
 
 **Сопоставление пользователей.** После сопоставления пользователей Битрикс24 с физическими лицами из системы кадрового учета приложение получает событие `OnHumanResourcesHcmLinkEmployeeListMapped`. По этому событию нужно запросить измененные сопоставления методом [humanresources.hcmlink.employee.list](./humanresources-hcmlink-employee-list.md). Передавайте параметр `updatedAt`, чтобы получить только изменения, а не весь список сотрудников.
 
-**Запрос значений для документов.** При отправке документа КЭДО Битрикс24 запрашивает значения полей системы кадрового учета событием `OnHumanResourcesHcmLinkFieldValueRequested`. В событии приходит `jobId`, код компании, список сотрудников и список полей. Приложение передает значения методом [humanresources.hcmlink.field.value.set](./humanresources-hcmlink-field-value-set.md), затем обновляет задание методом [humanresources.hcmlink.job.update](./humanresources-hcmlink-job-update.md).
+**Запрос значений для документов.** При отправке документа КЭДО Битрикс24 запрашивает значения полей системы кадрового учета событием `OnHumanResourcesHcmLinkFieldValueRequested`. В событии приходит `jobId`, код компании, список сотрудников и список полей. Приложение передает значения методом [humanresources.hcmlink.field.value.set](./humanresources-hcmlink-field-value-set.md) и завершает задание: в параметре `job` того же метода или отдельно методом [humanresources.hcmlink.job.update](./humanresources-hcmlink-job-update.md).
 
 **Получение подписанного документа.** После подписания документа, связанного с HCM Link, приложение получает событие [OnSignHcmLinkB2eDocumentSigned](../events/on-sign-hcm-link-b2e-document-signed.md). В событии приходит идентификатор участника подписания `data.id`. По этому идентификатору можно получить данные подписанного файла методом [sign.b2e.hcmlink.document.get](../sign-b2e-hcmlink-document-get.md).
 
-## Идентификаторы сотрудников
+## Как методы сообщают об ошибках
+
+Ошибки прав приходят с HTTP-статусом 403. Ошибки выполнения приходят с HTTP-статусом 200 в одном из трех видов: код `510` в корне ответа, код `0` внутри `result` или строки в массиве `result.errors`.
+
+Какой вид у какой ошибки, указано в таблицах ошибок на страницах методов.
+
+## Идентификаторы сотрудников {#employee-ids}
 
 В обмене используются два идентификатора сотрудника из системы кадрового учета:
 
@@ -90,8 +87,8 @@
 || [humanresources.hcmlink.company.add](./humanresources-hcmlink-company-add.md) | Добавляет компанию из системы кадрового учета ||
 || [humanresources.hcmlink.company.update](./humanresources-hcmlink-company-update.md) | Обновляет компанию из системы кадрового учета и список ее полей ||
 || [humanresources.hcmlink.company.list](./humanresources-hcmlink-company-list.md) | Возвращает список компаний из системы кадрового учета ||
-|| [humanresources.hcmlink.company.user.list](./humanresources-hcmlink-company-user-list.md) | Возвращает компании из системы кадрового учета, связанные с текущим пользователем ||
 || [humanresources.hcmlink.company.delete](./humanresources-hcmlink-company-delete.md) | Удаляет компанию из интеграции HCM Link ||
+|| [humanresources.hcmlink.company.user.list](./humanresources-hcmlink-company-user-list.md) | Возвращает компании из системы кадрового учета, связанные с текущим пользователем ||
 |#
 
 ### Сотрудники

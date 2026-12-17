@@ -25,7 +25,7 @@
 || **id***
 [`sale_shipment_property_value.id`](../data-types.md#sale_shipment_property_value) | Идентификатор значения свойства отгрузки, целое число.
 
-Получить идентификаторы можно методом [sale.shipmentpropertyvalue.list](./sale-shipment-property-value-list.md) с фильтром по `shipmentId` или из ответа метода [sale.shipmentpropertyvalue.modify](./sale-shipment-property-value-modify.md).
+Получить идентификаторы можно методом [sale.shipmentpropertyvalue.list](./sale-shipment-property-value-list.md) с фильтром `{"@shipmentId": [4120]}`, где `4120` — идентификатор отгрузки, или из ответа метода [sale.shipmentpropertyvalue.modify](./sale-shipment-property-value-modify.md).
 
 Идентификатор значения свойства заказа метод не принимает и возвращает ошибку `201040400001` ||
 |#

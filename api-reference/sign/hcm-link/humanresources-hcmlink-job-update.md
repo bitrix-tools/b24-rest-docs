@@ -336,15 +336,22 @@ HTTP-статус: **200**, **403**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Когда возникает** ||
-|| `0` | Operation failed | Задание не найдено или передан неактуальный статус ||
-|| `ACCESS_DENIED` | Access denied! Access denied. | Пользователь не является администратором ||
-|| `WRONG_AUTH_TYPE` | Application context required | Метод вызван не в контексте приложения ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `200` | `0` | Operation failed | Возможные причины:
+
+- задание с переданным `id` не найдено
+- `fields.status` не передан или не равен `IN_PROGRESS`, `DONE`, `CANCELED`
+- задание на запрос ПИН-кода, расчетного листка или остатков отпусков уже отменено, истекло или больше не связано с сопоставлением сотрудника ||
+|| `403` | `ACCESS_DENIED` | Access denied! Access denied. | Пользователь, от имени которого работает приложение, не администратор ||
+|| `403` | `WRONG_AUTH_TYPE` | Current authorization type is denied for this method Application context required | Метод вызван не из приложения с OAuth-авторизацией, например через вебхук ||
 |#
+
+Ошибка выполнения с кодом `0` приходит не в корне ответа, а внутри `result` с HTTP-статусом 200. Проверяйте, что `result` равен `true`, а не только отсутствие поля `error` в корне.
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 
+- [{#T}](./index.md)
 - [{#T}](./humanresources-hcmlink-job-status-get.md)
 - [{#T}](./humanresources-hcmlink-field-value-set.md)

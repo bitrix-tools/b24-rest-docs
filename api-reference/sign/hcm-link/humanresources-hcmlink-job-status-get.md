@@ -198,7 +198,7 @@
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "humanresources.hcmlink.job.status.get", b24.Params{
     	"id": 101,
-    })
+    }, b24.WithIdempotent())
     if err != nil {
     	return fmt.Errorf("humanresources.hcmlink.job.status.get: %w", err)
     }
@@ -240,18 +240,21 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`object`](../../data-types.md) | Информация о состоянии задания ||
+[`object`](../../data-types.md) | Информация о состоянии задания [(подробное описание)](#result) ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
-#### Поля объекта result
+#### Объект result {#result}
 
 #|
 || **Название**
 `тип` | **Описание** ||
 || **alive**
-[`boolean`](../../data-types.md) | Признак активного задания. Возвращает `true`, если задание не завершено ||
+[`boolean`](../../data-types.md) | Признак активного задания.
+
+- `true` — задание в статусе `STARTED` или `IN_PROGRESS`, ответ на него еще ожидается
+- `false` — задание завершено: `DONE`, `CANCELED` или `EXPIRED`. Передавать по нему данные не нужно ||
 |#
 
 ## Обработка ошибок
@@ -260,8 +263,10 @@ HTTP-статус: **200**, **403**
 
 ```json
 {
-    "error": 0,
-    "error_description": "Operation failed"
+    "result": {
+        "error": 0,
+        "error_description": "Operation failed"
+    }
 }
 ```
 
@@ -270,15 +275,18 @@ HTTP-статус: **200**, **403**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Когда возникает** ||
-|| `0` | Operation failed | Задание не найдено ||
-|| `ACCESS_DENIED` | Access denied! Access denied. | Пользователь не является администратором ||
-|| `WRONG_AUTH_TYPE` | Application context required | Метод вызван не в контексте приложения ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `200` | `0` | Operation failed | Задание с переданным `id` не найдено. Так же метод ответит, если `id` не передан или равен `0` ||
+|| `403` | `ACCESS_DENIED` | Access denied! Access denied. | Пользователь, от имени которого работает приложение, не администратор ||
+|| `403` | `WRONG_AUTH_TYPE` | Current authorization type is denied for this method Application context required | Метод вызван не из приложения с OAuth-авторизацией, например через вебхук ||
 |#
+
+Ошибка выполнения с кодом `0` приходит не в корне ответа, а внутри `result` с HTTP-статусом 200. Проверяйте наличие поля `alive` в `result`.
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 
+- [{#T}](./index.md)
 - [{#T}](./humanresources-hcmlink-job-update.md)
 - [{#T}](./humanresources-hcmlink-field-value-set.md)

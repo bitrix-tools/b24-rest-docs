@@ -25,11 +25,13 @@
 || **limit**
 [`integer`](../../data-types.md) | Количество записей на странице.
 
-Допустимые значения — от 1 до 1000. По умолчанию 100 ||
+Допустимые значения — от 1 до 1000. По умолчанию 100. Если значение вне диапазона или не число, метод не вернет ошибку и применит 100 ||
 || **offset**
 [`integer`](../../data-types.md) | Смещение для постраничной навигации.
 
-По умолчанию 0 ||
+По умолчанию 0. Отрицательное значение или не число метод заменяет на 0.
+
+Метод не возвращает `total` и `next`. Если в ответе меньше записей, чем `limit`, это последняя страница ||
 || **userId**
 [`integer`](../../data-types.md) | Идентификатор пользователя Битрикс24. Если передан, метод вернет компании, связанные с этим пользователем ||
 |#
@@ -210,7 +212,7 @@
     res, err := client.Core().Call(ctx, "humanresources.hcmlink.company.list", b24.Params{
     	"limit":  50,
     	"offset": 0,
-    })
+    }, b24.WithIdempotent())
     if err != nil {
     	return fmt.Errorf("humanresources.hcmlink.company.list: %w", err)
     }
@@ -296,7 +298,7 @@ HTTP-статус: **200**
 || **title**
 [`string`](../../data-types.md) | Название компании ||
 || **data**
-[`object`](../../data-types.md) | Дополнительные данные компании ||
+[`object`](../../data-types.md) | Дополнительные данные компании — объект `fields.data` в том виде, в каком его передали в [humanresources.hcmlink.company.add](./humanresources-hcmlink-company-add.md) или [humanresources.hcmlink.company.update](./humanresources-hcmlink-company-update.md). Если данные не передавали — пустой массив `[]` ||
 || **createdAt**
 [`string`](../../data-types.md) | Дата создания в формате ISO 8601 ||
 || **fields**
@@ -306,6 +308,8 @@ HTTP-статус: **200**
 |#
 
 #### Элемент массива fields {#fields}
+
+Метод возвращает четыре свойства поля. Тип объекта `entityType`, который передают в [humanresources.hcmlink.company.add](./humanresources-hcmlink-company-add.md#field), в ответ не входит.
 
 #|
 || **Название**
@@ -333,9 +337,10 @@ HTTP-статус: **200**
 - `DEPARTMENT` — подразделение
 - `DOCUMENT_REGISTRATION_NUMBER` — регистрационный номер документа
 - `DOCUMENT_UID` — уникальный идентификатор документа
-- `DOCUMENT_DATE` — дата документа ||
+- `DOCUMENT_DATE` — дата документа
+- `UNKNOWN` — тип не передан или не распознан ||
 || **ttl**
-[`integer`](../../data-types.md) | Время жизни значения поля в секундах ||
+[`integer`](../../data-types.md) | Время хранения значения поля в секундах ||
 |#
 
 ## Обработка ошибок
@@ -354,16 +359,19 @@ HTTP-статус: **200**, **403**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Когда возникает** ||
-|| `0` | Operation failed | Произошла ошибка получения списка компаний ||
-|| `ACCESS_DENIED` | Access denied! Access denied. | Пользователь не является администратором ||
-|| `WRONG_AUTH_TYPE` | Application context required | Метод вызван не в контексте приложения ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `200` | `0` | Operation failed | Внутренняя ошибка при чтении списка компаний. Ошибка приходит внутри `result`: `{"result": {"error": 0, "error_description": "Operation failed"}}` ||
+|| `403` | `ACCESS_DENIED` | Access denied! Access denied. | Пользователь, от имени которого работает приложение, не администратор ||
+|| `403` | `WRONG_AUTH_TYPE` | Current authorization type is denied for this method Application context required | Метод вызван не из приложения с OAuth-авторизацией, например через вебхук ||
 |#
+
+Неверные `limit` и `offset` не приводят к ошибке: метод подставляет значения по умолчанию. Если `userId` не число, меньше 1 или не передан, метод игнорирует его и возвращает все компании без поля `person`. Если пользователь с `userId` не сопоставлен ни с одним физическим лицом, метод вернет пустой массив `[]`.
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 
+- [{#T}](./index.md)
 - [{#T}](./humanresources-hcmlink-company-add.md)
 - [{#T}](./humanresources-hcmlink-company-user-list.md)
 - [{#T}](./humanresources-hcmlink-employee-list.md)

@@ -9,10 +9,10 @@ items:
     href: humanresources-hcmlink-company-update.md
   - name: Получить список компаний
     href: humanresources-hcmlink-company-list.md
-  - name: Получить список компаний текущего пользователя
-    href: humanresources-hcmlink-company-user-list.md
   - name: Удалить компанию
     href: humanresources-hcmlink-company-delete.md
+  - name: Получить список компаний текущего пользователя
+    href: humanresources-hcmlink-company-user-list.md
   - name: Передать список сотрудников
     href: humanresources-hcmlink-employee-set.md
   - name: Получить список сопоставленных сотрудников

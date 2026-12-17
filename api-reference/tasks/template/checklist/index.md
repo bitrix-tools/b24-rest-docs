@@ -15,10 +15,12 @@
 
 С чек-листами шаблонов работают две версии API. Методы прошлой версии вызываются по адресу `/rest/`, методы REST 3.0 — по адресу `/rest/api/`, у них поля в camelCase и отдельная группа `tasks.template.checklist.item.*` для работы с одним пунктом. Часть имен в двух версиях совпадает, но поведение разное: `tasks.template.checklist.get` в прошлой версии возвращает один пункт, а в REST 3.0 — весь чек-лист. Методы `complete` и `renew` в прошлой версии меняют один пункт, а в REST 3.0 — все пункты сразу.
 
+Для новой разработки выбирайте методы REST 3.0: только в них есть сохранение чек-листа одним вызовом, сворачивание пунктов и соисполнители с наблюдателями у пункта. Методы прошлой версии продолжают работать и подходят для поддержки существующих интеграций.
+
 Для чек-листов существующих задач используйте группу методов [task.checklistitem.*](../../checklist-item/index.md).
 
-> Быстрый переход: [все методы](#all-methods) | [методы REST 3.0](#rest-v3)
-> 
+> Быстрый переход: [методы прошлой версии](#all-methods) | [методы REST 3.0](#rest-v3)
+>
 > Пользовательская документация:
 > - [Как работать с шаблонами задач](https://helpdesk.bitrix24.ru/open/27889912/)
 > - [Чек-листы в задачах: как создать и работать с ними](https://helpdesk.bitrix24.ru/open/27333140/)
@@ -38,19 +40,7 @@
 
 **Участники.** В REST 3.0 у пункта чек-листа можно указать соисполнителей и наблюдателей в полях `accomplices` и `auditors`. Эти пользователи добавляются и в участники шаблона. Идентификаторы пользователей можно получить методами [user.get](../../../user/user-get.md) и [user.search](../../../user/user-search.md).
 
-**Файлы.** К пункту чек-листа шаблона задачи можно прикрепить файлы Диска. В прошлой версии используйте метод [tasks.template.checklist.addAttachmentsFromDisk](./tasks-template-checklist-add-attachments-from-disk.md): в параметре `filesIds` передайте массив с идентификаторами файлов Диска, перед каждым идентификатором укажите префикс `n`, например: `["n428", "n345"]`. В REST 3.0 используйте метод [tasks.template.checklist.item.attachment.attach](./tasks-template-checklist-item-attachment-attach-rest-v3.md) v 3.0: в `fileIds` передайте идентификаторы файлов без префикса. Получить идентификаторы файлов можно двумя способами.
-
-Использовать один из методов загрузки файла:
-
-- [disk.storage.uploadfile](../../../disk/storage/disk-storage-upload-file.md)
-- [disk.folder.uploadfile](../../../disk/folder/disk-folder-upload-file.md)
-
-Использовать один из методов получения списка файлов:
-
-- [disk.storage.getchildren](../../../disk/storage/disk-storage-get-children.md)
-- [disk.folder.getchildren](../../../disk/folder/disk-folder-get-children.md)
-
-Загрузить файл сразу в пункт можно методом [tasks.template.checklist.addAttachmentByContent](./tasks-template-checklist-add-attachment-by-content.md) или [tasks.template.checklist.item.attachment.upload](./tasks-template-checklist-item-attachment-upload-rest-v3.md) v 3.0.
+**Файлы.** К пункту чек-листа можно прикрепить файлы Диска методом [tasks.template.checklist.addAttachmentsFromDisk](./tasks-template-checklist-add-attachments-from-disk.md) или [tasks.template.checklist.item.attachment.attach](./tasks-template-checklist-item-attachment-attach-rest-v3.md) v 3.0. Идентификаторы файлов возвращают методы [disk.folder.getchildren](../../../disk/folder/disk-folder-get-children.md) и [disk.folder.uploadfile](../../../disk/folder/disk-folder-upload-file.md): в прошлой версии их передают с префиксом `n`, в REST 3.0 — без префикса. Загрузить новый файл сразу в пункт можно методом [tasks.template.checklist.addAttachmentByContent](./tasks-template-checklist-add-attachment-by-content.md) или [tasks.template.checklist.item.attachment.upload](./tasks-template-checklist-item-attachment-upload-rest-v3.md) v 3.0.
 
 ## Особенности работы методов
 

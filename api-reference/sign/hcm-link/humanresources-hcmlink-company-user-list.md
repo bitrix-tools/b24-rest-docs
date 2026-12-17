@@ -25,11 +25,13 @@
 || **limit**
 [`integer`](../../data-types.md) | Количество записей на странице.
 
-Допустимые значения — от 1 до 1000. По умолчанию 100 ||
+Допустимые значения — от 1 до 1000. По умолчанию 100. Если значение вне диапазона или не число, метод не вернет ошибку и применит 100 ||
 || **offset**
 [`integer`](../../data-types.md) | Смещение для постраничной навигации.
 
-По умолчанию 0 ||
+По умолчанию 0. Отрицательное значение или не число метод заменяет на 0.
+
+Метод не возвращает `total` и `next`. Если в ответе меньше записей, чем `limit`, это последняя страница ||
 |#
 
 ## Примеры кода
@@ -207,7 +209,7 @@
     res, err := client.Core().Call(ctx, "humanresources.hcmlink.company.user.list", b24.Params{
     	"limit":  50,
     	"offset": 0,
-    })
+    }, b24.WithIdempotent())
     if err != nil {
     	return fmt.Errorf("humanresources.hcmlink.company.user.list: %w", err)
     }
@@ -284,7 +286,7 @@ HTTP-статус: **200**
 || **title**
 [`string`](../../data-types.md) | Название компании ||
 || **data**
-[`object`](../../data-types.md) | Дополнительные данные компании ||
+[`object`](../../data-types.md) | Дополнительные данные компании — объект `fields.data` в том виде, в каком его передали в [humanresources.hcmlink.company.add](./humanresources-hcmlink-company-add.md) или [humanresources.hcmlink.company.update](./humanresources-hcmlink-company-update.md). Если данные не передавали — пустой массив `[]` ||
 || **person**
 [`string`](../../data-types.md) | Код физического лица в системе кадрового учета ||
 |#
@@ -296,7 +298,7 @@ HTTP-статус: **200**, **403**
 ```json
 {
     "error": "WRONG_AUTH_TYPE",
-    "error_description": "Application context required"
+    "error_description": "Current authorization type is denied for this method Application context required"
 }
 ```
 
@@ -305,14 +307,18 @@ HTTP-статус: **200**, **403**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Когда возникает** ||
-|| `ACCESS_DENIED` | User authorization required. | Пользователь не авторизован ||
-|| `WRONG_AUTH_TYPE` | Application context required | Метод вызван не в контексте приложения ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `200` | `0` | Operation failed | Внутренняя ошибка при чтении списка компаний. Ошибка приходит внутри `result`: `{"result": {"error": 0, "error_description": "Operation failed"}}` ||
+|| `403` | `ACCESS_DENIED` | Access denied! User authorization required | Запрос не связан с пользователем Битрикс24, например токен выдан без контекста пользователя. В отличие от других методов раздела, прав администратора метод не требует, поэтому ошибки `Access denied! Access denied.` у него нет ||
+|| `403` | `WRONG_AUTH_TYPE` | Current authorization type is denied for this method Application context required | Метод вызван не из приложения с OAuth-авторизацией, например через вебхук ||
 |#
+
+Неверные `limit` и `offset` не приводят к ошибке: метод подставляет значения по умолчанию. Если пользователь не сопоставлен ни с одним физическим лицом, метод вернет пустой массив `[]`.
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 
+- [{#T}](./index.md)
 - [{#T}](./humanresources-hcmlink-company-list.md)
 - [{#T}](./humanresources-hcmlink-employee-list.md)

@@ -34,7 +34,9 @@
 || **Название**
 `тип` | **Описание** ||
 || **company***
-[`string`](../../data-types.md) | Код компании в системе кадрового учета ||
+[`string`](../../data-types.md) | Код компании в системе кадрового учета, например GUID из 1С.
+
+Код уникален в интеграции. Если компания с таким кодом уже добавлена, метод не создаст новую, а перезапишет данные существующей и вернет ее идентификатор ||
 || **crmCompanyId***
 [`integer`](../../data-types.md) | Идентификатор компании CRM.
 
@@ -42,9 +44,13 @@
 || **title***
 [`string`](../../data-types.md) | Название компании ||
 || **data**
-[`object`](../../data-types.md) | Дополнительные данные компании ||
+[`object`](../../data-types.md) | Дополнительные данные компании в произвольном формате, например `{"inn": "1234567890"}`. Метод сохраняет объект как есть, без проверки ключей, и возвращает его в [humanresources.hcmlink.company.list](./humanresources-hcmlink-company-list.md).
+
+Ключ `config` Битрикс24 читает как строку JSON с массивом объектов `{"title": "...", "value": "..."}` — параметрами подключения компании.
+
+Если не передать `data` или передать не объект, сохраняется пустой массив, и методы списка вернут `"data": []` ||
 || **fields***
-[`array`](../../data-types.md) | Список полей системы кадрового учета [(подробное описание)](#field) ||
+[`array`](../../data-types.md) | Список полей системы кадрового учета. Массив не должен быть пустым [(подробное описание)](#field) ||
 |#
 
 ### Элемент массива fields.fields {#field}
@@ -360,7 +366,7 @@
     			},
     		},
     	},
-    }, b24.WithIdempotent())
+    })
     if err != nil {
     	return fmt.Errorf("humanresources.hcmlink.company.add: %w", err)
     }
@@ -409,8 +415,10 @@ HTTP-статус: **200**, **403**
 
 ```json
 {
-    "error": 0,
-    "error_description": "Operation failed"
+    "result": {
+        "error": 0,
+        "error_description": "Operation failed"
+    }
 }
 ```
 
@@ -419,17 +427,18 @@ HTTP-статус: **200**, **403**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Когда возникает** ||
-|| `0` | Operation failed | Не передан `crmCompanyId`, `company`, `title` или `fields`; произошла ошибка сохранения ||
-|| `510` | Operation failed | Компания CRM не найдена ||
-|| `ACCESS_DENIED` | Access denied! Access denied. | Пользователь не является администратором ||
-|| `WRONG_AUTH_TYPE` | Application context required | Метод вызван не в контексте приложения ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `200` | `0` | Operation failed | Не передан или пустой `crmCompanyId`, `company`, `title` или `fields`, либо произошла ошибка сохранения. Ошибка приходит внутри `result`: `{"result": {"error": 0, "error_description": "Operation failed"}}` ||
+|| `200` | `510` | Operation failed | Компания CRM с идентификатором `crmCompanyId` не найдена. Ошибка приходит в корне ответа: `{"error": 510, "error_description": "Operation failed"}` ||
+|| `403` | `ACCESS_DENIED` | Access denied! Access denied. | Пользователь, от имени которого работает приложение, не администратор ||
+|| `403` | `WRONG_AUTH_TYPE` | Current authorization type is denied for this method Application context required | Метод вызван не из приложения с OAuth-авторизацией, например через вебхук ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 
+- [{#T}](./index.md)
 - [{#T}](./humanresources-hcmlink-company-update.md)
 - [{#T}](./humanresources-hcmlink-company-list.md)
 - [{#T}](./humanresources-hcmlink-employee-set.md)
