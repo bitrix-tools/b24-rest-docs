@@ -11,16 +11,16 @@
 
 Клиенты записи в листе ожидания — контакты и компании CRM. По ним менеджер связывается с клиентом, когда освободится время, а при создании брони из записи клиенты переходят в бронь.
 
-> Быстрый переход: [все методы](#all-methods)
+> Быстрый переход: [все методы](#all-methods), [методы REST 3.0](#rest-v3)
 >
 > Пользовательская документация: [Онлайн-запись: как внести клиента в лист ожидания](https://helpdesk.bitrix24.ru/open/24846212/)
 
 ## Как начать работу
 
-1. Создайте запись в листе ожидания методом [booking.v1.waitlist.add](../booking-v1-waitlist-add.md) или найдите существующую методом [booking.v1.waitlist.list](../booking-v1-waitlist-list.md)
+1. Создайте запись в листе ожидания методом [booking.v1.waitlist.add](../booking-v1-waitlist-add.md) или найдите существующую методом [booking.v1.waitlist.list](../booking-v1-waitlist-list.md), в REST 3.0 — [booking.waitlist.add](../booking-waitlist-add-rest-v3.md) v 3.0 или [booking.waitlist.list](../booking-waitlist-list-rest-v3.md) v 3.0
 2. Найдите клиентов в CRM методом [crm.item.list](../../../crm/universal/crm-item-list.md). Если клиент новый, создайте его методом [crm.item.add](../../../crm/universal/crm-item-add.md)
-3. Передайте `waitListId` и массив `clients` в метод [booking.v1.waitlist.client.set](./booking-v1-waitlist-client-set.md)
-4. Проверьте привязки методом [booking.v1.waitlist.client.list](./booking-v1-waitlist-client-list.md)
+3. Передайте `waitListId` и массив `clients` в метод [booking.v1.waitlist.client.set](./booking-v1-waitlist-client-set.md) или [booking.waitlist.client.set](./booking-waitlist-client-set-rest-v3.md) v 3.0
+4. Проверьте привязки методом [booking.v1.waitlist.client.list](./booking-v1-waitlist-client-list.md) или [booking.waitlist.client.list](./booking-waitlist-client-list-rest-v3.md) v 3.0
 
 ## Связь с другими объектами
 
@@ -49,4 +49,21 @@
 || [booking.v1.waitlist.client.set](./booking-v1-waitlist-client-set.md) | Заменяет список клиентов записи ||
 || [booking.v1.waitlist.client.list](./booking-v1-waitlist-client-list.md) | Возвращает клиентов записи ||
 || [booking.v1.waitlist.client.unset](./booking-v1-waitlist-client-unset.md) | Удаляет все привязки клиентов к записи ||
+|#
+
+## Методы REST 3.0 {#rest-v3}
+
+> Scope: [`booking`](../../../scopes/permissions.md)
+>
+> Кто может выполнять методы: любой пользователь
+
+Методы вызываются по адресу с `/rest/api/`. Особенности вызова и формат ответа описаны в [обзоре REST 3.0](../../../rest-v3.md).
+
+#|
+|| **Метод** | **Описание** ||
+|| [booking.waitlist.client.list](./booking-waitlist-client-list-rest-v3.md) | Возвращает клиентов записи ||
+|| [booking.waitlist.client.set](./booking-waitlist-client-set-rest-v3.md) | Заменяет клиентов записи ||
+|| [booking.waitlist.client.unset](./booking-waitlist-client-unset-rest-v3.md) | Отвязывает всех клиентов записи ||
+|| [booking.waitlist.client.field.list](./booking-waitlist-client-field-list-rest-v3.md) | Возвращает список полей клиента записи в листе ожидания ||
+|| [booking.waitlist.client.field.get](./booking-waitlist-client-field-get-rest-v3.md) | Возвращает описание поля клиента записи в листе ожидания по имени ||
 |#

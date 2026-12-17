@@ -448,6 +448,17 @@ echo json_encode(['status' => 'ok']);
 || [im.v2.File.download](./im.v2/files/file-download.md) | Возвращает ссылку для скачивания файла ||
 |#
 
+**Стикеры**
+
+#|
+|| **Метод** | **Описание** ||
+|| [im.v2.Sticker.upload](./im.v2/stickers/sticker-upload.md) | Загружает файл стикера и возвращает его токен ||
+|| [im.v2.Sticker.Pack.add](./im.v2/stickers/sticker-pack-add.md) | Создает пользовательский набор стикеров из загруженных файлов ||
+|| [im.v2.Sticker.add](./im.v2/stickers/sticker-add.md) | Добавляет стикеры в пользовательский набор ||
+|| [im.v2.Sticker.Pack.get](./im.v2/stickers/sticker-pack-get.md) | Возвращает набор стикеров со всеми стикерами ||
+|| [im.v2.Sticker.Pack.delete](./im.v2/stickers/sticker-pack-delete.md) | Удаляет пользовательский набор стикеров ||
+|#
+
 ## Продолжите изучение
 
 - [Журнал изменений API imbot.v2](./change-log.md)

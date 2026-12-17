@@ -5,18 +5,36 @@ items:
     href: index.md
   - name: Добавить бронирование
     href: booking-v1-booking-add.md
+  - name: Добавить бронирование v 3.0
+    href: booking-booking-add-rest-v3.md
   - name: Создать сделку по бронированию
     href: booking-v1-booking-createdeal.md
+  - name: Создать сделку по бронированию v 3.0
+    href: booking-booking-createdeal-rest-v3.md
   - name: Создать бронирование из листа ожидания
-    href: booking-v1-booking-createfromwaitlist.md      
-  - name: Обновить бронирование 
+    href: booking-v1-booking-createfromwaitlist.md
+  - name: Создать бронирование из листа ожидания v 3.0
+    href: booking-booking-createfromwaitlist-rest-v3.md
+  - name: Обновить бронирование
     href: booking-v1-booking-update.md
+  - name: Обновить бронирование v 3.0
+    href: booking-booking-update-rest-v3.md
   - name: Получить информацию о бронировании
     href: booking-v1-booking-get.md
-  - name: Получить список бронирований 
+  - name: Получить информацию о бронировании v 3.0
+    href: booking-booking-get-rest-v3.md
+  - name: Получить список бронирований
     href: booking-v1-booking-list.md
-  - name: Удалить бронирование 
-    href: booking-v1-booking-delete.md  
+  - name: Получить список бронирований v 3.0
+    href: booking-booking-list-rest-v3.md
+  - name: Удалить бронирование
+    href: booking-v1-booking-delete.md
+  - name: Удалить бронирование v 3.0
+    href: booking-booking-delete-rest-v3.md
+  - name: Получить список полей бронирования v 3.0
+    href: booking-booking-field-list-rest-v3.md
+  - name: Получить описание поля бронирования v 3.0
+    href: booking-booking-field-get-rest-v3.md
   - name: События
     include:
       path: events/b24-toc.yaml

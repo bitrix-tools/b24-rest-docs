@@ -3,18 +3,34 @@ href: index.md
 items: 
   - name: Обзор методов
     href: index.md
-  - name: Добавить в лист ожидания 
+  - name: Добавить в лист ожидания
     href: booking-v1-waitlist-add.md
+  - name: Добавить в лист ожидания v 3.0
+    href: booking-waitlist-add-rest-v3.md
   - name: Обновить запись в листе ожидания
     href: booking-v1-waitlist-update.md
-  - name: Получить запись из листа ожидания 
+  - name: Обновить запись в листе ожидания v 3.0
+    href: booking-waitlist-update-rest-v3.md
+  - name: Получить запись из листа ожидания
     href: booking-v1-waitlist-get.md
-  - name: Получить список записей из листа ожидания 
+  - name: Получить запись из листа ожидания v 3.0
+    href: booking-waitlist-get-rest-v3.md
+  - name: Получить список записей из листа ожидания
     href: booking-v1-waitlist-list.md
-  - name: Удалить запись из листа ожидания 
+  - name: Получить список записей из листа ожидания v 3.0
+    href: booking-waitlist-list-rest-v3.md
+  - name: Удалить запись из листа ожидания
     href: booking-v1-waitlist-delete.md
+  - name: Удалить запись из листа ожидания v 3.0
+    href: booking-waitlist-delete-rest-v3.md
   - name: Создать запись в листе ожидания из брони
     href: booking-v1-waitlist-createfrombooking.md
+  - name: Создать запись в листе ожидания из брони v 3.0
+    href: booking-waitlist-createfrombooking-rest-v3.md
+  - name: Получить список полей записи в листе ожидания v 3.0
+    href: booking-waitlist-field-list-rest-v3.md
+  - name: Получить описание поля записи в листе ожидания v 3.0
+    href: booking-waitlist-field-get-rest-v3.md
   - name: События
     include:
       path: events/b24-toc.yaml

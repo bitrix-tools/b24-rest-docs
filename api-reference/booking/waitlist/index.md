@@ -11,16 +11,18 @@
 
 Лист ожидания хранит клиентов, которых не удалось записать: все подходящие слоты заняты. Когда время освободится, клиента можно записать из листа ожидания, не собирая данные заново. Запись в листе ожидания состоит из заметки, клиентов CRM и привязанной сделки.
 
-> Быстрый переход: [все методы и события](#all-methods)
+В лист ожидания добавляют клиентов, для которых пока нет подходящего времени. У записи есть комментарий, клиенты и связанные объекты. Запись можно перенести в бронирование, а бронирование — обратно в лист ожидания. При переносе сохраняются комментарий, клиенты и связанные объекты.
+
+> Быстрый переход: [все методы и события](#all-methods), [методы REST 3.0](#rest-v3)
 >
 > Пользовательская документация: [Онлайн-запись: как внести клиента в лист ожидания](https://helpdesk.bitrix24.ru/open/24846212/)
 
 ## Как начать работу
 
-1. Создайте запись методом [booking.v1.waitlist.add](./booking-v1-waitlist-add.md) или перенесите в лист ожидания существующую бронь методом [booking.v1.waitlist.createfrombooking](./booking-v1-waitlist-createfrombooking.md). Оба метода возвращают идентификатор записи
-2. Привяжите клиентов методом [booking.v1.waitlist.client.set](./client/booking-v1-waitlist-client-set.md) и сделку методом [booking.v1.waitlist.externalData.set](./external-data/booking-v1-waitlist-externaldata-set.md). При переносе брони клиенты и сделка переходят в запись сами
-3. Проверьте записи методами [booking.v1.waitlist.list](./booking-v1-waitlist-list.md) и [booking.v1.waitlist.get](./booking-v1-waitlist-get.md)
-4. Когда освободится время, создайте бронь из записи методом [booking.v1.booking.createfromwaitlist](../booking/booking-v1-booking-createfromwaitlist.md). Запись при этом удаляется из листа ожидания
+1. Создайте запись методом [booking.v1.waitlist.add](./booking-v1-waitlist-add.md) или [booking.waitlist.add](./booking-waitlist-add-rest-v3.md) v 3.0, либо перенесите в лист ожидания существующую бронь методом [booking.v1.waitlist.createfrombooking](./booking-v1-waitlist-createfrombooking.md) или [booking.waitlist.createfrombooking](./booking-waitlist-createfrombooking-rest-v3.md) v 3.0. Оба метода возвращают идентификатор записи
+2. Привяжите клиентов методом [booking.v1.waitlist.client.set](./client/booking-v1-waitlist-client-set.md) или [booking.waitlist.client.set](./client/booking-waitlist-client-set-rest-v3.md) v 3.0 и сделку методом [booking.v1.waitlist.externalData.set](./external-data/booking-v1-waitlist-externaldata-set.md) или [booking.waitlist.externaldata.set](./external-data/booking-waitlist-externaldata-set-rest-v3.md) v 3.0. При переносе брони клиенты и сделка переходят в запись сами
+3. Проверьте записи методами [booking.v1.waitlist.list](./booking-v1-waitlist-list.md) и [booking.v1.waitlist.get](./booking-v1-waitlist-get.md) или [booking.waitlist.list](./booking-waitlist-list-rest-v3.md) и [booking.waitlist.get](./booking-waitlist-get-rest-v3.md) v 3.0
+4. Когда освободится время, создайте бронь из записи методом [booking.v1.booking.createfromwaitlist](../booking/booking-v1-booking-createfromwaitlist.md) или [booking.booking.createfromwaitlist](../booking/booking-booking-createfromwaitlist-rest-v3.md) v 3.0. Запись при этом удаляется из листа ожидания
 5. Чтобы узнавать об изменениях в листе ожидания без опроса, подпишитесь на [события листа ожидания](./events/index.md)
 
 ## Связь с другими объектами
@@ -83,4 +85,24 @@
 || [onBookingWaitListItemAdd](./events/on-booking-waitlistitem-add.md) | При создании записи в листе ожидания ||
 || [onBookingWaitListItemUpdate](./events/on-booking-waitlistitem-update.md) | При изменении записи в листе ожидания ||
 || [onBookingWaitListItemDelete](./events/on-booking-waitlistitem-delete.md) | При удалении записи из листа ожидания ||
+|#
+
+## Методы REST 3.0 {#rest-v3}
+
+> Scope: [`booking`](../../scopes/permissions.md)
+>
+> Кто может выполнять методы: любой пользователь
+
+Методы вызываются по адресу с `/rest/api/`. Особенности вызова и формат ответа описаны в [обзоре REST 3.0](../../rest-v3.md).
+
+#|
+|| **Метод** | **Описание** ||
+|| [booking.waitlist.add](./booking-waitlist-add-rest-v3.md) | Добавляет запись в лист ожидания ||
+|| [booking.waitlist.update](./booking-waitlist-update-rest-v3.md) | Изменяет комментарий записи ||
+|| [booking.waitlist.get](./booking-waitlist-get-rest-v3.md) | Возвращает запись по идентификатору ||
+|| [booking.waitlist.list](./booking-waitlist-list-rest-v3.md) | Возвращает список записей ||
+|| [booking.waitlist.delete](./booking-waitlist-delete-rest-v3.md) | Удаляет запись ||
+|| [booking.waitlist.createfrombooking](./booking-waitlist-createfrombooking-rest-v3.md) | Переносит бронирование в лист ожидания ||
+|| [booking.waitlist.field.list](./booking-waitlist-field-list-rest-v3.md) | Возвращает список полей записи в листе ожидания ||
+|| [booking.waitlist.field.get](./booking-waitlist-field-get-rest-v3.md) | Возвращает описание поля записи в листе ожидания по имени ||
 |#

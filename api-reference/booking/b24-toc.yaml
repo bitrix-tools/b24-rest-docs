@@ -5,10 +5,24 @@ items:
     href: index.md
   - name: Получить список типов клиентов
     href: booking-v1-clienttype-list.md
+  - name: Получить список типов клиентов v 3.0
+    href: booking-clienttype-list-rest-v3.md
+  - name: Получить список полей типа клиента v 3.0
+    href: booking-clienttype-field-list-rest-v3.md
+  - name: Получить описание поля типа клиента v 3.0
+    href: booking-clienttype-field-get-rest-v3.md
   - name: Найти свободное время для записи
     href: booking-v1-availability-slots.md
+  - name: Найти свободное время для записи v 3.0
+    href: booking-availability-slots-rest-v3.md
   - name: Найти даты со свободным временем
     href: booking-v1-availability-dates.md
+  - name: Найти даты со свободным временем v 3.0
+    href: booking-availability-dates-rest-v3.md
+  - name: Получить список полей свободного интервала v 3.0
+    href: booking-availability-field-list-rest-v3.md
+  - name: Получить описание поля свободного интервала v 3.0
+    href: booking-availability-field-get-rest-v3.md
   - name: Ресурс
     include:
       path: resource/b24-toc.yaml
@@ -20,8 +34,4 @@ items:
   - name: Бронирование
     include:
       path: booking/b24-toc.yaml
-      mode: link
-  - name: REST 3.0
-    include:
-      path: rest-v3/b24-toc.yaml
       mode: link

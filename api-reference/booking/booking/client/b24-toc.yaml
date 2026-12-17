@@ -5,8 +5,18 @@ items:
     href: index.md
   - name: Добавить контакт или компанию к брони
     href: booking-v1-booking-client-set.md
+  - name: Добавить контакт или компанию к брони v 3.0
+    href: booking-booking-client-set-rest-v3.md
   - name: Удалить контакт или компанию из брони
-    href: booking-v1-booking-client-unset.md      
+    href: booking-v1-booking-client-unset.md
+  - name: Удалить контакт или компанию из брони v 3.0
+    href: booking-booking-client-unset-rest-v3.md
   - name: Получить контакт и компанию из брони
     href: booking-v1-booking-client-list.md
+  - name: Получить контакт и компанию из брони v 3.0
+    href: booking-booking-client-list-rest-v3.md
+  - name: Получить список полей клиента бронирования v 3.0
+    href: booking-booking-client-field-list-rest-v3.md
+  - name: Получить описание поля клиента бронирования v 3.0
+    href: booking-booking-client-field-get-rest-v3.md
 

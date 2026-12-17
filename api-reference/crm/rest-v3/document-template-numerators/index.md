@@ -64,8 +64,6 @@
 || [crm.document.template.numerator.list](./crm-document-template-numerator-list-rest-v3.md) | Возвращает список нумераторов с фильтром, сортировкой и постраничной навигацией ||
 || [crm.document.template.numerator.aggregate](./crm-document-template-numerator-aggregate-rest-v3.md) | Считает нумераторы по фильтру ||
 || [crm.document.template.numerator.delete](./crm-document-template-numerator-delete-rest-v3.md) | Удаляет нумератор ||
-|| `crm.document.template.numerator.field.list` | Возвращает описание полей нумератора ||
-|| `crm.document.template.numerator.field.get` | Возвращает описание поля нумератора по имени ||
+|| [crm.document.template.numerator.field.list](./crm-document-template-numerator-field-list-rest-v3.md) | Возвращает описание полей нумератора ||
+|| [crm.document.template.numerator.field.get](./crm-document-template-numerator-field-get-rest-v3.md) | Возвращает описание поля нумератора по имени ||
 |#
-
-Методы `field.list` и `field.get` устроены как остальные методы полей REST 3.0: описание каждого поля содержит признаки `filterable`, `sortable` и `editable`. Метод `field.get` принимает имя поля в параметре `name`, например `{"name":"template"}`.

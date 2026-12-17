@@ -5,14 +5,28 @@ items:
     href: index.md
   - name: Добавить новый ресурс
     href: booking-v1-resource-add.md
+  - name: Добавить новый ресурс v 3.0
+    href: booking-resource-add-rest-v3.md
   - name: Обновить ресурс
     href: booking-v1-resource-update.md
+  - name: Обновить ресурс v 3.0
+    href: booking-resource-update-rest-v3.md
   - name: Получить ресурс
     href: booking-v1-resource-get.md
+  - name: Получить ресурс v 3.0
+    href: booking-resource-get-rest-v3.md
   - name: Получить список ресурсов
     href: booking-v1-resource-list.md
+  - name: Получить список ресурсов v 3.0
+    href: booking-resource-list-rest-v3.md
   - name: Удалить ресурс
     href: booking-v1-resource-delete.md
+  - name: Удалить ресурс v 3.0
+    href: booking-resource-delete-rest-v3.md
+  - name: Получить список полей ресурса v 3.0
+    href: booking-resource-field-list-rest-v3.md
+  - name: Получить описание поля ресурса v 3.0
+    href: booking-resource-field-get-rest-v3.md
   - name: События
     include:
       path: events/b24-toc.yaml

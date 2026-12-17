@@ -11,16 +11,20 @@
 
 Слоты — это промежутки времени, в которые можно забронировать ресурс.
 
-> Быстрый переход: [все методы](#all-methods)
+У ресурса есть недельный график — рабочие интервалы по дням недели в минутах от начала суток. Сокращенные дни и выходные задают исключениями на даты: они действуют поверх недельного графика.
+
+Свободное время ищут методы [booking.availability.*](../../index.md#rest-v3): они учитывают график, исключения и созданные бронирования. Метод [booking.availability.slots](../../booking-availability-slots-rest-v3.md) возвращает свободные интервалы за период до 7 дней, [booking.availability.dates](../../booking-availability-dates-rest-v3.md) — даты со свободным временем за период до 62 дней.
+
+> Быстрый переход: [все методы](#all-methods), [методы REST 3.0](#rest-v3)
 >
 > Пользовательская документация: [Онлайн-запись: как создать новый ресурс](https://helpdesk.bitrix24.ru/open/23661822/)
 
 ## Как начать работу
 
-1. Получите `id` ресурса методом [booking.v1.resource.list](../booking-v1-resource-list.md)
-2. Установите слоты методом [booking.v1.resource.slots.set](./booking-v1-resource-slots-set.md)
-3. Проверьте настройку методом [booking.v1.resource.slots.list](./booking-v1-resource-slots-list.md)
-4. Задайте расписание на отдельные даты методом [booking.v1.resource.dateslots.set](./booking-v1-resource-dateslots-set.md), если в отдельные дни ресурс работает по другим часам или закрыт
+1. Получите `id` ресурса методом [booking.v1.resource.list](../booking-v1-resource-list.md) или [booking.resource.list](../booking-resource-list-rest-v3.md) v 3.0
+2. Установите слоты методом [booking.v1.resource.slots.set](./booking-v1-resource-slots-set.md) или [booking.resource.slots.set](./booking-resource-slots-set-rest-v3.md) v 3.0
+3. Проверьте настройку методом [booking.v1.resource.slots.list](./booking-v1-resource-slots-list.md) или [booking.resource.slots.list](./booking-resource-slots-list-rest-v3.md) v 3.0
+4. Задайте расписание на отдельные даты методом [booking.v1.resource.dateslots.set](./booking-v1-resource-dateslots-set.md) или [booking.resource.dateslots.set](./booking-resource-dateslots-set-rest-v3.md) v 3.0, если в отдельные дни ресурс работает по другим часам или закрыт
 
 ## Связь слотов с другими объектами
 
@@ -61,4 +65,26 @@
 || [booking.v1.resource.dateslots.set](./booking-v1-resource-dateslots-set.md) | Устанавливает расписание ресурса на даты ||
 || [booking.v1.resource.dateslots.list](./booking-v1-resource-dateslots-list.md) | Получает расписание ресурса на даты ||
 || [booking.v1.resource.dateslots.unset](./booking-v1-resource-dateslots-unset.md) | Удаляет расписание ресурса на даты ||
+|#
+
+## Методы REST 3.0 {#rest-v3}
+
+> Scope: [`booking`](../../../scopes/permissions.md)
+>
+> Кто может выполнять методы: любой пользователь
+
+Методы вызываются по адресу с `/rest/api/`. Особенности вызова и формат ответа описаны в [обзоре REST 3.0](../../../rest-v3.md).
+
+#|
+|| **Метод** | **Описание** ||
+|| [booking.resource.slots.list](./booking-resource-slots-list-rest-v3.md) | Возвращает недельный график ресурса ||
+|| [booking.resource.slots.set](./booking-resource-slots-set-rest-v3.md) | Заменяет недельный график ресурса ||
+|| [booking.resource.slots.unset](./booking-resource-slots-unset-rest-v3.md) | Отвечает ошибкой `1060`: удалить недельный график нельзя ||
+|| [booking.resource.dateslots.list](./booking-resource-dateslots-list-rest-v3.md) | Возвращает исключения в графике за период ||
+|| [booking.resource.dateslots.set](./booking-resource-dateslots-set-rest-v3.md) | Задает график на отдельные даты ||
+|| [booking.resource.dateslots.unset](./booking-resource-dateslots-unset-rest-v3.md) | Удаляет исключения на выбранные даты ||
+|| [booking.resource.slots.field.list](./booking-resource-slots-field-list-rest-v3.md) | Возвращает список полей интервала графика ресурса ||
+|| [booking.resource.slots.field.get](./booking-resource-slots-field-get-rest-v3.md) | Возвращает описание поля интервала графика ресурса по имени ||
+|| [booking.resource.dateslots.field.list](./booking-resource-dateslots-field-list-rest-v3.md) | Возвращает список полей исключения в графике ресурса ||
+|| [booking.resource.dateslots.field.get](./booking-resource-dateslots-field-get-rest-v3.md) | Возвращает описание поля исключения в графике ресурса по имени ||
 |#

@@ -15,3 +15,7 @@ items:
     href: crm-document-template-numerator-aggregate-rest-v3.md
   - name: Удалить нумератор
     href: crm-document-template-numerator-delete-rest-v3.md
+  - name: Получить список полей нумератора
+    href: crm-document-template-numerator-field-list-rest-v3.md
+  - name: Получить описание поля нумератора
+    href: crm-document-template-numerator-field-get-rest-v3.md

@@ -5,13 +5,33 @@ items:
     href: index.md
   - name: Установить слоты для ресурса
     href: booking-v1-resource-slots-set.md
+  - name: Установить слоты для ресурса v 3.0
+    href: booking-resource-slots-set-rest-v3.md
   - name: Получить настройку слотов для ресурса
     href: booking-v1-resource-slots-list.md
+  - name: Получить настройку слотов для ресурса v 3.0
+    href: booking-resource-slots-list-rest-v3.md
   - name: Удалить слоты для ресурса
     href: booking-v1-resource-slots-unset.md
+  - name: Удалить слоты для ресурса v 3.0
+    href: booking-resource-slots-unset-rest-v3.md
   - name: Установить расписание ресурса на даты
     href: booking-v1-resource-dateslots-set.md
+  - name: Установить расписание ресурса на даты v 3.0
+    href: booking-resource-dateslots-set-rest-v3.md
   - name: Получить расписание ресурса на даты
     href: booking-v1-resource-dateslots-list.md
+  - name: Получить расписание ресурса на даты v 3.0
+    href: booking-resource-dateslots-list-rest-v3.md
   - name: Удалить расписание ресурса на даты
     href: booking-v1-resource-dateslots-unset.md
+  - name: Удалить расписание ресурса на даты v 3.0
+    href: booking-resource-dateslots-unset-rest-v3.md
+  - name: Получить список полей интервала графика ресурса v 3.0
+    href: booking-resource-slots-field-list-rest-v3.md
+  - name: Получить описание поля интервала графика ресурса v 3.0
+    href: booking-resource-slots-field-get-rest-v3.md
+  - name: Получить список полей исключения в графике ресурса v 3.0
+    href: booking-resource-dateslots-field-list-rest-v3.md
+  - name: Получить описание поля исключения в графике ресурса v 3.0
+    href: booking-resource-dateslots-field-get-rest-v3.md

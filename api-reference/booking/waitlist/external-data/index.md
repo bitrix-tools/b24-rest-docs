@@ -11,14 +11,14 @@
 
 К записи в листе ожидания можно привязать дополнительные объекты. Это помогает синхронизировать продажи и использовать автоматизацию, например роботов в сделке.
 
-> Быстрый переход: [все методы](#all-methods)
+> Быстрый переход: [все методы](#all-methods), [методы REST 3.0](#rest-v3)
 
 ## Как начать работу
 
-1. Создайте или найдите запись в листе ожидания методами [booking.v1.waitlist.*](../index.md)
+1. Создайте или найдите запись в листе ожидания методами [booking.v1.waitlist.*](../index.md) или [booking.waitlist.*](../index.md#rest-v3) v 3.0
 2. Получите `ID` сделки CRM
-3. Установите связь методом [booking.v1.waitlist.externalData.set](./booking-v1-waitlist-externaldata-set.md)
-4. Проверьте связи методом [booking.v1.waitlist.externalData.list](./booking-v1-waitlist-externaldata-list.md)
+3. Установите связь методом [booking.v1.waitlist.externalData.set](./booking-v1-waitlist-externaldata-set.md) или [booking.waitlist.externaldata.set](./booking-waitlist-externaldata-set-rest-v3.md) v 3.0
+4. Проверьте связи методом [booking.v1.waitlist.externalData.list](./booking-v1-waitlist-externaldata-list.md) или [booking.waitlist.externaldata.list](./booking-waitlist-externaldata-list-rest-v3.md) v 3.0
 
 ## Связь с другими объектами
 
@@ -43,4 +43,21 @@
 || [booking.v1.waitlist.externalData.set](./booking-v1-waitlist-externaldata-set.md) | Устанавливает связи для записи в листе ожидания ||
 || [booking.v1.waitlist.externalData.list](./booking-v1-waitlist-externaldata-list.md) | Получает связи для записи в листе ожидания ||
 || [booking.v1.waitlist.externalData.unset](./booking-v1-waitlist-externaldata-unset.md) | Удаляет связи для записи в листе ожидания ||
+|#
+
+## Методы REST 3.0 {#rest-v3}
+
+> Scope: [`booking`](../../../scopes/permissions.md)
+>
+> Кто может выполнять методы: любой пользователь
+
+Методы вызываются по адресу с `/rest/api/`. Особенности вызова и формат ответа описаны в [обзоре REST 3.0](../../../rest-v3.md).
+
+#|
+|| **Метод** | **Описание** ||
+|| [booking.waitlist.externaldata.list](./booking-waitlist-externaldata-list-rest-v3.md) | Возвращает связанные объекты записи ||
+|| [booking.waitlist.externaldata.set](./booking-waitlist-externaldata-set-rest-v3.md) | Заменяет связанные объекты записи ||
+|| [booking.waitlist.externaldata.unset](./booking-waitlist-externaldata-unset-rest-v3.md) | Отвязывает все связанные объекты записи ||
+|| [booking.waitlist.externaldata.field.list](./booking-waitlist-externaldata-field-list-rest-v3.md) | Возвращает список полей связанного объекта записи в листе ожидания ||
+|| [booking.waitlist.externaldata.field.get](./booking-waitlist-externaldata-field-get-rest-v3.md) | Возвращает описание поля связанного объекта записи в листе ожидания по имени ||
 |#

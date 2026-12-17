@@ -11,22 +11,26 @@
 
 Ресурсы — это объекты, которые можно забронировать: помещения, техника или услуги. Методы раздела создают, изменяют, находят и удаляют ресурсы, а доступное время и типы настраиваются в дочерних подразделах.
 
+Ресурс — то, на что записывают клиента: специалист, кабинет, оборудование. У каждого ресурса есть тип, например «Специалист» или «Помещение». В ресурсе хранятся услуги, которые он оказывает, длительность записи, настройки уведомлений клиенту и создания сделок.
+
+Тип можно удалить, только когда у него нет ресурсов. Ресурс можно удалить, только когда на него нет будущих бронирований.
+
 {% note info "" %}
 
 Методы работают, только когда в настройках Битрикс24 включен инструмент «Бронирование». Иначе любой метод раздела вернет ошибку `Booking tool is disabled. Please contact your administrator.`
 
 {% endnote %}
 
-> Быстрый переход: [все методы и события](#all-methods)
+> Быстрый переход: [все методы и события](#all-methods), [методы REST 3.0](#rest-v3)
 >
 > Пользовательская документация: [Онлайн-запись: как создать новый ресурс](https://helpdesk.bitrix24.ru/open/23661822/)
 
 ## Как начать работу
 
-1. Создайте или получите тип ресурса методами [booking.v1.resourceType.*](./resource-type/index.md)
-2. Создайте ресурс методом [booking.v1.resource.add](./booking-v1-resource-add.md)
-3. Настройте доступное время методами [booking.v1.resource.slots.*](./slots/index.md)
-4. Передайте `id` ресурса в параметре `resourceIds` методов [booking.v1.booking.*](../booking/index.md), чтобы ресурс участвовал в бронировании
+1. Создайте или получите тип ресурса методами [booking.v1.resourceType.*](./resource-type/index.md) или [booking.resourcetype.*](./resource-type/index.md#rest-v3) v 3.0
+2. Создайте ресурс методом [booking.v1.resource.add](./booking-v1-resource-add.md) или [booking.resource.add](./booking-resource-add-rest-v3.md) v 3.0
+3. Настройте доступное время методами [booking.v1.resource.slots.*](./slots/index.md) или [booking.resource.slots.*](./slots/index.md#rest-v3) v 3.0
+4. Передайте `id` ресурса в параметре `resourceIds` методов [booking.v1.booking.*](../booking/index.md) или [booking.booking.*](../booking/index.md#rest-v3) v 3.0, чтобы ресурс участвовал в бронировании
 
 ## Связь ресурсов с другими объектами
 
@@ -96,4 +100,23 @@
 || [onBookingResourceTypeAdd](./resource-type/events/on-booking-resource-type-add.md) | При создании типа ресурса вручную или методом [booking.v1.resourceType.add](./resource-type/booking-v1-resourcetype-add.md) ||
 || [onBookingResourceTypeUpdate](./resource-type/events/on-booking-resource-type-update.md) | При обновлении типа ресурса вручную или методом [booking.v1.resourceType.update](./resource-type/booking-v1-resourcetype-update.md) ||
 || [onBookingResourceTypeDelete](./resource-type/events/on-booking-resource-type-delete.md) | При удалении типа ресурса методом [booking.v1.resourceType.delete](./resource-type/booking-v1-resourcetype-delete.md) ||
+|#
+
+## Методы REST 3.0 {#rest-v3}
+
+> Scope: [`booking`](../../scopes/permissions.md)
+>
+> Кто может выполнять методы: любой пользователь
+
+Методы вызываются по адресу с `/rest/api/`. Особенности вызова и формат ответа описаны в [обзоре REST 3.0](../../rest-v3.md).
+
+#|
+|| **Метод** | **Описание** ||
+|| [booking.resource.add](./booking-resource-add-rest-v3.md) | Создает ресурс ||
+|| [booking.resource.update](./booking-resource-update-rest-v3.md) | Изменяет ресурс ||
+|| [booking.resource.get](./booking-resource-get-rest-v3.md) | Возвращает ресурс по идентификатору ||
+|| [booking.resource.list](./booking-resource-list-rest-v3.md) | Возвращает список ресурсов с фильтром и поиском ||
+|| [booking.resource.delete](./booking-resource-delete-rest-v3.md) | Удаляет ресурс ||
+|| [booking.resource.field.list](./booking-resource-field-list-rest-v3.md) | Возвращает список полей ресурса ||
+|| [booking.resource.field.get](./booking-resource-field-get-rest-v3.md) | Возвращает описание поля ресурса по имени ||
 |#

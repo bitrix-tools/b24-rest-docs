@@ -284,11 +284,11 @@
 
 #|
 || **Метод** | **Описание** ||
-|| [im.v2.Sticker.upload](./stickers/im-v2-sticker-upload.md) | Загружает файл стикера и возвращает его токен ||
-|| [im.v2.Sticker.Pack.add](./stickers/im-v2-sticker-pack-add.md) | Создает пользовательский набор стикеров из загруженных файлов ||
-|| [im.v2.Sticker.add](./stickers/im-v2-sticker-add.md) | Добавляет стикеры в пользовательский набор ||
-|| [im.v2.Sticker.Pack.get](./stickers/im-v2-sticker-pack-get.md) | Возвращает набор стикеров со всеми стикерами ||
-|| [im.v2.Sticker.Pack.delete](./stickers/im-v2-sticker-pack-delete.md) | Удаляет пользовательский набор стикеров ||
+|| [im.v2.Sticker.upload](../chat-bots/chat-bots-v2/im.v2/stickers/sticker-upload.md) | Загружает файл стикера и возвращает его токен ||
+|| [im.v2.Sticker.Pack.add](../chat-bots/chat-bots-v2/im.v2/stickers/sticker-pack-add.md) | Создает пользовательский набор стикеров из загруженных файлов ||
+|| [im.v2.Sticker.add](../chat-bots/chat-bots-v2/im.v2/stickers/sticker-add.md) | Добавляет стикеры в пользовательский набор ||
+|| [im.v2.Sticker.Pack.get](../chat-bots/chat-bots-v2/im.v2/stickers/sticker-pack-get.md) | Возвращает набор стикеров со всеми стикерами ||
+|| [im.v2.Sticker.Pack.delete](../chat-bots/chat-bots-v2/im.v2/stickers/sticker-pack-delete.md) | Удаляет пользовательский набор стикеров ||
 |#
 
 ### Приложения для чата предыдущего поколения

@@ -17,15 +17,15 @@
 - настраивать шаблоны уведомлений для клиентов
 - фильтровать бронирования
 
-> Быстрый переход: [все методы и события](#all-methods)
+> Быстрый переход: [все методы и события](#all-methods), [методы REST 3.0](#rest-v3)
 >
 > Пользовательская документация: [Онлайн-запись: как создать новый ресурс](https://helpdesk.bitrix24.ru/open/23661822/)
 
 ## Как начать работу
 
-1. Создайте тип ресурса методом [booking.v1.resourceType.add](./booking-v1-resourcetype-add.md)
-2. Получите `id` типа методом [booking.v1.resourceType.list](./booking-v1-resourcetype-list.md)
-3. Передайте `id` типа в параметре `typeId` метода [booking.v1.resource.add](../booking-v1-resource-add.md)
+1. Создайте тип ресурса методом [booking.v1.resourceType.add](./booking-v1-resourcetype-add.md) или [booking.resourcetype.add](./booking-resourcetype-add-rest-v3.md) v 3.0
+2. Получите `id` типа методом [booking.v1.resourceType.list](./booking-v1-resourcetype-list.md) или [booking.resourcetype.list](./booking-resourcetype-list-rest-v3.md) v 3.0
+3. Передайте `id` типа в параметре `typeId` метода [booking.v1.resource.add](../booking-v1-resource-add.md) или [booking.resource.add](../booking-resource-add-rest-v3.md) v 3.0
 
 ## Связь типов ресурсов с другими объектами
 
@@ -84,4 +84,23 @@
 || [onBookingResourceTypeAdd](./events/on-booking-resource-type-add.md) | При создании типа ресурса вручную или методом [booking.v1.resourceType.add](./booking-v1-resourcetype-add.md) ||
 || [onBookingResourceTypeUpdate](./events/on-booking-resource-type-update.md) | При обновлении типа ресурса вручную или методом [booking.v1.resourceType.update](./booking-v1-resourcetype-update.md) ||
 || [onBookingResourceTypeDelete](./events/on-booking-resource-type-delete.md) | При удалении типа ресурса методом [booking.v1.resourceType.delete](./booking-v1-resourcetype-delete.md) ||
+|#
+
+## Методы REST 3.0 {#rest-v3}
+
+> Scope: [`booking`](../../../scopes/permissions.md)
+>
+> Кто может выполнять методы: любой пользователь
+
+Методы вызываются по адресу с `/rest/api/`. Особенности вызова и формат ответа описаны в [обзоре REST 3.0](../../../rest-v3.md).
+
+#|
+|| **Метод** | **Описание** ||
+|| [booking.resourcetype.add](./booking-resourcetype-add-rest-v3.md) | Создает тип ресурса ||
+|| [booking.resourcetype.update](./booking-resourcetype-update-rest-v3.md) | Изменяет тип ресурса ||
+|| [booking.resourcetype.get](./booking-resourcetype-get-rest-v3.md) | Возвращает тип ресурса по идентификатору ||
+|| [booking.resourcetype.list](./booking-resourcetype-list-rest-v3.md) | Возвращает список типов ресурсов ||
+|| [booking.resourcetype.delete](./booking-resourcetype-delete-rest-v3.md) | Удаляет тип ресурса ||
+|| [booking.resourcetype.field.list](./booking-resourcetype-field-list-rest-v3.md) | Возвращает список полей типа ресурса ||
+|| [booking.resourcetype.field.get](./booking-resourcetype-field-get-rest-v3.md) | Возвращает описание поля типа ресурса по имени ||
 |#

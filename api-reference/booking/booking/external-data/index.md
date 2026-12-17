@@ -11,14 +11,14 @@
 
 К бронированию можно привязать дополнительные объекты. Это помогает синхронизировать продажи и использовать автоматизацию, например роботов в сделке.
 
-> Быстрый переход: [все методы](#all-methods)
+> Быстрый переход: [все методы](#all-methods), [методы REST 3.0](#rest-v3)
 
 ## Как начать работу
 
-1. Получите `ID` брони методом [booking.v1.booking.add](../booking-v1-booking-add.md) или [booking.v1.booking.list](../booking-v1-booking-list.md)
+1. Получите `ID` брони методом [booking.v1.booking.add](../booking-v1-booking-add.md) или [booking.v1.booking.list](../booking-v1-booking-list.md), в REST 3.0 — [booking.booking.add](../booking-booking-add-rest-v3.md) v 3.0 или [booking.booking.list](../booking-booking-list-rest-v3.md) v 3.0
 2. Получите `ID` сделки методом [crm.deal.add](../../../crm/deals/crm-deal-add.md) или [crm.deal.list](../../../crm/deals/crm-deal-list.md)
-3. Установите связь методом [booking.v1.booking.externalData.set](./booking-v1-booking-externaldata-set.md). Передайте полный набор нужных связей: `ID` брони в `bookingId`, `ID` сделки в `value`, а также фиксированные значения `moduleId = crm` и `entityTypeId = DEAL`
-4. Проверьте связь методом [booking.v1.booking.externalData.list](./booking-v1-booking-externaldata-list.md)
+3. Установите связь методом [booking.v1.booking.externalData.set](./booking-v1-booking-externaldata-set.md) или [booking.booking.externaldata.set](./booking-booking-externaldata-set-rest-v3.md) v 3.0. Передайте полный набор нужных связей: `ID` брони в `bookingId`, `ID` сделки в `value`, а также фиксированные значения `moduleId = crm` и `entityTypeId = DEAL`. В REST 3.0 связи передают в параметре `externalData`
+4. Проверьте связь методом [booking.v1.booking.externalData.list](./booking-v1-booking-externaldata-list.md) или [booking.booking.externaldata.list](./booking-booking-externaldata-list-rest-v3.md) v 3.0
    
 ## Связь с другими объектами
 
@@ -43,4 +43,21 @@
 || [booking.v1.booking.externalData.list](./booking-v1-booking-externaldata-list.md) | Получает все связи бронирования ||
 || [booking.v1.booking.externalData.set](./booking-v1-booking-externaldata-set.md) | Заменяет набор связей бронирования ||
 || [booking.v1.booking.externalData.unset](./booking-v1-booking-externaldata-unset.md) | Удаляет все связи бронирования ||
+|#
+
+## Методы REST 3.0 {#rest-v3}
+
+> Scope: [`booking`](../../../scopes/permissions.md)
+>
+> Кто может выполнять методы: любой пользователь
+
+Методы вызываются по адресу с `/rest/api/`. Особенности вызова и формат ответа описаны в [обзоре REST 3.0](../../../rest-v3.md).
+
+#|
+|| **Метод** | **Описание** ||
+|| [booking.booking.externaldata.list](./booking-booking-externaldata-list-rest-v3.md) | Возвращает связанные объекты бронирования ||
+|| [booking.booking.externaldata.set](./booking-booking-externaldata-set-rest-v3.md) | Заменяет связанные объекты бронирования ||
+|| [booking.booking.externaldata.unset](./booking-booking-externaldata-unset-rest-v3.md) | Отвязывает все связанные объекты бронирования ||
+|| [booking.booking.externaldata.field.list](./booking-booking-externaldata-field-list-rest-v3.md) | Возвращает список полей связанного объекта бронирования ||
+|| [booking.booking.externaldata.field.get](./booking-booking-externaldata-field-get-rest-v3.md) | Возвращает описание поля связанного объекта бронирования по имени ||
 |#

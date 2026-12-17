@@ -3,13 +3,3 @@ href: index.md
 items:
   - name: Обзор методов
     href: index.md
-  - name: Загрузить файл стикера
-    href: im-v2-sticker-upload.md
-  - name: Создать набор стикеров
-    href: im-v2-sticker-pack-add.md
-  - name: Добавить стикеры в набор
-    href: im-v2-sticker-add.md
-  - name: Получить набор стикеров
-    href: im-v2-sticker-pack-get.md
-  - name: Удалить набор стикеров
-    href: im-v2-sticker-pack-delete.md

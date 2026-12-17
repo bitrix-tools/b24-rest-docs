@@ -5,9 +5,19 @@ items:
     href: index.md
   - name: Установить связи для брони
     href: booking-v1-booking-externaldata-set.md
+  - name: Установить связи для брони v 3.0
+    href: booking-booking-externaldata-set-rest-v3.md
   - name: Удалить связи для брони
-    href: booking-v1-booking-externaldata-unset.md      
+    href: booking-v1-booking-externaldata-unset.md
+  - name: Удалить связи для брони v 3.0
+    href: booking-booking-externaldata-unset-rest-v3.md
   - name: Получить связи записи для брони
     href: booking-v1-booking-externaldata-list.md
+  - name: Получить связи записи для брони v 3.0
+    href: booking-booking-externaldata-list-rest-v3.md
+  - name: Получить список полей связанного объекта бронирования v 3.0
+    href: booking-booking-externaldata-field-list-rest-v3.md
+  - name: Получить описание поля связанного объекта бронирования v 3.0
+    href: booking-booking-externaldata-field-get-rest-v3.md
                  
 

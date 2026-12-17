@@ -3,11 +3,21 @@ href: index.md
 items: 
   - name: Обзор методов
     href: index.md
-  - name: Установить связи для записи в лист ожидания 
+  - name: Установить связи для записи в лист ожидания
     href: booking-v1-waitlist-externaldata-set.md
+  - name: Установить связи для записи в лист ожидания v 3.0
+    href: booking-waitlist-externaldata-set-rest-v3.md
   - name: Удалить связи для записи в лист ожидания
-    href: booking-v1-waitlist-externaldata-unset.md      
+    href: booking-v1-waitlist-externaldata-unset.md
+  - name: Удалить связи для записи в лист ожидания v 3.0
+    href: booking-waitlist-externaldata-unset-rest-v3.md
   - name: Получить связи записи в лист ожидания
     href: booking-v1-waitlist-externaldata-list.md
+  - name: Получить связи записи в лист ожидания v 3.0
+    href: booking-waitlist-externaldata-list-rest-v3.md
+  - name: Получить список полей связанного объекта записи в листе ожидания v 3.0
+    href: booking-waitlist-externaldata-field-list-rest-v3.md
+  - name: Получить описание поля связанного объекта записи в листе ожидания v 3.0
+    href: booking-waitlist-externaldata-field-get-rest-v3.md
                  
 

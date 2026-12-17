@@ -5,9 +5,19 @@ items:
     href: index.md
   - name: Добавить контакт или компанию к записи
     href: booking-v1-waitlist-client-set.md
+  - name: Добавить контакт или компанию к записи v 3.0
+    href: booking-waitlist-client-set-rest-v3.md
   - name: Получить контакт и компанию из записи
     href: booking-v1-waitlist-client-list.md
+  - name: Получить контакт и компанию из записи v 3.0
+    href: booking-waitlist-client-list-rest-v3.md
   - name: Удалить контакт или компанию из записи
     href: booking-v1-waitlist-client-unset.md
+  - name: Удалить контакт или компанию из записи v 3.0
+    href: booking-waitlist-client-unset-rest-v3.md
+  - name: Получить список полей клиента записи в листе ожидания v 3.0
+    href: booking-waitlist-client-field-list-rest-v3.md
+  - name: Получить описание поля клиента записи в листе ожидания v 3.0
+    href: booking-waitlist-client-field-get-rest-v3.md
                  
 

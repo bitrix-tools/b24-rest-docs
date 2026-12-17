@@ -1,0 +1,15 @@
+title: Стикеры
+href: index.md
+items:
+  - name: Обзор методов
+    href: index.md
+  - name: Загрузить файл стикера
+    href: sticker-upload.md
+  - name: Создать набор стикеров
+    href: sticker-pack-add.md
+  - name: Добавить стикеры в набор
+    href: sticker-add.md
+  - name: Получить набор стикеров
+    href: sticker-pack-get.md
+  - name: Удалить набор стикеров
+    href: sticker-pack-delete.md
