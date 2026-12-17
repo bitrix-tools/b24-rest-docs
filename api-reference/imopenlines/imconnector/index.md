@@ -44,6 +44,26 @@
 5. Проверьте готовность канала методом [imconnector.status](./imconnector-status.md)
 6. Подпишитесь на [события коннектора](./events/index.md), чтобы получать сообщения открытой линии и передавать их во внешний канал
 
+## Владелец коннектора {#connector-owner}
+
+Коннектор принадлежит приложению, которое зарегистрировало его методом [imconnector.register](./imconnector-register.md). Только это приложение может включать коннектор на линиях, менять его настройки, получать статус и передавать сообщения.
+
+Методы [imconnector.activate](./imconnector-activate.md), [imconnector.status](./imconnector-status.md), [imconnector.connector.data.set](./imconnector-connector-data-set.md), [imconnector.send.messages](./imconnector-send-messages.md), [imconnector.update.messages](./imconnector-update-messages.md), [imconnector.delete.messages](./imconnector-delete-messages.md), [imconnector.send.status.delivery](./imconnector-send-status-delivery.md) и [imconnector.chat.name.set](./imconnector-chat-name-set.md) возвращают ошибку `WRONG_APP_ID` в трех случаях:
+
+- коннектор с кодом `CONNECTOR` зарегистрировало другое приложение
+- коннектор с таким кодом не зарегистрирован
+- в `CONNECTOR` передан код встроенного коннектора Битрикс24, например `telegrambot` или `livechat`
+
+Снять регистрацию коннектора другого приложения тоже нельзя: метод [imconnector.unregister](./imconnector-unregister.md) вернет ошибку `APPLICATION_UNREGISTRATION_ERROR`.
+
+Связь коннектора с приложением хранится по идентификатору приложения на портале. Когда приложение удаляют или отключают, Битрикс24 снимает регистрацию его коннекторов. После переустановки приложение получает новый идентификатор, поэтому коннектор нужно зарегистрировать заново и снова включить на линиях.
+
+Если методы возвращают `WRONG_APP_ID`:
+
+1. Проверьте, токеном какого приложения выполняется вызов. Ошибка часто возникает, когда на портале установлено несколько приложений с одним кодом коннектора, например тестовое и рабочее
+2. Вызовите [imconnector.register](./imconnector-register.md) с тем же `ID` от имени приложения, которое передает сообщения. Ошибка `CONNECTOR_ANOTHER_APPLICATION` означает, что код занят другим приложением
+3. Передавайте сообщения токеном приложения-владельца или перенесите коннектор: вызовите [imconnector.unregister](./imconnector-unregister.md) от имени владельца, затем от имени нужного приложения вызовите [imconnector.register](./imconnector-register.md) и [imconnector.activate](./imconnector-activate.md) для каждой линии. Метод `imconnector.unregister` отключает коннектор на всех линиях
+
 ## Идентификаторы и коды
 
 **Код коннектора.** Задается в параметре `ID` метода [imconnector.register](./imconnector-register.md) и хранится в нижнем регистре: `MyConnector` превращается в `myconnector`. Это же значение передают в параметре `CONNECTOR` остальных методов, получают в ключах ответа [imconnector.list](./imconnector-list.md) и в данных событий. Точка в коде коннектора запрещена.

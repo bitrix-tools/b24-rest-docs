@@ -21,7 +21,7 @@
 
 {% note info "" %}
 
-Метод работает только в контексте [приложения](../../../settings/app-installation/index.md).
+Метод работает только в контексте [приложения](../../../settings/app-installation/index.md), которое зарегистрировало коннектор. Подробнее — в разделе [Владелец коннектора](./index.md#connector-owner).
 
 {% endnote %}
 
@@ -334,6 +334,7 @@ HTTP-статус: **400**, **403**
 || `400` | `ERROR_ARGUMENT` | Argument 'CONNECTOR' is null or empty | Не передан `CONNECTOR` ||
 || `400` | `ERROR_ARGUMENT` | Argument 'LINE' is null or empty | Не передан `LINE` ||
 || `400` | `ERROR_ARGUMENT` | Argument 'DATA' is null or empty | Не передан ключ `DATA`. Пустой объект `DATA` ошибку не вызывает ||
+|| `400` | `WRONG_APP_ID` | Wrong app! | Коннектор `CONNECTOR` зарегистрировало другое приложение, коннектор с таким кодом не зарегистрирован или передан код встроенного коннектора. Подробнее — в разделе [Владелец коннектора](./index.md#connector-owner) ||
 |#
 
 В теле ошибки `ERROR_ARGUMENT` приходит дополнительное поле `argument` с именем параметра — разбирать текст сообщения не нужно.

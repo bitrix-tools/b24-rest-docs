@@ -21,7 +21,7 @@
 
 {% note info "" %}
 
-Метод работает только в контексте [приложения](../../../settings/app-installation/index.md).
+Метод работает только в контексте [приложения](../../../settings/app-installation/index.md), которое зарегистрировало коннектор. Подробнее — в разделе [Владелец коннектора](./index.md#connector-owner).
 
 {% endnote %} 
 
@@ -749,6 +749,7 @@ HTTP-статус: **400**, **403**
 || `403` | `WRONG_AUTH_TYPE` | Current authorization type is denied for this method Application context required | Метод вызван не в контексте приложения OAuth ||
 || `400` | `ERROR_ARGUMENT` | Argument 'CONNECTOR' is null or empty | Не передан `CONNECTOR` ||
 || `400` | `ERROR_ARGUMENT` | Argument 'LINE' is null or empty | Не передан `LINE` ||
+|| `400` | `WRONG_APP_ID` | Wrong app! | Коннектор `CONNECTOR` зарегистрировало другое приложение, коннектор с таким кодом не зарегистрирован или передан код встроенного коннектора. Подробнее — в разделе [Владелец коннектора](./index.md#connector-owner) ||
 || `400` | `ERROR_ARGUMENT` | Argument 'MESSAGES' is null or empty | Не передан `MESSAGES` ||
 || `400` | `ERROR_ARGUMENT` | The value of an argument 'MESSAGES' must be of type array | `MESSAGES` передан не как массив ||
 || `400` | `ERROR_ARGUMENT` | The MESSAGES parameter must be an array of messages (arrays) | Элементы `MESSAGES` переданы не как массивы ||
