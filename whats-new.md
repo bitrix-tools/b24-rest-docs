@@ -2,6 +2,11 @@
 
 ## 2026
 
+### 17 декабря, 2026
+
+- Добавили методы CRM в REST 3.0: [стоп-лист CRM](./api-reference/crm/rest-v3/blacklist/index.md) `crm.blacklist.*` — добавление телефона или адреса [crm.blacklist.add](./api-reference/crm/rest-v3/blacklist/crm-blacklist-add-rest-v3.md), список записей [crm.blacklist.list](./api-reference/crm/rest-v3/blacklist/crm-blacklist-list-rest-v3.md), удаление записи [crm.blacklist.delete](./api-reference/crm/rest-v3/blacklist/crm-blacklist-delete-rest-v3.md) и добавление в стоп-лист телефонов и адресов элемента CRM [crm.blacklist.excludeEntity](./api-reference/crm/rest-v3/blacklist/crm-blacklist-exclude-entity-rest-v3.md), включая методы получения схемы полей `field.list` и `field.get`
+- Добавили методы CRM в REST 3.0: объединение дубликатов лидов, сделок, контактов, компаний, предложений, счетов и смарт-процессов [crm.<тип>.duplicate.merge](./api-reference/crm/rest-v3/items/crm-entity-duplicate-merge-rest-v3.md)
+
 ### 15 декабря, 2026
 
 - Добавили раздел [Онлайн-запись в REST 3.0](./api-reference/booking/rest-v3/index.md) `booking.*`: бронирования и их клиенты, ресурсы и типы ресурсов, график работы и свободное время, лист ожидания

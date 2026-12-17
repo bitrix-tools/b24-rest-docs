@@ -49,6 +49,7 @@
 3. Получите элемент методом [crm.<тип>.get](./crm-entity-get-rest-v3.md) или список элементов методом [crm.<тип>.list](./crm-entity-list-rest-v3.md). Без параметра `select` методы возвращают только `id`: перечислите нужные поля в `select`
 4. Измените элемент методом [crm.<тип>.update](./crm-entity-update-rest-v3.md). Чтобы добавить или удалить одно значение множественного поля, например телефон или контакт, используйте [crm.<тип>.addfieldvalue](./crm-entity-add-field-value-rest-v3.md) и [crm.<тип>.deletefieldvalue](./crm-entity-delete-field-value-rest-v3.md). Проверить заранее, может ли пользователь изменить и удалить элемент и на какие стадии перевести, можно методом [crm.<тип>.permissions.get](./crm-entity-permissions-get-rest-v3.md)
 5. Удалите элемент методом [crm.<тип>.delete](./crm-entity-delete-rest-v3.md)
+6. Если в CRM несколько элементов об одном клиенте или одной сделке, объедините их методом [crm.<тип>.duplicate.merge](./crm-entity-duplicate-merge-rest-v3.md)
 
 ## Моя компания
 
@@ -123,6 +124,7 @@
 || [crm.<тип>.list](./crm-entity-list-rest-v3.md) | Возвращает список элементов с фильтром, сортировкой и постраничной навигацией ||
 || [crm.<тип>.copy](./crm-entity-copy-rest-v3.md) | Создает копию элемента, в `fields` можно переопределить значения полей ||
 || [crm.<тип>.delete](./crm-entity-delete-rest-v3.md) | Удаляет элемент ||
+|| [crm.<тип>.duplicate.merge](./crm-entity-duplicate-merge-rest-v3.md) | Объединяет дубликаты в основной элемент и удаляет их. Если значения полей расходятся, возвращает список расхождений ||
 || [crm.<тип>.aggregate](./crm-entity-aggregate-rest-v3.md) | Считает элементы по фильтру ||
 || [crm.<тип>.permissions.get](./crm-entity-permissions-get-rest-v3.md) | Возвращает права текущего пользователя на элемент: изменение, удаление и доступные стадии ||
 || [crm.<тип>.permissions.field.list](./crm-entity-permissions-field-list-rest-v3.md) | Возвращает список полей прав на элемент ||

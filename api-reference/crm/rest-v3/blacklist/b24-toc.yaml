@@ -1,0 +1,17 @@
+title: Стоп-лист CRM
+href: index.md
+items:
+  - name: Обзор методов
+    href: index.md
+  - name: Добавить телефон или адрес в стоп-лист
+    href: crm-blacklist-add-rest-v3.md
+  - name: Получить список записей стоп-листа
+    href: crm-blacklist-list-rest-v3.md
+  - name: Удалить запись из стоп-листа
+    href: crm-blacklist-delete-rest-v3.md
+  - name: Добавить в стоп-лист телефоны и адреса элемента CRM
+    href: crm-blacklist-exclude-entity-rest-v3.md
+  - name: Получить список полей записи стоп-листа
+    href: crm-blacklist-field-list-rest-v3.md
+  - name: Получить описание поля записи стоп-листа
+    href: crm-blacklist-field-get-rest-v3.md
