@@ -141,12 +141,12 @@ https://**put_your_bitrix24_address**/rest/api/**put_your_user_id_here**/**put_y
 || [humanresources.node.edit](./node/humanresources-node-edit.md) | Обновляет поля отдела или команды ||
 || [humanresources.node.get](./node/humanresources-node-get.md) | Возвращает отдел или команду по идентификатору ||
 || [humanresources.node.list](./node/humanresources-node-list.md) | Возвращает список отделов и команд ||
+|| [humanresources.node.delete](./node/humanresources-node-delete.md) | Удаляет отдел или команду ||
 || [humanresources.node.search](./node/humanresources-node-search.md) | Ищет отделы и команды по названию ||
 || [humanresources.node.children](./node/humanresources-node-children.md) | Возвращает дочерние отделы и команды ||
 || [humanresources.node.count](./node/humanresources-node-count.md) | Возвращает количество отделов и команд ||
 || [humanresources.node.move](./node/humanresources-node-move.md) | Перемещает отдел или команду к новому родителю ||
 || [humanresources.node.changeorder](./node/humanresources-node-changeorder.md) | Изменяет положение отдела или команды среди соседних ||
-|| [humanresources.node.delete](./node/humanresources-node-delete.md) | Удаляет отдел или команду ||
 || [humanresources.node.settings.get](./node/humanresources-node-settings-get.md) | Возвращает полномочия руководителей отдела или команды ||
 || [humanresources.node.settings.update](./node/humanresources-node-settings-update.md) | Изменяет полномочия руководителей отдела или команды ||
 || [humanresources.node.field.list](./node/humanresources-node-field-list.md) | Возвращает список полей отдела или команды ||
@@ -157,9 +157,9 @@ https://**put_your_bitrix24_address**/rest/api/**put_your_user_id_here**/**put_y
 
 #|
 || **Метод** | **Описание** ||
-|| [humanresources.node.member.list](./node-member/humanresources-node-member-list.md) | Возвращает участников отдела или команды ||
 || [humanresources.node.member.add](./node-member/humanresources-node-member-add.md) | Добавляет пользователей в отдел или команду ||
 || [humanresources.node.member.set](./node-member/humanresources-node-member-set.md) | Обновляет состав участников отдела или команды по ролям ||
+|| [humanresources.node.member.list](./node-member/humanresources-node-member-list.md) | Возвращает участников отдела или команды ||
 || [humanresources.node.member.move](./node-member/humanresources-node-member-move.md) | Переносит пользователей в другой отдел или команду ||
 || [humanresources.node.member.remove](./node-member/humanresources-node-member-remove.md) | Удаляет пользователей из отдела или команды ||
 || [humanresources.node.member.field.list](./node-member/humanresources-node-member-field-list.md) | Возвращает список полей участника отдела или команды ||

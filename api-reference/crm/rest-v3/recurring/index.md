@@ -59,6 +59,10 @@
 
 **Письма по счетам.** Шаблон счета может отправлять клиенту письмо с каждым новым счетом: настройку `onCreate.email` описывает метод [crm.<тип>.recurring.get](./crm-entity-recurring-get-rest-v3.md#email).
 
+## Методы предыдущей версии
+
+Регулярные сделки по адресу `/rest/` работают методами [crm.deal.recurring.*](../../deals/recurring-deals/index.md). Имена методов совпадают, различается адрес вызова: `/rest/` у предыдущей версии и `/rest/api/` у REST 3.0. В предыдущей версии поля пишутся в верхнем регистре, например `NEXT_EXECUTION` и `COUNTER_REPEAT`, а метод работает только со сделками. В REST 3.0 тип объекта входит в имя метода, поля пишутся в camelCase, например `nextExecutionDate` и `createdCount`, а расписание задается объектом `schedule`.
+
 ## Обзор методов {#all-methods}
 
 > Scope: [`crm`](../../../scopes/permissions.md)

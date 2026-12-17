@@ -11,6 +11,8 @@ items:
     href: humanresources-node-get.md
   - name: Получить список отделов
     href: humanresources-node-list.md
+  - name: Удалить отдел
+    href: humanresources-node-delete.md
   - name: Найти отделы
     href: humanresources-node-search.md
   - name: Получить дочерние отделы
@@ -21,8 +23,6 @@ items:
     href: humanresources-node-move.md
   - name: Изменить порядок отдела
     href: humanresources-node-changeorder.md
-  - name: Удалить отдел
-    href: humanresources-node-delete.md
   - name: Получить настройки отдела
     href: humanresources-node-settings-get.md
   - name: Изменить настройки отдела

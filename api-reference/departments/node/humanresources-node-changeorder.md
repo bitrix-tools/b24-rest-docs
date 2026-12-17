@@ -322,16 +322,16 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`object`](../../data-types.md) | Объект с результатом ||
-|| **result.result**
-[`boolean`](../../data-types.md) | `true`, если запрос выполнен, в том числе когда порядок не изменился ||
+[`boolean`](../../data-types.md) | Корневой элемент ответа.
+
+Содержит объект с ключом `result` и значением `true`, если запрос выполнен, в том числе когда порядок не изменился ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
 
-HTTP-статус: **400**, **403**
+HTTP-статус: **400**
 
 ```json
 {
@@ -348,7 +348,7 @@ HTTP-статус: **400**, **403**
 
 #### Ошибки валидации запроса
 
-Код ошибки: `BITRIX_REST_V3_EXCEPTION_VALIDATION_REQUESTVALIDATIONEXCEPTION`, HTTP-статус **400**
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_VALIDATION_REQUESTVALIDATIONEXCEPTION`
 
 В части ошибок в ключе `field` объекта `validation` приходит код причины, а не имя параметра.
 
@@ -365,29 +365,29 @@ HTTP-статус: **400**, **403**
 || `NODE_ORDER_FAILED` | Could not change the node order. | Порядок не изменен. Повторите запрос позже ||
 |#
 
-#### Отдел не найден
-
-Код ошибки: `BITRIX_REST_V3_EXCEPTION_ENTITYNOTFOUNDEXCEPTION`, HTTP-статус **400**
-
-#|
-|| **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `-` | Запись с ID = `#ID#` не найдена | Отдела или команды с таким `id` нет. Проверьте идентификатор методом [humanresources.node.list](./humanresources-node-list.md) ||
-|#
-
 #### Ошибки доступа
 
-Код ошибки: `BITRIX_REST_V3_EXCEPTION_ACCESSDENIEDEXCEPTION`, HTTP-статус **403**
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_ACCESSDENIEDEXCEPTION`, HTTP-статус: **403**
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
 || `-` | Доступ запрещен | У пользователя нет права редактировать отдел или команду ||
 |#
 
-Код ошибки: `BITRIX_REST_V3_EXCEPTION_INSUFFICIENTSCOPEEXCEPTION`, HTTP-статус **403**
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_INSUFFICIENTSCOPEEXCEPTION`, HTTP-статус: **403**
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
 || `-` | Недостаточно прав доступа: отсутствует необходимый scope | Проверьте scope `humanresources` ||
+|#
+
+#### Ошибки нахождения данных
+
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_ENTITYNOTFOUNDEXCEPTION`
+
+#|
+|| **Поле** | **Описание ошибки** | **Как исправить** ||
+|| `-` | Запись с ID = `#ID#` не найдена | Отдела или команды с таким `id` нет. Проверьте идентификатор методом [humanresources.node.list](./humanresources-node-list.md) ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

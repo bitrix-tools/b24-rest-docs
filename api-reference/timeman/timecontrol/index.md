@@ -9,14 +9,14 @@
 
 {% endnote %}
 
-Учет рабочего времени в Битрикс24 проверяет соответствие рабочего времени сотрудника установленному графику. В рабочем графике фиксируются:
+Контроль времени фиксирует, когда сотрудник в рабочее время был офлайн или в статусе «Отошел». Руководитель смотрит отчет об отсутствиях за месяц, а сотрудник может указать причину каждого отсутствия.
 
-- начало и завершение рабочего дня
-- количество рабочих часов в день
-- допустимое редактирование рабочего дня сотрудником
-- допустимая недоработка за отчетный период
+Методы раздела можно использовать, чтобы:
 
-Система записывает нарушения графика и руководитель может просматривать отчеты о нарушениях.
+- включить контроль времени и выбрать, какие статусы регистрировать
+- выбрать, у кого запрашивать причину отсутствия и кому открыть отчеты
+- получить отчет об отсутствиях сотрудника за месяц
+- отправить причину отсутствия
 
 > Быстрый переход: [все методы](#all-methods)
 >
@@ -26,50 +26,44 @@
 
 1. Проверьте текущие настройки контроля времени методом [timeman.timecontrol.settings.get](./timeman-timecontrol-settings-get.md)
 2. Если контроль времени выключен или настроен не под нужный сценарий, обновите настройки методом [timeman.timecontrol.settings.set](./timeman-timecontrol-settings-set.md)
-3. Получите настройки интерфейса отчетов методом [timeman.timecontrol.reports.settings.get](./timeman-timecontrol-reports-settings-get.md), чтобы понять права текущего пользователя и доступные подразделения
+3. Проверьте методом [timeman.timecontrol.reports.settings.get](./timeman-timecontrol-reports-settings-get.md), какие отчеты и по каким подразделениям доступны текущему пользователю
 4. Получите сотрудников подразделения методом [timeman.timecontrol.reports.users.get](./timeman-timecontrol-reports-users-get.md)
-5. Сформируйте отчет о выявленных отсутствиях методом [timeman.timecontrol.reports.get](./timeman-timecontrol-reports-get.md)
-6. Если сотрудник объясняет отсутствие, отправьте отчет методом [timeman.timecontrol.report.add](./timeman-timecontrol-report-add.md)
+5. Получите отчет об отсутствиях методом [timeman.timecontrol.reports.get](./timeman-timecontrol-reports-get.md). Метод принимает одного сотрудника, поэтому для отчета по подразделению вызовите его по каждому сотруднику
+6. Если сотрудник объясняет отсутствие, отправьте причину отсутствия методом [timeman.timecontrol.report.add](./timeman-timecontrol-report-add.md)
 
-## Связь контроля времени с другими объектами
+## Ограничения раздела
 
-**Пользователь.** Отчет о выявленном отсутствии имеет привязку к пользователю по идентификатору `USER_ID`. В настройках инструмента контроля времени задаются списки пользователей:
+- Битрикс24 регистрирует отсутствия, только если контроль времени включен, и только по статусам, выбранным в настройках: уход офлайн, «Отошел», отключение десктоп-приложения. За время до включения отсутствий в отчете не будет
+- В массив `days` метода [timeman.timecontrol.reports.get](./timeman-timecontrol-reports-get.md) попадают дни с отсутствиями и событиями рабочего дня, например с началом или завершением дня. Если `days` пустой, за месяц таких дней не было. Включен ли контроль времени, любой пользователь проверит по полю `active` метода [timeman.timecontrol.reports.settings.get](./timeman-timecontrol-reports-settings-get.md). Администратору доступен и метод [timeman.timecontrol.settings.get](./timeman-timecontrol-settings-get.md)
+- Списки `REPORT_REQUEST_USERS`, `REPORT_SIMPLE_USERS` и `REPORT_FULL_USERS` метода [timeman.timecontrol.settings.set](./timeman-timecontrol-settings-set.md) действуют, только если у парного параметра `REPORT_*_TYPE` значение `user`. При значении `all` настройка действует для всех сотрудников
 
-- у кого запрашивать отчет
-- кто имеет доступ к упрощенному или расширенному отчету
+## Связь с другими объектами
 
-Получить идентификатор пользователя можно с помощью метода [user.get](../../user/user-get.md).
+Контроль времени связан с сотрудниками, подразделениями и офисной сетью.
 
-## Настройки инструмента контроля времени
+**Пользователь.** Чтобы получить отчет сотрудника, передайте его идентификатор в параметре `USER_ID` метода [timeman.timecontrol.reports.get](./timeman-timecontrol-reports-get.md). Идентификатор вернет метод [user.get](../../user/user-get.md). У кого запрашивать причину отсутствия и кому открыть отчеты, задает метод [timeman.timecontrol.settings.set](./timeman-timecontrol-settings-set.md).
 
-Включить и настроить инструмент контроля времени можно методом [timeman.timecontrol.settings.set](./timeman-timecontrol-settings-set.md). Настройки задают:
+**Подразделение.** Подразделения, доступные текущему пользователю, возвращает метод [timeman.timecontrol.reports.settings.get](./timeman-timecontrol-reports-settings-get.md) в поле `departments`. Сотрудников подразделения возвращает метод [timeman.timecontrol.reports.users.get](./timeman-timecontrol-reports-users-get.md) по параметру `DEPARTMENT_ID`. Если `departments` пустой, идентификаторы сотрудников вернет метод [user.get](../../user/user-get.md).
 
-- какие активности пользователя фиксировать
-- пользователей, у которых нужно запрашивать отчет
-- пользователей, которым доступен упрощенный и расширенный отчеты
-
-Настройки обычно одинаковы для сотрудников одного подразделения. Чтобы получить идентификаторы пользователей подразделения, используйте метод [timeman.timecontrol.reports.users.get](./timeman-timecontrol-reports-users-get.md).
-
-Получить текущие настройки инструмента можно методом [timeman.timecontrol.settings.get](./timeman-timecontrol-settings-get.md).
-
-## Отчеты о выявленных отсутствиях
-
-Чтобы получить отчет об отсутствиях сотрудника за календарный месяц, используйте метод [timeman.timecontrol.reports.get](./timeman-timecontrol-reports-get.md). Если метод возвращает пустой массив `days`, настройте инструмент контроля времени методом [timeman.timecontrol.settings.set](./timeman-timecontrol-settings-set.md).
-
-Метод [timeman.timecontrol.report.add](./timeman-timecontrol-report-add.md) отправляет отчет об отсутствии и добавляет его в календарь.
+**Офисная сеть.** В отчете руководитель видит по IP-адресам, был ли сотрудник в офисной сети в начале и в конце каждой записи отчета — отсутствия или события рабочего дня. Диапазоны офисной сети задают методы раздела [Офисные сети](../networkrange/index.md).
 
 ## Обзор методов {#all-methods}
 
 > Scope: [`timeman`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: в зависимости от метода
+> Кто может выполнять методы: зависит от метода, подробнее — в разделе [Права доступа](../index.md#access)
 
 #|
 || **Метод** | **Описание** ||
-|| [timeman.timecontrol.report.add](./timeman-timecontrol-report-add.md) | Отправляет отчет о выявленном отсутствии ||
+|| [timeman.timecontrol.report.add](./timeman-timecontrol-report-add.md) | Отправляет причину выявленного отсутствия ||
 || [timeman.timecontrol.reports.get](./timeman-timecontrol-reports-get.md) | Получает отчет о выявленных отсутствиях ||
 || [timeman.timecontrol.settings.get](./timeman-timecontrol-settings-get.md) | Получает настройки инструмента контроля времени ||
 || [timeman.timecontrol.settings.set](./timeman-timecontrol-settings-set.md) | Устанавливает настройки инструмента контроля времени ||
-|| [timeman.timecontrol.reports.settings.get](./timeman-timecontrol-reports-settings-get.md) | Получает настройки отчетов для построения интерфейса отчетов инструмента контроля времени ||
+|| [timeman.timecontrol.reports.settings.get](./timeman-timecontrol-reports-settings-get.md) | Получает настройки отчетов контроля времени для текущего пользователя ||
 || [timeman.timecontrol.reports.users.get](./timeman-timecontrol-reports-users-get.md) | Получает список пользователей указанного подразделения ||
 |#
+
+## Продолжите изучение
+
+- [{#T}](../networkrange/index.md)
+- [{#T}](../index.md)

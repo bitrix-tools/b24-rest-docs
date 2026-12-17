@@ -387,22 +387,31 @@ HTTP-статус: **200**
 }
 ```
 
-### Возвращаемые данные {#items}
+### Возвращаемые данные
 
 #|
 || **Название**
 `тип` | **Описание** ||
 || **result**
 [`object`](../../data-types.md) | Объект с данными ответа ||
-|| **result.items**
-[`array`](../../data-types.md) | Участники отдела или команды. Если участников нет или страница пустая — `[]`. Общего количества участников ответ не содержит ||
-|| **result.items[].userId**
+|| **items**
+[`array`](../../data-types.md) | Участники отдела или команды [(подробное описание)](#items). Если участников нет или страница пустая — `[]`. Общего количества участников ответ не содержит ||
+|| **time**
+[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
+|#
+
+#### Элемент массива items {#items}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **userId**
 [`integer`](../../data-types.md) | Идентификатор пользователя ||
-|| **result.items[].name**
+|| **name**
 [`string`](../../data-types.md) | Имя и фамилия пользователя ||
-|| **result.items[].workPosition**
+|| **workPosition**
 [`string`](../../data-types.md) | Должность. Если не заполнена — `null` ||
-|| **result.items[].role**
+|| **role**
 [`string`](../../data-types.md) | Роль участника. У участника с несколькими ролями возвращается старшая: руководитель, затем заместитель, затем сотрудник.
 
 Роли в отделе:
@@ -416,17 +425,15 @@ HTTP-статус: **200**
 - `MEMBER_TEAM_HEAD` — руководитель команды
 - `MEMBER_TEAM_DEPUTY_HEAD` — заместитель руководителя команды
 - `MEMBER_TEAM_EMPLOYEE` — участник команды ||
-|| **result.items[].avatar**
+|| **avatar**
 [`string`](../../data-types.md) | Ссылка на фотографию пользователя или на аватар по умолчанию ||
-|| **result.items[].url**
+|| **url**
 [`string`](../../data-types.md) | Относительная ссылка на профиль пользователя, например `/company/personal/user/7/` ||
-|| **time**
-[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
 
-HTTP-статус: **400**, **403**
+HTTP-статус: **400**
 
 ```json
 {
@@ -443,7 +450,7 @@ HTTP-статус: **400**, **403**
 
 #### Ошибки валидации запроса
 
-Код ошибки: `BITRIX_REST_V3_EXCEPTION_VALIDATION_REQUESTVALIDATIONEXCEPTION`, HTTP-статус **400**
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_VALIDATION_REQUESTVALIDATIONEXCEPTION`
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
@@ -452,38 +459,38 @@ HTTP-статус: **400**, **403**
 || `-` | Only nodeId, pagination and select are allowed. | Уберите из запроса другие параметры, например `filter` или `order` ||
 |#
 
-#### Отдел не найден
-
-Код ошибки: `BITRIX_REST_V3_EXCEPTION_ENTITYNOTFOUNDEXCEPTION`, HTTP-статус **400**
-
-#|
-|| **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `-` | Запись с ID = `#ID#` не найдена | Отдела или команды с таким `nodeId` нет. Проверьте идентификатор методом [humanresources.node.list](../node/humanresources-node-list.md) ||
-|#
-
-#### Ошибка неизвестного поля
-
-Код ошибки: `BITRIX_REST_V3_EXCEPTION_UNKNOWNDTOPROPERTYEXCEPTION`, HTTP-статус **400**
-
-#|
-|| **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `-` | Неизвестное поле `#FIELD#` для сущности `NodeMemberDto` | Передайте в `select` только поля `userId`, `name`, `workPosition`, `role`, `avatar`, `url` ||
-|#
-
 #### Ошибки доступа
 
-Код ошибки: `BITRIX_REST_V3_EXCEPTION_ACCESSDENIEDEXCEPTION`, HTTP-статус **403**
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_ACCESSDENIEDEXCEPTION`, HTTP-статус: **403**
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
 || `-` | Доступ запрещен | У пользователя нет права просматривать отдел или команду ||
 |#
 
-Код ошибки: `BITRIX_REST_V3_EXCEPTION_INSUFFICIENTSCOPEEXCEPTION`, HTTP-статус **403**
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_INSUFFICIENTSCOPEEXCEPTION`, HTTP-статус: **403**
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
 || `-` | Недостаточно прав доступа: отсутствует необходимый scope | Проверьте scope `humanresources` ||
+|#
+
+#### Ошибки нахождения данных
+
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_ENTITYNOTFOUNDEXCEPTION`
+
+#|
+|| **Поле** | **Описание ошибки** | **Как исправить** ||
+|| `-` | Запись с ID = `#ID#` не найдена | Отдела или команды с таким `nodeId` нет. Проверьте идентификатор методом [humanresources.node.list](../node/humanresources-node-list.md) ||
+|#
+
+#### Ошибки в параметре `select`
+
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_UNKNOWNDTOPROPERTYEXCEPTION`
+
+#|
+|| **Поле** | **Описание ошибки** | **Как исправить** ||
+|| `select` | Неизвестное поле `#FIELD#` для сущности `NodeMemberDto` | Передайте в `select` только поля `userId`, `name`, `workPosition`, `role`, `avatar`, `url` ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

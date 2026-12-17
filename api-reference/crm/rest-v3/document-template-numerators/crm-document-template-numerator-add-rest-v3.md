@@ -412,6 +412,17 @@ HTTP-статус: **400**
 
 ### Возможные коды ошибок
 
+#### Ошибки валидации запроса
+
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_VALIDATION_REQUESTVALIDATIONEXCEPTION`, HTTP-статус **400**
+
+#|
+|| **Поле** | **Описание ошибки** | **Как исправить** ||
+|| `fields` | Обязательное поле `fields` не указано | Передайте поля нумератора в `fields` ||
+|| `settings.sequence.periodicBy` | В поле `settings.sequence.periodicBy` требуется тип данных `NumeratorPeriod` для такого запроса | Передайте `none`, `day`, `month` или `year` ||
+|| `fields` | Ошибка при валидации объекта запроса | Проверьте секции `settings`: каждая нужна метке из `template`. Проверьте значения: шаг `step` не `0`, при длине `length` больше `0` нужен заполнитель `padString` ||
+|#
+
 #### Ошибки валидации объекта
 
 Код ошибки: `BITRIX_REST_V3_EXCEPTION_VALIDATION_DTOVALIDATIONEXCEPTION`, HTTP-статус **400**
@@ -424,17 +435,6 @@ HTTP-статус: **400**
 || `settings.sequence.length` | Значение поля должно быть не больше, чем 255 | Передайте длину номера от `0` до `255` ||
 || `settings.random.length` | Значение поля должно быть не меньше, чем 1 | Передайте длину случайной части от `1` до `255` ||
 || `settings.sequence.timezone` | Значение поля не содержится в списке допустимых значений | Передайте часовой пояс в формате `Europe/Moscow` ||
-|#
-
-#### Ошибки валидации запроса
-
-Код ошибки: `BITRIX_REST_V3_EXCEPTION_VALIDATION_REQUESTVALIDATIONEXCEPTION`, HTTP-статус **400**
-
-#|
-|| **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `fields` | Обязательное поле `fields` не указано | Передайте поля нумератора в `fields` ||
-|| `settings.sequence.periodicBy` | В поле `settings.sequence.periodicBy` требуется тип данных `NumeratorPeriod` для такого запроса | Передайте `none`, `day`, `month` или `year` ||
-|| `fields` | Ошибка при валидации объекта запроса | Проверьте секции `settings`: каждая нужна метке из `template`. Проверьте значения: шаг `step` не `0`, при длине `length` больше `0` нужен заполнитель `padString` ||
 |#
 
 #### Ошибка неизвестного поля

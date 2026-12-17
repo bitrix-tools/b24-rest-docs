@@ -15,8 +15,6 @@
 
 Метод `booking.v1.resource.dateslots.unset` удаляет расписание ресурса на отдельные даты. Например, если праздничный выходной отменили, приложение может вернуть дате обычные часы работы. В эти даты снова действует недельный шаблон, который задает метод [booking.v1.resource.slots.set](./booking-v1-resource-slots-set.md).
 
-Если у даты нет своего расписания, метод ее пропускает без ошибки.
-
 ## Параметры метода
 
 {% include [Сноска об обязательных параметрах](../../../../_includes/required.md) %}
@@ -29,7 +27,7 @@
 
 Можно получить методами [booking.v1.resource.add](../booking-v1-resource-add.md) и [booking.v1.resource.list](../booking-v1-resource-list.md) ||
 || **dates***
-[`array`](../../../data-types.md) | Массив дат в формате `YYYY-MM-DD`, от 1 до 62 элементов. Каждая дата — один раз.
+[`array`](../../../data-types.md) | Массив дат в формате `YYYY-MM-DD`, от 1 до 62 элементов. Каждая дата — один раз. Если у даты нет своего расписания, метод ее пропускает без ошибки.
 
 Даты с расписанием возвращает метод [booking.v1.resource.dateslots.list](./booking-v1-resource-dateslots-list.md) ||
 |#

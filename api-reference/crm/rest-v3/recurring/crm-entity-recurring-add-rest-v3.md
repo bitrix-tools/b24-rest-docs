@@ -501,15 +501,6 @@ HTTP-статус: **400**
 
 ### Возможные коды ошибок
 
-#### Ошибки валидации объекта
-
-Код ошибки: `BITRIX_REST_V3_EXCEPTION_VALIDATION_DTOVALIDATIONEXCEPTION`, HTTP-статус **400**
-
-#|
-|| **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `schedule` | Не заполнено обязательное поле "schedule" | Передайте расписание в `fields.schedule` ||
-|#
-
 #### Ошибки валидации запроса {#validation}
 
 Код ошибки: `BITRIX_REST_V3_EXCEPTION_VALIDATION_REQUESTVALIDATIONEXCEPTION`, HTTP-статус **400**
@@ -528,6 +519,15 @@ HTTP-статус: **400**
 |#
 
 Если нарушений несколько, метод возвращает их все в массиве `validation`.
+
+#### Ошибки валидации объекта
+
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_VALIDATION_DTOVALIDATIONEXCEPTION`, HTTP-статус **400**
+
+#|
+|| **Поле** | **Описание ошибки** | **Как исправить** ||
+|| `schedule` | Не заполнено обязательное поле "schedule" | Передайте расписание в `fields.schedule` ||
+|#
 
 #### Ошибка неизвестного поля
 

@@ -320,25 +320,32 @@ HTTP-статус: **200**
 `тип` | **Описание** ||
 || **result**
 [`object`](../../data-types.md) | Объект с данными ответа ||
-|| **result.item**
-[`object`](../../data-types.md) | Настройки отдела или команды ||
-|| **result.item.id**
-[`integer`](../../data-types.md) | Идентификатор отдела или команды ||
-|| **result.item.businessProcAuthority**
-[`array`](../../data-types.md) | Роли, которые согласуют бизнес-процессы отдела или команды. Значения — в разделе [Роли в настройках](./humanresources-node-settings-update.md#roles) ||
-|| **result.item.reportsAuthority**
-[`array`](../../data-types.md) | Роли, которые получают отчеты сотрудников отдела или команды. Значения — в разделе [Роли в настройках](./humanresources-node-settings-update.md#roles) ||
-|| **result.item.teamReportExceptions**
-[`array`](../../data-types.md) | Идентификаторы участников команды, которые не сдают отчеты. Поле есть только у команды ||
+|| **item**
+[`object`](../../data-types.md) | Настройки отдела или команды [(подробное описание)](#item) ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
+|#
+
+#### Объект item {#item}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **id**
+[`integer`](../../data-types.md) | Идентификатор отдела или команды ||
+|| **businessProcAuthority**
+[`array`](../../data-types.md) | Роли, которые согласуют бизнес-процессы отдела или команды. Значения — в разделе [Роли в настройках](./humanresources-node-settings-update.md#roles) ||
+|| **reportsAuthority**
+[`array`](../../data-types.md) | Роли, которые получают отчеты сотрудников отдела или команды. Значения — в разделе [Роли в настройках](./humanresources-node-settings-update.md#roles) ||
+|| **teamReportExceptions**
+[`array`](../../data-types.md) | Идентификаторы участников команды, которые не сдают отчеты. Поле есть только у команды ||
 |#
 
 Пустой массив означает, что настройка у этого отдела или команды не сохранена. Какие полномочия действуют по умолчанию, метод не возвращает.
 
 ## Обработка ошибок
 
-HTTP-статус: **400**, **403**
+HTTP-статус: **400**
 
 ```json
 {
@@ -355,7 +362,7 @@ HTTP-статус: **400**, **403**
 
 #### Ошибки валидации запроса
 
-Код ошибки: `BITRIX_REST_V3_EXCEPTION_VALIDATION_REQUESTVALIDATIONEXCEPTION`, HTTP-статус **400**
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_VALIDATION_REQUESTVALIDATIONEXCEPTION`
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
@@ -364,38 +371,38 @@ HTTP-статус: **400**, **403**
 || `-` | Only id and select are allowed. | Уберите из запроса другие параметры ||
 |#
 
-#### Ошибка неизвестного поля
-
-Код ошибки: `BITRIX_REST_V3_EXCEPTION_UNKNOWNDTOPROPERTYEXCEPTION`, HTTP-статус **400**
-
-#|
-|| **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `-` | Неизвестное поле `#FIELD#` для сущности `NodeSettingsDto` | Передайте в `select` только `businessProcAuthority`, `reportsAuthority` или `teamReportExceptions` ||
-|#
-
-#### Отдел не найден
-
-Код ошибки: `BITRIX_REST_V3_EXCEPTION_ENTITYNOTFOUNDEXCEPTION`, HTTP-статус **400**
-
-#|
-|| **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `-` | Запись с ID = `#ID#` не найдена | Отдела или команды с таким `id` нет. Проверьте идентификатор методом [humanresources.node.list](./humanresources-node-list.md) ||
-|#
-
 #### Ошибки доступа
 
-Код ошибки: `BITRIX_REST_V3_EXCEPTION_ACCESSDENIEDEXCEPTION`, HTTP-статус **403**
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_ACCESSDENIEDEXCEPTION`, HTTP-статус: **403**
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
 || `-` | Доступ запрещен | У пользователя нет права просматривать отдел или команду ||
 |#
 
-Код ошибки: `BITRIX_REST_V3_EXCEPTION_INSUFFICIENTSCOPEEXCEPTION`, HTTP-статус **403**
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_INSUFFICIENTSCOPEEXCEPTION`, HTTP-статус: **403**
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
 || `-` | Недостаточно прав доступа: отсутствует необходимый scope | Проверьте scope `humanresources` ||
+|#
+
+#### Ошибки нахождения данных
+
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_ENTITYNOTFOUNDEXCEPTION`
+
+#|
+|| **Поле** | **Описание ошибки** | **Как исправить** ||
+|| `-` | Запись с ID = `#ID#` не найдена | Отдела или команды с таким `id` нет. Проверьте идентификатор методом [humanresources.node.list](./humanresources-node-list.md) ||
+|#
+
+#### Ошибки в параметре `select`
+
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_UNKNOWNDTOPROPERTYEXCEPTION`
+
+#|
+|| **Поле** | **Описание ошибки** | **Как исправить** ||
+|| `select` | Неизвестное поле `#FIELD#` для сущности `NodeSettingsDto` | Передайте в `select` только `businessProcAuthority`, `reportsAuthority` или `teamReportExceptions` ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

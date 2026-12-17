@@ -13,11 +13,7 @@
 >
 > Кто может выполнять метод: любой пользователь
 
-Метод `booking.v1.booking.createDeal` создает сделку CRM и привязывает ее к бронированию. Например, после записи клиента на консультацию приложение может создать сделку, чтобы менеджер вел продажу в CRM.
-
-Ресурс может создавать сделки автоматически — за это отвечает поле `isDealCreationEnabled` метода [booking.v1.resource.update](../resource/booking-v1-resource-update.md). Тогда сделка уже привязана к бронированию, и метод вернет ошибку `1062`. Проверить привязку можно методом [booking.v1.booking.externalData.list](./external-data/booking-v1-booking-externaldata-list.md).
-
-Чтобы привязать к бронированию существующую сделку, используйте метод [booking.v1.booking.externalData.set](./external-data/booking-v1-booking-externaldata-set.md).
+Метод `booking.v1.booking.createDeal` создает сделку CRM и привязывает ее к бронированию. Например, после записи клиента на консультацию приложение может создать сделку, чтобы менеджер вел продажу в CRM. Чтобы привязать к бронированию существующую сделку, используйте метод [booking.v1.booking.externalData.set](./external-data/booking-v1-booking-externaldata-set.md).
 
 ## Параметры метода
 
@@ -299,7 +295,7 @@ HTTP-статус: **400**
 || `422` | `Invalid value of the categoryId field` | В `categoryId` передано не целое число ||
 || `1021` | `Booking not found` | Бронирование с указанным `bookingId` не найдено ||
 || `1061` | `Deal category not found` | Воронка с указанным `categoryId` не найдена. Метод не создает сделку ||
-|| `1062` | `Deal is already linked to the booking` | К бронированию уже привязана сделка. Метод не создает вторую сделку ||
+|| `1062` | `Deal is already linked to the booking` | К бронированию уже привязана сделка. Метод не создает вторую сделку. Сделка привязана автоматически, если ресурс создает сделки сам — за это отвечает поле `isDealCreationEnabled` метода [booking.v1.resource.update](../resource/booking-v1-resource-update.md). Проверить привязку можно методом [booking.v1.booking.externalData.list](./external-data/booking-v1-booking-externaldata-list.md) ||
 || `403` | `can not create deal` | У пользователя нет права создавать сделки или права на выбранную воронку ||
 |#
 

@@ -11,14 +11,12 @@
 
 > Scope: [`timeman`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: любой пользователь
+> Кто может выполнять метод: любой пользователь. Что вернет метод, зависит от роли:
+> - администратор — сотрудников любого подразделения
+> - руководитель — сотрудников любого своего подразделения или вложенного в него
+> - сотрудник без подчиненных — только себя, [подробнее о доступе](../index.md#access)
 
-Метод `timeman.timecontrol.reports.users.get` получает список пользователей подразделения.
-
-Данные в ответе метода зависят от роли:
-- сотрудник получит только свои данные,
-- руководитель — данные своего департамента,
-- администратор — любого департамента.
+Метод `timeman.timecontrol.reports.users.get` возвращает сотрудников подразделения для отчетов контроля времени. Отчет сотрудника из списка может быть недоступен: права на отчет проверяет метод [timeman.timecontrol.reports.get](./timeman-timecontrol-reports-get.md).
 
 ## Параметры метода
 
@@ -26,10 +24,18 @@
 || **Название**
 `тип` | **Описание** ||
 || **DEPARTMENT_ID**
-[`integer`](../../data-types.md) | Идентификатор подразделения. Параметр нужно указывать только руководителю или администратору.
+[`integer`](../../data-types.md) | Идентификатор подразделения. Метод вернет только активных сотрудников этого подразделения, без вложенных.
 
-Получить идентификатор департамента можно методом [получения списка подразделений](../../departments/department-get.md) ||
+Подразделения, доступные текущему пользователю, возвращает метод [timeman.timecontrol.reports.settings.get](./timeman-timecontrol-reports-settings-get.md) в поле `departments`. Идентификаторы всех подразделений возвращает метод [department.get](../../departments/department-get.md).
+
+Если параметр не передать, администратор получит только себя ||
 |#
+
+{% note info "" %}
+
+Метод не возвращает ошибку доступа. Если руководитель не передаст `DEPARTMENT_ID` или передаст не свое и не вложенное в свое подразделение, метод вернет пустой массив `[]`.
+
+{% endnote %}
 
 ## Примеры кода
 
@@ -70,11 +76,12 @@
     // Shape of each UserItem returned in result[]
     type UserItem = {
       id: number
+      active?: boolean
       name: string
       first_name: string
       last_name: string
-      work_position: string
-      avatar: string
+      work_position: string | null
+      avatar: string | null
       personal_gender: string
       last_activity_date: ISODate | null
     }
@@ -175,15 +182,15 @@
                     'DEPARTMENT_ID' => 15
                 ]
             );
-    
+
         $result = $response
             ->getResponseData()
             ->getResult();
-    
+
         echo 'Success: ' . print_r($result, true);
         // Нужная вам логика обработки данных
         processData($result);
-    
+
     } catch (Throwable $e) {
         error_log($e->getMessage());
         echo 'Error getting time control reports: ' . $e->getMessage();
@@ -267,9 +274,19 @@ HTTP-статус: **200**
             "first_name": "Мария",
             "last_name": "Ившина",
             "work_position": "IT-специалист",
-            "avatar": "http://test.bitrix24.com/upload/resize_cache/45749/7acf4ca766af5d8/main/c89/c89c6b73470635c/4R5A1256.png",
+            "avatar": "https://example.bitrix24.ru/upload/resize_cache/45749/7acf4ca766af5d8/main/c89/c89c6b73470635c/photo.png",
             "personal_gender": "F",
             "last_activity_date": "2025-05-29T16:41:00+03:00"
+        },
+        {
+            "id": 17,
+            "name": "Олег Петров",
+            "first_name": "Олег",
+            "last_name": "Петров",
+            "work_position": null,
+            "avatar": null,
+            "personal_gender": "M",
+            "last_activity_date": null
         }
     ],
     "time": {
@@ -291,27 +308,39 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`array`](../../data-types.md) | Массив пользователей ||
-|| **id**
-[`integer`](../../data-types.md) | Идентификатор пользователя ||
-|| **name**
-[`string`](../../data-types.md) | Полное имя пользователя ||
-|| **first_name**
-[`string`](../../data-types.md) | Имя ||
-|| **last_name**
-[`string`](../../data-types.md) | Фамилия ||
-|| **work_position**
-[`string`](../../data-types.md) | Должность ||
-|| **avatar**
-[`string`](../../data-types.md) | URL аватара пользователя.
-
-Если значение пустое, у пользователя нет аватара ||
-|| **personal_gender**
-[`string`](../../data-types.md) | Пол ||
-|| **last_activity_date**
-[`string`](../../data-types.md) | Дата последнего действия пользователя в формате [ATOM](https://www.php.net/manual/ru/class.datetimeinterface.php#datetimeinterface.constants.atom) ||
+[`array`](../../data-types.md) | Список сотрудников [(подробное описание)](#result). Если активных сотрудников нет, придет пустой массив `[]` ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
+|#
+
+#### Элемент массива result {#result}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **id**
+[`integer`](../../data-types.md) | Идентификатор пользователя ||
+|| **active**
+[`boolean`](../../data-types.md) | Активен ли пользователь.
+
+Поле приходит, только когда метод возвращает одного текущего пользователя, например администратору без `DEPARTMENT_ID`. В списке сотрудников подразделения поля нет, даже если текущий пользователь в него входит ||
+|| **name**
+[`string`](../../data-types.md) | Полное имя в формате из настроек Битрикс24, например `Мария Ившина` ||
+|| **first_name**
+[`string`](../../data-types.md) | Имя пользователя ||
+|| **last_name**
+[`string`](../../data-types.md) | Фамилия пользователя ||
+|| **work_position**
+[`string`](../../data-types.md) | Должность. Если должность не указана, придет `null` или пустая строка ||
+|| **avatar**
+[`string`](../../data-types.md) | URL аватара пользователя. Если аватара нет, придет `null` ||
+|| **personal_gender**
+[`string`](../../data-types.md) | Пол пользователя. Возможные значения:
+
+- `M` — мужской
+- `F` — женский или не указан ||
+|| **last_activity_date**
+[`datetime`](../../data-types.md) | Дата и время последнего действия пользователя в Битрикс24. Если данных об активности нет, придет `null` ||
 |#
 
 ## Обработка ошибок
@@ -330,15 +359,15 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `TIMEMAN_TOOL_DISABLED` | Учет рабочего времени отключен. | Инструмент Учет рабочего времени отключен ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `TIMEMAN_TOOL_DISABLED` | Учет рабочего времени отключен. | Инструмент «Учет рабочего времени» выключен в Битрикс24 ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 
-## Продолжите изучение 
+## Продолжите изучение
 
 - [{#T}](./index.md)
+- [{#T}](./timeman-timecontrol-reports-settings-get.md)
+- [{#T}](./timeman-timecontrol-reports-get.md)
 - [{#T}](./timeman-timecontrol-report-add.md)
-- [{#T}](./timeman-timecontrol-reports-get.md)
-- [{#T}](./timeman-timecontrol-reports-get.md)

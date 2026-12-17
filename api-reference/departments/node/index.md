@@ -34,11 +34,8 @@
 3. Выберите нужный `id` и запросите детали через [humanresources.node.get](./humanresources-node-get.md). Если нужно найти отдел или команду по части названия, используйте [humanresources.node.search](./humanresources-node-search.md)
 4. Если работаете с иерархией, получите `parentId` родительского отдела или команды через [humanresources.node.list](./humanresources-node-list.md) или [humanresources.node.get](./humanresources-node-get.md), а затем запросите дочерние отделы и команды через [humanresources.node.children](./humanresources-node-children.md)
 5. Создайте новый отдел или команду методом [humanresources.node.add](./humanresources-node-add.md). При создании можно сразу передать список будущих участников, а также создать или привязать чаты, каналы и коллабы
-6. Измените свойства отдела или команды методом [humanresources.node.edit](./humanresources-node-edit.md) или переместите их к новому родителю методом [humanresources.node.move](./humanresources-node-move.md)
-7. Передвиньте отдел или команду среди соседних методом [humanresources.node.changeorder](./humanresources-node-changeorder.md), если важен порядок в списке
-8. Проверьте полномочия руководителей — кто согласует бизнес-процессы и кто получает отчеты — методом [humanresources.node.settings.get](./humanresources-node-settings-get.md) и измените их методом [humanresources.node.settings.update](./humanresources-node-settings-update.md)
-9. Удалите отдел или команду методом [humanresources.node.delete](./humanresources-node-delete.md). Дочерние отделы и команды, а также сотрудники отдела перейдут к родителю
-10. Используйте [humanresources.node.count](./humanresources-node-count.md), когда нужно быстро узнать количество отделов и команд без загрузки полного списка
+6. Измените свойства отдела или команды методом [humanresources.node.edit](./humanresources-node-edit.md), переместите их к новому родителю методом [humanresources.node.move](./humanresources-node-move.md), передвиньте среди соседних методом [humanresources.node.changeorder](./humanresources-node-changeorder.md) или удалите методом [humanresources.node.delete](./humanresources-node-delete.md). Полномочия руководителей возвращает метод [humanresources.node.settings.get](./humanresources-node-settings-get.md), изменяет — [humanresources.node.settings.update](./humanresources-node-settings-update.md)
+7. Используйте [humanresources.node.count](./humanresources-node-count.md), когда нужно быстро узнать количество отделов и команд без загрузки полного списка
 
 ## Ограничения раздела
 
@@ -73,12 +70,12 @@
 || [humanresources.node.edit](./humanresources-node-edit.md) | Обновляет поля отдела или команды ||
 || [humanresources.node.get](./humanresources-node-get.md) | Возвращает отдел или команду по идентификатору ||
 || [humanresources.node.list](./humanresources-node-list.md) | Возвращает список отделов и команд ||
+|| [humanresources.node.delete](./humanresources-node-delete.md) | Удаляет отдел или команду ||
 || [humanresources.node.search](./humanresources-node-search.md) | Ищет отделы и команды по названию ||
 || [humanresources.node.children](./humanresources-node-children.md) | Возвращает дочерние отделы и команды ||
 || [humanresources.node.count](./humanresources-node-count.md) | Возвращает количество отделов и команд ||
 || [humanresources.node.move](./humanresources-node-move.md) | Перемещает отдел или команду к новому родителю ||
 || [humanresources.node.changeorder](./humanresources-node-changeorder.md) | Изменяет положение отдела или команды среди соседних ||
-|| [humanresources.node.delete](./humanresources-node-delete.md) | Удаляет отдел или команду ||
 || [humanresources.node.settings.get](./humanresources-node-settings-get.md) | Возвращает полномочия руководителей отдела или команды ||
 || [humanresources.node.settings.update](./humanresources-node-settings-update.md) | Изменяет полномочия руководителей отдела или команды ||
 || [humanresources.node.field.list](./humanresources-node-field-list.md) | Возвращает список полей отдела или команды ||

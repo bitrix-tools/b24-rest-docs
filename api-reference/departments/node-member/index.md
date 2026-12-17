@@ -75,9 +75,9 @@
 
 #|
 || **Метод** | **Описание** ||
-|| [humanresources.node.member.list](./humanresources-node-member-list.md) | Возвращает участников отдела или команды ||
 || [humanresources.node.member.add](./humanresources-node-member-add.md) | Добавляет пользователей в отдел или команду ||
 || [humanresources.node.member.set](./humanresources-node-member-set.md) | Обновляет состав участников отдела или команды по ролям ||
+|| [humanresources.node.member.list](./humanresources-node-member-list.md) | Возвращает участников отдела или команды ||
 || [humanresources.node.member.move](./humanresources-node-member-move.md) | Переносит пользователей в другой отдел или команду ||
 || [humanresources.node.member.remove](./humanresources-node-member-remove.md) | Удаляет пользователей из отдела или команды ||
 || [humanresources.node.member.field.list](./humanresources-node-member-field-list.md) | Возвращает список полей участника отдела или команды ||
