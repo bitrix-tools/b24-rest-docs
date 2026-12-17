@@ -94,12 +94,13 @@
 || [СМС](./rest-v3/activities/index.md) | + | + | + | + | + | + | — | + | — | + ||
 || [Комментарии таймлайна](./rest-v3/timeline-comments/index.md) | + | + | + | + | + | + | + | + | + | + ||
 || Копирование элемента `copy` | + | + | + | + | + | + | + | — | — | + ||
+|| [Объединение дубликатов](./rest-v3/items/crm-entity-duplicate-merge-rest-v3.md) `duplicate.merge` | + | + | + | + | + | + | — | — | — | + ||
 || [История изменений](./rest-v3/history/index.md) | + | + | + | + | — | + | — | — | — | + ||
 || [История стадий](./rest-v3/history/index.md) | + | + | — | — | — | + | — | — | — | + ||
 || [Регулярные элементы](./rest-v3/recurring/index.md) | + | — | — | — | — | + | — | — | — | + ||
 |#
 
-[Типы смарт-процессов](./rest-v3/smart-process-types/index.md), [справочники](./rest-v3/dictionaries/index.md), [корзина CRM](./rest-v3/recyclebin/index.md), [режим лидов](./rest-v3/lead-mode/index.md), [поиск организации по ИНН](./rest-v3/requisites/crm-requisite-lookup-rest-v3.md), [цифровые рабочие места](./automated-solution/index.md), [почтовые шаблоны](./rest-v3/email-templates/index.md), [сегменты повторных продаж](./rest-v3/repeat-sale-segments/index.md), [настройки CRM](./rest-v3/settings/index.md) и [нумераторы шаблонов документов](./rest-v3/document-template-numerators/index.md) не привязаны к типу объекта: `crm.smartprocess.*`, `crm.dictionary.<справочник>.*`, `crm.recyclebin.*`, `crm.lead.isenabled`, `crm.lead.enable`, `crm.lead.disable`, `crm.requisite.lookup`, `crm.automatedsolution.*`, `crm.emailtemplate.*`, `crm.repeatsale.segment.*`, `crm.settings.*`, `crm.document.template.numerator.*`.
+[Типы смарт-процессов](./rest-v3/smart-process-types/index.md), [справочники](./rest-v3/dictionaries/index.md), [корзина CRM](./rest-v3/recyclebin/index.md), [режим лидов](./rest-v3/lead-mode/index.md), [поиск организации по ИНН](./rest-v3/requisites/crm-requisite-lookup-rest-v3.md), [цифровые рабочие места](./automated-solution/index.md), [почтовые шаблоны](./rest-v3/email-templates/index.md), [сегменты повторных продаж](./rest-v3/repeat-sale-segments/index.md), [настройки CRM](./rest-v3/settings/index.md), [нумераторы шаблонов документов](./rest-v3/document-template-numerators/index.md) и [стоп-лист CRM](./rest-v3/blacklist/index.md) не привязаны к типу объекта: `crm.smartprocess.*`, `crm.dictionary.<справочник>.*`, `crm.recyclebin.*`, `crm.lead.isenabled`, `crm.lead.enable`, `crm.lead.disable`, `crm.requisite.lookup`, `crm.automatedsolution.*`, `crm.emailtemplate.*`, `crm.repeatsale.segment.*`, `crm.settings.*`, `crm.document.template.numerator.*`, `crm.blacklist.*`.
 
 Точный перечень методов вашего Битрикс24 возвращает [OpenAPI-документация](../rest-v3.md#openapi).
 
@@ -163,7 +164,7 @@
 #|
 || **Раздел** | **Что делают методы** ||
 || [Типы смарт-процессов](./rest-v3/smart-process-types/index.md) | Создают, изменяют и возвращают типы смарт-процессов и описание их полей. Идентификатор типа `entityTypeId` нужен для имени метода, например `crm.smartprocess1038.add` ||
-|| [Элементы](./rest-v3/items/index.md) | Создают, копируют, изменяют, получают, считают и удаляют элементы CRM, работают с множественными полями, основным контактом и основной компанией контакта, возвращают права пользователя на элемент, создают сделку из предложения, счет или предложение из сделки, конвертируют лид, возвращают и назначают основную мою компанию. Здесь же методы для контактов и компаний поставщиков и контактов для подписи и страницы полей каждого типа объекта ||
+|| [Элементы](./rest-v3/items/index.md) | Создают, копируют, изменяют, получают, считают, объединяют и удаляют элементы CRM, работают с множественными полями, основным контактом и основной компанией контакта, возвращают права пользователя на элемент, создают сделку из предложения, счет или предложение из сделки, конвертируют лид, возвращают и назначают основную мою компанию. Здесь же методы для контактов и компаний поставщиков и контактов для подписи и страницы полей каждого типа объекта ||
 || [Управление полями](./rest-v3/fields/index.md) | Возвращают описание полей, создают пользовательские поля и значения списков, задают обязательность полей ||
 || [Воронки и стадии](./rest-v3/categories/index.md) | Создают и настраивают воронки и стадии сделок и смарт-процессов, воронки контактов и компаний, стадии предложений ||
 || [Товарные позиции](./rest-v3/product-rows/index.md) | Добавляют, изменяют и заменяют товары в сделках, лидах, предложениях, счетах, документах и смарт-процессах ||
@@ -181,6 +182,7 @@
 || [Сегменты повторных продаж](./rest-v3/repeat-sale-segments/index.md) | Возвращают сегменты повторных продаж с AI, по которым создаются сделки ||
 || [Настройки CRM](./rest-v3/settings/index.md) | Возвращают и изменяют общие настройки CRM: вид раздела по умолчанию, доступ к новым элементам, корзину, контроль дубликатов, функции BitrixGPT и другие ||
 || [Нумераторы шаблонов документов](./rest-v3/document-template-numerators/index.md) | Создают, изменяют, возвращают, считают и удаляют нумераторы, которые задают номера документов CRM ||
+|| [Стоп-лист CRM](./rest-v3/blacklist/index.md) | Добавляют, возвращают и удаляют телефоны и адреса электронной почты, по которым CRM не создает лиды и сделки. Отдельный метод добавляет в стоп-лист телефоны и адреса элемента CRM ||
 || [Цифровые рабочие места](./automated-solution/index.md) | Создают, изменяют, удаляют и возвращают цифровые рабочие места и их смарт-процессы. В разделе есть и методы прошлой версии `crm.automatedsolution.*` по адресу `/rest/` ||
 || [CRM-формы](./form/index.md) | Создают, настраивают, включают и удаляют CRM-формы, получают код для размещения на сайте ||
 |#

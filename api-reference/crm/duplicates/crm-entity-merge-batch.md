@@ -396,3 +396,4 @@ HTTP-статус: **400**
 - [{#T}](./index.md)
 - [{#T}](./crm-duplicate-find-by-comm.md)
 - [{#T}](./volatile-type/index.md)
+- [{#T}](../rest-v3/items/crm-entity-duplicate-merge-rest-v3.md)
