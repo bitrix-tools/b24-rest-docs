@@ -9,6 +9,7 @@ resources:
     - _assets/b24loc.js?20240925-02
     - _assets/b24addons.js?20241208-01
     - _assets/simulator/boot.js?20260907-01
+    - _assets/ai-prompt.js?20261217-02
 
 search: true
 

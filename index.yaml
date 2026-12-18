@@ -22,10 +22,10 @@ blocks:
         color: '#E8E4FF'
         fullWidth: false
     buttons:
-      - text: 'Начать'
+      - text: 'Начать с AI'
         theme: 'outlined'
         size: 'promo'
-        url: '/first-steps/index.html'
+        url: 'https://apidocs.bitrix24.ru/first-steps/index.html#ai-prompt'
       - text: 'GitHub'
         theme: 'outlined'
         size: 'promo'
