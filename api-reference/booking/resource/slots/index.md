@@ -77,11 +77,11 @@
 
 #|
 || **Метод** | **Описание** ||
-|| [booking.resource.slots.list](./booking-resource-slots-list-rest-v3.md) | Возвращает недельный график ресурса ||
 || [booking.resource.slots.set](./booking-resource-slots-set-rest-v3.md) | Заменяет недельный график ресурса ||
+|| [booking.resource.slots.list](./booking-resource-slots-list-rest-v3.md) | Возвращает недельный график ресурса ||
 || [booking.resource.slots.unset](./booking-resource-slots-unset-rest-v3.md) | Отвечает ошибкой `1060`: удалить недельный график нельзя ||
-|| [booking.resource.dateslots.list](./booking-resource-dateslots-list-rest-v3.md) | Возвращает исключения в графике за период ||
 || [booking.resource.dateslots.set](./booking-resource-dateslots-set-rest-v3.md) | Задает график на отдельные даты ||
+|| [booking.resource.dateslots.list](./booking-resource-dateslots-list-rest-v3.md) | Возвращает исключения в графике за период ||
 || [booking.resource.dateslots.unset](./booking-resource-dateslots-unset-rest-v3.md) | Удаляет исключения на выбранные даты ||
 || [booking.resource.slots.field.list](./booking-resource-slots-field-list-rest-v3.md) | Возвращает список полей интервала графика ресурса ||
 || [booking.resource.slots.field.get](./booking-resource-slots-field-get-rest-v3.md) | Возвращает описание поля интервала графика ресурса по имени ||

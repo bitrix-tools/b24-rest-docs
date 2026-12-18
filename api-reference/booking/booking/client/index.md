@@ -63,9 +63,9 @@
 
 #|
 || **Метод** | **Описание** ||
-|| [booking.booking.client.list](./booking-booking-client-list-rest-v3.md) | Возвращает клиентов бронирования ||
 || [booking.booking.client.set](./booking-booking-client-set-rest-v3.md) | Заменяет клиентов бронирования ||
 || [booking.booking.client.unset](./booking-booking-client-unset-rest-v3.md) | Отвязывает всех клиентов бронирования ||
+|| [booking.booking.client.list](./booking-booking-client-list-rest-v3.md) | Возвращает клиентов бронирования ||
 || [booking.booking.client.field.list](./booking-booking-client-field-list-rest-v3.md) | Возвращает список полей клиента бронирования ||
 || [booking.booking.client.field.get](./booking-booking-client-field-get-rest-v3.md) | Возвращает описание поля клиента бронирования по имени ||
 |#

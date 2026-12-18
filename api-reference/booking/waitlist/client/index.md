@@ -61,8 +61,8 @@
 
 #|
 || **Метод** | **Описание** ||
-|| [booking.waitlist.client.list](./booking-waitlist-client-list-rest-v3.md) | Возвращает клиентов записи ||
 || [booking.waitlist.client.set](./booking-waitlist-client-set-rest-v3.md) | Заменяет клиентов записи ||
+|| [booking.waitlist.client.list](./booking-waitlist-client-list-rest-v3.md) | Возвращает клиентов записи ||
 || [booking.waitlist.client.unset](./booking-waitlist-client-unset-rest-v3.md) | Отвязывает всех клиентов записи ||
 || [booking.waitlist.client.field.list](./booking-waitlist-client-field-list-rest-v3.md) | Возвращает список полей клиента записи в листе ожидания ||
 || [booking.waitlist.client.field.get](./booking-waitlist-client-field-get-rest-v3.md) | Возвращает описание поля клиента записи в листе ожидания по имени ||

@@ -282,6 +282,15 @@
 - [Клиент в листе ожидания](./waitlist/client/index.md#rest-v3)
 - [Привязка объектов к записи в лист ожидания](./waitlist/external-data/index.md#rest-v3)
 
+### Вспомогательные методы
+
+#|
+|| **Метод** | **Описание** ||
+|| [booking.clienttype.list](./booking-clienttype-list-rest-v3.md) | Возвращает справочник типов клиентов ||
+|| [booking.clienttype.field.list](./booking-clienttype-field-list-rest-v3.md) | Возвращает список полей типа клиента ||
+|| [booking.clienttype.field.get](./booking-clienttype-field-get-rest-v3.md) | Возвращает описание поля типа клиента по имени ||
+|#
+
 ### Свободное время
 
 #|
@@ -290,13 +299,4 @@
 || [booking.availability.dates](./booking-availability-dates-rest-v3.md) | Ищет даты со свободным временем за период до 62 дней ||
 || [booking.availability.field.list](./booking-availability-field-list-rest-v3.md) | Возвращает список полей свободного интервала ||
 || [booking.availability.field.get](./booking-availability-field-get-rest-v3.md) | Возвращает описание поля свободного интервала по имени ||
-|#
-
-### Вспомогательные методы
-
-#|
-|| **Метод** | **Описание** ||
-|| [booking.clienttype.list](./booking-clienttype-list-rest-v3.md) | Возвращает справочник типов клиентов ||
-|| [booking.clienttype.field.list](./booking-clienttype-field-list-rest-v3.md) | Возвращает список полей типа клиента ||
-|| [booking.clienttype.field.get](./booking-clienttype-field-get-rest-v3.md) | Возвращает описание поля типа клиента по имени ||
 |#

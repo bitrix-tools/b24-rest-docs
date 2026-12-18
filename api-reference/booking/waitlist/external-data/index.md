@@ -55,9 +55,9 @@
 
 #|
 || **Метод** | **Описание** ||
-|| [booking.waitlist.externaldata.list](./booking-waitlist-externaldata-list-rest-v3.md) | Возвращает связанные объекты записи ||
 || [booking.waitlist.externaldata.set](./booking-waitlist-externaldata-set-rest-v3.md) | Заменяет связанные объекты записи ||
 || [booking.waitlist.externaldata.unset](./booking-waitlist-externaldata-unset-rest-v3.md) | Отвязывает все связанные объекты записи ||
+|| [booking.waitlist.externaldata.list](./booking-waitlist-externaldata-list-rest-v3.md) | Возвращает связанные объекты записи ||
 || [booking.waitlist.externaldata.field.list](./booking-waitlist-externaldata-field-list-rest-v3.md) | Возвращает список полей связанного объекта записи в листе ожидания ||
 || [booking.waitlist.externaldata.field.get](./booking-waitlist-externaldata-field-get-rest-v3.md) | Возвращает описание поля связанного объекта записи в листе ожидания по имени ||
 |#

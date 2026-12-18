@@ -75,12 +75,12 @@
 #|
 || **Метод** | **Описание** ||
 || [booking.booking.add](./booking-booking-add-rest-v3.md) | Создает бронирование, в том числе с клиентами и сделкой ||
+|| [booking.booking.createdeal](./booking-booking-createdeal-rest-v3.md) | Создает сделку CRM по бронированию ||
+|| [booking.booking.createfromwaitlist](./booking-booking-createfromwaitlist-rest-v3.md) | Переносит запись из листа ожидания в бронирование ||
 || [booking.booking.update](./booking-booking-update-rest-v3.md) | Изменяет бронирование ||
 || [booking.booking.get](./booking-booking-get-rest-v3.md) | Возвращает бронирование по идентификатору ||
 || [booking.booking.list](./booking-booking-list-rest-v3.md) | Возвращает список бронирований с фильтром ||
 || [booking.booking.delete](./booking-booking-delete-rest-v3.md) | Удаляет бронирование ||
-|| [booking.booking.createdeal](./booking-booking-createdeal-rest-v3.md) | Создает сделку CRM по бронированию ||
-|| [booking.booking.createfromwaitlist](./booking-booking-createfromwaitlist-rest-v3.md) | Переносит запись из листа ожидания в бронирование ||
 || [booking.booking.field.list](./booking-booking-field-list-rest-v3.md) | Возвращает список полей бронирования ||
 || [booking.booking.field.get](./booking-booking-field-get-rest-v3.md) | Возвращает описание поля бронирования по имени ||
 |#

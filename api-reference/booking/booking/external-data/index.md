@@ -55,9 +55,9 @@
 
 #|
 || **Метод** | **Описание** ||
-|| [booking.booking.externaldata.list](./booking-booking-externaldata-list-rest-v3.md) | Возвращает связанные объекты бронирования ||
 || [booking.booking.externaldata.set](./booking-booking-externaldata-set-rest-v3.md) | Заменяет связанные объекты бронирования ||
 || [booking.booking.externaldata.unset](./booking-booking-externaldata-unset-rest-v3.md) | Отвязывает все связанные объекты бронирования ||
+|| [booking.booking.externaldata.list](./booking-booking-externaldata-list-rest-v3.md) | Возвращает связанные объекты бронирования ||
 || [booking.booking.externaldata.field.list](./booking-booking-externaldata-field-list-rest-v3.md) | Возвращает список полей связанного объекта бронирования ||
 || [booking.booking.externaldata.field.get](./booking-booking-externaldata-field-get-rest-v3.md) | Возвращает описание поля связанного объекта бронирования по имени ||
 |#
