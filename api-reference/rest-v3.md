@@ -72,7 +72,7 @@ https://**put_your_bitrix24_address**/rest/api/tasks.task.chat.message.send
 
 - Тело запроса передавайте в формате JSON с заголовком `Content-Type: application/json`. Тело в другом формате, например `form-data`, вернет ошибку `BITRIX_REST_V3_EXCEPTION_INVALIDJSONEXCEPTION`.
 
-- Все запросы с параметрами передавайте только в формате POST — как в примерах выше. REST 3.0 не читает параметры из строки запроса. Метод [tasks.task.get](./tasks/tasks-task-get-rest-v3.md) в виде `GET .../tasks.task.get?id=51` вернет ошибку валидации `BITRIX_REST_V3_EXCEPTION_VALIDATION_REQUESTVALIDATIONEXCEPTION`: обязательное поле `id` не указано.
+- Все запросы с параметрами передавайте только в формате POST — как в примерах выше. REST 3.0 не читает параметры из строки запроса. Метод [tasks.task.get](./tasks/tasks-task-get-rest-v3.md) в виде `GET .../tasks.task.get?id=51` вернет ошибку валидации `BITRIX_REST_V3_EXCEPTION_VALIDATION_REQUESTVALIDATIONEXCEPTION`: обязательное поле `id` не указано. Исключение — метод [OpenAPI-документации](#openapi) `rest.documentation.index`: он принимает параметры только в строке запроса.
 
 - Запросы без параметров можно отправлять как GET или POST, например метод `rest.documentation.openapi`.
 
@@ -128,7 +128,20 @@ https://**put_your_bitrix24_address**/rest/api/**put_your_user_id_here**/**put_y
 
 В REST 3.0 доступна автоматически генерируемая документация в стандарте OpenAPI. Документация описывает методы, параметры и схемы ответов вашего Битрикс24, поэтому по ней видно, какие методы новой версии доступны сейчас.
 
-Чтобы получить документацию, вызовите метод `rest.documentation.openapi` без параметров. У него есть короткий синоним `documentation` — оба имени возвращают одинаковый результат. Параметров нет, поэтому подходит и GET, и POST.
+Документацию можно получить целиком или по частям. Для этого есть три метода:
+
+#|
+|| **Метод** | **Что возвращает** ||
+|| `rest.documentation.openapi` | Полный документ OpenAPI со всеми методами REST 3.0 ||
+|| `rest.documentation.index` | Часть документа OpenAPI: методы одного раздела. Без параметров возвращает пустой документ со ссылкой на список частей. Короткий синоним метода — `documentation` ||
+|| `rest.documentation.config` | Список частей документа со ссылками на них ||
+|#
+
+Методы доступны с любым скоупом вебхука или приложения.
+
+### Полный документ
+
+Вызовите метод `rest.documentation.openapi` без параметров. Подходит и GET, и POST.
 
 ```bash
 curl -X POST \
@@ -157,6 +170,77 @@ https://**put_your_bitrix24_address**/rest/api/**put_your_user_id_here**/**put_y
 ```
 
 Метод можно вызвать в Swagger, Postman или другой программе, которая работает с OpenAPI.
+
+### Документ по частям
+
+Полный документ большой. Если нужны методы только одного модуля, запросите нужную часть.
+
+1. Получите список частей методом `rest.documentation.config`.
+
+    ```bash
+    curl -X GET \
+    https://**put_your_bitrix24_address**/rest/api/**put_your_user_id_here**/**put_your_webhook_here**/rest.documentation.config
+    ```
+
+    В массиве `urls` перечислены готовые адреса частей. Первый элемент массива ведет на `rest.documentation.index` без параметров, последний — на полный документ `rest.documentation.openapi`. В массиве `documentationModules` перечислены модули, у которых есть методы REST 3.0.
+
+    ```json
+    {
+        "urls": [
+            {
+                "url": "https://**put_your_bitrix24_address**/rest/api/**put_your_user_id_here**/**put_your_webhook_here**/rest.documentation.index",
+                "name": "rest.documentation.index"
+            },
+            {
+                "url": "https://**put_your_bitrix24_address**/rest/api/**put_your_user_id_here**/**put_your_webhook_here**/rest.documentation.index?section=booking",
+                "name": "booking"
+            },
+            {
+                "url": "https://**put_your_bitrix24_address**/rest/api/**put_your_user_id_here**/**put_your_webhook_here**/rest.documentation.index?section=booking.booking",
+                "name": "booking.booking"
+            },
+            {
+                "url": "https://**put_your_bitrix24_address**/rest/api/**put_your_user_id_here**/**put_your_webhook_here**/rest.documentation.openapi",
+                "name": "rest.documentation.openapi"
+            }
+        ],
+        "urls.primaryName": "rest.documentation.index",
+        "documentationModules": [
+            "booking",
+            "crm",
+            "tasks"
+        ],
+        "deepLinking": true,
+        "validatorUrl": null
+    }
+    ```
+
+    Ответ подходит как файл настроек для Swagger UI: по нему Swagger показывает список частей, между которыми можно переключаться.
+
+2. Запросите часть методом `rest.documentation.index` по адресу из поля `url`.
+
+    ```bash
+    curl -X GET \
+    "https://**put_your_bitrix24_address**/rest/api/**put_your_user_id_here**/**put_your_webhook_here**/rest.documentation.index?section=booking"
+    ```
+
+    Метод вернет документ OpenAPI того же формата, что и `rest.documentation.openapi`, но в объекте `paths` будут только методы раздела.
+
+Параметры `rest.documentation.index` передаются в строке запроса, а не в теле. Это исключение из общего правила REST 3.0: параметры из тела запроса метод не читает.
+
+#|
+|| **Параметр** | **Описание** ||
+|| **section**
+[`string`](./data-types.md) | Раздел документации: модуль, например `booking`, или группа методов модуля, например `booking.booking`. Методы группы, у которой есть свой раздел, не входят в раздел модуля: методы `booking.booking.*` есть в части `booking.booking`, но не в части `booking`.
+
+Без параметра метод вернет пустой документ: объекты `tags` и `paths` пустые, а в `externalDocs.url` указан адрес `rest.documentation.config` ||
+|| **page**
+[`integer`](./data-types.md) | Номер страницы раздела. По умолчанию `1`.
+
+В одну страницу входит не больше 50 методов. Если в разделе больше методов, он делится на страницы, а название части в `rest.documentation.config` содержит номер страницы и их общее число, например `crm [2/3]` ||
+|#
+
+Если раздела или страницы нет, метод вернет ошибку `BITRIX_REST_V3_EXCEPTION_VALIDATION_REQUESTVALIDATIONEXCEPTION` со статусом 400. Если в `page` передано не целое положительное число, в массиве `validation` ошибки будет сообщение «В поле `page` требуется тип данных `int` для такого запроса».
 
 ## Права и скоупы {#permissions}
 
