@@ -17,7 +17,7 @@
 
 Настройки удаляются вместе со сделкой-шаблоном, когда ее удаляют вручную, методом [crm.deal.delete](../../crm-deal-delete.md) или [crm.item.delete](../../../universal/crm-item-delete.md). Сразу после `onCrmDealRecurringDelete` приходит событие [onCrmDealDelete](../../events/on-crm-deal-delete.md).
 
-Метод [crm.deal.recurring.delete](../crm-deal-recurring-delete.md) удаляет настройки, только если сделки-шаблона уже нет. В этом случае событие тоже приходит.
+Метод [crm.deal.recurring.delete](../crm-deal-recurring-delete.md) в текущей реализации всегда возвращает ошибку и событие не вызывает.
 
 {% note info "" %}
 

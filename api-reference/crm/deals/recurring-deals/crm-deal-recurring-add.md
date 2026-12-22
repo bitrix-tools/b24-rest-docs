@@ -11,7 +11,7 @@
 
 > Scope: [`crm`](../../../scopes/permissions.md)
 >
-> Кто может выполнять метод: пользователь с правами «добавление» и «изменение» сделок
+> Кто может выполнять метод: пользователь с правом «изменения» исходной сделки и правом «добавления» сделок
 
 Метод `crm.deal.recurring.add` создает шаблон регулярной сделки на основе сделки.
 
@@ -38,7 +38,7 @@
 - `field_n` — название поля настройки
 - `value_n` — значение поля настройки
 
-Список доступных полей описан [ниже](#fields) ||
+Список доступных полей [(подробное описание)](#fields) ||
 |#
 
 ### Параметр fields {#fields}
@@ -46,66 +46,109 @@
 #|
 || **Название**
 `тип` | **Описание** ||
-|| **DEAL_ID**
-[`integer`](../../../data-types.md) | Идентификатор сделки, на основе которой создается шаблон регулярной сделки.
+|| **DEAL_ID^*^**
+[`integer`](../../../data-types.md) | Идентификатор сделки, на основе которой создается шаблон, например `7571`.
+
+Если передать обычную сделку, Битрикс24 создаст ее копию — сделку-шаблон с `IS_RECURRING = Y`. Ее идентификатор вернется в поле `DEAL_ID` метода [crm.deal.recurring.get](./crm-deal-recurring-get.md), а `7571` — в поле `BASED_ID`. Повторный вызов с той же обычной сделкой создаст еще одну сделку-шаблон и еще одни настройки повторения. Если передать сделку-шаблон без настроек повторения, настройки привяжутся к ней без копирования, а `BASED_ID` будет `null`. В этом случае метод возвращает ошибку `INTERNAL_SERVER_ERROR`, хотя настройки создаются: проверьте их методом [crm.deal.recurring.list](./crm-deal-recurring-list.md) с фильтром по `DEAL_ID` и не повторяйте вызов.
+
+Существование сделки метод заранее не проверяет: для несуществующего `DEAL_ID` он пытается создать копию из пустых полей и возвращает ошибки обязательных полей сделки.
 
 Идентификатор сделки можно получить с помощью методов [crm.deal.list](../crm-deal-list.md) или [crm.deal.add](../crm-deal-add.md) ||
 || **ACTIVE**
-[`char`](../../../data-types.md) | Флаг активности настройки. Возможные значения:
-- `Y` — активна
-- `N` — неактивна
-||
+[`char`](../../../data-types.md) | Флаг активности шаблона. Возможные значения:
+- `Y` — активен
+- `N` — неактивен
+
+При создании переданное значение не сохраняется: Битрикс24 ставит `Y`, если дата следующего запуска рассчитана и не вышла за ограничения `IS_LIMIT`, иначе `N`. Выключить шаблон можно методом [crm.deal.recurring.update](./crm-deal-recurring-update.md) ||
 || **CATEGORY_ID**
-[`char`](../../../data-types.md) | id воронки для новых сделок, создаваемых из шаблона.
+[`char`](../../../data-types.md) | Идентификатор воронки, в которой будут создаваться новые сделки, например `2`.
 
-Список доступных воронок можно узнать с помощью метода [crm.category.list](../../universal/category/crm-category-list.md), передав `entityTypeId = 2` ||
+Если не передан, сделки создаются в воронке сделки-шаблона. Новая сделка попадает на стадию сделки-шаблона, а если такой стадии нет в воронке — на первую стадию воронки. Существование воронки метод не проверяет: несуществующий идентификатор сохраняется без ошибки, а сделки по шаблону создаются в общей воронке на первой стадии.
+
+Список воронок можно получить методом [crm.category.list](../../universal/category/crm-category-list.md) с `entityTypeId = 2` ||
 || **IS_LIMIT**
-[`char`](../../../data-types.md) | Ограничение по созданию новых сделок:
-`N` — без ограничений
-`D` — ограничение по дате (`LIMIT_DATE`)
-`T` — ограничение по количеству (`LIMIT_REPEAT`)
+[`char`](../../../data-types.md) | Ограничение на создание новых сделок. Возможные значения:
+- `N` — без ограничений
+- `D` — до даты `LIMIT_DATE`
+- `T` — не больше `LIMIT_REPEAT` сделок
 
-Если передано любое другое значение, оно будет приведено к `N` ||
+По умолчанию `N`. Любое другое значение приводится к `N`.
+
+Если передать `T` без `LIMIT_REPEAT` или `D` без `LIMIT_DATE`, шаблон создается неактивным: `ACTIVE = N`, `NEXT_EXECUTION` пустой ||
 || **LIMIT_REPEAT**
-[`integer`](../../../data-types.md) | Максимальное количество сделок, которые можно создать из шаблона. Используется при `IS_LIMIT = T` ||
+[`integer`](../../../data-types.md) | Максимальное количество сделок, которые можно создать из шаблона. Учитывается при `IS_LIMIT = T` ||
 || **LIMIT_DATE**
-[`date`](../../../data-types.md) | Дата окончания генерации сделок из шаблона в формате `YYYY-MM-DD`. Используется при `IS_LIMIT = D` ||
+[`date`](../../../data-types.md) | Дата, после которой сделки по шаблону не создаются, в формате `YYYY-MM-DD`. Учитывается при `IS_LIMIT = D` ||
 || **START_DATE**
-[`date`](../../../data-types.md) | Дата начала расчета следующего запуска в формате `YYYY-MM-DD` ||
+[`date`](../../../data-types.md) | Дата, от которой рассчитывается следующий запуск, в формате `YYYY-MM-DD`.
+
+По умолчанию — текущая дата.
+
+Для `MODE = single` передавайте дату явно: от нее отсчитывается `SINGLE_BEFORE_START_DATE_VALUE`. Если рассчитанная дата уже прошла, например при `START_DATE` по умолчанию, шаблон создается с `ACTIVE = N` и пустым `NEXT_EXECUTION` ||
 || **PARAMS**
-[`object`](../../../data-types.md) | Параметры периодичности [(подробное описание)](#params) ||
+[`object`](../../../data-types.md) | Параметры периодичности [(подробное описание)](#params-fields).
+
+Если не передан, шаблон создается без расписания: `NEXT_EXECUTION` остается пустым, а `ACTIVE` получает значение `N` ||
 |#
 
-### Параметр PARAMS {#params}
+### Параметр PARAMS {#params-fields}
+
+Набор полей зависит от режима `MODE`. В режиме `multiple` заполняйте `MULTIPLE_TYPE` и `MULTIPLE_INTERVAL`, в режиме `single` — `SINGLE_BEFORE_START_DATE_TYPE` и `SINGLE_BEFORE_START_DATE_VALUE`. Поля `OFFSET_*` работают в обоих режимах.
 
 #|
 || **Название**
 `тип` | **Описание** ||
 || **MODE**
-[`string`](../../../data-types.md) | Режим повторения:
-`single` — одиночный
-`multiple` — множественный ||
+[`string`](../../../data-types.md) | Режим повторения. Возможные значения:
+- `multiple` — создавать сделки регулярно с интервалом `MULTIPLE_INTERVAL`
+- `single` — создать одну сделку за `SINGLE_BEFORE_START_DATE_VALUE` до даты `START_DATE`
+
+Если `MODE` не передан, шаблон создается без расписания: `ACTIVE = N`, `NEXT_EXECUTION` пустой ||
 || **MULTIPLE_TYPE**
-[`string`](../../../data-types.md) | Тип периода для `MODE = multiple`:
-`day`, `week`, `month`, `year` ||
+[`string`](../../../data-types.md) | Единица интервала для `MODE = multiple`. Возможные значения:
+- `day` — день
+- `week` — неделя
+- `month` — месяц
+- `year` — год ||
 || **MULTIPLE_INTERVAL**
-[`integer`](../../../data-types.md) | Интервал повторения для `MODE = multiple` ||
+[`integer`](../../../data-types.md) | Количество единиц `MULTIPLE_TYPE` между созданием сделок для `MODE = multiple`. Например, `MULTIPLE_TYPE = week` и `MULTIPLE_INTERVAL = 2` — раз в две недели.
+
+Если не передан, сохраняется `0`: следующий запуск `NEXT_EXECUTION` приходится на дату `START_DATE` и после создания сделки не сдвигается. При `START_DATE` по умолчанию первая сделка создается в момент вызова метода. Передавайте значение явно ||
 || **SINGLE_BEFORE_START_DATE_TYPE**
-[`string`](../../../data-types.md) | Тип смещения для `MODE = single`:
-`day`, `week`, `month`, `year` ||
+[`string`](../../../data-types.md) | Единица смещения для `MODE = single`. Возможные значения:
+- `day` — день
+- `week` — неделя
+- `month` — месяц
+- `year` — год ||
 || **SINGLE_BEFORE_START_DATE_VALUE**
-[`integer`](../../../data-types.md) | Значение смещения для `MODE = single` ||
+[`integer`](../../../data-types.md) | За сколько единиц `SINGLE_BEFORE_START_DATE_TYPE` до даты `START_DATE` создать сделку для `MODE = single`. Например, `START_DATE = 2027-02-01`, `week` и `1` — сделка будет создана 25 января 2027 года ||
 || **OFFSET_BEGINDATE_TYPE**
-[`string`](../../../data-types.md) | Тип смещения даты начала создаваемой сделки:
-`day`, `week`, `month`, `year` ||
+[`string`](../../../data-types.md) | Единица смещения даты начала `BEGINDATE` новой сделки. Возможные значения:
+- `day` — день
+- `week` — неделя
+- `month` — месяц
+- `year` — год
+
+Если не передан, дата начала не рассчитывается ||
 || **OFFSET_BEGINDATE_VALUE**
-[`integer`](../../../data-types.md) | Значение смещения даты начала создаваемой сделки ||
+[`integer`](../../../data-types.md) | Через сколько единиц `OFFSET_BEGINDATE_TYPE` после создания новой сделки наступает ее дата начала ||
 || **OFFSET_CLOSEDATE_TYPE**
-[`string`](../../../data-types.md) | Тип смещения даты завершения создаваемой сделки:
-`day`, `week`, `month`, `year` ||
+[`string`](../../../data-types.md) | Единица смещения даты завершения `CLOSEDATE` новой сделки. Возможные значения:
+- `day` — день
+- `week` — неделя
+- `month` — месяц
+- `year` — год
+
+Если не передан, дата завершения не рассчитывается ||
 || **OFFSET_CLOSEDATE_VALUE**
-[`integer`](../../../data-types.md) | Значение смещения даты завершения создаваемой сделки ||
+[`integer`](../../../data-types.md) | Через сколько единиц `OFFSET_CLOSEDATE_TYPE` после создания новой сделки наступает ее дата завершения ||
 |#
+
+{% note info "" %}
+
+При копировании обычной сделки Битрикс24 проверяет обязательные поля сделки. Если у исходной сделки не заполнено обязательное пользовательское поле, шаблон не создается и метод возвращает ошибку с названием этого поля.
+
+{% endnote %}
 
 ## Примеры кода
 
@@ -119,7 +162,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"fields":{"DEAL_ID":45,"CATEGORY_ID":"1","IS_LIMIT":"D","LIMIT_DATE":"2027-03-04","START_DATE":"2026-04-04","PARAMS":{"MODE":"multiple","MULTIPLE_TYPE":"month","MULTIPLE_INTERVAL":1,"OFFSET_BEGINDATE_TYPE":"day","OFFSET_BEGINDATE_VALUE":1,"OFFSET_CLOSEDATE_TYPE":"month","OFFSET_CLOSEDATE_VALUE":2}}}' \
+    -d '{"fields":{"DEAL_ID":7571,"CATEGORY_ID":"2","IS_LIMIT":"D","LIMIT_DATE":"2027-03-05","START_DATE":"2026-04-05","PARAMS":{"MODE":"multiple","MULTIPLE_TYPE":"month","MULTIPLE_INTERVAL":1,"OFFSET_BEGINDATE_TYPE":"day","OFFSET_BEGINDATE_VALUE":1,"OFFSET_CLOSEDATE_TYPE":"month","OFFSET_CLOSEDATE_VALUE":2}}}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/crm.deal.recurring.add
     ```
 
@@ -129,7 +172,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"fields":{"DEAL_ID":45,"CATEGORY_ID":"1","IS_LIMIT":"D","LIMIT_DATE":"2027-03-04","START_DATE":"2026-04-04","PARAMS":{"MODE":"multiple","MULTIPLE_TYPE":"month","MULTIPLE_INTERVAL":1,"OFFSET_BEGINDATE_TYPE":"day","OFFSET_BEGINDATE_VALUE":1,"OFFSET_CLOSEDATE_TYPE":"month","OFFSET_CLOSEDATE_VALUE":2}},"auth":"**put_access_token_here**"}' \
+    -d '{"fields":{"DEAL_ID":7571,"CATEGORY_ID":"2","IS_LIMIT":"D","LIMIT_DATE":"2027-03-05","START_DATE":"2026-04-05","PARAMS":{"MODE":"multiple","MULTIPLE_TYPE":"month","MULTIPLE_INTERVAL":1,"OFFSET_BEGINDATE_TYPE":"day","OFFSET_BEGINDATE_VALUE":1,"OFFSET_CLOSEDATE_TYPE":"month","OFFSET_CLOSEDATE_VALUE":2}},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/crm.deal.recurring.add
     ```
 
@@ -143,26 +186,16 @@
 
     declare const $b24: B24Frame
 
-    const current = new Date()
-    const nextMonth = new Date()
-    const nextYear = new Date()
-    nextMonth.setMonth(current.getMonth() + 1)
-    nextYear.setFullYear(current.getFullYear() + 1)
-
-    const padDatePart = (part: number) => (part >= 10 ? part.toString() : `0${part}`)
-    const date2str = (d: Date) =>
-      `${d.getFullYear()}-${padDatePart(1 + d.getMonth())}-${padDatePart(d.getDate())}`
-
     try {
       const response = await $b24.actions.v2.call.make<number>({
         method: 'crm.deal.recurring.add',
         params: {
           fields: {
-            DEAL_ID: 45,
-            CATEGORY_ID: '1',
+            DEAL_ID: 7571,
+            CATEGORY_ID: '2',
             IS_LIMIT: 'D',
-            LIMIT_DATE: date2str(nextYear),
-            START_DATE: date2str(nextMonth),
+            LIMIT_DATE: '2027-03-05',
+            START_DATE: '2026-04-05',
             PARAMS: {
               MODE: 'multiple',
               MULTIPLE_TYPE: 'month',
@@ -201,25 +234,15 @@
           // Initialize the SDK inside a Bitrix24 frame
           const $b24 = await B24Js.initializeB24Frame()
 
-          const current = new Date()
-          const nextMonth = new Date()
-          const nextYear = new Date()
-          nextMonth.setMonth(current.getMonth() + 1)
-          nextYear.setFullYear(current.getFullYear() + 1)
-
-          const padDatePart = (part) => (part >= 10 ? part.toString() : `0${part}`)
-          const date2str = (d) =>
-            `${d.getFullYear()}-${padDatePart(1 + d.getMonth())}-${padDatePart(d.getDate())}`
-
           const response = await $b24.actions.v2.call.make({
             method: 'crm.deal.recurring.add',
             params: {
               fields: {
-                DEAL_ID: 45,
-                CATEGORY_ID: '1',
+                DEAL_ID: 7571,
+                CATEGORY_ID: '2',
                 IS_LIMIT: 'D',
-                LIMIT_DATE: date2str(nextYear),
-                START_DATE: date2str(nextMonth),
+                LIMIT_DATE: '2027-03-05',
+                START_DATE: '2026-04-05',
                 PARAMS: {
                   MODE: 'multiple',
                   MULTIPLE_TYPE: 'month',
@@ -258,16 +281,11 @@
     from b24pysdk.errors import BitrixAPIError, BitrixSDKException
     try:
         bitrix_response = client.crm.deal.recurring.add(fields={
-            "TITLE": "Monthly Retainer Renewal",
-            "CATEGORY_ID": 0,
-            "STAGE_ID": "NEW",
-            "IS_ACTIVE": "Y",
-            "CURRENCY_ID": "USD",
-            "OPPORTUNITY": 5000,
-            "DEAL_ID": 45,
+            "DEAL_ID": 7571,
+            "CATEGORY_ID": "2",
             "IS_LIMIT": "D",
-            "LIMIT_DATE": "2027-03-04",
-            "START_DATE": "2026-04-04",
+            "LIMIT_DATE": "2027-03-05",
+            "START_DATE": "2026-04-05",
             "PARAMS": {
                 "MODE": "multiple",
                 "MULTIPLE_TYPE": "month",
@@ -292,21 +310,17 @@
 
     ```php
     try {
-        $current = new DateTime();
-        $nextMonth = (clone $current)->modify('+1 month');
-        $nextYear = (clone $current)->modify('+1 year');
-    
         $response = $b24Service
             ->core
             ->call(
                 'crm.deal.recurring.add',
                 [
                     'fields' => [
-                        'DEAL_ID'     => 45,
-                        'CATEGORY_ID' => '1',
+                        'DEAL_ID'     => 7571,
+                        'CATEGORY_ID' => '2',
                         'IS_LIMIT'    => 'D',
-                        'LIMIT_DATE'  => $nextYear->format('Y-m-d'),
-                        'START_DATE'  => $nextMonth->format('Y-m-d'),
+                        'LIMIT_DATE'  => '2027-03-05',
+                        'START_DATE'  => '2026-04-05',
                         'PARAMS'      => [
                             'MODE'                   => 'multiple',
                             'MULTIPLE_TYPE'          => 'month',
@@ -337,11 +351,11 @@
         'crm.deal.recurring.add',
         {
             fields: {
-                DEAL_ID: 45,
-                CATEGORY_ID: '1',
+                DEAL_ID: 7571,
+                CATEGORY_ID: '2',
                 IS_LIMIT: 'D',
-                LIMIT_DATE: '2027-03-04',
-                START_DATE: '2026-04-04',
+                LIMIT_DATE: '2027-03-05',
+                START_DATE: '2026-04-05',
                 PARAMS: {
                     MODE: 'multiple',
                     MULTIPLE_TYPE: 'month',
@@ -372,11 +386,11 @@
         'crm.deal.recurring.add',
         [
             'fields' => [
-                'DEAL_ID' => 45,
-                'CATEGORY_ID' => '1',
+                'DEAL_ID' => 7571,
+                'CATEGORY_ID' => '2',
                 'IS_LIMIT' => 'D',
-                'LIMIT_DATE' => '2027-03-04',
-                'START_DATE' => '2026-04-04',
+                'LIMIT_DATE' => '2027-03-05',
+                'START_DATE' => '2026-04-05',
                 'PARAMS' => [
                     'MODE' => 'multiple',
                     'MULTIPLE_TYPE' => 'month',
@@ -401,11 +415,11 @@
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "crm.deal.recurring.add", b24.Params{
     	"fields": b24.Params{
-    		"DEAL_ID":     45,
-    		"CATEGORY_ID": "1",
+    		"DEAL_ID":     7571,
+    		"CATEGORY_ID": "2",
     		"IS_LIMIT":    "D",
-    		"LIMIT_DATE":  "2027-03-04",
-    		"START_DATE":  "2026-04-04",
+    		"LIMIT_DATE":  "2027-03-05",
+    		"START_DATE":  "2026-04-05",
     		"PARAMS": b24.Params{
     			"MODE":                   "multiple",
     			"MULTIPLE_TYPE":          "month",
@@ -456,7 +470,9 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`integer`](../../../data-types.md) | Идентификатор созданной настройки шаблона регулярной сделки ||
+[`integer`](../../../data-types.md) | Идентификатор настроек повторения `ID`, например `15`. Передавайте его в параметр `id` методов [crm.deal.recurring.get](./crm-deal-recurring-get.md), [crm.deal.recurring.update](./crm-deal-recurring-update.md) и [crm.deal.recurring.expose](./crm-deal-recurring-expose.md).
+
+Идентификатор созданной сделки-шаблона метод не возвращает — получите его в поле `DEAL_ID` методом [crm.deal.recurring.get](./crm-deal-recurring-get.md) ||
 || **time**
 [`time`](../../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -477,21 +493,25 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `Parameter 'fields' must be array` | Параметр `fields` не передан или передан не в формате объекта ||
-|| `Parameter 'params' must be array` | Параметр `params` передан не в формате объекта ||
-|| `Deal id is empty` | В `fields.DEAL_ID` передано пустое или некорректное значение ||
-|| `Access denied` | Недостаточно прав для изменения исходной сделки или создания сделок ||
-|| `Deal already have had recurring settings` | Для переданной сделки уже существует настройка регулярности ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | Пустое значение | `Parameter 'fields' must be array.` | В параметр `fields` передан не объект ||
+|| `400` | Пустое значение | `Parameter 'params' must be array.` | В параметр верхнего уровня `params` передан не объект. Поле `fields.PARAMS` эту ошибку не вызывает ||
+|| `400` | Пустое значение | `Deal ID is empty.` | Параметр `fields` или поле `fields.DEAL_ID` не передано, или в `DEAL_ID` передан `0` либо не число ||
+|| `400` | Пустое значение | `Access denied.` | Нет права «изменения» сделки `DEAL_ID` или права «добавления» сделок ||
+|| `400` | Пустое значение | `Deal already have had recurring settings.` | В `DEAL_ID` передана сделка-шаблон, у которой уже есть настройки повторения ||
+|| `400` | Пустое значение | Список незаполненных обязательных полей сделки через запятую, например `Поле "Название" обязательно для заполнения`, `Поле "ID информационного блока" обязательно для заполнения`. Названия полей зависят от настроек Битрикс24 | Не удалось создать сделку-шаблон: у исходной сделки не заполнены обязательные поля или сделки с `DEAL_ID` не существует ||
+|| `500` | `INTERNAL_SERVER_ERROR` | `Internal server error` | Метод возвращает эту ошибку при привязке настроек к готовой сделке-шаблону с `IS_RECURRING = Y`, хотя настройки создаются: проверьте их методом [crm.deal.recurring.list](./crm-deal-recurring-list.md) с фильтром по `DEAL_ID` и не повторяйте вызов ||
 |#
 
 {% include [системные ошибки](../../../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 
-- [{#T}](./crm-deal-recurring-fields.md)
+- [{#T}](./crm-deal-recurring-update.md)
 - [{#T}](./crm-deal-recurring-get.md)
 - [{#T}](./crm-deal-recurring-list.md)
-- [{#T}](./crm-deal-recurring-update.md)
 - [{#T}](./crm-deal-recurring-delete.md)
 - [{#T}](./crm-deal-recurring-expose.md)
+- [{#T}](./crm-deal-recurring-fields.md)
+- [{#T}](./events/on-crm-deal-recurring-add.md)
+- [{#T}](../../rest-v3/recurring/crm-entity-recurring-add-rest-v3.md)

@@ -11,9 +11,9 @@
 
 > Scope: [`crm`](../../../scopes/permissions.md)
 >
-> Кто может выполнять метод: пользователь с правом чтения сделки-шаблона, указанной в `DEAL_ID` записи
+> Кто может выполнять метод: пользователь с правом «чтения» сделки-шаблона
 
-Метод `crm.deal.recurring.get` возвращает поля настройки шаблона регулярной сделки по идентификатору.
+Метод `crm.deal.recurring.get` возвращает настройки повторения шаблона регулярной сделки по идентификатору.
 
 ## Параметры метода
 
@@ -23,7 +23,7 @@
 || **Название**
 `тип` | **Описание** ||
 || **id^*^**
-[`integer`](../../../data-types.md) | Идентификатор настройки шаблона регулярной сделки.
+[`integer`](../../../data-types.md) | Идентификатор настроек повторения `ID`, например `15`. Идентификатор сделки-шаблона `DEAL_ID` сюда не подходит.
 
 Идентификатор можно получить с помощью методов [crm.deal.recurring.list](./crm-deal-recurring-list.md) или [crm.deal.recurring.add](./crm-deal-recurring-add.md) ||
 |#
@@ -68,21 +68,17 @@
     type CrmDealRecurring = {
       ID: string
       DEAL_ID: string
-      BASED_ID: string
+      BASED_ID: string | null
       ACTIVE: string
-      CATEGORY_ID: string
+      CATEGORY_ID: string | null
       IS_LIMIT: string
       COUNTER_REPEAT: string | null
       LIMIT_REPEAT: string | null
-      LIMIT_DATE: ISODate | null
-      START_DATE: ISODate | null
-      NEXT_EXECUTION: ISODate | null
-      LAST_EXECUTION: ISODate | null
-      PARAMS: {
-        MODE: string
-        MULTIPLE_TYPE: string
-        MULTIPLE_INTERVAL: number
-      }
+      LIMIT_DATE: ISODate | ''
+      START_DATE: ISODate | ''
+      NEXT_EXECUTION: ISODate | ''
+      LAST_EXECUTION: ISODate | ''
+      PARAMS: Record<string, string | number | null>
     }
 
     try {
@@ -150,7 +146,7 @@
     from b24pysdk.errors import BitrixAPIError, BitrixSDKException
 
     try:
-        bitrix_response = client.crm.deal.recurring.get(bitrix_id=77).response
+        bitrix_response = client.crm.deal.recurring.get(bitrix_id=15).response
         result = bitrix_response.result
         print(result)
     except BitrixAPIError as error:
@@ -236,12 +232,13 @@
     }
 
     var item struct {
-    	ID         b24.ID `json:"ID"`
-    	DealID     b24.ID `json:"DEAL_ID"`
-    	BasedID    b24.ID `json:"BASED_ID"`
-    	Active     string `json:"ACTIVE"`
-    	CategoryID b24.ID `json:"CATEGORY_ID"`
-    	IsLimit    string `json:"IS_LIMIT"`
+    	ID            b24.ID `json:"ID"`
+    	DealID        b24.ID `json:"DEAL_ID"`
+    	BasedID       string `json:"BASED_ID"`
+    	Active        string `json:"ACTIVE"`
+    	CategoryID    string `json:"CATEGORY_ID"`
+    	IsLimit       string `json:"IS_LIMIT"`
+    	NextExecution string `json:"NEXT_EXECUTION"`
     }
     if err := json.Unmarshal(res.Result, &item); err != nil {
     	return fmt.Errorf("разбор ответа: %w", err)
@@ -258,18 +255,18 @@ HTTP-статус: **200**
 ```json
 {
     "result": {
-        "ID": "25",
-        "DEAL_ID": "7591",
-        "BASED_ID": "7577",
+        "ID": "15",
+        "DEAL_ID": "7575",
+        "BASED_ID": "7571",
         "ACTIVE": "Y",
         "CATEGORY_ID": "2",
         "IS_LIMIT": "D",
-        "COUNTER_REPEAT": null,
+        "COUNTER_REPEAT": "10",
         "LIMIT_REPEAT": null,
         "LIMIT_DATE": "2027-03-05T03:00:00+03:00",
         "START_DATE": "2026-04-05T03:00:00+03:00",
-        "NEXT_EXECUTION": "2026-04-05T01:00:00+03:00",
-        "LAST_EXECUTION": "",
+        "NEXT_EXECUTION": "2027-01-05T00:00:00+03:00",
+        "LAST_EXECUTION": "2026-12-22T00:00:00+03:00",
         "PARAMS": {
             "MODE": "multiple",
             "SINGLE_BEFORE_START_DATE_TYPE": null,
@@ -283,14 +280,14 @@ HTTP-статус: **200**
         }
     },
     "time": {
-        "start": 1772753726,
-        "finish": 1772753726.940512,
-        "duration": 0.94051194190979,
-        "processing": 0,
-        "date_start": "2026-03-06T02:35:26+03:00",
-        "date_finish": "2026-03-06T02:35:26+03:00",
-        "operating_reset_at": 1772754326,
-        "operating": 0
+        "start": 1797939291.005387,
+        "finish": 1797939292.193278,
+        "duration": 1.1878910064697266,
+        "processing": 1.1647801399230957,
+        "date_start": "2026-12-22T14:34:51+03:00",
+        "date_finish": "2026-12-22T14:34:52+03:00",
+        "operating_reset_at": 1797939840,
+        "operating": 1.164543867111206
     }
 }
 ```
@@ -301,7 +298,7 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`recurring_deal`](#recurring-deal) | Корневой элемент ответа. Содержит поля настройки шаблона регулярной сделки ||
+[`recurring_deal`](#recurring-deal) | Корневой элемент ответа. Содержит поля настройки шаблона регулярной сделки. Числовые поля, кроме полей `PARAMS`, приходят строками, например `"ID": "15"` ||
 || **time**
 [`time`](../../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -312,87 +309,87 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **ID**
-[`integer`](../../../data-types.md) | Идентификатор записи в таблице настроек регулярной сделки ||
+[`integer`](../../../data-types.md) | Идентификатор настроек повторения, например `15`. Передается в параметр `id` методов [crm.deal.recurring.get](./crm-deal-recurring-get.md), [crm.deal.recurring.update](./crm-deal-recurring-update.md), [crm.deal.recurring.delete](./crm-deal-recurring-delete.md) и [crm.deal.recurring.expose](./crm-deal-recurring-expose.md) ||
 || **DEAL_ID**
-[`integer`](../../../data-types.md) | Идентификатор сделки, для которой настроена регулярность ||
+[`integer`](../../../data-types.md) | Идентификатор сделки-шаблона, например `7575`. Из нее копируются поля, товары и клиенты новых сделок. Передается в параметр `id` методов [crm.deal.get](../crm-deal-get.md) и [crm.deal.update](../crm-deal-update.md) ||
 || **BASED_ID**
-[`integer`](../../../data-types.md) | Идентификатор сделки, на основании которой создан шаблон ||
+[`integer`](../../../data-types.md) | Идентификатор исходной сделки, из которой сделали шаблон, например `7571`. `null`, если настройки привязали к готовой сделке-шаблону ||
 || **ACTIVE**
-[`char`](../../../data-types.md) | Флаг активности. Возможные значения:
-- `Y` — активна
-- `N` — неактивна ||
-|| **NEXT_EXECUTION**
-[`datetime`](../../../data-types.md) | Дата и время следующего создания сделки из шаблона ||
-|| **LAST_EXECUTION**
-[`datetime`](../../../data-types.md) | Дата и время последнего создания сделки из шаблона.
-
-Может быть пустой строкой, если запусков еще не было ||
-|| **COUNTER_REPEAT**
-[`integer`](../../../data-types.md) | Количество созданных из шаблона сделок.||
-|| **START_DATE**
-[`datetime`](../../../data-types.md) | Дата начала расчета следующего запуска.
-
-В ответе возвращается в формате `YYYY-MM-DDTHH:MI:SS+TZD` ||
+[`char`](../../../data-types.md) | Флаг активности шаблона. Возможные значения:
+- `Y` — активен, сделки создаются по расписанию
+- `N` — неактивен ||
 || **CATEGORY_ID**
-[`char`](../../../data-types.md) | Идентификатор воронки для создаваемых сделок ||
+[`char`](../../../data-types.md) | Идентификатор воронки для создаваемых сделок. `null`, если воронка не задана: тогда сделки создаются в воронке сделки-шаблона ||
 || **IS_LIMIT**
-[`char`](../../../data-types.md) | Тип ограничения на создание сделок:
+[`char`](../../../data-types.md) | Тип ограничения на создание сделок. Возможные значения:
 - `N` — без ограничений
-- `D` — по дате (`LIMIT_DATE`)
-- `T` — по количеству (`LIMIT_REPEAT`) ||
+- `D` — до даты `LIMIT_DATE`
+- `T` — не больше `LIMIT_REPEAT` сделок ||
+|| **COUNTER_REPEAT**
+[`integer`](../../../data-types.md) | Количество сделок, созданных по шаблону, включая созданные методом [crm.deal.recurring.expose](./crm-deal-recurring-expose.md). `null`, если сделок еще не было ||
 || **LIMIT_REPEAT**
-[`integer`](../../../data-types.md) | Максимальное количество создаваемых сделок. Используется при `IS_LIMIT = T`||
+[`integer`](../../../data-types.md) | Максимальное количество создаваемых сделок. Учитывается при `IS_LIMIT = T`. `null`, если не задано ||
 || **LIMIT_DATE**
-[`datetime`](../../../data-types.md) | Дата окончания генерации сделок. Используется при `IS_LIMIT = D`.
+[`date`](../../../data-types.md) | Дата, после которой сделки не создаются. Учитывается при `IS_LIMIT = D`.
 
-В ответе возвращается в формате `YYYY-MM-DDTHH:MI:SS+TZD` ||
+Возвращается в формате `YYYY-MM-DDTHH:MI:SS+TZD`, например `2027-03-05T03:00:00+03:00`. Значимая часть — дата, время добавляется при выводе и на расписание не влияет. Пустая строка, если не задана ||
+|| **START_DATE**
+[`date`](../../../data-types.md) | Дата, от которой рассчитывается следующий запуск.
+
+Возвращается в формате `YYYY-MM-DDTHH:MI:SS+TZD`, например `2026-04-05T03:00:00+03:00`. Значимая часть — дата, время добавляется при выводе и на расписание не влияет. Если `START_DATE` не передавали при создании шаблона, приходит дата создания шаблона ||
+|| **NEXT_EXECUTION**
+[`datetime`](../../../data-types.md) | Дата следующего создания сделки по расписанию, например `2027-01-05T00:00:00+03:00`. Пустая строка, если расписание не задано или ограничения исчерпаны ||
+|| **LAST_EXECUTION**
+[`datetime`](../../../data-types.md) | Дата последнего создания сделки по шаблону. Пустая строка, если сделок еще не было ||
 || **PARAMS**
-[`object`](../../../data-types.md) | Параметры периодичности [(подробное описание)](#params-fields) ||
+[`recurring_params`](#params-fields) | Параметры периодичности [(подробное описание)](#params-fields) ||
 |#
 
 #### Поля объекта PARAMS {#params-fields}
+
+В ответе всегда приходят все девять полей. Незаданные поля возвращаются со значением `null` для `*_TYPE` и `0` для числовых полей. Поля другого режима могут быть заполнены, например `SINGLE_BEFORE_START_DATE_TYPE = day` при `MODE = multiple`, — на расписание они не влияют.
 
 #|
 || **Название**
 `тип` | **Описание** ||
 || **MODE**
-[`string`](../../../data-types.md) | Режим повторения:
-- `single` — одиночный
-- `multiple` — множественный ||
-|| **MULTIPLE_TYPE**
-[`string`](../../../data-types.md) | Тип периода для `MODE = multiple`:
-- `day`
-- `week`
-- `month`
-- `year` ||
-|| **MULTIPLE_INTERVAL**
-[`integer`](../../../data-types.md) | Интервал повторения для `MODE = multiple` ||
-|| **SINGLE_BEFORE_START_DATE_TYPE**
-[`string`](../../../data-types.md) | Тип смещения для `MODE = single`:
-- `day`
-- `week`
-- `month`
-- `year`||
-|| **SINGLE_BEFORE_START_DATE_VALUE**
-[`integer`](../../../data-types.md) | Значение смещения для `MODE = single`.
+[`string`](../../../data-types.md) | Режим повторения. Возможные значения:
+- `multiple` — сделки создаются регулярно с интервалом `MULTIPLE_INTERVAL`
+- `single` — создается одна сделка за `SINGLE_BEFORE_START_DATE_VALUE` до даты `START_DATE`
 
-Для `MODE = multiple` обычно возвращается `0` ||
+`null`, если периодичность не задана ||
+|| **MULTIPLE_TYPE**
+[`string`](../../../data-types.md) | Единица интервала для `MODE = multiple`. Возможные значения:
+- `day` — день
+- `week` — неделя
+- `month` — месяц
+- `year` — год ||
+|| **MULTIPLE_INTERVAL**
+[`integer`](../../../data-types.md) | Количество единиц `MULTIPLE_TYPE` между созданием сделок для `MODE = multiple` ||
+|| **SINGLE_BEFORE_START_DATE_TYPE**
+[`string`](../../../data-types.md) | Единица смещения для `MODE = single`. Возможные значения:
+- `day` — день
+- `week` — неделя
+- `month` — месяц
+- `year` — год ||
+|| **SINGLE_BEFORE_START_DATE_VALUE**
+[`integer`](../../../data-types.md) | За сколько единиц `SINGLE_BEFORE_START_DATE_TYPE` до даты `START_DATE` создается сделка для `MODE = single` ||
 || **OFFSET_BEGINDATE_TYPE**
-[`string`](../../../data-types.md) | Тип смещения даты начала создаваемой сделки:
-- `day`
-- `week`
-- `month`
-- `year` ||
+[`string`](../../../data-types.md) | Единица смещения даты начала `BEGINDATE` новой сделки. Возможные значения:
+- `day` — день
+- `week` — неделя
+- `month` — месяц
+- `year` — год ||
 || **OFFSET_BEGINDATE_VALUE**
-[`integer`](../../../data-types.md) | Значение смещения даты начала создаваемой сделки ||
+[`integer`](../../../data-types.md) | Через сколько единиц `OFFSET_BEGINDATE_TYPE` после создания новой сделки наступает ее дата начала ||
 || **OFFSET_CLOSEDATE_TYPE**
-[`string`](../../../data-types.md) | Тип смещения даты завершения создаваемой сделки:
-- `day`
-- `week`
-- `month`
-- `year` ||
+[`string`](../../../data-types.md) | Единица смещения даты завершения `CLOSEDATE` новой сделки. Возможные значения:
+- `day` — день
+- `week` — неделя
+- `month` — месяц
+- `year` — год ||
 || **OFFSET_CLOSEDATE_VALUE**
-[`integer`](../../../data-types.md) | Значение смещения даты завершения создаваемой сделки ||
+[`integer`](../../../data-types.md) | Через сколько единиц `OFFSET_CLOSEDATE_TYPE` после создания новой сделки наступает ее дата завершения ||
 |#
 
 ## Обработка ошибок
@@ -411,20 +408,22 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `id is not defined or invalid` | В параметр `id` передано пустое или некорректное значение ||
-|| `Recurring is not allowed` | Регулярные сделки недоступны в Битрикс24 ||
-|| `Recurring deal is not found` | Шаблон регулярной сделки не найден ||
-|| `Access denied` | Недостаточно прав для чтения сделки-шаблона, указанной в `DEAL_ID` записи ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | Пустое значение | `ID is not defined or invalid.` | Параметр `id` не передан, равен `0` или не является целым числом ||
+|| `400` | Пустое значение | `Recurring is not allowed` | Регулярные сделки недоступны на тарифе Битрикс24 ||
+|| `400` | Пустое значение | `Recurring deal is not found.` | Настроек повторения с переданным `id` нет ||
+|| `400` | Пустое значение | `Access denied.` | Нет права «чтения» сделки-шаблона `DEAL_ID` ||
 |#
 
 {% include [системные ошибки](../../../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 
-- [{#T}](./crm-deal-recurring-fields.md)
-- [{#T}](./crm-deal-recurring-list.md)
 - [{#T}](./crm-deal-recurring-add.md)
 - [{#T}](./crm-deal-recurring-update.md)
+- [{#T}](./crm-deal-recurring-list.md)
 - [{#T}](./crm-deal-recurring-delete.md)
 - [{#T}](./crm-deal-recurring-expose.md)
+- [{#T}](./crm-deal-recurring-fields.md)
+- [{#T}](../crm-deal-get.md)
+- [{#T}](../../rest-v3/recurring/crm-entity-recurring-get-rest-v3.md)

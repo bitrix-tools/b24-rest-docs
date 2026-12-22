@@ -15,9 +15,9 @@
 
 Метод `crm.deal.recurring.list` возвращает список настроек шаблонов регулярных сделок по фильтру.
 
-В список попадают только записи, к сделкам которых у пользователя есть доступ на чтение. Остальные записи пропускаются без ошибки.
-
 ## Параметры метода
+
+{% include [Сноска об обязательных параметрах](../../../../_includes/required.md) %}
 
 #|
 || **Название**
@@ -38,7 +38,9 @@
 - `field_n` — название поля для сортировки
 - `value_n` — направление сортировки: `ASC` или `DESC`
 
-Список полей для сортировки можно получить методом [crm.deal.recurring.fields](./crm-deal-recurring-fields.md)||
+Сортировать можно по полям `ID`, `DEAL_ID`, `BASED_ID`, `ACTIVE`, `CATEGORY_ID`, `IS_LIMIT`, `COUNTER_REPEAT`, `LIMIT_REPEAT`, `LIMIT_DATE`, `START_DATE`, `NEXT_EXECUTION`, `LAST_EXECUTION`. Названия полей пишите в верхнем регистре: ключи в другом регистре, например `deal_id`, и поле `PARAMS` игнорируются без ошибки.
+
+По умолчанию — `{"ID": "ASC"}`. Если `ID` нет в `order`, Битрикс24 добавляет сортировку `ID` по возрастанию последним ключом ||
 || **filter**
 [`object`](../../../data-types.md) | Объект фильтра формата:
 
@@ -63,19 +65,18 @@
 - `<` — меньше
 - `@` — IN, в качестве значения передается массив
 - `!@` — NOT IN, в качестве значения передается массив
-- `%` — LIKE, поиск по подстроке. Символ `%` в значении фильтра передавать не нужно. Поиск ищет подстроку в любой позиции строки
-- `=%` — LIKE, поиск по подстроке. Символ `%` нужно передавать в значении. Примеры:
-    - `"мол%"` — ищет значения, начинающиеся с «мол»
-    - `"%мол"` — ищет значения, заканчивающиеся на «мол»
-    - `"%мол%"` — ищет значения, где «мол» может быть в любой позиции
-- `%=` — LIKE (аналогично `=%`)
 - `=` — равно, точное совпадение (используется по умолчанию)
 - `!=` — не равно
 - `!` — не равно
 
-Список полей для фильтрации можно получить методом [crm.deal.recurring.fields](./crm-deal-recurring-fields.md).
+Фильтровать можно по тем же полям, что и сортировать. Примеры:
+- `{"DEAL_ID": 7575}` — настройки конкретной сделки-шаблона
+- `{"BASED_ID": 7571}` — все шаблоны, созданные из исходной сделки
+- `{"=ACTIVE": "Y", ">COUNTER_REPEAT": 0}` — активные шаблоны, по которым уже создавались сделки
+- `{">=NEXT_EXECUTION": "2027-01-01"}` — шаблоны со следующим запуском не раньше даты. Дату в фильтре передавайте в формате `YYYY-MM-DD`, формат `YYYY-MM-DDTHH:MI:SS+TZD` из ответа тоже принимается
+- `{"@ID": [5, 15]}` — настройки с идентификаторами 5 и 15
 
-Поле `PARAMS` в фильтре игнорируется и не влияет на результат выборки||
+Названия полей в фильтре пишите в верхнем регистре. Ключи в другом регистре, например `{"deal_id": 7575}`, игнорируются без ошибки, и метод возвращает все доступные записи. Поле `PARAMS` в фильтре тоже игнорируется и не влияет на результат выборки ||
 || **start**
 [`integer`](../../../data-types.md) | Параметр постраничной навигации.
 
@@ -84,6 +85,12 @@
 Формула для получения N-й страницы:
 `start = (N - 1) * 50` ||
 |#
+
+{% note info "" %}
+
+Параметр `select` метод не поддерживает: каждая запись содержит все поля настроек. Если у пользователя нет права «чтения» сделок совсем, метод возвращает ошибку `Access denied.` Если право есть, но не на все сделки, в список попадают только настройки доступных сделок-шаблонов, остальные пропускаются без ошибки.
+
+{% endnote %}
 
 ## Примеры кода
 
@@ -97,7 +104,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"order":{"deal_id":"ASC"},"filter":{">COUNTER_REPEAT":0}}' \
+    -d '{"order":{"DEAL_ID":"ASC"},"filter":{"=ACTIVE":"Y",">COUNTER_REPEAT":0}}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/crm.deal.recurring.list
     ```
 
@@ -107,7 +114,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"order":{"deal_id":"ASC"},"filter":{">COUNTER_REPEAT":0},"auth":"**put_access_token_here**"}' \
+    -d '{"order":{"DEAL_ID":"ASC"},"filter":{"=ACTIVE":"Y",">COUNTER_REPEAT":0},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/crm.deal.recurring.list
     ```
 
@@ -123,18 +130,19 @@
 
     // Shape of each recurring-deal setting returned in result[]
     type CrmDealRecurringListItem = {
-      id: string
-      deal_id: string
-      based_id: string
+      ID: string
+      DEAL_ID: string
+      BASED_ID: string | null
       ACTIVE: string
-      category_id: string
+      CATEGORY_ID: string | null
       IS_LIMIT: string
-      COUNTER_REPEAT: string
+      COUNTER_REPEAT: string | null
       LIMIT_REPEAT: string | null
-      LIMIT_DATE: ISODate | null
-      START_DATE: ISODate | null
-      NEXT_EXECUTION: ISODate | null
-      LAST_EXECUTION: ISODate | null
+      LIMIT_DATE: ISODate | ''
+      START_DATE: ISODate | ''
+      NEXT_EXECUTION: ISODate | ''
+      LAST_EXECUTION: ISODate | ''
+      PARAMS: Record<string, string | number | null>
     }
 
     try {
@@ -147,9 +155,10 @@
         method: 'crm.deal.recurring.list',
         params: {
           order: {
-            deal_id: 'ASC',
+            DEAL_ID: 'ASC',
           },
           filter: {
+            '=ACTIVE': 'Y',
             '>COUNTER_REPEAT': 0,
           },
           start: 0,
@@ -190,9 +199,10 @@
             method: 'crm.deal.recurring.list',
             params: {
               order: {
-                deal_id: 'ASC',
+                DEAL_ID: 'ASC',
               },
               filter: {
+                '=ACTIVE': 'Y',
                 '>COUNTER_REPEAT': 0,
               },
               start: 0,
@@ -225,18 +235,11 @@
     ```python
     from b24pysdk.errors import BitrixAPIError, BitrixSDKException
     try:
-        bitrix_response = client.crm.deal.recurring.list(select=[
-            "ID",
-            "DEAL_ID",
-            "ACTIVE",
-            "NEXT_EXECUTION",
-            "IS_LIMIT",
-        ], filter={
+        bitrix_response = client.crm.deal.recurring.list(filter={
             "=ACTIVE": "Y",
             ">COUNTER_REPEAT": 0,
         }, order={
-            "ID": "DESC",
-            "deal_id": "ASC",
+            "DEAL_ID": "ASC",
         }, start=0).response
         result = bitrix_response.result
         print(result)
@@ -255,16 +258,12 @@
 
     try:
         bitrix_response = client.crm.deal.recurring.list(
-            select=[
-                "ID",
-                "DEAL_ID",
-                "ACTIVE",
-            ],
             filter={
                 "=ACTIVE": "Y",
+                ">COUNTER_REPEAT": 0,
             },
             order={
-                "ID": "ASC",
+                "DEAL_ID": "ASC",
             },
         ).as_list().response
         result = bitrix_response.result
@@ -290,16 +289,9 @@
 
     try:
         bitrix_response = client.crm.deal.recurring.list(
-            select=[
-                "ID",
-                "DEAL_ID",
-                "ACTIVE",
-            ],
             filter={
                 "=ACTIVE": "Y",
-            },
-            order={
-                "ID": "DESC",
+                ">COUNTER_REPEAT": 0,
             },
         ).as_list_fast(descending=True).response
         result = bitrix_response.result
@@ -327,8 +319,8 @@
             ->call(
                 'crm.deal.recurring.list',
                 [
-                    'order' => ['deal_id' => 'ASC'],
-                    'filter' => ['>COUNTER_REPEAT' => 0],
+                    'order' => ['DEAL_ID' => 'ASC'],
+                    'filter' => ['=ACTIVE' => 'Y', '>COUNTER_REPEAT' => 0],
                 ]
             );
 
@@ -348,8 +340,8 @@
     BX24.callMethod(
         'crm.deal.recurring.list',
         {
-            order: { deal_id: 'ASC' },
-            filter: { '>COUNTER_REPEAT': 0 }
+            order: { DEAL_ID: 'ASC' },
+            filter: { '=ACTIVE': 'Y', '>COUNTER_REPEAT': 0 }
         },
         function(result)
         {
@@ -373,8 +365,8 @@
     $result = CRest::call(
         'crm.deal.recurring.list',
         [
-            'order' => ['deal_id' => 'ASC'],
-            'filter' => ['>COUNTER_REPEAT' => 0],
+            'order' => ['DEAL_ID' => 'ASC'],
+            'filter' => ['=ACTIVE' => 'Y', '>COUNTER_REPEAT' => 0],
         ]
     );
 
@@ -389,9 +381,10 @@
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "crm.deal.recurring.list", b24.Params{
     	"order": b24.Params{
-    		"deal_id": "ASC",
+    		"DEAL_ID": "ASC",
     	},
     	"filter": b24.Params{
+    		"=ACTIVE":         "Y",
     		">COUNTER_REPEAT": 0,
     	},
     }, b24.WithIdempotent())
@@ -400,12 +393,12 @@
     }
 
     var items []struct {
-    	ID         b24.ID `json:"id"`
-    	DealID     string `json:"deal_id"`
-    	BasedID    string `json:"based_id"`
-    	Active     string `json:"ACTIVE"`
-    	CategoryID string `json:"category_id"`
-    	IsLimit    string `json:"IS_LIMIT"`
+    	ID            b24.ID `json:"ID"`
+    	DealID        b24.ID `json:"DEAL_ID"`
+    	BasedID       string `json:"BASED_ID"`
+    	Active        string `json:"ACTIVE"`
+    	IsLimit       string `json:"IS_LIMIT"`
+    	NextExecution string `json:"NEXT_EXECUTION"`
     }
     if err := json.Unmarshal(res.Result, &items); err != nil {
     	return fmt.Errorf("разбор ответа: %w", err)
@@ -427,49 +420,24 @@
 
 HTTP-статус: **200**
 
-В примере показаны две записи первой страницы.
+В примере два активных шаблона. Шаблон `ID = 5` каждый день создает сделку из сделки-шаблона `6555`, которую скопировали из сделки `6531`. Шаблон `ID = 15` раз в месяц создает сделку из сделки-шаблона `7575` в воронке `2` до 5 марта 2027 года.
 
 ```json
 {
     "result": [
         {
-            "id": "1",
-            "deal_id": "575",
-            "based_id": "573",
-            "ACTIVE": "N",
-            "category_id": "1",
-            "IS_LIMIT": "T",
-            "COUNTER_REPEAT": "2",
-            "LIMIT_REPEAT": "2",
-            "LIMIT_DATE": "",
-            "START_DATE": "2020-06-15T03:00:00+03:00",
-            "NEXT_EXECUTION": "",
-            "LAST_EXECUTION": "2020-06-17T01:00:00+03:00",
-            "PARAMS": {
-                "MODE": "multiple",
-                "SINGLE_BEFORE_START_DATE_TYPE": "day",
-                "SINGLE_BEFORE_START_DATE_VALUE": 0,
-                "MULTIPLE_TYPE": "day",
-                "MULTIPLE_INTERVAL": 1,
-                "OFFSET_BEGINDATE_TYPE": "day",
-                "OFFSET_BEGINDATE_VALUE": 1,
-                "OFFSET_CLOSEDATE_TYPE": "day",
-                "OFFSET_CLOSEDATE_VALUE": 1
-            }
-        },
-        {
-            "id": "5",
-            "deal_id": "6555",
-            "based_id": "6531",
+            "ID": "5",
+            "DEAL_ID": "6555",
+            "BASED_ID": "6531",
             "ACTIVE": "Y",
-            "category_id": "9",
+            "CATEGORY_ID": "9",
             "IS_LIMIT": "N",
-            "COUNTER_REPEAT": "471",
+            "COUNTER_REPEAT": "762",
             "LIMIT_REPEAT": null,
             "LIMIT_DATE": "",
             "START_DATE": "2024-11-21T03:00:00+03:00",
-            "NEXT_EXECUTION": "2026-03-07T01:00:00+03:00",
-            "LAST_EXECUTION": "2026-03-06T01:00:00+03:00",
+            "NEXT_EXECUTION": "2026-12-23T00:00:00+03:00",
+            "LAST_EXECUTION": "2026-12-22T00:00:00+03:00",
             "PARAMS": {
                 "MODE": "multiple",
                 "SINGLE_BEFORE_START_DATE_TYPE": "day",
@@ -481,18 +449,42 @@ HTTP-статус: **200**
                 "OFFSET_CLOSEDATE_TYPE": "day",
                 "OFFSET_CLOSEDATE_VALUE": 0
             }
+        },
+        {
+            "ID": "15",
+            "DEAL_ID": "7575",
+            "BASED_ID": "7571",
+            "ACTIVE": "Y",
+            "CATEGORY_ID": "2",
+            "IS_LIMIT": "D",
+            "COUNTER_REPEAT": "10",
+            "LIMIT_REPEAT": null,
+            "LIMIT_DATE": "2027-03-05T03:00:00+03:00",
+            "START_DATE": "2026-04-05T03:00:00+03:00",
+            "NEXT_EXECUTION": "2027-01-05T00:00:00+03:00",
+            "LAST_EXECUTION": "2026-12-22T00:00:00+03:00",
+            "PARAMS": {
+                "MODE": "multiple",
+                "SINGLE_BEFORE_START_DATE_TYPE": null,
+                "SINGLE_BEFORE_START_DATE_VALUE": 0,
+                "MULTIPLE_TYPE": "month",
+                "MULTIPLE_INTERVAL": 1,
+                "OFFSET_BEGINDATE_TYPE": "day",
+                "OFFSET_BEGINDATE_VALUE": 1,
+                "OFFSET_CLOSEDATE_TYPE": "month",
+                "OFFSET_CLOSEDATE_VALUE": 2
+            }
         }
     ],
-    "total": 55,
-    "next": 50,
+    "total": 2,
     "time": {
-        "start": 1772757008,
-        "finish": 1772757008.649235,
-        "duration": 0.6492350101470947,
-        "processing": 0,
-        "date_start": "2026-03-06T03:30:08+03:00",
-        "date_finish": "2026-03-06T03:30:08+03:00",
-        "operating_reset_at": 1772757608,
+        "start": 1797939928.01656,
+        "finish": 1797939928.062402,
+        "duration": 0.04584193229675293,
+        "processing": 0.009150981903076172,
+        "date_start": "2026-12-22T14:45:28+03:00",
+        "date_finish": "2026-12-22T14:45:28+03:00",
+        "operating_reset_at": 1797940500,
         "operating": 0
     }
 }
@@ -504,11 +496,11 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`recurring_deal[]`](./crm-deal-recurring-get.md#recurring-deal) | Массив настроек шаблонов регулярных сделок.
+[`recurring_deal[]`](./crm-deal-recurring-get.md#recurring-deal) | Массив настроек шаблонов регулярных сделок, не больше 50 записей.
 
-Описание полей элемента приведено в методе [crm.deal.recurring.get](./crm-deal-recurring-get.md) ||
+Каждый элемент содержит поля `ID`, `DEAL_ID`, `BASED_ID`, `ACTIVE`, `CATEGORY_ID`, `IS_LIMIT`, `COUNTER_REPEAT`, `LIMIT_REPEAT`, `LIMIT_DATE`, `START_DATE`, `NEXT_EXECUTION`, `LAST_EXECUTION` и `PARAMS` — так же, как ответ метода [crm.deal.recurring.get](./crm-deal-recurring-get.md). Описание полей — в разделе [Тип recurring_deal](./crm-deal-recurring-get.md#recurring-deal) ||
 || **total**
-[`integer`](../../../data-types.md) | Общее количество найденных записей ||
+[`integer`](../../../data-types.md) | Общее количество найденных записей. Учитывает только записи, доступные пользователю: фильтр по правам применяется в самом запросе ||
 || **next**
 [`integer`](../../../data-types.md) | Значение, которое нужно передать в параметр `start` следующего запроса, чтобы получить следующую страницу.
 
@@ -533,22 +525,22 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `Access denied` | Недостаточно прав для чтения сделок ||
-|| `Parameter 'order' must be array` | В параметр `order` передан не объект ||
-|| `Parameter 'filter' must be array` | В параметр `filter` передан не объект ||
-|| `Failed to get list. General error` | Не удалось получить список из-за внутренней ошибки ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | Пустое значение | `Access denied.` | Нет права «чтения» сделок ||
+|| `400` | Пустое значение | `Parameter 'order' must be array.` | В параметр `order` передан не объект ||
+|| `400` | Пустое значение | `Parameter 'filter' must be array.` | В параметр `filter` передан не объект ||
+|| `400` | Пустое значение | `Failed to get list. General error.` | Не удалось получить список из-за внутренней ошибки ||
 |#
 
 {% include [системные ошибки](../../../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 
-- [{#T}](./crm-deal-recurring-fields.md)
-- [{#T}](./crm-deal-recurring-get.md)
 - [{#T}](./crm-deal-recurring-add.md)
 - [{#T}](./crm-deal-recurring-update.md)
+- [{#T}](./crm-deal-recurring-get.md)
 - [{#T}](./crm-deal-recurring-delete.md)
 - [{#T}](./crm-deal-recurring-expose.md)
-
+- [{#T}](./crm-deal-recurring-fields.md)
+- [{#T}](../../rest-v3/recurring/crm-entity-recurring-list-rest-v3.md)
 

@@ -11,11 +11,19 @@
 
 > Scope: [`crm`](../../../scopes/permissions.md)
 >
-> Кто может выполнять метод: пользователь с правом «удаления» сделки-шаблона в ее воронке
+> Кто может выполнять метод: пользователь с правом «удаления» сделки-шаблона
 
-Метод `crm.deal.recurring.delete` удаляет существующую настройку для шаблона регулярной сделки. Он подходит, когда нужно удалить запись о шаблоне регулярной сделки, если связанная сделка уже отсутствует. 
+Метод `crm.deal.recurring.delete` удаляет настройки повторения шаблона регулярной сделки.
 
-Для удаления шаблона регулярной сделки можно использовать метод [crm.deal.delete](../crm-deal-delete.md). При его использовании удаляется сделка и настроенный шаблон регулярности.   
+{% note warning "" %}
+
+В текущей реализации метод всегда возвращает ошибку. Для существующих настроек он отвечает `Deleting is impossible. Connected recurring deal exists.`, потому что сделка-шаблон `DEAL_ID` существует, а без нее настроек уже нет. Чтобы удалить шаблон, удалите сделку-шаблон методом [crm.deal.delete](../crm-deal-delete.md): настройки повторения удаляются вместе с ней, и после этого [crm.deal.recurring.get](./crm-deal-recurring-get.md) возвращает `Recurring deal is not found.` Исходная сделка `BASED_ID` и сделки, уже созданные по шаблону, при этом не удаляются.
+
+Чтобы остановить создание сделок и сохранить шаблон, передайте `ACTIVE = N` в метод [crm.deal.recurring.update](./crm-deal-recurring-update.md) без полей `PARAMS`, `IS_LIMIT`, `LIMIT_REPEAT`, `LIMIT_DATE` и `START_DATE`.
+
+Примеры кода ниже показывают формат вызова, а ответ на него — ошибка из раздела «Обработка ошибок».
+
+{% endnote %}
 
 ## Параметры метода
 
@@ -25,7 +33,7 @@
 || **Название**
 `тип` | **Описание** ||
 || **id^*^**
-[`integer`](../../../data-types.md) | Идентификатор настройки шаблона регулярной сделки.
+[`integer`](../../../data-types.md) | Идентификатор настроек повторения `ID`, например `15`.
 
 Идентификатор можно получить с помощью методов [crm.deal.recurring.list](./crm-deal-recurring-list.md) или [crm.deal.recurring.add](./crm-deal-recurring-add.md) ||
 |#
@@ -80,7 +88,7 @@
         console.error(response.getErrorMessages().join('; '))
       } else {
         const result = response.getData()!.result
-        console.info('Recurring setting deleted:', result)
+        console.info('Method response:', result)
       }
     } catch (error) {
       // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
@@ -114,7 +122,7 @@
           }
 
           const result = response.getData().result
-          console.info('Recurring setting deleted:', result)
+          console.info('Method response:', result)
         } catch (error) {
           // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
           console.error(error)
@@ -131,7 +139,7 @@
     from b24pysdk.errors import BitrixAPIError, BitrixSDKException
 
     try:
-        bitrix_response = client.crm.deal.recurring.delete(bitrix_id=77).response
+        bitrix_response = client.crm.deal.recurring.delete(bitrix_id=15).response
         result = bitrix_response.result
         print(result)
     except BitrixAPIError as error:
@@ -220,7 +228,7 @@
     if err := json.Unmarshal(res.Result, &ok); err != nil {
     	return fmt.Errorf("разбор ответа: %w", err)
     }
-    fmt.Println("выполнено:", ok)
+    fmt.Println("ответ метода:", ok)
     ```
 
 {% endlist %}
@@ -228,6 +236,8 @@
 ## Обработка ответа
 
 HTTP-статус: **200**
+
+Такой ответ предусмотрен кодом метода, но в текущей реализации метод его не возвращает: реальный ответ на вызов с существующим `id` — ошибка `Deleting is impossible. Connected recurring deal exists.`, ее пример приведен ниже.
 
 ```json
 {
@@ -272,21 +282,24 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `id is not defined or invalid` | В параметр `id` передано пустое или некорректное значение ||
-|| `Recurring is not allowed` | Регулярные сделки недоступны в Битрикс24 ||
-|| `Recurring deal is not found` | Настройка шаблона регулярной сделки не найдена или связанная сделка-шаблон не существует ||
-|| `Deleting is impossible. Connected recurring deal exists` | Нельзя удалить настройку, пока существует связанная сделка-шаблон ||
-|| `Access denied` | Нет права на удаление сделки-шаблона в ее воронке ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | Пустое значение | `ID is not defined or invalid.` | Параметр `id` не передан, равен `0` или не является целым числом ||
+|| `400` | Пустое значение | `Recurring is not allowed` | Регулярные сделки недоступны на тарифе Битрикс24 ||
+|| `400` | Пустое значение | `Recurring deal is not found.` | Настроек повторения с переданным `id` нет, например их уже удалили вместе со сделкой-шаблоном ||
+|| `400` | Пустое значение | `Access denied.` | Нет права «удаления» сделки-шаблона. Право проверяется раньше связи со сделкой-шаблоном, поэтому без него на существующий `id` приходит эта ошибка, а не `Deleting is impossible. Connected recurring deal exists.` ||
+|| `400` | Пустое значение | `Deleting is impossible. Connected recurring deal exists.` | Ответ на вызов с существующим `id`: сделка-шаблон `DEAL_ID` существует. Удалите ее методом [crm.deal.delete](../crm-deal-delete.md) ||
 |#
 
 {% include [системные ошибки](../../../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 
-- [{#T}](./crm-deal-recurring-fields.md)
-- [{#T}](./crm-deal-recurring-get.md)
-- [{#T}](./crm-deal-recurring-list.md)
 - [{#T}](./crm-deal-recurring-add.md)
 - [{#T}](./crm-deal-recurring-update.md)
+- [{#T}](./crm-deal-recurring-get.md)
+- [{#T}](./crm-deal-recurring-list.md)
 - [{#T}](./crm-deal-recurring-expose.md)
+- [{#T}](./crm-deal-recurring-fields.md)
+- [{#T}](../crm-deal-delete.md)
+- [{#T}](./events/on-crm-deal-recurring-delete.md)
+- [{#T}](../../rest-v3/recurring/crm-entity-recurring-delete-rest-v3.md)

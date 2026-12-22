@@ -69,7 +69,6 @@
 
     declare const $b24: B24Frame
 
-    // Shape of the user field object returned in result
     // Shape of the payload returned in result (match the "response handling" section of the page)
     type UserFieldResult = {
       ID: string
@@ -345,7 +344,7 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **ID**
-[`integer`](../../data-types.md) | Идентификатор пользовательского поля ||
+[`integer`](../../data-types.md) | Идентификатор пользовательского поля. Приходит строкой, например `"1325"` ||
 || **ENTITY_ID**
 [`string`](../../data-types.md) | Код объекта, к которому привязано поле ||
 || **FIELD_NAME**
@@ -355,7 +354,7 @@ HTTP-статус: **200**
 || **XML_ID**
 [`string`](../../data-types.md) | Внешний идентификатор ||
 || **SORT**
-[`integer`](../../data-types.md) | Порядок сортировки ||
+[`integer`](../../data-types.md) | Порядок сортировки. Приходит строкой, например `"220"` ||
 || **MULTIPLE**
 [`char`](../../data-types.md) | Признак множественного значения. Возможные значения:
 - `Y` — множественное
@@ -365,28 +364,38 @@ HTTP-статус: **200**
 - `Y` — обязательное
 - `N` — не обязательное ||
 || **SHOW_FILTER**
-[`char`](../../data-types.md) | Показ в фильтре списка ||
+[`char`](../../data-types.md) | Показ в фильтре списка. Возможные значения:
+- `Y` — да
+- `N` — нет ||
 || **SHOW_IN_LIST**
-[`char`](../../data-types.md) | Показ в списке ||
+[`char`](../../data-types.md) | Показ в списке. Возможные значения:
+- `Y` — да
+- `N` — нет ||
 || **EDIT_IN_LIST**
-[`char`](../../data-types.md) | Разрешено редактирование в списке ||
+[`char`](../../data-types.md) | Разрешено редактирование значения пользователем. Возможные значения:
+- `Y` — да
+- `N` — нет ||
 || **IS_SEARCHABLE**
-[`char`](../../data-types.md) | Значение участвует в поиске ||
+[`char`](../../data-types.md) | Значение участвует в поиске. Возможные значения:
+- `Y` — да
+- `N` — нет ||
 || **EDIT_FORM_LABEL**
-[`object`](../../data-types.md) | Локализованные подписи в форме редактирования ||
+[`object`](../../data-types.md) | Подписи в форме редактирования. Ключ — код языка портала, значение — строка ||
 || **LIST_COLUMN_LABEL**
-[`object`](../../data-types.md) | Локализованные заголовки колонки в списке ||
+[`object`](../../data-types.md) | Заголовки колонки в списке. Формат как у `EDIT_FORM_LABEL` ||
 || **LIST_FILTER_LABEL**
-[`object`](../../data-types.md) | Локализованные подписи в фильтре списка ||
+[`object`](../../data-types.md) | Подписи в фильтре списка. Формат как у `EDIT_FORM_LABEL` ||
 || **ERROR_MESSAGE**
-[`object`](../../data-types.md) | Локализованные тексты ошибок валидации ||
+[`object`](../../data-types.md) | Тексты ошибок валидации. Формат как у `EDIT_FORM_LABEL` ||
 || **HELP_MESSAGE**
-[`object`](../../data-types.md) | Локализованные подсказки для поля ||
+[`object`](../../data-types.md) | Подсказки для поля. Формат как у `EDIT_FORM_LABEL` ||
 || **SETTINGS**
-[`object`](../../data-types.md) | Дополнительные настройки поля [(подробное описание)](#settings) ||
+[`object`](../../data-types.md) | Дополнительные настройки поля, состав зависит от `USER_TYPE_ID` [(подробное описание)](#settings) ||
 |#
 
 #### Объект SETTINGS {#settings}
+
+В таблице — настройки типа `string`. Настройки типов `double`, `datetime` и `boolean` показаны в примере ответа [task.item.userfield.getlist](./task-item-user-field-get-list.md), значения, которые можно задать, — в [task.item.userfield.add](./task-item-user-field-add.md#settings)
 
 #|
 || **Название**
@@ -412,7 +421,7 @@ HTTP-статус: **400**
 ```json
 {
     "error": "ERROR_CORE",
-    "error_description": "ID is not defined or invalid."
+    "error_description": "ID is not defined or invalid.<br>"
 }
 ```
 
@@ -422,9 +431,12 @@ HTTP-статус: **400**
 
 #|
 || **Статус** | **Код** | **Описание** | **Значение** ||
-|| `400` | `ERROR_CORE` | No parameters found | Не передан обязательный параметр `ID` ||
-|| `400` | `ERROR_CORE` | ID is not defined or invalid | В параметре `ID` передано нечисловое значение или значение `<= 0` ||
-|| `400` | `ERROR_NOT_FOUND` | The entity with ID '{ID}' is not found | Пользовательское поле с указанным `ID` не найдено ||
+|| `400` | `ERROR_CORE` | No parameters found.<br> | Не передан обязательный параметр `ID` ||
+|| `400` | `ERROR_CORE` | ID is not defined or invalid.<br> | В параметре `ID` передано нечисловое значение или значение `<= 0` ||
+|| `400` | `ERROR_CORE` | The entity with ID '{ID}' is not found.<br> | Пользовательское поле с указанным `ID` не найдено ||
+|| `400` | `ERROR_CORE` | Access denied.<br> | Поле с указанным `ID` не относится к задачам ||
+|| `400` | `ERROR_CORE` | Action not allowed<br> | На тарифе Битрикс24 нет пользовательских полей в задачах ||
+
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

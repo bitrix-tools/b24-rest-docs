@@ -13,7 +13,9 @@
 >
 > Кто может выполнять метод: администратор
 
-Метод `task.item.userfield.delete` удаляет пользовательское поле задачи.
+Метод `task.item.userfield.delete` удаляет пользовательское поле задачи вместе со значениями этого поля во всех задачах. Удаление необратимо: значения не восстановить, даже если создать поле с тем же кодом заново.
+
+Не удаляйте системные поля `UF_CRM_TASK`, `UF_MAIL_MESSAGE` и `UF_TASK_WEBDAV_FILES`: метод удалит поле, и связи задач с CRM, письмами или файлами пропадут.
 
 ## Параметры метода
 
@@ -269,7 +271,7 @@ HTTP-статус: **400**
 ```json
 {
     "error": "ERROR_CORE",
-    "error_description": "ID is not defined or invalid."
+    "error_description": "ID is not defined or invalid.<br>"
 }
 ```
 
@@ -279,10 +281,13 @@ HTTP-статус: **400**
 
 #|
 || **Статус** | **Код** | **Описание** | **Значение** ||
-|| `400` | `ERROR_CORE` | TASKS_ERROR_EXCEPTION_#0; Invalid arguments for Bitrix\Tasks\Integration\Rest\Task\UserField::delete; 0/TE | Не передан обязательный параметр `ID` ||
-|| `400` | `ERROR_CORE` | ID is not defined or invalid | В параметр `ID` передано нечисловое значение или значение `<= 0` ||
-|| `400` | `ERROR_NOT_FOUND` | The entity with ID '{ID}' is not found | Пользовательское поле с указанным `ID` не найдено ||
-|| `400` | `ERROR_CORE` | Access denied | Недостаточно прав для удаления пользовательского поля ||
+|| `400` | `ERROR_CORE` | TASKS_ERROR_EXCEPTION_#0; Invalid arguments for Bitrix\Tasks\Integration\Rest\Task\UserField::delete; 0/TE<br> | Не передан обязательный параметр `ID` ||
+|| `400` | `ERROR_CORE` | ID is not defined or invalid.<br> | В параметр `ID` передано нечисловое значение или значение `<= 0` ||
+|| `400` | `ERROR_CORE` | The entity with ID '{ID}' is not found.<br> | Пользовательское поле с указанным `ID` не найдено ||
+|| `400` | `ERROR_CORE` | Access denied.<br> | Поле с указанным `ID` не относится к задачам ||
+|| `400` | `ERROR_CORE` | Access denied.<br> | Недостаточно прав для удаления пользовательского поля: метод доступен только администратору ||
+|| `400` | `ERROR_CORE` | Action not allowed<br> | На тарифе Битрикс24 нет пользовательских полей в задачах ||
+
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

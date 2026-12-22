@@ -1,4 +1,4 @@
-# Получить поля пользовательского поля task.item.userfield.getfields
+# Получить описание параметров пользовательского поля task.item.userfield.getfields
 
 {% note tip "" %}
 
@@ -13,7 +13,7 @@
 >
 > Кто может выполнять метод: любой пользователь
 
-Метод `task.item.userfield.getfields` получает список полей для пользовательских полей задач.
+Метод `task.item.userfield.getfields` получает описание параметров пользовательского поля задачи: тип каждого параметра и признаки, можно ли его передать в [task.item.userfield.add](./task-item-user-field-add.md) и изменить методом [task.item.userfield.update](./task-item-user-field-update.md).
 
 ## Параметры метода
 
@@ -325,7 +325,7 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`object`](../../data-types.md) | Описание доступных полей пользовательского поля. Каждый ключ объекта содержит описание поля [(подробное описание)](#result) ||
+[`object`](../../data-types.md) | Описание параметров пользовательского поля. Ключ — код параметра [(подробное описание)](#result), значение — объект описания параметра [(подробное описание)](#field-description) ||
 || **total**
 [`integer`](../../data-types.md) | Сейчас возвращает `0` ||
 || **time**
@@ -338,21 +338,21 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **ID**
-[`integer`](../../data-types.md) | Идентификатор. Только для чтения ||
+[`integer`](../../data-types.md) | Идентификатор поля. Только для чтения: назначается при создании ||
 || **ENTITY_ID**
-[`string`](../../data-types.md) | Объект ||
+[`string`](../../data-types.md) | Код объекта, к которому привязано поле. Для задач всегда `TASKS_TASK`, метод подставляет его сам. Неизменяемое ||
 || **FIELD_NAME**
-[`string`](../../data-types.md) | Код. Неизменяемое ||
+[`string`](../../data-types.md) | Код поля с префиксом `UF_`. Задается при создании, неизменяемое ||
 || **USER_TYPE_ID**
-[`string`](../../data-types.md) | Тип данных. Неизменяемое ||
+[`string`](../../data-types.md) | Тип данных поля. Задается при создании, неизменяемое ||
 || **XML_ID**
 [`string`](../../data-types.md) | Внешний идентификатор ||
 || **SORT**
 [`integer`](../../data-types.md) | Сортировка ||
 || **MULTIPLE**
-[`char`](../../data-types.md) | Множественное ||
+[`char`](../../data-types.md) | Множественное, `Y` или `N`. Метод не помечает параметр неизменяемым, но [task.item.userfield.update](./task-item-user-field-update.md) его не меняет ||
 || **MANDATORY**
-[`char`](../../data-types.md) | Обязательное ||
+[`char`](../../data-types.md) | Обязательное, `Y` или `N` ||
 || **SHOW_FILTER**
 [`char`](../../data-types.md) | Показывать в фильтре списка ||
 || **SHOW_IN_LIST**
@@ -362,7 +362,7 @@ HTTP-статус: **200**
 || **IS_SEARCHABLE**
 [`char`](../../data-types.md) | Значения поля участвуют в поиске ||
 || **EDIT_FORM_LABEL**
-[`string`](../../data-types.md) | Подпись в форме редактирования ||
+[`string`](../../data-types.md) | Подпись в форме редактирования. Метод описывает подписи типом `string`, но в [task.item.userfield.add](./task-item-user-field-add.md) и [task.item.userfield.update](./task-item-user-field-update.md) их можно передать и объектом с кодами языков. Это относится ко всем подписям ниже ||
 || **LIST_COLUMN_LABEL**
 [`string`](../../data-types.md) | Заголовок в списке ||
 || **LIST_FILTER_LABEL**
@@ -372,9 +372,9 @@ HTTP-статус: **200**
 || **HELP_MESSAGE**
 [`string`](../../data-types.md) | Подсказка ||
 || **LIST**
-[`uf_enum_element`](../../data-types.md#uf_enum_element) | Элементы списка. Множественное ||
+[`uf_enum_element`](../../data-types.md#uf_enum_element) | Варианты значений для типа `enumeration`. Множественное. Карточка задачи не работает с типом `enumeration`, поэтому для задач параметр обычно не нужен ||
 || **SETTINGS**
-[`object`](../../data-types.md) | Дополнительные настройки ||
+[`object`](../../data-types.md) | Дополнительные настройки. Состав зависит от типа `USER_TYPE_ID`, описание — в [task.item.userfield.add](./task-item-user-field-add.md#settings) ||
 |#
 
 #### Объект описания поля {#field-description}
@@ -383,20 +383,22 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **type**
-[`string`](../../data-types.md) | Тип данных поля ||
+[`string`](../../data-types.md) | Внутренний тип данных портала, например `int`, `string`, `char`, `object`, `uf_enum_element` ||
 || **title**
 [`string`](../../data-types.md) | Название поля ||
 || **isReadOnly**
-[`boolean`](../../data-types.md) | Признак поля только для чтения ||
+[`boolean`](../../data-types.md) | `true` — параметр только для чтения, передавать его в `add` и `update` не нужно. Ключа нет, если параметр можно передавать ||
 || **isImmutable**
-[`boolean`](../../data-types.md) | Признак неизменяемого поля ||
+[`boolean`](../../data-types.md) | `true` — параметр задается только при создании, `update` его не меняет. Ключа нет, если параметр можно менять ||
 || **isMultiple**
-[`boolean`](../../data-types.md) | Признак множественного поля ||
+[`boolean`](../../data-types.md) | `true` — параметр принимает массив значений. Ключа нет, если значение одно ||
 |#
 
 ## Обработка ошибок
 
 {% include notitle [обработка ошибок](../../../_includes/error-info.md) %}
+
+Если на тарифе Битрикс24 нет пользовательских полей в задачах, метод вернет ошибку `ERROR_CORE` с текстом `Action not allowed<br>`.
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 

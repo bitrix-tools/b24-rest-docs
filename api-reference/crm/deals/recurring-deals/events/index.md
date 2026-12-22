@@ -74,6 +74,6 @@
 || **Событие** | **Вызывается** ||
 || [onCrmDealRecurringAdd](./on-crm-deal-recurring-add.md) | При создании шаблона регулярной сделки вручную или методом [crm.deal.recurring.add](../crm-deal-recurring-add.md) ||
 || [onCrmDealRecurringUpdate](./on-crm-deal-recurring-update.md) | При изменении настроек повторения вручную или методом [crm.deal.recurring.update](../crm-deal-recurring-update.md), после создания сделки по шаблону и когда сделку по расписанию не удалось создать. Порядок вызова описан в блоке [Порядок событий](#order) ||
-|| [onCrmDealRecurringDelete](./on-crm-deal-recurring-delete.md) | При удалении сделки-шаблона вручную, методом [crm.deal.delete](../../crm-deal-delete.md) или [crm.item.delete](../../../universal/crm-item-delete.md). Метод [crm.deal.recurring.delete](../crm-deal-recurring-delete.md) удаляет настройки и вызывает событие, только если сделки-шаблона уже нет ||
+|| [onCrmDealRecurringDelete](./on-crm-deal-recurring-delete.md) | При удалении сделки-шаблона вручную, методом [crm.deal.delete](../../crm-deal-delete.md) или [crm.item.delete](../../../universal/crm-item-delete.md). Метод [crm.deal.recurring.delete](../crm-deal-recurring-delete.md) в текущей реализации всегда возвращает ошибку и событие не вызывает ||
 || [onCrmDealRecurringExpose](./on-crm-deal-recurring-expose.md) | При создании сделки по шаблону — по расписанию или методом [crm.deal.recurring.expose](../crm-deal-recurring-expose.md) ||
 |#

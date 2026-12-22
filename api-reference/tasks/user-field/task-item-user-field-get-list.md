@@ -13,13 +13,13 @@
 >
 > Кто может выполнять метод: любой пользователь
 
-Метод `task.item.userfield.getlist` получает список пользовательских полей задач.
+Метод `task.item.userfield.getlist` получает список пользовательских полей задач. Метод возвращает все поля за один вызов, постраничного вывода нет.
 
 В списке будет три системных поля задач для связи с другими объектами:
 
 - `UF_CRM_TASK` — с объектами CRM
 - `UF_MAIL_MESSAGE` — с письмом Почты
-- `UF_TASK_WEBDAV_FILES` — c файлами Диска
+- `UF_TASK_WEBDAV_FILES` — с файлами Диска
 
 Они созданы на основе пользовательских полей, поэтому есть в списке. Подробнее о связях задачи с другими объектами — в статье [Задачи: обзор методов](../index.md).
 
@@ -41,19 +41,23 @@
 
 Направление сортировки может принимать значения:
 - `asc` — по возрастанию
-- `desc` — по убыванию ||
+- `desc` — по убыванию
+
+Регистр не учитывается. Любое значение, кроме `asc`, работает как `desc`. Если параметр не передан, поля возвращаются без заданного порядка ||
 || **FILTER**
-[`object`](../../data-types.md) | Объект для фильтрации результата вида `{"поле": "значение фильтра", ... }`. Значением фильтруемого поля может быть одиночное значение или массив значений.
+[`object`](../../data-types.md) | Объект для фильтрации результата вида `{"поле": "значение фильтра", ... }`. Значением фильтруемого поля может быть только одиночное значение, условия с массивом значений метод молча пропускает.
 
 Фильтровать можно по полям:
 - `ID` — идентификатор пользовательского поля
 - `FIELD_NAME` — код пользовательского поля
 - `USER_TYPE_ID` — тип пользовательского поля
 - `XML_ID` — внешний идентификатор
-- `MULTIPLE` — множественное, `Y`или `N`
+- `MULTIPLE` — множественное, `Y` или `N`
 - `MANDATORY` — обязательное, `Y` или `N`
 ||
 |#
+
+Метод принимает параметры по порядку, а не по имени: первым передавайте `ORDER`, вторым — `FILTER`. Если передать только `FILTER`, метод примет его за `ORDER` и вернет все поля без фильтрации. Чтобы отфильтровать поля без сортировки, передайте `ORDER` пустым объектом
 
 ## Примеры кода
 
@@ -70,6 +74,9 @@
     -d '{
       "ORDER": {
         "SORT": "ASC"
+      },
+      "FILTER": {
+        "MANDATORY": "N"
       }
     }' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/task.item.userfield.getlist
@@ -84,6 +91,9 @@
     -d '{
       "ORDER": {
         "SORT": "ASC"
+      },
+      "FILTER": {
+        "MANDATORY": "N"
       },
       "auth": "**put_access_token_here**"
     }' \
@@ -117,18 +127,16 @@
     }
 
     try {
-      // task.item.userfield.getlist returns a single page (max 50 records). For the whole result set
-      // use a list helper: $b24.actions.v2.callList.make() returns every record as one
-      // array, $b24.actions.v2.fetchList.make() yields them in chunks (async generator).
-      // NOTE: the list helpers do not accept `order` (it is excluded from their params, so
-      // passing it is a TS error) — keep this call.make + `start` variant when sort matters.
+      // task.item.userfield.getlist returns all user fields in one call, without pages
       const response = await $b24.actions.v2.call.make<UserFieldItem[]>({
         method: 'task.item.userfield.getlist',
         params: {
           ORDER: {
             SORT: 'ASC',
           },
-          start: 0,
+          FILTER: {
+            MANDATORY: 'N',
+          },
         },
         requestId: Text.getUuidRfc4122()
       })
@@ -157,18 +165,16 @@
           // Initialize the SDK inside a Bitrix24 frame
           const $b24 = await B24Js.initializeB24Frame()
 
-          // task.item.userfield.getlist returns a single page (max 50 records). For the whole result set
-          // use a list helper: $b24.actions.v2.callList.make() returns every record as one
-          // array, $b24.actions.v2.fetchList.make() yields them in chunks (async generator).
-          // NOTE: the list helpers do not accept `order` (it is excluded from their params, so
-          // passing it is a TS error) — keep this call.make + `start` variant when sort matters.
+          // task.item.userfield.getlist returns all user fields in one call, without pages
           const response = await $b24.actions.v2.call.make({
             method: 'task.item.userfield.getlist',
             params: {
               ORDER: {
                 SORT: 'ASC',
               },
-              start: 0,
+              FILTER: {
+                MANDATORY: 'N',
+              },
             },
             requestId: B24Js.Text.getUuidRfc4122()
           })
@@ -196,16 +202,23 @@
     ```python
     from b24pysdk.errors import BitrixAPIError, BitrixSDKException
 
-    order = {
-        "SORT": "ASC",
-    }
-
     try:
-        bitrix_response = client.task.item.userfield.getlist(
-            order=order,
-        ).response
-        result = bitrix_response.result
-        print(result)
+        # Метод принимает параметры по порядку: ORDER, затем FILTER.
+        # Обертка client.task.item.userfield.getlist() ставит FILTER перед ORDER,
+        # поэтому с фильтром метод вызывается напрямую через bitrix_token.call_method()
+        response = bitrix_token.call_method(
+            api_method="task.item.userfield.getlist",
+            params={
+                "ORDER": {
+                    "SORT": "ASC",
+                },
+                "FILTER": {
+                    "MANDATORY": "N",
+                },
+            },
+        )
+        for field in response["result"]:
+            print(field["ID"], field["FIELD_NAME"], field["USER_TYPE_ID"])
     except BitrixAPIError as error:
         print(
             "Ошибка Bitrix API",
@@ -229,6 +242,9 @@
                 [
                     'ORDER' => [
                         'SORT' => 'ASC'
+                    ],
+                    'FILTER' => [
+                        'MANDATORY' => 'N'
                     ]
                 ]
             );
@@ -251,6 +267,9 @@
         {
             ORDER: {
                 SORT: 'ASC'
+            },
+            FILTER: {
+                MANDATORY: 'N'
             },
         },
         function(result)
@@ -277,6 +296,9 @@
         [
             'ORDER' => [
                 'SORT' => 'ASC'
+            ],
+            'FILTER' => [
+                'MANDATORY' => 'N'
             ]
         ]
     );
@@ -288,9 +310,14 @@
 
     ```go
     // client и ctx уже созданы — см. раздел «SDK для Go»
+    // Метод принимает параметры по порядку, а b24.Params — это map,
+    // ключи которой уходят в запрос по алфавиту. Ключи "0" и "1" сохраняют порядок ORDER, FILTER
     res, err := client.Core().Call(ctx, "task.item.userfield.getlist", b24.Params{
-    	"ORDER": b24.Params{
+    	"0": b24.Params{
     		"SORT": "ASC",
+    	},
+    	"1": b24.Params{
+    		"MANDATORY": "N",
     	},
     }, b24.WithIdempotent())
     if err != nil {
@@ -495,7 +522,7 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **ID**
-[`integer`](../../data-types.md) | Идентификатор пользовательского поля ||
+[`integer`](../../data-types.md) | Идентификатор пользовательского поля. Приходит строкой, например `"1325"` ||
 || **ENTITY_ID**
 [`string`](../../data-types.md) | Код объекта, к которому привязано поле ||
 || **FIELD_NAME**
@@ -505,7 +532,7 @@ HTTP-статус: **200**
 || **XML_ID**
 [`string`](../../data-types.md) | Внешний идентификатор ||
 || **SORT**
-[`integer`](../../data-types.md) | Значение сортировки ||
+[`integer`](../../data-types.md) | Значение сортировки. Приходит строкой, например `"220"` ||
 || **MULTIPLE**
 [`char`](../../data-types.md) | Признак множественного значения. Возможные значения:
 - `Y` — множественное
@@ -515,20 +542,30 @@ HTTP-статус: **200**
 - `Y` — обязательное
 - `N` — не обязательное ||
 || **SHOW_FILTER**
-[`char`](../../data-types.md) | Показ в фильтре списка ||
+[`char`](../../data-types.md) | Показ в фильтре списка. Возможные значения:
+- `Y` — да
+- `N` — нет ||
 || **SHOW_IN_LIST**
-[`char`](../../data-types.md) | Показ в списке ||
+[`char`](../../data-types.md) | Показ в списке. Возможные значения:
+- `Y` — да
+- `N` — нет ||
 || **EDIT_IN_LIST**
-[`char`](../../data-types.md) | Разрешено редактирование в списке ||
+[`char`](../../data-types.md) | Разрешено редактирование значения пользователем. Возможные значения:
+- `Y` — да
+- `N` — нет ||
 || **IS_SEARCHABLE**
-[`char`](../../data-types.md) | Значение участвует в поиске ||
+[`char`](../../data-types.md) | Значение участвует в поиске. Возможные значения:
+- `Y` — да
+- `N` — нет ||
 || **SETTINGS**
-[`object`](../../data-types.md) | Дополнительные настройки поля, состав зависит от типа `USER_TYPE_ID` ||
+[`object`](../../data-types.md) | Дополнительные настройки поля, состав зависит от типа `USER_TYPE_ID`. Если у поля нет настроек, приходит пустой массив `[]`. Значения, которые можно задать, описаны в [task.item.userfield.add](./task-item-user-field-add.md#settings) ||
 |#
 
 ## Обработка ошибок
 
 {% include notitle [обработка ошибок](../../../_includes/error-info.md) %}
+
+Если на тарифе Битрикс24 нет пользовательских полей в задачах, метод вернет ошибку `ERROR_CORE` с текстом `Action not allowed<br>`.
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 

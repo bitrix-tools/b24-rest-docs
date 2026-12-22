@@ -70,12 +70,13 @@
 #|
 || **Группа методов** | **deal** | **lead** | **contact** | **company** | **quote** | **smartinvoice** | **mycompany** | **smartdocument** | **smartb2edocument** | **smartprocess** ||
 || [Элементы](./rest-v3/items/index.md) | + | + | + | + | + | + | + | — | — | + ||
-|| Основной контакт `setprimarycontact` | + | + | — | — | + | + | — | + | + | + ||
-|| Основная компания контакта `setprimarycompany` | — | — | + | — | — | — | — | — | — | — ||
-|| Права на элемент `permissions.get` | + | + | + | + | + | + | — | — | — | + ||
-|| Создание сделки из предложения `convert` | — | — | — | — | + | — | — | — | — | — ||
+|| [Основной контакт](./rest-v3/items/crm-entity-set-primary-contact-rest-v3.md) `setprimarycontact` | + | + | — | — | + | + | — | + | + | + ||
+|| [Основная компания контакта](./rest-v3/items/crm-contact-set-primary-company-rest-v3.md) `setprimarycompany` | — | — | + | — | — | — | — | — | — | — ||
+|| [Права на элемент](./rest-v3/items/crm-entity-permissions-get-rest-v3.md) `permissions.get` | + | + | + | + | + | + | — | — | — | + ||
+|| [Создание сделки из предложения](./rest-v3/items/crm-quote-convert-rest-v3.md) `convert` | — | — | — | — | + | — | — | — | — | — ||
+|| [Создание счета или предложения из сделки](./rest-v3/items/crm-deal-convert-rest-v3.md) `convert` | + | — | — | — | — | — | — | — | — | — ||
 || [Конвертация лида](./rest-v3/items/crm-lead-convert-rest-v3.md) `convert` | — | + | — | — | — | — | — | — | — | — ||
-|| [Основная моя компания](./rest-v3/items/index.md) `getdefault`, `setdefault` | — | — | — | — | — | — | + | — | — | — ||
+|| Основная моя компания [getdefault](./rest-v3/items/crm-my-company-get-default-rest-v3.md), [setdefault](./rest-v3/items/crm-my-company-set-default-rest-v3.md) | — | — | — | — | — | — | + | — | — | — ||
 || [Описание полей](./rest-v3/fields/index.md) `field.get`, `field.list` | + | + | + | + | + | + | + | — | — | + ||
 || [Пользовательские поля и обязательность](./rest-v3/fields/index.md) | + | + | + | + | + | + | — | — | — | + ||
 || [Воронки](./rest-v3/categories/index.md) | + | — | + | + | — | — | — | — | — | + ||
@@ -93,7 +94,7 @@
 || [Звонки и чаты открытых линий](./rest-v3/activities/index.md) | + | + | + | + | + | + | — | + | — | + ||
 || [СМС](./rest-v3/activities/index.md) | + | + | + | + | + | + | — | + | — | + ||
 || [Комментарии таймлайна](./rest-v3/timeline-comments/index.md) | + | + | + | + | + | + | + | + | + | + ||
-|| Копирование элемента `copy` | + | + | + | + | + | + | + | — | — | + ||
+|| [Копирование элемента](./rest-v3/items/crm-entity-copy-rest-v3.md) `copy` | + | + | + | + | + | + | + | — | — | + ||
 || [Объединение дубликатов](./rest-v3/items/crm-entity-duplicate-merge-rest-v3.md) `duplicate.merge` | + | + | + | + | + | + | — | — | — | + ||
 || [История изменений](./rest-v3/history/index.md) | + | + | + | + | — | + | — | — | — | + ||
 || [История стадий](./rest-v3/history/index.md) | + | + | — | — | — | + | — | — | — | + ||
@@ -123,6 +124,12 @@
 4. Получите элементы методом [crm.<тип>.list](./rest-v3/items/crm-entity-list-rest-v3.md). Без параметра `select` методы `get` и `list` возвращают только `id`: перечислите нужные поля в `select`
 5. Добавьте к элементу товары, реквизиты или адреса методами соответствующей группы из [обзора методов](#rest-v3)
 
+Как авторизовать запрос вебхуком или токеном приложения, в каком виде приходят `result.item` и `result.items`, как листать списки параметром `pagination`, вызывать методы пакетом и повторять запрос без дублей, описано в обзоре REST 3.0: разделы [Как вызвать новую версию](../rest-v3.md#call), [Единый формат ответа](../rest-v3.md#response), [Параметры списков](../rest-v3.md#list-params), [Пакетный вызов](../rest-v3.md#batch) и [Повторный вызов без дублей](../rest-v3.md#idempotency).
+
+Ошибку REST 3.0 возвращает в объекте `error` с полями `code` и `message`. У ошибок валидации есть еще массив `validation`: в нем указано, какое поле и почему не прошло проверку. Методы предыдущей версии возвращают ошибку в полях `error` и `error_description`.
+
+Отсутствие прав в REST 3.0 не всегда приходит отдельной ошибкой. Если у пользователя нет права на чтение элемента, метод вернет `BITRIX_REST_V3_EXCEPTION_ENTITYNOTFOUNDEXCEPTION`, как для несуществующего `id`. Отказ в праве на изменение, например `CRM_ITEM_UPDATE_ACCESS_DENIED` в [crm.<тип>.update](./rest-v3/items/crm-entity-update-rest-v3.md), приходит в ошибке валидации `BITRIX_REST_V3_EXCEPTION_VALIDATION_REQUESTVALIDATIONEXCEPTION` со статусом 400. Ошибки конкретного метода перечислены на его странице, общие коды REST API и порядок их обработки — в статье [Коды ошибок](../../error-codes.md).
+
 Чем REST 3.0 отличается от предыдущей версии и как перенести на него существующую интеграцию, описано на странице [Переход на новые методы CRM](./migration.md).
 
 {% note tip "Частые кейсы и сценарии" %}
@@ -145,7 +152,7 @@
 
 **Пользователи.** Ответственный за объект CRM хранится в поле `assignedById` в REST 3.0 и универсальных методах и в поле `ASSIGNED_BY_ID` в методах объекта. Данные пользователя можно получить методами [user.get](../user/user-get.md) или [user.search](../user/user-search.md).
 
-**Задачи.** Задачи связывают с объектами CRM через множественное поле `UF_CRM_TASK`. В нем передают массив идентификаторов с префиксом типа объекта, например `["D_10", "C_7"]`. Префиксы перечислены в статье [Типы данных и структура объектов](./data-types.md#object_type). Связь записывают при создании задачи методом [tasks.task.add](../tasks/tasks-task-add.md), а читают — методом [tasks.task.get](../tasks/tasks-task-get.md). Чтобы поле принимало элементы смарт-процесса, у типа объекта включают привязку к задачам параметром `linkedUserFields` в методе [crm.type.update](./universal/user-defined-object-types/crm-type-update.md).
+**Задачи.** Задачи связывают с объектами CRM через множественное поле `UF_CRM_TASK`. В нем передают массив идентификаторов с префиксом типа объекта, например `["D_10", "C_7"]`. Префиксы перечислены в статье [Типы данных и структура объектов](./data-types.md#object_type). Связь записывают при создании задачи методом [tasks.task.add](../tasks/tasks-task-add.md), а читают — методом [tasks.task.get](../tasks/tasks-task-get.md). Чтобы поле принимало элементы смарт-процесса, у типа объекта включают привязку к задачам параметром `linkedUserFields` в методе REST 3.0 [crm.smartprocess.update](./rest-v3/smart-process-types/crm-smart-process-update-rest-v3.md) или в методе предыдущей версии [crm.type.update](./universal/user-defined-object-types/crm-type-update.md).
 
 **Каталог.** Товарные позиции в сделках и коммерческих предложениях берутся из торгового каталога. Управлять товарами можно методами [catalog.product.*](../catalog/product/index.md).
 
@@ -199,9 +206,9 @@
 || [Автоматизация CRM](./automation/index.md) | Запускают webhook-триггеры и регистрируют триггеры приложения ||
 || [Валюты](./currency/index.md) | Управляют валютами CRM, базовой валютой и локализацией ||
 || [Список обзвона](./call-list/index.md) | Создают списки обзвона и управляют их статусами ||
-|| [Поиск и обработка дубликатов](./duplicates/index.md) | Ищут и объединяют дублирующиеся записи CRM ||
+|| [Поиск и обработка дубликатов](./duplicates/index.md) | Ищут и объединяют дублирующиеся записи CRM. Объединять дубликаты в новой интеграции можно методом REST 3.0 [crm.<тип>.duplicate.merge](./rest-v3/items/crm-entity-duplicate-merge-rest-v3.md), поиск дубликатов по телефону и почте есть только здесь ||
 || [Сквозная аналитика](./tracking/index.md) | Создают трейсы и привязывают объекты CRM к источникам обращения ||
-|| [История движения по стадиям](./crm-stage-history-list.md) | Возвращает историю перемещения элементов по стадиям ||
+|| [История движения по стадиям](./crm-stage-history-list.md) | Возвращает историю перемещения элементов по стадиям. Для сделок, лидов, счетов и смарт-процессов историю стадий возвращает метод REST 3.0 [crm.<тип>.stagehistory.list](./rest-v3/history/crm-entity-stage-history-list-rest-v3.md) ||
 |#
 
 ### Предыдущая версия API

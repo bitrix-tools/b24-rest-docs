@@ -5,18 +5,18 @@ items:
     href: index.md
   - name: Создать шаблон регулярной сделки
     href: crm-deal-recurring-add.md
-  - name: Получить список полей шаблона регулярной сделки
-    href: crm-deal-recurring-fields.md
-  - name: Создать новую сделку из шаблона
-    href: crm-deal-recurring-expose.md
-  - name: Изменить существующую настройку для шаблона регулярной сделки
+  - name: Изменить настройку шаблона регулярной сделки
     href: crm-deal-recurring-update.md
-  - name: Получить поля настройки шаблона регулярной сделки по Id
+  - name: Получить настройки шаблона регулярной сделки по id
     href: crm-deal-recurring-get.md
   - name: Получить список настроек шаблонов регулярных сделок
     href: crm-deal-recurring-list.md
-  - name: Удалить существующую настройку для шаблона регулярной сделки
+  - name: Удалить настройку шаблона регулярной сделки
     href: crm-deal-recurring-delete.md
+  - name: Создать новую сделку из шаблона
+    href: crm-deal-recurring-expose.md
+  - name: Получить список полей шаблона регулярной сделки
+    href: crm-deal-recurring-fields.md
   - name: События
     include:
       path: events/b24-toc.yaml

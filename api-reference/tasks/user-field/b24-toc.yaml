@@ -15,5 +15,5 @@ items:
     href: task-item-user-field-delete.md
   - name: Получить список доступных типов данных
     href: task-item-user-field-get-types.md
-  - name: Получить поля пользовательских полей
+  - name: Получить описание параметров пользовательского поля
     href: task-item-user-field-get-fields.md
