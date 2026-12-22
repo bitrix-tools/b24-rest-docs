@@ -11,9 +11,9 @@
 
 > Scope: [`vote`](../scopes/permissions.md)
 >
-> Кто может выполнять метод: пользователь с правами редактирования голосования
+> Кто может выполнять метод: для опроса в чате — автор опроса, для опроса в ленте — автор поста или администратор
 
-Метод `vote.AttachedVote.stop` останавливает активное голосование, запрещая дальнейшее участие в нем.
+Метод `vote.AttachedVote.stop` останавливает голосование. После этого нельзя проголосовать, изменить или отозвать голос. Возобновить голосование можно методом [vote.AttachedVote.resume](./vote.attachedvote.resume.md).
 
 ## Параметры метода
 
@@ -27,7 +27,7 @@
 || **Название**
 `тип` | **Описание** ||
 || **attachId***
-[`integer`](../data-types.md)| Идентификатор прикрепленного голосования, получить можно методами [vote.AttachedVote.get](./vote.attachedvote.get.md) или [vote.AttachedVote.getMany](./vote.attachedvote.getMany.md) ||
+[`integer`](../data-types.md) | Идентификатор прикрепленного голосования — `attach.ID` в ответе метода [vote.AttachedVote.get](./vote.attachedvote.get.md) или `ID` элемента `items` в ответе метода [vote.AttachedVote.getMany](./vote.attachedvote.getMany.md) ||
 |#
 
 ### 2. Через элемент с опросом
@@ -39,16 +39,16 @@
 `тип` | **Описание** ||
 || **moduleId***
 [`string`](../data-types.md) | Идентификатор модуля, возможные значения:
-- `Im` для опроса в чате,
+- `Im` для опроса в чате
 - `blog` для опроса в ленте ||
 || **entityType***
-[`string`](../data-types.md) | Тип объекта, возможные значения:
-- `Bitrix\\Vote\\Attachment\\ImMessageConnector` для опроса в чате,
+[`string`](../data-types.md) | Тип объекта, возможные значения в записи для JSON:
+- `Bitrix\\Vote\\Attachment\\ImMessageConnector` для опроса в чате
 - `Bitrix\\Vote\\Attachment\\BlogPostConnector` для опроса в ленте ||
 || **entityId***
 [`integer`](../data-types.md) | Идентификатор элемента, возможные значения:
-- `id` сообщения чата с опросом, получить можно методом [vote.Integration.Im.send](./vote.integration.im.send.md),
-- `id` поста с опросом в ленте, получить можно методом [log.blogpost.get](../log/log-blogpost-get.md) ||
+- идентификатор сообщения чата с опросом. Для нового опроса это `messageId` из ответа метода [vote.Integration.Im.send](./vote.integration.im.send.md). Если опрос уже есть в чате, найдите сообщение методом [im.dialog.messages.get](../chats/messages/im-dialog-messages-get.md): у сообщения с опросом `COMPONENT_ID` в `params` равен `VoteMessage`
+- идентификатор поста с опросом в ленте — `ID` из ответа метода [log.blogpost.get](../log/log-blogpost-get.md) ||
 |#
 
 ### 3. Через подписанный идентификатор
@@ -59,7 +59,16 @@
 || **Название**
 `тип` | **Описание** ||
 || **signedAttachId***
-[`string`](../data-types.md) | Подписанный идентификатор прикрепления, получить можно методом [vote.AttachedVote.get](./vote.attachedvote.get.md), параметр ответа `signedAttachId` ||
+[`string`](../data-types.md) | Подписанный идентификатор прикрепления — `attach.signedAttachId` в ответе метода [vote.AttachedVote.get](./vote.attachedvote.get.md) ||
+|#
+
+### Общий необязательный параметр
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **actionUuid**
+[`string`](../data-types.md) | Идентификатор действия на стороне клиента длиной до 1000 символов. Значение возвращается инициатору вызова в Pull-событии об изменении голосования и позволяет сопоставить событие с запросом. По умолчанию — пустая строка ||
 |#
 
 ## Примеры кода
@@ -74,7 +83,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"attachId":**put_attach_id**}' \
+    -d '{"attachId":1}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/vote.AttachedVote.stop
     ```
 
@@ -84,7 +93,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"attachId":**put_attach_id**,"auth":"**put_access_token_here**"}' \
+    -d '{"attachId":1,"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/vote.AttachedVote.stop
     ```
 
@@ -105,7 +114,7 @@
       const response = await $b24.actions.v2.call.make<StopVoteResult>({
         method: 'vote.AttachedVote.stop',
         params: {
-          attachId: 123,
+          attachId: 1,
         },
         requestId: Text.getUuidRfc4122()
       })
@@ -137,7 +146,7 @@
           const response = await $b24.actions.v2.call.make({
             method: 'vote.AttachedVote.stop',
             params: {
-              attachId: 123,
+              attachId: 1,
             },
             requestId: B24Js.Text.getUuidRfc4122()
           })
@@ -167,7 +176,7 @@
 
     try:
         bitrix_response = client.vote.attached_vote.stop(
-            attach_id=123,
+            attach_id=1,
         ).response
         result = bitrix_response.result
         print(result)
@@ -186,14 +195,14 @@
 
 - PHP
 
-    ```php  
+    ```php
     try {
         $response = $b24Service
             ->core
             ->call(
                 'vote.AttachedVote.stop',
                 [
-                    'attachId' => **put_attach_id**
+                    'attachId' => 1
                 ]
             );
 
@@ -216,7 +225,7 @@
     BX24.callMethod(
         "vote.AttachedVote.stop",
         {
-            "attachId": **put_attach_id**
+            "attachId": 1
         },
         function(result)
         {
@@ -240,13 +249,26 @@
     $result = CRest::call(
         'vote.AttachedVote.stop',
         [
-            'attachId' => **put_attach_id**
+            'attachId' => 1
         ]
     );
 
     echo '<PRE>';
     print_r($result);
     echo '</PRE>';
+    ```
+
+- Go
+
+    ```go
+    // client и ctx уже созданы — см. раздел «SDK для Go»
+    res, err := client.Core().Call(ctx, "vote.AttachedVote.stop", b24.Params{
+    	"attachId": 1,
+    })
+    if err != nil {
+    	return fmt.Errorf("vote.AttachedVote.stop: %w", err)
+    }
+    fmt.Printf("%s\n", res.Result)
     ```
 
 {% endlist %}
@@ -259,12 +281,14 @@ HTTP-статус: **200**
 {
     "result": [],
     "time": {
-        "start": 1712132792.910734,
-        "finish": 1712132793.530359,
-        "duration": 0.6196250915527344,
-        "processing": 0.032338857650756836,
-        "date_start": "2024-04-03T10:26:32+02:00",
-        "date_finish": "2024-04-03T10:26:33+02:00"
+        "start": 1797939209.884966,
+        "finish": 1797939209.963945,
+        "duration": 0.0789790153503418,
+        "processing": 0.07181596755981445,
+        "date_start": "2026-12-22T14:33:29+03:00",
+        "date_finish": "2026-12-22T14:33:29+03:00",
+        "operating_reset_at": 1797939780,
+        "operating": 0
     }
 }
 ```
@@ -275,19 +299,19 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`array`](../data-types.md) | Пустой массив при успешном выполнении операции ||
+[`array`](../data-types.md) | Пустой массив — голосование остановлено. Такой же ответ придет, если его остановили раньше ||
 || **time**
 [`time`](../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
 
-HTTP-статус: **4xx** 
+HTTP-статус: **400**
 
 ```json
 {
-    "error": "ATTACH_NOT_FOUND",
-    "error_description": "Attach not found"
+    "error": "403",
+    "error_description": "Internal server error."
 }
 ```
 
@@ -296,10 +320,11 @@ HTTP-статус: **4xx**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Сообщение** | **Описание** ||
-|| `100` | Bitrix\Vote\Attach All parameters in the constructor must have real class type | Не передан или некорректен обязательный параметр. Передайте `attachId`, `signedAttachId` либо связку `moduleId` + `entityType` + `entityId` ||
-|| `ATTACH_NOT_FOUND` | Attach not found | Голосование не найдено ||
-|| `ATTACH_READ_ACCESS_DENIED` | Attach read access denied | Нет прав для участия в голосовании ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `403` | Internal server error. | У пользователя нет прав остановить голосование. Это не сбой сервера ||
+|| `400` | `0` | Attach read access denied | У пользователя нет доступа к чату или посту с опросом ||
+|| `400` | `ATTACH_NOT_FOUND` | Attach not found | Голосование не найдено ||
+|| `400` | `100` | Could not find value for parameter {moduleId} | Не указано голосование. Передайте `attachId`, `signedAttachId` либо связку `moduleId` + `entityType` + `entityId` ||
 |#
 
 {% include [системные ошибки](../../_includes/system-errors.md) %}

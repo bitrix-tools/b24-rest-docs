@@ -15,6 +15,12 @@
 
 Метод `vote.AttachedVote.vote` позволяет проголосовать в прикрепленном голосовании.
 
+{% note warning "" %}
+
+Если пользователь уже голосовал, а переголосование запрещено, новый голос не засчитается: метод вернет статус `200` и пустой `result`. Проверяйте, что в ответе есть объект `attach`.
+
+{% endnote %}
+
 ## Параметры метода
 
 Доступно три варианта вызова метода.
@@ -531,12 +537,12 @@ HTTP-статус: **200**
 
 ## Обработка ошибок
 
-HTTP-статус: **403**
+HTTP-статус: **400**
 
 ```json
 {
     "error": "403",
-    "error_description": "Опрос неактивен."
+    "error_description": "Internal server error."
 }
 ```
 
@@ -546,9 +552,9 @@ HTTP-статус: **403**
 
 #|
 || **Код** | **Сообщение** | **Описание** ||
-|| `100` | Bitrix\Vote\Attach All parameters in the constructor must have real class type | Не передан или некорректен обязательный параметр. Передайте `attachId`, `signedAttachId` либо связку `moduleId` + `entityType` + `entityId` ||
+|| `100` | Could not find value for parameter {moduleId} | Не передан или некорректен обязательный параметр. Передайте `attachId`, `signedAttachId` либо связку `moduleId` + `entityType` + `entityId` ||
 || `400` | Cannot save poll. | Не удалось сохранить голосование ||
-|| `403` | The poll is inactive. | Опрос неактивен ||
+|| `403` | Internal server error. | Опрос остановлен. Это не сбой сервера ||
 || `ATTACH_NOT_FOUND` | Attach not found | Прикрепленное голосование не найдено ||
 || `0` | Attach read access denied | Нет прав для участия в голосовании ||
 |#

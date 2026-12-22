@@ -11,9 +11,15 @@
 
 > Scope: [`vote`](../scopes/permissions.md)
 >
-> Кто может выполнять метод: любой пользователь, участвовавший в голосовании
+> Кто может выполнять метод: пользователь, которому доступен чат или пост с опросом
 
-Метод `vote.AttachedVote.recall` отзывает голос пользователя в активном голосовании. Метод работает только с теми голосованиями, в которых активна опция Разрешить переголосование.
+Метод `vote.AttachedVote.recall` отзывает голос текущего пользователя.
+
+{% note warning "" %}
+
+Отозвать голос можно, только если голосование активно и в нем разрешено переголосование. Иначе голос останется, а метод вернет статус `200` и пустой `result`. Проверяйте, что в ответе есть объект `attach`.
+
+{% endnote %}
 
 ## Параметры метода
 
@@ -27,7 +33,7 @@
 || **Название**
 `тип` | **Описание** ||
 || **attachId***
-[`integer`](../data-types.md)| Идентификатор прикрепленного голосования, получить можно методами [vote.AttachedVote.get](./vote.attachedvote.get.md) или [vote.AttachedVote.getMany](./vote.attachedvote.getMany.md) ||
+[`integer`](../data-types.md) | Идентификатор прикрепленного голосования — `attach.ID` в ответе метода [vote.AttachedVote.get](./vote.attachedvote.get.md) или `ID` элемента `items` в ответе метода [vote.AttachedVote.getMany](./vote.attachedvote.getMany.md) ||
 |#
 
 ### 2. Через элемент с опросом
@@ -39,16 +45,16 @@
 `тип` | **Описание** ||
 || **moduleId***
 [`string`](../data-types.md) | Идентификатор модуля, возможные значения:
-- `Im` для опроса в чате,
+- `Im` для опроса в чате
 - `blog` для опроса в ленте ||
 || **entityType***
-[`string`](../data-types.md) | Тип объекта, возможные значения:
-- `Bitrix\\Vote\\Attachment\\ImMessageConnector` для опроса в чате,
+[`string`](../data-types.md) | Тип объекта, возможные значения в записи для JSON:
+- `Bitrix\\Vote\\Attachment\\ImMessageConnector` для опроса в чате
 - `Bitrix\\Vote\\Attachment\\BlogPostConnector` для опроса в ленте ||
 || **entityId***
 [`integer`](../data-types.md) | Идентификатор элемента, возможные значения:
-- `id` сообщения чата с опросом, получить можно методом [vote.Integration.Im.send](./vote.integration.im.send.md),
-- `id` поста с опросом в ленте, получить можно методом [log.blogpost.get](../log/log-blogpost-get.md) ||
+- идентификатор сообщения чата с опросом. Для нового опроса это `messageId` из ответа метода [vote.Integration.Im.send](./vote.integration.im.send.md). Если опрос уже есть в чате, найдите сообщение методом [im.dialog.messages.get](../chats/messages/im-dialog-messages-get.md): у сообщения с опросом `COMPONENT_ID` в `params` равен `VoteMessage`
+- идентификатор поста с опросом в ленте — `ID` из ответа метода [log.blogpost.get](../log/log-blogpost-get.md) ||
 |#
 
 ### 3. Через подписанный идентификатор
@@ -59,7 +65,16 @@
 || **Название**
 `тип` | **Описание** ||
 || **signedAttachId***
-[`string`](../data-types.md) | Подписанный идентификатор прикрепления, получить можно методом [vote.AttachedVote.get](./vote.attachedvote.get.md), параметр ответа `signedAttachId` ||
+[`string`](../data-types.md) | Подписанный идентификатор прикрепления — `attach.signedAttachId` в ответе метода [vote.AttachedVote.get](./vote.attachedvote.get.md) ||
+|#
+
+### Общий необязательный параметр
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **actionUuid**
+[`string`](../data-types.md) | Идентификатор действия на стороне клиента длиной до 1000 символов. Значение возвращается инициатору вызова в Pull-событии об изменении голосования и позволяет сопоставить событие с запросом. По умолчанию — пустая строка ||
 |#
 
 ## Примеры кода
@@ -74,7 +89,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"attachId":"**put_attach_id**"}' \
+    -d '{"attachId":1}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/vote.AttachedVote.recall
     ```
 
@@ -84,7 +99,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"attachId":"**put_attach_id**","auth":"**put_access_token_here**"}' \
+    -d '{"attachId":1,"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/vote.AttachedVote.recall
     ```
 
@@ -100,7 +115,7 @@
 
     // Shape of the payload returned in result (match the "response handling" section of the page)
     type RecallResult = {
-      attach: {
+      attach?: {
         ID: number
         VOTE_ID: number
         COUNTER: number
@@ -124,7 +139,7 @@
       const response = await $b24.actions.v2.call.make<RecallResult>({
         method: 'vote.AttachedVote.recall',
         params: {
-          attachId: '**put_attach_id**',
+          attachId: 1,
         },
         requestId: Text.getUuidRfc4122()
       })
@@ -134,7 +149,11 @@
         console.error(response.getErrorMessages().join('; '))
       } else {
         const result = response.getData()!.result
-        console.info('Recalled vote attach ID:', result.attach.ID, 'isVoted:', result.attach.isVoted)
+        if (result.attach) {
+          console.info('Recalled vote attach ID:', result.attach.ID, 'isVoted:', result.attach.isVoted)
+        } else {
+          console.warn('The vote was not recalled')
+        }
       }
     } catch (error) {
       // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
@@ -156,7 +175,7 @@
           const response = await $b24.actions.v2.call.make({
             method: 'vote.AttachedVote.recall',
             params: {
-              attachId: '**put_attach_id**',
+              attachId: 1,
             },
             requestId: B24Js.Text.getUuidRfc4122()
           })
@@ -168,7 +187,11 @@
           }
 
           const result = response.getData().result
-          console.info('Recalled vote attach ID:', result.attach.ID, 'isVoted:', result.attach.isVoted)
+          if (result.attach) {
+            console.info('Recalled vote attach ID:', result.attach.ID, 'isVoted:', result.attach.isVoted)
+          } else {
+            console.warn('The vote was not recalled')
+          }
         } catch (error) {
           // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
           console.error(error)
@@ -205,14 +228,14 @@
 
 - PHP
 
-    ```php  
+    ```php
     try {
         $response = $b24Service
             ->core
             ->call(
                 'vote.AttachedVote.recall',
                 [
-                    'attachId' => '**put_attach_id**'
+                    'attachId' => 1
                 ]
             );
 
@@ -235,7 +258,7 @@
     BX24.callMethod(
         "vote.AttachedVote.recall",
         {
-            "attachId": "**put_attach_id**"
+            "attachId": 1
         },
         function(result)
         {
@@ -259,7 +282,7 @@
     $result = CRest::call(
         'vote.AttachedVote.recall',
         [
-            'attachId' => '**put_attach_id**'
+            'attachId' => 1
         ]
     );
 
@@ -273,16 +296,17 @@
     ```go
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "vote.AttachedVote.recall", b24.Params{
-    	"attachId": "**put_attach_id**",
+    	"attachId": 1,
     })
     if err != nil {
     	return fmt.Errorf("vote.AttachedVote.recall: %w", err)
     }
 
     // Метод заворачивает ответ в объект с ключом "attach".
+    // Если голос не отозван, этого ключа нет.
     raw, ok := b24.Unwrap(res.Result, "attach")
     if !ok {
-    	return fmt.Errorf("в ответе нет ключа attach")
+    	return fmt.Errorf("голос не отозван")
     }
 
     var item struct {
@@ -432,7 +456,7 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`object`](../data-types.md) | Корневой элемент ответа. Содержит объект `attach` с информацией о голосовании, структура описана [ниже](#attach) ||
+[`object`\|`array`](../data-types.md) | Корневой элемент ответа. Содержит объект `attach` с информацией о голосовании [(подробное описание)](#attach). Если пользователь не голосовал, метод тоже вернет `attach`. Если отозвать голос нельзя — пустой массив ||
 || **time**
 [`time`](../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -447,15 +471,23 @@ HTTP-статус: **200**
 || **VOTE_ID**
 [`integer`](../data-types.md) | Идентификатор самого голосования ||
 || **COUNTER**
-[`integer`](../data-types.md) | Счетчик голосов ||
+[`integer`](../data-types.md) | Сколько пользователей проголосовало ||
 || **QUESTIONS**
-[`array`](../data-types.md) | Массив с вопросами опроса ||
+[`object`](../data-types.md) | Вопросы опроса. Ключ объекта — идентификатор вопроса, значение — данные вопроса и объект `ANSWERS` с вариантами ответа. Поля описаны в методе [vote.AttachedVote.get](./vote.attachedvote.get.md#question). Когда голос отозван, `COUNTER` у вопроса и у варианта, с которого снят голос, приходит числом, у остальных вариантов — строкой ||
 || **ANONYMITY**
-[`integer`](../data-types.md) | Уровень анонимности опроса ||
+[`integer`](../data-types.md) | Анонимность опроса, возможные значения:
+- `0` — не задана, голоса видны, как при `1`
+- `1` — голоса видны
+- `2` — опрос анонимный ||
 || **OPTIONS**
-[`integer`](../data-types.md) | Доступность переголосования ||
+[`integer`](../data-types.md) | Настройки опроса, сумма значений:
+- `0` — без настроек
+- `1` — разрешено переголосование
+- `2` — результаты в интерфейсе видит только автор опроса
+
+Например, `3` — включены обе настройки ||
 || **userAnswerMap**
-[`array`](../data-types.md) | Карта ответов текущего пользователя ||
+[`array`](../data-types.md) | Ответы текущего пользователя. После отзыва голоса — пустой массив ||
 || **canEdit**
 [`boolean`](../data-types.md) | Может ли текущий пользователь редактировать опрос ||
 || **canVote**
@@ -465,11 +497,11 @@ HTTP-статус: **200**
 || **isVoted**
 [`boolean`](../data-types.md) | Проголосовал ли уже текущий пользователь ||
 || **signedAttachId**
-[`string`](../data-types.md) | Подписанный идентификатор ||
+[`string`](../data-types.md) | Подписанный идентификатор прикрепления ||
 || **resultUrl**
-[`string`](../data-types.md) | URL-адрес для просмотра результатов опроса ||
+[`string`](../data-types.md) | URL-адрес для просмотра результатов опроса, без домена ||
 || **downloadUrl**
-[`string`](../data-types.md) | URL-адрес для скачивания результатов опроса ||
+[`string`](../data-types.md) | URL-адрес для скачивания результатов опроса, без домена ||
 || **entityId**
 [`integer`](../data-types.md) | Идентификатор элемента, к которому прикреплен опрос ||
 || **isFinished**
@@ -478,7 +510,7 @@ HTTP-статус: **200**
 
 ## Обработка ошибок
 
-HTTP-статус: **4xx** 
+HTTP-статус: **400**
 
 ```json
 {
@@ -492,10 +524,10 @@ HTTP-статус: **4xx**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Сообщение** | **Описание** ||
-|| `100` | Bitrix\Vote\Attach All parameters in the constructor must have real class type | Не передан или некорректен обязательный параметр. Передайте `attachId`, `signedAttachId` либо связку `moduleId` + `entityType` + `entityId` ||
-|| `ATTACH_NOT_FOUND` | Attach not found | Голосование не найдено ||
-|| `ATTACH_READ_ACCESS_DENIED` | Attach read access denied | Нет прав для участия в голосовании ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `0` | Attach read access denied | У пользователя нет доступа к чату или посту с опросом ||
+|| `400` | `ATTACH_NOT_FOUND` | Attach not found | Голосование не найдено ||
+|| `400` | `100` | Could not find value for parameter {moduleId} | Не указано голосование. Передайте `attachId`, `signedAttachId` либо связку `moduleId` + `entityType` + `entityId` ||
 |#
 
 {% include [системные ошибки](../../_includes/system-errors.md) %}

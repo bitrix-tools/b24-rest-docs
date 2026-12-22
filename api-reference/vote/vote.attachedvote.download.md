@@ -11,15 +11,13 @@
 
 > Scope: [`vote`](../scopes/permissions.md)
 >
-> Кто может выполнять метод: пользователь с правами чтения голосования
+> Кто может выполнять метод: пользователь, которому доступен чат или пост с опросом. С параметром `signedAttachId` доступ не нужен
 
-Метод `vote.AttachedVote.download` формирует и отдает для скачивания отчет по голосованию в указанном формате.
+Метод `vote.AttachedVote.download` возвращает отчет по голосованию — файл `.xls`.
 
-{% note info "Особенности метода" %}
+{% note warning "" %}
 
-Внимание! Этот метод является исключением из общего правила работы с REST API. В отличие от других методов, он возвращает не `JSON`-объект, а непосредственно содержимое файла с HTTP-заголовками, инициирующими скачивание в браузере.
-
-Из-за этого стандартная функция `BX24.callMethod()` **не может** обработать ответ и вызовет ошибку. Для работы с этим методом необходимо выполнять прямой HTTP-запрос, как показано в примере кода на JS.
+При успехе метод возвращает содержимое файла, а не JSON. Функция [BX24.callMethod](../../sdk/bx24-js-sdk/how-to-call-rest-methods/bx24-call-method.md) такой ответ не обработает. Отправляйте прямой HTTP-запрос, как в примерах ниже.
 
 {% endnote %}
 
@@ -35,7 +33,7 @@
 || **Название**
 `тип` | **Описание** ||
 || **attachId***
-[`integer`](../data-types.md) | Идентификатор прикрепленного голосования, получить можно методами [vote.AttachedVote.get](./vote.attachedvote.get.md) или [vote.AttachedVote.getMany](./vote.attachedvote.getMany.md) ||
+[`integer`](../data-types.md) | Идентификатор прикрепленного голосования — `attach.ID` в ответе метода [vote.AttachedVote.get](./vote.attachedvote.get.md) или `ID` элемента `items` в ответе метода [vote.AttachedVote.getMany](./vote.attachedvote.getMany.md) ||
 |#
 
 ### 2. Через элемент с опросом
@@ -47,16 +45,16 @@
 `тип` | **Описание** ||
 || **moduleId***
 [`string`](../data-types.md) | Идентификатор модуля, возможные значения:
-- `Im` для опроса в чате,
+- `Im` для опроса в чате
 - `blog` для опроса в ленте ||
 || **entityType***
-[`string`](../data-types.md) | Тип объекта, возможные значения:
-- `Bitrix\\Vote\\Attachment\\ImMessageConnector` для опроса в чате,
+[`string`](../data-types.md) | Тип объекта, возможные значения в записи для JSON:
+- `Bitrix\\Vote\\Attachment\\ImMessageConnector` для опроса в чате
 - `Bitrix\\Vote\\Attachment\\BlogPostConnector` для опроса в ленте ||
 || **entityId***
 [`integer`](../data-types.md) | Идентификатор элемента, возможные значения:
-- `id` сообщения чата с опросом, получить можно методом [vote.Integration.Im.send](./vote.integration.im.send.md),
-- `id` поста с опросом в ленте, получить можно методом [log.blogpost.get](../log/log-blogpost-get.md) ||
+- идентификатор сообщения чата с опросом. Для нового опроса это `messageId` из ответа метода [vote.Integration.Im.send](./vote.integration.im.send.md). Если опрос уже есть в чате, найдите сообщение методом [im.dialog.messages.get](../chats/messages/im-dialog-messages-get.md): у сообщения с опросом `COMPONENT_ID` в `params` равен `VoteMessage`
+- идентификатор поста с опросом в ленте — `ID` из ответа метода [log.blogpost.get](../log/log-blogpost-get.md) ||
 |#
 
 ### 3. Через подписанный идентификатор
@@ -67,7 +65,9 @@
 || **Название**
 `тип` | **Описание** ||
 || **signedAttachId***
-[`string`](../data-types.md) | Подписанный идентификатор прикрепления, получить можно методом [vote.AttachedVote.get](./vote.attachedvote.get.md), параметр ответа `signedAttachId` ||
+[`string`](../data-types.md) | Подписанный идентификатор прикрепления — `attach.signedAttachId` в ответе метода [vote.AttachedVote.get](./vote.attachedvote.get.md).
+
+По этому идентификатору отчет получит и пользователь без доступа к чату или посту. Передавайте его только тем, кому можно видеть опрос ||
 |#
 
 ## Примеры кода
@@ -81,12 +81,11 @@
     ```bash
     curl -X POST \
     -L \
-    -o **put_file_name**.xls \
+    --fail \
+    -o vote_report.xls \
     -H "Content-Type: application/json" \
-    -d '{"attachId":**put_attach_id**}' \
+    -d '{"attachId":1}' \
     "https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/vote.AttachedVote.download"
-
-
     ```
 
 - cURL (OAuth)
@@ -94,9 +93,10 @@
     ```bash
     curl -X POST \
     -L \
-    -o **put_file_name**.xls \
+    --fail \
+    -o vote_report.xls \
     -H "Content-Type: application/json" \
-    -d '{"attachId":**put_attach_id**, "auth": "**put_access_token_here**"}' \
+    -d '{"attachId":1,"auth":"**put_access_token_here**"}' \
     "https://**put_your_bitrix24_address**/rest/vote.AttachedVote.download"
     ```
 
@@ -111,14 +111,12 @@
         {
             return;
         }
-    
+
         // 2. Формируем URL для прямого запроса к REST API
         const restUrl = new URL(`https://${auth.domain}/rest/vote.AttachedVote.download`);
         restUrl.searchParams.append('auth', auth.access_token);
         restUrl.searchParams.append('attachId', attachId);
-    
-        console.log(`Запрос на скачивание: ${restUrl}`);
-    
+
         // 3. Выполняем запрос и обрабатываем ответ как бинарный файл (blob)
         fetch(restUrl)
             .then(response => {
@@ -142,13 +140,13 @@
                 const a = document.createElement('a');
                 a.style.display = 'none';
                 a.href = url;
-                
+
                 // Задаем имя файла, которое увидит пользователь
-                a.download = `vote_report_${attachId}.${fileType}`;
-                
+                a.download = `vote_report_${attachId}.xls`;
+
                 document.body.appendChild(a);
                 a.click();
-                
+
                 // Очищаем временные данные
                 window.URL.revokeObjectURL(url);
                 document.body.removeChild(a);
@@ -158,26 +156,27 @@
                 alert(`Не удалось скачать отчет: ${error.message}`);
             });
     }
+
+    downloadVoteReportById(1);
     ```
 
 - PHP CRest
 
     ```php
     <?php
-    // Этот файл обычно содержит константы для подключения или настройки автозагрузчика
-    require_once('src/crest.php');
+    require_once('crest.php');
 
     /**
-    * Функция для скачивания отчета с помощью прямого HTTP-запроса,
-    * так как метод vote.AttachedVote.download возвращает не JSON, а содержимое файла.
+    * Скачивает отчет прямым HTTP-запросом: метод возвращает содержимое файла, а не JSON.
     *
-    * @param array $params - Параметры REST-метода (например, ['attachId' => 1])
+    * @param array $params - параметры REST-метода, например ['attachId' => 1]
+    * @param string $saveToFile - путь, по которому нужно сохранить отчет
     */
     function downloadVoteReport(array $params, string $saveToFile): bool
     {
-        // 1. Получаем настройки авторизации. 
+        // 1. Получаем настройки авторизации.
         // CRest::getAppSettings() вернет либо данные для OAuth, либо для вебхука.
-        // В самом crest.php меняем модификатор доступа на public для этого метода
+        // Чтобы вызвать этот метод, сделайте его в crest.php публичным: замените private на public
         $authData = CRest::getAppSettings();
 
         if (empty($authData)) {
@@ -198,7 +197,6 @@
         }
 
         $url .= '?' . http_build_query($queryParams);
-        echo "URL запроса: " . $url . "\n";
 
         // 3. Выполняем запрос с помощью cURL
         $curl = curl_init();
@@ -232,7 +230,7 @@
             }
             return false;
         }
-        
+
         // Если все хорошо, сохраняем ответ в файл
         if (file_put_contents($saveToFile, $response)) {
             echo "Файл успешно сохранен в: " . $saveToFile . "\n";
@@ -247,8 +245,7 @@
     // --- Пример использования ---
 
     $attachId = 1;
-    $fileType = 'xls';
-    $fileName = "vote_report_{$attachId}.{$fileType}";
+    $fileName = "vote_report_{$attachId}.xls";
 
     $result = downloadVoteReport(
         [
@@ -268,13 +265,27 @@
 
 ## Обработка ответа
 
-HTTP-статус: **200 OK**
+HTTP-статус: **200**
 
-В случае успешного выполнения, сервер возвращает не JSON-объект, а непосредственно содержимое файла с HTTP-заголовками, инициирующими скачивание в браузере `Content-Disposition: attachment`.
+Имя файла приходит в заголовке `Content-Disposition`. Число в имени — идентификатор голосования `VOTE_ID`.
+
+```http
+Content-Type: application/vnd.ms-excel
+Content-Disposition: attachment;filename=vote1.xls
+```
+
+Внутри файла — HTML, а не книга Excel. Если читаете отчет программно, разбирайте его как HTML. В файле две таблицы:
+
+- первая — вопросы, варианты ответа, число голосов и имена проголосовавших
+- вторая — по строке на каждого проголосовавшего: дата, имя и выбранные варианты. У каждого вопроса свой столбец, несколько вариантов стоят в одной ячейке через запятую
+
+В отчете по анонимному опросу вместо имен указано «Анонимно».
 
 ## Обработка ошибок
 
-HTTP-статус: **4xx**
+HTTP-статус: **400**
+
+Ошибку метод возвращает в формате JSON. Перед тем как сохранить файл, проверьте статус ответа, иначе вместо отчета в файл попадет текст ошибки. В примерах cURL статус проверяет параметр `--fail`: при ошибке файл не создается.
 
 ```json
 {
@@ -288,10 +299,10 @@ HTTP-статус: **4xx**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Сообщение** | **Описание** ||
-|| `100` | Bitrix\Vote\Attach All parameters in the constructor must have real class type | Не передан или некорректен обязательный параметр. Передайте `attachId`, `signedAttachId` либо связку `moduleId` + `entityType` + `entityId` ||
-|| `ATTACH_NOT_FOUND` | Attach not found | Голосование не найдено ||
-|| `ATTACH_READ_ACCESS_DENIED` | Attach read access denied | Нет прав для участия в голосовании ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `0` | Attach read access denied | У пользователя нет доступа к чату или посту с опросом ||
+|| `400` | `ATTACH_NOT_FOUND` | Attach not found | Голосование не найдено ||
+|| `400` | `100` | Could not find value for parameter {moduleId} | Не указано голосование. Передайте `attachId`, `signedAttachId` либо связку `moduleId` + `entityType` + `entityId` ||
 |#
 
 {% include [системные ошибки](../../_includes/system-errors.md) %}

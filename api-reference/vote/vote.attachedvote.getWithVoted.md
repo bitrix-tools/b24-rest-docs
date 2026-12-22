@@ -11,9 +11,9 @@
 
 > Scope: [`vote`](../scopes/permissions.md)
 >
-> Кто может выполнять метод: любой пользователь с правами чтения голосования
+> Кто может выполнять метод: пользователь, которому доступен чат или пост с опросом. С параметром `signedAttachId` доступ не нужен
 
-Метод `vote.AttachedVote.getWithVoted` возвращает данные прикрепленного голосования вместе с информацией о проголосовавших пользователях.
+Метод `vote.AttachedVote.getWithVoted` возвращает данные опроса в чате или ленте и список проголосовавших по каждому варианту ответа: по умолчанию до 10 человек, максимум 50. Полный список проголосовавших за вариант возвращает метод [vote.AttachedVote.getAnswerVoted](./vote.attachedvote.getAnswerVoted.md).
 
 ## Параметры метода
 
@@ -27,13 +27,7 @@
 || **Название**
 `тип` | **Описание** ||
 || **attachId***
-[`integer`](../data-types.md) | Идентификатор прикрепленного голосования, получить можно методами [vote.AttachedVote.get](./vote.attachedvote.get.md) или [vote.AttachedVote.getMany](./vote.attachedvote.getMany.md) ||
-|| **pageSize**
-[`integer`](../data-types.md) | Количество записей на странице для списка проголосовавших. 
-Значение по умолчанию: `10` ||
-|| **userForMobileFormat**
-[`boolean`](../data-types.md) | Формат данных пользователей для мобильных устройств. 
-Значение по умолчанию: `false` ||
+[`integer`](../data-types.md) | Идентификатор прикрепленного голосования — `attach.ID` в ответе метода [vote.AttachedVote.get](./vote.attachedvote.get.md) или `ID` элемента `items` в ответе метода [vote.AttachedVote.getMany](./vote.attachedvote.getMany.md) ||
 |#
 
 ### 2. Через элемент с опросом
@@ -45,22 +39,16 @@
 `тип` | **Описание** ||
 || **moduleId***
 [`string`](../data-types.md) | Идентификатор модуля, возможные значения:
-- `Im` для опроса в чате,
+- `Im` для опроса в чате
 - `blog` для опроса в ленте ||
 || **entityType***
-[`string`](../data-types.md) | Тип объекта, возможные значения:
-- `Bitrix\\Vote\\Attachment\\ImMessageConnector` для опроса в чате,
+[`string`](../data-types.md) | Тип объекта, возможные значения в записи для JSON:
+- `Bitrix\\Vote\\Attachment\\ImMessageConnector` для опроса в чате
 - `Bitrix\\Vote\\Attachment\\BlogPostConnector` для опроса в ленте ||
 || **entityId***
 [`integer`](../data-types.md) | Идентификатор элемента, возможные значения:
-- `id` сообщения чата с опросом, получить можно методом [vote.Integration.Im.send](./vote.integration.im.send.md),
-- `id` поста с опросом в ленте, получить можно методом [log.blogpost.get](../log/log-blogpost-get.md) ||
-|| **pageSize**
-[`integer`](../data-types.md) | Количество записей на странице для списка проголосовавших. 
-Значение по умолчанию: `10` ||
-|| **userForMobileFormat**
-[`boolean`](../data-types.md) | Формат данных пользователей для мобильных устройств. 
-Значение по умолчанию: `false` ||
+- идентификатор сообщения чата с опросом. Для нового опроса это `messageId` из ответа метода [vote.Integration.Im.send](./vote.integration.im.send.md). Если опрос уже есть в чате, найдите сообщение методом [im.dialog.messages.get](../chats/messages/im-dialog-messages-get.md): у сообщения с опросом `COMPONENT_ID` в `params` равен `VoteMessage`
+- идентификатор поста с опросом в ленте — `ID` из ответа метода [log.blogpost.get](../log/log-blogpost-get.md) ||
 |#
 
 ### 3. Через подписанный идентификатор
@@ -71,13 +59,24 @@
 || **Название**
 `тип` | **Описание** ||
 || **signedAttachId***
-[`string`](../data-types.md) | Подписанный идентификатор прикрепления, получить можно методом [vote.AttachedVote.get](./vote.attachedvote.get.md), параметр ответа `signedAttachId` ||
+[`string`](../data-types.md) | Подписанный идентификатор прикрепления — `attach.signedAttachId` в ответе метода [vote.AttachedVote.get](./vote.attachedvote.get.md).
+
+По этому идентификатору данные опроса получит и пользователь без доступа к чату или посту. Передавайте его только тем, кому можно видеть опрос ||
+|#
+
+### Общие необязательные параметры
+
+#|
+|| **Название**
+`тип` | **Описание** ||
 || **pageSize**
-[`integer`](../data-types.md) | Количество записей на странице для списка проголосовавших. 
-Значение по умолчанию: `10` ||
+[`integer`](../data-types.md) | Сколько проголосовавших вернуть по каждому варианту ответа, от 1 до 50. Если передать больше 50, метод вернет не больше 50. По умолчанию — `10` ||
 || **userForMobileFormat**
-[`boolean`](../data-types.md) | Формат данных пользователей для мобильных устройств. 
-Значение по умолчанию: `false` ||
+[`boolean`](../data-types.md) | Формат данных о проголосовавших, возможные значения:
+- `false` — поля `ID`, `NAME`, `IMAGE`, `WORK_POSITION`
+- `true` — поля для мобильного приложения, например `id`, `fullName`, `email`, `workPosition`, `avatarSize100`
+
+По умолчанию — `false` ||
 |#
 
 ## Примеры кода
@@ -92,7 +91,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"attachId":**put_attach_id**,"pageSize":**put_page_size**,"userForMobileFormat":false}' \
+    -d '{"attachId":1,"pageSize":10}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/vote.AttachedVote.getWithVoted
     ```
 
@@ -102,7 +101,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"attachId":**put_attach_id**,"pageSize":**put_page_size**,"userForMobileFormat":false,"auth":"**put_access_token_here**"}' \
+    -d '{"attachId":1,"pageSize":10,"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/vote.AttachedVote.getWithVoted
     ```
 
@@ -125,7 +124,7 @@
         QUESTIONS: Record<string, unknown>
         ANONYMITY: number
         OPTIONS: number
-        userAnswerMap: Record<string, unknown>
+        userAnswerMap: Record<string, unknown> | []
         canEdit: boolean
         canVote: boolean
         canRevote: boolean
@@ -139,9 +138,9 @@
       voted: Record<string, Array<{
         ID: number
         NAME: string
-        IMAGE: string
-        WORK_POSITION: string
-      }>>
+        IMAGE: string | null
+        WORK_POSITION: string | null
+      }>> | []
     }
 
     try {
@@ -150,7 +149,6 @@
         params: {
           attachId: 1,
           pageSize: 10,
-          userForMobileFormat: false,
         },
         requestId: Text.getUuidRfc4122()
       })
@@ -184,7 +182,6 @@
             params: {
               attachId: 1,
               pageSize: 10,
-              userForMobileFormat: false,
             },
             requestId: B24Js.Text.getUuidRfc4122()
           })
@@ -216,7 +213,6 @@
         bitrix_response = client.vote.attached_vote.get_with_voted(
             attach_id=1,
             page_size=10,
-            user_for_mobile_format=False,
         ).response
         result = bitrix_response.result
         print(result)
@@ -235,16 +231,15 @@
 
 - PHP
 
-    ```php  
+    ```php
     try {
         $response = $b24Service
             ->core
             ->call(
                 'vote.AttachedVote.getWithVoted',
                 [
-                    'attachId' => **put_attach_id**,
-                    'pageSize' => **put_page_size**,
-                    'userForMobileFormat' => false
+                    'attachId' => 1,
+                    'pageSize' => 10
                 ]
             );
 
@@ -267,9 +262,8 @@
     BX24.callMethod(
         "vote.AttachedVote.getWithVoted",
         {
-            "attachId": **put_attach_id**,
-            "pageSize": **put_page_size**,
-            "userForMobileFormat": false
+            "attachId": 1,
+            "pageSize": 10
         },
         function(result)
         {
@@ -293,15 +287,31 @@
     $result = CRest::call(
         'vote.AttachedVote.getWithVoted',
         [
-            'attachId' => **put_attach_id**,
-            'pageSize' => **put_page_size**,
-            'userForMobileFormat' => false
+            'attachId' => 1,
+            'pageSize' => 10
         ]
     );
 
     echo '<PRE>';
     print_r($result);
     echo '</PRE>';
+    ```
+
+- Go
+
+    ```go
+    // client и ctx уже созданы — см. раздел «SDK для Go»
+    res, err := client.Core().Call(ctx, "vote.AttachedVote.getWithVoted", b24.Params{
+    	"attachId": 1,
+    	"pageSize": 10,
+    }, b24.WithIdempotent())
+    if err != nil {
+    	return fmt.Errorf("vote.AttachedVote.getWithVoted: %w", err)
+    }
+
+    // Ответ приходит как json.RawMessage — разберите его
+    // в структуру под форму ответа, показанную ниже на этой странице.
+    fmt.Printf("%s\n", res.Result)
     ```
 
 {% endlist %}
@@ -423,7 +433,7 @@ HTTP-статус: **200**
             "isVoted": true,
             "signedAttachId": "1.d6db75c1a03fe2313547841960f1d4e95906721cf211763be19855fc6aeec45b",
             "resultUrl": "\/vote-result\/qgp3r31sg4vj5vas",
-            "downloadUrl": "\/bitrix\/services\/main\/ajax.php?action=vote.AttachedVote.download\u0026SITE_ID=s1\u0026signedAttachId=1.d6db75c1a03fe2313547841960f106721cf211763be19855fc6aeec45b",
+            "downloadUrl": "\/bitrix\/services\/main\/ajax.php?action=vote.AttachedVote.download\u0026SITE_ID=s1\u0026signedAttachId=1.d6db75c1a03fe2313547841960f1d4e95906721cf211763be19855fc6aeec45b",
             "entityId": 32219,
             "isFinished": false
         },
@@ -457,7 +467,7 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`object`](../data-types.md) | Корневой элемент ответа. Содержит информацию о голосовании и проголосовавших, структура описана [ниже](#result) ||
+[`object`](../data-types.md) | Корневой элемент ответа. Содержит информацию о голосовании и проголосовавших [(подробное описание)](#result) ||
 || **time**
 [`time`](../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -468,9 +478,11 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **attach**
-[`object`](../data-types.md) | Данные прикрепленного голосования, структура описана [ниже](#attach) ||
+[`object`](../data-types.md) | Данные прикрепленного голосования [(подробное описание)](#attach) ||
 || **voted**
-[`object`](../data-types.md) | Информация о проголосовавших пользователях, структура описана [ниже](#voted) ||
+[`object`\|`array`](../data-types.md) | Проголосовавшие пользователи. Ключ объекта — идентификатор варианта ответа, значение — массив пользователей, поля при `userForMobileFormat` = `false` [(подробное описание)](#voted). Вариантов без голосов в объекте нет.
+
+Если никто не голосовал или опрос анонимный — пустой массив ||
 |#
 
 ##### Элемент ответа attach {#attach}
@@ -479,19 +491,27 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **ID**
-[`integer`](../data-types.md) | Идентификатор прикрепленного голосования ||
+[`integer`](../data-types.md) | Идентификатор прикрепленного голосования. Передавайте его в параметре `attachId` ||
 || **VOTE_ID**
-[`integer`](../data-types.md) | Идентификатор самого голосования ||
+[`integer`](../data-types.md) | Идентификатор самого голосования. Для `attachId` не подходит ||
 || **COUNTER**
-[`integer`](../data-types.md) | Счетчик голосов ||
+[`integer`](../data-types.md) | Сколько пользователей проголосовало ||
 || **QUESTIONS**
-[`array`](../data-types.md) | Массив с вопросами опроса ||
+[`object`](../data-types.md) | Вопросы опроса. Ключ объекта — идентификатор вопроса, значение — данные вопроса [(подробное описание)](#question) ||
 || **ANONYMITY**
-[`integer`](../data-types.md) | Уровень анонимности опроса ||
+[`integer`](../data-types.md) | Анонимность опроса, возможные значения:
+- `0` — не задана, голоса видны, как при `1`
+- `1` — голоса видны
+- `2` — опрос анонимный ||
 || **OPTIONS**
-[`integer`](../data-types.md) | Доступность переголосования ||
+[`integer`](../data-types.md) | Настройки опроса, сумма значений:
+- `0` — без настроек
+- `1` — разрешено переголосование
+- `2` — результаты в интерфейсе видит только автор опроса, но этот метод вернет их и другим пользователям
+
+Например, `3` — включены обе настройки ||
 || **userAnswerMap**
-[`array`](../data-types.md) | Карта ответов текущего пользователя ||
+[`object`\|`array`](../data-types.md) | Ответы текущего пользователя. Ключ первого уровня — идентификатор вопроса, ключ второго уровня — идентификатор варианта ответа, значение — данные ответа [(подробное описание)](#user-answer). Если пользователь не голосовал — пустой массив ||
 || **canEdit**
 [`boolean`](../data-types.md) | Может ли текущий пользователь редактировать опрос ||
 || **canVote**
@@ -501,18 +521,123 @@ HTTP-статус: **200**
 || **isVoted**
 [`boolean`](../data-types.md) | Проголосовал ли уже текущий пользователь ||
 || **signedAttachId**
-[`string`](../data-types.md) | Подписанный идентификатор ||
+[`string`](../data-types.md) | Подписанный идентификатор прикрепления ||
 || **resultUrl**
-[`string`](../data-types.md) | URL-адрес для просмотра результатов опроса ||
+[`string`](../data-types.md) | URL-адрес для просмотра результатов опроса, без домена ||
 || **downloadUrl**
-[`string`](../data-types.md) | URL-адрес для скачивания результатов опроса ||
+[`string`](../data-types.md) | URL-адрес для скачивания результатов опроса, без домена ||
 || **entityId**
 [`integer`](../data-types.md) | Идентификатор элемента, к которому прикреплен опрос ||
 || **isFinished**
 [`boolean`](../data-types.md) | Завершен ли опрос ||
 |#
 
-##### Элемент ответа voted {#voted}
+##### Объект вопроса {#question}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **ID**
+[`string`](../data-types.md) | Идентификатор вопроса ||
+|| **ACTIVE**
+[`string`](../data-types.md) | Активность вопроса: `Y` или `N` ||
+|| **TIMESTAMP_X**
+[`datetime`](../data-types.md) | Дата изменения вопроса ||
+|| **VOTE_ID**
+[`string`](../data-types.md) | Идентификатор голосования ||
+|| **C_SORT**
+[`string`](../data-types.md) | Порядок сортировки ||
+|| **COUNTER**
+[`string`](../data-types.md) | Сколько пользователей ответило на вопрос ||
+|| **QUESTION**
+[`string`](../data-types.md) | Текст вопроса ||
+|| **QUESTION_TYPE**
+[`string`](../data-types.md) | Формат текста: `text` или `html` ||
+|| **IMAGE_ID**
+[`string`](../data-types.md) \| `null` | Идентификатор изображения вопроса. Без изображения — `null` ||
+|| **DIAGRAM**
+[`string`](../data-types.md) | Показывать ли вопрос на диаграмме результатов: `Y` или `N` ||
+|| **DIAGRAM_TYPE**
+[`string`](../data-types.md) | Тип диаграммы: `histogram` — гистограмма, `circle` — круговая ||
+|| **REQUIRED**
+[`string`](../data-types.md) | Обязателен ли ответ на вопрос: `Y` или `N` ||
+|| **FIELD_TYPE**
+[`string`](../data-types.md) | Тип выбора, возможные значения:
+- `0` — один вариант
+- `1` — несколько вариантов
+- `2` — один вариант из выпадающего списка
+- `3` — несколько вариантов из списка
+- `99999` — тип задан отдельно у каждого варианта, в его поле `FIELD_TYPE` ||
+|| **FIELD_NAME**
+[`string`](../data-types.md) | Имя поля вопроса в веб-форме опроса ||
+|| **IMAGE**
+[`object`](../data-types.md) \| `null` | Данные изображения вопроса. Без изображения — `null` ||
+|| **ANSWERS**
+[`object`](../data-types.md) | Варианты ответа. Ключ объекта — идентификатор варианта, значение — его данные [(подробное описание)](#answer) ||
+|#
+
+##### Объект варианта ответа {#answer}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **ID**
+[`string`](../data-types.md) | Идентификатор варианта ответа ||
+|| **ACTIVE**
+[`string`](../data-types.md) | Активность варианта: `Y` или `N` ||
+|| **TIMESTAMP_X**
+[`datetime`](../data-types.md) | Дата изменения варианта ||
+|| **QUESTION_ID**
+[`string`](../data-types.md) | Идентификатор вопроса ||
+|| **C_SORT**
+[`string`](../data-types.md) | Порядок сортировки ||
+|| **IMAGE_ID**
+[`string`](../data-types.md) \| `null` | Идентификатор изображения варианта. Без изображения — `null` ||
+|| **MESSAGE**
+[`string`](../data-types.md) | Текст варианта ||
+|| **MESSAGE_TYPE**
+[`string`](../data-types.md) | Формат текста: `text` или `html` ||
+|| **COUNTER**
+[`string`](../data-types.md) | Сколько пользователей выбрало вариант ||
+|| **FIELD_TYPE**
+[`string`](../data-types.md) | Тип поля варианта, возможные значения:
+- `0`, `1`, `2`, `3` — те же типы, что у вопроса
+- `4` — однострочное текстовое поле
+- `5` — многострочное текстовое поле ||
+|| **FIELD_WIDTH**, **FIELD_HEIGHT**
+[`string`](../data-types.md) | Ширина и высота поля варианта в веб-форме опроса ||
+|| **FIELD_PARAM**
+[`string`](../data-types.md) \| `null` | Атрибуты поля варианта в веб-форме опроса. Если не заданы — `null` ||
+|| **COLOR**
+[`string`](../data-types.md) | Цвет варианта на диаграмме ||
+|| **REACTION**
+[`string`](../data-types.md) | Реакция, связанная с вариантом ||
+|| **~FIELD_NAME**, **FIELD_NAME**, **MESSAGE_FIELD_NAME**
+[`string`](../data-types.md) | Имена полей варианта в веб-форме опроса ||
+|| **~PERCENT**
+[`double`](../data-types.md) | Сколько процентов ответивших на вопрос выбрало этот вариант. Без округления ||
+|| **PERCENT**
+[`double`](../data-types.md) | Значение `~PERCENT`, округленное до двух знаков ||
+|#
+
+##### Объект ответа пользователя {#user-answer}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **EVENT_ID**
+[`string`](../data-types.md) | Идентификатор записи о выбранном варианте, совпадает с `ID` ||
+|| **EVENT_QUESTION_ID**
+[`string`](../data-types.md) | Идентификатор записи об ответе на вопрос ||
+|| **ANSWER_ID**
+[`string`](../data-types.md) | Идентификатор выбранного варианта ответа ||
+|| **ID**
+[`string`](../data-types.md) | Идентификатор записи о выбранном варианте ||
+|| **MESSAGE**
+[`string`](../data-types.md) | Текст, который пользователь ввел сам. Если вариант выбран из готовых — пустая строка ||
+|#
+
+##### Элемент массива пользователей в voted {#voted}
 
 #|
 || **Название**
@@ -520,16 +645,16 @@ HTTP-статус: **200**
 || **ID**
 [`integer`](../data-types.md) | Идентификатор пользователя ||
 || **NAME**
-[`string`](../data-types.md) | Имя пользователя ||
+[`string`](../data-types.md) | Имя пользователя в формате из настроек Битрикс24. Если имя и фамилия не заполнены — логин ||
 || **IMAGE**
-[`string`](../data-types.md) | Ссылка на изображение пользователя ||
+[`string`](../data-types.md) \| `null` | Ссылка на изображение пользователя. Если изображения нет — `null` ||
 || **WORK_POSITION**
-[`string`](../data-types.md) | Должность пользователя ||
+[`string`](../data-types.md) \| `null` | Должность пользователя. Если должность не указана — `null` или пустая строка ||
 |#
 
 ## Обработка ошибок
 
-HTTP-статус: **4xx**
+HTTP-статус: **400**
 
 ```json
 {
@@ -543,10 +668,10 @@ HTTP-статус: **4xx**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Сообщение** | **Описание** ||
-|| `100` | Bitrix\Vote\Attach All parameters in the constructor must have real class type | Не передан или некорректен обязательный параметр. Передайте `attachId`, `signedAttachId` либо связку `moduleId` + `entityType` + `entityId` ||
-|| `ATTACH_NOT_FOUND` | Attach not found | Голосование не найдено ||
-|| `ATTACH_READ_ACCESS_DENIED` | Attach read access denied | Нет прав для участия в голосовании ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `0` | Attach read access denied | У пользователя нет доступа к чату или посту с опросом ||
+|| `400` | `ATTACH_NOT_FOUND` | Attach not found | Голосование не найдено ||
+|| `400` | `100` | Could not find value for parameter {moduleId} | Не указано голосование. Передайте `attachId`, `signedAttachId` либо связку `moduleId` + `entityType` + `entityId` ||
 |#
 
 {% include [системные ошибки](../../_includes/system-errors.md) %}

@@ -11,9 +11,20 @@
 
 > Scope: [`vote`](../scopes/permissions.md)
 >
-> Кто может выполнять метод: пользователь с правами чтения голосований
+> Кто может выполнять метод: пользователь, которому доступны все чаты или посты с запрошенными опросами
 
-Метод `vote.AttachedVote.getMany` возвращает данные нескольких голосований по идентификаторам элементов, к которым прикреплено голосование.
+Метод `vote.AttachedVote.getMany` возвращает данные нескольких голосований по идентификаторам сообщений чата или постов ленты, к которым они прикреплены.
+
+{% note warning "" %}
+
+Метод возвращает все запрошенные голосования или ни одного. Статус `200` и пустой `result` придут, если:
+
+- хотя бы одно голосование не найдено или недоступно пользователю
+- передано больше 50 идентификаторов
+
+Проверяйте, что в ответе есть массив `items`. Если его нет, передайте каждый идентификатор отдельно в метод [vote.AttachedVote.get](./vote.attachedvote.get.md): для ненайденного или недоступного голосования он вернет ошибку.
+
+{% endnote %}
 
 ## Параметры метода
 
@@ -24,18 +35,16 @@
 `тип` | **Описание** ||
 || **moduleId***
 [`string`](../data-types.md) | Идентификатор модуля, возможные значения:
-- `im` для опроса в чате,
-- `blog` для опроса в ленте ||
+- `Im` для опросов в чате
+- `blog` для опросов в ленте ||
 || **entityType***
-[`string`](../data-types.md) | Тип объекта, возможные значения:
-- `Bitrix\\Vote\\Attachment\\ImMessageConnector` для опроса в чате,
-- `Bitrix\\Vote\\Attachment\\BlogPostConnector` для опроса в ленте ||
-|| **entityId***
-[`integer`](../data-types.md) | Массив идентификаторов элементов, возможные значения:
-- `id` сообщения чата с опросом, получить можно методом [vote.Integration.Im.send](./vote.integration.im.send.md),
-- `id` поста с опросом в ленте, получить можно методом [log.blogpost.get](../log/log-blogpost-get.md)
-
-Максимум 50 элементов ||
+[`string`](../data-types.md) | Тип объекта, возможные значения в записи для JSON:
+- `Bitrix\\Vote\\Attachment\\ImMessageConnector` для опросов в чате
+- `Bitrix\\Vote\\Attachment\\BlogPostConnector` для опросов в ленте ||
+|| **entityIds***
+[`integer[]`](../data-types.md) | Массив идентификаторов элементов, не больше 50. Возможные значения:
+- идентификаторы сообщений чата с опросами. Для нового опроса это `messageId` из ответа метода [vote.Integration.Im.send](./vote.integration.im.send.md). Если опросы уже есть в чате, найдите сообщения методом [im.dialog.messages.get](../chats/messages/im-dialog-messages-get.md): у сообщений с опросами `COMPONENT_ID` в `params` равен `VoteMessage`
+- идентификаторы постов с опросами в ленте — `ID` из ответа метода [log.blogpost.get](../log/log-blogpost-get.md) ||
 |#
 
 ## Примеры кода
@@ -50,7 +59,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"moduleId":"im","entityType":"Bitrix\\Vote\\Attachment\\ImMessageConnector","entityIds":[1,2,3]}' \
+    -d '{"moduleId":"Im","entityType":"Bitrix\\Vote\\Attachment\\ImMessageConnector","entityIds":[13,15,17]}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/vote.AttachedVote.getMany
     ```
 
@@ -60,7 +69,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"moduleId":"im","entityType":"Bitrix\\Vote\\Attachment\\ImMessageConnector","entityIds":[1,2,3],"auth":"**put_access_token_here**"}' \
+    -d '{"moduleId":"Im","entityType":"Bitrix\\Vote\\Attachment\\ImMessageConnector","entityIds":[13,15,17],"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/vote.AttachedVote.getMany
     ```
 
@@ -76,14 +85,14 @@
 
     // Shape of the payload returned in result (match the "response handling" section of the page)
     type AttachedVoteGetManyResult = {
-      items: {
+      items?: {
         ID: number
         VOTE_ID: number
         COUNTER: number
         QUESTIONS: Record<string, unknown>
         ANONYMITY: number
         OPTIONS: number
-        userAnswerMap: Record<string, unknown>
+        userAnswerMap: Record<string, unknown> | []
         canEdit: boolean
         canVote: boolean
         canRevote: boolean
@@ -100,9 +109,9 @@
       const response = await $b24.actions.v2.call.make<AttachedVoteGetManyResult>({
         method: 'vote.AttachedVote.getMany',
         params: {
-          moduleId: 'im',
+          moduleId: 'Im',
           entityType: 'Bitrix\\Vote\\Attachment\\ImMessageConnector',
-          entityIds: [1, 2, 3],
+          entityIds: [13, 15, 17],
         },
         requestId: Text.getUuidRfc4122()
       })
@@ -112,7 +121,11 @@
         console.error(response.getErrorMessages().join('; '))
       } else {
         const result = response.getData()!.result
-        console.info('Votes fetched:', result.items.length, result.items)
+        if (result.items) {
+          console.info('Votes fetched:', result.items.length, result.items)
+        } else {
+          console.warn('At least one vote is not found or not accessible')
+        }
       }
     } catch (error) {
       // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
@@ -134,9 +147,9 @@
           const response = await $b24.actions.v2.call.make({
             method: 'vote.AttachedVote.getMany',
             params: {
-              moduleId: 'im',
+              moduleId: 'Im',
               entityType: 'Bitrix\\Vote\\Attachment\\ImMessageConnector',
-              entityIds: [1, 2, 3],
+              entityIds: [13, 15, 17],
             },
             requestId: B24Js.Text.getUuidRfc4122()
           })
@@ -148,7 +161,11 @@
           }
 
           const result = response.getData().result
-          console.info('Votes fetched:', result.items.length, result.items)
+          if (result.items) {
+            console.info('Votes fetched:', result.items.length, result.items)
+          } else {
+            console.warn('At least one vote is not found or not accessible')
+          }
         } catch (error) {
           // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
           console.error(error)
@@ -169,9 +186,9 @@
             module_id="Im",
             entity_type="Bitrix\\Vote\\Attachment\\ImMessageConnector",
             entity_ids=[
-                1,
-                2,
-                3,
+                13,
+                15,
+                17,
             ],
         ).response
         result = bitrix_response.result
@@ -191,16 +208,16 @@
 
 - PHP
 
-    ```php  
+    ```php
     try {
         $response = $b24Service
             ->core
             ->call(
                 'vote.AttachedVote.getMany',
                 [
-                    'moduleId' => 'im',
+                    'moduleId' => 'Im',
                     'entityType' => 'Bitrix\\Vote\\Attachment\\ImMessageConnector',
-                    'entityIds' => [1, 2, 3]
+                    'entityIds' => [13, 15, 17]
                 ]
             );
 
@@ -223,9 +240,9 @@
     BX24.callMethod(
         "vote.AttachedVote.getMany",
         {
-            "moduleId": "im",
+            "moduleId": "Im",
             "entityType": "Bitrix\\Vote\\Attachment\\ImMessageConnector",
-            "entityIds": [1, 2, 3]
+            "entityIds": [13, 15, 17]
         },
         function(result)
         {
@@ -249,9 +266,9 @@
     $result = CRest::call(
         'vote.AttachedVote.getMany',
         [
-            'moduleId' => 'im',
+            'moduleId' => 'Im',
             'entityType' => 'Bitrix\\Vote\\Attachment\\ImMessageConnector',
-            'entityIds' => [1, 2, 3]
+            'entityIds' => [13, 15, 17]
         ]
     );
 
@@ -260,11 +277,35 @@
     echo '</PRE>';
     ```
 
+- Go
+
+    ```go
+    // client и ctx уже созданы — см. раздел «SDK для Go»
+    res, err := client.Core().Call(ctx, "vote.AttachedVote.getMany", b24.Params{
+    	"moduleId":   "Im",
+    	"entityType": "Bitrix\\Vote\\Attachment\\ImMessageConnector",
+    	"entityIds":  []int{13, 15, 17},
+    }, b24.WithIdempotent())
+    if err != nil {
+    	return fmt.Errorf("vote.AttachedVote.getMany: %w", err)
+    }
+
+    // Метод заворачивает ответ в объект с ключом "items".
+    // Если хотя бы одно голосование получить нельзя, этого ключа нет.
+    items, ok := b24.Unwrap(res.Result, "items")
+    if !ok {
+    	return fmt.Errorf("одно из голосований не найдено или недоступно")
+    }
+    fmt.Printf("%s\n", items)
+    ```
+
 {% endlist %}
 
 ## Обработка ответа
 
 HTTP-статус: **200**
+
+В примере показан один элемент массива `items` из трех.
 
 ```json
 {
@@ -405,30 +446,40 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`object`](../data-types.md) | Корневой элемент ответа. Содержит информацию о запрашиваемых голосованиях, структура описана [ниже](#result) ||
+[`object`\|`array`](../data-types.md) | Корневой элемент ответа. Если метод не вернул голосования — пустой массив ||
+|| **items**
+[`object[]`](../data-types.md) | Массив голосований [(подробное описание)](#items). Содержится в `result` ||
 || **time**
 [`time`](../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
-#### Элемент ответа result {#result}
+#### Элемент массива items {#items}
 
 #|
 || **Название**
 `тип` | **Описание** ||
 || **ID**
-[`integer`](../data-types.md) | Идентификатор прикрепленного голосования ||
+[`integer`](../data-types.md) | Идентификатор прикрепленного голосования. Передавайте его в параметре `attachId` других методов, например [vote.AttachedVote.getAnswerVoted](./vote.attachedvote.getAnswerVoted.md) ||
 || **VOTE_ID**
-[`integer`](../data-types.md) | Идентификатор самого голосования ||
+[`integer`](../data-types.md) | Идентификатор самого голосования. Для `attachId` не подходит ||
 || **COUNTER**
-[`integer`](../data-types.md) | Счетчик голосов ||
+[`integer`](../data-types.md) | Сколько пользователей проголосовало ||
 || **QUESTIONS**
-[`array`](../data-types.md) | Массив с вопросами опроса ||
+[`object`](../data-types.md) | Вопросы опроса. Ключ объекта — идентификатор вопроса, значение — данные вопроса и объект `ANSWERS` с вариантами ответа. Поля описаны в методе [vote.AttachedVote.get](./vote.attachedvote.get.md#question) ||
 || **ANONYMITY**
-[`integer`](../data-types.md) | Уровень анонимности опроса ||
+[`integer`](../data-types.md) | Анонимность опроса, возможные значения:
+- `0` — не задана, голоса видны, как при `1`
+- `1` — голоса видны
+- `2` — опрос анонимный ||
 || **OPTIONS**
-[`integer`](../data-types.md) | Доступность переголосования ||
+[`integer`](../data-types.md) | Настройки опроса, сумма значений:
+- `0` — без настроек
+- `1` — разрешено переголосование
+- `2` — результаты в интерфейсе видит только автор опроса
+
+Например, `3` — включены обе настройки ||
 || **userAnswerMap**
-[`array`](../data-types.md) | Карта ответов текущего пользователя ||
+[`object`\|`array`](../data-types.md) | Ответы текущего пользователя. Ключ первого уровня — идентификатор вопроса, ключ второго уровня — идентификатор варианта ответа, значение — данные ответа. Поля описаны в методе [vote.AttachedVote.get](./vote.attachedvote.get.md#user-answer). Если пользователь не голосовал — пустой массив ||
 || **canEdit**
 [`boolean`](../data-types.md) | Может ли текущий пользователь редактировать опрос ||
 || **canVote**
@@ -438,11 +489,11 @@ HTTP-статус: **200**
 || **isVoted**
 [`boolean`](../data-types.md) | Проголосовал ли уже текущий пользователь ||
 || **signedAttachId**
-[`string`](../data-types.md) | Подписанный идентификатор ||
+[`string`](../data-types.md) | Подписанный идентификатор прикрепления. По нему данные опроса получит и пользователь без доступа к чату или посту. Передавайте его только тем, кому можно видеть опрос ||
 || **resultUrl**
-[`string`](../data-types.md) | URL-адрес для просмотра результатов опроса ||
+[`string`](../data-types.md) | URL-адрес для просмотра результатов опроса, без домена ||
 || **downloadUrl**
-[`string`](../data-types.md) | URL-адрес для скачивания результатов опроса ||
+[`string`](../data-types.md) | URL-адрес для скачивания результатов опроса, без домена ||
 || **entityId**
 [`integer`](../data-types.md) | Идентификатор элемента, к которому прикреплен опрос ||
 || **isFinished**
@@ -455,20 +506,19 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error": "",
-    "error_description": "Too many entity ids"
+    "error": "100",
+    "error_description": "Could not find value for parameter {entityIds}"
 }
 ```
 
 {% include notitle [обработка ошибок](../../_includes/error-info.md) %}
 
-### Возможные виды ошибок
+### Возможные коды ошибок
 
 #|
-|| **Ошибка** | **Описание** ||
-|| `Too many entity ids` | Превышен лимит количества идентификаторов, максимум 50 ||
-|| `Attach with entityId X not found` | Голосование с указанным идентификатором не найдено ||
-|| `Attach with entityId X read access denied` | Нет прав для чтения голосования с указанным идентификатором ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `100` | Could not find value for parameter {entityIds} | Не передан обязательный параметр. Его имя указано в фигурных скобках ||
+|| `400` | `100` | Invalid value {1} to match with parameter {entityIds}. Should be value of type array. | В `entityIds` передано число. Даже один идентификатор передавайте массивом ||
 |#
 
 {% include [системные ошибки](../../_includes/system-errors.md) %}

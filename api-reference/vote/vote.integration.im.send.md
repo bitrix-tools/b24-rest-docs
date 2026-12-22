@@ -11,9 +11,9 @@
 
 > Scope: [`vote`](../scopes/permissions.md)
 >
-> Кто может выполнять метод: любой пользователь
+> Кто может выполнять метод: пользователь, который может отправлять сообщения в чат
 
-Метод `vote.Integration.Im.send` создает и отправляет голосование в указанный чат мессенджера.
+Метод `vote.Integration.Im.send` создает голосование и отправляет его в чат мессенджера. Автором голосования станет пользователь, от имени которого вызван метод. Только автор сможет остановить голосование методом [vote.AttachedVote.stop](./vote.attachedvote.stop.md) и возобновить методом [vote.AttachedVote.resume](./vote.attachedvote.resume.md).
 
 ## Параметры метода
 
@@ -25,10 +25,9 @@
 || **chatId***
 [`integer`](../data-types.md)| Идентификатор чата, в который отправляется голосование. Получить можно методами [im.chat.add](../chats/im-chat-add.md), [im.chat.get](../chats/im-chat-get.md), [im.recent.get](../chats/im-recent-get.md), [im.recent.list](../chats/im-recent-list.md) ||
 || **IM_MESSAGE_VOTE_DATA***
-[`object`](../data-types.md)| Данные голосования с вопросом и вариантами ответов. Структура описана [ниже](#MESSAGE) ||
+[`object`](../data-types.md)| Данные голосования с вопросом и вариантами ответов [(подробное описание)](#MESSAGE) ||
 || **templateId**
-[`string`](../data-types.md)| Уникальный идентификатор запроса, требований к формату нет.
-Цель идентификатора — защита от дублирования. Если из-за сбоя сети запрос отправится повторно с тем же `templateId`, сервер поймет это и создаст опрос только один раз ||
+[`string`](../data-types.md)| Идентификатор запроса, который задает ваше приложение. От дублей защищает UUID версии 4 строчными буквами: повторный запрос с ним не отправит второе сообщение и вернет `messageId` первого. Если значение в другом формате, повторный запрос создаст еще один опрос ||
 |#
 
 ### Параметр IM_MESSAGE_VOTE_DATA {#MESSAGE}
@@ -39,44 +38,49 @@
 || **Название**
 `тип` | **Описание** ||
 || **QUESTIONS***
-[`array`](../data-types.md)| Массив вопросов голосования, структура описана [ниже](#QUESTIONS). Максимум 1 вопрос ||
+[`object[]`](../data-types.md)| Массив вопросов голосования [(подробное описание)](#QUESTIONS). Максимум один вопрос ||
 || **ANONYMITY**
 [`integer`](../data-types.md)| Анонимность голосования. Возможные значения:
-- `0` — неанонимное голосование,
-- `1` — анонимное голосование.
+- `0` — не задана, голоса видны, как при `1`
+- `1` — голоса видны участникам чата
+- `2` — анонимное голосование
 
-Значение по умолчанию: `0`, публичное голосование ||
+По умолчанию — `1` ||
 || **OPTIONS**
-[`integer`](../data-types.md)| Разрешить переголосование. Возможные значения:
-- `0` — нет,
-- `1` — да.
-  
-Значение по умолчанию: `0`, переголосование запрещено ||
+[`integer`](../data-types.md)| Разрешить изменять и отзывать голос. Возможные значения:
+- `0` — нет
+- `1` — да
+
+По умолчанию — `0` ||
 |#
 
 #### Структура вопроса в QUESTIONS {#QUESTIONS}
 
+{% include [Сноска об обязательных параметрах](../../_includes/required.md) %}
+
 #|
 || **Название**
 `тип` | **Описание** ||
-|| **QUESTION**
+|| **QUESTION***
 [`string`](../data-types.md)| Текст вопроса ||
+|| **ANSWERS***
+[`object[]`](../data-types.md)| Массив вариантов ответов [(подробное описание)](#ANSWERS). Минимум два варианта, максимум десять ||
 || **FIELD_TYPE**
 [`integer`](../data-types.md)| Тип поля для ответа. Возможные значения:
-- `0` — радиокнопки, один вариант ответа,
-- `1` — чекбоксы, множественный выбор.
+- `0` — радиокнопки, один вариант ответа
+- `1` — чекбоксы, множественный выбор
 
-Значение по умолчанию: `0` ||
-|| **ANSWERS**
-[`array`](../data-types.md)| Массив вариантов ответов, структура описана [ниже](#ANSWERS). Минимум 2 варианта, максимум 10 ||
+По умолчанию — `0` ||
 |#
 
 ##### Структура ответа в ANSWERS {#ANSWERS}
 
+{% include [Сноска об обязательных параметрах](../../_includes/required.md) %}
+
 #|
 || **Название**
 `тип` | **Описание** ||
-|| **MESSAGE**
+|| **MESSAGE***
 [`string`](../data-types.md)| Текст варианта ответа ||
 |#
 
@@ -92,7 +96,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"chatId":**put_chat_id**,"IM_MESSAGE_VOTE_DATA":{"QUESTIONS":[{"QUESTION":"**put_question_title**","FIELD_TYPE":0,"ANSWERS":[{"MESSAGE":"**put_message_content**"},{"MESSAGE":"**put_message_content**"},{"MESSAGE":"**put_message_content**"}]}],"ANONYMITY":0,"OPTIONS":0},"templateId":null}' \
+    -d '{"chatId":2988,"IM_MESSAGE_VOTE_DATA":{"QUESTIONS":[{"QUESTION":"Когда проведем командную встречу?","FIELD_TYPE":0,"ANSWERS":[{"MESSAGE":"Вторник"},{"MESSAGE":"Среда"},{"MESSAGE":"Четверг"}]}],"ANONYMITY":1,"OPTIONS":1}}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/vote.Integration.Im.send
     ```
 
@@ -102,7 +106,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"chatId":**put_chat_id**,"IM_MESSAGE_VOTE_DATA":{"QUESTIONS":[{"QUESTION":"**put_question_title**","FIELD_TYPE":0,"ANSWERS":[{"MESSAGE":"**put_message_content**"},{"MESSAGE":"**put_message_content**"},{"MESSAGE":"**put_message_content**"}]}],"ANONYMITY":0,"OPTIONS":0},"templateId":null,"auth":"**put_access_token_here**"}' \
+    -d '{"chatId":2988,"IM_MESSAGE_VOTE_DATA":{"QUESTIONS":[{"QUESTION":"Когда проведем командную встречу?","FIELD_TYPE":0,"ANSWERS":[{"MESSAGE":"Вторник"},{"MESSAGE":"Среда"},{"MESSAGE":"Четверг"}]}],"ANONYMITY":1,"OPTIONS":1},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/vote.Integration.Im.send
     ```
 
@@ -126,23 +130,22 @@
       const response = await $b24.actions.v2.call.make<VoteIntegrationImSendResult>({
         method: 'vote.Integration.Im.send',
         params: {
-          chatId: 1,
+          chatId: 2988,
           IM_MESSAGE_VOTE_DATA: {
             QUESTIONS: [
               {
-                QUESTION: 'What is your favorite color?',
+                QUESTION: 'Когда проведем командную встречу?',
                 FIELD_TYPE: 0,
                 ANSWERS: [
-                  { MESSAGE: 'Red' },
-                  { MESSAGE: 'Green' },
-                  { MESSAGE: 'Blue' },
+                  { MESSAGE: 'Вторник' },
+                  { MESSAGE: 'Среда' },
+                  { MESSAGE: 'Четверг' },
                 ],
               },
             ],
-            ANONYMITY: 0,
-            OPTIONS: 0,
+            ANONYMITY: 1,
+            OPTIONS: 1,
           },
-          templateId: null,
         },
         requestId: Text.getUuidRfc4122()
       })
@@ -174,23 +177,22 @@
           const response = await $b24.actions.v2.call.make({
             method: 'vote.Integration.Im.send',
             params: {
-              chatId: 1,
+              chatId: 2988,
               IM_MESSAGE_VOTE_DATA: {
                 QUESTIONS: [
                   {
-                    QUESTION: 'What is your favorite color?',
+                    QUESTION: 'Когда проведем командную встречу?',
                     FIELD_TYPE: 0,
                     ANSWERS: [
-                      { MESSAGE: 'Red' },
-                      { MESSAGE: 'Green' },
-                      { MESSAGE: 'Blue' },
+                      { MESSAGE: 'Вторник' },
+                      { MESSAGE: 'Среда' },
+                      { MESSAGE: 'Четверг' },
                     ],
                   },
                 ],
-                ANONYMITY: 0,
-                OPTIONS: 0,
+                ANONYMITY: 1,
+                OPTIONS: 1,
               },
-              templateId: null,
             },
             requestId: B24Js.Text.getUuidRfc4122()
           })
@@ -220,29 +222,28 @@
 
     try:
         bitrix_response = client.vote.integration.im.send(
-            chat_id=1,
+            chat_id=2988,
             im_message_vote_data={
                 "QUESTIONS": [
                     {
-                        "QUESTION": "Question title",
+                        "QUESTION": "Когда проведем командную встречу?",
                         "FIELD_TYPE": 0,
                         "ANSWERS": [
                             {
-                                "MESSAGE": "Answer 1",
+                                "MESSAGE": "Вторник",
                             },
                             {
-                                "MESSAGE": "Answer 2",
+                                "MESSAGE": "Среда",
                             },
                             {
-                                "MESSAGE": "Answer 3",
+                                "MESSAGE": "Четверг",
                             },
                         ],
                     },
                 ],
-                "ANONYMITY": 0,
-                "OPTIONS": 0,
+                "ANONYMITY": 1,
+                "OPTIONS": 1,
             },
-            template_id=None,
         ).response
         result = bitrix_response.result
         print(result)
@@ -261,30 +262,29 @@
 
 - PHP
 
-    ```php  
+    ```php
     try {
         $response = $b24Service
             ->core
             ->call(
                 'vote.Integration.Im.send',
                 [
-                    'chatId' => **put_chat_id**,
+                    'chatId' => 2988,
                     'IM_MESSAGE_VOTE_DATA' => [
                         'QUESTIONS' => [
                             [
-                                'QUESTION' => '**put_question_title**',
+                                'QUESTION' => 'Когда проведем командную встречу?',
                                 'FIELD_TYPE' => 0,
                                 'ANSWERS' => [
-                                    ['MESSAGE' => '**put_message_content**'],
-                                    ['MESSAGE' => '**put_message_content**'],
-                                    ['MESSAGE' => '**put_message_content**']
+                                    ['MESSAGE' => 'Вторник'],
+                                    ['MESSAGE' => 'Среда'],
+                                    ['MESSAGE' => 'Четверг']
                                 ]
                             ]
                         ],
-                        'ANONYMITY' => 0,
-                        'OPTIONS' => 0
-                    ],
-                    'templateId' => null
+                        'ANONYMITY' => 1,
+                        'OPTIONS' => 1
+                    ]
                 ]
             );
 
@@ -307,29 +307,28 @@
     BX24.callMethod(
         "vote.Integration.Im.send",
         {
-            "chatId": **put_chat_id**,
+            "chatId": 2988,
             "IM_MESSAGE_VOTE_DATA": {
                 "QUESTIONS": [
                     {
-                        "QUESTION": "**put_question_title**",
+                        "QUESTION": "Когда проведем командную встречу?",
                         "FIELD_TYPE": 0,
                         "ANSWERS": [
                             {
-                                "MESSAGE": "**put_message_content**"
+                                "MESSAGE": "Вторник"
                             },
                             {
-                                "MESSAGE": "**put_message_content**"
+                                "MESSAGE": "Среда"
                             },
                             {
-                                "MESSAGE": "**put_message_content**"
+                                "MESSAGE": "Четверг"
                             }
                         ]
                     }
                 ],
-                "ANONYMITY": 0,
-                "OPTIONS": 0
-            },
-            "templateId": null
+                "ANONYMITY": 1,
+                "OPTIONS": 1
+            }
         },
         function(result)
         {
@@ -343,7 +342,7 @@
             }
         }
     );
-    ```	
+    ```
 
 - PHP CRest
 
@@ -353,29 +352,64 @@
     $result = CRest::call(
         'vote.Integration.Im.send',
         [
-            'chatId' => **put_chat_id**,
+            'chatId' => 2988,
             'IM_MESSAGE_VOTE_DATA' => [
                 'QUESTIONS' => [
                     [
-                        'QUESTION' => '**put_question_title**',
+                        'QUESTION' => 'Когда проведем командную встречу?',
                         'FIELD_TYPE' => 0,
                         'ANSWERS' => [
-                            ['MESSAGE' => '**put_message_content**'],
-                            ['MESSAGE' => '**put_message_content**'],
-                            ['MESSAGE' => '**put_message_content**']
+                            ['MESSAGE' => 'Вторник'],
+                            ['MESSAGE' => 'Среда'],
+                            ['MESSAGE' => 'Четверг']
                         ]
                     ]
                 ],
-                'ANONYMITY' => 0,
-                'OPTIONS' => 0
-            ],
-            'templateId' => null
+                'ANONYMITY' => 1,
+                'OPTIONS' => 1
+            ]
         ]
     );
 
     echo '<PRE>';
     print_r($result);
     echo '</PRE>';
+    ```
+
+- Go
+
+    ```go
+    // client и ctx уже созданы — см. раздел «SDK для Go»
+    res, err := client.Core().Call(ctx, "vote.Integration.Im.send", b24.Params{
+    	"chatId": 2988,
+    	"IM_MESSAGE_VOTE_DATA": b24.Params{
+    		"QUESTIONS": []b24.Params{
+    			{
+    				"QUESTION":   "Когда проведем командную встречу?",
+    				"FIELD_TYPE": 0,
+    				"ANSWERS": []b24.Params{
+    					{"MESSAGE": "Вторник"},
+    					{"MESSAGE": "Среда"},
+    					{"MESSAGE": "Четверг"},
+    				},
+    			},
+    		},
+    		"ANONYMITY": 1,
+    		"OPTIONS":   1,
+    	},
+    })
+    if err != nil {
+    	return fmt.Errorf("vote.Integration.Im.send: %w", err)
+    }
+
+    var item struct {
+    	MessageID b24.ID `json:"messageId"`
+    	VoteID    b24.ID `json:"voteId"`
+    }
+    if err := json.Unmarshal(res.Result, &item); err != nil {
+    	return fmt.Errorf("разбор ответа: %w", err)
+    }
+    fmt.Println(item.MessageID, item.VoteID)
     ```
 
 {% endlist %}
@@ -409,19 +443,20 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`object`](../data-types.md)| Корневой элемент ответа. Содержит информацию о номере сообщения и голосования, стурктура описана [ниже](#result) ||
+[`object`](../data-types.md)| Корневой элемент ответа. Содержит идентификаторы сообщения и голосования [(подробное описание)](#result) ||
 || **time**
 [`time`](../data-types.md#time)| Информация о времени выполнения запроса ||
 |#
 
 #### Элемент ответа result {#result}
+
 #|
 || **Название**
 `тип` | **Описание** ||
 || **messageId**
-[`integer`](../data-types.md)| Идентификатор отправленного сообщения в чате ||
+[`integer`](../data-types.md)| Идентификатор отправленного сообщения в чате. Чтобы получить данные опроса, передайте его методу [vote.AttachedVote.get](./vote.attachedvote.get.md) в параметре `entityId` вместе с `moduleId` и `entityType` ||
 || **voteId**
-[`integer`](../data-types.md)| Идентификатор созданного голосования ||
+[`integer`](../data-types.md)| Идентификатор созданного голосования. Это не `attachId`, который принимают [методы vote.AttachedVote.*](./index.md#all-methods) ||
 |#
 
 ## Обработка ошибок
@@ -430,8 +465,8 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error": "400",
-    "error_description": "Access denied"
+    "error": "0",
+    "error_description": "Минимальное количество ответов: 2"
 }
 ```
 
@@ -440,15 +475,19 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `403` | `Создание опроса недоступно` ||
-|| `400` | `Введите вопрос и варианты ответов` ||
-|| `400` | `Максимальное количество вопросов: 1` ||
-|| `400` | `Минимальное количество ответов: 2` ||
-|| `400` | `Максимальное количество ответов: 10` ||
-|| `400` | `Не удалось сохранить данные опроса. Попробуйте ещё раз` ||
-|| `403` | `Недостаточно прав для создания опроса` ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `CANCELED` | Вы не можете отправлять сообщения в указанный чат | Пользователь не состоит в чате или не может в него писать ||
+|| `400` | `CHAT_ID` | Ошибка при создании сообщения | Чат `chatId` не найден ||
+|| `400` | `100` | Could not find value for parameter {chatId} | Не передан обязательный параметр. Его имя указано в фигурных скобках ||
+|| `400` | `0` | Введите вопрос и варианты ответов | В `IM_MESSAGE_VOTE_DATA` не переданы вопросы `QUESTIONS` ||
+|| `400` | `0` | Максимальное количество вопросов: 1 | В `QUESTIONS` больше одного вопроса ||
+|| `400` | `0` | Не указан текст вопроса. | Не заполнено поле `QUESTION` ||
+|| `400` | `0` | В вопросе "..." нет ни одного ответа. | Не заполнено поле `ANSWERS` ||
+|| `400` | `0` | Минимальное количество ответов: 2 | В `ANSWERS` меньше двух вариантов ||
+|| `400` | `0` | Максимальное количество ответов: 10 | В `ANSWERS` больше десяти вариантов ||
 |#
+
+У ошибок в данных опроса один и тот же код `0`. Различайте их по тексту, он приходит на языке пользователя.
 
 {% include [системные ошибки](../../_includes/system-errors.md) %}
 

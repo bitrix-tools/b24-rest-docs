@@ -17,7 +17,7 @@
 
 ## Как начать работу
 
-1. Создайте опрос. В чате мессенджера опрос создает метод [vote.Integration.Im.send](./vote.integration.im.send.md). Опрос в ленте новостей создается только в интерфейсе Битрикс24 — через REST API можно управлять уже созданным опросом.
+1. Создайте опрос. В чате мессенджера опрос создает метод [vote.Integration.Im.send](./vote.integration.im.send.md). Опрос в ленте новостей создает метод [log.blogpost.add](../log/log-blogpost-add.md) вместе с постом.
 2. Получите идентификатор опроса. Метод [vote.Integration.Im.send](./vote.integration.im.send.md) возвращает идентификатор сообщения `messageId` и идентификатор голосования `voteId`. Для опроса в ленте новостей получите `ID` поста методом [log.blogpost.get](../log/log-blogpost-get.md).
 3. Работайте с голосованием методами `vote.AttachedVote.*`. Каждый из них принимает опрос одним из трех способов: по идентификатору прикрепления `attachId`, по связке `moduleId` + `entityType` + `entityId` или по подписанному идентификатору `signedAttachId`.
 4. Получите результаты методом [vote.AttachedVote.get](./vote.attachedvote.get.md) или [vote.AttachedVote.getWithVoted](./vote.attachedvote.getWithVoted.md), а полный отчет — методом [vote.AttachedVote.download](./vote.attachedvote.download.md).
@@ -75,7 +75,7 @@
 || `100` | Не передан корректный способ идентификации опроса | Передайте один из вариантов: `attachId`, `signedAttachId` или полную связку `moduleId` + `entityType` + `entityId` ||
 || `ATTACH_NOT_FOUND` | Голосование не найдено, в том числе из-за неверной связки `moduleId` + `entityType` + `entityId` | Проверьте модуль, тип объекта и идентификатор сообщения или поста ||
 || `0` — `Attach read access denied` | У пользователя нет прав на чтение опроса или участие в нем | Выполните запрос от имени пользователя, которому доступен пост или чат с опросом ||
-|| `403` — `The poll is inactive.` | Метод [vote.AttachedVote.vote](./vote.attachedvote.vote.md) вызван для остановленного опроса | Возобновите опрос методом [vote.AttachedVote.resume](./vote.attachedvote.resume.md) или не отправляйте новые голоса ||
+|| `403` — `Internal server error.` | Метод [vote.AttachedVote.vote](./vote.attachedvote.vote.md) вызван для остановленного опроса. Это не сбой сервера | Возобновите опрос методом [vote.AttachedVote.resume](./vote.attachedvote.resume.md) или не отправляйте новые голоса ||
 || Ошибка декодирования JSON на клиенте | Ответ [vote.AttachedVote.download](./vote.attachedvote.download.md) обрабатывается как обычный ответ метода | Выполните прямой HTTP-запрос через вебхук или OAuth и сохраните ответ как бинарный файл ||
 |#
 
