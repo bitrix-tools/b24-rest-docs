@@ -15,13 +15,13 @@
 
 {% note warning "DEPRECATED" %}
 
-Развитие метода остановлено. Для справочников используйте метод REST 3.0 [crm.dictionary.<справочник>.delete](../rest-v3/dictionaries/crm-dictionary-delete-rest-v3.md), для стадий сделок и смарт-процессов — [crm.<тип>.category.stage.delete](../rest-v3/categories/crm-entity-category-stage-delete-rest-v3.md). Стадий лидов, предложений и счетов и справочника статусов списков обзвона в REST 3.0 нет, для них используйте этот метод.
+Развитие метода остановлено. Для справочников используйте метод REST 3.0 [crm.dictionary.<справочник>.delete](../rest-v3/dictionaries/crm-dictionary-delete-rest-v3.md), для стадий сделок и смарт-процессов — [crm.<тип>.category.stage.delete](../rest-v3/categories/crm-entity-category-stage-delete-rest-v3.md), для стадий предложений — [crm.quote.stage.delete](../rest-v3/categories/crm-quote-stage-delete-rest-v3.md). Стадий лидов и счетов и справочника статусов обзвона в REST 3.0 нет, для них используйте этот метод.
 
 {% endnote %}
 
-Метод `crm.status.delete` удаляет элемент справочника по идентификатору.
+Метод `crm.status.delete` удаляет элемент справочника по числовому идентификатору `ID`. Удаление нельзя отменить.
 
-При удалении стадии удаляются и роботы, настроенные для нее. Если по роботам стадии еще выполняются бизнес-процессы, эти роботы сохраняются.
+При удалении стадии удаляются и роботы, настроенные для нее. Если по роботам стадии еще выполняются бизнес-процессы, эти роботы сохраняются. Стадию, на которой есть элементы CRM, метод не удалит: сначала переведите элементы на другую стадию.
 
 ## Параметры метода
 
@@ -33,11 +33,17 @@
 || **id*** 
 [`integer`](../../data-types.md) | Идентификатор элемента справочника, который требуется удалить. Получить список идентификаторов можно методом [crm.status.list](./crm-status-list.md) ||
 || **params**
-[`string`](../../data-types.md) | Доступные флаги:
+[`object`](../../data-types.md) | Объект с флагами удаления, например `{"FORCED": "Y"}`. Доступные флаги:
+- `FORCED` — принудительное удаление системного элемента. По умолчанию `N`. Передайте `Y`, чтобы удалить элемент с `SYSTEM` = `Y`
 
-- `FORCED` — флаг принудительного удаления системных элементов. По умолчанию `N`.
-Передавайте значение `Y`, чтобы удалить элемент, даже если он системный ||
+Для несистемных элементов флаг не нужен ||
 |#
+
+{% note warning "" %}
+
+Системное значение после удаления нельзя вернуть через REST: метод [crm.status.add](./crm-status-add.md) создает только несистемные значения. Проверить, системное ли значение, можно по полю `SYSTEM` в ответе метода [crm.status.get](./crm-status-get.md).
+
+{% endnote %}
 
 ## Примеры кода
 
@@ -238,7 +244,7 @@
 
 {% endlist %}
 
-Удаление системного элемента.
+Удаление системного элемента с флагом `FORCED`.
 
 {% list tabs %}
 
@@ -355,6 +361,7 @@
     except Exception as error:
         print(f"Непредвиденная ошибка: {error}")
     ```
+
 - PHP
 
 
@@ -428,7 +435,10 @@
 
     ```go
     // client и ctx уже созданы — см. раздел «SDK для Go»
-    res, err := client.Core().Call(ctx, "crm.status.delete", nil)
+    res, err := client.Core().Call(ctx, "crm.status.delete", b24.Params{
+    	"id":     123,
+    	"params": b24.Params{"FORCED": "Y"},
+    })
     if err != nil {
     	return fmt.Errorf("crm.status.delete: %w", err)
     }
@@ -479,8 +489,8 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error": "Invalid identifier.",
-    "error_description": "Передан некорректный идентификатор."
+    "error": "",
+    "error_description": "Status is not found."
 }
 ```
 
@@ -489,13 +499,13 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `400`     | `Access denied.` | Нет прав на выполнение операции ||
-|| `400`     | `Invalid identifier.` | Передан некорректный идентификатор ||
-|| `400`     | `Status is not found.` | Элемент не найден ||
-|| `400`     | `CRM System Status can be deleted only if parameter FORCED is specified and equal to "Y".` | Системный элемент можно удалить только с параметром `FORCED = "Y"` ||
-|| `400`     | `There are active items in this status.` | Есть связанные элементы, удаление невозможно ||
-|| `400`     | `Error on deleting status.` | Ошибка при удалении элемента ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | Пустое значение | `ID is not defined or invalid.` | Не передан `id` или передано не число ||
+|| `400` | Пустое значение | `Status is not found.` | Элемента с таким `id` нет ||
+|| `400` | `ERROR_ARGUMENT` | `Wrong params.` | В параметр `params` передан не объект ||
+|| `400` | Пустое значение | `CRM System Status can be deleted only if parameter FORCED is specified and equal to "Y".` | Элемент системный, а флаг `FORCED` = `Y` не передан ||
+|| `400` | Пустое значение | `There are active items in this status.` | На стадии есть элементы CRM. Переведите их на другую стадию и повторите удаление ||
+|| `400` | Пустое значение | `Access denied.` | У пользователя нет права изменять настройки CRM ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

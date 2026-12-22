@@ -15,11 +15,11 @@
 
 {% note warning "DEPRECATED" %}
 
-Развитие метода остановлено. Для справочников используйте метод REST 3.0 `crm.dictionary.<справочник>.field.list` из группы [Справочники](../rest-v3/dictionaries/index.md), для стадий — `crm.<тип>.category.stage.field.list` из группы [Воронки и стадии](../rest-v3/categories/index.md). Стадий лидов, предложений и счетов и справочника статусов списков обзвона в REST 3.0 нет, для них используйте этот метод.
+Развитие метода остановлено. Для справочников используйте метод REST 3.0 [crm.dictionary.<справочник>.field.list](../rest-v3/dictionaries/index.md#field-methods), для стадий — [crm.<тип>.category.stage.field.list](../rest-v3/categories/index.md#field-methods), для стадий предложений — [crm.quote.stage.field.list](../rest-v3/categories/index.md#field-methods). Стадий лидов и счетов и справочника статусов обзвона в REST 3.0 нет, для них используйте этот метод.
 
 {% endnote %}
 
-Метод `crm.status.fields` возвращает описание полей справочников CRM.
+Метод `crm.status.fields` возвращает описание полей справочников CRM: тип поля, обязательность и можно ли его изменить. Набор полей одинаков для всех справочников.
 
 ## Параметры метода
 
@@ -273,6 +273,15 @@ HTTP-статус: **200**
             "isDynamic": false,
             "title": "Название"
         },
+        "DESCRIPTION": {
+            "type": "string",
+            "isRequired": false,
+            "isReadOnly": false,
+            "isImmutable": false,
+            "isMultiple": false,
+            "isDynamic": false,
+            "title": "Описание"
+        },
         "NAME_INIT": {
             "type": "string",
             "isRequired": false,
@@ -347,7 +356,14 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`object`](../../data-types.md) |  Объект с описанием полей [(подробное описание)](#result) ||
+[`object`](../../data-types.md) | Объект с описанием полей [(подробное описание)](#result). Ключ — код поля, значение — объект с атрибутами поля:
+- `type` — тип поля. Тип `crm_status_extra` означает объект `EXTRA`
+- `isRequired` — поле обязательно в методе [crm.status.add](./crm-status-add.md)
+- `isReadOnly` — значение задает система, методы добавления и изменения поле отбрасывают
+- `isImmutable` — значение задается только при создании, метод [crm.status.update](./crm-status-update.md) поле отбрасывает
+- `isMultiple` — поле множественное. У полей справочника всегда `false`
+- `isDynamic` — пользовательское поле. У полей справочника всегда `false`
+- `title` — название поля на языке Битрикс24. У полей `CATEGORY_ID`, `COLOR` и `SEMANTICS` название совпадает с кодом ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -358,30 +374,32 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **ID**
-[`integer`](../../data-types.md) | Идентификатор статуса, используется в методах [crm.status.*](./index.md) ||
+[`integer`](../../data-types.md) | Идентификатор элемента справочника, используется в методах [crm.status.get](./crm-status-get.md), [crm.status.update](./crm-status-update.md) и [crm.status.delete](./crm-status-delete.md). В ответах методов приходит строкой ||
 || **ENTITY_ID**
-[`string`](../../data-types.md) | Идентификатор типа статуса ||
+[`string`](../../data-types.md) | Код справочника, например `DEAL_STAGE` или `SOURCE`. Список кодов возвращает метод [crm.status.entity.types](./crm-status-entity-types.md) ||
 || **STATUS_ID**
 [`string`](../../data-types.md) | Код значения статуса, используется в методах объектов CRM ||
 || **SORT**
 [`integer`](../../data-types.md) | Порядок сортировки ||
 || **NAME**
 [`string`](../../data-types.md) | Название ||
+|| **DESCRIPTION**
+[`string`](../../data-types.md) | Описание значения, до 65 535 символов ||
 || **NAME_INIT**
-[`string`](../../data-types.md) | Название по умолчанию ||
+[`string`](../../data-types.md) | Название системного значения по умолчанию ||
 || **SYSTEM**
-[`char`](../../data-types.md) | Флаг, указывающий, является ли статус системным ||
+[`char`](../../data-types.md) | Признак системного значения: `Y` или `N`. Метод [crm.status.add](./crm-status-add.md) всегда сохраняет `N` ||
 || **CATEGORY_ID**
-[`integer`](../../data-types.md) | Идентификатор воронки, к которой относится статус-стадия ||
+[`integer`](../../data-types.md) | Идентификатор воронки, к которой относится стадия. Система определяет его по `ENTITY_ID` ||
 || **COLOR**
 [`string`](../../data-types.md) | Цвет статуса-стадии для канбана ||
 || **SEMANTICS**
 [`char`](../../data-types.md) | Группа стадий:
-- `"S"` — успех, 
-- `"F"` — провал, 
-- `""` — в работе ||
+- `"S"` — успех
+- `"F"` — провал
+- `""` — в работе. В ответах методов приходит `null` ||
 || **EXTRA**
-[`object`](../../data-types.md) | Дополнительные поля ||
+[`object`](../../data-types.md) | Дополнительные поля стадий лидов, сделок и предложений. Поля объекта описаны в методе [crm.status.list](./crm-status-list.md#extra) ||
 |#
 
 ## Обработка ошибок

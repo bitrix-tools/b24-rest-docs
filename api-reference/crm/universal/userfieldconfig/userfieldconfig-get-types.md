@@ -11,7 +11,7 @@
 
 > Scope: [`userfieldconfig`](../../../scopes/permissions.md), scope модуля из `moduleId` (например, [`crm`](../../../scopes/permissions.md))
 >
-> Кто может выполнять метод: пользователь с правом чтения объекта, которому принадлежит поле, в модуле `moduleId`
+> Кто может выполнять метод: пользователь Битрикс24, кроме экстранет-пользователей
 
 Метод `userfieldconfig.getTypes` возвращает набор доступных типов пользовательских полей для модуля.
 
@@ -24,6 +24,8 @@
 `тип` | **Описание** ||
 || **moduleId***
 [`string`](../../../data-types.md) | Идентификатор модуля, для которого нужно получить доступные типы полей ||
+|| **entityId**
+[`string`](../../../data-types.md) | Идентификатор объекта, например `CRM_DEAL` или `CRM_19`. Если передать, метод исключит типы, которые нельзя создать у этого объекта. Форматы описаны в разделе [Идентификаторы entityId](./index.md#entity-id) ||
 |#
 
 ## Примеры кода
@@ -352,7 +354,7 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error": "",
+    "error": "insufficient_scope",
     "error_description": "The current method required more scopes. (crm)"
 }
 ```
@@ -363,8 +365,9 @@ HTTP-статус: **400**
 
 #|
 || **Код** | **Описание** | **Значение** ||
-|| Пустое значение | The current method required more scopes. (crm) | У приложения нет нужного scope для модуля из `moduleId` ||
-|| Пустое значение | No settings for UserFieldAccess | Для переданного `moduleId` не настроен доступ к пользовательским полям ||
+|| `insufficient_scope` | `The current method required more scopes. (crm)` | У приложения или вебхука нет scope модуля из `moduleId`. В скобках — недостающий scope ||
+|| `0` | `No settings for UserFieldAccess` | Модуль из `moduleId` не поддерживает методы `userfieldconfig.*` или не установлен ||
+|| `100` | `Could not find value for parameter {moduleId}` | Не передан `moduleId` ||
 |#
 
 {% include [системные ошибки](../../../../_includes/system-errors.md) %}

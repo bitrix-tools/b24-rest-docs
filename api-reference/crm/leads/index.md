@@ -141,9 +141,9 @@
 
     #|
     || **Событие** | **Вызывается** ||
-    || [onCrmLeadAdd](./events/on-crm-lead-add.md) | При добавлении лида вручную или методом [crm.lead.add](./crm-lead-add.md) ||
-    || [onCrmLeadUpdate](./events/on-crm-lead-update.md) | При изменении лида вручную или методом [crm.lead.update](./crm-lead-update.md) ||
-    || [onCrmLeadDelete](./events/on-crm-lead-delete.md) | При удалении лида вручную или методом [crm.lead.delete](./crm-lead-delete.md) ||
+    || [onCrmLeadAdd](./events/on-crm-lead-add.md) | При создании лида вручную или методами [crm.lead.add](./crm-lead-add.md), [crm.item.add](../universal/crm-item-add.md) с `entityTypeId: 1` и [crm.lead.add](../rest-v3/items/crm-entity-add-rest-v3.md) REST 3.0 ||
+    || [onCrmLeadUpdate](./events/on-crm-lead-update.md) | При изменении лида вручную или методами [crm.lead.update](./crm-lead-update.md), [crm.item.update](../universal/crm-item-update.md) с `entityTypeId: 1` и [crm.lead.update](../rest-v3/items/crm-entity-update-rest-v3.md) REST 3.0 ||
+    || [onCrmLeadDelete](./events/on-crm-lead-delete.md) | При удалении лида вручную или методами [crm.lead.delete](./crm-lead-delete.md), [crm.item.delete](../universal/crm-item-delete.md) с `entityTypeId: 1` и [crm.lead.delete](../rest-v3/items/crm-entity-delete-rest-v3.md) REST 3.0 ||
     |#
 
 {% endlist %}

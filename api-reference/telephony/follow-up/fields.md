@@ -11,9 +11,9 @@
 
 Follow-up звонка содержит метаданные звонка, участников, записи и AI-блоки: транскрипцию, обзор, саммари, инсайты и оценку эффективности.
 
-Поля можно передавать в параметре `select` методов [call.followup.list](./call-followup-list.md), [call.followup.get](./call-followup-get.md), [syncconnector.followup.list](./syncconnector-followup-list.md) и [syncconnector.followup.get](./syncconnector-followup-get.md). Все четыре метода возвращают одни и те же поля.
+Поля можно передавать в параметре `select` методов [call.followup.list](./call-followup-list.md), [call.followup.get](./call-followup-get.md), [syncconnector.followup.list](./syncconnector-followup-list.md) и [syncconnector.followup.get](./syncconnector-followup-get.md). Все четыре метода возвращают одни и те же поля, но набор полей без `select` у них разный — он описан в параметре `select` на странице каждого метода. Список полей можно получить и программно методами [call.followup.field.list](./call-followup-field-list.md), [call.followup.field.get](./call-followup-field-get.md), [syncconnector.followup.field.list](./syncconnector-followup-field-list.md) и [syncconnector.followup.field.get](./syncconnector-followup-field-get.md).
 
-Часть полей у звонков Битрикс24 Синк заполнена иначе, какой бы набор методов ни вернул Follow-up: [call.followup.*](./index.md#all-methods) или [syncconnector.followup.*](./index.md#sync-methods). Разница описана в разделе [Отличия полей в Битрикс24 Синк](#sync).
+У звонков Битрикс24 Синк часть полей заполнена иначе. Это не зависит от того, какие методы вернули Follow-up: [call.followup.*](./index.md#all-methods) или [syncconnector.followup.*](./index.md#sync-methods). Разница описана в разделе [Отличия полей в Битрикс24 Синк](#sync). Методам `call.followup.*` нужен scope `call`, методам `syncconnector.followup.*` — scope `syncconnector`. Какие Follow-up доступны пользователю, описано в разделе [Доступ к данным](./index.md#access).
 
 ## Какие поля можно передать в select {#select-paths}
 
@@ -25,7 +25,13 @@ Follow-up звонка содержит метаданные звонка, уч�
 - `insights`, `insights.speakerEvaluationAvailable`, `insights.speakerAnalysis`, `insights.meetingStrengths`, `insights.meetingWeaknesses`, `insights.speechStyleInfluence`, `insights.engagementLevel`, `insights.areasOfResponsibility`, `insights.finalRecommendations`
 - `evaluation`, `evaluation.efficiencyValue`, `evaluation.calendar`, `evaluation.criteria`
 
+У блока `summary` вложенных путей нет: передайте `summary` целиком. Путь `summary.segments` метод не примет и вернет ошибку `Unknown select field "summary.segments".`
+
 Нельзя передавать в `select` поля внутри элементов массивов. Например, вместо `participants.name` передайте `participants`, вместо `overview.actionItems.actionItem` передайте `overview.actionItems`. Метод вернет весь массив с доступными полями.
+
+Блок целиком и путь через точку возвращают разный объем. Например, вызов [call.followup.get](./call-followup-get.md) с `"select": ["callId", "overview.actionItems", "insights.speakerAnalysis"]` вернет `callId`, объект `overview` только с массивом `actionItems` и объект `insights` только с массивом `speakerAnalysis`. Остальные поля блоков, например `overview.topic` и `insights.meetingStrengths`, в ответ не попадут. Чтобы получить все поля блока, передайте его имя без точки, например `"overview"`. Поле `callId` метод возвращает всегда, даже если его нет в `select`.
+
+Пути через точку выгоднее в списках. Блоки `transcription`, `overview`, `insights` целиком и путь `transcription.segments` тяжелые: если они есть в `select`, метод [call.followup.list](./call-followup-list.md) уменьшает переданный `pagination.limit` до `20`. Без `pagination.limit` метод вернет до `50` элементов и с тяжелыми блоками. Остальные пути через точку, например `overview.actionItems` и `insights.speakerAnalysis`, лимит не уменьшают — максимум остается `200`. В методе [syncconnector.followup.list](./syncconnector-followup-list.md) правило другое: любой AI-блок или его путь через точку в `select` ограничивает ответ `20` элементами, даже без `pagination.limit`.
 
 ## Корневой объект {#root-object}
 
@@ -36,7 +42,7 @@ Follow-up звонка содержит метаданные звонка, уч�
 [`integer`](../../data-types.md) | Идентификатор Follow-up:
 
 - у звонка Битрикс24 — идентификатор звонка
-- у звонка Битрикс24 Синк — число `10000000000` плюс идентификатор страницы подробного разбора. Например, странице `128` соответствует `callId` `10000000128` ||
+- у звонка Битрикс24 Синк — значение строится из идентификатора страницы подробного разбора и зависит от метода, подробнее в разделе [Отличия полей в Битрикс24 Синк](#sync) ||
 || **source**
 [`string`](../../data-types.md) | Источник Follow-up:
 
@@ -53,7 +59,7 @@ Follow-up звонка содержит метаданные звонка, уч�
 || **chatId**
 [`integer`](../../data-types.md) | Идентификатор чата, к которому относится звонок. Если чата нет, значение равно `null` ||
 || **initiatorId**
-[`integer`](../../data-types.md) | Идентификатор пользователя, который начал звонок ||
+[`integer`](../../data-types.md) | Идентификатор пользователя, который начал звонок. У звонка Битрикс24 Синк значение равно `null` ||
 || **startDate**
 [`string`](../../data-types.md) | Дата начала звонка в формате ISO 8601 ||
 || **endDate**
@@ -63,9 +69,9 @@ Follow-up звонка содержит метаданные звонка, уч�
 || **uuid**
 [`string`](../../data-types.md) | UUID сессии звонка ||
 || **language**
-[`string`](../../data-types.md) | Код языка транскрипции, например `ru` или `en` ||
+[`string`](../../data-types.md) | Код языка транскрипции, например `ru` или `en`. Совпадает с полем `transcription.language` последней транскрипции звонка. Если транскрипции нет, значение равно `null` ||
 || **version**
-[`integer`](../../data-types.md) | Максимальная версия схемы среди сохраненных AI-блоков ||
+[`integer`](../../data-types.md) | Максимальная версия схемы среди сохраненных AI-блоков. Версия растет при смене формата блока, например блок `insights` версии `2` содержит оценку спикеров. По полю можно понять, в каком формате сохранены AI-блоки звонка ||
 || **participants**
 [`array`](../../data-types.md) | Участники звонка [(подробное описание)](#participant) ||
 || **outcomes**
@@ -79,7 +85,7 @@ Follow-up звонка содержит метаданные звонка, уч�
 || **createdAt**
 [`string`](../../data-types.md) | Дата, когда по звонку сохранен последний AI-блок, в формате ISO 8601 ||
 || **tracks**
-[`array`](../../data-types.md) | Записи звонка [(подробное описание)](#track) ||
+[`array`](../../data-types.md) | Аудиозапись звонка: последняя загруженная запись, не больше одного элемента. Если записи нет, массив пустой [(подробное описание)](#track) ||
 || **transcription**
 [`object`](../../data-types.md) | Транскрипция звонка [(подробное описание)](#transcription) ||
 || **overview**
@@ -136,7 +142,7 @@ Follow-up звонка содержит метаданные звонка, уч�
 || **userId**
 [`integer`](../../data-types.md) | Идентификатор пользователя ||
 || **talkedSeconds**
-[`integer`](../../data-types.md) | Время участия пользователя в звонке в секундах. У звонка Битрикс24 Синк значение другое — в разделе [Отличия полей в Битрикс24 Синк](#sync) ||
+[`integer`](../../data-types.md) | Время участия пользователя в звонке в секундах: от первого подключения до последнего присутствия в звонке. У звонка Битрикс24 Синк поле означает, сколько секунд пользователь говорил. Подробнее — в разделе [Отличия полей в Битрикс24 Синк](#sync) ||
 || **name**
 [`string`](../../data-types.md) | Имя пользователя ||
 || **avatar**
@@ -153,11 +159,11 @@ Follow-up звонка содержит метаданные звонка, уч�
 || **trackId**
 [`integer`](../../data-types.md) | Идентификатор записи звонка ||
 || **type**
-[`string`](../../data-types.md) | Тип записи ||
+[`string`](../../data-types.md) | Тип записи. Всегда `record` — аудиозапись звонка ||
 || **fileId**
-[`integer`](../../data-types.md) | Идентификатор файла ||
+[`integer`](../../data-types.md) | Внутренний идентификатор файла в хранилище Битрикс24. Для методов `disk.*` не подходит, используйте `diskFileId` ||
 || **diskFileId**
-[`integer`](../../data-types.md) | Идентификатор файла на Диске ||
+[`integer`](../../data-types.md) | Идентификатор файла на Диске. Передайте его в параметр `id` метода [disk.file.get](../../disk/file/disk-file-get.md), чтобы получить файл ||
 || **duration**
 [`integer`](../../data-types.md) | Длительность записи в секундах ||
 || **fileSize**
@@ -169,9 +175,9 @@ Follow-up звонка содержит метаданные звонка, уч�
 || **callId**
 [`integer`](../../data-types.md) | Идентификатор Follow-up, то же значение, что в корневом поле `callId` ||
 || **relUrl**
-[`string`](../../data-types.md) | Относительный URL файла ||
+[`string`](../../data-types.md) | Относительный URL файла. Открывается только в браузере пользователя, авторизованного в Битрикс24 ||
 || **url**
-[`string`](../../data-types.md) | Абсолютный URL файла ||
+[`string`](../../data-types.md) | Абсолютный URL для скачивания файла. Открывается только в браузере пользователя, авторизованного в Битрикс24. Чтобы получить файл из приложения, используйте `diskFileId` ||
 || **dateCreate**
 [`string`](../../data-types.md) | Дата регистрации записи в формате ISO 8601 ||
 |#
@@ -201,7 +207,7 @@ Follow-up звонка содержит метаданные звонка, уч�
 || **end**
 [`string`](../../data-types.md) | Время окончания реплики относительно начала звонка в формате `HH:MM:SS` ||
 || **text**
-[`string`](../../data-types.md) | Текст реплики. Формат упоминаний зависит от параметра `mentionFormat` ||
+[`string`](../../data-types.md) | Текст реплики. Формат упоминаний пользователей задает параметр запроса `mentionFormat`: `bb` (по умолчанию), `html` или `none` ||
 |#
 
 ## Объект overview {#overview}
@@ -232,7 +238,7 @@ Follow-up звонка содержит метаданные звонка, уч�
 || **actionItems**
 [`array`](../../data-types.md) | Действия по итогам встречи. Каждый элемент может содержать:
 
-- `actionItem` — действие с упоминаниями участников
+- `actionItem` — действие с упоминаниями участников, формат упоминаний задает параметр запроса `mentionFormat`
 - `actionItemMentionLess` — действие без упоминаний участников
 - `quote` — цитату из звонка
 - `quoteAuthorId` — идентификатор пользователя, который произнес цитату. Если у говорящего нет пользователя на портале — `null`
@@ -243,7 +249,7 @@ Follow-up звонка содержит метаданные звонка, уч�
 || **meetings**
 [`array`](../../data-types.md) | Запланированные последующие встречи. Каждый элемент может содержать:
 
-- `meeting` — описание встречи с упоминаниями участников
+- `meeting` — описание встречи с упоминаниями участников, формат упоминаний задает параметр запроса `mentionFormat`
 - `meetingMentionLess` — описание встречи без упоминаний участников
 - `quote` — цитату из звонка
 - `quoteAuthorId` — идентификатор пользователя, который произнес цитату. Если у говорящего нет пользователя на портале — `null`
@@ -290,9 +296,9 @@ Follow-up звонка содержит метаданные звонка, уч�
 || **Название**
 `тип` | **Описание** ||
 || **speakerEvaluationAvailable**
-[`boolean`](../../data-types.md) | Доступна ли оценка спикеров. Для регионов вне CIS значение равно `false` ||
+[`boolean`](../../data-types.md) | Доступна ли оценка спикеров. Значение `true` возможно только у Битрикс24 в России, Беларуси, Кыргызстане, Армении, Азербайджане и Грузии, в остальных регионах значение равно `false`. Если `false`, поле `speakerAnalysis` не содержит данных: при запросе блока `insights` или пути `insights.speakerAnalysis` оно равно `null`, в остальных случаях его нет в ответе ||
 || **speakerAnalysis**
-[`array`](../../data-types.md) | Анализ по спикерам [(подробное описание)](#speaker-analysis). Элементы отсортированы по доле речи и оценке эффективности ||
+[`array`](../../data-types.md) | Анализ по спикерам [(подробное описание)](#speaker-analysis). Элементы отсортированы по убыванию доли речи `talkPercentage`, при равной доле — по убыванию оценки `efficiencyValue` ||
 || **meetingStrengths**
 [`array`](../../data-types.md) | Сильные стороны встречи. Каждый элемент содержит:
 

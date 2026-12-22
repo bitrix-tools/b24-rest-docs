@@ -15,11 +15,11 @@
 
 {% note warning "DEPRECATED" %}
 
-Развитие метода остановлено. Для справочников используйте метод REST 3.0 [crm.dictionary.<справочник>.get](../rest-v3/dictionaries/crm-dictionary-get-rest-v3.md), для стадий сделок и смарт-процессов — [crm.<тип>.category.stage.get](../rest-v3/categories/crm-entity-category-stage-get-rest-v3.md). Стадий лидов, предложений и счетов и справочника статусов списков обзвона в REST 3.0 нет, для них используйте этот метод.
+Развитие метода остановлено. Для справочников используйте метод REST 3.0 [crm.dictionary.<справочник>.get](../rest-v3/dictionaries/crm-dictionary-get-rest-v3.md), для стадий сделок и смарт-процессов — [crm.<тип>.category.stage.get](../rest-v3/categories/crm-entity-category-stage-get-rest-v3.md), для стадий предложений — [crm.quote.stage.get](../rest-v3/categories/crm-quote-stage-get-rest-v3.md). Стадий лидов и счетов и справочника статусов обзвона в REST 3.0 нет, для них используйте этот метод.
 
 {% endnote %}
 
-Метод `crm.status.get` возвращает параметры элемента справочника по идентификатору.
+Метод `crm.status.get` возвращает параметры элемента справочника по числовому идентификатору `ID`. Найти элемент по коду `STATUS_ID` можно методом [crm.status.list](./crm-status-list.md) с фильтром по `ENTITY_ID` и `STATUS_ID`.
 
 ## Параметры метода
 
@@ -77,9 +77,14 @@
       NAME_INIT: string
       SORT: string
       SYSTEM: string
-      CATEGORY_ID: string
-      COLOR: string
-      SEMANTICS: string
+      CATEGORY_ID: string | null
+      COLOR: string | null
+      SEMANTICS: string | null
+      DESCRIPTION: string
+      EXTRA?: {
+        SEMANTICS: string
+        COLOR: string
+      }
     }
 
     try {
@@ -266,7 +271,8 @@ HTTP-статус: **200**
         "SYSTEM": "Y",
         "CATEGORY_ID": "37",
         "COLOR": "#00ff00",
-        "SEMANTICS": "S"
+        "SEMANTICS": "S",
+        "DESCRIPTION": ""
     },
     "time": {
         "start": 1752133970.651926,
@@ -287,25 +293,34 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **ID**
-[`integer`](../../data-types.md) | Идентификатор элемента справочника ||
+[`string`](../../data-types.md) | Идентификатор элемента справочника. Число приходит строкой ||
 || **ENTITY_ID**
-[`string`](../../data-types.md) | Идентификатор объекта, к которому относится справочник ||
+[`string`](../../data-types.md) | Код справочника, например `DEAL_STAGE` или `SOURCE` ||
 || **STATUS_ID**
-[`string`](../../data-types.md) | Код значения статуса ||
+[`string`](../../data-types.md) | Код значения статуса. Его передают в поля элементов CRM, например в `STAGE_ID` сделки ||
 || **NAME**
 [`string`](../../data-types.md) | Название ||
 || **NAME_INIT**
-[`string`](../../data-types.md) | Изначальное название ||
+[`string`](../../data-types.md) | Название системного значения по умолчанию. У несистемных значений пустая строка ||
 || **SORT**
-[`integer`](../../data-types.md) | Сортировка ||
+[`string`](../../data-types.md) | Сортировка. Число приходит строкой ||
 || **SYSTEM**
-[`string`](../../data-types.md) | Признак системного значения ||
+[`string`](../../data-types.md) | Признак системного значения:
+- `Y` — системное значение
+- `N` — пользовательское значение ||
 || **CATEGORY_ID**
-[`integer`](../../data-types.md) | Идентификатор воронки, к которой относится статус ||
+[`string`](../../data-types.md) | Идентификатор воронки, к которой относится стадия. Для значений без воронки приходит `0` или `null` ||
 || **COLOR**
-[`string`](../../data-types.md) | Цвет статуса для канбана ||
+[`string`](../../data-types.md) | Цвет стадии для канбана в формате HEX. Может быть пустой строкой или `null` ||
 || **SEMANTICS**
-[`string`](../../data-types.md) | Группа стадий ||
+[`string`](../../data-types.md) | Группа стадий:
+- `S` — успешная стадия
+- `F` — провальная стадия
+- `null` — стадия в работе или значение справочника без стадий ||
+|| **DESCRIPTION**
+[`string`](../../data-types.md) | Описание значения. Если описания нет, пустая строка ||
+|| **EXTRA**
+[`object`](../../data-types.md) | Дополнительные поля стадии. Возвращается только для стадий лидов, сделок и предложений. Поля объекта описаны в методе [crm.status.list](./crm-status-list.md#extra) ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -316,8 +331,8 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error": "Status is not found.",
-    "error_description": "Элемент справочника не найден."
+    "error": "",
+    "error_description": "CRM Status is not found."
 }
 ```
 
@@ -326,9 +341,10 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `400`     | `Access denied.` | Нет прав на выполнение операции ||
-|| `400`     | `Status is not found.` | Элемент справочника не найден ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | Пустое значение | `ID is not defined or invalid.` | Не передан `id` или передано не число ||
+|| `400` | Пустое значение | `CRM Status is not found.` | Элемента с таким `id` нет ||
+|| `400` | Пустое значение | `Access denied.` | У пользователя нет права на чтение объектов CRM ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

@@ -11,13 +11,13 @@
 
 > Scope: [`crm`](../../../scopes/permissions.md)
 >
-> Кто может подписаться: любой пользователь
+> Кто может подписаться: любой пользователь, для офлайн-событий нужны права администратора
 
-Событие `ONCRMLEADDELETE` сработает при удалении лида.
+Событие `ONCRMLEADDELETE` сработает при удалении лида вручную, методами [crm.lead.delete](../crm-lead-delete.md) и [crm.item.delete](../../universal/crm-item-delete.md) с `entityTypeId: 1` или методом REST 3.0 [crm.lead.delete](../../rest-v3/items/crm-entity-delete-rest-v3.md). Удаление в корзину тоже вызывает `ONCRMLEADDELETE`, окончательное удаление лида из корзины событие не вызывает.
 
 {% note info "" %}
 
-События не будут отправляться в приложение, пока установка не завершена. [Проверьте установку приложения](../../../../settings/app-installation/installation-finish.md)
+События не будут отправляться в приложение, пока установка не завершена. [Проверьте установку приложения](../../../../settings/app-installation/installation-finish.md).
 
 {% endnote %}
 
@@ -44,7 +44,6 @@
         "status": "L",
         "client_endpoint": "https://some-domain.bitrix24.com/rest/",
         "member_id": "a223c6b3710f85df22e9377d6c4f7553",
-        "refresh_token": "4s386p3q0tr8dy89xvmt96234v3dljg8",
         "application_token": "51856fefc120afa4b628cc82d3935cce"
     }
 }
@@ -64,13 +63,13 @@
 
 Содержит единственный ключ `FIELDS` ||
 || **data.FIELDS**
-[`object`](../../../data-types.md) | Объект, содержащий информацию о полях удаленного лида.
+[`object`](../../../data-types.md) | Объект, содержащий идентификатор удаленного лида.
 
 Структура описана [ниже](#fields) ||
 || **ts**
 [`timestamp`](../../../data-types.md) | Дата и время отправки события из [очереди событий](../../../events/index.md) ||
 || **auth**
-[`object`](../../../data-types.md) | Объект, содержащий параметры авторизации и данные о портале, на котором произошло событие.
+[`object`](../../../data-types.md) | Объект, содержащий параметры авторизации и данные о Битрикс24, в котором произошло событие.
 
 Структура описана [ниже](#auth) ||
 |#
@@ -81,8 +80,10 @@
 || **Параметр**
 `тип` | **Описание** ||
 || **ID**
-[`integer`](../../../data-types.md) | Идентификатор удаленного лида ||
+[`integer`](../../../data-types.md) | Идентификатор удаленного лида. В примере POST-запроса представлен строкой ||
 |#
+
+Событие передает только `ID` лида. К моменту обработки события лид уже удален: метод [crm.lead.get](../crm-lead-get.md) вернет ошибку `Not found`, а метод [crm.item.get](../../universal/crm-item-get.md) с `entityTypeId: 1` — ошибку `NOT_FOUND`. Нужные данные лида сохраняйте заранее, например при обработке [onCrmLeadAdd](./on-crm-lead-add.md) и [onCrmLeadUpdate](./on-crm-lead-update.md).
 
 ### Параметр auth {#auth}
 
@@ -92,5 +93,8 @@
 
 - [{#T}](../../../events/index.md)
 - [{#T}](../../../events/event-bind.md)
+- [{#T}](./index.md)
 - [{#T}](./on-crm-lead-add.md)
 - [{#T}](./on-crm-lead-update.md)
+- [{#T}](../crm-lead-get.md)
+- [{#T}](../../universal/crm-item-get.md)

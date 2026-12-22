@@ -11,16 +11,17 @@
 
 > Scope: [`crm`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: любой пользователь
+> Кто может выполнять метод: пользователь с правом на чтение хотя бы одного объекта CRM
 
 {% note warning "DEPRECATED" %}
 
-Развитие метода остановлено. Для справочников используйте метод REST 3.0 [crm.dictionary.<справочник>.list](../rest-v3/dictionaries/crm-dictionary-list-rest-v3.md), для стадий сделок и смарт-процессов — [crm.<тип>.category.stage.list](../rest-v3/categories/crm-entity-category-stage-list-rest-v3.md). Стадий лидов, предложений и счетов и справочника статусов списков обзвона в REST 3.0 нет, для них используйте этот метод.
+Развитие метода остановлено. Для справочников используйте метод REST 3.0 [crm.dictionary.<справочник>.list](../rest-v3/dictionaries/crm-dictionary-list-rest-v3.md), для стадий сделок и смарт-процессов — [crm.<тип>.category.stage.list](../rest-v3/categories/crm-entity-category-stage-list-rest-v3.md), для стадий предложений — [crm.quote.stage.list](../rest-v3/categories/crm-quote-stage-list-rest-v3.md). Стадий лидов и счетов и справочника статусов обзвона в REST 3.0 нет, для них используйте этот метод.
 
 {% endnote %}
 
-Метод `crm.status.entity.items` возвращает все элементы справочника по  идентификатору `ENTITY_ID` с сортировкой по полю `SORT`. 
-Метод аналогичен [crm.status.list](crm-status-list.md), за исключением того, что в последнем можно определить правила сортировки.
+Метод `crm.status.entity.items` возвращает все элементы одного справочника с сортировкой по полю `SORT` по возрастанию. У каждого элемента только четыре поля: `NAME`, `SORT`, `STATUS_ID` и `DESCRIPTION`.
+
+Если нужны `ID`, цвет, группа стадии или своя сортировка, используйте метод [crm.status.list](./crm-status-list.md) с фильтром по `ENTITY_ID`.
 
 ## Параметры метода
 
@@ -30,7 +31,9 @@
 || **Название**
 `тип` | **Описание** ||
 || **entityId*** 
-[`string`](../../data-types.md) | Тип справочника, например `DEAL_STAGE`, `SOURCE`. Получить список типов можно методом [crm.status.entity.types](./crm-status-entity-types.md) ||
+[`string`](../../data-types.md) | Тип справочника, например `DEAL_STAGE`, `SOURCE`. Получить список типов можно методом [crm.status.entity.types](./crm-status-entity-types.md).
+
+Регистр не важен: `source` и `SOURCE` вернут один справочник. Если справочника с таким кодом нет, метод вернет пустой массив ||
 |#
 
 ## Примеры кода
@@ -74,6 +77,7 @@
       NAME: string
       SORT: number
       STATUS_ID: string
+      DESCRIPTION: string
     }
 
     try {
@@ -253,42 +257,50 @@ HTTP-статус: **200**
         {
             "NAME": "Новая",
             "SORT": 10,
-            "STATUS_ID": "NEW"
+            "STATUS_ID": "NEW",
+            "DESCRIPTION": ""
         },
         {
             "NAME": "Подготовка документов",
             "SORT": 20,
-            "STATUS_ID": "PREPARATION"
+            "STATUS_ID": "PREPARATION",
+            "DESCRIPTION": ""
         },
         {
             "NAME": "Cчет на предоплату",
             "SORT": 30,
-            "STATUS_ID": "PREPAYMENT_INVOICE"
+            "STATUS_ID": "PREPAYMENT_INVOICE",
+            "DESCRIPTION": ""
         },
         {
             "NAME": "В работе",
             "SORT": 40,
-            "STATUS_ID": "EXECUTING"
+            "STATUS_ID": "EXECUTING",
+            "DESCRIPTION": ""
         },
         {
             "NAME": "Финальный счет",
             "SORT": 50,
-            "STATUS_ID": "FINAL_INVOICE"
+            "STATUS_ID": "FINAL_INVOICE",
+            "DESCRIPTION": ""
         },
         {
             "NAME": "Сделка успешна",
             "SORT": 60,
-            "STATUS_ID": "WON"
+            "STATUS_ID": "WON",
+            "DESCRIPTION": ""
         },
         {
             "NAME": "Сделка провалена",
             "SORT": 70,
-            "STATUS_ID": "LOSE"
+            "STATUS_ID": "LOSE",
+            "DESCRIPTION": ""
         },
         {
             "NAME": "Анализ причины провала",
             "SORT": 80,
-            "STATUS_ID": "APOLOGY"
+            "STATUS_ID": "APOLOGY",
+            "DESCRIPTION": ""
         }
     ],
     "time": {
@@ -310,7 +322,11 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`array`](../../data-types.md) | Массив элементов справочника ||
+[`array`](../../data-types.md) | Массив элементов справочника. Каждый элемент — объект с полями:
+- `NAME` — название
+- `SORT` — сортировка, число
+- `STATUS_ID` — код значения
+- `DESCRIPTION` — описание, пустая строка, если описания нет ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -321,8 +337,8 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error": "The parameter entityId is not defined or invalid.",
-    "error_description": "Не указан или некорректен идентификатор справочника."
+    "error": "",
+    "error_description": "The parameter entityId is not defined or invalid."
 }
 ```
 
@@ -331,17 +347,20 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `400`     | `Access denied.` | Нет прав на выполнение операции ||
-|| `400`     | `The parameter entityId is not defined or invalid.` | Не указан или некорректен идентификатор справочника ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | Пустое значение | `The parameter entityId is not defined or invalid.` | Не передан `entityId` или передана пустая строка ||
+|| `400` | Пустое значение | `The parameter entityId must be a string.` | В `entityId` передан массив или объект ||
+|| `400` | Пустое значение | `Access denied.` | У пользователя нет права на чтение объектов CRM ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 
-- [{#T}](./crm-status-fields.md)
+- [{#T}](./crm-status-entity-types.md)
 - [{#T}](./crm-status-list.md)
+- [{#T}](./crm-status-get.md)
+- [{#T}](./crm-status-fields.md)
 - [{#T}](./crm-status-add.md)
 - [{#T}](./crm-status-update.md)
 - [{#T}](./crm-status-delete.md) 

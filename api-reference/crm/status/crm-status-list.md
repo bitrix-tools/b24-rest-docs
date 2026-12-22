@@ -15,11 +15,11 @@
 
 {% note warning "DEPRECATED" %}
 
-Развитие метода остановлено. Для справочников используйте метод REST 3.0 [crm.dictionary.<справочник>.list](../rest-v3/dictionaries/crm-dictionary-list-rest-v3.md), для стадий сделок и смарт-процессов — [crm.<тип>.category.stage.list](../rest-v3/categories/crm-entity-category-stage-list-rest-v3.md). Стадий лидов, предложений и счетов и справочника статусов списков обзвона в REST 3.0 нет, для них используйте этот метод.
+Развитие метода остановлено. Для справочников используйте метод REST 3.0 [crm.dictionary.<справочник>.list](../rest-v3/dictionaries/crm-dictionary-list-rest-v3.md), для стадий сделок и смарт-процессов — [crm.<тип>.category.stage.list](../rest-v3/categories/crm-entity-category-stage-list-rest-v3.md), для стадий предложений — [crm.quote.stage.list](../rest-v3/categories/crm-quote-stage-list-rest-v3.md). Стадий лидов и счетов и справочника статусов обзвона в REST 3.0 нет, для них используйте этот метод.
 
 {% endnote %}
 
-Метод `crm.status.list` возвращает список элементов справочника по фильтру.
+Метод `crm.status.list` возвращает список элементов справочника по фильтру. Все подходящие элементы приходят одним ответом: постраничной навигации у метода нет, параметр `start` он не учитывает, а `total` равен числу элементов в `result`.
 
 ## Параметры метода
 
@@ -40,12 +40,12 @@
 }
 ```
 
-- `field_n` — название поля, по которому будет произведена сортировка элементов справочника
+- `field_n` — название поля, по которому будет произведена сортировка элементов справочника: `ID`, `ENTITY_ID`, `STATUS_ID`, `NAME`, `SORT`, `SYSTEM`, `CATEGORY_ID` или `SEMANTICS`. Регистр названия не важен
 - `value_n` — значение типа `string`, равное:
     - `ASC` — сортировка по возрастанию
     - `DESC` — сортировка по убыванию
 
-Список полей для сортировки можно узнать методом [crm.status.fields](./crm-status-fields.md) ||
+Регистр значения не важен, любое значение, кроме `ASC`, метод считает `DESC`. По умолчанию элементы сортируются по `SORT` по возрастанию ||
 || **filter** 
 [`object`](../../data-types.md) | Объект формата:
 
@@ -61,10 +61,20 @@
 - `field_n` — название поля, по которому будет отфильтрована выборка элементов
 - `value_n` — значение фильтра
 
-Для полей `ENTITY_ID`, `STATUS_ID`, `SORT`, `SEMANTICS` передавайте строку. Массивы в этих полях не поддерживаются.
+Поддерживаемые поля:
+- `ENTITY_ID`, `STATUS_ID`, `SORT`, `SEMANTICS`, `ID` — точное совпадение. Для полей `ENTITY_ID`, `STATUS_ID`, `SORT`, `SEMANTICS` передавайте строку, массив вызовет ошибку
+- `NAME` — поиск по части названия без учета регистра: `"звон"` найдет «Звонок» и «Обратный звонок»
+- `SYSTEM` — `Y` или `N`
+- `CATEGORY_ID` — идентификатор воронки. Одинаковый идентификатор бывает у воронок сделок и смарт-процессов, поэтому передавайте его вместе с `ENTITY_ID`
 
-Список полей для фильтрации можно узнать методом [crm.status.fields](./crm-status-fields.md) ||
+Префиксы операторов, например `=` или `%`, метод не поддерживает. Названия полей пишите в верхнем регистре ||
 |#
+
+{% note warning "" %}
+
+Метод молча пропускает ключи фильтра, которых нет в списке выше: ключ в нижнем регистре, например `entity_id`, или с префиксом, например `=ENTITY_ID`. Если других условий нет, метод вернет элементы всех справочников — на Битрикс24 их могут быть сотни. Параметр `select` метод тоже не учитывает и всегда возвращает все поля.
+
+{% endnote %}
 
 ## Примеры кода
 
@@ -112,9 +122,10 @@
       SORT: string
       SYSTEM: string
       CATEGORY_ID: string | null
-      COLOR: string
+      COLOR: string | null
       SEMANTICS: string | null
-      EXTRA: {
+      DESCRIPTION: string
+      EXTRA?: {
         SEMANTICS: string
         COLOR: string
       }
@@ -139,7 +150,7 @@
         console.error(response.getErrorMessages().join('; '))
       } else {
         const result = response.getData()!.result
-        console.info('Statuses on this page:', result.length, result)
+        console.info('Statuses:', result.length, result)
       }
     } catch (error) {
       // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
@@ -178,7 +189,7 @@
           }
 
           const result = response.getData().result
-          console.info('Statuses on this page:', result.length, result)
+          console.info('Statuses:', result.length, result)
         } catch (error) {
           // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
           console.error(error)
@@ -190,8 +201,6 @@
     ```
 
 - Python
-
-    Пример
 
     ```python
     from b24pysdk.errors import BitrixAPIError, BitrixSDKException
@@ -207,66 +216,6 @@
         ).response
         result = bitrix_response.result
         print(result)
-    except BitrixAPIError as error:
-        print(
-            "Ошибка Bitrix API",
-            f"error: {error.error}",
-            f"error_description: {error.error_description}",
-            sep="\n",
-        )
-    except BitrixSDKException as error:
-        print(f"Ошибка Bitrix SDK: {error.message}")
-    except Exception as error:
-        print(f"Непредвиденная ошибка: {error}")
-    ```
-
-    Пример `as_list`
-
-    ```python
-    from b24pysdk.errors import BitrixAPIError, BitrixSDKException
-
-    try:
-        bitrix_response = client.crm.status.list(
-            order={
-                "SORT": "ASC",
-            },
-            filter={
-                "ENTITY_ID": "DEAL_STAGE",
-            },
-        ).as_list().response
-        result = bitrix_response.result
-        for item in result:
-            print(item)
-    except BitrixAPIError as error:
-        print(
-            "Ошибка Bitrix API",
-            f"error: {error.error}",
-            f"error_description: {error.error_description}",
-            sep="\n",
-        )
-    except BitrixSDKException as error:
-        print(f"Ошибка Bitrix SDK: {error.message}")
-    except Exception as error:
-        print(f"Непредвиденная ошибка: {error}")
-    ```
-
-    Пример `as_list_fast`
-
-    ```python
-    from b24pysdk.errors import BitrixAPIError, BitrixSDKException
-
-    try:
-        bitrix_response = client.crm.status.list(
-            order={
-                "SORT": "ASC",
-            },
-            filter={
-                "ENTITY_ID": "DEAL_STAGE",
-            },
-        ).as_list_fast(descending=True).response
-        result = bitrix_response.result
-        for item in result:
-            print(item)
     except BitrixAPIError as error:
         print(
             "Ошибка Bitrix API",
@@ -380,8 +329,7 @@
     	fmt.Println(it.ID, it.EntityID)
     }
 
-    // Total и Next заполняют списочные методы; для полного
-    // обхода списка есть client.Core().Pages и Scan.
+    // Метод отдает все элементы одним ответом, Total равен их числу.
     if res.Total != nil {
     	fmt.Println("всего:", *res.Total)
     }
@@ -407,6 +355,7 @@ HTTP-статус: **200**
             "CATEGORY_ID": null,
             "COLOR": "#39A8EF",
             "SEMANTICS": null,
+            "DESCRIPTION": "",
             "EXTRA": {
                 "SEMANTICS": "process",
                 "COLOR": "#39A8EF"
@@ -423,6 +372,7 @@ HTTP-статус: **200**
             "CATEGORY_ID": null,
             "COLOR": "#2FC6F6",
             "SEMANTICS": null,
+            "DESCRIPTION": "",
             "EXTRA": {
                 "SEMANTICS": "process",
                 "COLOR": "#2FC6F6"
@@ -439,6 +389,7 @@ HTTP-статус: **200**
             "CATEGORY_ID": null,
             "COLOR": "#55D0E0",
             "SEMANTICS": null,
+            "DESCRIPTION": "",
             "EXTRA": {
                 "SEMANTICS": "process",
                 "COLOR": "#55D0E0"
@@ -455,6 +406,7 @@ HTTP-статус: **200**
             "CATEGORY_ID": null,
             "COLOR": "#47E4C2",
             "SEMANTICS": null,
+            "DESCRIPTION": "",
             "EXTRA": {
                 "SEMANTICS": "process",
                 "COLOR": "#47E4C2"
@@ -471,6 +423,7 @@ HTTP-статус: **200**
             "CATEGORY_ID": null,
             "COLOR": "#FFA900",
             "SEMANTICS": null,
+            "DESCRIPTION": "",
             "EXTRA": {
                 "SEMANTICS": "process",
                 "COLOR": "#FFA900"
@@ -487,6 +440,7 @@ HTTP-статус: **200**
             "CATEGORY_ID": null,
             "COLOR": "#7BD500",
             "SEMANTICS": "S",
+            "DESCRIPTION": "",
             "EXTRA": {
                 "SEMANTICS": "success",
                 "COLOR": "#7BD500"
@@ -503,6 +457,7 @@ HTTP-статус: **200**
             "CATEGORY_ID": null,
             "COLOR": "#FF5752",
             "SEMANTICS": "F",
+            "DESCRIPTION": "",
             "EXTRA": {
                 "SEMANTICS": "failure",
                 "COLOR": "#FF5752"
@@ -519,6 +474,7 @@ HTTP-статус: **200**
             "CATEGORY_ID": null,
             "COLOR": "#FF5752",
             "SEMANTICS": "F",
+            "DESCRIPTION": "",
             "EXTRA": {
                 "SEMANTICS": "apology",
                 "COLOR": "#FF5752"
@@ -558,34 +514,36 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **ID**
-[`string`](../../data-types.md) | Идентификатор элемента справочника ||
+[`string`](../../data-types.md) | Идентификатор элемента справочника. Его принимают методы [crm.status.get](./crm-status-get.md), [crm.status.update](./crm-status-update.md) и [crm.status.delete](./crm-status-delete.md) ||
 || **ENTITY_ID**
-[`string`](../../data-types.md) | Идентификатор объекта, к которому относится справочник ||
+[`string`](../../data-types.md) | Код справочника, например `DEAL_STAGE` или `SOURCE` ||
 || **STATUS_ID**
-[`string`](../../data-types.md) | Код значения статуса ||
+[`string`](../../data-types.md) | Код значения статуса. Его передают в поля элементов CRM, например в `STAGE_ID` сделки ||
 || **NAME**
 [`string`](../../data-types.md) | Название ||
 || **NAME_INIT**
-[`string`](../../data-types.md) | Изначальное название ||
+[`string`](../../data-types.md) | Название системного значения по умолчанию. У несистемных значений пустая строка ||
 || **SORT**
-[`string`](../../data-types.md) | Сортировка ||
+[`string`](../../data-types.md) | Сортировка. Число приходит строкой ||
 || **SYSTEM**
 [`string`](../../data-types.md) | Признак системного значения:
 
 - `Y` — системное значение
 - `N` — пользовательское значение ||
 || **CATEGORY_ID**
-[`string`](../../data-types.md) | Идентификатор воронки, к которой относится статус. Для статусов без воронки возвращает `null` ||
+[`string`](../../data-types.md) | Идентификатор воронки, к которой относится стадия. Для значений без воронки приходит `0` или `null` ||
 || **COLOR**
-[`string`](../../data-types.md) | Цвет статуса для канбана в формате HEX ||
+[`string`](../../data-types.md) | Цвет стадии для канбана в формате HEX. Может быть пустой строкой или `null` ||
 || **SEMANTICS**
 [`string`](../../data-types.md) | Группа стадий:
 
 - `S` — успешная стадия
 - `F` — провальная стадия
-- `null` — стадия в работе ||
+- `null` — стадия в работе или значение справочника без стадий ||
+|| **DESCRIPTION**
+[`string`](../../data-types.md) | Описание значения. Если описания нет, пустая строка ||
 || **EXTRA**
-[`object`](../../data-types.md) | Дополнительные поля статуса [(подробное описание)](#extra) ||
+[`object`](../../data-types.md) | Дополнительные поля стадии [(подробное описание)](#extra). Возвращается только для стадий лидов, сделок и предложений ||
 |#
 
 #### Объект EXTRA {#extra}
@@ -594,7 +552,11 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **SEMANTICS**
-[`string`](../../data-types.md) | Семантика стадии для интерфейса. Возможные значения: `process`, `success`, `failure`, `apology` ||
+[`string`](../../data-types.md) | Семантика стадии для интерфейса:
+- `process` — стадия в работе
+- `success` — успешная стадия
+- `failure` — основная провальная стадия, например `LOSE`
+- `apology` — дополнительная провальная стадия ||
 || **COLOR**
 [`string`](../../data-types.md) | Цвет стадии для интерфейса в формате HEX ||
 |#
@@ -616,7 +578,9 @@ HTTP-статус: **400**
 
 #|
 || **Статус** | **Код** | **Описание** | **Значение** ||
-|| `400` | Пустое значение | `Access denied.` | Нет прав на выполнение операции ||
+|| `400` | Пустое значение | `Access denied.` | У пользователя нет права на чтение объектов CRM ||
+|| `400` | Пустое значение | `Parameter 'order' must be array.` | В параметр `order` передан не объект ||
+|| `400` | Пустое значение | `Parameter 'filter' must be array.` | В параметр `filter` передан не объект ||
 || `400` | Пустое значение | `Filter by ENTITY_ID must be a string` | В фильтре `ENTITY_ID` передан массив ||
 || `400` | Пустое значение | `Filter by STATUS_ID must be a string` | В фильтре `STATUS_ID` передан массив ||
 || `400` | Пустое значение | `Filter by SORT must be a string` | В фильтре `SORT` передан массив ||

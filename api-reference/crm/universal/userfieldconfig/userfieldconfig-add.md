@@ -507,14 +507,6 @@
                     "ru": "Список характеристик",
                     "en": "List of characteristics",
                 },
-                "listColumnLabel": {
-                    "ru": "Характеристики",
-                    "en": "Characteristics",
-                },
-                "listFilterLabel": {
-                    "ru": "Характеристики",
-                    "en": "Characteristics",
-                },
                 "settings": {
                     "DISPLAY": "LIST",
                     "LIST_HEIGHT": 1,
@@ -834,7 +826,7 @@ HTTP-статус: **200**
 || **isSearchable**
 [`boolean`](../../../data-types.md) | Флаг участия в поиске ||
 || **settings**
-[`object`](../../../data-types.md) | Дополнительные настройки поля[(подробное описание)](#settings).
+[`object`](../../../data-types.md) | Дополнительные настройки поля [(подробное описание)](#settings).
 
 Состав ключей зависит от `userTypeId` ||
 || **languageId**
@@ -861,8 +853,8 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error": "",
-    "error_description": "The 'FIELD_NAME' field is not found."
+    "error": "0",
+    "error_description": "Некорректный код поля"
 }
 ```
 
@@ -872,13 +864,15 @@ HTTP-статус: **400**
 
 #|
 || **Код** | **Описание** | **Значение** ||
-|| Пустое значение | Access denied | Недостаточно прав для создания пользовательского поля ||
-|| Пустое значение | Вы не можете создавать пользовательские поля | Ошибка может возвращаться, если `field.fieldName` не начинается с `UF_{entityId}_` ||
-|| Пустое значение | The 'USER_TYPE_ID' field is not found | Не передан обязательный `field.userTypeId` ||
-|| Пустое значение | The 'FIELD_NAME' field is not found | Не передан обязательный `field.fieldName` ||
-|| Пустое значение | Поле ... уже существует | Переданный `field.fieldName` уже используется для этого объекта ||
-|| Пустое значение | Fail to create new user field | Ошибка создания поля на стороне сервера ||
-|| Пустое значение | Fail to save enumeration field values | Ошибка сохранения значений списка для типа `enumeration` ||
+|| `0` | `Вы не можете создавать пользовательские поля` | Нет права создавать поля для объекта, `entityId` не относится к модулю из `moduleId` или такого объекта нет, либо тип из `userTypeId` нельзя создать в этом модуле ||
+|| `0` | `Некорректный код поля` | Не передан `fieldName` или код не начинается с `UF_{entityId}_`, например `UF_CRM_19_` для `entityId` = `CRM_19` ||
+|| `0` | `Не указан пользовательский тип.` | Не передан `userTypeId` ||
+|| `100` | `Could not find value for parameter {field}` | Не передан `field` ||
+|| `0` | `Поле UF_CRM_19_TEST для объекта CRM_19 уже существует.` | Поле с таким `fieldName` у объекта уже есть ||
+|| `0` | `Ошибка при попытке изменения настроек пользовательских полей` | Поле не создано, причину система не вернула ||
+|| `insufficient_scope` | `The current method required more scopes. (crm)` | У приложения или вебхука нет scope модуля из `moduleId`. В скобках — недостающий scope ||
+|| `0` | `No settings for UserFieldAccess` | Модуль из `moduleId` не поддерживает методы `userfieldconfig.*` или не установлен ||
+|| `100` | `Could not find value for parameter {moduleId}` | Не передан `moduleId` ||
 |#
 
 {% include [системные ошибки](../../../../_includes/system-errors.md) %}

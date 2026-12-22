@@ -11,13 +11,13 @@
 
 > Scope: [`crm`](../../../scopes/permissions.md)
 >
-> Кто может подписаться: любой пользователь
+> Кто может подписаться: любой пользователь, для офлайн-событий нужны права администратора
 
-Событие `ONCRMLEADADD` сработает при создании нового лида.
+Событие `ONCRMLEADADD` сработает при создании лида вручную, методами [crm.lead.add](../crm-lead-add.md) и [crm.item.add](../../universal/crm-item-add.md) с `entityTypeId: 1` или методом REST 3.0 [crm.lead.add](../../rest-v3/items/crm-entity-add-rest-v3.md). Восстановление лида из корзины тоже вызывает `ONCRMLEADADD`: лид получает новый идентификатор.
 
 {% note info "" %}
 
-События не будут отправляться в приложение, пока установка не завершена. [Проверьте установку приложения](../../../../settings/app-installation/installation-finish.md)
+События не будут отправляться в приложение, пока установка не завершена. [Проверьте установку приложения](../../../../settings/app-installation/installation-finish.md).
 
 {% endnote %}
 
@@ -44,7 +44,6 @@
         "status": "L",
         "client_endpoint": "https://some-domain.bitrix24.com/rest/",
         "member_id": "a223c6b3710f85df22e9377d6c4f7553",
-        "refresh_token": "4s386p3q0tr8dy89xvmt96234v3dljg8",
         "application_token": "51856fefc120afa4b628cc82d3935cce"
     }
 }
@@ -64,13 +63,13 @@
 
 Содержит единственный ключ `FIELDS` ||
 || **data.FIELDS**
-[`object`](../../../data-types.md) | Объект, содержащий информацию о полях созданного лида.
+[`object`](../../../data-types.md) | Объект, содержащий идентификатор созданного лида.
 
 Структура описана [ниже](#fields) ||
 || **ts**
 [`timestamp`](../../../data-types.md) | Дата и время отправки события из [очереди событий](../../../events/index.md) ||
 || **auth**
-[`object`](../../../data-types.md) | Объект, содержащий параметры авторизации и данные о портале, на котором произошло событие.
+[`object`](../../../data-types.md) | Объект, содержащий параметры авторизации и данные о Битрикс24, в котором произошло событие.
 
 Структура описана [ниже](#auth) ||
 |#
@@ -81,8 +80,10 @@
 || **Параметр**
 `тип` | **Описание** ||
 || **ID**
-[`integer`](../../../data-types.md) | Идентификатор созданного лида ||
+[`integer`](../../../data-types.md) | Идентификатор созданного лида. В примере POST-запроса представлен строкой ||
 |#
+
+Событие передает только `ID` лида. Данные лида можно получить методом [crm.lead.get](../crm-lead-get.md) или [crm.item.get](../../universal/crm-item-get.md) с `entityTypeId: 1`.
 
 ### Параметр auth {#auth}
 
@@ -92,5 +93,8 @@
 
 - [{#T}](../../../events/index.md)
 - [{#T}](../../../events/event-bind.md)
+- [{#T}](./index.md)
 - [{#T}](./on-crm-lead-update.md)
 - [{#T}](./on-crm-lead-delete.md)
+- [{#T}](../crm-lead-get.md)
+- [{#T}](../../universal/crm-item-get.md)

@@ -78,7 +78,7 @@ Follow-up звонка Синка привязан не к звонку, а к �
 - [syncconnector.followup.*](#sync-methods) возвращают идентификатор страницы как есть, например `128`
 - [call.followup.*](#all-methods) прибавляют к нему `10000000000`, например `10000000128`. Сдвиг нужен, чтобы `callId` звонка Синка не совпал с идентификатором звонка Битрикс24
 
-Параметры и поля ответа у [syncconnector.followup.*](#sync-methods) такие же, как у [call.followup.*](#all-methods). Методам Синка нужен scope `syncconnector`, а для Follow-up Синка через [call.followup.*](#all-methods) достаточно scope `call`. Кто какие Follow-up получает — в разделе [Доступ к данным](#access).
+Параметры и поля ответа у [syncconnector.followup.*](#sync-methods) такие же, как у [call.followup.*](#all-methods), кроме правила лимита при AI-полях в `select` — подробнее в статье [Поля Follow-up звонков](./fields.md#select-paths). Методам Синка нужен scope `syncconnector`, а для Follow-up Синка через [call.followup.*](#all-methods) достаточно scope `call`. Кто какие Follow-up получает — в разделе [Доступ к данным](#access).
 
 Методы — в разделе [Методы Битрикс24 Синк](#sync-methods).
 

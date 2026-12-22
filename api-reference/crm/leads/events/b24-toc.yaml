@@ -3,7 +3,7 @@ href: index.md
 items: 
   - name: Обзор событий
     href: index.md
-  - name: При добавлении лида
+  - name: При создании лида
     href: on-crm-lead-add.md
   - name: При изменении лида
     href: on-crm-lead-update.md
