@@ -27,7 +27,14 @@
 POST https://{адрес_установки}/rest/api/{id_пользователя}/{токен_вебхука}/batch
 ```
 
-Тело запроса передавайте в формате JSON — массивом объектов подзапросов.
+Приложение вызывает метод по адресу без данных вебхука:
+
+```http
+POST https://{адрес_установки}/rest/api/batch
+Authorization: Bearer {access_token}
+```
+
+Тело запроса передавайте в формате JSON — массивом объектов подзапросов. Поле `auth` в такой массив не добавить, поэтому приложение передает токен в заголовке `Authorization` или в параметре `auth` строки запроса: `/rest/api/batch?auth={access_token}`. Подробнее — в разделе [Авторизация приложения](../../api-reference/rest-v3.md#oauth).
 
 ## Когда использовать batch
 
@@ -118,6 +125,20 @@ POST https://{адрес_установки}/rest/api/{id_пользовател
         {"method":"tasks.task.get","query":{"id":102,"select":["id","title"]}}
     ]' \
     https://**put_your_bitrix24_address**/rest/api/**put_your_user_id_here**/**put_your_webhook_here**/batch
+    ```
+
+- cURL (OAuth)
+
+    ```bash
+    curl -X POST \
+    -H "Content-Type: application/json" \
+    -H "Accept: application/json" \
+    -H "Authorization: Bearer **put_access_token_here**" \
+    -d '[
+        {"method":"tasks.task.get","query":{"id":101,"select":["id","title"]}},
+        {"method":"tasks.task.get","query":{"id":102,"select":["id","title"]}}
+    ]' \
+    https://**put_your_bitrix24_address**/rest/api/batch
     ```
 
 - JS (TS)
@@ -256,6 +277,23 @@ POST https://{адрес_установки}/rest/api/{id_пользовател
         {"method":"tasks.task.list","query":{"select":["id","title"],"filter":[["id","in",{"$refArray":"tasks_list.id"}]]}}
     ]' \
     https://**put_your_bitrix24_address**/rest/api/**put_your_user_id_here**/**put_your_webhook_here**/batch
+    ```
+
+- cURL (OAuth)
+
+    ```bash
+    curl -X POST \
+    -H "Content-Type: application/json" \
+    -H "Accept: application/json" \
+    -H "Authorization: Bearer **put_access_token_here**" \
+    -d '[
+        {"method":"tasks.task.get","query":{"id":101,"select":["id","title"]},"as":"first_task"},
+        {"method":"tasks.task.get","query":{"id":102,"select":["id","title"]}},
+        {"method":"tasks.task.update","query":{"id":{"$ref":"first_task.id"},"fields":{"title":"Обновленная задача"}}},
+        {"method":"tasks.task.list","query":{"select":["id","title"],"filter":[["id","in",[101,{"$ref":"first_task.id"},{"$ref":"1.id"}]]]},"as":"tasks_list"},
+        {"method":"tasks.task.list","query":{"select":["id","title"],"filter":[["id","in",{"$refArray":"tasks_list.id"}]]}}
+    ]' \
+    https://**put_your_bitrix24_address**/rest/api/batch
     ```
 
 - JS (TS)
@@ -557,6 +595,7 @@ HTTP-статус: **400**
 || `BITRIX_REST_V3_EXCEPTION_VALIDATION_REQUESTVALIDATIONEXCEPTION` | 400 | Параметры вложенного метода не прошли валидацию или значение из `$ref` либо `$refArray` нельзя привести к типу поля | Проверьте `query`, требования страницы вложенного метода и тип подставляемых значений ||
 || `BITRIX_REST_V3_EXCEPTION_INVALIDSELECTEXCEPTION` | 400 | Не удалось разобрать ссылку `$ref`, выражение `select` или в `as` повторяется имя другого подзапроса | Проверьте имя подзапроса, путь к полю и уникальность `as` ||
 || `BITRIX_REST_V3_EXCEPTION_ENTITYNOTFOUNDEXCEPTION` | 400 | Вложенный метод не нашел объект с переданным идентификатором | Проверьте идентификатор объекта ||
+|| `BITRIX_REST_V3_EXCEPTION_ACCESSDENIEDEXCEPTION` | 401 | Запрос не прошел авторизацию | Проверьте срок действия токена и данные вебхука. Если в коробочной версии запрос с токеном в заголовке `Authorization` возвращает 401, а с параметром `auth` проходит, проверьте настройку веб-сервера по разделу [Ошибка 401 при токене в заголовке](../../api-reference/rest-v3.md#bearer-401) ||
 || `BITRIX_REST_V3_EXCEPTION_ACCESSDENIEDEXCEPTION` | 403 | У пользователя нет доступа к объекту | Проверьте права пользователя ||
 || `BITRIX_REST_V3_EXCEPTION_INSUFFICIENTSCOPEEXCEPTION` | 403 | У вебхука или приложения нет нужного скоупа | Добавьте скоуп вложенного метода ||
 || `BITRIX_REST_V3_EXCEPTION_METHODNOTFOUNDEXCEPTION` | 400 | В пакете указан метод, которого нет в API | Проверьте имя вложенного метода и его версию ||

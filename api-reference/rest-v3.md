@@ -44,7 +44,7 @@ REST 3.0 — новая версия API в Битрикс24, которая д�
 
 - `/rest/api/` — указание на версию REST. После `rest/` укажите `/api/` — это главное отличие вызова новой версии от старой. Если не указать `/api/`, Битрикс24 выполнит метод старой версии REST, если он существует. Для методов, доступных только в REST 3.0, вернется ошибка `ERROR_METHOD_NOT_FOUND` со статусом 404.
 
-- `/{id_пользователя}/{код_вебхука}/` — данные авторизации вебхука. Для приложения передавайте токен авторизации в поле `auth` в теле запроса.
+- `/{id_пользователя}/{код_вебхука}/` — данные авторизации вебхука. Приложение вызывает метод по адресу без этого сегмента и передает токен авторизации отдельно, подробнее — в разделе [Авторизация приложения](#oauth).
 
 - `{method}` — вызываемый метод.
 
@@ -68,11 +68,73 @@ curl -X POST \
 https://**put_your_bitrix24_address**/rest/api/tasks.task.chat.message.send
 ```
 
+### Авторизация приложения {#oauth}
+
+Приложение передает `access_token` одним из способов:
+
+- в заголовке `Authorization: Bearer **put_access_token_here**`
+- в поле `auth` в теле запроса, как в примере выше
+- в параметре `auth` в строке запроса: `/rest/api/tasks.task.chat.message.send?auth=**put_access_token_here**`
+
+Если токен передан и в заголовке, и в параметре `auth`, Битрикс24 использует токен из заголовка.
+
+**Пример вызова с токеном в заголовке**
+
+```bash
+curl -X POST \
+-H "Content-Type: application/json" \
+-H "Accept: application/json" \
+-H "Authorization: Bearer **put_access_token_here**" \
+-d '{"fields":{"taskId":51,"text":"Сообщение из внешней системы"}}' \
+https://**put_your_bitrix24_address**/rest/api/tasks.task.chat.message.send
+```
+
+Для [пакетного вызова](#batch) поле `auth` в теле не подходит: тело `batch` — JSON-массив. Передайте токен в заголовке `Authorization` или в параметре `auth` строки запроса.
+
+#### Ошибка 401 при токене в заголовке {#bearer-401}
+
+Если в коробочной версии запрос с полем `auth` проходит, а такой же запрос с заголовком `Authorization: Bearer` возвращает ошибку `BITRIX_REST_V3_EXCEPTION_ACCESSDENIEDEXCEPTION` со статусом 401, веб-сервер не передает заголовок в PHP. Битрикс24 читает токен из переменной `$_SERVER['HTTP_AUTHORIZATION']`, и без нее запрос считается неавторизованным.
+
+Чтобы убедиться, что заголовок не доходит до PHP:
+
+1. Создайте в корне сайта временный файл `auth-check.php`:
+
+    ```php
+    <?php
+    var_dump(isset($_SERVER['HTTP_AUTHORIZATION']));
+    ```
+
+2. Вызовите его с заголовком `Authorization`:
+
+    ```bash
+    curl -H "Authorization: Bearer test" https://**put_your_bitrix24_address**/auth-check.php
+    ```
+
+    Ответ `bool(false)` означает, что веб-сервер не передает заголовок в PHP. Ответ `bool(true)` означает, что заголовок доходит и причина 401 в другом: проверьте токен
+
+3. Удалите файл `auth-check.php` после проверки
+
+Как настроить передачу заголовка:
+
+- Apache с mod_php. Добавьте в конфигурацию Apache директиву, которая передает заголовок в PHP:
+
+    ```apache
+    SetEnvIfNoCase Authorization "(.+)" HTTP_AUTHORIZATION=$1
+    ```
+
+    Директива должна действовать при работе с mod_php. Если похожая строка уже есть, но находится внутри условия, которое срабатывает только без mod_php, например `<IfModule !mod_php.c>`, вынесите ее из этого условия. Проверьте конфигурацию командой `apachectl configtest` и перезапустите Apache
+
+- Nginx с PHP-FPM. В стандартной конфигурации Nginx передает заголовки запроса в FastCGI, отдельная настройка не нужна. Так работает и официальное окружение [env-docker](https://github.com/bitrix-tools/env-docker). Если конфигурация собственная, проверьте, что передача заголовков не отключена директивой `fastcgi_pass_request_headers off`. Директива `SetEnvIfNoCase` относится к Apache и в Nginx не применяется
+
+Повторите проверку файлом `auth-check.php`, затем запрос к REST 3.0 с заголовком. Если настроить веб-сервер нельзя, передавайте токен в параметре `auth`.
+
 ### Технические требования
 
 - Тело запроса передавайте в формате JSON с заголовком `Content-Type: application/json`. Тело в другом формате, например `form-data`, вернет ошибку `BITRIX_REST_V3_EXCEPTION_INVALIDJSONEXCEPTION`.
 
-- Все запросы с параметрами передавайте только в формате POST — как в примерах выше. REST 3.0 не читает параметры из строки запроса. Метод [tasks.task.get](./tasks/tasks-task-get-rest-v3.md) в виде `GET .../tasks.task.get?id=51` вернет ошибку валидации `BITRIX_REST_V3_EXCEPTION_VALIDATION_REQUESTVALIDATIONEXCEPTION`: обязательное поле `id` не указано. Исключение — метод [OpenAPI-документации](#openapi) `rest.documentation.index`: он принимает параметры только в строке запроса.
+- Все запросы с параметрами передавайте только в формате POST — как в примерах выше. REST 3.0 не читает параметры из строки запроса. Метод [tasks.task.get](./tasks/tasks-task-get-rest-v3.md) в виде `GET .../tasks.task.get?id=51` вернет ошибку валидации `BITRIX_REST_V3_EXCEPTION_VALIDATION_REQUESTVALIDATIONEXCEPTION`: обязательное поле `id` не указано. Исключения:
+  - токен приложения в параметре `auth` — его можно передать в строке запроса, подробнее — в разделе [Авторизация приложения](#oauth)
+  - метод [OpenAPI-документации](#openapi) `rest.documentation.index` — он принимает параметры только в строке запроса
 
 - Запросы без параметров можно отправлять как GET или POST, например метод `rest.documentation.openapi`.
 
@@ -432,6 +494,7 @@ https://**put_your_bitrix24_address**/rest/api/**put_your_user_id_here**/**put_y
 || `BITRIX_REST_V3_EXCEPTION_UNKNOWNDTOPROPERTYEXCEPTION` | 400 | В условии `filter` или в поле связанного объекта в `select` указано поле, которого нет у объекта ||
 || `BITRIX_REST_V3_EXCEPTION_UNKNOWNFILTEROPERATOREXCEPTION` | 400 | В условии `filter` указан оператор, которого нет в списке [поддерживаемых операторов](#operators) ||
 || `BITRIX_REST_V3_EXCEPTION_ENTITYNOTFOUNDEXCEPTION` | 400 | Объект с переданным идентификатором не найден ||
+|| `BITRIX_REST_V3_EXCEPTION_ACCESSDENIEDEXCEPTION` | 401 | Запрос не прошел авторизацию: токен приложения истек или неверен, данные вебхука неверны. В коробочной версии причиной может быть заголовок `Authorization`, который веб-сервер не передал в PHP, подробнее — в разделе [Ошибка 401 при токене в заголовке](#bearer-401) ||
 || `BITRIX_REST_V3_EXCEPTION_ACCESSDENIEDEXCEPTION` | 403 | У пользователя нет прав на объект ||
 || `BITRIX_REST_V3_EXCEPTION_INSUFFICIENTSCOPEEXCEPTION` | 403 | У вебхука или приложения нет нужного скоупа ||
 |#
@@ -587,6 +650,17 @@ curl -X POST \
 -H "Accept: application/json" \
 -d '[{"method":"tasks.task.get","query":{"id":289,"select":["id","title"]}},{"method":"tasks.task.get","query":{"id":429,"select":["id","title"]}}]' \
 https://**put_your_bitrix24_address**/rest/api/**put_your_user_id_here**/**put_your_webhook_here**/batch
+```
+
+Приложение передает токен в заголовке `Authorization` или в параметре `auth` строки запроса: поле `auth` в JSON-массив не добавить.
+
+```bash
+curl -X POST \
+-H "Content-Type: application/json" \
+-H "Accept: application/json" \
+-H "Authorization: Bearer **put_access_token_here**" \
+-d '[{"method":"tasks.task.get","query":{"id":289,"select":["id","title"]}},{"method":"tasks.task.get","query":{"id":429,"select":["id","title"]}}]' \
+https://**put_your_bitrix24_address**/rest/api/batch
 ```
 
 В ответе `result` — массив результатов в том же порядке, в каком переданы вызовы.
