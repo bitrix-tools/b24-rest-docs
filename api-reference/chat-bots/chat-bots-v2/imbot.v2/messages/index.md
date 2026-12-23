@@ -9,18 +9,20 @@
 
 {% endnote %}
 
-Методы группы позволяют отправлять, изменять и удалять сообщения, читать историю чата и работать с реакциями от имени чат-бота.
+Чат-бот переписывается с пользователями в чатах Битрикс24, например отвечает на вопросы сотрудников. С помощью методов группы он отправляет, изменяет, удаляет и читает сообщения, ставит и убирает реакции.
+
+Методы второй версии заменяют устаревшие [imbot.message.add](../../../outdated/messages/imbot-message-add.md), [imbot.message.update](../../../outdated/messages/imbot-message-update.md), [imbot.message.delete](../../../outdated/messages/imbot-message-delete.md) и [imbot.message.like](../../../outdated/messages/imbot-message-like.md). Если бот уже работает на старых методах, сопоставьте параметры по [таблице миграции](../../migration.md).
 
 > Быстрый переход: [все методы](#all-methods)
 
 ## Порядок работы с сообщениями {#how-to-start}
 
-1. Бот получает входящее сообщение событием [ONIMBOTV2MESSAGEADD](../events/events.md#onimbotv2messageadd). В нем приходят `chat.dialogId` и `message.id`.
-2. Отправьте ответ методом [imbot.v2.Chat.Message.send](./chat-message-send.md), передав `dialogId` из события. Чтобы ответ выглядел как реплай, укажите `fields.replyId`.
+1. Получите входящее сообщение из события [ONIMBOTV2MESSAGEADD](../events/events.md#onimbotv2messageadd). В событии приходят `chat.dialogId`, `message.id` и текст сообщения `message.text`. Бот забирает события сам или получает их на свой адрес — [Режимы доставки событий](../../index.md#event-modes).
+2. Отправьте ответ методом [imbot.v2.Chat.Message.send](./chat-message-send.md), передав `dialogId` из события. Чтобы ответить на конкретное сообщение, укажите его ID в `fields.replyId`.
 3. При необходимости измените отправленное сообщение через [imbot.v2.Chat.Message.update](./chat-message-update.md) или удалите его через [imbot.v2.Chat.Message.delete](./chat-message-delete.md).
-4. Отметьте обработанные сообщения прочитанными методом [imbot.v2.Chat.Message.read](./chat-message-read.md) — он же вернет оставшийся счетчик непрочитанных.
+4. Отметьте обработанные сообщения прочитанными: передайте в метод [imbot.v2.Chat.Message.read](./chat-message-read.md) `dialogId` и `messageId` последнего из них. Метод вернет, сколько сообщений этого чата бот еще не прочитал.
 
-Ботам типов `supervisor` и `personal` дополнительно доступно чтение чужих сообщений: [imbot.v2.Chat.Message.get](./chat-message-get.md) читает одно сообщение по ID, [imbot.v2.Chat.Message.getContext](./chat-message-get-context.md) — окно сообщений вокруг него.
+Прочитать сообщение по ID могут только боты [типов](../../index.md#bot-types) `supervisor` и `personal`: [imbot.v2.Chat.Message.get](./chat-message-get.md) возвращает одно сообщение, [imbot.v2.Chat.Message.getContext](./chat-message-get-context.md) — это сообщение и соседние, до и после него.
 
 Описание полей объекта Message — [Объекты и поля](../../entities.md#message).
 
@@ -37,21 +39,30 @@
 #|
 || **Ограничение** | **Значение** ||
 || Длина текста сообщения | 20 000 символов. При превышении текст обрезается ||
-|| Сообщений за одну пересылку `fields.forwardIds` | 100. Пересылать можно только сообщения из чатов, где бот состоит в участниках ||
-|| Изменение и удаление | Бот работает только со своими сообщениями. Удалить чужое сообщение может только бот-администратор чата ||
-|| Системные сообщения `fields.system: true` | Имеют `authorId = 0` и не принадлежат боту: обновить их нельзя, удалить — только от имени администратора чата ||
-|| Чтение чужих сообщений | Методы `Chat.Message.get` и `Chat.Message.getContext` доступны только ботам типов `supervisor` и `personal` ||
+|| Сообщений за одну пересылку `fields.forwardIds` | 100. Пересылать можно только сообщения из открытых чатов и из тех, где бот участник ||
+|| Изменение сообщений | Бот может изменить только свои сообщения, кроме пересланных ||
+|| Удаление сообщений | Бот может удалить свои сообщения, а чужие и системные — только если он [владелец или менеджер чата](../chats/index.md#roles) ||
+|| Системные сообщения `fields.system: true` | Не принадлежат боту, в них `authorId = 0`. Изменить их нельзя ||
 |#
+
+Если вызов не прошел, метод вернет код ошибки в поле `error`. Типичные ошибки:
+
+- `EMPTY_MESSAGE` — в новом сообщении нет ни текста, ни вложения, ни сообщений для пересылки
+- `MESSAGE_NOT_FOUND` — сообщения с переданным ID нет
+- `MESSAGE_ACCESS_DENIED` — бот не может обновить чужое, пересланное или системное сообщение
+- `ACCESS_DENIED` — у бота нет доступа к чату или права писать в него
+
+Структура ответа при ошибке описана в разделе [Формат ответа](../../index.md#format-otveta), полный список кодов — на страницах методов.
 
 ## Связь с другими объектами {#relations}
 
 **Бот.** Сообщения отправляются от имени зарегистрированного бота: в каждом вызове передается `botId`, а при авторизации через вебхук — еще и `botToken` — [Боты](../bots/index.md).
 
-**Чаты.** Адресат сообщения задается параметром `dialogId`: для групповых чатов это `chat{chatId}`, для личных — ID собеседника. Подробнее — [Формат dialogId](../../index.md#dialog-id) и [Чаты](../chats/index.md).
+**Чаты.** Адресат сообщения задается параметром `dialogId`: для групповых чатов это `chat{chatId}`, для личных — ID собеседника строкой, например `"27"`. Подробнее — [Формат dialogId](../../index.md#dialog-id) и [Чаты](../chats/index.md).
 
 **События.** Входящий поток сообщений, их правки, удаления и реакции приходят боту событиями `ONIMBOTV2MESSAGE*` и `ONIMBOTV2REACTIONCHANGE` — [События](../events/index.md).
 
-**Команды.** Ответ на слэш-команду отправляется отдельным методом [imbot.v2.Command.answer](../commands/command-answer.md), а не `Chat.Message.send`. Только `Command.answer` может ответить в чат, где бот не состоит в участниках — [Команды](../commands/index.md).
+**Команды.** На слэш-команду бот отвечает не методом [imbot.v2.Chat.Message.send](./chat-message-send.md), а методом [imbot.v2.Command.answer](../commands/command-answer.md). Только этот метод может ответить в чат, где бот не состоит, — [Команды](../commands/index.md).
 
 **Файлы.** Метод [imbot.v2.File.upload](../files/file-upload.md) сам создает сообщение с файлом, поэтому отдельная отправка сообщения не нужна — [Файлы](../files/index.md).
 
@@ -68,7 +79,7 @@
 || [imbot.v2.Chat.Message.delete](./chat-message-delete.md) | Удаляет сообщение ||
 || [imbot.v2.Chat.Message.read](./chat-message-read.md) | Отмечает сообщения как прочитанные ||
 || [imbot.v2.Chat.Message.get](./chat-message-get.md) | Возвращает сообщение по ID. Только для `supervisor` и `personal` ||
-|| [imbot.v2.Chat.Message.getContext](./chat-message-get-context.md) | Возвращает окно сообщений вокруг указанного. Только для `supervisor` и `personal` ||
+|| [imbot.v2.Chat.Message.getContext](./chat-message-get-context.md) | Возвращает указанное сообщение и соседние. Только для `supervisor` и `personal` ||
 || [imbot.v2.Chat.Message.Reaction.add](./chat-message-reaction-add.md) | Добавляет реакцию на сообщение ||
 || [imbot.v2.Chat.Message.Reaction.delete](./chat-message-reaction-delete.md) | Удаляет реакцию с сообщения ||
 |#

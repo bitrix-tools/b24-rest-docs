@@ -13,9 +13,13 @@
 >
 > Кто может выполнять метод: владелец зарегистрированного бота
 
-Метод `imbot.v2.Chat.Message.delete` удаляет сообщение. Бот может удалить свои сообщения. Если бот является администратором чата — может удалить любое сообщение.
+Метод `imbot.v2.Chat.Message.delete` удаляет сообщение. Бот может удалить свои сообщения, а если он [владелец или менеджер чата](../chats/index.md#roles) — и чужие, и системные.
 
-Сообщения, отправленные с параметром `system: true`, имеют `authorId = 0`. Бот не сможет удалить такое сообщение, если не является администратором чата.
+{% note warning "" %}
+
+Если у бота нет прав на удаление чужого или системного сообщения, метод вернет `true`, но сообщение останется в чате.
+
+{% endnote %}
 
 ## Параметры метода
 
@@ -23,17 +27,21 @@
 
 #|
 || **Название**
-`Тип` | **Описание** ||
+`тип` | **Описание** ||
 || **botId***
-[`integer`](../../../../data-types.md) | ID бота ||
+[`integer`](../../../../data-types.md) | ID бота. Его возвращает метод [imbot.v2.Bot.register](../bots/bot-register.md) ||
 || **botToken**
 [`string`](../../../../data-types.md) | Уникальный токен авторизации бота. Обязателен при авторизации через вебхук, не нужен для OAuth.
 
-Передавайте тот же botToken, который был указан при регистрации чат-бота ||
+Передавайте актуальный токен: указанный при регистрации бота или новый, если токен сменили методом [imbot.v2.Bot.update](../bots/bot-update.md) ||
 || **messageId***
-[`integer`](../../../../data-types.md) | ID удаляемого сообщения ||
+[`integer`](../../../../data-types.md) | ID удаляемого сообщения. Для сообщения бота — `result.id` из ответа метода [imbot.v2.Chat.Message.send](./chat-message-send.md) ||
 || **complete**
-[`boolean`](../../../../data-types.md) | Полное удаление из базы данных. Допустимые значения: `true`, `false`. По умолчанию `false` (мягкое удаление) ||
+[`boolean`](../../../../data-types.md) | Удалить сообщение бота без следа в чате. Допустимые значения:
+- `true` — сообщение исчезнет из чата
+- `false` — вместо сообщения, которое уже прочитали, останется текст «Это сообщение было удалено». Непрочитанное исчезнет
+
+По умолчанию `false`. Если бот — владелец или менеджер чата, сообщение исчезнет при любом значении ||
 |#
 
 ## Примеры кода
@@ -48,7 +56,7 @@
     curl -X POST \
       -H "Content-Type: application/json" \
       -H "Accept: application/json" \
-      -d '{"botId":456,"botToken":"my_bot_token","messageId":789}' \
+      -d '{"botId":456,"botToken":"my_bot_token","messageId":789,"complete":true}' \
       https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/imbot.v2.Chat.Message.delete
     ```
 
@@ -58,24 +66,88 @@
     curl -X POST \
       -H "Content-Type: application/json" \
       -H "Accept: application/json" \
-      -d '{"botId":456,"messageId":789,"auth":"**put_access_token_here**"}' \
+      -d '{"botId":456,"messageId":789,"complete":true,"auth":"**put_access_token_here**"}' \
       https://**put_your_bitrix24_address**/rest/imbot.v2.Chat.Message.delete
     ```
 
-- JS
+- JS (TS)
 
-    ```js
-    try {
-      const response = await $b24.callMethod('imbot.v2.Chat.Message.delete', {
-        botId: 456,
-        messageId: 789,
-      });
+    ```ts
+    // This snippet is an ES module: top-level await requires type="module" or a bundler.
+    // $b24 is an already-initialized SDK instance (see the SDK "Get started" guide).
+    import { Text } from '@bitrix24/b24jssdk'
+    import type { B24Frame } from '@bitrix24/b24jssdk'
 
-      const { result } = response.getData();
-      console.log('result:', result);
-    } catch (error) {
-      console.error('Error:', error);
+    declare const $b24: B24Frame
+
+    // Shape of the payload returned in result (match the "response handling" section of the page)
+    type MessageDeleteResult = {
+      result: boolean
     }
+
+    try {
+      const response = await $b24.actions.v2.call.make<MessageDeleteResult>({
+        method: 'imbot.v2.Chat.Message.delete',
+        params: {
+          botId: 456,
+          botToken: 'my_bot_token',
+          messageId: 789,
+          complete: true,
+        },
+        requestId: Text.getUuidRfc4122()
+      })
+
+      // The payload is available only on a successful response
+      if (!response.isSuccess) {
+        console.error(response.getErrorMessages().join('; '))
+      } else {
+        const result = response.getData()!.result
+        console.info('Deleted:', result.result)
+      }
+    } catch (error) {
+      // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
+      console.error(error)
+    }
+    ```
+
+- JS (UMD)
+
+    ```html
+    <!-- Load the SDK (UMD build); it is exposed as the global B24Js -->
+    <script src="https://unpkg.com/@bitrix24/b24jssdk@1/dist/umd/index.min.js"></script>
+    <script>
+      async function deleteMessage() {
+        try {
+          // Initialize the SDK inside a Bitrix24 frame
+          const $b24 = await B24Js.initializeB24Frame()
+
+          const response = await $b24.actions.v2.call.make({
+            method: 'imbot.v2.Chat.Message.delete',
+            params: {
+              botId: 456,
+              botToken: 'my_bot_token',
+              messageId: 789,
+              complete: true,
+            },
+            requestId: B24Js.Text.getUuidRfc4122()
+          })
+
+          // The payload is available only on a successful response
+          if (!response.isSuccess) {
+            console.error(response.getErrorMessages().join('; '))
+            return
+          }
+
+          const result = response.getData().result
+          console.info('Deleted:', result.result)
+        } catch (error) {
+          // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
+          console.error(error)
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', deleteMessage)
+    </script>
     ```
 
 - Python
@@ -83,12 +155,19 @@
     ```python
     from b24pysdk.errors import BitrixAPIError, BitrixSDKException
 
+    bitrix_token = client.get_token()
+
     try:
-        bitrix_response = client.imbot.v2.chat.message.delete(
-            bot_id=456,
-            message_id=789,
-        ).response
-        result = bitrix_response.result
+        response = bitrix_token.call_method(
+            api_method="imbot.v2.Chat.Message.delete",
+            params={
+                "botId": 456,
+                "botToken": "my_bot_token",
+                "messageId": 789,
+                "complete": True,
+            },
+        )
+        result = response["result"]
         print(result)
     except BitrixAPIError as error:
         print(
@@ -113,7 +192,9 @@
                 'imbot.v2.Chat.Message.delete',
                 [
                     'botId' => 456,
+                    'botToken' => 'my_bot_token',
                     'messageId' => 789,
+                    'complete' => true,
                 ]
             );
 
@@ -135,7 +216,9 @@
         'imbot.v2.Chat.Message.delete',
         {
             botId: 456,
+            botToken: 'my_bot_token',
             messageId: 789,
+            complete: true,
         },
         function(result) {
             if (result.error()) {
@@ -156,7 +239,9 @@
         'imbot.v2.Chat.Message.delete',
         [
             'botId' => 456,
+            'botToken' => 'my_bot_token',
             'messageId' => 789,
+            'complete' => true,
         ]
     );
 
@@ -175,6 +260,7 @@
     	"botId":     456,
     	"botToken":  "my_bot_token",
     	"messageId": 789,
+    	"complete":  true,
     })
     if err != nil {
     	return fmt.Errorf("imbot.v2.Chat.Message.delete: %w", err)
@@ -196,7 +282,8 @@
     let params = json!({
         "botId": 456,
         "botToken": std::env::var("B24_BOT_TOKEN")?,
-        "messageId": 789
+        "messageId": 789,
+        "complete": true
     });
     let result: Value = client.call_json("imbot.v2.Chat.Message.delete", &params).await?;
     ```
@@ -217,8 +304,8 @@ HTTP-статус: **200**
         "finish": 1728626400.234,
         "duration": 0.111,
         "processing": 0.045,
-        "date_start": "2024-10-11T10:00:00+03:00",
-        "date_finish": "2024-10-11T10:00:00+03:00"
+        "date_start": "2024-10-11T09:00:00+03:00",
+        "date_finish": "2024-10-11T09:00:00+03:00"
     }
 }
 ```
@@ -227,23 +314,23 @@ HTTP-статус: **200**
 
 #|
 || **Название**
-`Тип` | **Описание** ||
+`тип` | **Описание** ||
 || **result**
 [`object`](../../../../data-types.md) | Результат операции ||
 || **result.result**
-[`boolean`](../../../../data-types.md) | `true` при успешном удалении ||
+[`boolean`](../../../../data-types.md) | `true` при успешном вызове, даже если у бота нет прав на удаление и сообщение осталось в чате ||
 || **time**
 [`time`](../../../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
 
-HTTP-статус: **400**, **403**
+HTTP-статус: **400**
 
 ```json
 {
-    "error": "ACCESS_DENIED",
-    "error_description": "Access denied"
+    "error": "MESSAGE_NOT_FOUND",
+    "error_description": "MESSAGE_NOT_FOUND"
 }
 ```
 
@@ -253,11 +340,13 @@ HTTP-статус: **400**, **403**
 
 #|
 || **Код** | **Описание** | **Значение** ||
-|| `BOT_TOKEN_NOT_SPECIFIED` | Bot token is not specified | Не указан `botToken`. Обязателен при авторизации через вебхук ||
-|| `BOT_ID_REQUIRED` | Bot ID is required | Не указан `botId` ||
+|| `BOT_TOKEN_NOT_SPECIFIED` | Bot token not specified (botToken is required for webhook auth) | Не указан `botToken`. Обязателен при авторизации через вебхук ||
+|| `BOT_ID_REQUIRED` | botId is required | Не указан `botId` ||
 || `BOT_NOT_FOUND` | Bot not found | Бот не найден ||
-|| `BOT_OWNERSHIP_ERROR` | Bot is registered by another application | Бот зарегистрирован другим приложением ||
-|| `ACCESS_DENIED` | Access denied | Сообщение не принадлежит боту и бот не является администратором чата, либо сообщение не существует ||
+|| `BOT_OWNERSHIP_ERROR` | Bot was installed by another rest application | Бот зарегистрирован другим приложением или с другим `botToken` ||
+|| `MESSAGE_NOT_FOUND` | MESSAGE_NOT_FOUND | Сообщение не найдено или уже исчезло из чата ||
+|| `ACCESS_DENIED` | ACCESS_DENIED | Бот не состоит в закрытом чате с этим сообщением ||
+|| `MESSAGE_ACCESS_DENIED` | MESSAGE_ACCESS_DENIED | Сообщение отправлено до добавления бота в чат, а история чата для бота скрыта ||
 |#
 
 {% include [Системные ошибки](../../../../../_includes/system-errors.md) %}
@@ -267,3 +356,5 @@ HTTP-статус: **400**, **403**
 - [Журнал изменений API imbot.v2](../../change-log.md)
 - [{#T}](./chat-message-send.md)
 - [{#T}](./chat-message-update.md)
+- [{#T}](./index.md)
+- [{#T}](../../migration.md)

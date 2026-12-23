@@ -21,44 +21,44 @@
 
 #|
 || **Название**
-`Тип` | **Описание** ||
+`тип` | **Описание** ||
 || **botId***
-[`integer`](../../../../data-types.md) | ID бота ||
+[`integer`](../../../../data-types.md) | ID бота. Его возвращает метод [imbot.v2.Bot.register](../bots/bot-register.md) ||
 || **botToken**
 [`string`](../../../../data-types.md) | Уникальный токен авторизации бота. Обязателен при авторизации через вебхук, не нужен для OAuth.
 
-Передавайте тот же botToken, который был указан при регистрации чат-бота ||
+Передавайте актуальный токен: указанный при регистрации бота или новый, если токен сменили методом [imbot.v2.Bot.update](../bots/bot-update.md) ||
 || **dialogId***
-[`string`](../../../../data-types.md) | ID диалога. Для групповых чатов — `chat{chatId}`, для личных — `{userId}` ||
-|| **fields**
-[`object`](../../../../data-types.md) | Содержимое сообщения. Структура объекта описана [ниже](#fields) ||
+[`string`](../../../../data-types.md) | ID диалога. Для групповых чатов — `chat{chatId}`, для личных — ID пользователя строкой, например `"27"`. Подробнее: [Формат dialogId](../../index.md#dialog-id) ||
+|| **fields***
+[`object`](../../../../data-types.md) | Содержимое сообщения [(подробное описание)](#fields). Передайте хотя бы одно из полей: `message`, `attach` или `forwardIds` ||
 |#
 
 ### Параметр fields {#fields}
 
 #|
 || **Название**
-`Тип` | **Описание** ||
+`тип` | **Описание** ||
 || **message**
-[`string`](../../../../data-types.md) | Текст сообщения. Максимальная длина — 20 000 символов. При превышении текст обрезается с добавлением ` (...)` ||
+[`string`](../../../../data-types.md) | Текст сообщения, до 20 000 символов. Более длинный текст метод обрежет и добавит ` (...)`. Подробнее: [Форматирование текста](./message-formatting.md) ||
 || **attach**
-[`object`](../../../../data-types.md) \| [`array`](../../../../data-types.md) | Вложение: объект с массивом `BLOCKS` или сразу массив блоков. Подробнее: [Как использовать вложения](./attachments/index.md) ||
+[```object|array```](../../../../data-types.md) | Вложение — блоки под текстом сообщения, например ссылка или изображение. Передайте объект с массивом `BLOCKS` или сразу массив блоков. Подробнее: [Как использовать вложения](./attachments/index.md) ||
 || **keyboard**
-[`array`](../../../../data-types.md) | Клавиатура с кнопками. Подробнее: [Работа с клавиатурами](./message-keyboards.md) ||
+[```array|object```](../../../../data-types.md) | Клавиатура — кнопки под сообщением. Передайте массив кнопок или объект с ключом `BUTTONS`. Подробнее: [Работа с клавиатурами](./message-keyboards.md) ||
 || **system**
-[`boolean`](../../../../data-types.md) | Системное сообщение. Допустимые значения: `true`, `false`. По умолчанию `false` ||
+[`boolean`](../../../../data-types.md) | Отправить как системное сообщение. Бот не считается автором такого сообщения и не сможет его обновить. Допустимые значения: `true`, `false`. По умолчанию `false` ||
 || **urlPreview**
 [`boolean`](../../../../data-types.md) | Показывать превью ссылок. Допустимые значения: `true`, `false`. По умолчанию `true` ||
 || **replyId**
-[`integer`](../../../../data-types.md) | ID сообщения, на которое отвечает бот ||
+[`integer`](../../../../data-types.md) | ID сообщения из этого же чата, на которое отвечает бот ||
 || **templateId**
-[`string`](../../../../data-types.md) | UUID шаблона сообщения ||
+[`string`](../../../../data-types.md) | UUID сообщения, который создает приложение: версия 4, строчными буквами, например `6fa459ea-ee8a-4ca4-894e-db77e160355e`. Защищает от дублей: повторный вызов с тем же UUID не создаст новое сообщение и вернет ID ранее созданного. На системные сообщения защита не действует ||
 || **forwardIds**
-[`object`](../../../../data-types.md) \| [`array`](../../../../data-types.md) | Сообщения для пересылки. Поддерживаются два формата:
-- объект `{uuid: messageId}`, где `uuid` — произвольная UUID-строка как ключ, `messageId` — ID исходного сообщения. В ответе `uuidMap` вернет `{uuid: newMessageId}`, а неудачные пересылки попадут в `failureMap`. Повторный вызов с тем же `uuid` не создает новое сообщение и возвращает ID ранее созданного
+[```object|array```](../../../../data-types.md) | Сообщения для пересылки. Поддерживаются два формата:
+- объект `{uuid: messageId}`, где `uuid` — UUID версии 4 строчными буквами, а `messageId` — ID исходного сообщения. В ответе `uuidMap` вернет `{uuid: newMessageId}`, а неудачные пересылки попадут в `failureMap`. Повторный вызов с тем же `uuid` не создает новое сообщение и возвращает ID ранее созданного
 - массив `[messageId, ...]`. ID пересланных сообщений в ответе не возвращаются, а неудачные пересылки попадут в `legacyFailureMap`
 
-Все пересылаемые сообщения должны быть из одного чата. Бот может пересылать только сообщения из чатов, в которых он является участником. Максимум 100 сообщений.
+Все пересылаемые сообщения должны быть из одного чата. Бот может пересылать только сообщения из открытых чатов и из тех, где он участник. Максимум 100 сообщений.
 
 Если пересылка части сообщений не удалась, остальные сообщения все равно отправляются, а метод возвращает успешный ответ ||
 |#
@@ -87,30 +87,100 @@
     curl -X POST \
       -H "Content-Type: application/json" \
       -H "Accept: application/json" \
-      -d '{"botId":456,"dialogId":"chat5","fields":{"message":"Hello from bot!"},"auth":"**put_access_token_here**"}' \
+      -d '{"botId":456,"dialogId":"chat5","fields":{"message":"Hello from bot!","keyboard":[{"TEXT":"Open","LINK":"https://example.com","BG_COLOR_TOKEN":"primary"}]},"auth":"**put_access_token_here**"}' \
       https://**put_your_bitrix24_address**/rest/imbot.v2.Chat.Message.send
     ```
 
-- JS
+- JS (TS)
 
-    ```js
-    try {
-      const response = await $b24.callMethod('imbot.v2.Chat.Message.send', {
-        botId: 456,
-        dialogId: 'chat5',
-        fields: {
-          message: 'Hello from bot!',
-          keyboard: [
-            { TEXT: 'Open', LINK: 'https://example.com', BG_COLOR_TOKEN: 'primary' },
-          ],
-        },
-      });
+    ```ts
+    // This snippet is an ES module: top-level await requires type="module" or a bundler.
+    // $b24 is an already-initialized SDK instance (see the SDK "Get started" guide).
+    import { Text } from '@bitrix24/b24jssdk'
+    import type { B24Frame } from '@bitrix24/b24jssdk'
 
-      const { result } = response.getData();
-      console.log('result:', result);
-    } catch (error) {
-      console.error('Error:', error);
+    declare const $b24: B24Frame
+
+    // Shape of the payload returned in result (match the "response handling" section of the page)
+    type MessageSendResult = {
+      id: number | null
+      uuidMap: Record<string, number> | []
+      failureMap: Record<string, string> | []
     }
+
+    try {
+      const response = await $b24.actions.v2.call.make<MessageSendResult>({
+        method: 'imbot.v2.Chat.Message.send',
+        params: {
+          botId: 456,
+          botToken: 'my_bot_token',
+          dialogId: 'chat5',
+          fields: {
+            message: 'Hello from bot!',
+            keyboard: [
+              { TEXT: 'Open', LINK: 'https://example.com', BG_COLOR_TOKEN: 'primary' },
+            ],
+          },
+        },
+        requestId: Text.getUuidRfc4122()
+      })
+
+      // The payload is available only on a successful response
+      if (!response.isSuccess) {
+        console.error(response.getErrorMessages().join('; '))
+      } else {
+        const result = response.getData()!.result
+        console.info('Message ID:', result.id)
+      }
+    } catch (error) {
+      // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
+      console.error(error)
+    }
+    ```
+
+- JS (UMD)
+
+    ```html
+    <!-- Load the SDK (UMD build); it is exposed as the global B24Js -->
+    <script src="https://unpkg.com/@bitrix24/b24jssdk@1/dist/umd/index.min.js"></script>
+    <script>
+      async function sendMessage() {
+        try {
+          // Initialize the SDK inside a Bitrix24 frame
+          const $b24 = await B24Js.initializeB24Frame()
+
+          const response = await $b24.actions.v2.call.make({
+            method: 'imbot.v2.Chat.Message.send',
+            params: {
+              botId: 456,
+              botToken: 'my_bot_token',
+              dialogId: 'chat5',
+              fields: {
+                message: 'Hello from bot!',
+                keyboard: [
+                  { TEXT: 'Open', LINK: 'https://example.com', BG_COLOR_TOKEN: 'primary' },
+                ],
+              },
+            },
+            requestId: B24Js.Text.getUuidRfc4122()
+          })
+
+          // The payload is available only on a successful response
+          if (!response.isSuccess) {
+            console.error(response.getErrorMessages().join('; '))
+            return
+          }
+
+          const result = response.getData().result
+          console.info('Message ID:', result.id)
+        } catch (error) {
+          // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
+          console.error(error)
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', sendMessage)
+    </script>
     ```
 
 - Python
@@ -121,6 +191,7 @@
     try:
         bitrix_response = client.imbot.v2.chat.message.send(
             bot_id=456,
+            bot_token="my_bot_token",
             dialog_id="chat5",
             fields={
                 "message": "Hello from bot!",
@@ -158,6 +229,7 @@
                 'imbot.v2.Chat.Message.send',
                 [
                     'botId' => 456,
+                    'botToken' => 'my_bot_token',
                     'dialogId' => 'chat5',
                     'fields' => [
                         'message' => 'Hello from bot!',
@@ -186,6 +258,7 @@
         'imbot.v2.Chat.Message.send',
         {
             botId: 456,
+            botToken: 'my_bot_token',
             dialogId: 'chat5',
             fields: {
                 message: 'Hello from bot!',
@@ -213,9 +286,13 @@
         'imbot.v2.Chat.Message.send',
         [
             'botId' => 456,
+            'botToken' => 'my_bot_token',
             'dialogId' => 'chat5',
             'fields' => [
                 'message' => 'Hello from bot!',
+                'keyboard' => [
+                    ['TEXT' => 'Open', 'LINK' => 'https://example.com', 'BG_COLOR_TOKEN' => 'primary'],
+                ],
             ],
         ]
     );
@@ -299,8 +376,8 @@ HTTP-статус: **200**
         "finish": 1728626400.234,
         "duration": 0.111,
         "processing": 0.045,
-        "date_start": "2024-10-11T10:00:00+03:00",
-        "date_finish": "2024-10-11T10:00:00+03:00"
+        "date_start": "2024-10-11T09:00:00+03:00",
+        "date_finish": "2024-10-11T09:00:00+03:00"
     }
 }
 ```
@@ -309,17 +386,17 @@ HTTP-статус: **200**
 
 #|
 || **Название**
-`Тип` | **Описание** ||
+`тип` | **Описание** ||
 || **result**
 [`object`](../../../../data-types.md) | Результат отправки сообщения ||
 || **result.id**
-[`integer`](../../../../data-types.md) | ID отправленного сообщения.
+[```integer|null```](../../../../data-types.md) | ID отправленного сообщения.
 
-Возвращает `null`, если в запросе передан только `forwardIds` без текста и вложений ||
+`null`, если в запросе передан `forwardIds` без текста и вложений ||
 || **result.uuidMap**
-[`object`](../../../../data-types.md) | Маппинг UUID → ID для сообщений, успешно пересланных в формате `{uuid: messageId}`. Если таких сообщений нет, возвращается пустой массив `[]` ||
+[```object|array```](../../../../data-types.md) | Маппинг UUID → ID нового сообщения для сообщений, успешно пересланных в формате `{uuid: messageId}`. Если таких сообщений нет, возвращается пустой массив `[]` ||
 || **result.failureMap**
-[`object`](../../../../data-types.md) | Маппинг UUID → код ошибки для сообщений, которые не удалось переслать в формате `{uuid: messageId}`. Поле возвращается всегда. Если неудачных пересылок нет, возвращается пустой массив `[]` ||
+[```object|array```](../../../../data-types.md) | Маппинг UUID → код ошибки для сообщений, которые не удалось переслать в формате `{uuid: messageId}`. Поле возвращается всегда. Если неудачных пересылок нет, возвращается пустой массив `[]` ||
 || **result.legacyFailureMap**
 [`object`](../../../../data-types.md) | Маппинг ID исходного сообщения → код ошибки для сообщений, которые не удалось переслать в формате `[messageId, ...]`. Поле возвращается, только если такие сообщения есть ||
 || **time**
@@ -328,12 +405,12 @@ HTTP-статус: **200**
 
 ## Обработка ошибок
 
-HTTP-статус: **400**, **403**
+HTTP-статус: **400**
 
 ```json
 {
     "error": "EMPTY_MESSAGE",
-    "error_description": "Message is empty"
+    "error_description": "Message can't be empty"
 }
 ```
 
@@ -343,20 +420,27 @@ HTTP-статус: **400**, **403**
 
 #|
 || **Код** | **Описание** | **Значение** ||
-|| `BOT_TOKEN_NOT_SPECIFIED` | Bot token is not specified | Не указан `botToken`. Обязателен при авторизации через вебхук ||
-|| `BOT_ID_REQUIRED` | Bot ID is required | Не указан `botId` ||
+|| `BOT_TOKEN_NOT_SPECIFIED` | Bot token not specified (botToken is required for webhook auth) | Не указан `botToken`. Обязателен при авторизации через вебхук ||
+|| `BOT_ID_REQUIRED` | botId is required | Не указан `botId` ||
 || `BOT_NOT_FOUND` | Bot not found | Бот не найден ||
-|| `BOT_OWNERSHIP_ERROR` | Bot is registered by another application | Бот зарегистрирован другим приложением ||
-|| `ACCESS_DENIED` | Access denied | Бот не является участником чата ||
-|| `EMPTY_MESSAGE` | Message is empty | Пустое сообщение — нет текста или вложений ||
+|| `BOT_OWNERSHIP_ERROR` | Bot was installed by another rest application | Бот зарегистрирован другим приложением или с другим `botToken` ||
+|| `100` | `Could not find value for parameter {chatId}` | Не указан `dialogId` или вместо строки передано число ||
+|| `CHAT_NOT_FOUND` | CHAT_NOT_FOUND | Чат с указанным `dialogId` не найден ||
+|| `ACCESS_DENIED` | ACCESS_DENIED | Бот не состоит в чате или у него нет права писать в этот чат ||
+|| `EMPTY_MESSAGE` | Message can't be empty | В `fields` нет ни текста, ни вложения, ни сообщений для пересылки ||
+|| `PARAM_ATTACH_ERROR` | Incorrect attach params | Во вложении нет ни одного корректного блока ||
+|| `PARAM_ATTACH_ERROR` | You have exceeded the maximum allowable size of attach | Вложение больше 60 000 символов ||
+|| `PARAM_KEYBOARD_ERROR` | Incorrect keyboard params | Неверная структура клавиатуры `keyboard` ||
+|| `PARAM_KEYBOARD_ERROR` | PARAM_KEYBOARD_ERROR | Клавиатура слишком большая: сократите число кнопок или их подписи ||
+|| `REPLY_ERROR` | You can only reply to a message within the same chat | Сообщение из `replyId` находится в другом чате ||
 || `SENDING_FAILED` | Sending failed | Ошибка отправки сообщения ||
 || `MESSAGES_IN_DIFFERENT_CHAT_ERROR` | MESSAGES_IN_DIFFERENT_CHAT_ERROR | Сообщения в `forwardIds` находятся в разных чатах ||
-|| `MESSAGE_NOT_FOUND` | MESSAGE_NOT_FOUND | Сообщение из `forwardIds` не найдено или находится в чате, участником которого бот не является ||
-|| `WRONG_UUID` | WRONG_UUID | Ключ в `forwardIds` не является UUID-строкой ||
+|| `MESSAGE_NOT_FOUND` | MESSAGE_NOT_FOUND | Сообщение из `replyId` или `forwardIds` не найдено либо бот не состоит в закрытом чате с сообщением из `forwardIds` ||
+|| `WRONG_UUID` | WRONG_UUID | Ключ в `forwardIds` не является UUID версии 4 строчными буквами ||
 || `TOO_MANY_MESSAGES` | TOO_MANY_MESSAGES | В `forwardIds` передано больше 100 сообщений ||
 |#
 
-Ошибки пересылки из таблицы отменяют весь вызов: сообщение не отправляется. Если ни одно сообщение не удалось переслать и текст не передан, метод тоже возвращает ошибку.
+Ошибки пересылки из таблицы отменяют весь вызов: сообщение не отправляется. Если ни одно сообщение не удалось переслать, а текста и вложения в запросе нет, метод тоже возвращает ошибку.
 
 {% include [Системные ошибки](../../../../../_includes/system-errors.md) %}
 
@@ -366,5 +450,8 @@ HTTP-статус: **400**, **403**
 - [{#T}](./chat-message-update.md)
 - [{#T}](./chat-message-delete.md)
 - [{#T}](./chat-message-reaction-add.md)
+- [{#T}](./message-formatting.md)
 - [{#T}](./attachments/index.md)
 - [{#T}](./message-keyboards.md)
+- [{#T}](./index.md)
+- [{#T}](../../migration.md)

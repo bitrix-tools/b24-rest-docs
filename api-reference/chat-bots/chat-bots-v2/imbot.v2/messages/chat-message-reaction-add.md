@@ -13,7 +13,9 @@
 >
 > Кто может выполнять метод: владелец зарегистрированного бота
 
-Метод `imbot.v2.Chat.Message.Reaction.add` добавляет реакцию бота на сообщение.
+Метод `imbot.v2.Chat.Message.Reaction.add` добавляет реакцию бота на сообщение. В закрытом чате бот должен быть участником, в открытом — необязательно.
+
+Например, бот может поставить реакцию «Глаза» с кодом `eyes`, когда получит сообщение, и «Готово» с кодом `whiteHeavyCheckMark`, когда выполнит просьбу.
 
 ## Параметры метода
 
@@ -21,17 +23,19 @@
 
 #|
 || **Название**
-`Тип` | **Описание** ||
+`тип` | **Описание** ||
 || **botId***
-[`integer`](../../../../data-types.md) | ID бота ||
+[`integer`](../../../../data-types.md) | ID бота. Его возвращает метод [imbot.v2.Bot.register](../bots/bot-register.md) ||
 || **botToken**
 [`string`](../../../../data-types.md) | Уникальный токен авторизации бота. Обязателен при авторизации через вебхук, не нужен для OAuth.
 
-Передавайте тот же botToken, который был указан при регистрации чат-бота ||
+Передавайте актуальный токен: указанный при регистрации бота или новый, если токен сменили методом [imbot.v2.Bot.update](../bots/bot-update.md) ||
 || **messageId***
-[`integer`](../../../../data-types.md) | ID сообщения ||
+[`integer`](../../../../data-types.md) | ID сообщения. Можно взять из `message.id` события [ONIMBOTV2MESSAGEADD](../events/events.md#onimbotv2messageadd) ||
 || **reaction***
-[`string`](../../../../data-types.md) | Код реакции. Список доступных кодов описан [ниже](#reactions) ||
+[`string`](../../../../data-types.md) | Код реакции из [списка доступных](#reactions).
+
+Бот может поставить на одно сообщение несколько разных реакций ||
 |#
 
 ### Доступные коды реакций {#reactions}
@@ -63,6 +67,16 @@
 || `faceWithThermometer` | Болею ||
 || `facepalm` | Без комментариев ||
 || `poo` | Фу ||
+|| `saluteFace` | Салют ||
+|| `sunny` | Сияешь! ||
+|| `newMoonFace` | Ну-ну ||
+|| `brokenHeart` | Разбитое сердце ||
+|| `nailPolish` | Ноготочки ||
+|| `meltingFace` | Расплываюсь ||
+|| `plusOne` | +1 ||
+|| `smilingFaceWithTear` | Растроган ||
+|| `wiltedFlower` | Увядающая роза ||
+|| `smilingFaceWithHalo` | Божественно ||
 || `flexedBiceps` | Мощно ||
 || `clappingHands` | Великолепно ||
 || `raisedHand` | Дай пять ||
@@ -116,21 +130,84 @@
       https://**put_your_bitrix24_address**/rest/imbot.v2.Chat.Message.Reaction.add
     ```
 
-- JS
+- JS (TS)
 
-    ```js
-    try {
-      const response = await $b24.callMethod('imbot.v2.Chat.Message.Reaction.add', {
-        botId: 456,
-        messageId: 789,
-        reaction: 'like',
-      });
+    ```ts
+    // This snippet is an ES module: top-level await requires type="module" or a bundler.
+    // $b24 is an already-initialized SDK instance (see the SDK "Get started" guide).
+    import { Text } from '@bitrix24/b24jssdk'
+    import type { B24Frame } from '@bitrix24/b24jssdk'
 
-      const { result } = response.getData();
-      console.log('result:', result);
-    } catch (error) {
-      console.error('Error:', error);
+    declare const $b24: B24Frame
+
+    // Shape of the payload returned in result (match the "response handling" section of the page)
+    type ReactionAddResult = {
+      result: boolean
     }
+
+    try {
+      const response = await $b24.actions.v2.call.make<ReactionAddResult>({
+        method: 'imbot.v2.Chat.Message.Reaction.add',
+        params: {
+          botId: 456,
+          botToken: 'my_bot_token',
+          messageId: 789,
+          reaction: 'like',
+        },
+        requestId: Text.getUuidRfc4122()
+      })
+
+      // The payload is available only on a successful response
+      if (!response.isSuccess) {
+        console.error(response.getErrorMessages().join('; '))
+      } else {
+        const result = response.getData()!.result
+        console.info('Reaction added:', result.result)
+      }
+    } catch (error) {
+      // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
+      console.error(error)
+    }
+    ```
+
+- JS (UMD)
+
+    ```html
+    <!-- Load the SDK (UMD build); it is exposed as the global B24Js -->
+    <script src="https://unpkg.com/@bitrix24/b24jssdk@1/dist/umd/index.min.js"></script>
+    <script>
+      async function addReaction() {
+        try {
+          // Initialize the SDK inside a Bitrix24 frame
+          const $b24 = await B24Js.initializeB24Frame()
+
+          const response = await $b24.actions.v2.call.make({
+            method: 'imbot.v2.Chat.Message.Reaction.add',
+            params: {
+              botId: 456,
+              botToken: 'my_bot_token',
+              messageId: 789,
+              reaction: 'like',
+            },
+            requestId: B24Js.Text.getUuidRfc4122()
+          })
+
+          // The payload is available only on a successful response
+          if (!response.isSuccess) {
+            console.error(response.getErrorMessages().join('; '))
+            return
+          }
+
+          const result = response.getData().result
+          console.info('Reaction added:', result.result)
+        } catch (error) {
+          // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
+          console.error(error)
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', addReaction)
+    </script>
     ```
 
 - Python
@@ -141,6 +218,7 @@
     try:
         bitrix_response = client.imbot.v2.chat.message.reaction.add(
             bot_id=456,
+            bot_token="my_bot_token",
             message_id=789,
             reaction="like",
         ).response
@@ -169,6 +247,7 @@
                 'imbot.v2.Chat.Message.Reaction.add',
                 [
                     'botId' => 456,
+                    'botToken' => 'my_bot_token',
                     'messageId' => 789,
                     'reaction' => 'like',
                 ]
@@ -192,6 +271,7 @@
         'imbot.v2.Chat.Message.Reaction.add',
         {
             botId: 456,
+            botToken: 'my_bot_token',
             messageId: 789,
             reaction: 'like',
         },
@@ -214,6 +294,7 @@
         'imbot.v2.Chat.Message.Reaction.add',
         [
             'botId' => 456,
+            'botToken' => 'my_bot_token',
             'messageId' => 789,
             'reaction' => 'like',
         ]
@@ -278,8 +359,8 @@ HTTP-статус: **200**
         "finish": 1728626400.234,
         "duration": 0.111,
         "processing": 0.045,
-        "date_start": "2024-10-11T10:00:00+03:00",
-        "date_finish": "2024-10-11T10:00:00+03:00"
+        "date_start": "2024-10-11T09:00:00+03:00",
+        "date_finish": "2024-10-11T09:00:00+03:00"
     }
 }
 ```
@@ -288,7 +369,7 @@ HTTP-статус: **200**
 
 #|
 || **Название**
-`Тип` | **Описание** ||
+`тип` | **Описание** ||
 || **result**
 [`object`](../../../../data-types.md) | Результат операции ||
 || **result.result**
@@ -299,12 +380,12 @@ HTTP-статус: **200**
 
 ## Обработка ошибок
 
-HTTP-статус: **400**, **403**
+HTTP-статус: **400**
 
 ```json
 {
-    "error": "REACTION_NOT_FOUND",
-    "error_description": "Reaction not found"
+    "error": "REACTION_ALREADY_SET",
+    "error_description": "REACTION_ALREADY_SET"
 }
 ```
 
@@ -314,13 +395,15 @@ HTTP-статус: **400**, **403**
 
 #|
 || **Код** | **Описание** | **Значение** ||
-|| `BOT_TOKEN_NOT_SPECIFIED` | Bot token is not specified | Не указан `botToken`. Обязателен при авторизации через вебхук ||
-|| `BOT_ID_REQUIRED` | Bot ID is required | Не указан `botId` ||
+|| `BOT_TOKEN_NOT_SPECIFIED` | Bot token not specified (botToken is required for webhook auth) | Не указан `botToken`. Обязателен при авторизации через вебхук ||
+|| `BOT_ID_REQUIRED` | botId is required | Не указан `botId` ||
 || `BOT_NOT_FOUND` | Bot not found | Бот не найден ||
-|| `BOT_OWNERSHIP_ERROR` | Bot is registered by another application | Бот зарегистрирован другим приложением ||
-|| `ACCESS_DENIED` | Access denied | Бот не является участником чата с этим сообщением ||
-|| `REACTION_NOT_FOUND` | Reaction not found | Указан несуществующий код реакции ||
-|| `REACTION_ALREADY_SET` | Reaction already set | Эта реакция уже установлена ботом на данное сообщение ||
+|| `BOT_OWNERSHIP_ERROR` | Bot was installed by another rest application | Бот зарегистрирован другим приложением или с другим `botToken` ||
+|| `MESSAGE_NOT_FOUND` | MESSAGE_NOT_FOUND | Сообщение не найдено ||
+|| `ACCESS_DENIED` | ACCESS_DENIED | Бот не состоит в закрытом чате с этим сообщением ||
+|| `MESSAGE_ACCESS_DENIED` | MESSAGE_ACCESS_DENIED | Сообщение отправлено до добавления бота в чат, а история чата для бота скрыта ||
+|| `REACTION_NOT_ALLOWED` | REACTION_NOT_ALLOWED | Указан код, которого нет в [списке реакций](#reactions) ||
+|| `REACTION_ALREADY_SET` | REACTION_ALREADY_SET | Бот уже поставил эту реакцию на сообщение ||
 |#
 
 {% include [Системные ошибки](../../../../../_includes/system-errors.md) %}
@@ -328,5 +411,7 @@ HTTP-статус: **400**, **403**
 ## Продолжите изучение
 
 - [Журнал изменений API imbot.v2](../../change-log.md)
-- [{#T}](./chat-message-reaction-delete.md)
 - [{#T}](./chat-message-send.md)
+- [{#T}](./chat-message-reaction-delete.md)
+- [{#T}](./index.md)
+- [{#T}](../../migration.md)
