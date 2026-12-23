@@ -13,7 +13,7 @@
 >
 > Кто может выполнять метод: владелец зарегистрированного бота
 
-Метод `imbot.v2.File.upload` загружает файл в чат от имени бота. Объединяет три шага устаревшего API в один вызов: загрузку файла на диск, прикрепление к чату и отправку сообщения.
+Метод `imbot.v2.File.upload` загружает файл в чат от имени бота. Один вызов сохраняет файл на Диске, прикрепляет его к чату и отправляет сообщение.
 
 ## Параметры метода
 
@@ -21,30 +21,30 @@
 
 #|
 || **Название**
-`Тип` | **Описание** ||
+`тип` | **Описание** ||
 || **botId***
-[`integer`](../../../../data-types.md) | ID бота ||
+[`integer`](../../../../data-types.md) | ID бота. Его возвращает метод [imbot.v2.Bot.register](../bots/bot-register.md) ||
 || **botToken**
 [`string`](../../../../data-types.md) | Уникальный токен авторизации бота. Обязателен при авторизации через вебхук, не нужен для OAuth.
 
-Передавайте тот же botToken, который был указан при регистрации чат-бота ||
+Передавайте актуальный токен: указанный при регистрации бота или новый, если токен сменили методом [imbot.v2.Bot.update](../bots/bot-update.md) ||
 || **dialogId***
-[`string`](../../../../data-types.md) | ID диалога. Для групповых чатов — `chat{chatId}`, для личных — `{userId}` ||
+[`string`](../../../../data-types.md) | ID диалога. Для групповых чатов — `chat{chatId}`, для личных — ID пользователя строкой, например `"27"`. Подробнее: [Формат dialogId](../../index.md#dialog-id) ||
 || **fields***
-[`object`](../../../../data-types.md) | Данные файла и сообщения. Структура описана [ниже](#fields) ||
+[`object`](../../../../data-types.md) | Данные файла и сообщения [(подробное описание)](#fields) ||
 |#
 
 ### Параметр fields {#fields}
 
 #|
 || **Название**
-`Тип` | **Описание** ||
+`тип` | **Описание** ||
 || **name***
-[`string`](../../../../data-types.md) | Имя файла с расширением ||
+[`string`](../../../../data-types.md) | Имя файла с расширением, до 255 байт. Буква кириллицы занимает два байта. Если файл с таким именем в чате уже есть, Битрикс24 добавит к имени номер, например `report (1).txt` ||
 || **content***
-[`string`](../../../../data-types.md) | Содержимое файла в кодировке [Base64](../../../../files/how-to-upload-files.md). Максимальный размер — 100 МБ ||
+[`string`](../../../../data-types.md) | Содержимое файла в кодировке [Base64](../../../../files/how-to-upload-files.md). Максимальный размер исходного файла — 100 МБ, строка Base64 примерно на треть длиннее ||
 || **message**
-[`string`](../../../../data-types.md) | Текст сообщения, отправляемого вместе с файлом ||
+[`string`](../../../../data-types.md) | Текст сообщения к файлу, до 20 000 символов. Более длинный текст метод обрежет и добавит ` (...)`. Подробнее: [Форматирование текста](../messages/message-formatting.md) ||
 |#
 
 {% note info "" %}
@@ -71,7 +71,7 @@
     curl -X POST \
       -H "Content-Type: application/json" \
       -H "Accept: application/json" \
-      -d '{"botId":456,"botToken":"my_bot_token","dialogId":"chat5","fields":{"name":"report.pdf","content":"SGVsbG8gV29ybGQh","message":"Here is the report"}}' \
+      -d '{"botId":456,"botToken":"my_bot_token","dialogId":"chat5","fields":{"name":"report.txt","content":"SGVsbG8gV29ybGQh","message":"Here is the report"}}' \
       https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/imbot.v2.File.upload
     ```
 
@@ -81,25 +81,114 @@
     curl -X POST \
       -H "Content-Type: application/json" \
       -H "Accept: application/json" \
-      -d '{"botId":456,"dialogId":"chat5","fields":{"name":"report.pdf","content":"SGVsbG8gV29ybGQh","message":"Here is the report"},"auth":"**put_access_token_here**"}' \
+      -d '{"botId":456,"dialogId":"chat5","fields":{"name":"report.txt","content":"SGVsbG8gV29ybGQh","message":"Here is the report"},"auth":"**put_access_token_here**"}' \
       https://**put_your_bitrix24_address**/rest/imbot.v2.File.upload
     ```
 
-- JS
+- JS (TS)
 
-    ```js
-    try {
-      const response = await $b24.callMethod('imbot.v2.File.upload', {
-        botId: 456,
-        dialogId: 'chat5',
-        fields: { name: 'report.pdf', content: 'SGVsbG8gV29ybGQh', message: 'Here is the report' },
-      });
+    ```ts
+    // This snippet is an ES module: top-level await requires type="module" or a bundler.
+    // $b24 is an already-initialized SDK instance (see the SDK "Get started" guide).
+    import { Text } from '@bitrix24/b24jssdk'
+    import type { B24Frame } from '@bitrix24/b24jssdk'
 
-      const { result } = response.getData();
-      console.log('result:', result);
-    } catch (error) {
-      console.error('Error:', error);
+    declare const $b24: B24Frame
+
+    // Shape of the payload returned in result (match the "response handling" section of the page)
+    type FileUploadResult = {
+      file: {
+        id: number
+        chatId: number
+        date: string | null
+        type: string
+        name: string
+        extension: string
+        size: number
+        duration: number | null
+        image: { height: number; width: number } | false
+        authorId: number
+        authorName: string
+        isTranscribable: boolean
+        isVideoNote: boolean
+        isVoiceNote: boolean
+      }
+      messageId: number
+      chatId: number
+      dialogId: string
     }
+
+    try {
+      const response = await $b24.actions.v2.call.make<FileUploadResult>({
+        method: 'imbot.v2.File.upload',
+        params: {
+          botId: 456,
+          botToken: 'my_bot_token',
+          dialogId: 'chat5',
+          fields: {
+            name: 'report.txt',
+            content: 'SGVsbG8gV29ybGQh',
+            message: 'Here is the report',
+          },
+        },
+        requestId: Text.getUuidRfc4122()
+      })
+
+      // The payload is available only on a successful response
+      if (!response.isSuccess) {
+        console.error(response.getErrorMessages().join('; '))
+      } else {
+        const result = response.getData()!.result
+        console.info('File ID:', result.file.id)
+      }
+    } catch (error) {
+      // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
+      console.error(error)
+    }
+    ```
+
+- JS (UMD)
+
+    ```html
+    <!-- Load the SDK (UMD build); it is exposed as the global B24Js -->
+    <script src="https://unpkg.com/@bitrix24/b24jssdk@1/dist/umd/index.min.js"></script>
+    <script>
+      async function uploadFile() {
+        try {
+          // Initialize the SDK inside a Bitrix24 frame
+          const $b24 = await B24Js.initializeB24Frame()
+
+          const response = await $b24.actions.v2.call.make({
+            method: 'imbot.v2.File.upload',
+            params: {
+              botId: 456,
+              botToken: 'my_bot_token',
+              dialogId: 'chat5',
+              fields: {
+                name: 'report.txt',
+                content: 'SGVsbG8gV29ybGQh',
+                message: 'Here is the report',
+              },
+            },
+            requestId: B24Js.Text.getUuidRfc4122()
+          })
+
+          // The payload is available only on a successful response
+          if (!response.isSuccess) {
+            console.error(response.getErrorMessages().join('; '))
+            return
+          }
+
+          const result = response.getData().result
+          console.info('File ID:', result.file.id)
+        } catch (error) {
+          // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
+          console.error(error)
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', uploadFile)
+    </script>
     ```
 
 - Python
@@ -110,9 +199,10 @@
     try:
         bitrix_response = client.imbot.v2.file.upload(
             bot_id=456,
+            bot_token="my_bot_token",
             dialog_id="chat5",
             fields={
-                "name": "report.pdf",
+                "name": "report.txt",
                 "content": "SGVsbG8gV29ybGQh",
                 "message": "Here is the report",
             },
@@ -142,10 +232,12 @@
                 'imbot.v2.File.upload',
                 [
                     'botId' => 456,
+                    'botToken' => 'my_bot_token',
                     'dialogId' => 'chat5',
                     'fields' => [
-                        'name' => 'report.pdf',
-                        'content' => base64_encode(file_get_contents('/path/to/report.pdf')),
+                        'name' => 'report.txt',
+                        // base64_encode(file_get_contents('/path/to/report.txt'))
+                        'content' => 'SGVsbG8gV29ybGQh',
                         'message' => 'Here is the report',
                     ],
                 ]
@@ -169,8 +261,9 @@
         'imbot.v2.File.upload',
         {
             botId: 456,
+            botToken: 'my_bot_token',
             dialogId: 'chat5',
-            fields: { name: 'report.pdf', content: btoa('...'), message: 'Here is the report' },
+            fields: { name: 'report.txt', content: 'SGVsbG8gV29ybGQh', message: 'Here is the report' },
         },
         function(result) {
             if (result.error()) {
@@ -191,10 +284,12 @@
         'imbot.v2.File.upload',
         [
             'botId' => 456,
+            'botToken' => 'my_bot_token',
             'dialogId' => 'chat5',
             'fields' => [
-                'name' => 'report.pdf',
-                'content' => base64_encode(file_get_contents('/path/to/report.pdf')),
+                'name' => 'report.txt',
+                // base64_encode(file_get_contents('/path/to/report.txt'))
+                'content' => 'SGVsbG8gV29ybGQh',
                 'message' => 'Here is the report',
             ],
         ]
@@ -216,7 +311,7 @@
     	"botToken": "my_bot_token",
     	"dialogId": "chat5",
     	"fields": b24.Params{
-    		"name":    "report.pdf",
+    		"name":    "report.txt",
     		"content": "SGVsbG8gV29ybGQh",
     		"message": "Here is the report",
     	},
@@ -226,14 +321,15 @@
     }
 
     var item struct {
+    	File struct {
+    		ID b24.ID `json:"id"`
+    	} `json:"file"`
     	MessageID b24.ID `json:"messageId"`
-    	ChatID    b24.ID `json:"chatId"`
-    	DialogID  string `json:"dialogId"`
     }
     if err := json.Unmarshal(res.Result, &item); err != nil {
     	return fmt.Errorf("разбор ответа: %w", err)
     }
-    fmt.Println(item.MessageID, item.ChatID)
+    fmt.Println(item.File.ID, item.MessageID)
     ```
 
 - Rust
@@ -245,7 +341,7 @@
         "botToken": std::env::var("B24_BOT_TOKEN")?,
         "dialogId": "chat5",
         "fields": {
-            "name": "report.pdf",
+            "name": "report.txt",
             "content": "SGVsbG8gV29ybGQh",
             "message": "Here is the report"
         }
@@ -265,9 +361,18 @@ HTTP-статус: **200**
         "file": {
             "id": 138,
             "chatId": 5,
-            "name": "report.pdf",
-            "extension": "pdf",
-            "size": 35341
+            "date": "2024-10-11T09:00:00+03:00",
+            "type": "file",
+            "name": "report.txt",
+            "extension": "txt",
+            "size": 12,
+            "duration": null,
+            "image": false,
+            "authorId": 456,
+            "authorName": "Support Bot",
+            "isTranscribable": false,
+            "isVideoNote": false,
+            "isVoiceNote": false
         },
         "messageId": 123,
         "chatId": 5,
@@ -278,8 +383,8 @@ HTTP-статус: **200**
         "finish": 1728626400.234,
         "duration": 0.111,
         "processing": 0.045,
-        "date_start": "2024-10-11T10:00:00+03:00",
-        "date_finish": "2024-10-11T10:00:00+03:00"
+        "date_start": "2024-10-11T09:00:00+03:00",
+        "date_finish": "2024-10-11T09:00:00+03:00"
     }
 }
 ```
@@ -288,7 +393,7 @@ HTTP-статус: **200**
 
 #|
 || **Название**
-`Тип` | **Описание** ||
+`тип` | **Описание** ||
 || **result**
 [`object`](../../../../data-types.md) | Результат операции ||
 || **result.file**
@@ -306,30 +411,48 @@ HTTP-статус: **200**
 ### Поля объекта File {#file-object}
 
 #|
-|| **Поле**
-`Тип` | **Описание** ||
+|| **Название**
+`тип` | **Описание** ||
 || **id**
-[`integer`](../../../../data-types.md) | Идентификатор файла ||
+[`integer`](../../../../data-types.md) | ID файла на Диске ||
 || **chatId**
-[`integer`](../../../../data-types.md) | Идентификатор чата ||
+[`integer`](../../../../data-types.md) | ID чата ||
+|| **date**
+[```string|null```](../../../../data-types.md) | Дата загрузки в формате ISO 8601 ||
+|| **type**
+[`string`](../../../../data-types.md) | Тип контента: `file`, `image`, `video`, `audio` ||
 || **name**
-[`string`](../../../../data-types.md) | Имя файла ||
+[`string`](../../../../data-types.md) | Имя файла с расширением ||
 || **extension**
-[`string`](../../../../data-types.md) | Расширение файла ||
+[`string`](../../../../data-types.md) | Расширение файла в нижнем регистре ||
 || **size**
 [`integer`](../../../../data-types.md) | Размер файла в байтах ||
+|| **duration**
+[```integer|null```](../../../../data-types.md) | Длительность аудио или видео. В ответе этого метода — `null` ||
+|| **image**
+[```object|boolean```](../../../../data-types.md) | Размеры изображения: `{"height": 600, "width": 800}`. Для остальных файлов — `false` ||
+|| **authorId**
+[`integer`](../../../../data-types.md) | ID бота, загрузившего файл ||
+|| **authorName**
+[`string`](../../../../data-types.md) | Имя бота, загрузившего файл ||
+|| **isTranscribable**
+[`boolean`](../../../../data-types.md) | Возможна ли транскрибация файла ||
+|| **isVideoNote**
+[`boolean`](../../../../data-types.md) | Является ли файл видеосообщением ||
+|| **isVoiceNote**
+[`boolean`](../../../../data-types.md) | Является ли файл голосовым сообщением ||
 |#
 
 Полное описание всех полей объектов — на странице [Объекты и поля](../../entities.md).
 
 ## Обработка ошибок
 
-HTTP-статус: **400**, **403**
+HTTP-статус: **400**
 
 ```json
 {
     "error": "FILE_TOO_LARGE",
-    "error_description": "File too large"
+    "error_description": "File size exceeds maximum allowed"
 }
 ```
 
@@ -339,17 +462,22 @@ HTTP-статус: **400**, **403**
 
 #|
 || **Код** | **Описание** | **Значение** ||
-|| `BOT_TOKEN_NOT_SPECIFIED` | Bot token is not specified | Не указан `botToken`. Обязателен при авторизации через вебхук ||
-|| `BOT_ID_REQUIRED` | Bot ID is required | Не указан `botId` ||
+|| `BOT_TOKEN_NOT_SPECIFIED` | Bot token not specified (botToken is required for webhook auth) | Не указан `botToken`. Обязателен при авторизации через вебхук ||
+|| `BOT_ID_REQUIRED` | botId is required | Не указан `botId` ||
 || `BOT_NOT_FOUND` | Bot not found | Бот не найден ||
-|| `BOT_OWNERSHIP_ERROR` | Bot is registered by another application | Бот зарегистрирован другим приложением ||
-|| `FILE_EMPTY` | File name or content is empty | Не указано имя или содержимое файла ||
-|| `FILE_INVALID_CONTENT` | Invalid base64 content | Невалидный Base64 ||
-|| `FILE_FOLDER_ERROR` | Failed to get chat folder | Не удалось получить папку чата ||
+|| `BOT_OWNERSHIP_ERROR` | Bot was installed by another rest application | Бот зарегистрирован другим приложением или с другим `botToken` ||
+|| `100` | `Could not find value for parameter {chatId}` | Не указан `dialogId` или вместо строки передано число ||
+|| `100` | `Could not find value for parameter {fields}` | Не передан объект `fields` ||
+|| `100` | `Invalid value {abc} to match with parameter {fields}. Should be value of type array.` | В `fields` передан не объект ||
+|| `CHAT_NOT_FOUND` | CHAT_NOT_FOUND | Чат с указанным `dialogId` не найден ||
+|| `ACCESS_DENIED` | ACCESS_DENIED | Бот не состоит в чате или у него нет права писать в этот чат ||
+|| `FILE_EMPTY` | File name and content are required | Не указано имя или содержимое файла ||
+|| `FILE_INVALID_CONTENT` | Invalid base64 content | В `content` передана не строка Base64 или строка с префиксом `data:` ||
+|| `FILE_TOO_LARGE` | File size exceeds maximum allowed | Исходный файл больше 100 МБ ||
 || `STORAGE_QUOTA_EXCEEDED` | Not enough space on the Drive | Недостаточно места на Диске Битрикс24 ||
-|| `FILE_UPLOAD_FAILED` | File upload failed | Ошибка загрузки файла по другой причине ||
-|| `FILE_SEND_FAILED` | Failed to send message | Ошибка отправки сообщения ||
-|| `FILE_TOO_LARGE` | File is too large | Размер файла превышает 100 МБ ||
+|| `FILE_FOLDER_ERROR` | Could not get chat folder | Не удалось получить папку чата на Диске ||
+|| `FILE_UPLOAD_FAILED` | File upload failed | Не удалось сохранить файл. Например, имя длиннее 255 байт ||
+|| `FILE_SEND_FAILED` | Failed to send file message | Файл сохранен на Диске, но отправить сообщение с ним не удалось ||
 |#
 
 {% include [Системные ошибки](../../../../../_includes/system-errors.md) %}
@@ -359,3 +487,5 @@ HTTP-статус: **400**, **403**
 - [Журнал изменений API imbot.v2](../../change-log.md)
 - [{#T}](./file-download.md)
 - [{#T}](../messages/chat-message-send.md)
+- [Файлы imbot.v2](./index.md)
+- [{#T}](../../migration.md)

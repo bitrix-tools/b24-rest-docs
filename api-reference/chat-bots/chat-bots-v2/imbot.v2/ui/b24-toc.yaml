@@ -5,5 +5,5 @@ items:
     href: index.md
   - name: Отправить индикатор действия бота
     href: chat-input-action-notify.md
-  - name: Управление полем ввода текста
+  - name: Включить или отключить поле ввода текста
     href: chat-text-field-enabled.md

@@ -13,7 +13,7 @@
 >
 > Кто может выполнять метод: владелец зарегистрированного бота
 
-Метод `imbot.v2.Chat.update` обновляет свойства группового чата: название, описание, цвет и аватар. Передавайте в `fields` только те свойства, которые нужно изменить. Бот должен быть владельцем чата — это требование не зависит от настроек прав в чате.
+Метод `imbot.v2.Chat.update` обновляет свойства группового чата: название, описание, цвет и аватар. Передавайте в `fields` только те свойства, которые нужно изменить. Бот должен быть [владельцем чата](./index.md#roles) — это требование не зависит от настроек прав в чате.
 
 ## Параметры метода
 
@@ -23,11 +23,11 @@
 || **Название**
 `тип` | **Описание** ||
 || **botId***
-[`integer`](../../../../data-types.md) | ID бота ||
+[`integer`](../../../../data-types.md) | ID бота. Его возвращает метод [imbot.v2.Bot.register](../bots/bot-register.md) ||
 || **botToken**
 [`string`](../../../../data-types.md) | Токен бота. Обязателен при авторизации через вебхук, для OAuth не нужен.
 
-Передавайте тот же `botToken`, который указали при регистрации бота ||
+Передавайте актуальный токен: указанный при регистрации бота или новый, если токен сменили методом [imbot.v2.Bot.update](../bots/bot-update.md) ||
 || **dialogId***
 [`string`](../../../../data-types.md) | ID группового чата в [формате dialogId](../../index.md#dialog-id): `chat{chatId}` ||
 || **fields**
@@ -40,13 +40,19 @@
 || **Название**
 `тип` | **Описание** ||
 || **title**
-[`string`](../../../../data-types.md) | Новое название чата ||
+[`string`](../../../../data-types.md) | Новое название чата, до 255 символов. Лишнее метод обрезает. Если передать пустую строку, Битрикс24 сам даст чату название ||
 || **description**
-[`string`](../../../../data-types.md) | Новое описание чата ||
+[`string`](../../../../data-types.md) | Новое описание чата. Чтобы удалить описание, передайте пустую строку ||
 || **color**
-[`string`](../../../../data-types.md) | Цвет чата — [доступные цвета](#available-colors). Неизвестный код цвета игнорируется без ошибки, цвет не меняется ||
+[`string`](../../../../data-types.md) | Код цвета чата — [доступные цвета](#available-colors). HEX и неизвестный код игнорируются без ошибки, цвет не меняется ||
 || **avatar**
-[`file`](../../../../data-types.md) | Новый аватар чата в формате [Base64](../../../../files/how-to-upload-files.md). Если строка не содержит изображение, текущий аватар снимается без ошибки ||
+[`string`](../../../../data-types.md) | Новый аватар чата — изображение в формате [Base64](../../../../files/how-to-upload-files.md), до 5000 пикселей по каждой стороне. Передавайте строку без префикса `data:image/png;base64,`.
+
+ID файла не передавайте: метод вернет ошибку `WRONG_PARAMETER`. Чтобы удалить аватар, передайте пустую строку. Метод также удалит его без ошибки, если строка:
+
+- начинается с префикса
+- не содержит изображение
+- содержит изображение больше 5000 пикселей по одной из сторон ||
 |#
 
 ### Доступные цвета {#available-colors}
@@ -97,24 +103,90 @@
       https://**put_your_bitrix24_address**/rest/imbot.v2.Chat.update
     ```
 
-- JS
+- JS (TS)
 
-    ```js
-    try {
-      const response = await $b24.callMethod('imbot.v2.Chat.update', {
-        botId: 456,
-        dialogId: 'chat5',
-        fields: {
-          title: 'New Title',
-          color: 'azure',
-        },
-      });
+    ```ts
+    // This snippet is an ES module: top-level await requires type="module" or a bundler.
+    // $b24 is an already-initialized SDK instance (see the SDK "Get started" guide).
+    import { Text } from '@bitrix24/b24jssdk'
+    import type { B24Frame } from '@bitrix24/b24jssdk'
 
-      const { result } = response.getData();
-      console.log('result:', result);
-    } catch (error) {
-      console.error('Error:', error);
+    declare const $b24: B24Frame
+
+    // Shape of the payload returned in result (match the "response handling" section of the page)
+    type ChatUpdateResult = {
+      result: boolean
     }
+
+    try {
+      const response = await $b24.actions.v2.call.make<ChatUpdateResult>({
+        method: 'imbot.v2.Chat.update',
+        params: {
+          botId: 456,
+          botToken: 'my_bot_token',
+          dialogId: 'chat5',
+          fields: {
+            title: 'New Title',
+            color: 'azure',
+          },
+        },
+        requestId: Text.getUuidRfc4122()
+      })
+
+      // The payload is available only on a successful response
+      if (!response.isSuccess) {
+        console.error(response.getErrorMessages().join('; '))
+      } else {
+        const result = response.getData()!.result
+        console.info('Updated:', result.result)
+      }
+    } catch (error) {
+      // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
+      console.error(error)
+    }
+    ```
+
+- JS (UMD)
+
+    ```html
+    <!-- Load the SDK (UMD build); it is exposed as the global B24Js -->
+    <script src="https://unpkg.com/@bitrix24/b24jssdk@1/dist/umd/index.min.js"></script>
+    <script>
+      async function updateChat() {
+        try {
+          // Initialize the SDK inside a Bitrix24 frame
+          const $b24 = await B24Js.initializeB24Frame()
+
+          const response = await $b24.actions.v2.call.make({
+            method: 'imbot.v2.Chat.update',
+            params: {
+              botId: 456,
+              botToken: 'my_bot_token',
+              dialogId: 'chat5',
+              fields: {
+                title: 'New Title',
+                color: 'azure',
+              },
+            },
+            requestId: B24Js.Text.getUuidRfc4122()
+          })
+
+          // The payload is available only on a successful response
+          if (!response.isSuccess) {
+            console.error(response.getErrorMessages().join('; '))
+            return
+          }
+
+          const result = response.getData().result
+          console.info('Updated:', result.result)
+        } catch (error) {
+          // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
+          console.error(error)
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', updateChat)
+    </script>
     ```
 
 - Python
@@ -125,6 +197,7 @@
     try:
         bitrix_response = client.imbot.v2.chat.update(
             bot_id=456,
+            bot_token="my_bot_token",
             dialog_id="chat5",
             fields={
                 "title": "New Title",
@@ -156,6 +229,7 @@
                 'imbot.v2.Chat.update',
                 [
                     'botId' => 456,
+                    'botToken' => 'my_bot_token',
                     'dialogId' => 'chat5',
                     'fields' => [
                         'title' => 'New Title',
@@ -182,6 +256,7 @@
         'imbot.v2.Chat.update',
         {
             botId: 456,
+            botToken: 'my_bot_token',
             dialogId: 'chat5',
             fields: {
                 title: 'New Title',
@@ -207,6 +282,7 @@
         'imbot.v2.Chat.update',
         [
             'botId' => 456,
+            'botToken' => 'my_bot_token',
             'dialogId' => 'chat5',
             'fields' => [
                 'title' => 'New Title',
@@ -277,8 +353,8 @@ HTTP-статус: **200**
         "finish": 1728626400.234,
         "duration": 0.111,
         "processing": 0.045,
-        "date_start": "2024-10-11T10:00:00+03:00",
-        "date_finish": "2024-10-11T10:00:00+03:00"
+        "date_start": "2024-10-11T09:00:00+03:00",
+        "date_finish": "2024-10-11T09:00:00+03:00"
     }
 }
 ```
@@ -291,7 +367,7 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../../../data-types.md) | Результат операции ||
 || **result.result**
-[`boolean`](../../../../data-types.md) | `true` при успешном обновлении ||
+[`boolean`](../../../../data-types.md) | `true` при успешном вызове, даже если свойства не изменились. Текущие свойства возвращает [imbot.v2.Chat.get](./chat-get.md): название — в поле `name`, цвет — в формате HEX ||
 || **time**
 [`time`](../../../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -316,10 +392,12 @@ HTTP-статус: **400**
 || `BOT_TOKEN_NOT_SPECIFIED` | Bot token not specified (botToken is required for webhook auth) | Не указан `botToken`. Обязателен при авторизации через вебхук ||
 || `BOT_ID_REQUIRED` | botId is required | Не указан `botId` ||
 || `BOT_NOT_FOUND` | Bot not found | Бот не найден ||
-|| `BOT_OWNERSHIP_ERROR` | Bot was installed by another rest application | Бот зарегистрирован другим приложением ||
+|| `BOT_OWNERSHIP_ERROR` | Bot was installed by another rest application | Бот зарегистрирован другим приложением или с другим `botToken` ||
+|| `100` | `Could not find value for parameter {chatId}` | Не указан `dialogId` или вместо строки передано число ||
+|| `100` | `Invalid value {abc} to match with parameter {fields}. Should be value of type array.` | В `fields` передан не объект ||
+|| `WRONG_PARAMETER` | Wrong file type | В `avatar` передан ID файла вместо изображения ||
 || `CHAT_NOT_FOUND` | CHAT_NOT_FOUND | Чат с указанным `dialogId` не найден ||
-|| `ACCESS_DENIED` | ACCESS_DENIED | Бот не является владельцем чата или тип чата не поддерживает изменение ||
-|| `WRONG_MESSAGE_TYPE` | WRONG_MESSAGE_TYPE | Чат не групповой ||
+|| `ACCESS_DENIED` | ACCESS_DENIED | Бот — не владелец чата или чат этого типа нельзя изменить, например личный ||
 |#
 
 {% include [Системные ошибки](../../../../../_includes/system-errors.md) %}

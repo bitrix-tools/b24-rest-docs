@@ -13,13 +13,13 @@
 >
 > Кто может выполнять метод: авторизованный пользователь
 
-Метод `imbot.v2.Bot.register` регистрирует нового чат-бота.
+Метод `imbot.v2.Bot.register` регистрирует нового чат-бота. Он заменяет метод [imbot.register](../../../outdated/bots/imbot-register.md) первой версии API, соответствие параметров — в [таблице миграции](../../migration.md#metody).
 
-Метод идемпотентен: повторный вызов с тем же `fields.code` от того же приложения возвращает существующего бота без обновления данных. Для обновления используйте [imbot.v2.Bot.update](./bot-update.md).
+Если приложение уже зарегистрировало бота с таким же `fields.code`, метод вернет его без изменений. Чтобы изменить бота, используйте [imbot.v2.Bot.update](./bot-update.md).
 
 {% note info "" %}
 
-Если бот работает в составе приложения, события не будут отправляться в приложение, пока установка не завершена. [Проверьте установку приложения](../../../../../settings/app-installation/installation-finish.md)
+Если бот работает в составе приложения, события не будут отправляться в приложение, пока установка не завершена. [Проверьте установку приложения](../../../../../settings/app-installation/installation-finish.md).
 
 {% endnote %}
 
@@ -29,30 +29,32 @@
 
 #|
 || **Название**
-`Тип` | **Описание** ||
+`тип` | **Описание** ||
 || **fields***
-[`object`](../../../../data-types.md) | Объект с параметрами бота. Описание параметров — [ниже](#fields) ||
+[`object`](../../../../data-types.md) | Объект с параметрами бота [(подробное описание)](#fields) ||
 |#
 
 ### Параметр fields {#fields}
 
 #|
 || **Название**
-`Тип` | **Описание** ||
+`тип` | **Описание** ||
 || **code***
-[`string`](../../../../data-types.md) | Уникальный код бота в рамках приложения ||
+[`string`](../../../../data-types.md) | Код бота, например `support_bot`, до 50 символов. Должен быть уникальным среди всех ботов Битрикс24, а не только вашего приложения ||
 || **botToken**
 [`string`](../../../../data-types.md) | Уникальный токен авторизации бота. Обязателен при авторизации через вебхук, не нужен для OAuth.
 
-Передайте уникальный botToken — этот ключ будет привязан к чат-боту и потребуется для всех последующих вызовов imbot.v2* через вебхук.
+Придумайте токен сами. При регистрации передайте его внутри `fields`, а во всех следующих вызовах через вебхук — рядом с `botId`.
 
-Метод принимает токен любой длины. Используйте токен не длиннее 40 символов: такой лимит действует при смене токена через [imbot.v2.Bot.update](./bot-update.md) ||
+Если вызываете метод через OAuth, не передавайте токен рядом с `fields`: приложение потеряет доступ к боту.
+
+Используйте не больше 40 символов: такой лимит действует при смене токена методом [imbot.v2.Bot.update](./bot-update.md). При регистрации через вебхук метод принимает до 122 символов ||
 || **properties***
-[`object`](../../../../data-types.md) | Свойства профиля бота. Описание параметров — [ниже](#properties) ||
+[`object`](../../../../data-types.md) | Свойства профиля бота [(подробное описание)](#properties) ||
 || **type**
-[`string`](../../../../data-types.md) | Тип бота. Описание типов и их поведения — [Типы ботов](../../index.md#bot-types).
+[`string`](../../../../data-types.md) | Тип бота: `bot`, `supervisor`, `personal` или `openline`. Описание типов и их поведения — [Типы ботов](../../index.md#bot-types).
 
-Значение по умолчанию: `bot` ||
+По умолчанию `bot` ||
 || **eventMode**
 [`string`](../../../../data-types.md) | Режим доставки событий.
 
@@ -60,35 +62,36 @@
 - `fetch` — бот забирает события через [imbot.v2.Event.get](../events/event-get.md)
 - `webhook` — события отправляются POST-запросом на `webhookUrl`
 
-Значение по умолчанию: `fetch` ||
+По умолчанию `fetch` ||
 || **webhookUrl**
 [`string`](../../../../data-types.md) | URL обработчика событий бота. Обязателен при `eventMode = webhook` ||
 || **isHidden**
-[`boolean`](../../../../data-types.md) | Скрытый бот. Допустимые значения: `true`, `false`. По умолчанию `false` ||
+[`boolean`](../../../../data-types.md) | Скрыть бота из списка контактов. Допустимые значения: `true`, `false`. По умолчанию `false` ||
 || **isReactionsEnabled**
-[`boolean`](../../../../data-types.md) | Включить поддержку реакций. Допустимые значения: `true`, `false`. По умолчанию `true` ||
+[`boolean`](../../../../data-types.md) | Включить реакции для сообщений бота. Допустимые значения: `true`, `false`. По умолчанию `true` ||
 || **isSupportOpenline**
-[`boolean`](../../../../data-types.md) | Включить поддержку Открытых линий. Допустимые значения: `true`, `false`. По умолчанию `false` ||
+[`boolean`](../../../../data-types.md) | Включить поддержку Открытых линий. Допустимые значения: `true`, `false`. По умолчанию `false`, у ботов типа `openline` всегда `true` ||
 || **backgroundId**
-[`string`](../../../../data-types.md) | Фон чата бота. По умолчанию `null` — используется фон из настроек пользователя. Доступные значения — в [таблице фонов](#backgrounds). Невалидное значение нормализуется в `null` ||
+[`string`](../../../../data-types.md) | Фон чата бота. По умолчанию `null` — используется фон из настроек пользователя. Доступные значения — в [таблице фонов](#backgrounds). Вместо неизвестного значения метод сохранит `null` ||
 |#
 
 ### Параметр properties {#properties}
 
 #|
 || **Название**
-`Тип` | **Описание** ||
+`тип` | **Описание** ||
 || **name***
 [`string`](../../../../data-types.md) | Имя бота. Отображается в списке чатов и заголовке диалога ||
 || **lastName**
 [`string`](../../../../data-types.md) | Фамилия бота ||
 || **workPosition**
-[`string`](../../../../data-types.md) | Должность бота (отображается в профиле) ||
+[`string`](../../../../data-types.md) | Должность бота, отображается в профиле. По умолчанию «Чат-бот» ||
 || **color**
-[`string`](../../../../data-types.md) | Цвет аватара, [доступные цвета](../chats/chat-add.md#available-colors). 
-Если не указан — назначается автоматически ||
+[`string`](../../../../data-types.md) | Цвет аватара, [доступные цвета](../chats/chat-add.md#available-colors).
+
+Если цвет не указан или такого кода нет, Битрикс24 назначит цвет сам ||
 || **gender**
-[`string`](../../../../data-types.md) | Пол. Допустимые значения: `M`, `F` ||
+[`string`](../../../../data-types.md) | Пол. Допустимые значения: `M`, `F`. По умолчанию `M` ||
 || **avatar**
 [`file`](../../../../data-types.md) | Аватар. Передавайте строку Base64 без префикса `data:*/*;base64,`.
 
@@ -152,27 +155,102 @@
       https://**put_your_bitrix24_address**/rest/imbot.v2.Bot.register
     ```
 
-- JS
+- JS (TS)
 
-    ```js
-    try {
-      const response = await $b24.callMethod('imbot.v2.Bot.register', {
-        fields: {
-          code: 'support_bot',
-          properties: {
-            name: 'Support Bot',
-            workPosition: 'AI Assistant',
-          },
-          type: 'bot',
-          eventMode: 'fetch',
-        },
-      });
+    ```ts
+    // This snippet is an ES module: top-level await requires type="module" or a bundler.
+    // $b24 is an already-initialized SDK instance (see the SDK "Get started" guide).
+    import { Text } from '@bitrix24/b24jssdk'
+    import type { B24Frame } from '@bitrix24/b24jssdk'
 
-      const { result } = response.getData();
-      console.log('result:', result);
-    } catch (error) {
-      console.error('Error:', error);
+    declare const $b24: B24Frame
+
+    // Shape of the payload returned in result (match the "response handling" section of the page)
+    type BotRegisterResult = {
+      bot: {
+        id: number
+        code: string
+        type: string
+        eventMode: string
+      }
+      users: { id: number; name: string }[]
     }
+
+    try {
+      const response = await $b24.actions.v2.call.make<BotRegisterResult>({
+        method: 'imbot.v2.Bot.register',
+        params: {
+          fields: {
+            code: 'support_bot',
+            botToken: 'my_bot_token',
+            properties: {
+              name: 'Support Bot',
+              workPosition: 'AI Assistant',
+            },
+            type: 'bot',
+            eventMode: 'fetch',
+          },
+        },
+        requestId: Text.getUuidRfc4122()
+      })
+
+      // The payload is available only on a successful response
+      if (!response.isSuccess) {
+        console.error(response.getErrorMessages().join('; '))
+      } else {
+        const result = response.getData()!.result
+        console.info('Bot ID:', result.bot.id)
+      }
+    } catch (error) {
+      // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
+      console.error(error)
+    }
+    ```
+
+- JS (UMD)
+
+    ```html
+    <!-- Load the SDK (UMD build); it is exposed as the global B24Js -->
+    <script src="https://unpkg.com/@bitrix24/b24jssdk@1/dist/umd/index.min.js"></script>
+    <script>
+      async function registerBot() {
+        try {
+          // Initialize the SDK inside a Bitrix24 frame
+          const $b24 = await B24Js.initializeB24Frame()
+
+          const response = await $b24.actions.v2.call.make({
+            method: 'imbot.v2.Bot.register',
+            params: {
+              fields: {
+                code: 'support_bot',
+                botToken: 'my_bot_token',
+                properties: {
+                  name: 'Support Bot',
+                  workPosition: 'AI Assistant',
+                },
+                type: 'bot',
+                eventMode: 'fetch',
+              },
+            },
+            requestId: B24Js.Text.getUuidRfc4122()
+          })
+
+          // The payload is available only on a successful response
+          if (!response.isSuccess) {
+            console.error(response.getErrorMessages().join('; '))
+            return
+          }
+
+          const result = response.getData().result
+          console.info('Bot ID:', result.bot.id)
+        } catch (error) {
+          // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
+          console.error(error)
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', registerBot)
+    </script>
     ```
 
 - Python
@@ -184,6 +262,7 @@
         bitrix_response = client.imbot.v2.bot.register(
             fields={
                 "code": "support_bot",
+                "botToken": "my_bot_token",
                 "properties": {
                     "name": "Support Bot",
                     "workPosition": "AI Assistant",
@@ -218,6 +297,7 @@
                 [
                     'fields' => [
                         'code' => 'support_bot',
+                        'botToken' => 'my_bot_token',
                         'properties' => [
                             'name' => 'Support Bot',
                             'workPosition' => 'AI Assistant',
@@ -247,6 +327,7 @@
         {
             fields: {
                 code: 'support_bot',
+                botToken: 'my_bot_token',
                 properties: {
                     name: 'Support Bot',
                     workPosition: 'AI Assistant',
@@ -275,6 +356,7 @@
         [
             'fields' => [
                 'code' => 'support_bot',
+                'botToken' => 'my_bot_token',
                 'properties' => [
                     'name' => 'Support Bot',
                     'workPosition' => 'AI Assistant',
@@ -362,8 +444,8 @@ HTTP-статус: **200**
                 "id": 456,
                 "active": true,
                 "name": "Support Bot",
-                "firstName": "Support",
-                "lastName": "Bot",
+                "firstName": "Support Bot",
+                "lastName": "",
                 "workPosition": "AI Assistant",
                 "color": "#df532d",
                 "avatar": "",
@@ -375,9 +457,9 @@ HTTP-статус: **200**
                 "externalAuthId": "bot",
                 "status": "online",
                 "idle": false,
-                "lastActivityDate": "2025-01-15T10:30:00+03:00",
+                "lastActivityDate": false,
                 "absent": false,
-                "departments": [1],
+                "departments": [],
                 "phones": false,
                 "type": "bot"
             }
@@ -388,8 +470,8 @@ HTTP-статус: **200**
         "finish": 1728626400.234,
         "duration": 0.111,
         "processing": 0.045,
-        "date_start": "2024-10-11T10:00:00+03:00",
-        "date_finish": "2024-10-11T10:00:00+03:00"
+        "date_start": "2024-10-11T09:00:00+03:00",
+        "date_finish": "2024-10-11T09:00:00+03:00"
     }
 }
 ```
@@ -398,13 +480,13 @@ HTTP-статус: **200**
 
 #|
 || **Название**
-`Тип` | **Описание** ||
+`тип` | **Описание** ||
 || **result**
 [`object`](../../../../data-types.md) | Результат регистрации бота ||
 || **result.bot**
 [`Bot`](../../entities.md#bot) | Объект бота в расширенном формате (доступен только владельцу) [(подробное описание)](#bot-object) ||
 || **result.users**
-[`User[]`](../../entities.md#user) | Массив связанных пользователей [(подробное описание)](#user-object) ||
+[`User[]`](../../entities.md#user) | Массив с пользователем-ботом: его `id` совпадает с ID бота [(подробное описание)](#user-object) ||
 || **time**
 [`time`](../../../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -412,43 +494,43 @@ HTTP-статус: **200**
 ### Поля объекта Bot {#bot-object}
 
 #|
-|| **Поле**
-`Тип` | **Описание** ||
+|| **Название**
+`тип` | **Описание** ||
 || **id**
-[`integer`](../../../../data-types.md) | Идентификатор бота ||
+[`integer`](../../../../data-types.md) | ID бота. Сохраните его: это `botId` для остальных методов ||
 || **code**
 [`string`](../../../../data-types.md) | Символьный код бота ||
 || **type**
 [`string`](../../../../data-types.md) | Тип бота ||
 || **isHidden**
-[`boolean`](../../../../data-types.md) | Бот скрыт от списка контактов ||
+[`boolean`](../../../../data-types.md) | Бот скрыт из списка контактов ||
 || **isSupportOpenline**
-[`boolean`](../../../../data-types.md) | Бот поддерживает открытые линии ||
+[`boolean`](../../../../data-types.md) | Бот поддерживает Открытые линии ||
 || **isReactionsEnabled**
 [`boolean`](../../../../data-types.md) | Для сообщений бота включены реакции ||
 || **backgroundId**
 [```string|null```](../../../../data-types.md) | ID фона чата или `null` ||
 || **language**
-[`string`](../../../../data-types.md) | Язык бота ||
+[`string`](../../../../data-types.md) | Язык Битрикс24 ||
 || **moduleId**
 [`string`](../../../../data-types.md) | Идентификатор модуля ||
 || **eventMode**
 [`string`](../../../../data-types.md) | Режим доставки событий: `webhook` или `fetch` ||
 || **countMessage**
-[`integer`](../../../../data-types.md) | Количество сообщений, отправленных ботом ||
+[`integer`](../../../../data-types.md) | Служебный счетчик ||
 || **countCommand**
-[`integer`](../../../../data-types.md) | Количество зарегистрированных команд ||
+[`integer`](../../../../data-types.md) | Служебный счетчик. Не равен числу зарегистрированных команд ||
 || **countChat**
-[`integer`](../../../../data-types.md) | Количество чатов бота ||
+[`integer`](../../../../data-types.md) | Служебный счетчик ||
 || **countUser**
-[`integer`](../../../../data-types.md) | Количество пользователей, взаимодействовавших с ботом ||
+[`integer`](../../../../data-types.md) | Служебный счетчик ||
 |#
 
 ### Поля объекта User {#user-object}
 
 #|
-|| **Поле**
-`Тип` | **Описание** ||
+|| **Название**
+`тип` | **Описание** ||
 || **id**
 [`integer`](../../../../data-types.md) | Идентификатор пользователя ||
 || **active**
@@ -480,24 +562,24 @@ HTTP-статус: **200**
 || **status**
 [`string`](../../../../data-types.md) | Статус пользователя ||
 || **idle**
-[`boolean`](../../../../data-types.md) | Пользователь неактивен ||
+[```string|boolean```](../../../../data-types.md) | Время начала бездействия или `false` ||
 || **lastActivityDate**
-[`string`](../../../../data-types.md) | Дата последней активности ||
+[```string|boolean```](../../../../data-types.md) | Дата последней активности или `false` ||
 || **absent**
-[`boolean`](../../../../data-types.md) | Пользователь отсутствует ||
+[```string|boolean```](../../../../data-types.md) | Дата возвращения из отпуска или `false` ||
 || **departments**
 [`array`](../../../../data-types.md) | Список подразделений ||
 || **phones**
-[`array`](../../../../data-types.md) | Список телефонов ||
+[```object|boolean```](../../../../data-types.md) | Телефоны пользователя или `false`, если телефонов нет ||
 || **type**
 [`string`](../../../../data-types.md) | Тип пользователя ||
 |#
 
-Полное описание всех полей объектов — на странице [Объекты и поля](../../entities.md)
+В примере и таблице — основные поля `User`. Полное описание всех полей объектов — на странице [Объекты и поля](../../entities.md).
 
 ## Обработка ошибок
 
-HTTP-статус: **400**, **403**
+HTTP-статус: **400**
 
 ```json
 {
@@ -512,18 +594,19 @@ HTTP-статус: **400**, **403**
 
 #|
 || **Код** | **Описание** | **Значение** ||
-|| `BOT_TOKEN_NOT_SPECIFIED` | Bot token is not specified | Не указан `fields.botToken`. Обязателен при авторизации через вебхук ||
-|| `BOT_CODE_REQUIRED` | Bot code is required | Не указан код бота (`fields.code`) ||
-|| `BOT_PROPERTIES_REQUIRED` | Bot properties are required | Не указаны свойства бота (имя) ||
-|| `BOT_CODE_ALREADY_TAKEN` | Bot code is already taken | Код бота уже занят другим приложением ||
-|| `BOT_INVALID_TYPE` | Invalid bot type | Невалидный тип бота. Допустимые значения: `bot`, `network`, `openline`, `supervisor`, `personal` ||
+|| `BOT_TOKEN_NOT_SPECIFIED` | Bot token not specified (botToken is required for webhook auth) | Не указан `fields.botToken`. Обязателен при авторизации через вебхук ||
+|| `100` | `Invalid value {abc} to match with parameter {fields}. Should be value of type array.` | В `fields` передан не объект ||
+|| `BOT_CODE_REQUIRED` | Bot code is required | Не указан код бота `fields.code` ||
+|| `BOT_PROPERTIES_REQUIRED` | Bot properties are required | Не указано имя бота `fields.properties.name` ||
+|| `BOT_CODE_ALREADY_TAKEN` | Bot with this code already exists | Бота с таким кодом зарегистрировало другое приложение или вебхук с другим `botToken` ||
+|| `BOT_INVALID_TYPE` | Invalid bot type | Недопустимый тип бота. Допустимые значения: `bot`, `supervisor`, `personal`, `openline` ||
 || `BOT_INVALID_EVENT_MODE` | Invalid event mode | Невалидный режим доставки событий. Допустимые значения: `fetch`, `webhook` ||
-|| `BOT_WEBHOOK_URL_REQUIRED` | Webhook URL is required | Не указан `fields.webhookUrl` при `fields.eventMode = webhook` ||
-|| `BOT_REGISTER_FAILED` | Bot registration failed | Ошибка регистрации бота ||
-|| `BOT_INVALID_CALLBACK` | Invalid callback URL | Невалидный URL обработчика ||
+|| `BOT_WEBHOOK_URL_REQUIRED` | Webhook URL is required for webhook event mode | Не указан `fields.webhookUrl` при `fields.eventMode = webhook` ||
+|| `BOT_REGISTER_FAILED` | Bot registration failed | Ошибка регистрации бота. Например, `fields.code` длиннее 50 символов или при авторизации через вебхук `fields.botToken` длиннее 122 символов ||
+|| `BOT_INVALID_CALLBACK` | Invalid callback URL | Некорректный URL обработчика, например с адресом `localhost` ||
 || `BOT_LIMIT_EXCEEDED` | Bot limit exceeded | Превышен лимит ботов приложения (100 ботов) ||
-|| `BOT_AVATAR_INCORRECT_TYPE` | Avatar must be an image | Аватар должен быть изображением (`image/*`) ||
-|| `BOT_AVATAR_INCORRECT_SIZE` | Avatar exceeds maximum size | Размер аватара превышает максимум (5000×5000 px) ||
+|| `BOT_AVATAR_INCORRECT_TYPE` | Avatar must be an image file | В `avatar` передано не изображение либо строка Base64 с префиксом `data:*/*;base64,` ||
+|| `BOT_AVATAR_INCORRECT_SIZE` | Avatar image exceeds maximum dimensions (5000x5000) | Ширина или высота аватара больше 5000 пикселей ||
 |#
 
 {% include [Системные ошибки](../../../../../_includes/system-errors.md) %}
@@ -531,6 +614,7 @@ HTTP-статус: **400**, **403**
 ## Продолжите изучение
 
 - [Журнал изменений API imbot.v2](../../change-log.md)
+- [Боты imbot.v2](./index.md)
 - [{#T}](./bot-update.md)
 - [{#T}](./bot-get.md)
 - [{#T}](./bot-list.md)

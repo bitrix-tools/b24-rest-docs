@@ -15,11 +15,11 @@
 
 Метод `imbot.v2.Chat.Manager.add` добавляет пользователей к текущему списку менеджеров чата.
 
-По умолчанию бот должен быть владельцем чата. Если в чате право менять настройки (`permissions.manageSettings` в ответе [imbot.v2.Chat.get](./chat-get.md)) выдано менеджерам, метод доступен и боту с ролью менеджера. Метод работает только в групповых чатах, кроме чатов Открытых линий, коллаб и задач.
+По умолчанию бот должен быть [владельцем чата](./index.md#roles). Если право менять настройки чата выдано менеджерам, метод доступен и боту с ролью менеджера. Проверьте поле `permissions.manageSettings` в ответе [imbot.v2.Chat.get](./chat-get.md). Метод работает только в групповых чатах, кроме чатов Открытых линий, коллаб и задач.
 
 {% note info "" %}
 
-Пользователи, не являющиеся участниками чата, будут проигнорированы без ошибки.
+Менеджером может стать только участник чата, остальных пользователей метод пропускает без ошибки. Чтобы добавить пользователя в чат, вызовите [imbot.v2.Chat.User.add](./chat-user-add.md).
 
 {% endnote %}
 
@@ -31,11 +31,11 @@
 || **Название**
 `тип` | **Описание** ||
 || **botId***
-[`integer`](../../../../data-types.md) | ID бота ||
+[`integer`](../../../../data-types.md) | ID бота. Его возвращает метод [imbot.v2.Bot.register](../bots/bot-register.md) ||
 || **botToken**
 [`string`](../../../../data-types.md) | Токен бота. Обязателен при авторизации через вебхук, для OAuth не нужен.
 
-Передавайте тот же `botToken`, который указали при регистрации бота ||
+Передавайте актуальный токен: указанный при регистрации бота или новый, если токен сменили методом [imbot.v2.Bot.update](../bots/bot-update.md) ||
 || **dialogId***
 [`string`](../../../../data-types.md) | ID группового чата в [формате dialogId](../../index.md#dialog-id): `chat{chatId}` ||
 || **userIds***
@@ -68,21 +68,84 @@
       https://**put_your_bitrix24_address**/rest/imbot.v2.Chat.Manager.add
     ```
 
-- JS
+- JS (TS)
 
-    ```js
-    try {
-      const response = await $b24.callMethod('imbot.v2.Chat.Manager.add', {
-        botId: 456,
-        dialogId: 'chat5',
-        userIds: [4, 5],
-      });
+    ```ts
+    // This snippet is an ES module: top-level await requires type="module" or a bundler.
+    // $b24 is an already-initialized SDK instance (see the SDK "Get started" guide).
+    import { Text } from '@bitrix24/b24jssdk'
+    import type { B24Frame } from '@bitrix24/b24jssdk'
 
-      const { result } = response.getData();
-      console.log('result:', result);
-    } catch (error) {
-      console.error('Error:', error);
+    declare const $b24: B24Frame
+
+    // Shape of the payload returned in result (match the "response handling" section of the page)
+    type ManagerAddResult = {
+      result: boolean
     }
+
+    try {
+      const response = await $b24.actions.v2.call.make<ManagerAddResult>({
+        method: 'imbot.v2.Chat.Manager.add',
+        params: {
+          botId: 456,
+          botToken: 'my_bot_token',
+          dialogId: 'chat5',
+          userIds: [4, 5],
+        },
+        requestId: Text.getUuidRfc4122()
+      })
+
+      // The payload is available only on a successful response
+      if (!response.isSuccess) {
+        console.error(response.getErrorMessages().join('; '))
+      } else {
+        const result = response.getData()!.result
+        console.info('Managers added:', result.result)
+      }
+    } catch (error) {
+      // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
+      console.error(error)
+    }
+    ```
+
+- JS (UMD)
+
+    ```html
+    <!-- Load the SDK (UMD build); it is exposed as the global B24Js -->
+    <script src="https://unpkg.com/@bitrix24/b24jssdk@1/dist/umd/index.min.js"></script>
+    <script>
+      async function addManagers() {
+        try {
+          // Initialize the SDK inside a Bitrix24 frame
+          const $b24 = await B24Js.initializeB24Frame()
+
+          const response = await $b24.actions.v2.call.make({
+            method: 'imbot.v2.Chat.Manager.add',
+            params: {
+              botId: 456,
+              botToken: 'my_bot_token',
+              dialogId: 'chat5',
+              userIds: [4, 5],
+            },
+            requestId: B24Js.Text.getUuidRfc4122()
+          })
+
+          // The payload is available only on a successful response
+          if (!response.isSuccess) {
+            console.error(response.getErrorMessages().join('; '))
+            return
+          }
+
+          const result = response.getData().result
+          console.info('Managers added:', result.result)
+        } catch (error) {
+          // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
+          console.error(error)
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', addManagers)
+    </script>
     ```
 
 - Python
@@ -93,6 +156,7 @@
     try:
         bitrix_response = client.imbot.v2.chat.manager.add(
             bot_id=456,
+            bot_token="my_bot_token",
             dialog_id="chat5",
             user_ids=[
                 4,
@@ -124,6 +188,7 @@
                 'imbot.v2.Chat.Manager.add',
                 [
                     'botId' => 456,
+                    'botToken' => 'my_bot_token',
                     'dialogId' => 'chat5',
                     'userIds' => [4, 5],
                 ]
@@ -147,6 +212,7 @@
         'imbot.v2.Chat.Manager.add',
         {
             botId: 456,
+            botToken: 'my_bot_token',
             dialogId: 'chat5',
             userIds: [4, 5],
         },
@@ -169,6 +235,7 @@
         'imbot.v2.Chat.Manager.add',
         [
             'botId' => 456,
+            'botToken' => 'my_bot_token',
             'dialogId' => 'chat5',
             'userIds' => [4, 5],
         ]
@@ -233,8 +300,8 @@ HTTP-статус: **200**
         "finish": 1728626400.234,
         "duration": 0.111,
         "processing": 0.045,
-        "date_start": "2024-10-11T10:00:00+03:00",
-        "date_finish": "2024-10-11T10:00:00+03:00"
+        "date_start": "2024-10-11T09:00:00+03:00",
+        "date_finish": "2024-10-11T09:00:00+03:00"
     }
 }
 ```
@@ -247,7 +314,7 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../../../data-types.md) | Результат операции ||
 || **result.result**
-[`boolean`](../../../../data-types.md) | `true` при успешном добавлении менеджеров ||
+[`boolean`](../../../../data-types.md) | `true` при успешном вызове, даже если список менеджеров не изменился. Текущий список — в поле `managerList` ответа [imbot.v2.Chat.get](./chat-get.md) ||
 || **time**
 [`time`](../../../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -272,10 +339,11 @@ HTTP-статус: **400**
 || `BOT_TOKEN_NOT_SPECIFIED` | Bot token not specified (botToken is required for webhook auth) | Не указан `botToken`. Обязателен при авторизации через вебхук ||
 || `BOT_ID_REQUIRED` | botId is required | Не указан `botId` ||
 || `BOT_NOT_FOUND` | Bot not found | Бот не найден ||
-|| `BOT_OWNERSHIP_ERROR` | Bot was installed by another rest application | Бот зарегистрирован другим приложением ||
+|| `BOT_OWNERSHIP_ERROR` | Bot was installed by another rest application | Бот зарегистрирован другим приложением или с другим `botToken` ||
+|| `100` | `Could not find value for parameter {chatId}` | Не указан `dialogId` или вместо строки передано число ||
+|| `100` | `Invalid value {4} to match with parameter {userIds}. Should be value of type array.` | В `userIds` передан не массив ||
 || `CHAT_NOT_FOUND` | CHAT_NOT_FOUND | Чат с указанным `dialogId` не найден ||
-|| `ACCESS_DENIED` | ACCESS_DENIED | У бота нет права управлять менеджерами (по умолчанию нужна роль владельца), бот не состоит в закрытом чате или в чатах этого типа менеджеров нет: личный чат, чат Открытой линии, коллабы или задачи ||
-|| `WRONG_MESSAGE_TYPE` | WRONG_MESSAGE_TYPE | Чат не групповой ||
+|| `ACCESS_DENIED` | ACCESS_DENIED | Бот не состоит в закрытом чате или у него нет права управлять менеджерами: по умолчанию нужна роль владельца. Та же ошибка придет для чатов, в которых нет менеджеров: личных, Открытых линий, коллаб и задач ||
 || `EMPTY_USER_IDS` | userIds is required | Не передан массив `userIds` или он пустой ||
 |#
 
@@ -284,7 +352,9 @@ HTTP-статус: **400**
 ## Продолжите изучение
 
 - [Журнал изменений API imbot.v2](../../change-log.md)
-- [{#T}](./chat-manager-delete.md)
+- [{#T}](./chat-get.md)
 - [{#T}](./chat-set-owner.md)
+- [{#T}](./chat-user-add.md)
+- [{#T}](./chat-manager-delete.md)
 - [{#T}](./index.md)
 - [{#T}](../../migration.md)

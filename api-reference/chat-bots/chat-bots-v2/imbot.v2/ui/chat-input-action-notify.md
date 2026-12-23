@@ -13,7 +13,11 @@
 >
 > Кто может выполнять метод: владелец зарегистрированного бота
 
-Метод `imbot.v2.Chat.InputAction.notify` отправляет индикатор действия бота в чат — например, «бот печатает».
+Метод `imbot.v2.Chat.InputAction.notify` показывает в чате индикатор действия бота, например «Support Bot размышляет...». Участники видят его под сообщениями, над полем ввода. Когда бот отправит сообщение, индикатор исчезнет.
+
+Чтобы сменить текст или показывать индикатор дольше, вызовите метод еще раз.
+
+Метод заменяет устаревший [imbot.chat.sendTyping](../../../outdated/chats/imbot-chat-send-typing.md).
 
 ## Параметры метода
 
@@ -21,36 +25,38 @@
 
 #|
 || **Название**
-`Тип` | **Описание** ||
+`тип` | **Описание** ||
 || **botId***
-[`integer`](../../../../data-types.md) | ID бота ||
+[`integer`](../../../../data-types.md) | ID бота. Его возвращает метод [imbot.v2.Bot.register](../bots/bot-register.md) ||
 || **botToken**
 [`string`](../../../../data-types.md) | Уникальный токен авторизации бота. Обязателен при авторизации через вебхук, не нужен для OAuth.
 
-Передавайте тот же botToken, который был указан при регистрации чат-бота ||
+Передавайте актуальный токен: указанный при регистрации бота или новый, если токен сменили методом [imbot.v2.Bot.update](../bots/bot-update.md) ||
 || **dialogId***
-[`string`](../../../../data-types.md) | ID диалога. Для групповых чатов — `chat{chatId}`, для личных — `{userId}` ||
+[`string`](../../../../data-types.md) | ID диалога. Для групповых чатов — `chat{chatId}`, для личных — ID пользователя строкой, например `"27"`. Подробнее: [Формат dialogId](../../index.md#dialog-id) ||
 || **statusMessageCode**
-[`string`](../../../../data-types.md) | Код статуса действия. Список доступных кодов описан [ниже](#status-codes). Если не указан, отображается стандартный индикатор «печатает» ||
+[`string`](../../../../data-types.md) | Код статуса действия [(доступные коды)](#status-codes). Если код не указан или его нет в списке, индикатор показывает имя бота и слово «пишет» ||
 || **duration**
-[`integer`](../../../../data-types.md) | Длительность отображения индикатора в секундах (1–600). По умолчанию определяется сервером ||
+[`integer`](../../../../data-types.md) | Сколько секунд показывать индикатор, от 1 до 600. Если не указан — около 25 секунд. Число вне диапазона метод без ошибки заменит на 1 или 600 ||
 |#
 
 ### Доступные коды statusMessageCode {#status-codes}
 
+Текст индикатора начинается с имени бота, например «Support Bot ищет информацию...».
+
 #|
-|| **Код** | **Отображаемый текст** ||
-|| `IMBOT_AGENT_ACTION_THINKING` | Агент размышляет... ||
-|| `IMBOT_AGENT_ACTION_SEARCHING` | Агент ищет информацию... ||
-|| `IMBOT_AGENT_ACTION_GENERATING` | Агент готовит ответ... ||
-|| `IMBOT_AGENT_ACTION_ANALYZING` | Агент анализирует запрос... ||
-|| `IMBOT_AGENT_ACTION_PROCESSING` | Агент обрабатывает данные... ||
-|| `IMBOT_AGENT_ACTION_TRANSLATING` | Агент переводит текст... ||
-|| `IMBOT_AGENT_ACTION_CONNECTING` | Агент подключается к сервису... ||
-|| `IMBOT_AGENT_ACTION_CHECKING` | Агент проверяет данные... ||
-|| `IMBOT_AGENT_ACTION_CALCULATING` | Агент выполняет расчет... ||
-|| `IMBOT_AGENT_ACTION_READING_DOCS` | Агент изучает документы... ||
-|| `IMBOT_AGENT_ACTION_COMPOSING` | Агент составляет ответ... ||
+|| **Код** | **Текст после имени бота** ||
+|| `IMBOT_AGENT_ACTION_THINKING` | размышляет... ||
+|| `IMBOT_AGENT_ACTION_SEARCHING` | ищет информацию... ||
+|| `IMBOT_AGENT_ACTION_GENERATING` | готовит ответ... ||
+|| `IMBOT_AGENT_ACTION_ANALYZING` | анализирует запрос... ||
+|| `IMBOT_AGENT_ACTION_PROCESSING` | обрабатывает данные... ||
+|| `IMBOT_AGENT_ACTION_TRANSLATING` | переводит текст... ||
+|| `IMBOT_AGENT_ACTION_CONNECTING` | подключается к сервису... ||
+|| `IMBOT_AGENT_ACTION_CHECKING` | проверяет данные... ||
+|| `IMBOT_AGENT_ACTION_CALCULATING` | выполняет расчет... ||
+|| `IMBOT_AGENT_ACTION_READING_DOCS` | изучает документы... ||
+|| `IMBOT_AGENT_ACTION_COMPOSING` | составляет ответ... ||
 |#
 
 ## Примеры кода
@@ -79,22 +85,86 @@
       https://**put_your_bitrix24_address**/rest/imbot.v2.Chat.InputAction.notify
     ```
 
-- JS
+- JS (TS)
 
-    ```js
-    try {
-      const response = await $b24.callMethod('imbot.v2.Chat.InputAction.notify', {
-        botId: 456,
-        dialogId: 'chat5',
-        statusMessageCode: 'IMBOT_AGENT_ACTION_THINKING',
-        duration: 30,
-      });
+    ```ts
+    // This snippet is an ES module: top-level await requires type="module" or a bundler.
+    // $b24 is an already-initialized SDK instance (see the SDK "Get started" guide).
+    import { Text } from '@bitrix24/b24jssdk'
+    import type { B24Frame } from '@bitrix24/b24jssdk'
 
-      const { result } = response.getData();
-      console.log('result:', result);
-    } catch (error) {
-      console.error('Error:', error);
+    declare const $b24: B24Frame
+
+    // Shape of the payload returned in result (match the "response handling" section of the page)
+    type InputActionNotifyResult = {
+      result: boolean
     }
+
+    try {
+      const response = await $b24.actions.v2.call.make<InputActionNotifyResult>({
+        method: 'imbot.v2.Chat.InputAction.notify',
+        params: {
+          botId: 456,
+          botToken: 'my_bot_token',
+          dialogId: 'chat5',
+          statusMessageCode: 'IMBOT_AGENT_ACTION_THINKING',
+          duration: 30,
+        },
+        requestId: Text.getUuidRfc4122()
+      })
+
+      // The payload is available only on a successful response
+      if (!response.isSuccess) {
+        console.error(response.getErrorMessages().join('; '))
+      } else {
+        const result = response.getData()!.result
+        console.info('Action sent:', result.result)
+      }
+    } catch (error) {
+      // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
+      console.error(error)
+    }
+    ```
+
+- JS (UMD)
+
+    ```html
+    <!-- Load the SDK (UMD build); it is exposed as the global B24Js -->
+    <script src="https://unpkg.com/@bitrix24/b24jssdk@1/dist/umd/index.min.js"></script>
+    <script>
+      async function notifyInputAction() {
+        try {
+          // Initialize the SDK inside a Bitrix24 frame
+          const $b24 = await B24Js.initializeB24Frame()
+
+          const response = await $b24.actions.v2.call.make({
+            method: 'imbot.v2.Chat.InputAction.notify',
+            params: {
+              botId: 456,
+              botToken: 'my_bot_token',
+              dialogId: 'chat5',
+              statusMessageCode: 'IMBOT_AGENT_ACTION_THINKING',
+              duration: 30,
+            },
+            requestId: B24Js.Text.getUuidRfc4122()
+          })
+
+          // The payload is available only on a successful response
+          if (!response.isSuccess) {
+            console.error(response.getErrorMessages().join('; '))
+            return
+          }
+
+          const result = response.getData().result
+          console.info('Action sent:', result.result)
+        } catch (error) {
+          // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
+          console.error(error)
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', notifyInputAction)
+    </script>
     ```
 
 - Python
@@ -105,6 +175,7 @@
     try:
         bitrix_response = client.imbot.v2.chat.input_action.notify(
             bot_id=456,
+            bot_token="my_bot_token",
             dialog_id="chat5",
             status_message_code="IMBOT_AGENT_ACTION_THINKING",
             duration=30,
@@ -134,6 +205,7 @@
                 'imbot.v2.Chat.InputAction.notify',
                 [
                     'botId' => 456,
+                    'botToken' => 'my_bot_token',
                     'dialogId' => 'chat5',
                     'statusMessageCode' => 'IMBOT_AGENT_ACTION_THINKING',
                     'duration' => 30,
@@ -158,6 +230,7 @@
         'imbot.v2.Chat.InputAction.notify',
         {
             botId: 456,
+            botToken: 'my_bot_token',
             dialogId: 'chat5',
             statusMessageCode: 'IMBOT_AGENT_ACTION_THINKING',
             duration: 30,
@@ -181,6 +254,7 @@
         'imbot.v2.Chat.InputAction.notify',
         [
             'botId' => 456,
+            'botToken' => 'my_bot_token',
             'dialogId' => 'chat5',
             'statusMessageCode' => 'IMBOT_AGENT_ACTION_THINKING',
             'duration' => 30,
@@ -248,8 +322,8 @@ HTTP-статус: **200**
         "finish": 1728626400.234,
         "duration": 0.111,
         "processing": 0.045,
-        "date_start": "2024-10-11T10:00:00+03:00",
-        "date_finish": "2024-10-11T10:00:00+03:00"
+        "date_start": "2024-10-11T09:00:00+03:00",
+        "date_finish": "2024-10-11T09:00:00+03:00"
     }
 }
 ```
@@ -258,23 +332,23 @@ HTTP-статус: **200**
 
 #|
 || **Название**
-`Тип` | **Описание** ||
+`тип` | **Описание** ||
 || **result**
 [`object`](../../../../data-types.md) | Результат операции ||
 || **result.result**
-[`boolean`](../../../../data-types.md) | `true` при успешной отправке индикатора ||
+[`boolean`](../../../../data-types.md) | `true` при успешном вызове ||
 || **time**
 [`time`](../../../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
 
-HTTP-статус: **400**, **403**
+HTTP-статус: **400**
 
 ```json
 {
     "error": "ACCESS_DENIED",
-    "error_description": "Access denied"
+    "error_description": "ACCESS_DENIED"
 }
 ```
 
@@ -284,11 +358,13 @@ HTTP-статус: **400**, **403**
 
 #|
 || **Код** | **Описание** | **Значение** ||
-|| `BOT_TOKEN_NOT_SPECIFIED` | Bot token is not specified | Не указан `botToken`. Обязателен при авторизации через вебхук ||
-|| `BOT_ID_REQUIRED` | Bot ID is required | Не указан `botId` ||
+|| `BOT_TOKEN_NOT_SPECIFIED` | Bot token not specified (botToken is required for webhook auth) | Не указан `botToken`. Обязателен при авторизации через вебхук ||
+|| `BOT_ID_REQUIRED` | botId is required | Не указан `botId` ||
 || `BOT_NOT_FOUND` | Bot not found | Бот не найден ||
-|| `BOT_OWNERSHIP_ERROR` | Bot is registered by another application | Бот зарегистрирован другим приложением ||
-|| `ACCESS_DENIED` | Access denied | Бот не является участником чата ||
+|| `BOT_OWNERSHIP_ERROR` | Bot was installed by another rest application | Бот зарегистрирован другим приложением или с другим `botToken` ||
+|| `100` | `Could not find value for parameter {chatId}` | Не указан `dialogId` или вместо строки передано число ||
+|| `CHAT_NOT_FOUND` | CHAT_NOT_FOUND | Чат с указанным `dialogId` не найден ||
+|| `ACCESS_DENIED` | ACCESS_DENIED | Чат закрытый, и бот в нем не состоит ||
 |#
 
 {% include [Системные ошибки](../../../../../_includes/system-errors.md) %}
@@ -296,5 +372,7 @@ HTTP-статус: **400**, **403**
 ## Продолжите изучение
 
 - [Журнал изменений API imbot.v2](../../change-log.md)
+- [{#T}](./index.md)
 - [{#T}](./chat-text-field-enabled.md)
 - [{#T}](../messages/chat-message-send.md)
+- [{#T}](../../migration.md)

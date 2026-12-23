@@ -13,7 +13,11 @@
 >
 > Кто может выполнять метод: владелец зарегистрированного бота
 
-Метод `imbot.v2.Command.unregister` удаляет слэш-команду бота.
+Метод `imbot.v2.Command.unregister` удаляет слэш-команду бота. Он заменяет устаревший метод [imbot.command.unregister](../../../outdated/commands/imbot-command-unregister.md).
+
+Кнопки с этой командой останутся в сообщениях, но перестанут работать: событие [ONIMBOTV2COMMANDADD](../events/events.md#onimbotv2commandadd) по нажатию не придет. Чтобы они снова заработали, зарегистрируйте команду с тем же именем: она получит новый ID.
+
+На полученные вызовы ответьте до удаления: после него метод [imbot.v2.Command.answer](./command-answer.md) вернет ошибку `COMMAND_NOT_FOUND`.
 
 ## Параметры метода
 
@@ -21,15 +25,15 @@
 
 #|
 || **Название**
-`Тип` | **Описание** ||
+`тип` | **Описание** ||
 || **botId***
-[`integer`](../../../../data-types.md) | ID бота ||
+[`integer`](../../../../data-types.md) | ID бота. Его возвращает метод [imbot.v2.Bot.register](../bots/bot-register.md) ||
 || **botToken**
 [`string`](../../../../data-types.md) | Уникальный токен авторизации бота. Обязателен при авторизации через вебхук, не нужен для OAuth.
 
-Передавайте тот же botToken, который был указан при регистрации чат-бота ||
+Передавайте актуальный токен: указанный при регистрации бота или новый, если токен сменили методом [imbot.v2.Bot.update](../bots/bot-update.md) ||
 || **commandId***
-[`integer`](../../../../data-types.md) | ID команды ||
+[`integer`](../../../../data-types.md) | ID команды. Его возвращает метод [imbot.v2.Command.register](./command-register.md) в поле `result.command.id` ||
 |#
 
 ## Примеры кода
@@ -58,20 +62,82 @@
       https://**put_your_bitrix24_address**/rest/imbot.v2.Command.unregister
     ```
 
-- JS
+- JS (TS)
 
-    ```js
-    try {
-      const response = await $b24.callMethod('imbot.v2.Command.unregister', {
-        botId: 456,
-        commandId: 42,
-      });
+    ```ts
+    // This snippet is an ES module: top-level await requires type="module" or a bundler.
+    // $b24 is an already-initialized SDK instance (see the SDK "Get started" guide).
+    import { Text } from '@bitrix24/b24jssdk'
+    import type { B24Frame } from '@bitrix24/b24jssdk'
 
-      const { result } = response.getData();
-      console.log('result:', result);
-    } catch (error) {
-      console.error('Error:', error);
+    declare const $b24: B24Frame
+
+    // Shape of the payload returned in result (match the "response handling" section of the page)
+    type CommandUnregisterResult = {
+      result: boolean
     }
+
+    try {
+      const response = await $b24.actions.v2.call.make<CommandUnregisterResult>({
+        method: 'imbot.v2.Command.unregister',
+        params: {
+          botId: 456,
+          botToken: 'my_bot_token',
+          commandId: 42,
+        },
+        requestId: Text.getUuidRfc4122()
+      })
+
+      // The payload is available only on a successful response
+      if (!response.isSuccess) {
+        console.error(response.getErrorMessages().join('; '))
+      } else {
+        const result = response.getData()!.result
+        console.info('Unregistered:', result.result)
+      }
+    } catch (error) {
+      // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
+      console.error(error)
+    }
+    ```
+
+- JS (UMD)
+
+    ```html
+    <!-- Load the SDK (UMD build); it is exposed as the global B24Js -->
+    <script src="https://unpkg.com/@bitrix24/b24jssdk@1/dist/umd/index.min.js"></script>
+    <script>
+      async function unregisterCommand() {
+        try {
+          // Initialize the SDK inside a Bitrix24 frame
+          const $b24 = await B24Js.initializeB24Frame()
+
+          const response = await $b24.actions.v2.call.make({
+            method: 'imbot.v2.Command.unregister',
+            params: {
+              botId: 456,
+              botToken: 'my_bot_token',
+              commandId: 42,
+            },
+            requestId: B24Js.Text.getUuidRfc4122()
+          })
+
+          // The payload is available only on a successful response
+          if (!response.isSuccess) {
+            console.error(response.getErrorMessages().join('; '))
+            return
+          }
+
+          const result = response.getData().result
+          console.info('Unregistered:', result.result)
+        } catch (error) {
+          // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
+          console.error(error)
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', unregisterCommand)
+    </script>
     ```
 
 - Python
@@ -82,6 +148,7 @@
     try:
         bitrix_response = client.imbot.v2.command.unregister(
             bot_id=456,
+            bot_token="my_bot_token",
             command_id=42,
         ).response
         result = bitrix_response.result
@@ -109,6 +176,7 @@
                 'imbot.v2.Command.unregister',
                 [
                     'botId' => 456,
+                    'botToken' => 'my_bot_token',
                     'commandId' => 42,
                 ]
             );
@@ -131,6 +199,7 @@
         'imbot.v2.Command.unregister',
         {
             botId: 456,
+            botToken: 'my_bot_token',
             commandId: 42,
         },
         function(result) {
@@ -152,6 +221,7 @@
         'imbot.v2.Command.unregister',
         [
             'botId' => 456,
+            'botToken' => 'my_bot_token',
             'commandId' => 42,
         ]
     );
@@ -213,8 +283,8 @@ HTTP-статус: **200**
         "finish": 1728626400.234,
         "duration": 0.111,
         "processing": 0.045,
-        "date_start": "2024-10-11T10:00:00+03:00",
-        "date_finish": "2024-10-11T10:00:00+03:00"
+        "date_start": "2024-10-11T09:00:00+03:00",
+        "date_finish": "2024-10-11T09:00:00+03:00"
     }
 }
 ```
@@ -223,7 +293,7 @@ HTTP-статус: **200**
 
 #|
 || **Название**
-`Тип` | **Описание** ||
+`тип` | **Описание** ||
 || **result**
 [`object`](../../../../data-types.md) | Результат операции ||
 || **result.result**
@@ -234,7 +304,7 @@ HTTP-статус: **200**
 
 ## Обработка ошибок
 
-HTTP-статус: **400**, **403**
+HTTP-статус: **400**
 
 ```json
 {
@@ -249,11 +319,14 @@ HTTP-статус: **400**, **403**
 
 #|
 || **Код** | **Описание** | **Значение** ||
-|| `BOT_TOKEN_NOT_SPECIFIED` | Bot token is not specified | Не указан `botToken`. Обязателен при авторизации через вебхук ||
-|| `BOT_ID_REQUIRED` | Bot ID is required | Не указан `botId` ||
+|| `BOT_TOKEN_NOT_SPECIFIED` | Bot token not specified (botToken is required for webhook auth) | Не указан `botToken`. Обязателен при авторизации через вебхук ||
+|| `BOT_ID_REQUIRED` | botId is required | Не указан `botId` ||
 || `BOT_NOT_FOUND` | Bot not found | Бот не найден ||
-|| `BOT_OWNERSHIP_ERROR` | Bot is registered by another application | Бот зарегистрирован другим приложением ||
-|| `COMMAND_NOT_FOUND` | Command not found | Команда не найдена или нет доступа ||
+|| `BOT_OWNERSHIP_ERROR` | Bot was installed by another rest application | Бот зарегистрирован другим приложением или с другим `botToken` ||
+|| `100` | `Could not find value for parameter {commandId}` | Не указан `commandId` ||
+|| `100` | `Invalid value {abc} to match with parameter {commandId}. Should be value of type int.` | В `commandId` передано не число ||
+|| `COMMAND_NOT_FOUND` | Command not found | Команда не найдена или уже удалена ||
+|| `COMMAND_NOT_FOUND` | Command belongs to a different bot | Команда принадлежит другому боту ||
 |#
 
 {% include [Системные ошибки](../../../../../_includes/system-errors.md) %}
@@ -261,5 +334,9 @@ HTTP-статус: **400**, **403**
 ## Продолжите изучение
 
 - [Журнал изменений API imbot.v2](../../change-log.md)
+- [Команды imbot.v2](./index.md)
 - [{#T}](./command-register.md)
+- [{#T}](./command-update.md)
 - [{#T}](./command-list.md)
+- [{#T}](./command-answer.md)
+- [{#T}](../messages/message-keyboards.md)

@@ -13,9 +13,11 @@
 >
 > Кто может выполнять метод: владелец зарегистрированного бота
 
-Метод `imbot.v2.Chat.User.add` добавляет участников в чат. Бот должен состоять в чате: по умолчанию добавлять новых пользователей может любой участник. Если в настройках чата это право ограничено, боту нужна соответствующая роль — см. [Роли в чате](./index.md#roles).
+Метод `imbot.v2.Chat.User.add` добавляет участников в чат. Бот должен состоять в чате. По умолчанию добавлять пользователей может любой участник. Если в настройках чата это право ограничено, нужную [роль](./index.md#roles) покажет поле `permissions.manageUsersAdd` в ответе [imbot.v2.Chat.get](./chat-get.md).
 
-В личный чат метод никого не добавляет, но возвращает `true`. В общий чат, чаты групп, комментариев и звонков добавлять участников этим методом нельзя.
+По умолчанию новые участники видят только сообщения, отправленные после их добавления.
+
+В личный чат метод никого не добавляет, но возвращает `true`. В общий чат компании, чаты рабочих групп, комментариев и звонков добавлять участников нельзя: метод вернет ошибку `ACCESS_DENIED`.
 
 {% note info "" %}
 
@@ -31,15 +33,15 @@
 || **Название**
 `тип` | **Описание** ||
 || **botId***
-[`integer`](../../../../data-types.md) | ID бота ||
+[`integer`](../../../../data-types.md) | ID бота. Его возвращает метод [imbot.v2.Bot.register](../bots/bot-register.md) ||
 || **botToken**
 [`string`](../../../../data-types.md) | Токен бота. Обязателен при авторизации через вебхук, для OAuth не нужен.
 
-Передавайте тот же `botToken`, который указали при регистрации бота ||
+Передавайте актуальный токен: указанный при регистрации бота или новый, если токен сменили методом [imbot.v2.Bot.update](../bots/bot-update.md) ||
 || **dialogId***
 [`string`](../../../../data-types.md) | ID группового чата в [формате dialogId](../../index.md#dialog-id): `chat{chatId}` ||
 || **userIds**
-[`integer[]`](../../../../data-types.md) | Массив ID пользователей для добавления ||
+[`integer[]`](../../../../data-types.md) | Массив ID пользователей для добавления. Количество ID метод не ограничивает ||
 |#
 
 ## Примеры кода
@@ -68,21 +70,84 @@
       https://**put_your_bitrix24_address**/rest/imbot.v2.Chat.User.add
     ```
 
-- JS
+- JS (TS)
 
-    ```js
-    try {
-      const response = await $b24.callMethod('imbot.v2.Chat.User.add', {
-        botId: 456,
-        dialogId: 'chat5',
-        userIds: [1, 2, 3],
-      });
+    ```ts
+    // This snippet is an ES module: top-level await requires type="module" or a bundler.
+    // $b24 is an already-initialized SDK instance (see the SDK "Get started" guide).
+    import { Text } from '@bitrix24/b24jssdk'
+    import type { B24Frame } from '@bitrix24/b24jssdk'
 
-      const { result } = response.getData();
-      console.log('result:', result);
-    } catch (error) {
-      console.error('Error:', error);
+    declare const $b24: B24Frame
+
+    // Shape of the payload returned in result (match the "response handling" section of the page)
+    type UserAddResult = {
+      result: boolean
     }
+
+    try {
+      const response = await $b24.actions.v2.call.make<UserAddResult>({
+        method: 'imbot.v2.Chat.User.add',
+        params: {
+          botId: 456,
+          botToken: 'my_bot_token',
+          dialogId: 'chat5',
+          userIds: [1, 2, 3],
+        },
+        requestId: Text.getUuidRfc4122()
+      })
+
+      // The payload is available only on a successful response
+      if (!response.isSuccess) {
+        console.error(response.getErrorMessages().join('; '))
+      } else {
+        const result = response.getData()!.result
+        console.info('Users added:', result.result)
+      }
+    } catch (error) {
+      // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
+      console.error(error)
+    }
+    ```
+
+- JS (UMD)
+
+    ```html
+    <!-- Load the SDK (UMD build); it is exposed as the global B24Js -->
+    <script src="https://unpkg.com/@bitrix24/b24jssdk@1/dist/umd/index.min.js"></script>
+    <script>
+      async function addUsers() {
+        try {
+          // Initialize the SDK inside a Bitrix24 frame
+          const $b24 = await B24Js.initializeB24Frame()
+
+          const response = await $b24.actions.v2.call.make({
+            method: 'imbot.v2.Chat.User.add',
+            params: {
+              botId: 456,
+              botToken: 'my_bot_token',
+              dialogId: 'chat5',
+              userIds: [1, 2, 3],
+            },
+            requestId: B24Js.Text.getUuidRfc4122()
+          })
+
+          // The payload is available only on a successful response
+          if (!response.isSuccess) {
+            console.error(response.getErrorMessages().join('; '))
+            return
+          }
+
+          const result = response.getData().result
+          console.info('Users added:', result.result)
+        } catch (error) {
+          // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
+          console.error(error)
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', addUsers)
+    </script>
     ```
 
 - Python
@@ -93,6 +158,7 @@
     try:
         bitrix_response = client.imbot.v2.chat.user.add(
             bot_id=456,
+            bot_token="my_bot_token",
             dialog_id="chat5",
             user_ids=[
                 1,
@@ -125,6 +191,7 @@
                 'imbot.v2.Chat.User.add',
                 [
                     'botId' => 456,
+                    'botToken' => 'my_bot_token',
                     'dialogId' => 'chat5',
                     'userIds' => [1, 2, 3],
                 ]
@@ -148,6 +215,7 @@
         'imbot.v2.Chat.User.add',
         {
             botId: 456,
+            botToken: 'my_bot_token',
             dialogId: 'chat5',
             userIds: [1, 2, 3],
         },
@@ -170,6 +238,7 @@
         'imbot.v2.Chat.User.add',
         [
             'botId' => 456,
+            'botToken' => 'my_bot_token',
             'dialogId' => 'chat5',
             'userIds' => [1, 2, 3],
         ]
@@ -234,8 +303,8 @@ HTTP-статус: **200**
         "finish": 1728626400.234,
         "duration": 0.111,
         "processing": 0.045,
-        "date_start": "2024-10-11T10:00:00+03:00",
-        "date_finish": "2024-10-11T10:00:00+03:00"
+        "date_start": "2024-10-11T09:00:00+03:00",
+        "date_finish": "2024-10-11T09:00:00+03:00"
     }
 }
 ```
@@ -248,7 +317,7 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../../../data-types.md) | Результат операции ||
 || **result.result**
-[`boolean`](../../../../data-types.md) | `true` при успешном добавлении ||
+[`boolean`](../../../../data-types.md) | `true` при успешном вызове, даже если метод никого не добавил. Состав чата возвращает [imbot.v2.Chat.User.list](./chat-user-list.md) ||
 || **time**
 [`time`](../../../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -273,7 +342,9 @@ HTTP-статус: **400**
 || `BOT_TOKEN_NOT_SPECIFIED` | Bot token not specified (botToken is required for webhook auth) | Не указан `botToken`. Обязателен при авторизации через вебхук ||
 || `BOT_ID_REQUIRED` | botId is required | Не указан `botId` ||
 || `BOT_NOT_FOUND` | Bot not found | Бот не найден ||
-|| `BOT_OWNERSHIP_ERROR` | Bot was installed by another rest application | Бот зарегистрирован другим приложением ||
+|| `BOT_OWNERSHIP_ERROR` | Bot was installed by another rest application | Бот зарегистрирован другим приложением или с другим `botToken` ||
+|| `100` | `Could not find value for parameter {chatId}` | Не указан `dialogId` или вместо строки передано число ||
+|| `100` | `Invalid value {4} to match with parameter {userIds}. Should be value of type array.` | В `userIds` передан не массив ||
 || `CHAT_NOT_FOUND` | CHAT_NOT_FOUND | Чат с указанным `dialogId` не найден ||
 || `ACCESS_DENIED` | ACCESS_DENIED | Бот не состоит в чате, у него нет права добавлять участников или в чаты этого типа нельзя добавлять участников ||
 |#

@@ -9,37 +9,22 @@
 
 {% endnote %}
 
-Чат-боты 2.0 объединяют два набора API:
+В чат-ботах 2.0 два набора методов:
 
-- методы `imbot.v2` отвечают за жизненный цикл бота, сообщения, команды, файлы и управление чатами
-- методы `im.v2` позволяют приложению или пользователю подписываться на события мессенджера и получать их в режиме polling — когда приложение само периодически запрашивает у сервера накопленные события, без необходимости иметь публичный URL для входящих запросов
+- методы `imbot.v2` работают от имени бота: регистрируют его, отправляют сообщения, отвечают на команды, управляют файлами и чатами
+- методы [im.v2](./im.v2/index.md) работают с мессенджером без регистрации бота: получают события, загружают и скачивают файлы, управляют стикерами. Накопленные события приложение периодически запрашивает само — это режим polling, публичный URL для него не нужен
 
 > Быстрый переход: [все методы](#all-methods)
-
-## Какие задачи решает раздел
-
-- зарегистрировать и настроить чат-бота
-- получать события от бот-платформы или от мессенджера
-- отправлять и изменять сообщения
-- управлять групповыми чатами и участниками
-- загружать и скачивать файлы
-- регистрировать слэш-команды и отвечать на них
-
-{% note info "" %}
-
-Если интеграция уже работает в проде или использует новые поля и методы, сначала проверьте [Журнал изменений API imbot.v2](./change-log.md). Записи в нем расположены от новых к старым.
-
-{% endnote %}
 
 ## Как начать работу {#how-to-start}
 
 Типичный порядок работы с новым API:
 
 1. Зарегистрируйте бота через [imbot.v2.Bot.register](./imbot.v2/bots/bot-register.md).
-2. Настройте получение событий через [imbot.v2.Event.get](./imbot.v2/events/event-get.md) или [im.v2.Event.subscribe](./im.v2/events/event-subscribe.md).
+2. Получайте события бота методом [imbot.v2.Event.get](./imbot.v2/events/event-get.md) или на свой URL — [Режимы доставки событий](#event-modes). Если нужны события мессенджера от имени пользователя, подпишитесь на них методом [im.v2.Event.subscribe](./im.v2/events/event-subscribe.md).
 3. Отправьте сообщение методом [imbot.v2.Chat.Message.send](./imbot.v2/messages/chat-message-send.md).
-4. Прочитайте исходное сообщение по `replyId` через [imbot.v2.Chat.Message.get](./imbot.v2/messages/chat-message-get.md) — только для ботов типа `supervisor` и `personal`.
-5. Получите контекст диалога через [imbot.v2.Chat.Message.getContext](./imbot.v2/messages/chat-message-get-context.md) — только для ботов типа `supervisor` и `personal`.
+4. Если нужно прочитать другое сообщение чата, получите его по ID методом [imbot.v2.Chat.Message.get](./imbot.v2/messages/chat-message-get.md). Метод доступен только ботам типа `supervisor` и `personal`. Когда пользователь отвечает на чье-то сообщение, исходное приходит в событии в поле `additionalMessages`.
+5. Если для ответа нужен контекст диалога, получите соседние сообщения методом [imbot.v2.Chat.Message.getContext](./imbot.v2/messages/chat-message-get-context.md). Он тоже доступен только ботам типа `supervisor` и `personal`.
 6. Загружайте файлы через [imbot.v2.File.upload](./imbot.v2/files/file-upload.md) и скачивайте через [imbot.v2.File.download](./imbot.v2/files/file-download.md).
 
 Подробный пошаговый сценарий с cURL-примерами: [Быстрый старт](./quick-start.md).
@@ -51,12 +36,14 @@
 || Зарегистрировать бота и управлять его свойствами | [Боты](./imbot.v2/bots/index.md) ||
 || Создать групповой чат, управлять участниками и менеджерами | [Чаты](./imbot.v2/chats/index.md) ||
 || Отправлять, изменять и удалять сообщения, работать с реакциями | [Сообщения](./imbot.v2/messages/index.md) ||
+|| Оформить текст BB-кодами, добавить к сообщению вложение или кнопки | [Дополнительные возможности сообщений](./imbot.v2/messages/index.md#extras) ||
 || Зарегистрировать слэш-команды и отвечать на их вызовы | [Команды](./imbot.v2/commands/index.md) ||
 || Показать индикатор действия бота или управлять полем ввода | [Интерфейс чата](./imbot.v2/ui/index.md) ||
 || Получать события бота — сообщения, команды, добавление в чат | [События imbot.v2](./imbot.v2/events/index.md) ||
-|| Загружать файлы в чат от имени бота | [Файлы imbot.v2](./imbot.v2/files/index.md) ||
+|| Загружать файлы в чат от имени бота и скачивать их | [Файлы imbot.v2](./imbot.v2/files/index.md) ||
+|| Передать боту данные при открытии чата, например ID задачи, чтобы он сразу начал нужный сценарий | [Контекст бота](./imbot.v2/bot-context.md) ||
 || Читать события мессенджера от имени пользователя, без регистрации бота | [Работа с чатом im.v2](./im.v2/index.md) ||
-|| Понять структуру объектов Bot, Chat, Message, User и File | [Объекты и поля](./entities.md) ||
+|| Понять структуру объектов Bot, Chat, Message, User, File и Command | [Объекты и поля](./entities.md) ||
 || Перенести существующего бота с `imbot.*` на `imbot.v2` | [Миграция с imbot на imbot.v2](./migration.md) ||
 |#
 
@@ -73,7 +60,9 @@ POST https://{portal}/rest/{user_id}/{webhook_token}/{method_name}
 Content-Type: application/json
 ```
 
-При webhook-авторизации параметр `botToken` обязателен для методов `imbot.v2`. Это произвольная строка, которую вы задаете при регистрации бота и затем используете во всех вызовах от имени этого бота.
+При webhook-авторизации параметр `botToken` обязателен для методов `imbot.v2`, кроме [imbot.v2.Revision.get](./imbot.v2/revision-get.md). Это произвольная строка, которую вы задаете при регистрации бота и затем используете во всех вызовах от имени этого бота. Сменить токен можно методом [imbot.v2.Bot.update](./imbot.v2/bots/bot-update.md).
+
+Как создать вебхук, описано в разделе [Создание входящего вебхука](./quick-start.md#webhook-create). Для методов `imbot.v2` выберите право `imbot`, для `im.v2` — `im`.
 
 ### OAuth
 
@@ -92,9 +81,9 @@ Content-Type: application/json
 
 #|
 || **Тип** | **Описание** | **Видимость событий в групповых чатах** ||
-|| `bot` | Обычный бот. Реагирует на упоминание `@bot` в групповых чатах и на личные сообщения | Получает события только при упоминании `@bot` или в диалоге один на один ||
-|| `supervisor` | Системный наблюдатель. Видит все сообщения в чатах, где состоит | Получает все события без упоминания ||
-|| `personal` | Персональный ассистент. Видит все сообщения в чатах, где состоит | Получает все события без упоминания — аналогично `supervisor`. Поиск такого бота среди чатов ограничен для определенных групп пользователей ||
+|| `bot` | Обычный бот. Отвечает, когда к нему обратились в групповом чате или написали лично | Получает сообщения с упоминанием `@bot` и ответы на свои сообщения ||
+|| `supervisor` | Системный наблюдатель. Видит все сообщения в чатах, где состоит | Получает сообщения пользователей без упоминания. Сообщения других ботов не приходят ||
+|| `personal` | Персональный ассистент. Видит все сообщения в чатах, где состоит | Получает события так же, как `supervisor`. Поиск такого бота среди чатов ограничен для определенных групп пользователей ||
 || `openline` | Бот для Открытых линий | Поведение аналогично `bot` ||
 |#
 
@@ -116,11 +105,12 @@ Content-Type: application/json
 {
     "result": {},
     "time": {
-        "start": 1700000000,
-        "finish": 1700000000.5,
-        "duration": 0.5,
-        "date_start": "2025-01-15T10:00:00+03:00",
-        "date_finish": "2025-01-15T10:00:00+03:00"
+        "start": 1728626400.123,
+        "finish": 1728626400.234,
+        "duration": 0.111,
+        "processing": 0.045,
+        "date_start": "2024-10-11T09:00:00+03:00",
+        "date_finish": "2024-10-11T09:00:00+03:00"
     }
 }
 ```
@@ -175,17 +165,15 @@ Boolean-параметры принимают `true` / `false`. Если ваш 
 
 #|
 || **Тип чата** | **Формат** | **Пример** | **Описание** ||
-|| Личный (P2P) | `"{userId}"` | `"5"` | Строка с ID пользователя. Диалог с ботом создается автоматически ||
+|| Личный (P2P) | `"{userId}"` | `"5"` | ID пользователя строкой: на число метод вернет ошибку `100`. Диалог с ботом создается автоматически ||
 || Групповой | `"chat{chatId}"` | `"chat142"` | Строка с префиксом `chat` и ID чата ||
 |#
 
-В личных чатах `dialogId` всегда содержит ID **собеседника**. Если пользователь 1 пишет боту 5 — бот в событии получит `dialogId = "1"`, а пользователь — `dialogId = "5"`. Используйте `dialogId` из события для ответа — он уже указывает на нужный диалог.
-
-`dialogId` используется в методах работы с чатами, сообщениями и файлами `Chat.Message.send`, `Chat.get`, `File.upload` и так далее. Другие методы используют собственные идентификаторы: `botId` (Bot.update, Event.get), `commandId` (Command.update), `fileId` (File.download). Методы `im.v2.Event.*` не используют `dialogId`.
+В личных чатах `dialogId` всегда содержит ID **собеседника**. Если пользователь с ID `1` пишет боту с ID `5`, бот получит в событии `dialogId = "1"`, а пользователь — `dialogId = "5"`. Для ответа используйте `chat.dialogId` из события — он уже указывает на нужный диалог. Если пользователь нажал кнопку в личном диалоге, объект `chat` пустой: передайте `user.id` строкой.
 
 ## Режимы доставки событий {#event-modes}
 
-При регистрации бота выбирается `eventMode`.
+Режим задают в поле `fields.eventMode` при регистрации бота методом [imbot.v2.Bot.register](./imbot.v2/bots/bot-register.md).
 
 #|
 || **Режим** | **Описание** | **Когда использовать** ||
@@ -193,129 +181,25 @@ Boolean-параметры принимают `true` / `false`. Если ваш 
 || `webhook` | Битрикс24 отправляет события на URL бота через HTTP POST | Для ботов с выделенным HTTP-сервером ||
 |#
 
-### Polling-цикл (fetch-режим) {#polling}
+### Опрос событий в режиме fetch {#polling}
 
-Типичный цикл опроса событий для бота с `eventMode: "fetch"`:
+Бот периодически запрашивает события методом [imbot.v2.Event.get](./imbot.v2/events/event-get.md). Передавайте в `offset` значение `nextOffset` из предыдущего ответа: так бот подтвердит обработанные события и получит только новые. Если `hasMore = true`, запросите следующие события через две секунды. Если новых событий нет, повторите запрос через 5–30 секунд. Код цикла на PHP — [Пример опроса в режиме fetch](./imbot.v2/events/index.md#polling).
 
-```php
-$offset = 0;        // первый вызов без offset — получить все накопившиеся события
-$pollInterval = 10; // интервал в секундах при отсутствии новых событий
+### Обработчик событий в режиме webhook {#webhook-handler}
 
-while (true) {
-    $result = CRest::call('imbot.v2.Event.get', [
-        'botId'    => $botId,
-        'botToken' => $botToken,
-        'offset'   => $offset,
-        'limit'    => 100,
-    ]);
-
-    if (!empty($result['error'])) {
-        // exponential backoff при ошибках и HTTP 429
-        error_log('Event.get error: ' . $result['error']);
-        sleep(min($pollInterval * 2, 60));
-        continue;
-    }
-
-    foreach ($result['result']['events'] ?? [] as $event) {
-        processEvent($event['type'], $event['data']);
-    }
-
-    // Подтверждаем обработанные события — следующий вызов вернет только новые
-    if (!empty($result['result']['nextOffset'])) {
-        $offset = $result['result']['nextOffset'];
-    }
-
-    // Если есть еще события — опрашиваем сразу, иначе ждем
-    sleep(!empty($result['result']['hasMore']) ? 2 : $pollInterval);
-}
-```
-
-Рекомендуемый интервал: **5–30 секунд** при отсутствии новых событий. Если `hasMore = true` — следующий запрос с минимальной паузой в две секунды.
-
-### Webhook-обработчик (webhook-режим) {#webhook-handler}
-
-Пример обработчика для приема событий при `eventMode: "webhook"`. URL обработчика передается в параметре `fields.webhookUrl` при регистрации бота.
-
-```php
-// webhook_handler.php
-$data = json_decode(file_get_contents('php://input'), true);
-
-if (empty($data['event'])) {
-    http_response_code(400);
-    exit;
-}
-
-$eventType = $data['event'];
-$eventData = $data['data'] ?? [];
-
-// В webhook-режиме все скалярные значения приходят строками — приводите типы явно
-switch ($eventType) {
-    case 'ONIMBOTV2MESSAGEADD':
-        $botId    = (int)($eventData['bot']['id'] ?? 0);
-        $text     = $eventData['message']['text'] ?? '';
-        $dialogId = $eventData['chat']['dialogId'] ?? '';
-        CRest::call('imbot.v2.Chat.Message.send', [
-            'botId'    => $botId,
-            'dialogId' => $dialogId,
-            'fields'   => ['message' => 'Получил: ' . $text],
-        ]);
-        break;
-
-    case 'ONIMBOTV2COMMANDADD':
-        $botId     = (int)($eventData['bot']['id'] ?? 0);
-        $commandId = (int)($eventData['command']['id'] ?? 0);
-        $messageId = (int)($eventData['message']['id'] ?? 0);
-        CRest::call('imbot.v2.Command.answer', [
-            'botId'     => $botId,
-            'commandId' => $commandId,
-            'messageId' => $messageId,
-            'dialogId'  => $eventData['chat']['dialogId'] ?? '',
-            'fields'    => ['message' => 'Команда выполнена'],
-        ]);
-        break;
-
-    case 'ONIMBOTV2JOINCHAT':
-        // Бота добавили в чат — отправьте приветствие
-        break;
-
-    case 'ONIMBOTV2DELETE':
-        // Бота удалили — очистите ресурсы
-        break;
-}
-
-http_response_code(200);
-echo json_encode(['status' => 'ok']);
-```
-
-Платформа ожидает HTTP 200 от обработчика. При сбое доставки повторные попытки не гарантируются — для надежности используйте fetch-режим.
-
-## Дополнительные возможности сообщений
-
-При отправке сообщений через [imbot.v2.Chat.Message.send](./imbot.v2/messages/chat-message-send.md) доступны:
-
-- [Форматирование текста (BB-коды)](./imbot.v2/messages/message-formatting.md) — жирный, курсив, ссылки, цитаты, код и другие BB-коды
-- [Вложения (Attach)](./imbot.v2/messages/attachments/index.md) — структурированные блоки: изображения, таблицы, сетки и другие элементы
-- [Клавиатуры (Keyboard)](./imbot.v2/messages/message-keyboards.md) — интерактивные кнопки под сообщением
+Битрикс24 отправляет событие POST-запросом на URL из `fields.webhookUrl` и ожидает в ответ HTTP 200. Данные приходят в формате `application/x-www-form-urlencoded`, а не JSON. При сбое доставки повторные попытки не гарантируются — для надежности используйте режим `fetch`. Код на PHP — [Пример обработчика в режиме webhook](./imbot.v2/events/index.md#webhook-handler).
 
 ## Лимиты {#limits}
 
-Общие лимиты REST API Битрикс24 распространяются и на методы бот-платформы. Подробнее: [Лимиты REST API](../../../limits.md).
-
 #|
 || **Ограничение** | **Значение** ||
-|| Rate limit | 2 запроса в секунду на приложение ||
-|| При превышении rate limit | HTTP 429 — используйте экспоненциальный backoff ||
+|| Интенсивность запросов | Зависит от тарифа — [Лимиты REST API](../../../limits.md). При превышении метод вернет HTTP 503 и код `QUERY_LIMIT_EXCEEDED`: повторите запрос позже ||
 || Количество ботов на приложение | 100 ||
-|| Размер файла `File.upload` | 100 МБ ||
+|| Размер файла в [imbot.v2.File.upload](./imbot.v2/files/file-upload.md) | 100 МБ ||
 || Длина сообщения | 20 000 символов ||
-|| Событий за запрос `Event.get` | 1–1000 (по умолчанию 100) ||
+|| Событий за один вызов [imbot.v2.Event.get](./imbot.v2/events/event-get.md) | 1–1000, по умолчанию 100 ||
+|| Срок хранения событий в режиме `fetch` | 24 часа ||
 |#
-
-## Контекст бота
-
-Механизм Bot Context позволяет передавать боту произвольные JSON-данные при открытии чата — через веб-ссылку с параметром `BOT_CONTEXT`, через `bx`-диплинк для приложения или через JS API `Messenger.openChatWithBotContext()`. Бот получает контекст через событие [ONIMBOTV2CONTEXTGET](./imbot.v2/events/events.md#onimbotv2contextget) и может сразу запустить нужный сценарий: открыть карточку, выдать купон или начать авторизацию.
-
-Подробное описание форматов ссылок, событий и рекомендации по безопасности: [Контекст бота](./imbot.v2/bot-context.md).
 
 ## Актуальность методов и совместимость {#lifecycle}
 
@@ -325,13 +209,13 @@ echo json_encode(['status' => 'ok']);
 
 {% note info "" %}
 
-Методы v1 и v2 работают параллельно. Боты, зарегистрированные через v1, видны в v2 и наоборот. Однако формат событий различается: бот получает события только в формате той версии API, через которую был зарегистрирован.
+Методы `imbot` и `imbot.v2` работают параллельно: бот, зарегистрированный в одной версии, виден и в другой. Формат событий у версий разный. Бот получает события только в формате той версии, через которую его зарегистрировали.
 
 {% endnote %}
 
-Битрикс24 облако и коробочные версии могут иметь разные ревизии API. Чтобы узнать, какая ревизия установлена в конкретном Битрикс24, используйте [imbot.v2.Revision.get](./imbot.v2/revision-get.md).
+Ревизия — номер версии API: по ней видно, какие методы и поля доступны в конкретном Битрикс24. В облаке и в коробке ревизии могут отличаться. Узнать ревизию можно методом [imbot.v2.Revision.get](./imbot.v2/revision-get.md).
 
-Новые возможности, исправления и breaking changes, которые влияют на совместимость интеграций, собраны на странице [Журнал изменений API imbot.v2](./change-log.md). Если формат вызова или ответа метода меняется, предыдущий вариант продолжает поддерживаться шесть месяцев с момента публикации изменения.
+Новые возможности, исправления и изменения с потерей обратной совместимости собраны на странице [Журнал изменений API imbot.v2](./change-log.md). Если меняется формат вызова или ответа метода, прежний формат поддерживается еще шесть месяцев после публикации изменения.
 
 ## Обзор методов {#all-methods}
 
@@ -339,7 +223,7 @@ echo json_encode(['status' => 'ok']);
 
 > Scope: [`imbot`](../../scopes/permissions.md)
 >
-> Кто может выполнять методы: владелец зарегистрированного бота
+> Кто может выполнять методы: регистрация бота, получение данных и списка ботов — авторизованный пользователь; получение ревизии API — любой пользователь; остальные методы — владелец зарегистрированного бота
 
 **[Боты](./imbot.v2/bots/index.md)**
 
@@ -357,15 +241,15 @@ echo json_encode(['status' => 'ok']);
 #|
 || **Метод** | **Описание** ||
 || [imbot.v2.Chat.add](./imbot.v2/chats/chat-add.md) | Создает групповой чат ||
-|| [imbot.v2.Chat.get](./imbot.v2/chats/chat-get.md) | Возвращает информацию о чате ||
 || [imbot.v2.Chat.update](./imbot.v2/chats/chat-update.md) | Обновляет свойства чата ||
+|| [imbot.v2.Chat.get](./imbot.v2/chats/chat-get.md) | Возвращает информацию о чате ||
+|| [imbot.v2.Chat.setOwner](./imbot.v2/chats/chat-set-owner.md) | Назначает нового владельца чата ||
+|| [imbot.v2.Chat.leave](./imbot.v2/chats/chat-leave.md) | Выводит бота из чата ||
 || [imbot.v2.Chat.User.add](./imbot.v2/chats/chat-user-add.md) | Добавляет участников в чат ||
-|| [imbot.v2.Chat.User.delete](./imbot.v2/chats/chat-user-delete.md) | Удаляет участника из чата ||
 || [imbot.v2.Chat.User.list](./imbot.v2/chats/chat-user-list.md) | Возвращает список участников чата ||
-|| [imbot.v2.Chat.leave](./imbot.v2/chats/chat-leave.md) | Выходит из чата ||
+|| [imbot.v2.Chat.User.delete](./imbot.v2/chats/chat-user-delete.md) | Удаляет участника из чата ||
 || [imbot.v2.Chat.Manager.add](./imbot.v2/chats/chat-manager-add.md) | Добавляет менеджеров чата ||
 || [imbot.v2.Chat.Manager.delete](./imbot.v2/chats/chat-manager-delete.md) | Удаляет менеджеров чата ||
-|| [imbot.v2.Chat.setOwner](./imbot.v2/chats/chat-set-owner.md) | Назначает нового владельца чата ||
 |#
 
 **[Сообщения](./imbot.v2/messages/index.md)**
@@ -377,7 +261,7 @@ echo json_encode(['status' => 'ok']);
 || [imbot.v2.Chat.Message.delete](./imbot.v2/messages/chat-message-delete.md) | Удаляет сообщение ||
 || [imbot.v2.Chat.Message.read](./imbot.v2/messages/chat-message-read.md) | Отмечает сообщения как прочитанные ||
 || [imbot.v2.Chat.Message.get](./imbot.v2/messages/chat-message-get.md) | Возвращает сообщение по ID. Только для `supervisor` и `personal` ||
-|| [imbot.v2.Chat.Message.getContext](./imbot.v2/messages/chat-message-get-context.md) | Возвращает окно сообщений вокруг указанного. Только для `supervisor` и `personal` ||
+|| [imbot.v2.Chat.Message.getContext](./imbot.v2/messages/chat-message-get-context.md) | Возвращает указанное сообщение и соседние. Только для `supervisor` и `personal` ||
 || [imbot.v2.Chat.Message.Reaction.add](./imbot.v2/messages/chat-message-reaction-add.md) | Добавляет реакцию на сообщение ||
 || [imbot.v2.Chat.Message.Reaction.delete](./imbot.v2/messages/chat-message-reaction-delete.md) | Удаляет реакцию с сообщения ||
 |#
@@ -401,16 +285,16 @@ echo json_encode(['status' => 'ok']);
 || [imbot.v2.Chat.TextField.enabled](./imbot.v2/ui/chat-text-field-enabled.md) | Включает или отключает поле ввода текста ||
 |#
 
-**События**
+**[События](./imbot.v2/events/index.md)**
 
 #|
 || **Метод** | **Описание** ||
-|| [imbot.v2.Event.get](./imbot.v2/events/event-get.md) | Возвращает события бота в режиме polling ||
+|| [imbot.v2.Event.get](./imbot.v2/events/event-get.md) | Возвращает события бота в режиме `fetch` ||
 |#
 
-Отдельный справочник форматов событий: [imbot.v2/events/events.md](./imbot.v2/events/events.md).
+Состав данных каждого события — [Форматы событий imbot.v2](./imbot.v2/events/events.md).
 
-**Файлы**
+**[Файлы](./imbot.v2/files/index.md)**
 
 #|
 || **Метод** | **Описание** ||
@@ -431,7 +315,7 @@ echo json_encode(['status' => 'ok']);
 >
 > Кто может выполнять методы: пользователь или приложение с доступом к мессенджеру
 
-**События**
+**[События](./im.v2/events/index.md)**
 
 #|
 || **Метод** | **Описание** ||
@@ -440,7 +324,9 @@ echo json_encode(['status' => 'ok']);
 || [im.v2.Event.get](./im.v2/events/event-get.md) | Возвращает события в режиме polling ||
 |#
 
-**Файлы**
+Состав данных каждого события — [Форматы событий im.v2](./im.v2/events/events.md).
+
+**[Файлы](./im.v2/files/index.md)**
 
 #|
 || **Метод** | **Описание** ||
@@ -448,7 +334,7 @@ echo json_encode(['status' => 'ok']);
 || [im.v2.File.download](./im.v2/files/file-download.md) | Возвращает ссылку для скачивания файла ||
 |#
 
-**Стикеры**
+**[Стикеры](./im.v2/stickers/index.md)**
 
 #|
 || **Метод** | **Описание** ||

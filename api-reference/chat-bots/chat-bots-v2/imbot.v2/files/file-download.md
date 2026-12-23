@@ -13,7 +13,13 @@
 >
 > Кто может выполнять метод: владелец зарегистрированного бота
 
-Метод `imbot.v2.File.download` возвращает ссылку для скачивания файла из чата.
+Метод `imbot.v2.File.download` возвращает ссылку для скачивания файла из чата, в котором состоит бот.
+
+{% note warning "" %}
+
+В ссылке есть ключ доступа к REST, поэтому не передавайте ее пользователям и внешним системам. Скачивайте файл на свой сервер и передавайте уже его, а не ссылку.
+
+{% endnote %}
 
 ## Параметры метода
 
@@ -21,15 +27,17 @@
 
 #|
 || **Название**
-`Тип` | **Описание** ||
+`тип` | **Описание** ||
 || **botId***
-[`integer`](../../../../data-types.md) | ID бота ||
+[`integer`](../../../../data-types.md) | ID бота. Его возвращает метод [imbot.v2.Bot.register](../bots/bot-register.md) ||
 || **botToken**
 [`string`](../../../../data-types.md) | Уникальный токен авторизации бота. Обязателен при авторизации через вебхук, не нужен для OAuth.
 
-Передавайте тот же botToken, который был указан при регистрации чат-бота ||
+Передавайте актуальный токен: указанный при регистрации бота или новый, если токен сменили методом [imbot.v2.Bot.update](../bots/bot-update.md) ||
 || **fileId***
-[`integer`](../../../../data-types.md) | ID файла на Диске. Можно получить из ответа метода [imbot.v2.File.upload](./file-upload.md) ||
+[`integer`](../../../../data-types.md) | ID файла на Диске. Если файлы прислал пользователь, их ID придут в массиве [message.params.FILE_ID](../../entities.md#message-params) события [ONIMBOTV2MESSAGEADD](../events/events.md#onimbotv2messageadd). Для каждого файла вызывайте метод отдельно.
+
+Если файл загрузил бот, возьмите `result.file.id` из ответа метода [imbot.v2.File.upload](./file-upload.md) ||
 |#
 
 ## Примеры кода
@@ -58,20 +66,82 @@
       https://**put_your_bitrix24_address**/rest/imbot.v2.File.download
     ```
 
-- JS
+- JS (TS)
 
-    ```js
-    try {
-      const response = await $b24.callMethod('imbot.v2.File.download', {
-        botId: 456,
-        fileId: 138,
-      });
+    ```ts
+    // This snippet is an ES module: top-level await requires type="module" or a bundler.
+    // $b24 is an already-initialized SDK instance (see the SDK "Get started" guide).
+    import { Text } from '@bitrix24/b24jssdk'
+    import type { B24Frame } from '@bitrix24/b24jssdk'
 
-      const { result } = response.getData();
-      console.log('result:', result);
-    } catch (error) {
-      console.error('Error:', error);
+    declare const $b24: B24Frame
+
+    // Shape of the payload returned in result (match the "response handling" section of the page)
+    type FileDownloadResult = {
+      downloadUrl: string
     }
+
+    try {
+      const response = await $b24.actions.v2.call.make<FileDownloadResult>({
+        method: 'imbot.v2.File.download',
+        params: {
+          botId: 456,
+          botToken: 'my_bot_token',
+          fileId: 138,
+        },
+        requestId: Text.getUuidRfc4122()
+      })
+
+      // The payload is available only on a successful response
+      if (!response.isSuccess) {
+        console.error(response.getErrorMessages().join('; '))
+      } else {
+        const result = response.getData()!.result
+        console.info('Download URL:', result.downloadUrl)
+      }
+    } catch (error) {
+      // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
+      console.error(error)
+    }
+    ```
+
+- JS (UMD)
+
+    ```html
+    <!-- Load the SDK (UMD build); it is exposed as the global B24Js -->
+    <script src="https://unpkg.com/@bitrix24/b24jssdk@1/dist/umd/index.min.js"></script>
+    <script>
+      async function getDownloadUrl() {
+        try {
+          // Initialize the SDK inside a Bitrix24 frame
+          const $b24 = await B24Js.initializeB24Frame()
+
+          const response = await $b24.actions.v2.call.make({
+            method: 'imbot.v2.File.download',
+            params: {
+              botId: 456,
+              botToken: 'my_bot_token',
+              fileId: 138,
+            },
+            requestId: B24Js.Text.getUuidRfc4122()
+          })
+
+          // The payload is available only on a successful response
+          if (!response.isSuccess) {
+            console.error(response.getErrorMessages().join('; '))
+            return
+          }
+
+          const result = response.getData().result
+          console.info('Download URL:', result.downloadUrl)
+        } catch (error) {
+          // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
+          console.error(error)
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', getDownloadUrl)
+    </script>
     ```
 
 - Python
@@ -82,6 +152,7 @@
     try:
         bitrix_response = client.imbot.v2.file.download(
             bot_id=456,
+            bot_token="my_bot_token",
             file_id=138,
         ).response
         result = bitrix_response.result
@@ -109,6 +180,7 @@
                 'imbot.v2.File.download',
                 [
                     'botId' => 456,
+                    'botToken' => 'my_bot_token',
                     'fileId' => 138,
                 ]
             );
@@ -131,14 +203,14 @@
         'imbot.v2.File.download',
         {
             botId: 456,
+            botToken: 'my_bot_token',
             fileId: 138,
         },
         function(result) {
             if (result.error()) {
                 console.error(result.error().ex);
             } else {
-                const downloadUrl = result.data().downloadUrl;
-                window.open(downloadUrl);
+                console.log(result.data());
             }
         }
     );
@@ -153,6 +225,7 @@
         'imbot.v2.File.download',
         [
             'botId' => 456,
+            'botToken' => 'my_bot_token',
             'fileId' => 138,
         ]
     );
@@ -160,7 +233,14 @@
     if (!empty($result['error'])) {
         echo 'Error: ' . $result['error_description'];
     } else {
-        echo 'Download URL: ' . $result['result']['downloadUrl'];
+        $content = file_get_contents($result['result']['downloadUrl']);
+
+        if ($content === false) {
+            echo 'Error: file not downloaded';
+        } else {
+            file_put_contents('report.pdf', $content);
+            echo 'File saved';
+        }
     }
     ```
 
@@ -207,15 +287,15 @@ HTTP-статус: **200**
 ```json
 {
     "result": {
-        "downloadUrl": "https://**put_your_bitrix24_address**/rest/download.json?token=imbot%7CaW..."
+        "downloadUrl": "https://**put_your_bitrix24_address**/rest/download.json?auth=66ab...&token=imbot%7CaW..."
     },
     "time": {
         "start": 1728626400.123,
         "finish": 1728626400.234,
         "duration": 0.111,
         "processing": 0.045,
-        "date_start": "2024-10-11T10:00:00+03:00",
-        "date_finish": "2024-10-11T10:00:00+03:00"
+        "date_start": "2024-10-11T09:00:00+03:00",
+        "date_finish": "2024-10-11T09:00:00+03:00"
     }
 }
 ```
@@ -224,23 +304,25 @@ HTTP-статус: **200**
 
 #|
 || **Название**
-`Тип` | **Описание** ||
+`тип` | **Описание** ||
 || **result**
 [`object`](../../../../data-types.md) | Результат операции ||
 || **result.downloadUrl**
-[`string`](../../../../data-types.md) | Одноразовая ссылка для скачивания файла. Ссылка содержит авторизационный токен, повторное использование не гарантируется ||
+[`string`](../../../../data-types.md) | Ссылка для скачивания файла. Она открывается без дополнительной авторизации, скачать файл можно несколько раз. Имя файла придет при скачивании в заголовке `Content-Disposition`.
+
+При авторизации через OAuth ссылка работает, пока действует `access_token`, с которым вызвали метод. Когда он истечет, получите новую ссылку ||
 || **time**
 [`time`](../../../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
 
-HTTP-статус: **400**, **403**
+HTTP-статус: **400**
 
 ```json
 {
-    "error": "FILE_NOT_FOUND",
-    "error_description": "File not found"
+    "error": "FILE_ACCESS_ERROR",
+    "error_description": "FILE_ACCESS_ERROR"
 }
 ```
 
@@ -250,13 +332,15 @@ HTTP-статус: **400**, **403**
 
 #|
 || **Код** | **Описание** | **Значение** ||
-|| `BOT_TOKEN_NOT_SPECIFIED` | Bot token is not specified | Не указан `botToken`. Обязателен при авторизации через вебхук ||
-|| `BOT_ID_REQUIRED` | Bot ID is required | Не указан `botId` ||
+|| `BOT_TOKEN_NOT_SPECIFIED` | Bot token not specified (botToken is required for webhook auth) | Не указан `botToken`. Обязателен при авторизации через вебхук ||
+|| `BOT_ID_REQUIRED` | botId is required | Не указан `botId` ||
 || `BOT_NOT_FOUND` | Bot not found | Бот не найден ||
-|| `BOT_OWNERSHIP_ERROR` | Bot is registered by another application | Бот зарегистрирован другим приложением ||
-|| `FILE_ACCESS_ERROR` | File access error | Нет прав на скачивание файла ||
-|| `FILE_NOT_FOUND` | File not found | Файл не найден ||
-|| `VIDEO_NOTE_DOWNLOAD_RESTRICTED` | Cannot download video notes. | Файл — видеосообщение, а скачивание видеосообщений отключено в настройках Битрикс24 ||
+|| `BOT_OWNERSHIP_ERROR` | Bot was installed by another rest application | Бот зарегистрирован другим приложением или с другим `botToken` ||
+|| `100` | `Could not find value for parameter {fileId}` | Не указан `fileId` ||
+|| `100` | `Invalid value {abc} to match with parameter {fileId}. Should be value of type int.` | В `fileId` передано не число ||
+|| `FILE_ACCESS_ERROR` | FILE_ACCESS_ERROR | Бот не состоит в чате с этим файлом ||
+|| `FILE_NOT_FOUND` | Файл не найден | Файла с указанным `fileId` нет ||
+|| `VIDEO_NOTE_DOWNLOAD_RESTRICTED` | Скачивание видеосообщений недоступно | Файл — видеосообщение, а скачивание видеосообщений отключено в настройках Битрикс24 ||
 |#
 
 {% include [Системные ошибки](../../../../../_includes/system-errors.md) %}
@@ -266,3 +350,5 @@ HTTP-статус: **400**, **403**
 - [Журнал изменений API imbot.v2](../../change-log.md)
 - [{#T}](./file-upload.md)
 - [{#T}](../messages/chat-message-send.md)
+- [Файлы imbot.v2](./index.md)
+- [{#T}](../../migration.md)

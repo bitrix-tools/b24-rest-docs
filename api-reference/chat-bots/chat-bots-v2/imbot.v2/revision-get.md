@@ -13,19 +13,15 @@
 >
 > Кто может выполнять метод: любой пользователь
 
-Метод `imbot.v2.Revision.get` возвращает номера ревизий REST API и клиентских протоколов мессенджера. Используется для проверки совместимости: какие методы и возможности поддерживает конкретный Битрикс24.
+Метод `imbot.v2.Revision.get` возвращает номера ревизий REST API и клиентских протоколов мессенджера. Ревизия — номер версии: чем он больше, тем новее API. По ней видно, какие методы и возможности поддерживает конкретный Битрикс24.
 
 ## Зачем нужен метод
 
-Облако и коробочные версии Битрикс24 могут иметь разные ревизии API. Облачные Битрикс24 обновляются автоматически, а коробочные установки могут отставать по возможностям.
+Облачный и коробочный Битрикс24 могут иметь разные ревизии API. Облако обновляется автоматически. Коробка может отставать, тогда новых методов и полей в ней нет.
 
-Вызывая `imbot.v2.Revision.get` перед использованием новых методов или полей, приложение может:
+Проверяйте ревизию перед тем, как использовать новый метод или поле. Так бот обойдется без них, если в этом Битрикс24 их еще нет.
 
-- определить, какие возможности доступны на текущем Битрикс24
-- адаптировать логику бота под ревизию API
-- корректно обрабатывать сценарии, когда нужный функционал еще не доступен у клиента
-
-В документации по методам может встречаться пометка **«доступно с ревизии N»**. Это означает, что поле или поведение появилось только начиная с указанной ревизии.
+Сам метод появился в ревизии 33. Если имя метода указано верно, а вместо ответа пришла ошибка `ERROR_METHOD_NOT_FOUND`, ревизия Битрикс24 ниже 33.
 
 ## Параметры метода
 
@@ -56,40 +52,100 @@
       https://**put_your_bitrix24_address**/rest/imbot.v2.Revision.get
     ```
 
-- JS
+- JS (TS)
 
-    ```js
-    try {
-      const response = await $b24.callMethod('imbot.v2.Revision.get', {});
+    ```ts
+    // This snippet is an ES module: top-level await requires type="module" or a bundler.
+    // $b24 is an already-initialized SDK instance (see the SDK "Get started" guide).
+    import { Text } from '@bitrix24/b24jssdk'
+    import type { B24Frame } from '@bitrix24/b24jssdk'
 
-      const { result } = response.getData();
-      console.log('result:', result);
-    } catch (error) {
-      console.error('Error:', error);
+    declare const $b24: B24Frame
+
+    // Shape of the payload returned in result (match the "response handling" section of the page)
+    type RevisionGetResult = {
+      rest: number
+      web: number
+      mobile: number
+      desktop: number
     }
+
+    try {
+      const response = await $b24.actions.v2.call.make<RevisionGetResult>({
+        method: 'imbot.v2.Revision.get',
+        params: {},
+        requestId: Text.getUuidRfc4122()
+      })
+
+      // The payload is available only on a successful response
+      if (!response.isSuccess) {
+        console.error(response.getErrorMessages().join('; '))
+      } else {
+        const result = response.getData()!.result
+        console.info('REST revision:', result.rest)
+      }
+    } catch (error) {
+      // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
+      console.error(error)
+    }
+    ```
+
+- JS (UMD)
+
+    ```html
+    <!-- Load the SDK (UMD build); it is exposed as the global B24Js -->
+    <script src="https://unpkg.com/@bitrix24/b24jssdk@1/dist/umd/index.min.js"></script>
+    <script>
+      async function getRevision() {
+        try {
+          // Initialize the SDK inside a Bitrix24 frame
+          const $b24 = await B24Js.initializeB24Frame()
+
+          const response = await $b24.actions.v2.call.make({
+            method: 'imbot.v2.Revision.get',
+            params: {},
+            requestId: B24Js.Text.getUuidRfc4122()
+          })
+
+          // The payload is available only on a successful response
+          if (!response.isSuccess) {
+            console.error(response.getErrorMessages().join('; '))
+            return
+          }
+
+          const result = response.getData().result
+          console.info('REST revision:', result.rest)
+        } catch (error) {
+          // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
+          console.error(error)
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', getRevision)
+    </script>
     ```
 
 - Python
 
-  ```python
-  from b24pysdk.errors import BitrixAPIError, BitrixSDKException
+    ```python
+    from b24pysdk.errors import BitrixAPIError, BitrixSDKException
 
-  try:
-      bitrix_response = client.imbot.v2.revision.get().response
-      result = bitrix_response.result
-      print(result)
-  except BitrixAPIError as error:
-      print(
-          "Ошибка Bitrix API",
-          f"error: {error.error}",
-          f"error_description: {error.error_description}",
-          sep="\n",
-      )
-  except BitrixSDKException as error:
-      print(f"Ошибка Bitrix SDK: {error.message}")
-  except Exception as error:
-      print(f"Непредвиденная ошибка: {error}")
-  ```
+    try:
+        bitrix_response = client.imbot.v2.revision.get().response
+        result = bitrix_response.result
+        print(result)
+    except BitrixAPIError as error:
+        print(
+            "Ошибка Bitrix API",
+            f"error: {error.error}",
+            f"error_description: {error.error_description}",
+            sep="\n",
+        )
+    except BitrixSDKException as error:
+        print(f"Ошибка Bitrix SDK: {error.message}")
+    except Exception as error:
+        print(f"Непредвиденная ошибка: {error}")
+    ```
 
 - PHP
 
@@ -164,7 +220,7 @@
 - Rust
 
     ```rust
-    // REST v1 · OAuth
+    // REST v1
     let result: Value = client.call_json("imbot.v2.Revision.get", &()).await?;
     ```
 
@@ -176,20 +232,20 @@ HTTP-статус: **200**
 
 ```json
 {
-  "result": {
-    "rest": 33,
-    "web": 130,
-    "mobile": 23,
-    "desktop": 6
-  },
-  "time": {
-    "start": 1728626400.123,
-    "finish": 1728626400.234,
-    "duration": 0.111,
-    "processing": 0.045,
-    "date_start": "2024-10-11T10:00:00+03:00",
-    "date_finish": "2024-10-11T10:00:00+03:00"
-  }
+    "result": {
+        "rest": 35,
+        "web": 131,
+        "mobile": 34,
+        "desktop": 6
+    },
+    "time": {
+        "start": 1728626400.123,
+        "finish": 1728626400.234,
+        "duration": 0.111,
+        "processing": 0.045,
+        "date_start": "2024-10-11T09:00:00+03:00",
+        "date_finish": "2024-10-11T09:00:00+03:00"
+    }
 }
 ```
 
@@ -197,7 +253,7 @@ HTTP-статус: **200**
 
 #|
 || **Название**
-`Тип` | **Описание** ||
+`тип` | **Описание** ||
 || **result**
 [`object`](../../../data-types.md) | Номера ревизий API и клиентских протоколов [(подробное описание)](#revision-object) ||
 || **time**
@@ -207,35 +263,50 @@ HTTP-статус: **200**
 ### Поля объекта Revision {#revision-object}
 
 #|
-|| **Поле**
-`Тип` | **Описание** ||
+|| **Название**
+`тип` | **Описание** ||
 || **rest**
-[`integer`](../../../data-types.md) | Ревизия серверного REST API. Основной ключ для проверки совместимости методов и полей ||
+[`integer`](../../../data-types.md) | Ревизия серверного REST API. По ней проверяйте, доступны ли метод или поле ||
 || **web**
 [`integer`](../../../data-types.md) | Ревизия протокола веб-клиента мессенджера ||
 || **mobile**
 [`integer`](../../../data-types.md) | Ревизия протокола мобильного клиента ||
 || **desktop**
-[`integer`](../../../data-types.md) | Ревизия протокола десктоп-приложения ||
+[`integer`](../../../data-types.md) | Ревизия протокола десктопного приложения ||
 |#
 
 ## Проверка совместимости перед вызовом
 
-Типичный сценарий — сверить ревизию перед использованием метода или поля, которое появилось не сразу:
+Типичный сценарий — сверить ревизию перед использованием метода или поля, которое появилось в одной из следующих ревизий. Например, сменить `botToken` методом [imbot.v2.Bot.update](./bots/bot-update.md) можно с ревизии 35:
 
 ```js
-const response = await $b24.callMethod('imbot.v2.Revision.get', {});
-const restRevision = response.getData().result.rest;
+let restRevision = 0;
 
-if (restRevision >= 33) {
-    // поле fields.system поддерживается — отправляем системное сообщение
-    await $b24.callMethod('imbot.v2.Chat.Message.send', {
-        botId: 456,
-        dialogId: 'chat5',
-        fields: { message: 'Hello', system: true }
+try {
+    const response = await $b24.actions.v2.call.make({
+        method: 'imbot.v2.Revision.get',
+        params: {}
+    });
+    restRevision = response.getData().result.rest;
+} catch (error) {
+    // метода еще нет — ревизия ниже 33, остальные ошибки обрабатываем как обычно
+    if (error.code !== 'ERROR_METHOD_NOT_FOUND') {
+        throw error;
+    }
+}
+
+if (restRevision >= 35) {
+    // смена токена поддерживается
+    await $b24.actions.v2.call.make({
+        method: 'imbot.v2.Bot.update',
+        params: {
+            botId: 456,
+            botToken: 'my_bot_token',
+            fields: { botToken: 'new_bot_token' }
+        }
     });
 } else {
-    // в более ранней ревизии поле fields.system может обрабатываться некорректно
+    // на этом Битрикс24 бот продолжает работать с прежним токеном
 }
 ```
 
@@ -243,7 +314,16 @@ if (restRevision >= 33) {
 
 ## Обработка ошибок
 
-Метод не возвращает ошибок вызова. Возможны только стандартные ошибки авторизации REST API.
+HTTP-статус: **401**
+
+```json
+{
+    "error": "NO_AUTH_FOUND",
+    "error_description": "Wrong authorization data"
+}
+```
+
+У метода нет собственных кодов ошибок — возможны только системные ошибки REST API.
 
 {% include notitle [Обработка ошибок](../../../../_includes/error-info.md) %}
 
@@ -251,6 +331,7 @@ if (restRevision >= 33) {
 
 ## Продолжите изучение
 
+- [Журнал изменений API imbot.v2](../change-log.md)
 - [{#T}](../index.md)
-- [{#T}](../change-log.md)
 - [{#T}](./bots/bot-register.md)
+- [{#T}](./bots/bot-update.md)

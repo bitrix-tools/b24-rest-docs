@@ -21,7 +21,7 @@
 || `webhook` | Битрикс24 отправляет события на URL бота через HTTP POST. Адрес задается обязательным полем `fields.webhookUrl` | Для ботов с постоянным HTTP-сервером ||
 |#
 
-Режим задают в поле `fields.eventMode` при регистрации бота методом [imbot.v2.Bot.register](../bots/bot-register.md), меняют — методом [imbot.v2.Bot.update](../bots/bot-update.md).
+Режим задают в поле `fields.eventMode` при регистрации бота методом [imbot.v2.Bot.register](../bots/bot-register.md), меняют — методом [imbot.v2.Bot.update](../bots/bot-update.md). Код для обоих режимов — в разделах [Пример опроса в режиме fetch](#polling) и [Пример обработчика в режиме webhook](#webhook-handler).
 
 Данные событий в двух режимах отличаются:
 
@@ -29,6 +29,96 @@
 - `webhook` — приходит сокращенный объект бота `{id, code}`. Если бота зарегистрировало приложение, в объекте бота есть поле `auth` с токенами
 
 В режиме `webhook` все скалярные значения, например числа и `true`/`false`, приходят строками, поэтому типы нужно приводить явно. Подробнее — [Формат объекта bot](./events.md#bot-format).
+
+### Пример опроса в режиме fetch {#polling}
+
+Бот в цикле вызывает [imbot.v2.Event.get](./event-get.md) и передает в `offset` значение `nextOffset` из предыдущего ответа. Так он подтверждает обработанные события и получает только новые.
+
+```php
+require_once('crest.php');
+
+$offset = 0;        // первый вызов — получить все накопившиеся события
+$pollInterval = 10; // интервал в секундах при отсутствии новых событий
+
+while (true) {
+    $result = CRest::call('imbot.v2.Event.get', [
+        'botId'    => 456,
+        'botToken' => 'my_bot_token',
+        'offset'   => $offset,
+        'limit'    => 100,
+    ]);
+
+    if (!empty($result['error'])) {
+        // offset не меняем: следующий вызов вернет те же события
+        error_log('Event.get error: ' . $result['error']);
+        sleep($pollInterval * 2);
+        continue;
+    }
+
+    foreach ($result['result']['events'] as $event) {
+        // замените на обработку событий своего бота
+        echo $event['type'] . PHP_EOL;
+    }
+
+    // следующий вызов подтвердит обработанные события
+    $offset = $result['result']['nextOffset'];
+
+    // если есть еще события — запрашиваем их почти сразу, иначе ждем
+    sleep($result['result']['hasMore'] ? 2 : $pollInterval);
+}
+```
+
+### Пример обработчика в режиме webhook {#webhook-handler}
+
+URL обработчика передают в поле `fields.webhookUrl` при регистрации бота. Запрос приходит в формате `application/x-www-form-urlencoded`, поэтому PHP-обработчик читает данные из `$_POST`.
+
+```php
+// webhook_handler.php
+require_once('crest.php');
+
+if (empty($_POST['event'])) {
+    http_response_code(400);
+    exit;
+}
+
+$eventData = $_POST['data'] ?? [];
+$botId     = (int)($eventData['bot']['id'] ?? 0);
+// если нажали кнопку в личном диалоге, данных чата в событии нет — берем ID пользователя
+$dialogId  = $eventData['chat']['dialogId'] ?? $eventData['user']['id'] ?? '';
+
+switch ($_POST['event']) {
+    case 'ONIMBOTV2MESSAGEADD':
+        $text = $eventData['message']['text'] ?? '';
+        CRest::call('imbot.v2.Chat.Message.send', [
+            'botId'    => $botId,
+            'botToken' => 'my_bot_token',
+            'dialogId' => $dialogId,
+            'fields'   => ['message' => 'Получил: ' . $text],
+        ]);
+        break;
+
+    case 'ONIMBOTV2COMMANDADD':
+        CRest::call('imbot.v2.Command.answer', [
+            'botId'     => $botId,
+            'botToken'  => 'my_bot_token',
+            'commandId' => (int)($eventData['command']['id'] ?? 0),
+            'messageId' => (int)($eventData['message']['id'] ?? 0),
+            'dialogId'  => $dialogId,
+            'fields'    => ['message' => 'Команда выполнена'],
+        ]);
+        break;
+
+    case 'ONIMBOTV2JOINCHAT':
+        // бота добавили в чат — отправьте приветствие
+        break;
+
+    case 'ONIMBOTV2DELETE':
+        // бота удалили — очистите ресурсы
+        break;
+}
+
+http_response_code(200);
+```
 
 ## Подписка на события {#subscription}
 
@@ -57,8 +147,6 @@
 || Рекомендуемый интервал опроса в `fetch`-режиме | 5–30 секунд при отсутствии новых событий ||
 || Доставка в `webhook`-режиме | Платформа ожидает HTTP 200. Повторные попытки при сбое не гарантируются ||
 |#
-
-Пример цикла опроса в режиме `fetch` — [Polling-цикл](../../index.md#polling), пример обработчика в режиме `webhook` — [Webhook-обработчик](../../index.md#webhook-handler).
 
 ## Доступность серверов для отправки и получения событий
 

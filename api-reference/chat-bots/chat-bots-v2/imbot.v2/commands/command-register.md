@@ -13,13 +13,13 @@
 >
 > Кто может выполнять метод: владелец зарегистрированного бота
 
-Метод `imbot.v2.Command.register` регистрирует слэш-команду бота.
+Метод `imbot.v2.Command.register` регистрирует слэш-команду бота. Он заменяет устаревший метод [imbot.command.register](../../../outdated/commands/imbot-command-register.md).
 
-Метод идемпотентный: повторный вызов с тем же `command` для того же бота от того же приложения возвращает существующую команду без обновления данных. Для обновления используйте [imbot.v2.Command.update](./command-update.md).
+Если у бота уже есть команда с таким именем, метод вернет ее без изменений. Чтобы изменить команду, используйте [imbot.v2.Command.update](./command-update.md).
 
 {% note warning "" %}
 
-Формат вызова метода был изменен: параметры команды теперь передаются в объекте `fields`. Старый плоский формат поддерживается до 30.09.2026. Подробнее — [Журнал изменений API imbot.v2](../../change-log.md#command-register-fields).
+Передавайте параметры команды в объекте `fields`. Старый плоский формат, где параметры стоят рядом с `botId`, метод пока принимает, но срок его поддержки закончился 30.09.2026. Подробнее — [Журнал изменений API imbot.v2](../../change-log.md#command-register-fields).
 
 {% endnote %}
 
@@ -29,13 +29,13 @@
 
 #|
 || **Название**
-`Тип` | **Описание** ||
+`тип` | **Описание** ||
 || **botId***
-[`integer`](../../../../data-types.md) | ID бота ||
+[`integer`](../../../../data-types.md) | ID бота. Его возвращает метод [imbot.v2.Bot.register](../bots/bot-register.md) ||
 || **botToken**
 [`string`](../../../../data-types.md) | Уникальный токен авторизации бота. Обязателен при авторизации через вебхук, не нужен для OAuth.
 
-Передавайте тот же `botToken`, который был указан при регистрации чат-бота ||
+Передавайте актуальный токен: указанный при регистрации бота или новый, если токен сменили методом [imbot.v2.Bot.update](../bots/bot-update.md) ||
 || **fields***
 [`object`](../../../../data-types.md) | Объект с параметрами команды [(подробное описание)](#fields) ||
 |#
@@ -44,21 +44,23 @@
 
 #|
 || **Название**
-`Тип` | **Описание** ||
+`тип` | **Описание** ||
 || **command***
-[`string`](../../../../data-types.md) | Команда без символа `/`. Например: `help` ||
+[`string`](../../../../data-types.md) | Имя команды без символа `/`, например `help`. До 255 символов, без пробелов ||
 || **title**
-[`object`](../../../../data-types.md) | Заголовок команды на разных языках. Объект `{langCode: text}`, где `langCode` — двухбуквенный код языка в нижнем регистре: `en`, `ru`, `de` и так далее.
+[`object`](../../../../data-types.md) | Заголовок команды на разных языках, до 255 символов. Более длинный заголовок метод не сохранит, хотя ошибки не вернет. Объект `{langCode: text}`, где `langCode` — двухбуквенный код языка в нижнем регистре: `en`, `ru`, `de` и так далее.
 
 Отображается в списке доступных команд. Обязателен для видимых команд `hidden: false`. Для скрытых команд `hidden: true` можно не указывать ||
 || **params**
-[`object`](../../../../data-types.md) | Описание параметров команды на разных языках. Объект `{langCode: text}`, аналогично `title`. Отображается как подсказка рядом с командой ||
+[`object`](../../../../data-types.md) | Описание параметров команды — что ввести после ее имени, например `запрос` для `/help`. Отображается как подсказка рядом с командой. До 255 символов: если описание длиннее, метод без ошибки не сохранит на этом языке ни описание, ни заголовок.
+
+Объект `{langCode: text}` с теми же языками, что и в `title`: описание на других языках метод не сохранит ||
 || **common**
 [`boolean`](../../../../data-types.md) | Общая команда. Допустимые значения: `true`, `false`. По умолчанию `false`. Подробнее — [Общие и локальные команды](#common-types) ||
 || **hidden**
-[`boolean`](../../../../data-types.md) | Скрытая команда. Допустимые значения: `true`, `false`. По умолчанию `false` ||
+[`boolean`](../../../../data-types.md) | Скрытая команда. Ее нет в списке доступных команд, но пользователь может ввести ее в чате или вызвать кнопкой. Допустимые значения: `true`, `false`. По умолчанию `false` ||
 || **extranetSupport**
-[`boolean`](../../../../data-types.md) | Поддержка экстранет. Допустимые значения: `true`, `false`. По умолчанию `false` ||
+[`boolean`](../../../../data-types.md) | Команда доступна экстранет-пользователям. Допустимые значения: `true`, `false`. По умолчанию `false` ||
 |#
 
 > Boolean-параметры принимают `true` и `false`. Если клиент не поддерживает JSON boolean, можно передавать строки `"Y"` и `"N"`.
@@ -67,15 +69,10 @@
 
 Параметр `common` определяет, где команда доступна:
 
-- `common: true` — общая команда, доступна в любом чате
-- `common: false` — локальная команда, доступна только в личном диалоге с ботом и в чатах, где бот состоит в участниках
+- `common: true` — общая команда, доступна и в чатах, где бота нет. Подходит, например, для поиска или справки
+- `common: false` — локальная команда, доступна только в личном диалоге с ботом и в чатах, где бот состоит. Подходит для действий, связанных с самим ботом и его чатом
 
-Типичные сценарии:
-
-- общие команды подходят для глобальных действий, например поиска или справки без обязательного присутствия бота в чате
-- локальные команды подходят для действий, завязанных на конкретного бота и контекст его чата
-
-Событие вызова команды: [ONIMBOTV2COMMANDADD](../events/events.md#onimbotv2commandadd).
+Когда пользователь вызовет команду, бот получит событие [ONIMBOTV2COMMANDADD](../events/events.md#onimbotv2commandadd). Ответить на вызов можно методом [imbot.v2.Command.answer](./command-answer.md).
 
 ## Примеры кода
 
@@ -103,24 +100,97 @@
       https://**put_your_bitrix24_address**/rest/imbot.v2.Command.register
     ```
 
-- JS
+- JS (TS)
 
-    ```js
-    try {
-      const response = await $b24.callMethod('imbot.v2.Command.register', {
-        botId: 456,
-        fields: {
-          command: 'help',
-          title: { en: 'Show help', ru: 'Показать помощь' },
-          params: { en: 'query', ru: 'запрос' },
-        },
-      });
+    ```ts
+    // This snippet is an ES module: top-level await requires type="module" or a bundler.
+    // $b24 is an already-initialized SDK instance (see the SDK "Get started" guide).
+    import { Text } from '@bitrix24/b24jssdk'
+    import type { B24Frame } from '@bitrix24/b24jssdk'
 
-      const { result } = response.getData();
-      console.log('result:', result);
-    } catch (error) {
-      console.error('Error:', error);
+    declare const $b24: B24Frame
+
+    // Shape of the payload returned in result (match the "response handling" section of the page)
+    type CommandRegisterResult = {
+      command: {
+        id: number
+        botId: number
+        command: string
+        common: boolean
+        hidden: boolean
+        extranetSupport: boolean
+      }
     }
+
+    try {
+      const response = await $b24.actions.v2.call.make<CommandRegisterResult>({
+        method: 'imbot.v2.Command.register',
+        params: {
+          botId: 456,
+          botToken: 'my_bot_token',
+          fields: {
+            command: 'help',
+            title: { en: 'Show help', ru: 'Показать помощь' },
+            params: { en: 'query', ru: 'запрос' },
+          },
+        },
+        requestId: Text.getUuidRfc4122()
+      })
+
+      // The payload is available only on a successful response
+      if (!response.isSuccess) {
+        console.error(response.getErrorMessages().join('; '))
+      } else {
+        const result = response.getData()!.result
+        console.info('Command ID:', result.command.id)
+      }
+    } catch (error) {
+      // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
+      console.error(error)
+    }
+    ```
+
+- JS (UMD)
+
+    ```html
+    <!-- Load the SDK (UMD build); it is exposed as the global B24Js -->
+    <script src="https://unpkg.com/@bitrix24/b24jssdk@1/dist/umd/index.min.js"></script>
+    <script>
+      async function registerCommand() {
+        try {
+          // Initialize the SDK inside a Bitrix24 frame
+          const $b24 = await B24Js.initializeB24Frame()
+
+          const response = await $b24.actions.v2.call.make({
+            method: 'imbot.v2.Command.register',
+            params: {
+              botId: 456,
+              botToken: 'my_bot_token',
+              fields: {
+                command: 'help',
+                title: { en: 'Show help', ru: 'Показать помощь' },
+                params: { en: 'query', ru: 'запрос' },
+              },
+            },
+            requestId: B24Js.Text.getUuidRfc4122()
+          })
+
+          // The payload is available only on a successful response
+          if (!response.isSuccess) {
+            console.error(response.getErrorMessages().join('; '))
+            return
+          }
+
+          const result = response.getData().result
+          console.info('Command ID:', result.command.id)
+        } catch (error) {
+          // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
+          console.error(error)
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', registerCommand)
+    </script>
     ```
 
 - Python
@@ -131,6 +201,7 @@
     try:
         bitrix_response = client.imbot.v2.command.register(
             bot_id=456,
+            bot_token="my_bot_token",
             fields={
                 "command": "help",
                 "title": {
@@ -139,7 +210,7 @@
                 },
                 "params": {
                     "en": "query",
-                    "ru": "точно",
+                    "ru": "запрос",
                 },
             },
         ).response
@@ -168,6 +239,7 @@
                 'imbot.v2.Command.register',
                 [
                     'botId' => 456,
+                    'botToken' => 'my_bot_token',
                     'fields' => [
                         'command' => 'help',
                         'title' => ['en' => 'Show help', 'ru' => 'Показать помощь'],
@@ -194,6 +266,7 @@
         'imbot.v2.Command.register',
         {
             botId: 456,
+            botToken: 'my_bot_token',
             fields: {
                 command: 'help',
                 title: { en: 'Show help', ru: 'Показать помощь' },
@@ -219,6 +292,7 @@
         'imbot.v2.Command.register',
         [
             'botId' => 456,
+            'botToken' => 'my_bot_token',
             'fields' => [
                 'command' => 'help',
                 'title' => ['en' => 'Show help', 'ru' => 'Показать помощь'],
@@ -316,8 +390,8 @@ HTTP-статус: **200**
         "finish": 1728626400.234,
         "duration": 0.111,
         "processing": 0.045,
-        "date_start": "2024-10-11T10:00:00+03:00",
-        "date_finish": "2024-10-11T10:00:00+03:00"
+        "date_start": "2024-10-11T09:00:00+03:00",
+        "date_finish": "2024-10-11T09:00:00+03:00"
     }
 }
 ```
@@ -326,7 +400,7 @@ HTTP-статус: **200**
 
 #|
 || **Название**
-`Тип` | **Описание** ||
+`тип` | **Описание** ||
 || **result**
 [`object`](../../../../data-types.md) | Результат операции ||
 || **result.command**
@@ -338,27 +412,27 @@ HTTP-статус: **200**
 ### Поля объекта Command {#command-object}
 
 #|
-|| **Поле**
-`Тип` | **Описание** ||
+|| **Название**
+`тип` | **Описание** ||
 || **id**
-[`integer`](../../../../data-types.md) | Идентификатор команды ||
+[`integer`](../../../../data-types.md) | ID команды. Сохраните его: он понадобится, чтобы изменить или удалить команду ||
 || **botId**
-[`integer`](../../../../data-types.md) | Идентификатор бота ||
+[`integer`](../../../../data-types.md) | ID бота ||
 || **command**
-[`string`](../../../../data-types.md) | Текст команды ||
+[`string`](../../../../data-types.md) | Имя команды со слэшем. Например, для переданного `help` метод вернет `/help` ||
 || **common**
 [`boolean`](../../../../data-types.md) | Команда доступна во всех чатах ||
 || **hidden**
-[`boolean`](../../../../data-types.md) | Команда скрыта из списка команд ||
+[`boolean`](../../../../data-types.md) | Команда скрыта из списка команд. Если пришло `true`, а вы команду не скрывали, проверьте длину `title` и `params`: без единого сохраненного заголовка команда становится скрытой ||
 || **extranetSupport**
 [`boolean`](../../../../data-types.md) | Команда доступна экстранет-пользователям ||
 |#
 
-Полное описание всех полей объектов — на странице [Объекты и поля](../../entities.md)
+Полное описание всех полей объектов — на странице [Объекты и поля](../../entities.md).
 
 ## Обработка ошибок
 
-HTTP-статус: **400**, **403**
+HTTP-статус: **400**
 
 ```json
 {
@@ -373,22 +447,24 @@ HTTP-статус: **400**, **403**
 
 #|
 || **Код** | **Описание** | **Значение** ||
-|| `BOT_TOKEN_NOT_SPECIFIED` | Bot token is not specified | Не указан `botToken`. Обязателен при авторизации через вебхук ||
-|| `BOT_ID_REQUIRED` | Bot ID is required | Не указан `botId` ||
+|| `BOT_TOKEN_NOT_SPECIFIED` | Bot token not specified (botToken is required for webhook auth) | Не указан `botToken`. Обязателен при авторизации через вебхук ||
+|| `BOT_ID_REQUIRED` | botId is required | Не указан `botId` ||
 || `BOT_NOT_FOUND` | Bot not found | Бот не найден ||
-|| `BOT_OWNERSHIP_ERROR` | Bot is registered by another application | Бот зарегистрирован другим приложением ||
-|| `COMMAND_NAME_INVALID` | Command name is invalid | Имя команды должно быть строкой ||
-|| `COMMAND_REQUIRED` | Command is required | Не указана команда (`fields.command`) ||
-|| `COMMAND_TITLE_REQUIRED` | Command title is required | Не указан `fields.title` для видимой команды `fields.hidden: false` ||
-|| `COMMAND_REGISTER_FAILED` | Command registration failed | Ошибка при регистрации команды ||
+|| `BOT_OWNERSHIP_ERROR` | Bot was installed by another rest application | Бот зарегистрирован другим приложением или с другим `botToken` ||
+|| `100` | `Invalid value {abc} to match with parameter {fields}. Should be value of type array.` | В `fields` передан не объект ||
+|| `COMMAND_REQUIRED` | Command is required | Не указано имя команды `fields.command` ||
+|| `COMMAND_NAME_INVALID` | Command name must be a string | Имя команды — не строка ||
+|| `COMMAND_TITLE_REQUIRED` | Title is required for visible commands | Для видимой команды `fields.hidden: false` не указан `fields.title` или он передан не объектом ||
+|| `COMMAND_REGISTER_FAILED` | Command registration failed | Имя команды содержит пробел или длиннее 255 символов ||
 |#
 
 {% include [Системные ошибки](../../../../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 
+- [Журнал изменений API imbot.v2](../../change-log.md)
+- [Команды imbot.v2](./index.md)
 - [{#T}](./command-update.md)
 - [{#T}](./command-list.md)
 - [{#T}](./command-unregister.md)
 - [{#T}](./command-answer.md)
-- [Журнал изменений API imbot.v2](../../change-log.md#command-register-fields) — формат вызова метода был изменен, старый формат поддерживается до 2026-09
