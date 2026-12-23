@@ -241,6 +241,14 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"entityId": 13123, "entityTypeId": 2});
+    let result: Value = client.call_json("crm.item.payment.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

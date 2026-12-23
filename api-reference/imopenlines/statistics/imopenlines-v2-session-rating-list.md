@@ -304,6 +304,21 @@
     fmt.Println(string(res.Result))
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "configId": 3,
+        "vote": "like",
+        "dateVoteFrom": "2026-06-01T00:00:00+03:00",
+        "dateVoteTo": "2026-06-30T23:59:59+03:00"
+    });
+    let page = client.call("imopenlines.v2.Session.Rating.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

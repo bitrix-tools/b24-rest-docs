@@ -772,6 +772,54 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "FIELDS": {
+            "HONORIFIC": "HNR_RU_1",
+            "NAME": "Иван",
+            "SECOND_NAME": "Иванович",
+            "LAST_NAME": "Иванов",
+            "PHOTO": {"fileData": std::env::var("B24_PHOTO_DATA")?},
+            "BIRTHDATE": "11.11.2001",
+            "TYPE_ID": "PARTNER",
+            "SOURCE_ID": "WEB",
+            "SOURCE_DESCRIPTION": "*Дополнительно об источнике*",
+            "POST": "Администратор",
+            "COMMENTS": std::env::var("B24_COMMENT")?,
+            "OPENED": "Y",
+            "EXPORT": "N",
+            "ASSIGNED_BY_ID": 6,
+            "COMPANY_ID": 12,
+            "COMPANY_IDS": [12, 13, 15],
+            "UTM_SOURCE": "yandex",
+            "UTM_MEDIUM": "CPC",
+            "UTM_CAMPAIGN": "summer_sale",
+            "UTM_CONTENT": "header_banner",
+            "UTM_TERM": "discount",
+            "PHONE": [
+                {"VALUE": "+7333333555", "VALUE_TYPE": "WORK"},
+                {"VALUE": "+35599888666", "VALUE_TYPE": "HOME"}
+            ],
+            "EMAIL": [
+                {
+                    "VALUE": "ivanov@example.mailing",
+                    "VALUE_TYPE": "MAILING"
+                },
+                {
+                    "VALUE": "ivanov@example.work",
+                    "VALUE_TYPE": "WORK"
+                }
+            ],
+            "UF_CRM_1720697698689": "Пример значения пользовательского поля с типом \"Строка\"",
+            "PARENT_ID_1224": 12
+        }
+    });
+    let result: Value = client.call_json("crm.contact.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

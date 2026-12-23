@@ -645,6 +645,67 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "id": 999,
+        "fields": {
+            "completed": false,
+            "deadline": "2025-02-01T12:00:00+03:00",
+            "pingOffsets": [300],
+            "isIncomingChannel": "Y",
+            "responsibleId": 5,
+            "badgeCode": "CUSTOM"
+        },
+        "layout": {
+            "icon": {"code": "call-completed"},
+            "header": {"title": "Входящий звонок"},
+            "body": {
+                "logo": {"code": "call-incoming"},
+                "blocks": {
+                    "responsible": {
+                        "type": "lineOfBlocks",
+                        "properties": {
+                            "blocks": {
+                                "client": {
+                                    "type": "link",
+                                    "properties": {
+                                        "text": "Сергей Востриков",
+                                        "bold": true,
+                                        "action": {
+                                            "type": "redirect",
+                                            "uri": "/crm/lead/details/789/"
+                                        }
+                                    }
+                                },
+                                "phone": {
+                                    "type": "text",
+                                    "properties": {"value": "+7 999 888 7777"}
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "footer": {
+                "buttons": {
+                    "startCall": {
+                        "title": "О клиенте",
+                        "action": {
+                            "type": "openRestApp",
+                            "actionParams": {"clientId": 456}
+                        },
+                        "type": "primary"
+                    }
+                }
+            }
+        }
+    });
+    let result: Value = client.call_json("crm.activity.configurable.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

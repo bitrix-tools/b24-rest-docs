@@ -274,6 +274,14 @@
     fmt.Println(rights.Read, rights.Edit)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": 125});
+    let result: Value = client.call_json("tasks.template.access.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

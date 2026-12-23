@@ -360,6 +360,22 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "lid": 311,
+        "block": 6058,
+        "data": {
+            ".landing-block-node-title@0": "h1",
+            ".landing-block-node-text@2": "p"
+        },
+        "preventHistory": true
+    });
+    let result: Value = client.call_json("landing.block.changeNodeName", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

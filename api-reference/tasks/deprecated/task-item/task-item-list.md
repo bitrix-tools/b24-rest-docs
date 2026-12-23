@@ -280,6 +280,15 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let page = client.call("task.item.list", &()).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 Получить список задач с идентификаторами 1, 2, 3, 4, 5, 6, причем выбрать только поля `ID` и `TITLE`. Режим постраничной навигации — по 2 элемента на странице, 2-ая страница. Сортировка по ID — по убыванию.
@@ -509,6 +518,20 @@
     // Ответ приходит как json.RawMessage — разберите его
     // в структуру под форму ответа, показанную ниже на этой странице.
     fmt.Printf("%s\n", res.Result)
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "order": {"ID": "desc"},
+        "filter": {"ID": [1, 2, 3, 4, 5, 6]},
+        "params": {"NAV_PARAMS": {"nPageSize": 2, "iNumPage": 2}}
+    });
+    let page = client.call("task.item.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
     ```
 
 {% endlist %}

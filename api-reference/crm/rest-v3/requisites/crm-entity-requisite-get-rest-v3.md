@@ -304,6 +304,27 @@
     fmt.Println(result.Item.ID, result.Item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 549,
+        "select": [
+            "id",
+            "companyId",
+            "presetId",
+            "name",
+            "inn",
+            "kpp",
+            "addresses.typeId",
+            "addresses.city",
+            "bankRequisites.name"
+        ]
+    });
+    let result: Value = client.call_json("crm.company.requisite.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

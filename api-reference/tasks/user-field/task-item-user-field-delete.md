@@ -231,6 +231,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"ID": 1325});
+    let result: Value = client.call_json("task.item.userfield.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

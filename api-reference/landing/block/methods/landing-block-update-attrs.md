@@ -369,6 +369,23 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "lid": 313,
+        "block": 6134,
+        "data": {
+            ".bitrix24forms": {
+                "data-b24form": "#crmFormInline45",
+                "data-b24form-use-style": "N"
+            }
+        }
+    });
+    let result: Value = client.call_json("landing.block.updateattrs", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

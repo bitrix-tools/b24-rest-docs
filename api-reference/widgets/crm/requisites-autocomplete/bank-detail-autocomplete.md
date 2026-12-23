@@ -464,6 +464,23 @@ BX24.placement.bindEvent('onCrmEntityIsNeedToCreate', function (eventData) {
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "PLACEMENT": "CRM_BANK_DETAIL_AUTOCOMPLETE",
+        "HANDLER": "https://app.example/widgets/crm-bank-detail-autocomplete-handler.php",
+        "TITLE": "Поиск банковских реквизитов",
+        "LANG_ALL": {
+            "ru": {"TITLE": "Поиск банковских реквизитов"},
+            "en": {"TITLE": "Bank detail search"}
+        },
+        "OPTIONS": {"countries": "1"}
+    });
+    let result: Value = client.call_json("placement.bind", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Типовые ошибки

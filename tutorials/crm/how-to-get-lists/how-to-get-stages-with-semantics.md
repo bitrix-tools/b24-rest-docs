@@ -579,6 +579,26 @@
             print("\t".join(row))
     ```
 
+- Rust
+
+    [Подготовьте клиент Rust SDK](../../../sdk/b24rustsdk/index.md) и вставьте код в функцию `run` перед `Ok(())`.
+
+    Пример обрабатывает первую страницу каждого списка.
+
+    ```rust
+    for directory in ["STATUS", "DEAL_STAGE", "DEAL_STAGE_10"] {
+        let stages: Value = client
+            .call_json(
+                "crm.status.list",
+                &json!({"filter": {"ENTITY_ID": directory}, "order": {"SORT": "ASC"}}),
+            )
+            .await?;
+        for stage in stages.as_array().ok_or("Expected stages")? {
+            println!("{} {}", stage["STATUS_ID"], stage["SEMANTICS"]);
+        }
+    }
+    ```
+
 {% endlist %}
 
 ## Продолжите изучение

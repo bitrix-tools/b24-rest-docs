@@ -425,6 +425,19 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "select": ["id", "title", "primarySmartProcessTypeIds"],
+        "filter": [["title", "in", ["Закупки", "Склад"]]],
+        "order": {"title": "ASC"},
+        "pagination": {"limit": 10}
+    });
+    let result: Value = client.call_json("crm.automatedsolution.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

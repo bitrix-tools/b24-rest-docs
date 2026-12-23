@@ -367,6 +367,31 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "DIALOG_ID": "chat2725",
+        "MESSAGE": "Выберите действие",
+        "KEYBOARD": {
+            "BUTTONS": [
+                {
+                    "TEXT": "Открыть сайт",
+                    "LINK": "https://app.example/"
+                },
+                {"TYPE": "NEWLINE"},
+                {
+                    "TEXT": "Подставить команду",
+                    "ACTION": "PUT",
+                    "ACTION_VALUE": "/help"
+                }
+            ]
+        }
+    });
+    let result: Value = client.call_json("im.message.add", &params).await?;
+    ```
+
 {% endlist %}
 
 {% note warning "" %}

@@ -335,6 +335,29 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "ENTITY": "dish",
+        "ID": 673,
+        "NAME": "Тестовый раздел (обновлен)",
+        "SECTION": 671,
+        "ACTIVE": "Y",
+        "SORT": 550,
+        "CODE": "testovyy-razdel-updated",
+        "DESCRIPTION": "Обновленное описание",
+        "PICTURE": ["section.jpg", std::env::var("B24_BASE64_SECTION_IMAGE")?],
+        "DETAIL_PICTURE": [
+            "section-detail.jpg",
+            std::env::var("B24_BASE64_SECTION_DETAIL_IMAGE")?
+        ],
+        "UF_COLOR": "#ff6600"
+    });
+    let result: Value = client.call_json("entity.section.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

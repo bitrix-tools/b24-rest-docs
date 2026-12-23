@@ -353,6 +353,24 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "siteId": 1817,
+        "folderId": 736,
+        "fields": {
+            "TITLE": "Каталог услуг",
+            "CODE": "services-catalog",
+            "PARENT_ID": 0,
+            "INDEX_ID": 1023,
+            "ACTIVE": "Y"
+        }
+    });
+    let result: Value = client.call_json("landing.site.updateFolder", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

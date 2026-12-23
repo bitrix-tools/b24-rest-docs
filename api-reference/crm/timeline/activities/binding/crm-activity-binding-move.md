@@ -276,6 +276,20 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "activityId": 999,
+        "sourceEntityTypeId": 2,
+        "sourceEntityId": 1,
+        "targetEntityTypeId": 2,
+        "targetEntityId": 100
+    });
+    let result: Value = client.call_json("crm.activity.binding.move", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

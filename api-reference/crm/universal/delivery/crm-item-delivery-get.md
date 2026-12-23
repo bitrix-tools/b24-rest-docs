@@ -251,6 +251,14 @@
     fmt.Println(item.ID, item.AccountNumber, item.DeliveryName)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 4077});
+    let result: Value = client.call_json("crm.item.delivery.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

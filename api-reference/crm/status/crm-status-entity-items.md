@@ -245,6 +245,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"entityId": "DEAL_STAGE"});
+    let result: Value = client.call_json("crm.status.entity.items", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

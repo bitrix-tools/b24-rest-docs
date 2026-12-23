@@ -287,6 +287,16 @@
     fmt.Println(item.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "fields": {"taskId": 51, "text": "Сообщение из внешней системы"}
+    });
+    let result: Value = client.call_json("tasks.task.chat.message.send", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

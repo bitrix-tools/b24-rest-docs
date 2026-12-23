@@ -333,6 +333,14 @@
     fmt.Println(item.Name, item.Type)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"name": "iblockSectionId"});
+    let result: Value = client.call_json("catalog.product.offer.field.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

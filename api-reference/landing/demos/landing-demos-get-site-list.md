@@ -323,6 +323,14 @@
     fmt.Println(item.ID, item.XMLID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"type": "page", "filter": {"TYPE": "page"}});
+    let result: Value = client.call_json("landing.demos.getSiteList", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

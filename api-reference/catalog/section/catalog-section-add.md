@@ -382,6 +382,26 @@
     fmt.Println(item.Active, item.Code)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "name": "Детские игрушки",
+            "iblockId": 14,
+            "iblockSectionId": 13,
+            "sort": "100",
+            "active": "Y",
+            "code": "toys",
+            "xmlId": "myXmlId",
+            "description": "Товары для детей - игрушки",
+            "descriptionType": "text"
+        }
+    });
+    let result: Value = client.call_json("catalog.section.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -229,6 +229,14 @@
     fmt.Println("ключ удален:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({"id": 15});
+    let result: Value = client.call_json("biconnector.key.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

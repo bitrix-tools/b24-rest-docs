@@ -587,6 +587,45 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "order": {"DEADLINE": "asc", "PRIORITY": "desc"},
+        "filter": {
+            "!STATUS": 6,
+            ">=DEADLINE": "2030-03-01",
+            "RESPONSIBLE_ID": 547,
+            "::SUBFILTER-PARAMS": {"FAVORITE": "Y"}
+        },
+        "select": [
+            "ID",
+            "TITLE",
+            "DESCRIPTION",
+            "STATUS",
+            "subStatus",
+            "DEADLINE",
+            "CREATED_DATE",
+            "RESPONSIBLE_ID",
+            "ACCOMPLICES",
+            "AUDITORS",
+            "TAGS",
+            "COUNTERS",
+            "PRIORITY",
+            "MARK"
+        ],
+        "params": {
+            "WITH_TIMER_INFO": true,
+            "WITH_RESULT_INFO": true,
+            "WITH_PARSED_DESCRIPTION": true
+        }
+    });
+    let page = client.call("tasks.task.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

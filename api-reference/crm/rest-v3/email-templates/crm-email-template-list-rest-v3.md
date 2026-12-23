@@ -380,6 +380,18 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "filter": [["entityTypeId", "=", 2]],
+        "select": ["id", "title"],
+        "pagination": {"limit": 20}
+    });
+    let result: Value = client.call_json("crm.emailtemplate.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

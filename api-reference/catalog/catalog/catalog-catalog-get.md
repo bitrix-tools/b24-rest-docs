@@ -252,6 +252,14 @@
     fmt.Println(item.IblockID, item.IblockTypeID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 25});
+    let result: Value = client.call_json("catalog.catalog.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

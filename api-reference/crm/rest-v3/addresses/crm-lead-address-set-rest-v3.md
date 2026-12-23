@@ -325,6 +325,22 @@
     fmt.Println(result.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 1001357,
+        "fields": {
+            "address1": "Невский проспект, 1",
+            "city": "Санкт-Петербург",
+            "postalCode": "191025",
+            "country": "Россия"
+        }
+    });
+    let result: Value = client.call_json("crm.lead.address.set", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

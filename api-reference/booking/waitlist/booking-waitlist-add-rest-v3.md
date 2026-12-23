@@ -290,6 +290,14 @@
     fmt.Printf("%+v\n", item)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"fields": {"note": "W-test v3 Перезвонить после 15:00"}});
+    let result: Value = client.call_json("booking.waitlist.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

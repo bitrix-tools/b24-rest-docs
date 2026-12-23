@@ -222,6 +222,34 @@
 
     print_r($response->getResponseData()->getResult()[0]); // true: SDK возвращает скалярный result массивом
     ```
+- Rust
+
+    ```rust
+    // OAuth · REST v1
+    let result: Value = client.call_json("bizproc.activity.add", &json!({
+        "CODE": "create_smart_invoice",
+        "HANDLER": "https://your-domain.example/bp-handler",
+        "AUTH_USER_ID": 1,
+        "NAME": "Создать смарт-счет",
+        "DESCRIPTION": "Создает смарт-счет по данным лида или сделки",
+        "PROPERTIES": {
+            "invoice_title": {
+                "Name": "Название счета",
+                "Type": "string",
+                "Required": "Y",
+                "Default": "Счет по документу CRM"
+            },
+            "mycompany_id": {
+                "Name": "Идентификатор вашей компании",
+                "Type": "int",
+                "Required": "Y",
+                "Default": "1"
+            }
+        },
+        "FILTER": {"INCLUDE": [["crm", "CCrmDocumentDeal"], ["crm", "CCrmDocumentLead"]]}
+    })).await?;
+    ```
+
 {% endlist %}
 
 Если нужно добавить робота для CRM-автоматизации, замените метод `bizproc.activity.add` на [bizproc.robot.add](../../api-reference/bizproc/bizproc-robot/bizproc-robot-add.md). Параметры `CODE`, `HANDLER`, `AUTH_USER_ID`, `NAME`, `DESCRIPTION`, `PROPERTIES` и `FILTER` используются так же.
@@ -508,6 +536,32 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // OAuth · REST v3
+    // Сделка 10 и первая страница товаров. До создания счета загрузите все страницы.
+    let result: Value = client.call_json("crm.deal.get", &json!({"id": 10, "select": ["companyId", "contactsId", "currencyId"]})).await?;
+    let result2: Value = client.call_json("crm.deal.productrow.list", &json!({
+        "filter": [["ownerId", "=", 10]],
+        "select": [
+            "productId",
+            "productName",
+            "price",
+            "quantity",
+            "discountTypeId",
+            "discountRate",
+            "discountSum",
+            "taxRate",
+            "taxIncluded",
+            "measureCode",
+            "sort"
+        ],
+        "order": {"sort": "asc", "id": "asc"},
+        "pagination": {"limit": 50, "page": 1}
+    })).await?;
+    ```
+
 {% endlist %}
 
 В сокращенном ответе `get` поля клиента и валюты лежат в `result.item`. Сохраните их для создания счета. Товары из `result.items` подготовьте для переноса. Ниже сокращены живые ответы, идентификаторы заменены.
@@ -722,6 +776,23 @@
 
         return (int)$invoice['id'];
     }
+    ```
+
+- Rust
+
+    ```rust
+    // OAuth · REST v3
+    // Передайте поля счета и подготовленные позиции из проверенного обработчика.
+    let fields = serde_json::from_str::<Value>(&std::env::var("INVOICE_FIELDS")?)?;
+    let rows = serde_json::from_str::<Vec<Value>>(&std::env::var("PRODUCT_ROWS")?)?;
+    if rows.is_empty() || rows.len() > 1000 { return Err("Invalid row count".into()); }
+    let result: Value = client.call_json("crm.smartinvoice.add", &json!({"fields": fields})).await?;
+    let invoice_id = result.get("id").ok_or("Missing invoice ID")?;
+    let result2: Value = client.call_json("crm.smartinvoice.productrow.replace", &json!({
+        "ownerId": invoice_id,
+        "items": rows,
+        "select": ["id"]
+    })).await?;
     ```
 
 {% endlist %}

@@ -270,6 +270,14 @@
     fmt.Println(data.Active, data.UpdatedTime)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": 47});
+    let result: Value = client.call_json("crm.form.deactivate", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -315,6 +315,14 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"callId": 12345, "mentionFormat": "html"});
+    let result: Value = client.call_json("call.followup.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

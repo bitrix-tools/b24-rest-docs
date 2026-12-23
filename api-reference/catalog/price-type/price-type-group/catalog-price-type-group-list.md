@@ -352,6 +352,21 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "select": ["id", "catalogGroupId", "groupId", "access"],
+        "filter": {"catalogGroupId": 9, "groupId": 23},
+        "order": {"id": "ASC"},
+        "start": 0
+    });
+    let page = client.call("catalog.priceTypeGroup.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

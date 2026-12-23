@@ -457,6 +457,29 @@
     fmt.Printf("%s\n", raw)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "templateId": 139,
+        "filter": {"IS_COMPLETE": "N", "IS_IMPORTANT": "N"},
+        "select": [
+            "ID",
+            "TEMPLATE_ID",
+            "PARENT_ID",
+            "TITLE",
+            "SORT_INDEX",
+            "IS_COMPLETE",
+            "IS_IMPORTANT"
+        ],
+        "order": {"SORT_INDEX": "asc", "ID": "desc"}
+    });
+    let page = client.call("tasks.template.checklist.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

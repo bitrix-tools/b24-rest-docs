@@ -453,6 +453,30 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "NAME": "Rest-касса",
+        "REST_CODE": "restcashbox01",
+        "EMAIL": "user@example.com",
+        "NUMBER_KKM": "123",
+        "ACTIVE": "Y",
+        "SORT": 100,
+        "OFD": "bx_firstofd",
+        "OFD_SETTINGS": {"OFD_MODE": {"IS_TEST": "N"}},
+        "SETTINGS": {
+            "AUTH": {
+                "KEYWORD": std::env::var("B24_KEYWORD")?,
+                "PREFERENCE": "SECOND"
+            },
+            "INTERACTION": {"MODE": "ACTIVE"}
+        }
+    });
+    let result: Value = client.call_json("sale.cashbox.add", &params).await?;
+    ```
+
 {% endlist %}
 
 {% note tip "Частые кейсы и сценарии" %}

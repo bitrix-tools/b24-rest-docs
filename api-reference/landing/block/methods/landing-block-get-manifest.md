@@ -327,6 +327,14 @@
     fmt.Println(item.Timestamp, item.Namespace)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"lid": 4858, "block": 39556, "params": {"edit_mode": true}});
+    let result: Value = client.call_json("landing.block.getmanifest", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

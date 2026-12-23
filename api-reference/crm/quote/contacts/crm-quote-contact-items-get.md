@@ -215,6 +215,14 @@
     fmt.Println("привязок:", len(bindings))
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 113});
+    let result: Value = client.call_json("crm.quote.contact.items.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

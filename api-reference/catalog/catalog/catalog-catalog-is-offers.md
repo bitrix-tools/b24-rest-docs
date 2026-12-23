@@ -223,6 +223,14 @@
     fmt.Println("каталог вариаций:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 27});
+    let result: Value = client.call_json("catalog.catalog.isOffers", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

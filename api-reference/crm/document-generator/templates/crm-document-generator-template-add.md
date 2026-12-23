@@ -410,6 +410,26 @@
     fmt.Println(item.ID, item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "name": "Шаблон КП из REST",
+            "file": ["template.docx", std::env::var("B24_FILE_BASE64")?],
+            "numeratorId": 49,
+            "region": "ru",
+            "entityTypeId": ["2", "2_category_0"],
+            "users": ["UA"],
+            "active": "Y",
+            "withStamps": "N",
+            "sort": 500
+        }
+    });
+    let result: Value = client.call_json("crm.documentgenerator.template.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

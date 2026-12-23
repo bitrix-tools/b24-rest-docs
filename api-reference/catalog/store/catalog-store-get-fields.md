@@ -211,6 +211,13 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let result: Value = client.call_json("catalog.store.getFields", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

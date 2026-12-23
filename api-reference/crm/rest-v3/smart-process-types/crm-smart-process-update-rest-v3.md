@@ -308,6 +308,21 @@
     fmt.Println("Updated:", updated.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "entityTypeId": 1038,
+        "fields": {
+            "description": "Заявки на поставку товаров",
+            "isObserversEnabled": true,
+            "daysBeforeClose": 30
+        }
+    });
+    let result: Value = client.call_json("crm.smartprocess.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -254,6 +254,14 @@
     fmt.Println(result.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": 4083});
+    let result: Value = client.call_json("forum.message.field.custom.enum.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

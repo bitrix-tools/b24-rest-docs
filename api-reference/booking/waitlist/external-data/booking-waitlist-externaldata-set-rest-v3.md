@@ -307,6 +307,23 @@
     fmt.Println(out.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "waitListId": 597,
+        "externalData": [
+            {
+                "moduleId": "crm",
+                "entityTypeId": "DEAL",
+                "value": "10207"
+            }
+        ]
+    });
+    let result: Value = client.call_json("booking.waitlist.externaldata.set", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -390,6 +390,30 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "select": [
+            "id",
+            "title",
+            "address",
+            "active",
+            "issuingCenter",
+            "sort",
+            "code",
+            "xmlId"
+        ],
+        "filter": {"active": "Y", ">=sort": 200, "%code": "kgd"},
+        "order": {"sort": "asc", "id": "desc"},
+        "start": 0
+    });
+    let page = client.call("catalog.store.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

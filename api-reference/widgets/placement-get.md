@@ -211,6 +211,13 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let result: Value = client.call_json("placement.get", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

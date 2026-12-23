@@ -290,6 +290,23 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "UUID": "00112233-4455-6677-8899-aabbccddeeff",
+        "PRINT_END_TIME": "1609459200",
+        "REG_NUMBER_KKT": "1234567891011121",
+        "FISCAL_DOC_ATTR": "1234567890",
+        "FISCAL_DOC_NUMBER": "12345",
+        "FISCAL_RECEIPT_NUMBER": "123",
+        "FN_NUMBER": "1234567891011121",
+        "SHIFT_NUMBER": "1"
+    });
+    let result: Value = client.call_json("sale.cashbox.check.apply", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

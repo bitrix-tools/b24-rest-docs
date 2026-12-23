@@ -272,6 +272,14 @@
     fmt.Println(item.EntityTypeID, item.Title)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"entityTypeId": 1038});
+    let result: Value = client.call_json("crm.smartprocess.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

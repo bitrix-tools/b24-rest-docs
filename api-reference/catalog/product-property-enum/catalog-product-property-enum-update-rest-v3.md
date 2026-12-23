@@ -329,6 +329,14 @@
     fmt.Println(item.ID, item.Value, item.Sort)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": 1789, "fields": {"value": "Лимонный", "sort": 350}});
+    let result: Value = client.call_json("catalog.product.property.enum.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

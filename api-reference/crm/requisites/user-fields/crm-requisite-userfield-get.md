@@ -251,6 +251,14 @@
     fmt.Println(item.ID, item.EntityID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 235});
+    let result: Value = client.call_json("crm.requisite.userfield.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -491,6 +491,31 @@ Array
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "PLACEMENT": "IM_TEXTAREA",
+        "HANDLER": "https://app.example/widgets/im-textarea-handler.php",
+        "TITLE": "Мой пункт панели",
+        "LANG_ALL": {
+            "ru": {"TITLE": "Мой пункт панели"},
+            "en": {"TITLE": "My toolbar item"}
+        },
+        "OPTIONS": {
+            "iconName": "fa-paperclip",
+            "context": "ALL",
+            "role": "USER",
+            "extranet": "N",
+            "color": "LIGHT_BLUE",
+            "width": 400,
+            "height": 400
+        }
+    });
+    let result: Value = client.call_json("placement.bind", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Типовые ошибки

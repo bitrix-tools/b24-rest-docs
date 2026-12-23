@@ -317,6 +317,20 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "select": ["id", "name", "iblockId", "propertyType"],
+        "filter": {"iblockId": 25, "propertyType": "L"},
+        "order": {"id": "ASC"}
+    });
+    let page = client.call("catalog.productProperty.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

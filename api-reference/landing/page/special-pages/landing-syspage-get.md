@@ -259,6 +259,14 @@
     fmt.Println("полей в ответе:", len(keys))
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 1390, "active": true});
+    let result: Value = client.call_json("landing.syspage.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

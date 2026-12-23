@@ -245,6 +245,14 @@
     fmt.Println(item.ID, item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 10});
+    let result: Value = client.call_json("sale.propertygroup.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -288,6 +288,27 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "USER_ID": 5,
+        "MESSAGE": "Согласуйте счет [B]№ 42[/B]",
+        "MESSAGE_OUT": "Согласуйте счет № 42",
+        "ATTACH": [
+            {"MESSAGE": "Сумма: 15 000 руб."},
+            {
+                "LINK": {
+                    "NAME": "Открыть счет",
+                    "LINK": "https://example.com/invoice/42"
+                }
+            }
+        ]
+    });
+    let result: Value = client.call_json("im.notify.personal.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

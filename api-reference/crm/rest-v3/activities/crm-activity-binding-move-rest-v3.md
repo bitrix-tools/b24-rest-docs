@@ -326,6 +326,18 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "activityId": 8463,
+        "from": {"entityTypeId": 1038, "entityId": 41},
+        "to": {"entityTypeId": 2, "entityId": 9001}
+    });
+    let result: Value = client.call_json("crm.activity.binding.move", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

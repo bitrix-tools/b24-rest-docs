@@ -157,6 +157,12 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("user.get", &json!({"filter": {"NAME": "Иван", "LAST_NAME": "Петров", "ACTIVE": 0}})).await?;
+    ```
+
 {% endlist %}
 
 В ответе сохраните `ID` сотрудника. Этот идентификатор нужен для фильтра `USER_ID` на следующем шаге.
@@ -269,6 +275,15 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("bizproc.task.list", &json!({
+        "select": ["ID", "WORKFLOW_ID", "NAME", "DOCUMENT_NAME"],
+        "filter": {"USER_ID": std::env::var("USER_ID")?.parse::<u64>()?, "STATUS": 0}
+    })).await?;
+    ```
+
 {% endlist %}
 
 В ответе сохраните `WORKFLOW_ID`. Это строковый идентификатор бизнес-процесса, который нужно передать в `ID` метода `bizproc.workflow.kill`.
@@ -341,6 +356,13 @@
         log.Fatal(err)
     }
     log.Println(isKilled)
+    ```
+
+- Rust
+
+    ```rust
+    // Укажите ID одного проверенного процесса. Удаление необратимо.
+    let result: Value = client.call_json("bizproc.workflow.kill", &json!({"ID": std::env::var("CONFIRMED_WORKFLOW_ID")?})).await?;
     ```
 
 {% endlist %}
@@ -804,6 +826,15 @@
     for _, task := range tasks {
         log.Println(task.WorkflowID)
     }
+    ```
+
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("bizproc.task.list", &json!({
+        "select": ["ID", "WORKFLOW_ID"],
+        "filter": {"USER_ID": std::env::var("USER_ID")?.parse::<u64>()?, "STATUS": 0}
+    })).await?;
     ```
 
 {% endlist %}

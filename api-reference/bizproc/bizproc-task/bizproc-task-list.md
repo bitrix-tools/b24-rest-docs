@@ -527,6 +527,47 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "select": [
+            "ID",
+            "WORKFLOW_ID",
+            "DOCUMENT_NAME",
+            "DESCRIPTION",
+            "NAME",
+            "MODIFIED",
+            "WORKFLOW_STARTED",
+            "WORKFLOW_STARTED_BY",
+            "OVERDUE_DATE",
+            "WORKFLOW_TEMPLATE_ID",
+            "WORKFLOW_TEMPLATE_NAME",
+            "WORKFLOW_STATE",
+            "STATUS",
+            "USER_ID",
+            "USER_STATUS",
+            "MODULE_ID",
+            "ENTITY",
+            "DOCUMENT_ID",
+            "ACTIVITY",
+            "ACTIVITY_NAME",
+            "DOCUMENT_URL",
+            "PARAMETERS"
+        ],
+        "order": {"ID": "DESC"},
+        "filter": {
+            "USER_ID": 1,
+            "STATUS": 0,
+            "ACTIVITY": "RequestInformationOptionalActivity"
+        }
+    });
+    let page = client.call("bizproc.task.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

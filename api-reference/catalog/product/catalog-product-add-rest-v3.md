@@ -524,6 +524,29 @@
     fmt.Println(item.ID, item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "fields": {
+            "iblockId": 25,
+            "name": "Футболка базовая",
+            "code": "tshirt-basic",
+            "iblockSectionId": 41,
+            "vatId": 1,
+            "vatIncluded": "Y",
+            "measure": 9,
+            "previewText": "Футболка из хлопка",
+            "properties": {
+                "PROPERTY_301": "TS-001",
+                "PROPERTY_305": ["Хлопок", "Полиэстер"]
+            }
+        }
+    });
+    let result: Value = client.call_json("catalog.product.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -297,6 +297,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"ID": [4, 5], "AVATAR_HR": "Y", "RESULT_TYPE": "array"});
+    let result: Value = client.call_json("im.user.list.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

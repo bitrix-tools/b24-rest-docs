@@ -299,6 +299,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"filter": [["propertyId", "=", 907]]});
+    let result: Value = client.call_json("catalog.product.property.feature.available.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

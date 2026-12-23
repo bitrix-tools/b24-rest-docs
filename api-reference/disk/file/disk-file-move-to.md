@@ -274,6 +274,14 @@
     fmt.Println(item.ID, item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 8964, "targetFolderId": 9023});
+    let result: Value = client.call_json("disk.file.moveTo", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

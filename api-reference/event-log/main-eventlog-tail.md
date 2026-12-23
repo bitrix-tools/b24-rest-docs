@@ -424,6 +424,27 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "select": [
+            "id",
+            "timestampX",
+            "severity",
+            "auditTypeId",
+            "moduleId",
+            "itemId",
+            "userId",
+            "description"
+        ],
+        "filter": [],
+        "cursor": {"field": "id", "value": 446313, "order": "ASC"}
+    });
+    let result: Value = client.call_json("main.eventlog.tail", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -359,6 +359,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"ID": 1, "NAME": "Administrator", "LAST_NAME": "SomeLastName"});
+    let result: Value = client.call_json("user.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -331,6 +331,21 @@
     fmt.Println(item.Success)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "nodeId": 15,
+        "userIds": {
+            "MEMBER_HEAD": [7],
+            "MEMBER_DEPUTY_HEAD": [12],
+            "MEMBER_EMPLOYEE": [18, 25, 31]
+        }
+    });
+    let result: Value = client.call_json("humanresources.node.member.set", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

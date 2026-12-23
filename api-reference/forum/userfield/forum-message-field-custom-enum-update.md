@@ -334,6 +334,14 @@
     fmt.Println(item.ID, item.Value, item.Sort)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": 4077, "fields": {"value": "Срочный", "sort": 5}});
+    let result: Value = client.call_json("forum.message.field.custom.enum.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

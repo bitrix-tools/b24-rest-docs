@@ -332,6 +332,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"filter": ["fieldId", "=", 6008205], "order": {"sort": "asc"}});
+    let result: Value = client.call_json("crm.smartprocess1038.field.custom.enum.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

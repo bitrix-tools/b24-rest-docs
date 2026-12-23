@@ -85,6 +85,13 @@
     https://**put_your_bitrix24_address**/rest/user.fields
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let result = client.user().fields().await?;
+    ```
+
 {% endlist %}
 
 Метод вернет коды полей и их названия — только те, что разрешены выданной версией. По составу ответа видно версию:

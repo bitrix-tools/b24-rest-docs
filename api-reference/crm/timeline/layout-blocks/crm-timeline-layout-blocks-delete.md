@@ -252,6 +252,14 @@
     fmt.Println(item.Success)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"entityTypeId": 2, "entityId": 4, "timelineId": 8});
+    let result: Value = client.call_json("crm.timeline.layout.blocks.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 

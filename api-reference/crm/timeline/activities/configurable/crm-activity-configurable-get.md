@@ -251,6 +251,14 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 999});
+    let result: Value = client.call_json("crm.activity.configurable.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

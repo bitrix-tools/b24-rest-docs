@@ -458,6 +458,20 @@ crm:
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "select": ["ID", "NAME", "USER_ID", "SYSTEM_CODE"],
+        "filter": {"MODULE_ID": "lists", "AUTO_EXECUTE": 0},
+        "order": {"ID": "DESC"}
+    });
+    let page = client.call("bizproc.workflow.template.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -365,6 +365,21 @@
     fmt.Println(stage.StageID)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "fields": {
+            "categoryId": 127,
+            "name": "Проверка документов",
+            "color": "#39A8EF",
+            "sort": 25
+        }
+    });
+    let result: Value = client.call_json("crm.smartprocess1038.category.stage.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

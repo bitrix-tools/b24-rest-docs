@@ -371,6 +371,27 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "order": {"STATUS_ID": "ASC", "ID": "ASC"},
+        "filter": {"=COMPANY_ID": 1, "=STATUS_ID": "SENT"},
+        "select": [
+            "ID",
+            "TITLE",
+            "STATUS_ID",
+            "OPPORTUNITY",
+            "CURRENCY_ID",
+            "ASSIGNED_BY_ID"
+        ]
+    });
+    let page = client.call("crm.quote.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

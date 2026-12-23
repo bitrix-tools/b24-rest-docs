@@ -360,6 +360,22 @@
     fmt.Println(result.Item.ID, result.Item.Body)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "fields": {
+            "ownerId": 741,
+            "body": "Ваш заказ № 1075 готов к выдаче",
+            "to": "+79990000011",
+            "toEntityTypeId": 3,
+            "toEntityId": 2297
+        }
+    });
+    let result: Value = client.call_json("crm.deal.activity.sms.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

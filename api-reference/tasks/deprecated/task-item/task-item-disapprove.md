@@ -199,6 +199,14 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"TASKID": 13});
+    let result: Value = client.call_json("task.item.disapprove", &params).await?;
+    ```
+
 {% endlist %}
 
 

@@ -482,6 +482,34 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "PARENT_ID": 8131,
+            "TITLE": "Подготовка еженедельного статуса по проекту",
+            "DESCRIPTION": "Шаблон задачи для подготовки и согласования еженедельного статуса по проекту с командой и руководителем",
+            "PRIORITY": 2,
+            "RESPONSIBLE_ID": 102,
+            "REPLICATE": "Y",
+            "START_DATE_PLAN_AFTER": "32400",
+            "END_DATE_PLAN_AFTER": "97200",
+            "REPLICATE_PARAMS": {
+                "PERIOD": "weekly",
+                "EVERY_WEEK": 1,
+                "WEEK_DAYS": [2],
+                "TIME": "11:00",
+                "REPEAT_TILL": "endless",
+                "START_DATE": "16.03.2026 00:00:00"
+            },
+            "UF_CRM_TASK": ["L_1179", "D_1833"]
+        }
+    });
+    let result: Value = client.call_json("tasks.template.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

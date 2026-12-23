@@ -272,6 +272,14 @@
         fmt.Println("выполнено:", ok)
         ```
 
+    - Rust
+
+        ```rust
+        // REST v1
+        let params = json!({"scope": "P", "userId": 1});
+        let result: Value = client.call_json("crm.lead.details.configuration.reset", &params).await?;
+        ```
+
     {% endlist %}
 
 2. Сбросить общие настройки карточки
@@ -447,6 +455,14 @@
         	return fmt.Errorf("разбор ответа: %w", err)
         }
         fmt.Println("выполнено:", ok)
+        ```
+
+    - Rust
+
+        ```rust
+        // REST v1
+        let params = json!({"scope": "C"});
+        let result: Value = client.call_json("crm.lead.details.configuration.reset", &params).await?;
         ```
 
     {% endlist %}

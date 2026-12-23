@@ -288,6 +288,13 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let result: Value = client.call_json("crm.quote.stage.list", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

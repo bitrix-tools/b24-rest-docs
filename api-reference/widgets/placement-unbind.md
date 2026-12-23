@@ -265,6 +265,17 @@
     fmt.Println(item.Count)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "PLACEMENT": "CRM_LEAD_DETAIL_TAB",
+        "HANDLER": "https://app.example/placement/"
+    });
+    let result: Value = client.call_json("placement.unbind", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

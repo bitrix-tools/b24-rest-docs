@@ -285,6 +285,14 @@
     fmt.Println(item.AccountNumber, item.Comments)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 6});
+    let result: Value = client.call_json("sale.payment.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

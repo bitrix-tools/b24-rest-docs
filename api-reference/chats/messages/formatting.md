@@ -321,6 +321,17 @@ BB-коды позволяют форматировать текст сообщ�
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "DIALOG_ID": "chat2725",
+        "MESSAGE": "[B]Важное[/B][BR]Откройте [URL=https://bitrix24.ru]сайт[/URL][BR][SEND=/help]Помощь[/SEND]"
+    });
+    let result: Value = client.call_json("im.message.add", &params).await?;
+    ```
+
 {% endlist %}
 
 {% note warning "" %}

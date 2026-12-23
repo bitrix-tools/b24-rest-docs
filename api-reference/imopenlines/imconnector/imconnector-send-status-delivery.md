@@ -360,6 +360,24 @@
     fmt.Println(item.Success)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "CONNECTOR": "myconnector",
+        "LINE": 107,
+        "MESSAGES": [
+            {
+                "im": {"chat_id": 323, "message_id": 85911},
+                "message": {"id": ["ext-msg-1007"], "date": 1738065600},
+                "chat": {"id": "channel-123"}
+            }
+        ]
+    });
+    let result: Value = client.call_json("imconnector.send.status.delivery", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

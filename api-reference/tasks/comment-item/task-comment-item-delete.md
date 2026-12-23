@@ -226,6 +226,16 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    Для новой карточки задачи используйте [im.message.delete](../../chats/messages/im-message-delete.md).
+
+    ```rust
+    // REST v1
+    let params = json!({"TASKID": 8017, "ITEMID": 3155});
+    let result: Value = client.call_json("task.commentitem.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

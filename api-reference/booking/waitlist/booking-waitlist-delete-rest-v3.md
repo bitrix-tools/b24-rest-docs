@@ -254,6 +254,14 @@
     fmt.Println(out.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": 599});
+    let result: Value = client.call_json("booking.waitlist.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

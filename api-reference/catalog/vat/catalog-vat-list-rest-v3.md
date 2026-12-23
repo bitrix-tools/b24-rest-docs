@@ -391,6 +391,19 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "select": ["id", "name", "rate", "active"],
+        "filter": [["active", "=", true]],
+        "order": {"sort": "ASC"},
+        "pagination": {"page": 1, "limit": 2}
+    });
+    let result: Value = client.call_json("catalog.vat.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

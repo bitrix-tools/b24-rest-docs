@@ -242,6 +242,14 @@
     fmt.Println(item.EntityID, item.StoryPoints)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 1});
+    let result: Value = client.call_json("tasks.api.scrum.task.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

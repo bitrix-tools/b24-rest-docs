@@ -267,6 +267,18 @@
     fmt.Printf("%s\n", raw)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "entity_type": "CONTACT",
+        "type": "PHONE",
+        "values": ["8976543", "11223355"]
+    });
+    let result: Value = client.call_json("crm.duplicate.findbycomm", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

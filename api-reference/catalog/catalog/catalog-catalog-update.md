@@ -346,6 +346,14 @@
     fmt.Println(item.ID, item.VatID, item.YandexExport)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": 87, "fields": {"vatId": 7, "yandexExport": "Y"}});
+    let result: Value = client.call_json("catalog.catalog.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

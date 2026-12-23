@@ -317,6 +317,14 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({"CODE": "rest_offline_extended"});
+    let result: Value = client.call_json("feature.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ### Регистрация обработчика
@@ -509,6 +517,14 @@
     // Ответ приходит как json.RawMessage — разберите его
     // в структуру под форму ответа со страницы метода.
     fmt.Printf("%s\n", res.Result)
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({"event": "ONCRMDEALUPDATE", "event_type": "offline"});
+    let result: Value = client.call_json("event.bind", &params).await?;
     ```
 
 {% endlist %}
@@ -724,6 +740,14 @@
     // Ответ приходит как json.RawMessage — разберите его
     // в структуру под форму ответа со страницы метода.
     fmt.Printf("%s\n", res.Result)
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({"limit": 50});
+    let result: Value = client.call_json("event.offline.get", &params).await?;
     ```
 
 {% endlist %}
@@ -1033,6 +1057,26 @@
     );
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    if let Ok(id) = std::env::var("B24_PROCESSED_BATCH") {
+        // Передайте process_id только после успешной обработки всего пакета.
+        if id.trim().is_empty() {
+            return Err("Empty process_id".into());
+        }
+        let result: Value = client.call_json("event.offline.clear", &json!({
+            "process_id": id
+        })).await?;
+    } else {
+        let batch: Value = client.call_json("event.offline.get", &json!({
+            "clear": 0, "limit": 50
+        })).await?;
+        // Обработайте batch["events"] и сохраните batch["process_id"] для подтверждения.
+    }
+    ```
+
 {% endlist %}
 
 Метод [event.offline.get](./event-offline-get.md) поддерживает параллельные запросы: каждый получит свой набор записей, не пересекающийся с другими.
@@ -1231,6 +1275,17 @@
     // Ответ приходит как json.RawMessage — разберите его
     // в структуру под форму ответа со страницы метода.
     fmt.Printf("%s\n", res.Result)
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "process_id": std::env::var("B24_PROCESS_ID")?,
+        "message_id": [std::env::var("B24_MESSAGE_ID")?]
+    });
+    let result: Value = client.call_json("event.offline.error", &params).await?;
     ```
 
 {% endlist %}
@@ -1438,6 +1493,18 @@
     // Ответ приходит как json.RawMessage — разберите его
     // в структуру под форму ответа со страницы метода.
     fmt.Printf("%s\n", res.Result)
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "event": "ONCRMDEALUPDATE",
+        "event_type": "offline",
+        "auth_connector": "my_connector"
+    });
+    let result: Value = client.call_json("event.bind", &params).await?;
     ```
 
 {% endlist %}
@@ -1655,6 +1722,18 @@
     // Ответ приходит как json.RawMessage — разберите его
     // в структуру под форму ответа со страницы метода.
     fmt.Printf("%s\n", res.Result)
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "id": 1,
+        "fields": {"TITLE": "Новое название"},
+        "auth_connector": "my_connector"
+    });
+    let result: Value = client.call_json("crm.deal.update", &params).await?;
     ```
 
 {% endlist %}

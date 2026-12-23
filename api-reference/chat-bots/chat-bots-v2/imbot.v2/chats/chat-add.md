@@ -259,6 +259,18 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "botId": 456,
+        "botToken": std::env::var("B24_BOT_TOKEN")?,
+        "fields": {"title": "Support Chat", "color": "mint", "userIds": [1, 2]}
+    });
+    let result: Value = client.call_json("imbot.v2.Chat.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

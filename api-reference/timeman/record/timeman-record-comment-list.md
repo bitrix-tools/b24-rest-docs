@@ -375,6 +375,18 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "filter": [["recordId", "in", [175, 181]]],
+        "select": ["id", "recordId", "authorId", "textPlain", "createdAt"],
+        "order": {"id": "ASC"}
+    });
+    let result: Value = client.call_json("timeman.record.comment.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

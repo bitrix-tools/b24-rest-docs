@@ -434,6 +434,23 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "ID": 1325,
+        "DATA": {
+            "EDIT_FORM_LABEL": {
+                "ru": "Описание запроса клиента",
+                "en": "Description of client request"
+            },
+            "MANDATORY": "N"
+        }
+    });
+    let result: Value = client.call_json("task.item.userfield.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

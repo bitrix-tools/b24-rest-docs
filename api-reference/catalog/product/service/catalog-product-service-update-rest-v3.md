@@ -556,6 +556,21 @@
     fmt.Println(item.ID, item.Name, item.Type)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 7551,
+        "fields": {
+            "name": "Монтаж и настройка оборудования",
+            "sort": 200,
+            "properties": {"PROPERTY_301": {"VALUE": "SRV-002"}}
+        }
+    });
+    let result: Value = client.call_json("catalog.product.service.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -249,6 +249,14 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({"entityTypeId": 2, "entityId": 4, "activityId": 8});
+    let result: Value = client.call_json("crm.activity.layout.blocks.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -296,6 +296,17 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "productId": 6595,
+        "barcodes": ["4601234567893", "2000000012345"]
+    });
+    let result: Value = client.call_json("catalog.product.barcode.set", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

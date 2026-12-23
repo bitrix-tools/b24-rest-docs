@@ -264,6 +264,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"folderId": 737, "mark": true});
+    let result: Value = client.call_json("landing.site.publicationFolder", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

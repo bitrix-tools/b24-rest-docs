@@ -288,6 +288,20 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "taskId": 8137,
+        "filter": {"FIELD": "COMMENT"},
+        "order": {"CREATED_DATE": "ASC"}
+    });
+    let page = client.call("tasks.task.history.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

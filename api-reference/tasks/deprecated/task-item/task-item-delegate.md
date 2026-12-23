@@ -201,6 +201,14 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"TASKID": 13, "USERID": 3});
+    let result: Value = client.call_json("task.item.delegate", &params).await?;
+    ```
+
 {% endlist %}
 
 

@@ -256,6 +256,17 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 5,
+        "fields": {"note": "Клиент просит перенести на воскресенье"}
+    });
+    let result: Value = client.call_json("booking.v1.waitlist.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

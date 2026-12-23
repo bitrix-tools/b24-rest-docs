@@ -345,6 +345,25 @@
     fmt.Println(item.Name, item.Type)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "name": "click",
+        "select": [
+            "name",
+            "type",
+            "title",
+            "editable",
+            "editableGroups",
+            "multiple",
+            "elementType"
+        ]
+    });
+    let result: Value = client.call_json("crm.form.embedding.field.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

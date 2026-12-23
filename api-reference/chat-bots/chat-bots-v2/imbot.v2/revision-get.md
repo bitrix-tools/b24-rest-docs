@@ -161,6 +161,13 @@
     fmt.Println(item.Rest, item.Web)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let result: Value = client.call_json("imbot.v2.Revision.get", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

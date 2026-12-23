@@ -136,6 +136,14 @@
     $chatId = $task['chatId'];
     $dialogId = 'chat' . $chatId;
     ```
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("tasks.task.get", &json!({"taskId": 3711, "select": ["ID", "CHAT_ID"]})).await?;
+    let chat_id = result.pointer("/task/chatId").ok_or("Missing chat ID")?;
+    let dialog_id = format!("chat{}", chat_id.to_string().trim_matches('"'));
+    ```
+
 {% endlist %}
 
 В результате получили `chatId` чата задачи. Значение `861` преобразуем в `dialogId`: `chat861`.
@@ -241,6 +249,15 @@
     $result = $response->getResponseData()->getResult();
     echo 'Комментарий создан, MESSAGE_ID: ' . $result['messageId'];
     ```
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("im.v2.File.upload", &json!({
+        "dialogId": std::env::var("DIALOG_ID")?,
+        "fields": {"name": "file.pdf", "content": std::env::var("PDF_BASE64")?, "message": "Комментарий с файлом"}
+    })).await?;
+    ```
+
 {% endlist %}
 
 Метод возвращает идентификатор сообщения `messageId`, идентификатор чата `chatId`, идентификатор диалога `dialogId` и данные файла в объекте `file`.
@@ -354,6 +371,13 @@
 
     print_r($file);
     ```
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("tasks.task.get", &json!({"taskId": 3711, "select": ["ID", "CHAT_ID"]})).await?;
+    let result2: Value = client.call_json("im.v2.File.download", &json!({"dialogId": std::env::var("DIALOG_ID")?, "fileId": std::env::var("FILE_ID")?.parse::<u64>()?})).await?;
+    ```
+
 {% endlist %}
 
 Сценарий выполнен успешно, если `chatId` задачи совпадает с `result.chatId` ответа [im.v2.File.upload](../../api-reference/chat-bots/chat-bots-v2/im.v2/files/file-upload.md), а в ответе загрузки есть поля:

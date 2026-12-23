@@ -225,6 +225,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"ID": 1});
+    let result: Value = client.call_json("sale.cashbox.handler.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

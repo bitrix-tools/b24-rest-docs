@@ -286,6 +286,18 @@
     fmt.Println(string(res.Result))
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "dateFrom": "2026-06-01T00:00:00+03:00",
+        "dateTo": "2026-06-30T23:59:59+03:00",
+        "configId": 3
+    });
+    let result: Value = client.call_json("imopenlines.v2.Stat.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

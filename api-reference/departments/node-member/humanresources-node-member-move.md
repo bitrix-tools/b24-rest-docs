@@ -296,6 +296,14 @@
     fmt.Println(item.Success)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"nodeId": 28, "userIds": [12, 18], "role": "MEMBER_EMPLOYEE"});
+    let result: Value = client.call_json("humanresources.node.member.move", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

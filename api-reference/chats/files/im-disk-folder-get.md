@@ -250,6 +250,14 @@
     fmt.Println(item.ID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"DIALOG_ID": "chat1489"});
+    let result: Value = client.call_json("im.disk.folder.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

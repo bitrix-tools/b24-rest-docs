@@ -338,6 +338,20 @@
     fmt.Println(item.Success, item.To)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "forwardMessageId": 15,
+        "from": "user@example.com",
+        "to": ["manager@example.com"],
+        "subject": "Fwd: Договор",
+        "body": "Пересылаю письмо."
+    });
+    let result: Value = client.call_json("mail.message.forward", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

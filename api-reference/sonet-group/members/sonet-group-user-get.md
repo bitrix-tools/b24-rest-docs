@@ -242,6 +242,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"ID": 69});
+    let result: Value = client.call_json("sonet_group.user.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

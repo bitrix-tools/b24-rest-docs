@@ -243,6 +243,26 @@ SDK выполняют только исходящие вызовы REST. Вхо
 
     $botId = (int)$result['bot']['id'];
     ```
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("imbot.v2.Bot.register", &json!({
+        "fields": {
+            "code": "open_line_bot",
+            "botToken": std::env::var("BOT_TOKEN")?,
+            "type": "bot",
+            "isSupportOpenline": true,
+            "eventMode": "webhook",
+            "webhookUrl": std::env::var("HANDLER_URL")?,
+            "properties": {
+                "name": "Линия поддержки",
+                "workPosition": "Первая линия",
+                "color": "green"
+            }
+        }
+    })).await?;
+    ```
+
 {% endlist %}
 
 В успешном ответе сохраните `result.bot.id`: он нужен, когда вебхук управляет несколькими ботами. Поле `isSupportOpenline` подтверждает, что бот принят как бот Открытых линий. Пример сокращен, полная форма ответа — на странице [imbot.v2.Bot.register](../../api-reference/chat-bots/chat-bots-v2/imbot.v2/bots/bot-register.md).
@@ -468,6 +488,12 @@ SDK выполняют только исходящие вызовы REST. Вхо
         ]);
     }
     ```
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("imopenlines.bot.session.message.send", &json!({"CHAT_ID": std::env::var("CHAT_ID")?.parse::<u64>()?, "NAME": "DEFAULT", "MESSAGE": "Здравствуйте!"})).await?;
+    ```
+
 {% endlist %}
 
 Ответ `true` подтверждает, что вызов выполнен. Метод не возвращает подтверждения, что сообщение появилось в чате, поэтому проверяйте результат в чате линии.
@@ -602,6 +628,18 @@ SDK выполняют только исходящие вызовы REST. Вхо
         sendReply($chatId, 'Здравствуйте! Опишите вопрос или напишите «оператор», чтобы подключить сотрудника');
     }
     ```
+- Rust
+
+    ```rust
+    // Ветка перевода диалога менеджеру.
+    let result: Value = client.call_json("imopenlines.bot.session.transfer", &json!({
+        "CHAT_ID": std::env::var("CHAT_ID")?.parse::<u64>()?,
+        "USER_ID": std::env::var("OPERATOR_ID")?.parse::<u64>()?,
+        "LEAVE": "Y",
+        "CLIENT_ID": std::env::var("BOT_TOKEN")?
+    })).await?;
+    ```
+
 {% endlist %}
 
 Успешный ответ каждого метода управления сессией:

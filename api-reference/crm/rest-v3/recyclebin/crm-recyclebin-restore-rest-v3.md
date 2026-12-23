@@ -274,6 +274,14 @@
     fmt.Println(out.Item.EntityTypeID, out.Item.ID, out.Item.URL)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"recordId": 14533});
+    let result: Value = client.call_json("crm.recyclebin.restore", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

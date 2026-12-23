@@ -159,6 +159,14 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": "your_id_here"});
+    let result: Value = client.call_json("crm.catalog.get", &params).await?;
+    ```
+
 {% endlist %}
 
 

@@ -400,6 +400,23 @@ telegrambot|2|209607941|744
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "USERS": [103, 547],
+        "TYPE": "CHAT",
+        "TITLE": "Чат по сделке",
+        "DESCRIPTION": "Здесь обсуждаем сделку",
+        "COLOR": "PINK",
+        "MESSAGE": "Добро пожаловать в чат сделки",
+        "ENTITY_TYPE": "CRM",
+        "ENTITY_ID": "DEAL|1663"
+    });
+    let result: Value = client.call_json("im.chat.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -234,6 +234,13 @@
     fmt.Println(item.ID, item.Active)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let result = client.user().current().await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

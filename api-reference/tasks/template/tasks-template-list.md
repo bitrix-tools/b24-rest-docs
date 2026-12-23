@@ -417,6 +417,32 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "params": {
+            "select": [
+                "ID",
+                "TITLE",
+                "CREATED_BY",
+                "RESPONSIBLE_ID",
+                "ACCOMPLICES",
+                "AUDITORS",
+                "REPLICATE",
+                "GROUP_ID"
+            ],
+            "filter": {"CREATED_BY": 1, "REPLICATE": "N"},
+            "order": {"ID": "DESC"}
+        },
+        "start": 0
+    });
+    let page = client.call("tasks.template.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

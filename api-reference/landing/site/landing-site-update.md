@@ -346,6 +346,22 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 206,
+        "fields": {
+            "TITLE": "Портал поддержки",
+            "CODE": "support-portal",
+            "DESCRIPTION": "Обновленное описание сайта",
+            "LANDING_ID_INDEX": 987
+        }
+    });
+    let result: Value = client.call_json("landing.site.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

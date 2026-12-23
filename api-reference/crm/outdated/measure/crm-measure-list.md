@@ -198,6 +198,20 @@ Cмотрите описание [списочных методов](../../../..
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "order": {"ID": "ASC"},
+        "filter": {"IS_DEFAULT": "Y"},
+        "select": ["ID", "CODE", "STAGE_ID", "SYMBOL_RUS", "SYMBOL_INTL"]
+    });
+    let page = client.call("crm.measure.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Продолжите изучение

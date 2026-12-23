@@ -276,6 +276,14 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"POST_ID": 319, "LAST_ID": 62, "LIMIT": 3});
+    let result: Value = client.call_json("log.blogcomment.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

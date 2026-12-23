@@ -265,6 +265,19 @@
     fmt.Println(item.ID, item.BotID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "botId": 456,
+        "botToken": std::env::var("B24_BOT_TOKEN")?,
+        "commandId": 42,
+        "fields": {"title": {"en": "Updated help", "ru": "Обновленная помощь"}}
+    });
+    let result: Value = client.call_json("imbot.v2.Command.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ### Пример 2. Удаление перевода
@@ -466,6 +479,19 @@
     	return fmt.Errorf("разбор ответа: %w", err)
     }
     fmt.Println(item.ID, item.BotID)
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "botId": 456,
+        "botToken": std::env::var("B24_BOT_TOKEN")?,
+        "commandId": 42,
+        "fields": {"title": {"ru": "Помощь", "en": null}}
+    });
+    let result: Value = client.call_json("imbot.v2.Command.update", &params).await?;
     ```
 
 {% endlist %}

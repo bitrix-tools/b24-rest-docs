@@ -1212,6 +1212,58 @@
     }
     ```
 
+- Rust
+
+    [Подготовьте клиент Rust SDK](../../../sdk/b24rustsdk/index.md) и вставьте код в функцию `run` перед `Ok(())`.
+
+    Пример обрабатывает первую страницу каждого списка.
+
+    ```rust
+    let user: Value = client.call_json("user.current", &json!({})).await?;
+    let deals: Value = client
+        .call_json(
+            "crm.item.list",
+            &json!({
+                "entityTypeId": 2,
+                "filter": {"assignedById": user["ID"]},
+                "select": ["id"]
+            }),
+        )
+        .await?;
+    let bindings: Vec<_> = deals["items"]
+        .as_array()
+        .ok_or("Expected items")?
+        .iter()
+        .map(|d| json!({"OWNER_TYPE_ID":2,"OWNER_ID":d["id"]}))
+        .collect();
+    if bindings.is_empty() {
+        return Ok(());
+    }
+    let activities: Value = client
+        .call_json(
+            "crm.activity.list",
+            &json!({
+                "filter": {"BINDINGS": bindings, "COMPLETED": "N"},
+                "select": ["ID", "SUBJECT", "RESPONSIBLE_ID"]
+            }),
+        )
+        .await?;
+    let ids: Vec<_> = activities
+        .as_array()
+        .ok_or("Expected rows")?
+        .iter()
+        .filter_map(|row| row.get("RESPONSIBLE_ID"))
+        .collect();
+    if !ids.is_empty() {
+        let users: Value = client
+            .call_json("user.get", &json!({"FILTER": {"ID": ids}}))
+            .await?;
+        for user in users.as_array().ok_or("Expected users")? {
+            println!("{}", user["ID"]);
+        }
+    }
+    ```
+
 {% endlist %}
 
 ## Продолжите изучение

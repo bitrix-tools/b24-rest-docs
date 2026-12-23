@@ -237,6 +237,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"PAYMENT_ID": 1, "PAY_SYSTEM_ID": 1});
+    let result: Value = client.call_json("sale.paysystem.pay.payment", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

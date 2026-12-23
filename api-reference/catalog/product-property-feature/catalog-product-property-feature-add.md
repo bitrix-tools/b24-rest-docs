@@ -306,6 +306,21 @@
     fmt.Println(item.FeatureID, item.ID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "propertyId": 901,
+            "moduleId": "iblock",
+            "featureId": "LIST_PAGE_SHOW",
+            "isEnabled": "Y"
+        }
+    });
+    let result: Value = client.call_json("catalog.productPropertyFeature.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

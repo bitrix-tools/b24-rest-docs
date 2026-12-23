@@ -224,6 +224,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"resourceId": 15});
+    let result: Value = client.call_json("booking.v1.resource.slots.unset", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

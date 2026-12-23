@@ -342,6 +342,17 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "select": ["id", "productId", "ratio", "isDefault"],
+        "filter": [["productId", "=", 6461]]
+    });
+    let result: Value = client.call_json("catalog.ratio.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

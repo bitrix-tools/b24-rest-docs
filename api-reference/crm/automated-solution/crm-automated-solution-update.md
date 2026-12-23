@@ -257,6 +257,14 @@
         fmt.Println(item.ID, item.Title)
         ```
 
+    - Rust
+
+        ```rust
+        // REST v1
+        let params = json!({"id": 238, "fields": {"title": "HR & Customer Success"}});
+        let result: Value = client.call_json("crm.automatedsolution.update", &params).await?;
+        ```
+
     {% endlist %}
 
 2. Изменить список привязанных смарт-процессов
@@ -450,6 +458,14 @@
         fmt.Println(item.ID, item.Title)
         ```
 
+    - Rust
+
+        ```rust
+        // REST v1
+        let params = json!({"id": 238, "fields": {"typeIds": [14]}});
+        let result: Value = client.call_json("crm.automatedsolution.update", &params).await?;
+        ```
+
     {% endlist %}
 
 3. Отвязать все смарт-процессы
@@ -640,6 +656,14 @@
         	return fmt.Errorf("разбор ответа: %w", err)
         }
         fmt.Println(item.ID, item.Title)
+        ```
+
+    - Rust
+
+        ```rust
+        // REST v1
+        let params = json!({"id": 238, "fields": {"typeIds": []}});
+        let result: Value = client.call_json("crm.automatedsolution.update", &params).await?;
         ```
 
     {% endlist %}

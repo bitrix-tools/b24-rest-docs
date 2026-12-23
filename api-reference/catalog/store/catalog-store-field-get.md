@@ -320,6 +320,14 @@
     fmt.Println(field.Name, field.Type, field.Editable)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"name": "address"});
+    let result: Value = client.call_json("catalog.store.field.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

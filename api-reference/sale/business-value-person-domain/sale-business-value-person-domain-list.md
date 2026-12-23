@@ -319,6 +319,20 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "select": ["personTypeId"],
+        "filter": {"=domain": "I"},
+        "order": {"personTypeId": "DESC"}
+    });
+    let page = client.call("sale.businessValuePersonDomain.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

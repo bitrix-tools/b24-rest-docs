@@ -325,6 +325,16 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({"filter": {"=CATEGORY": "text"}, "limit": 2});
+    let page = client.call("ai.engine.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

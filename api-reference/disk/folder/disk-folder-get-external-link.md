@@ -227,6 +227,14 @@
     fmt.Println("результат:", value)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 8930});
+    let result: Value = client.call_json("disk.folder.getExternalLink", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

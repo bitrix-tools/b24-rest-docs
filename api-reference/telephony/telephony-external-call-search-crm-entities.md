@@ -251,6 +251,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"PHONE_NUMBER": "79062195047"});
+    let result: Value = client.call_json("telephony.externalCall.searchCrmEntities", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

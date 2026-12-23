@@ -105,6 +105,12 @@
         filter: ['title' => 'Закупка оборудования'] // название смарт-процесса
     );
     ```
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("crm.type.list", &json!({"filter": {"title": "Закупка оборудования"}})).await?;
+    ```
+
 {% endlist %}
 
 В результате получим `id` — это порядковый номер смарт-процесса в Битрикс24. В примере `id`: `7`.
@@ -267,6 +273,25 @@
         ]
     );
     ```
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("userfieldconfig.add", &json!({
+        "moduleId": "crm",
+        "field": {
+            "entityId": "CRM_7",
+            "fieldName": "UF_CRM_7_NEW_REST_LIST",
+            "userTypeId": "enumeration",
+            "multiple": "Y",
+            "editFormLabel": {"ru": "Список характеристик", "en": "List of characteristics"},
+            "enum": [
+                {"value": "Характеристика 1", "def": "N", "sort": 100},
+                {"value": "Характеристика 2", "def": "Y", "sort": 200}
+            ]
+        }
+    })).await?;
+    ```
+
 {% endlist %}
 
 В результате получим данные созданного поля. Сохраните `id` — он понадобится, чтобы изменить поле методом [userfieldconfig.update](../../api-reference/crm/universal/userfieldconfig/userfieldconfig-update.md) или удалить его методом [userfieldconfig.delete](../../api-reference/crm/universal/userfieldconfig/userfieldconfig-delete.md).
@@ -389,6 +414,12 @@
         ]
     )->getResponseData()->getResult();
     ```
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("userfieldconfig.list", &json!({"moduleId": "crm", "filter": {"entityId": "CRM_7"}})).await?;
+    ```
+
 {% endlist %}
 
 Сценарий выполнен, если в массиве `fields` есть объект с `fieldName`: `UF_CRM_7_NEW_REST_LIST`, а его `userTypeId` равен `enumeration` и `multiple` равен `Y`.

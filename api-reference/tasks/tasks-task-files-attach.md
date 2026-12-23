@@ -250,6 +250,14 @@
     fmt.Println(item.AttachmentID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"taskId": 8017, "fileId": 1065});
+    let result: Value = client.call_json("tasks.task.files.attach", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

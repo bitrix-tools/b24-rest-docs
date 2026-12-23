@@ -486,6 +486,36 @@
     fmt.Println(item.ID, item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "iblockId": 25,
+            "name": "Монтаж кондиционера",
+            "code": "ac_installation",
+            "xmlId": "srv-ac-01",
+            "sort": 200,
+            "vatId": 9,
+            "vatIncluded": "Y",
+            "measure": 9,
+            "previewText": "Установка сплит-системы мощностью до 3,5 кВт",
+            "detailText": "<p>Монтаж внутреннего и наружного блоков</p>",
+            "detailTextType": "html",
+            "previewPicture": {
+                "fileData": [
+                    "ac.png",
+                    "iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAEUlEQVR4nGPQqDiBFTEMLQkAAtVaAcSRe60AAAAASUVORK5CYII="
+                ]
+            },
+            "property301": "SRV-AC-01",
+            "property303": "Климат-Сервис"
+        }
+    });
+    let result: Value = client.call_json("catalog.product.service.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

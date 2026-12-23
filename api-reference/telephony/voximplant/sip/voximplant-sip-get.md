@@ -411,6 +411,18 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "FILTER": {"CONFIG_ID": [3, 7, 9]},
+        "SORT": "CONFIG_ID",
+        "ORDER": "ASC"
+    });
+    let result: Value = client.call_json("voximplant.sip.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

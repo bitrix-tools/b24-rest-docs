@@ -309,6 +309,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 11, "codes": ["U45", "DR7", "SG3_A"]});
+    let result: Value = client.call_json("landing.role.setAccessCodes", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

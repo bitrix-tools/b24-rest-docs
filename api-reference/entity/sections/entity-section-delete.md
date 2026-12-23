@@ -237,6 +237,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({"ENTITY": "dish", "ID": 673});
+    let result: Value = client.call_json("entity.section.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -369,6 +369,18 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "filter": [["contactId", "=", 3219]],
+        "order": {"typeId": "asc"},
+        "pagination": {"limit": 50}
+    });
+    let result: Value = client.call_json("crm.contact.address.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

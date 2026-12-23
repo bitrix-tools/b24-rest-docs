@@ -277,6 +277,14 @@
     fmt.Println(out.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"templateId": 117, "taskIds": [4401]});
+    let result: Value = client.call_json("tasks.template.relation.related.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

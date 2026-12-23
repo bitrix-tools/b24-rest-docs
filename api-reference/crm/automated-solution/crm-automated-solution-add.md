@@ -255,6 +255,14 @@
         fmt.Println(item.ID, item.Title)
         ```
 
+    - Rust
+
+        ```rust
+        // REST v1
+        let params = json!({"fields": {"title": "HR", "typeIds": [1, 2, 3]}});
+        let result: Value = client.call_json("crm.automatedsolution.add", &params).await?;
+        ```
+
     {% endlist %}
 
 2. Создать цифровое рабочее место без смарт-процессов
@@ -437,6 +445,14 @@
         	return fmt.Errorf("разбор ответа: %w", err)
         }
         fmt.Println(item.ID, item.Title)
+        ```
+
+    - Rust
+
+        ```rust
+        // REST v1
+        let params = json!({"fields": {"title": "HR"}});
+        let result: Value = client.call_json("crm.automatedsolution.add", &params).await?;
         ```
 
     {% endlist %}

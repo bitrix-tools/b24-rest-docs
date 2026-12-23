@@ -334,6 +334,18 @@
     fmt.Println(item.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "lid": 351,
+        "block": 26723,
+        "params": {"AFTER_ID": 6429, "RETURN_CONTENT": "Y"}
+    });
+    let result: Value = client.call_json("landing.landing.moveblock", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

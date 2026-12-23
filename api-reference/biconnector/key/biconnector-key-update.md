@@ -273,6 +273,14 @@
     fmt.Println("ключ изменен:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({"id": 15, "fields": {"ACTIVE": "Y"}});
+    let result: Value = client.call_json("biconnector.key.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

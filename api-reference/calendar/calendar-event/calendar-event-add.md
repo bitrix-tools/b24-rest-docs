@@ -683,6 +683,45 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "type": "user",
+        "ownerId": 2,
+        "name": "New Event Name",
+        "description": "Description for event",
+        "from": "2024-06-14",
+        "to": "2024-06-14",
+        "skip_time": "Y",
+        "section": 5,
+        "color": "#9cbe1c",
+        "text_color": "#283033",
+        "accessibility": "absent",
+        "importance": "normal",
+        "is_meeting": "Y",
+        "private_event": "N",
+        "remind": [{"type": "min", "count": 20}],
+        "location": "London",
+        "attendees": [1, 2, 3],
+        "meeting": {
+            "notify": true,
+            "reinvite": false,
+            "allow_invite": false,
+            "hide_guests": false
+        },
+        "rrule": {
+            "FREQ": "WEEKLY",
+            "BYDAY": ["MO", "WE"],
+            "COUNT": 10,
+            "INTERVAL": 1
+        },
+        "crm_fields": ["C_5", "L_11"]
+    });
+    let result: Value = client.call_json("calendar.event.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ### Как добавить повторяемое событие в календарь компании
@@ -1121,6 +1160,46 @@
     	return fmt.Errorf("разбор ответа: %w", err)
     }
     fmt.Println("идентификатор:", newID)
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "type": "company_calendar",
+        "ownerId": 0,
+        "from": "2025-01-31T18:00:00",
+        "to": "2025-01-31T20:00:00",
+        "section": 1,
+        "name": "Важная встреча",
+        "skip_time": "N",
+        "timezone_from": "Europe/Moscow",
+        "timezone_to": "Europe/Moscow",
+        "description": "Описание события",
+        "color": "#FF0000",
+        "text_color": "#000000",
+        "accessibility": "busy",
+        "importance": "high",
+        "private_event": "N",
+        "rrule": {
+            "FREQ": "WEEKLY",
+            "COUNT": 10,
+            "INTERVAL": 1,
+            "BYDAY": ["MO", "WE", "FR"]
+        },
+        "is_meeting": "Y",
+        "location": "Конференц-зал",
+        "remind": [{"type": "min", "count": 30}],
+        "attendees": [29, 93],
+        "meeting": {
+            "notify": true,
+            "reinvite": false,
+            "allow_invite": true,
+            "hide_guests": false
+        }
+    });
+    let result: Value = client.call_json("calendar.event.add", &params).await?;
     ```
 
 {% endlist %}

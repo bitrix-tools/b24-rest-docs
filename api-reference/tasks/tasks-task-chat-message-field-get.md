@@ -337,6 +337,25 @@
     fmt.Println(item.Name, item.Type)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "name": "taskId",
+        "select": [
+            "name",
+            "type",
+            "title",
+            "description",
+            "filterable",
+            "sortable",
+            "multiple"
+        ]
+    });
+    let result: Value = client.call_json("tasks.task.chat.message.field.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

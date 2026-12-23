@@ -237,6 +237,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"flowId": 517});
+    let result: Value = client.call_json("tasks.flow.Flow.pin", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

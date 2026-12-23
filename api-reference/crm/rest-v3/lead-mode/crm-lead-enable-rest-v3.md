@@ -231,6 +231,13 @@
     fmt.Println(mode.Enabled)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let result: Value = client.call_json("crm.lead.enable", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

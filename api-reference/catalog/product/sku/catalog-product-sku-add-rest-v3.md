@@ -502,6 +502,23 @@
     fmt.Println(item.ID, item.Name, item.Type)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "fields": {
+            "iblockId": 25,
+            "name": "Футболка",
+            "code": "futbolka",
+            "iblockSectionId": 31,
+            "previewText": "Футболка из хлопка",
+            "sort": 100
+        }
+    });
+    let result: Value = client.call_json("catalog.product.sku.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -334,6 +334,64 @@
     echo '</PRE>';
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "fields": {
+            "ORDER_TOPIC": "Счет для юр. лица",
+            "STATUS_ID": "P",
+            "DATE_INSERT": "2030-03-01T12:00:00+03:00",
+            "PAY_VOUCHER_DATE": "2030-03-01T12:00:00+03:00",
+            "PAY_VOUCHER_NUM": "876",
+            "DATE_MARKED": "2030-03-01T12:00:00+03:00",
+            "REASON_MARKED": "Счет оплачен сразу.",
+            "COMMENTS": "комментарий менеджера",
+            "USER_DESCRIPTION": "комментарий для клиента",
+            "DATE_BILL": "2030-03-01T12:00:00+03:00",
+            "DATE_PAY_BEFORE": "2030-03-01T12:00:00+03:00",
+            "RESPONSIBLE_ID": 1,
+            "UF_DEAL_ID": 10,
+            "UF_COMPANY_ID": 5,
+            "UF_CONTACT_ID": 2,
+            "PERSON_TYPE_ID": 2,
+            "PAY_SYSTEM_ID": 6,
+            "INVOICE_PROPERTIES": {
+                "COMPANY": "ООО \"Новые технологии\"",
+                "COMPANY_ADR": "543000 Москва, ул. Песчаная, д. 15, оф. 55 (юр)",
+                "INN": "",
+                "KPP": "",
+                "CONTACT_PERSON": "Борис Соколов",
+                "EMAIL": "pr@logistics-north.com",
+                "PHONE": "8 (495) 234-54-32",
+                "FAX": "",
+                "ZIP": "",
+                "CITY": "",
+                "LOCATION": "",
+                "ADDRESS": ""
+            },
+            "PRODUCT_ROWS": [
+                {
+                    "ID": 0,
+                    "PRODUCT_ID": 438,
+                    "PRODUCT_NAME": "Товар 01",
+                    "QUANTITY": 1,
+                    "PRICE": 100
+                },
+                {
+                    "ID": 0,
+                    "PRODUCT_ID": 515,
+                    "PRODUCT_NAME": "Товар 77",
+                    "QUANTITY": 1,
+                    "PRICE": 118
+                }
+            ]
+        }
+    });
+    let result: Value = client.call_json("crm.invoice.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ### Пример 2
@@ -606,6 +664,59 @@
     echo '<PRE>';
     print_r($result);
     echo '</PRE>';
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "fields": {
+            "ORDER_TOPIC": "Счет для физ. лица",
+            "STATUS_ID": "P",
+            "DATE_INSERT": "2030-03-01T12:00:00+03:00",
+            "PAY_VOUCHER_DATE": "2030-03-01T12:00:00+03:00",
+            "PAY_VOUCHER_NUM": "876",
+            "DATE_MARKED": "2030-03-01T12:00:00+03:00",
+            "REASON_MARKED": "оплатили",
+            "COMMENTS": "комментарий",
+            "USER_DESCRIPTION": "комментарий клиенту",
+            "DATE_BILL": "2030-03-01T12:00:00+03:00",
+            "DATE_PAY_BEFORE": "2030-03-01T12:00:00+03:00",
+            "RESPONSIBLE_ID": 1,
+            "UF_DEAL_ID": 8,
+            "UF_COMPANY_ID": 0,
+            "UF_CONTACT_ID": 3,
+            "PERSON_TYPE_ID": 1,
+            "PAY_SYSTEM_ID": 6,
+            "INVOICE_PROPERTIES": {
+                "FIO": "Глеб Титов",
+                "EMAIL": "boss@yt-soft.net",
+                "PHONE": "",
+                "ZIP": "",
+                "CITY": "",
+                "LOCATION": "",
+                "ADDRESS": ""
+            },
+            "PRODUCT_ROWS": [
+                {
+                    "ID": 0,
+                    "PRODUCT_ID": 438,
+                    "PRODUCT_NAME": "Товар 01",
+                    "QUANTITY": 1,
+                    "PRICE": 100
+                },
+                {
+                    "ID": 0,
+                    "PRODUCT_ID": 515,
+                    "PRODUCT_NAME": "Товар 77",
+                    "QUANTITY": 1,
+                    "PRICE": 118
+                }
+            ]
+        }
+    });
+    let result: Value = client.call_json("crm.invoice.add", &params).await?;
     ```
 
 {% endlist %}

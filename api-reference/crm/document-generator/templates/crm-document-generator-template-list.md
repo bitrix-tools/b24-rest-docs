@@ -448,6 +448,21 @@ const order = {
     fmt.Printf("%s\n", raw)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "select": ["id", "name", "region", "entityTypeId", "users"],
+        "order": {"id": "desc"},
+        "filter": {"region": "ru", "active": "Y"},
+        "start": 0
+    });
+    let page = client.call("crm.documentgenerator.template.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -250,6 +250,14 @@
     fmt.Println("полей в ответе:", len(keys))
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"ACCESS": ["G2", "AU"]});
+    let result: Value = client.call_json("access.name", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

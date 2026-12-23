@@ -196,6 +196,17 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": "your_product_id",
+        "fields": {"CURRENCY_ID": "RUB", "PRICE": 5000}
+    });
+    let result: Value = client.call_json("crm.product.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ### Пример 2

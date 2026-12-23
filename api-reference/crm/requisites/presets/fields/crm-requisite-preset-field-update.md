@@ -321,6 +321,22 @@ API требует указать значение в этом поле. Есл�
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "ID": 1,
+        "preset": {"ID": 27},
+        "fields": {
+            "FIELD_NAME": "RQ_NAME",
+            "FIELD_TITLE": "Имя",
+            "IN_SHORT_LIST": "Y"
+        }
+    });
+    let result: Value = client.call_json("crm.requisite.preset.field.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -309,6 +309,18 @@
     fmt.Println(item.FileID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "CALL_ID": "externalCall.716f1cb73def9700a23842adf9c4c568.1773130779",
+        "FILENAME": "call-001.mp3",
+        "FILE_CONTENT": std::env::var("B24_FILE_BASE64")?
+    });
+    let result: Value = client.call_json("telephony.externalCall.attachRecord", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

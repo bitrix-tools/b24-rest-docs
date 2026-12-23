@@ -278,6 +278,14 @@
     fmt.Println(out.Item.Name, out.Item.Description)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"name": "from"});
+    let result: Value = client.call_json("booking.resource.slots.field.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

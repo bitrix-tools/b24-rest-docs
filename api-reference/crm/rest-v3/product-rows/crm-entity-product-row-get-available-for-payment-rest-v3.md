@@ -301,6 +301,17 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "ownerId": 37,
+        "select": ["id", "productId", "productName", "price", "quantity"]
+    });
+    let result: Value = client.call_json("crm.smartprocess1038.productrow.getavailableforpayment", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

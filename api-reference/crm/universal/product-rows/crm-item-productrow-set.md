@@ -447,6 +447,31 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "ownerType": "D",
+        "ownerId": 13143,
+        "productRows": [
+            {
+                "productId": 9621,
+                "price": 99999.99,
+                "quantity": 1,
+                "sort": 10
+            },
+            {
+                "productId": 9623,
+                "price": 15900,
+                "quantity": 2,
+                "sort": 10
+            }
+        ]
+    });
+    let result: Value = client.call_json("crm.item.productrow.set", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Ответ в случае успеха

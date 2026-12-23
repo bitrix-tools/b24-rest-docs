@@ -277,6 +277,19 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "CODE": "provider1",
+        "HANDLER": "https://provider.example/api/new-handler",
+        "NAME": "Provider 1 Updated",
+        "DESCRIPTION": "Обновленное описание"
+    });
+    let result: Value = client.call_json("messageservice.sender.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -237,6 +237,14 @@
     fmt.Println("получено:", len(items))
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 645});
+    let result: Value = client.call_json("landing.site.getRights", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

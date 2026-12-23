@@ -298,6 +298,17 @@
     fmt.Println(item.Name, item.Type)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "name": "entityTypeId",
+        "select": ["name", "type", "requiredGroups", "editableGroups"]
+    });
+    let result: Value = client.call_json("catalog.document.contractor.field.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

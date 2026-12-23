@@ -282,6 +282,14 @@
     fmt.Println(requisite.ID, requisite.Created)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"companyId": 3159, "inn": "7701234567"});
+    let result: Value = client.call_json("crm.company.requisite.addbyinn", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -195,6 +195,13 @@
     fmt.Println(item.Result, item.NewCounter)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let result: Value = client.call_json("im.notify.read.all", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

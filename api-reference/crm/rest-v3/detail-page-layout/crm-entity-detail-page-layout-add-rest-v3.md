@@ -490,6 +490,32 @@
     fmt.Println(created.ID)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "categoryId": 0,
+        "fields": {
+            "name": "Карточка для отдела закупок",
+            "configuration": [
+                {
+                    "name": "main",
+                    "title": "О заявке",
+                    "elements": [
+                        {"name": "TITLE"},
+                        {"name": "STAGE_ID"},
+                        {"name": "OPPORTUNITY_WITH_CURRENCY"},
+                        {"name": "ASSIGNED_BY_ID"}
+                    ]
+                }
+            ],
+            "audience": [{"type": "department", "id": 47}]
+        }
+    });
+    let result: Value = client.call_json("crm.smartprocess1038.detailpagelayout.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

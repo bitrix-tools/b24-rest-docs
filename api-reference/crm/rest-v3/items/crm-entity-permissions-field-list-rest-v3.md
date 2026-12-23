@@ -291,6 +291,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"select": ["name", "type", "description"]});
+    let result: Value = client.call_json("crm.deal.permissions.field.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

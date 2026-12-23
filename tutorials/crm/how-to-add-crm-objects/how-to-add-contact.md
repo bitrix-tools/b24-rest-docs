@@ -743,6 +743,47 @@
         echo json_encode(['message' => 'Не удалось создать контакт, попробуйте позже']);
     }
     ```
+- Rust
+
+    [Подготовьте клиент Rust SDK](../../../sdk/b24rustsdk/index.md) и вставьте код в функцию `run` перед `Ok(())`.
+
+    Пример показывает серверную часть после проверки данных формы.
+
+    ```rust
+    let created: Value = client
+        .call_json(
+            "crm.item.add",
+            &json!({
+                "entityTypeId": 3,
+                "fields": {
+                    "name": "Alex",
+                    "lastName": "Smith",
+                    "fm": [
+                        {
+                            "typeId": "EMAIL",
+                            "valueType": "WORK",
+                            "value": "demo@example.com"
+                        },
+                        {
+                            "typeId": "PHONE",
+                            "valueType": "WORK",
+                            "value": "+12025550123"
+                        }
+                    ]
+                }
+            }),
+        )
+        .await?;
+    let id = created["item"]["id"].as_u64().ok_or("Missing item ID")?;
+    let saved: Value = client
+        .call_json(
+            "crm.item.get",
+            &json!({"entityTypeId": 3, "id": id}),
+        )
+        .await?;
+    println!("{}", saved["item"]["id"]);
+    ```
+
 {% endlist %}
 
 ## Проверим результат

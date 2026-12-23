@@ -268,6 +268,21 @@
     echo '</PRE>';
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "filter": {
+            "=MESSAGE_ID": "b0c7f7c2a3f1e4d5c6b7a8f9e0d1c2b3",
+            "=EVENT_NAME": "ONCRMLEADADD",
+            ">=ID": 1
+        },
+        "auth_connector": "BxTest"
+    });
+    let result: Value = client.call_json("event.offline.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

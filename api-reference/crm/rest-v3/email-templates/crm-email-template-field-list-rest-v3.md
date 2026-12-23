@@ -267,6 +267,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"select": ["name", "type"]});
+    let result: Value = client.call_json("crm.emailtemplate.field.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

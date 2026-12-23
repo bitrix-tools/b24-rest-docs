@@ -386,6 +386,25 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "TASKID": 13,
+        "ITEMID": 475,
+        "FIELDS": {
+            "TITLE": "Подготовить отчет",
+            "PARENT_ID": 447,
+            "SORT_INDEX": 100,
+            "IS_COMPLETE": "N",
+            "IS_IMPORTANT": "N",
+            "MEMBERS": {"547": {"TYPE": "A"}, "125": {"TYPE": "U"}}
+        }
+    });
+    let result: Value = client.call_json("task.checklistitem.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -316,6 +316,20 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {"productId": 1, "type": "MORE_PHOTO"},
+        "fileContent": [
+            "photo.png",
+            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg=="
+        ]
+    });
+    let result: Value = client.call_json("catalog.productImage.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

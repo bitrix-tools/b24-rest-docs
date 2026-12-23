@@ -352,6 +352,28 @@
     fmt.Println(result.ID)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "fields": {
+            "name": "Номер договора",
+            "template": "Д-{NUMBER}",
+            "settings": {
+                "sequence": {
+                    "start": 100,
+                    "step": 1,
+                    "length": 5,
+                    "padString": "0",
+                    "periodicBy": "year"
+                }
+            }
+        }
+    });
+    let result: Value = client.call_json("crm.document.template.numerator.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

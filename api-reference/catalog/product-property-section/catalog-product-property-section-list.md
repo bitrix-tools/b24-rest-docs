@@ -338,6 +338,26 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "select": [
+            "propertyId",
+            "smartFilter",
+            "displayType",
+            "displayExpanded",
+            "filterHint"
+        ],
+        "filter": {"propertyId": 901},
+        "order": {"propertyId": "ASC"}
+    });
+    let page = client.call("catalog.productPropertySection.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

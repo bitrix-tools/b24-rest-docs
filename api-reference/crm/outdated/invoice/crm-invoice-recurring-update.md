@@ -241,6 +241,29 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": "your_recurring_invoice_id",
+        "fields": {
+            "SEND_BILL": "Y",
+            "EMAIL_ID": 136,
+            "PARAMS": {
+                "MODE": "month",
+                "TYPE": 2,
+                "INTERVAL": 3,
+                "WEEKDAY": "Monday",
+                "NUM_WEEKDAY_IN_MONTH": 4,
+                "DATE_PAY_BEFORE_OFFSET_TYPE": "day",
+                "DATE_PAY_BEFORE_OFFSET_VALUE": 15
+            }
+        }
+    });
+    let result: Value = client.call_json("crm.invoice.recurring.update", &params).await?;
+    ```
+
 {% endlist %}
 
 

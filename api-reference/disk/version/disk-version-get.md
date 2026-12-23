@@ -245,6 +245,14 @@
     fmt.Println(item.ID, item.ObjectID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 7169});
+    let result: Value = client.call_json("disk.version.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

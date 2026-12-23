@@ -375,6 +375,36 @@
   }
   ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "botId": 456,
+        "botToken": std::env::var("B24_BOT_TOKEN")?,
+        "dialogId": "chat2725",
+        "fields": {
+            "message": "Выберите действие",
+            "keyboard": {
+                "BOT_ID": 456,
+                "BUTTONS": [
+                    {
+                        "TEXT": "Открыть сайт",
+                        "LINK": "https://app.example/"
+                    },
+                    {"TYPE": "NEWLINE"},
+                    {
+                        "TEXT": "Подставить команду",
+                        "ACTION": "PUT",
+                        "ACTION_VALUE": "/help"
+                    }
+                ]
+            }
+        }
+    });
+    let result: Value = client.call_json("imbot.v2.Chat.Message.send", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Как обновить или удалить клавиатуру

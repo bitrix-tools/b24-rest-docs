@@ -228,6 +228,14 @@
     fmt.Println("результат:", value)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"USER_ID": 1269});
+    let result: Value = client.call_json("voximplant.user.activatePhone", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

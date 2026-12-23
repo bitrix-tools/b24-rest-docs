@@ -326,6 +326,23 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "DELIVERY_ID": 197,
+        "ACTIVE": "Y",
+        "CODE": "door_delivery",
+        "NAME": "Door Delivery",
+        "DESCRIPTION": "Door Delivery Description",
+        "TYPE": "checkbox",
+        "SORT": 100,
+        "PRICE": 99.99
+    });
+    let result: Value = client.call_json("sale.delivery.extra.service.add", &params).await?;
+    ```
+
 {% endlist %}
 
 Добавление услуги с типом `Список`:
@@ -646,6 +663,34 @@
     	return fmt.Errorf("разбор ответа: %w", err)
     }
     fmt.Println("идентификатор:", newID)
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "DELIVERY_ID": 198,
+        "ACTIVE": "Y",
+        "CODE": "cargo_type",
+        "NAME": "Cargo Type",
+        "DESCRIPTION": "Cargo Type Description",
+        "TYPE": "enum",
+        "SORT": 100,
+        "ITEMS": [
+            {
+                "TITLE": "Small Package(s)",
+                "CODE": "small_package",
+                "PRICE": 129.99
+            },
+            {
+                "TITLE": "Documents",
+                "CODE": "documents",
+                "PRICE": 69.99
+            }
+        ]
+    });
+    let result: Value = client.call_json("sale.delivery.extra.service.add", &params).await?;
     ```
 
 {% endlist %}

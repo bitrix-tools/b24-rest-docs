@@ -340,6 +340,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"ORDER": {"SORT": "ASC"}});
+    let result: Value = client.call_json("task.item.userfield.getlist", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

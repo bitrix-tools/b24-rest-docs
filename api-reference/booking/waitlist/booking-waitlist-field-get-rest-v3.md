@@ -276,6 +276,14 @@
     fmt.Println(out.Item.Name, out.Item.Description)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"name": "note"});
+    let result: Value = client.call_json("booking.waitlist.field.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

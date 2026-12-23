@@ -372,6 +372,17 @@
     fmt.Println(item.BasePrice, item.CanBuy)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 6791,
+        "fields": {"quantity": 7, "price": 10, "discountPrice": 990}
+    });
+    let result: Value = client.call_json("sale.basketitem.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

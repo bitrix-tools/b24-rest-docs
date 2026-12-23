@@ -262,6 +262,17 @@
     fmt.Println(item.IsBad, item.Content)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "content": "<div style=\"color:red\" onclick=\"alert(1)\"><iframe src=\"//evil.com\"></iframe></div>",
+        "splitter": "#AAA#"
+    });
+    let result: Value = client.call_json("landing.repo.checkContent", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

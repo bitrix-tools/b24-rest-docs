@@ -246,6 +246,14 @@
     fmt.Println(item.ID, item.DealID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 15});
+    let result: Value = client.call_json("crm.deal.recurring.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

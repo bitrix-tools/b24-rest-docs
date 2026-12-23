@@ -292,6 +292,14 @@
     fmt.Println(len(fields))
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"select": ["name", "type", "filterable", "sortable"]});
+    let result: Value = client.call_json("crm.form.field.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

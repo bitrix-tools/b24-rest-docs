@@ -146,6 +146,18 @@ URL обработчика из параметра `HANDLER` должен быт
     print_r($result);
     echo '</PRE>';
     ```
+- Rust
+
+    ```rust
+    // OAuth · REST v1
+    let result: Value = client.call_json("messageservice.sender.add", &json!({
+        "CODE": "provider1",
+        "TYPE": "SMS",
+        "HANDLER": std::env::var("HANDLER_URL")?,
+        "NAME": "СМС-провайдер"
+    })).await?;
+    ```
+
 {% endlist %}
 
 Если провайдер успешно зарегистрирован, метод вернет `true`.
@@ -368,6 +380,17 @@ http_response_code(200);
     print_r($result);
     echo '</PRE>';
     ```
+- Rust
+
+    ```rust
+    // OAuth · REST v1
+    let result: Value = client.call_json("messageservice.message.status.update", &json!({
+        "CODE": "provider1",
+        "MESSAGE_ID": std::env::var("MESSAGE_ID")?,
+        "STATUS": "delivered"
+    })).await?;
+    ```
+
 {% endlist %}
 
 Если статус успешно обновлен, метод вернет `true`.

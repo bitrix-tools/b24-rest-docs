@@ -258,6 +258,14 @@
     fmt.Println(item.CookiesUse, item.CookiesAgreementID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 205});
+    let result: Value = client.call_json("landing.site.getadditionalfields", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

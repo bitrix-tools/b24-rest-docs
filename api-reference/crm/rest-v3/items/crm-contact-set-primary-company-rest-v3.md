@@ -271,6 +271,14 @@
     fmt.Println(updated.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": 3215, "companyId": 3159});
+    let result: Value = client.call_json("crm.contact.setprimarycompany", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

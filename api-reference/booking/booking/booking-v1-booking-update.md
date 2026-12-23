@@ -388,6 +388,31 @@ ID ресурсов можно получить методом [booking.v1.resou
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 10,
+        "fields": {
+            "name": "Название",
+            "description": "Описание",
+            "resourceIds": [1, 2, 3],
+            "datePeriod": {
+                "from": {
+                    "timestamp": 1723446900,
+                    "timezone": "Europe/Moscow"
+                },
+                "to": {
+                    "timestamp": 1723447800,
+                    "timezone": "Europe/Moscow"
+                }
+            }
+        }
+    });
+    let result: Value = client.call_json("booking.v1.booking.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

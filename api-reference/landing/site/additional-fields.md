@@ -187,6 +187,19 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 333,
+        "fields": {
+            "ADDITIONAL_FIELDS": {"THEMEFONTS_CODE": "Roboto", "UP_SHOW": "Y"}
+        }
+    });
+    let result: Value = client.call_json("landing.site.update", &params).await?;
+    ```
+
 {% endlist %}
 
 Метод вернет `"result": true`. Ответ метода [landing.site.getadditionalfields](./landing-site-get-additional-fields.md) для этого сайта после записи — в нем заполненные поля сайта и поля `SETTINGS_*` со значениями по умолчанию:

@@ -340,6 +340,29 @@
     fmt.Println("результат:", value)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 999,
+        "fields": {
+            "COMMENT": "Comment was changed",
+            "FILES": [
+                [
+                    "1.gif",
+                    "R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="
+                ],
+                [
+                    "2.gif",
+                    "R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="
+                ]
+            ]
+        }
+    });
+    let result: Value = client.call_json("crm.timeline.comment.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

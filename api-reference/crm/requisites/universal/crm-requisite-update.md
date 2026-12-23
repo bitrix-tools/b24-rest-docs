@@ -441,6 +441,22 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 27,
+        "fields": {
+            "RQ_OKPO": "80715150",
+            "RQ_OKTMO": "45381000000",
+            "UF_CRM_1707997209": "78",
+            "UF_CRM_1708012333": "Категория 3"
+        }
+    });
+    let result: Value = client.call_json("crm.requisite.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

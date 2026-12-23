@@ -328,6 +328,19 @@
         }
         ```
 
+    - Rust
+
+        ```rust
+        // REST v1
+        let params = json!({
+            "entityTypeId": 2,
+            "userId": 1,
+            "scope": "C",
+            "extras": {"dealCategoryId": 9}
+        });
+        let result: Value = client.call_json("crm.item.details.configuration.get", &params).await?;
+        ```
+
     {% endlist %}
 
 2. Получить личную конфигурацию карточки элементов смарт-процесса с `entityTypeId = 1032` в воронке с `id = 5`
@@ -565,6 +578,14 @@
         for _, it := range items {
         	fmt.Println(it.Name, it.Title)
         }
+        ```
+
+    - Rust
+
+        ```rust
+        // REST v1
+        let params = json!({"entityTypeId": 1032, "extras": {"categoryId": 5}});
+        let result: Value = client.call_json("crm.item.details.configuration.get", &params).await?;
         ```
 
     {% endlist %}

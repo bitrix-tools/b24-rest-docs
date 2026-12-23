@@ -242,6 +242,14 @@
     fmt.Println(item.Color, item.ID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": "N"});
+    let result: Value = client.call_json("sale.status.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

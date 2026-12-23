@@ -577,6 +577,85 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "botId": 456,
+        "botToken": std::env::var("B24_BOT_TOKEN")?,
+        "dialogId": "chat20921",
+        "fields": {
+            "message": "У вас новое уведомление",
+            "attach": [
+                {
+                    "USER": {
+                        "NAME": "Уведомления Mantis",
+                        "AVATAR": "https://app.example/bitrix/images/mantis2.jpg",
+                        "LINK": "https://app.example/"
+                    }
+                },
+                {
+                    "LINK": {
+                        "NAME": "Открыть Mantis из внешней сети",
+                        "LINK": "https://app.example/"
+                    }
+                },
+                {"DELIMITER": {"SIZE": 200, "COLOR": "#c6c6c6"}},
+                {
+                    "GRID": [
+                        {
+                            "NAME": "Проект",
+                            "VALUE": "BUGS",
+                            "DISPLAY": "LINE",
+                            "WIDTH": 100
+                        },
+                        {
+                            "NAME": "Категория",
+                            "VALUE": "im",
+                            "DISPLAY": "LINE",
+                            "WIDTH": 100
+                        }
+                    ]
+                },
+                {
+                    "GRID": [
+                        {
+                            "NAME": "Сводка",
+                            "VALUE": "Требуется реализовать возможность добавлять структурированные сущности в сообщения и уведомления мессенджера.",
+                            "DISPLAY": "BLOCK"
+                        }
+                    ]
+                },
+                {"DELIMITER": {"SIZE": 200, "COLOR": "#c6c6c6"}},
+                {
+                    "GRID": [
+                        {
+                            "NAME": "Новое обращение",
+                            "VALUE": "",
+                            "DISPLAY": "ROW",
+                            "WIDTH": 100
+                        },
+                        {
+                            "NAME": "Назначено",
+                            "VALUE": "Шеленков Евгений",
+                            "DISPLAY": "ROW",
+                            "WIDTH": 100
+                        },
+                        {
+                            "NAME": "Дедлайн",
+                            "VALUE": "04.11.2015 17:50:43",
+                            "DISPLAY": "ROW",
+                            "WIDTH": 100
+                        }
+                    ]
+                }
+            ]
+        }
+    });
+    let result: Value = client.call_json("imbot.v2.Chat.Message.send", &params).await?;
+    ```
+
 {% endlist %}
 
 ### Результат: карточка баг-трекера {#example-bugtracker-result}
@@ -777,6 +856,35 @@
     } else {
         echo 'Message ID: ' . $result['result']['id'];
     }
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "botId": 456,
+        "botToken": std::env::var("B24_BOT_TOKEN")?,
+        "dialogId": "chat20921",
+        "fields": {
+            "message": "У вас новое уведомление",
+            "attach": {
+                "BLOCKS": [
+                    {
+                        "MESSAGE": "Коллеги, обновление [B]im 16.0.0[/B] проверено и готово к выгрузке.[BR]Необходимо поставить тег.[BR]В обновление больше не подкладываем."
+                    },
+                    {
+                        "IMAGE": [
+                            {
+                                "LINK": "https://app.example/bitrix/images/win.jpg"
+                            }
+                        ]
+                    }
+                ]
+            }
+        }
+    });
+    let result: Value = client.call_json("imbot.v2.Chat.Message.send", &params).await?;
     ```
 
 {% endlist %}

@@ -229,6 +229,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({"CONNECTOR": "myconnector", "LINE": 107, "ACTIVE": "1"});
+    let result: Value = client.call_json("imconnector.activate", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

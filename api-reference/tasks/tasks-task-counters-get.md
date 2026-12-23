@@ -266,6 +266,14 @@
     fmt.Println("полей в ответе:", len(keys))
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"userId": 547, "groupId": 0, "type": "view_all"});
+    let result: Value = client.call_json("tasks.task.counters.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

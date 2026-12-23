@@ -225,6 +225,14 @@
     fmt.Println(item.Line, item.Connector)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({"CONNECTOR": "myconnector", "LINE": "12"});
+    let result: Value = client.call_json("imconnector.status", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -289,6 +289,19 @@
     fmt.Println(item.Success, item.EventID)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "messageId": 15,
+        "dateFrom": "2026-04-15 10:00:00",
+        "dateTo": "2026-04-15 11:00:00",
+        "name": "Встреча по договору"
+    });
+    let result: Value = client.call_json("mail.message.createcalendarevent", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

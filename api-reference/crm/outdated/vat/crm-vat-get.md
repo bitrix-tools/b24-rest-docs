@@ -175,6 +175,14 @@
     fmt.Println(item.ID, item.Active)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 7});
+    let result: Value = client.call_json("crm.vat.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -154,6 +154,12 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("crm.enum.ownertype", &json!({})).await?;
+    ```
+
 {% endlist %}
 
 У каждого типа объекта метод возвращает четыре поля:
@@ -340,6 +346,16 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("crm.item.list", &json!({
+        "entityTypeId": 177,
+        "select": ["id", "title"],
+        "filter": {"title": "Стиральная машина"}
+    })).await?;
+    ```
+
 {% endlist %}
 
 В результате получили `id`: `29` элемента смарт-процесса — вторую часть значения привязки.
@@ -468,6 +484,18 @@ Tb1 + "_" + 29 = Tb1_29
     if err := json.Unmarshal(res.Result, &added); err != nil {
     	return fmt.Errorf("разбор созданной задачи: %w", err)
     }
+    ```
+
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("tasks.task.add", &json!({
+        "fields": {
+            "TITLE": "task for test",
+            "RESPONSIBLE_ID": 1,
+            "UF_CRM_TASK": ["Tb1_29"]
+        }
+    })).await?;
     ```
 
 {% endlist %}
@@ -1094,6 +1122,12 @@ Tb1 + "_" + 29 = Tb1_29
     if err := json.Unmarshal(raw, &bindings); err != nil {
     	return fmt.Errorf("разбор привязок: %w", err)
     }
+    ```
+
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("tasks.task.get", &json!({"taskId": 3731, "select": ["ID", "UF_CRM_TASK"]})).await?;
     ```
 
 {% endlist %}

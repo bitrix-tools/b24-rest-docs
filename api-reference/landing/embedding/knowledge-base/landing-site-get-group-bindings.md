@@ -263,6 +263,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"groupId": 174});
+    let result: Value = client.call_json("landing.site.getGroupBindings", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

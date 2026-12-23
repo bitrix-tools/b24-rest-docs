@@ -323,6 +323,14 @@
     fmt.Println(item.Name, item.Type)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"name": "welcomeFormId", "select": ["name", "type", "title"]});
+    let result: Value = client.call_json("crm.form.openline.field.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

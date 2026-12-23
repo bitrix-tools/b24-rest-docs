@@ -360,6 +360,21 @@
     fmt.Println(item.ID, item.Title, item.Status)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 343,
+        "fields": {
+            "title": "Приход от поставщика ООО Альфа",
+            "dateDocument": "2026-10-22T10:00:00+03:00",
+            "total": 15000
+        }
+    });
+    let result: Value = client.call_json("catalog.document.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

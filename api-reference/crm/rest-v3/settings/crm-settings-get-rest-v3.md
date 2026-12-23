@@ -287,6 +287,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": "crm.deal.default_list_view"});
+    let result: Value = client.call_json("crm.settings.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -338,6 +338,17 @@
     fmt.Println(stage.StageID, stage.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": "UC_9AD50Y",
+        "fields": {"name": "Согласование цены", "color": "#FFA900"}
+    });
+    let result: Value = client.call_json("crm.quote.stage.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

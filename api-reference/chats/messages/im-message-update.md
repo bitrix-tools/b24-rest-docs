@@ -278,6 +278,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"MESSAGE_ID": 34239, "MESSAGE": "Обновленный текст"});
+    let result: Value = client.call_json("im.message.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

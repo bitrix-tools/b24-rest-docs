@@ -389,6 +389,29 @@
     fmt.Println("результат:", value)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "code": "myblockx",
+        "fields": {
+            "NAME": "Test block",
+            "DESCRIPTION": "Just try!",
+            "SECTIONS": "cover,about",
+            "PREVIEW": "https://app.example/images/b24_screen.png",
+            "CONTENT": "<section class=\"landing-block\"><div class=\"container\">Test</div></section>"
+        },
+        "manifest": {
+            "block": {"name": "Test block"},
+            "nodes": {
+                ".landing-block-node-text": {"name": "Text", "type": "text"}
+            }
+        }
+    });
+    let result: Value = client.call_json("landing.repo.register", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

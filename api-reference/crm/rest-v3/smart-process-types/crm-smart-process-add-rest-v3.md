@@ -389,6 +389,23 @@
     fmt.Println("entityTypeId:", created.ID)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "fields": {
+            "title": "Заявки поставщикам",
+            "code": "supplier_requests",
+            "description": "Заявки на поставку товаров",
+            "isCategoriesEnabled": true,
+            "isStagesEnabled": true,
+            "isClientEnabled": true
+        }
+    });
+    let result: Value = client.call_json("crm.smartprocess.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

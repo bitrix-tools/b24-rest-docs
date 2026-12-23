@@ -255,6 +255,14 @@
     fmt.Println(result.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": 1789});
+    let result: Value = client.call_json("catalog.product.property.enum.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

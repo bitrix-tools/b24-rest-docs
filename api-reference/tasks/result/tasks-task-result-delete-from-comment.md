@@ -232,6 +232,14 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"commentId": 3199});
+    let result: Value = client.call_json("tasks.task.result.deleteFromComment", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -335,6 +335,20 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "select": ["id", "propertyId", "value", "def", "sort", "xmlId"],
+        "filter": {"propertyId": 431},
+        "order": {"id": "ASC"}
+    });
+    let page = client.call("catalog.productPropertyEnum.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

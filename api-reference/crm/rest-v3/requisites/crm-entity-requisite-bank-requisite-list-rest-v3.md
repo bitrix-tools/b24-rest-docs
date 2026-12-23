@@ -355,6 +355,26 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "filter": ["requisiteId", "=", 549],
+        "select": [
+            "id",
+            "requisiteId",
+            "name",
+            "bankName",
+            "bik",
+            "bankAccountNumber"
+        ],
+        "order": {"name": "asc"},
+        "pagination": {"limit": 50}
+    });
+    let result: Value = client.call_json("crm.company.requisite.bankrequisite.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

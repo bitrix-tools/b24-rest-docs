@@ -281,6 +281,14 @@
     fmt.Println(copied.ID, copied.Title, copied.Replicate)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": 143});
+    let result: Value = client.call_json("tasks.template.copy", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

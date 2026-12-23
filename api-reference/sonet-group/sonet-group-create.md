@@ -359,6 +359,21 @@
     fmt.Println("результат:", value)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "NAME": "Новый проект",
+        "PROJECT": "Y",
+        "VISIBLE": "Y",
+        "OPENED": "N",
+        "INITIATE_PERMS": "K",
+        "IMAGE": ["avatar.png", std::env::var("B24_FILE_BASE64")?]
+    });
+    let result: Value = client.call_json("sonet_group.create", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

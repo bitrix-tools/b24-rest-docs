@@ -470,6 +470,29 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "params": {
+            "select": [
+                "ID",
+                "TITLE",
+                "XML_ID",
+                "SORT",
+                "ACTIVE",
+                "DATE_MODIFY"
+            ],
+            "filter": {"=ACTIVE": "Y"},
+            "order": {"SORT": "ASC", "ID": "ASC"},
+            "limit": 2,
+            "offset": 0
+        }
+    });
+    let result: Value = client.call_json("landing.template.getlist", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

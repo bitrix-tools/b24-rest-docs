@@ -310,6 +310,14 @@
     fmt.Println(out.Item.Mode, out.Item.RequiredStageIDs)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"fieldId": "UF_CRM_CONTRACT_NUMBER", "categoryId": 69});
+    let result: Value = client.call_json("crm.smartprocess1038.field.required.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

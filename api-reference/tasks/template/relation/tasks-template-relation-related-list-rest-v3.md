@@ -342,6 +342,18 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "templateId": 117,
+        "select": ["title", "status", "deadline", "responsible.name"],
+        "pagination": {"page": 1, "limit": 20}
+    });
+    let result: Value = client.call_json("tasks.template.relation.related.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

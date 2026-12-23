@@ -162,6 +162,14 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": "your_invoice_id"});
+    let result: Value = client.call_json("crm.invoice.getexternallink", &params).await?;
+    ```
+
 {% endlist %}
 
 

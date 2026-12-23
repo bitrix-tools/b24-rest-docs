@@ -354,6 +354,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"FILTER": {"FIND": "Иван"}});
+    let result: Value = client.call_json("user.search", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

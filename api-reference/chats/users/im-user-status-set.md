@@ -233,6 +233,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"STATUS": "dnd"});
+    let result: Value = client.call_json("im.user.status.set", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

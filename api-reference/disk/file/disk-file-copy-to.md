@@ -270,6 +270,14 @@
     fmt.Println(item.ID, item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 9035, "targetFolderId": 8930});
+    let result: Value = client.call_json("disk.file.copyTo", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -334,6 +334,19 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "paymentId": 1039,
+        "filter": {">=quantity": 2, "@id": [1195, 1196]}
+    });
+    let page = client.call("crm.item.payment.product.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

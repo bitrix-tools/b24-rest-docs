@@ -477,6 +477,31 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "select": [
+            "id",
+            "timestampX",
+            "severity",
+            "auditTypeId",
+            "moduleId",
+            "itemId",
+            "userId",
+            "description"
+        ],
+        "filter": [
+            ["timestampX", ">=", "2026-01-30T00:00:00+03:00"],
+            ["timestampX", "<", "2026-01-31T00:00:00+03:00"]
+        ],
+        "order": {"id": "ASC"},
+        "pagination": {"page": 1, "limit": 20, "offset": 0}
+    });
+    let result: Value = client.call_json("main.eventlog.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

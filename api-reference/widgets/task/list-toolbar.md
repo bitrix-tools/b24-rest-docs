@@ -391,6 +391,22 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "PLACEMENT": "TASK_USER_LIST_TOOLBAR",
+        "HANDLER": "https://app.example/widgets/task-list-toolbar-handler.php",
+        "TITLE": "Мой пункт над списком задач",
+        "LANG_ALL": {
+            "ru": {"TITLE": "Мой пункт над списком задач"},
+            "en": {"TITLE": "My task list item"}
+        }
+    });
+    let result: Value = client.call_json("placement.bind", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Типовые ошибки

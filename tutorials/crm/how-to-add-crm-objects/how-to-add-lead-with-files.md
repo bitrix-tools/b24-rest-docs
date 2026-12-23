@@ -778,6 +778,33 @@
         echo json_encode(['message' => 'Лид не добавлен: ' . $e->getMessage()]);
     }
     ```
+- Rust
+
+    [Подготовьте клиент Rust SDK](../../../sdk/b24rustsdk/index.md) и вставьте код в функцию `run` перед `Ok(())`.
+
+    Замените коды полей и готовые строки Base64 данными проверенных файлов.
+
+    ```rust
+    let lead: Value = client
+        .call_json(
+            "crm.lead.add",
+            &json!({
+                "fields": {
+                    "TITLE": "Website",
+                    "NAME": "Alex",
+                    "UF_CRM_LEAD_FILE": {
+                        "fileData": ["note.txt", "SGVsbG8="]
+                    },
+                    "UF_CRM_LEAD_FILES": [
+                        {"fileData": ["demo.txt", "RGVtbw=="]}
+                    ]
+                }
+            }),
+        )
+        .await?;
+    println!("{lead}");
+    ```
+
 {% endlist %}
 
 ## Проверим результат

@@ -260,6 +260,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": "CLF", "lids": ["en", "de"]});
+    let result: Value = client.call_json("crm.currency.localizations.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

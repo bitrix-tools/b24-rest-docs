@@ -703,6 +703,25 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "select": [
+            "id",
+            "title",
+            "stageId",
+            "opportunity",
+            "assignedBy.firstName"
+        ],
+        "filter": [["categoryId", "=", 69], ["opportunity", ">=", 10000]],
+        "order": {"opportunity": "DESC"},
+        "pagination": {"limit": 2, "page": 1}
+    });
+    let result: Value = client.call_json("crm.smartprocess1038.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

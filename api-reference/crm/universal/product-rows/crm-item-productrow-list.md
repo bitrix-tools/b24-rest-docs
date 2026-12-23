@@ -471,6 +471,20 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "filter": {"=ownerType": "D", "=ownerId": 13142, ">id": 17640},
+        "order": {"sort": "asc"},
+        "start": 0
+    });
+    let page = client.call("crm.item.productrow.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Ответ в случае успеха

@@ -371,6 +371,21 @@
     fmt.Println(item.ID, item.Title)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 1,
+        "fields": {
+            "title": "Россия (Пользовательский)",
+            "formatDate": "YYYY-MM-DD",
+            "phrases": {"TAX_INCLUDED": "Налог включен в цену"}
+        }
+    });
+    let result: Value = client.call_json("documentgenerator.region.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

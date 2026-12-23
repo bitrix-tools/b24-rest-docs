@@ -205,6 +205,13 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let result = client.user().admin().await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -220,6 +220,13 @@
     fmt.Println(item.Departments, item.Teams)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0 · OAuth
+    let result: Value = client.call_json("humanresources.node.count", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

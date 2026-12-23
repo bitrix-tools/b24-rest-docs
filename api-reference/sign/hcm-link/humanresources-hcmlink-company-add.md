@@ -378,6 +378,30 @@
     fmt.Println(id)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "fields": {
+            "company": "hr-company-001",
+            "crmCompanyId": 12,
+            "title": "ООО Ромашка",
+            "data": {"inn": "1234567890"},
+            "fields": [
+                {
+                    "field": "personal_number",
+                    "title": "Табельный номер",
+                    "type": "STRING",
+                    "entityType": "EMPLOYEE",
+                    "ttl": 86400
+                }
+            ]
+        }
+    });
+    let result: Value = client.call_json("humanresources.hcmlink.company.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

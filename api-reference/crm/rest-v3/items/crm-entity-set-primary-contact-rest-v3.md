@@ -286,6 +286,14 @@
     fmt.Println(updated.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": 27, "contactId": 3215});
+    let result: Value = client.call_json("crm.smartprocess1038.setprimarycontact", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

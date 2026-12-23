@@ -928,6 +928,35 @@
     }
     ```
 
+- Rust
+
+    [Подготовьте клиент Rust SDK](../../../sdk/b24rustsdk/index.md) и вставьте код в функцию `run` перед `Ok(())`.
+
+    Пример обрабатывает первую страницу каждого списка.
+
+    ```rust
+    let requisites: Value = client
+        .call_json(
+            "crm.requisite.list",
+            &json!({
+                "filter": {"ENTITY_TYPE_ID": 3, "ENTITY_ID": 2429},
+                "select": ["ID"]
+            }),
+        )
+        .await?;
+    for req in requisites.as_array().ok_or("Expected requisites")? {
+        let addresses: Value = client
+            .call_json(
+                "crm.address.list",
+                &json!({"filter": {"ENTITY_TYPE_ID": 8, "ENTITY_ID": req["ID"]}}),
+            )
+            .await?;
+        for address in addresses.as_array().ok_or("Expected addresses")? {
+            println!("{} {}", req["ID"], address["TYPE_ID"]);
+        }
+    }
+    ```
+
 {% endlist %}
 
 ## Адрес из пользовательского поля {#userfield}

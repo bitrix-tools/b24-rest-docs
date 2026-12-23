@@ -464,6 +464,35 @@ RIGHTS: {
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "IBLOCK_TYPE_ID": "lists",
+        "IBLOCK_CODE": "contracts",
+        "FIELDS": {
+            "NAME": "Договоры",
+            "DESCRIPTION": "Реестр договоров с контрагентами",
+            "SORT": 300,
+            "BIZPROC": "Y"
+        },
+        "MESSAGES": {
+            "ELEMENTS_NAME": "Договоры",
+            "ELEMENT_NAME": "Договор",
+            "ELEMENT_ADD": "Добавить договор",
+            "ELEMENT_EDIT": "Изменить договор",
+            "ELEMENT_DELETE": "Удалить договор",
+            "SECTIONS_NAME": "Разделы",
+            "SECTION_ADD": "Добавить раздел",
+            "SECTION_EDIT": "Изменить раздел",
+            "SECTION_DELETE": "Удалить раздел"
+        },
+        "RIGHTS": {"U1271": "X"}
+    });
+    let result: Value = client.call_json("lists.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

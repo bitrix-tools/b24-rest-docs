@@ -237,6 +237,14 @@
     fmt.Println("результат:", value)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"resourceId": 197, "name": "Changed Resource Name"});
+    let result: Value = client.call_json("calendar.resource.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

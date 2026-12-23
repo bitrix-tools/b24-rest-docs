@@ -260,6 +260,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"menuCode": "crm_switcher:deal"});
+    let result: Value = client.call_json("landing.site.getMenuBindings", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

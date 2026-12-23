@@ -402,6 +402,20 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "stages": [
+            {"stageId": "SENT", "name": "Отправлено клиенту"},
+            {"stageId": "UC_9AD50Y", "name": "Согласование цены"},
+            {"name": "Подписание", "color": "#FFA900"}
+        ]
+    });
+    let result: Value = client.call_json("crm.quote.stage.replace", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

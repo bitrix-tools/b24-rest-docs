@@ -328,6 +328,14 @@ fields: {
         fmt.Println("выполнено:", ok)
         ```
 
+    - Rust
+
+        ```rust
+        // REST v1
+        let params = json!({"ID": "CNY", "fields": {"AMOUNT": 15.3449}});
+        let result: Value = client.call_json("crm.currency.update", &params).await?;
+        ```
+
     {% endlist %}
 
 2. Изменение локализаций валюты (на примере доллара США)
@@ -671,6 +679,36 @@ fields: {
         	return fmt.Errorf("разбор ответа: %w", err)
         }
         fmt.Println("выполнено:", ok)
+        ```
+
+    - Rust
+
+        ```rust
+        // REST v1
+        let params = json!({
+            "ID": "USD",
+            "fields": {
+                "LANG": {
+                    "en": {
+                        "DECIMALS": 2,
+                        "DEC_POINT": ".",
+                        "FORMAT_STRING": "$#",
+                        "FULL_NAME": "US Dollar",
+                        "HIDE_ZERO": "Y",
+                        "THOUSANDS_VARIANT": "S"
+                    },
+                    "de": {
+                        "DECIMALS": 2,
+                        "DEC_POINT": ".",
+                        "FORMAT_STRING": "# $",
+                        "FULL_NAME": "US-Dollar",
+                        "HIDE_ZERO": "Y",
+                        "THOUSANDS_VARIANT": "C"
+                    }
+                }
+            }
+        });
+        let result: Value = client.call_json("crm.currency.update", &params).await?;
         ```
 
     {% endlist %}

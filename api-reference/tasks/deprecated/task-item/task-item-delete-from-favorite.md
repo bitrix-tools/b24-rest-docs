@@ -229,6 +229,14 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"TASK_ID": 10, "PARAMS": {"AFFECT_CHILDREN": "Y"}});
+    let result: Value = client.call_json("task.item.deletefromfavorite", &params).await?;
+    ```
+
 {% endlist %}
 
 

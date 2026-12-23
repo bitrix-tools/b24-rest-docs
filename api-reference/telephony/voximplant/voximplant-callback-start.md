@@ -274,6 +274,19 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "FROM_LINE": "reg151083",
+        "TO_NUMBER": "79991234567",
+        "TEXT_TO_PRONOUNCE": "Вам поступил запрос на обратный звонок",
+        "VOICE": "ruinternalfemale"
+    });
+    let result: Value = client.call_json("voximplant.callback.start", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

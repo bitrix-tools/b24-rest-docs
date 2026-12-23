@@ -192,6 +192,14 @@
     echo '</PRE>';
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let result1: Value = client.call_json("events", &json!({"SCOPE": "user"})).await?;
+    let result2: Value = client.call_json("events", &json!({"FULL": true})).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

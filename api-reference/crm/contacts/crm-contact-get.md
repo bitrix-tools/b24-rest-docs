@@ -228,6 +228,14 @@
     fmt.Println(item.ID, item.Post)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 23});
+    let result: Value = client.call_json("crm.contact.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

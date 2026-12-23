@@ -302,6 +302,17 @@
     fmt.Println(item.ID, item.TaskID)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 17,
+        "fields": {"text": "Работа по задаче выполнена и проверена"}
+    });
+    let result: Value = client.call_json("tasks.task.result.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

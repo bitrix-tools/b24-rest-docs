@@ -176,6 +176,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({"CODE": "test_robot"});
+    let result: Value = client.call_json("bizproc.robot.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

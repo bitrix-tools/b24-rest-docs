@@ -408,6 +408,27 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "select": [
+            "id",
+            "paymentId",
+            "basketId",
+            "quantity",
+            "xmlId",
+            "dateInsert"
+        ],
+        "filter": {"paymentId": 1025, ">quantity": 2},
+        "order": {"quantity": "desc"}
+    });
+    let page = client.call("sale.paymentitembasket.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

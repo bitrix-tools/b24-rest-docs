@@ -260,6 +260,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"ID": 18, "NAME": "Отдел продаж в регионах", "SORT": 500});
+    let result: Value = client.call_json("department.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

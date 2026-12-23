@@ -259,6 +259,14 @@
     fmt.Println(item.AccountNumber, item.AdditionalInfo)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 236});
+    let result: Value = client.call_json("sale.order.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

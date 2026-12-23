@@ -427,6 +427,27 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "TITLE": "ИП Титов",
+            "COMPANY_TYPE": "CUSTOMER",
+            "INDUSTRY": "MANUFACTURING",
+            "EMPLOYEES": "EMPLOYEES_2",
+            "CURRENCY_ID": "RUB",
+            "REVENUE": 3000000,
+            "OPENED": "Y",
+            "ASSIGNED_BY_ID": 1,
+            "PHONE": [{"VALUE": "555888", "VALUE_TYPE": "WORK"}]
+        },
+        "params": {"REGISTER_SONET_EVENT": "Y"}
+    });
+    let result: Value = client.call_json("crm.company.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

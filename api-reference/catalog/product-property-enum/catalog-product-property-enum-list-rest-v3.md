@@ -383,6 +383,19 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "select": ["id", "value", "def", "sort", "xmlId"],
+        "filter": [["propertyId", "=", 1285]],
+        "order": {"sort": "ASC"},
+        "pagination": {"limit": 3}
+    });
+    let result: Value = client.call_json("catalog.product.property.enum.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

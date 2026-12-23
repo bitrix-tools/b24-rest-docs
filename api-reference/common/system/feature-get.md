@@ -239,6 +239,14 @@
     fmt.Println(item.Value)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"CODE": "rest_offline_extended"});
+    let result: Value = client.call_json("feature.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

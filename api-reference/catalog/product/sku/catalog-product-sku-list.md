@@ -383,6 +383,35 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "select": [
+            "id",
+            "iblockId",
+            "name",
+            "active",
+            "sort",
+            "code",
+            "iblockSectionId",
+            "property303"
+        ],
+        "filter": {
+            "iblockId": 25,
+            "iblockSectionId": 31,
+            ">=sort": 100,
+            "%code": "futbolka"
+        },
+        "order": {"sort": "asc"},
+        "start": 0
+    });
+    let page = client.call("catalog.product.sku.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -275,6 +275,19 @@
     fmt.Println(item.HasPrevPage, item.HasNextPage)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "botId": 456,
+        "botToken": std::env::var("B24_BOT_TOKEN")?,
+        "messageId": 789,
+        "range": 20
+    });
+    let result: Value = client.call_json("imbot.v2.Chat.Message.getContext", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

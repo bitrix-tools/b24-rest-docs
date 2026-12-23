@@ -255,6 +255,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": [3, 135]});
+    let result: Value = client.call_json("landing.site.getPublicUrl", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

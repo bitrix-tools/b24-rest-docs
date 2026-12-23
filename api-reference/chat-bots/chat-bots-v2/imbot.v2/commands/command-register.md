@@ -277,6 +277,22 @@
     fmt.Println(item.ID, item.BotID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "botId": 456,
+        "botToken": std::env::var("B24_BOT_TOKEN")?,
+        "fields": {
+            "command": "help",
+            "title": {"en": "Show help", "ru": "Показать помощь"},
+            "params": {"en": "query", "ru": "запрос"}
+        }
+    });
+    let result: Value = client.call_json("imbot.v2.Command.register", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

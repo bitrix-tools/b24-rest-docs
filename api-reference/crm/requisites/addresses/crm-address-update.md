@@ -321,6 +321,22 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "TYPE_ID": 1,
+            "ENTITY_TYPE_ID": 8,
+            "ENTITY_ID": 1,
+            "ADDRESS_1": "Московский проспект, 261",
+            "CITY": "Калининград"
+        }
+    });
+    let result: Value = client.call_json("crm.address.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -223,6 +223,15 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let page = client.call("booking.v1.clienttype.list", &()).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

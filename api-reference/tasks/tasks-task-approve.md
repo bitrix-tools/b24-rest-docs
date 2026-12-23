@@ -235,6 +235,14 @@
     fmt.Println("полей в ответе:", len(keys))
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"taskId": 8017});
+    let result: Value = client.call_json("tasks.task.approve", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

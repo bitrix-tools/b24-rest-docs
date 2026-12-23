@@ -186,6 +186,18 @@
     fmt.Println(item.DownloadUrl)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "botId": 456,
+        "botToken": std::env::var("B24_BOT_TOKEN")?,
+        "fileId": 138
+    });
+    let result: Value = client.call_json("imbot.v2.File.download", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

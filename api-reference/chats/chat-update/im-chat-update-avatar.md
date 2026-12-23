@@ -245,6 +245,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"CHAT_ID": 2935, "AVATAR": std::env::var("B24_FILE_BASE64")?});
+    let result: Value = client.call_json("im.chat.updateAvatar", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

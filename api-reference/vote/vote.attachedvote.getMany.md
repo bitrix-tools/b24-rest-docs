@@ -299,6 +299,22 @@
     fmt.Printf("%s\n", items)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "moduleId": "Im",
+        "entityType": "Bitrix\\Vote\\Attachment\\ImMessageConnector",
+        "entityIds": [
+            13,
+            15,
+            17
+        ]
+    });
+    let result: Value = client.call_json("vote.AttachedVote.getMany", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

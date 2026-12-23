@@ -215,6 +215,19 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "ID": 525,
+        "FIELDS": {
+            "TEMPLATE_DATA": ["bp-379.bpt", std::env::var("B24_FILE_BASE64")?]
+        }
+    });
+    let result: Value = client.call_json("bizproc.workflow.template.update", &params).await?;
+    ```
+
 {% endlist %}
 
 В ответе придет идентификатор обновленного шаблона.
@@ -477,6 +490,23 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 29,
+        "entityTypeId": 177,
+        "fields": {
+            "ufCrm_7_1739432938": [
+                {"id": 30577},
+                ["myNewFile.pdf", std::env::var("B24_FILE_BASE64")?]
+            ]
+        }
+    });
+    let result: Value = client.call_json("crm.item.update", &params).await?;
+    ```
+
 {% endlist %}
 
 Метод вернет объект `item` с полями элемента. Ответ сокращен, показано только файловое поле: сохраненный файл 30577 и новый файл со своим `id`, а файла 30581 в поле больше нет.
@@ -710,6 +740,17 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 62589,
+        "fields": {"COMMENT": "Comment was changed", "FILES": []}
+    });
+    let result: Value = client.call_json("crm.timeline.comment.update", &params).await?;
+    ```
+
 {% endlist %}
 
 В ответе придет идентификатор обновленного комментария.
@@ -913,6 +954,19 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "IBLOCK_TYPE_ID": "lists",
+        "IBLOCK_ID": 37,
+        "ELEMENT_ID": 6783,
+        "FIELDS": {"NAME": "файлы реста", "PROPERTY_1075_DEL": {"3693": "Y"}}
+    });
+    let result: Value = client.call_json("lists.element.update", &params).await?;
+    ```
+
 {% endlist %}
 
 Метод вернет `true`.
@@ -1085,6 +1139,18 @@
     // Ответ приходит как json.RawMessage — разберите его
     // в структуру под форму ответа, показанную ниже на этой странице.
     fmt.Printf("%s\n", res.Result)
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "POST_ID": 211,
+        "POST_TITLE": "Новый регламент",
+        "FILES": {"437": "del"}
+    });
+    let result: Value = client.call_json("log.blogpost.update", &params).await?;
     ```
 
 {% endlist %}
@@ -1364,6 +1430,19 @@
     // Ответ приходит как json.RawMessage — разберите его
     // в структуру под форму ответа, показанную ниже на этой странице.
     fmt.Printf("%s\n", res.Result)
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 541,
+        "fields": {
+            "property1077": [{"value": {"remove": "Y"}, "valueId": "3705"}]
+        }
+    });
+    let result: Value = client.call_json("catalog.product.update", &params).await?;
     ```
 
 {% endlist %}

@@ -250,6 +250,14 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"TASKID": 691, "ITEMID": 5});
+    let result: Value = client.call_json("task.elapseditem.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

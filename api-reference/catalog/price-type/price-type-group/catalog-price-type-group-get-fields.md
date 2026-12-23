@@ -213,6 +213,13 @@
     fmt.Printf("%s\n", raw)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let result: Value = client.call_json("catalog.priceTypeGroup.getFields", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

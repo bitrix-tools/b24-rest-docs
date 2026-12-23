@@ -264,6 +264,14 @@
     fmt.Println(item.ID, item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 9037});
+    let result: Value = client.call_json("disk.file.markDeleted", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

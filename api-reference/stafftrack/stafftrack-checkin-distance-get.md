@@ -304,6 +304,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"userId": 15, "dateFrom": "2026-11-09", "dateTo": "2026-11-11"});
+    let result: Value = client.call_json("stafftrack.checkin.distance.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

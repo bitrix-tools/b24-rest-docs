@@ -289,6 +289,14 @@
     fmt.Println(item.ProductID, item.Ratio)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": 285});
+    let result: Value = client.call_json("catalog.ratio.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

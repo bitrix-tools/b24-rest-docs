@@ -501,6 +501,34 @@
     fmt.Println(data.ID)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "fields": {
+            "name": "Заявка на консультацию",
+            "active": false,
+            "crm": {"entityScheme": 1},
+            "fields": [
+                {
+                    "name": "LEAD_NAME",
+                    "type": "string",
+                    "label": "Имя",
+                    "required": true
+                },
+                {
+                    "name": "LEAD_PHONE",
+                    "type": "phone",
+                    "label": "Телефон",
+                    "required": true
+                }
+            ]
+        }
+    });
+    let result: Value = client.call_json("crm.form.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -167,6 +167,14 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"propertyType": "S", "userType": "HTML"});
+    let result: Value = client.call_json("crm.product.property.settings.fields", &params).await?;
+    ```
+
 {% endlist %}
 
 

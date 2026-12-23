@@ -317,6 +317,14 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"SKIP_OPENLINES": "N", "SKIP_CHAT": "N", "SKIP_DIALOG": "N"});
+    let result: Value = client.call_json("im.search.last.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

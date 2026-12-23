@@ -423,6 +423,24 @@
     fmt.Println(item.ID, item.UserID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "templateId": 139,
+        "fields": {
+            "TITLE": "4. Подготовить дашборд",
+            "PARENT_ID": 23,
+            "SORT_INDEX": 200,
+            "IS_COMPLETE": "N",
+            "IS_IMPORTANT": "Y",
+            "MEMBERS": {"547": {"TYPE": "A"}}
+        }
+    });
+    let result: Value = client.call_json("tasks.template.checklist.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

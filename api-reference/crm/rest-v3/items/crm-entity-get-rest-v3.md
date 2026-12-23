@@ -422,6 +422,28 @@
     fmt.Println(item.Title, item.Stage.Name, item.AssignedBy.FirstName)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 15,
+        "select": [
+            "id",
+            "title",
+            "stageId",
+            "stage.name",
+            "assignedById",
+            "assignedBy.firstName",
+            "assignedBy.lastName",
+            "opportunity",
+            "currencyId",
+            "createdTime"
+        ]
+    });
+    let result: Value = client.call_json("crm.smartprocess1038.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

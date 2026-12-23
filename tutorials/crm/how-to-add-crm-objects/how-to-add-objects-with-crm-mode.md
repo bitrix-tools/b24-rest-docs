@@ -873,6 +873,45 @@
         echo json_encode(['message' => $e->getMessage()]);
     }
     ```
+- Rust
+
+    [Подготовьте клиент Rust SDK](../../../sdk/b24rustsdk/index.md) и вставьте код в функцию `run` перед `Ok(())`.
+
+    Пример показывает серверную часть после проверки данных формы.
+
+    ```rust
+    let id: Value = client
+        .call_json(
+            "crm.lead.add",
+            &json!({"fields": {"TITLE": "Website", "NAME": "Alex"}}),
+        )
+        .await?;
+    let lead: Value = client.call_json("crm.lead.get", &json!({"id": id})).await?;
+    let (kind, owner) = if lead["STATUS_ID"] == "CONVERTED" {
+        let deals: Value = client
+            .call_json(
+                "crm.deal.list",
+                &json!({"filter": {"LEAD_ID": id}, "select": ["ID"]}),
+            )
+            .await?;
+        (2, deals[0].get("ID").ok_or("No linked deal")?.clone())
+    } else {
+        (1, id)
+    };
+    let todo: Value = client
+        .call_json(
+            "crm.activity.todo.add",
+            &json!({
+                "ownerTypeId": kind,
+                "ownerId": owner,
+                "title": "Call back",
+                "deadline": "2027-05-20T15:00:00+03:00"
+            }),
+        )
+        .await?;
+    println!("{}", todo["id"]);
+    ```
+
 {% endlist %}
 
 ## Проверим результат

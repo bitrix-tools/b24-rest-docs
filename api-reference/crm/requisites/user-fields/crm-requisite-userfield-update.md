@@ -334,6 +334,21 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 235,
+        "fields": {
+            "EDIT_FORM_LABEL": "Категория",
+            "LIST_COLUMN_LABEL": "Категория",
+            "LIST_FILTER_LABEL": "Категория"
+        }
+    });
+    let result: Value = client.call_json("crm.requisite.userfield.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

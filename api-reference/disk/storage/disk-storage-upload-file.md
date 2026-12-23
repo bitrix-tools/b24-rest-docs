@@ -388,6 +388,20 @@
     fmt.Println(item.ID, item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 1357,
+        "data": {"NAME": "picture.png"},
+        "fileContent": ["picture.png", std::env::var("B24_FILE_BASE64")?],
+        "generateUniqueName": true,
+        "rights": [{"TASK_ID": 79, "ACCESS_CODE": "U1271"}]
+    });
+    let result: Value = client.call_json("disk.storage.uploadFile", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -377,6 +377,19 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "primaryId": 4521,
+        "sourceIds": [4527],
+        "fieldSources": {"title": 4527},
+        "conflictPolicy": "preferPrimary"
+    });
+    let result: Value = client.call_json("crm.deal.duplicate.merge", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

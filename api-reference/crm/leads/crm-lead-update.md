@@ -554,6 +554,30 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 1608,
+        "fields": {
+            "TITLE": "ИП Титов",
+            "NAME": "Глеб",
+            "SECOND_NAME": "Егорович",
+            "LAST_NAME": "Титов",
+            "STATUS_ID": "NEW",
+            "OPENED": "Y",
+            "ASSIGNED_BY_ID": 1,
+            "CURRENCY_ID": "USD",
+            "OPPORTUNITY": 12500,
+            "PHONE": [{"VALUE": "555888", "VALUE_TYPE": "WORK"}],
+            "WEB": [{"VALUE": "www.mysite.com", "VALUE_TYPE": "WORK"}]
+        },
+        "params": {"REGISTER_SONET_EVENT": "Y"}
+    });
+    let result: Value = client.call_json("crm.lead.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

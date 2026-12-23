@@ -182,6 +182,14 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"fields": {"NAME": "Новое направление", "SORT": "20"}});
+    let result: Value = client.call_json("crm.dealcategory.add", &params).await?;
+    ```
+
 {% endlist %}
 
 

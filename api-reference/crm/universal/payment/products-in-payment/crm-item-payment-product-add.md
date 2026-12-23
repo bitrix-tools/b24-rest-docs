@@ -243,6 +243,14 @@
     fmt.Println("идентификатор позиции:", id)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"paymentId": 1039, "rowId": 17587, "quantity": 2});
+    let result: Value = client.call_json("crm.item.payment.product.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -260,6 +260,14 @@
     fmt.Println("полей в ответе:", len(keys))
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"entityId": 0});
+    let result: Value = client.call_json("task.stages.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

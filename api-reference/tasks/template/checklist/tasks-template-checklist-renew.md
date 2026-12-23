@@ -286,6 +286,14 @@
     fmt.Println(item.ID, item.UserID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"templateId": 139, "checkListItemId": 27});
+    let result: Value = client.call_json("tasks.template.checklist.renew", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

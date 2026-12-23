@@ -240,6 +240,29 @@
     print(source_field_id, interests_field_id)
     ```
 
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("crm.deal.userfield.add", &json!({
+        "fields": {
+            "FIELD_NAME": "UF_CRM_ENUM_ONE",
+            "USER_TYPE_ID": "enumeration",
+            "MULTIPLE": "N",
+            "EDIT_FORM_LABEL": {"ru": "Источник обращения", "en": "Request source"},
+            "LIST": [{"VALUE": "Сайт"}, {"VALUE": "Телефон"}, {"VALUE": "Партнер"}]
+        }
+    })).await?;
+    let result2: Value = client.call_json("crm.deal.userfield.add", &json!({
+        "fields": {
+            "FIELD_NAME": "UF_CRM_ENUM_MULTI",
+            "USER_TYPE_ID": "enumeration",
+            "MULTIPLE": "Y",
+            "EDIT_FORM_LABEL": {"ru": "Интересы клиента", "en": "Client interests"},
+            "LIST": [{"VALUE": "Обучение"}, {"VALUE": "Внедрение"}, {"VALUE": "Поддержка"}]
+        }
+    })).await?;
+    ```
+
 {% endlist %}
 
 Ответ содержит идентификатор поля, а не идентификаторы вариантов:
@@ -352,6 +375,15 @@
     ]
 
     print(source_id, interest_ids)
+    ```
+
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("crm.deal.fields", &json!({})).await?;
+    let result2: Value = client.call_json("crm.deal.userfield.list", &json!({
+        "filter": {"USER_TYPE_ID": "enumeration", "FIELD_NAME": "UF_CRM_ENUM_MULTI"}
+    })).await?;
     ```
 
 {% endlist %}
@@ -475,6 +507,20 @@
     print(deal["UF_CRM_ENUM_ONE"], deal["UF_CRM_ENUM_MULTI"])
     ```
 
+- Rust
+
+    ```rust
+    // Сверьте ID сделки и значения полей на тестовом портале.
+    let result: Value = client.call_json("crm.deal.update", &json!({
+        "id": 8421,
+        "fields": {
+            "UF_CRM_ENUM_ONE": std::env::var("SOURCE_ID")?.parse::<u64>()?,
+            "UF_CRM_ENUM_MULTI": [101, 102]
+        }
+    })).await?;
+    let result2: Value = client.call_json("crm.deal.get", &json!({"id": 8421})).await?;
+    ```
+
 {% endlist %}
 
 Ответ [crm.deal.update](../../api-reference/crm/deals/crm-deal-update.md):
@@ -579,6 +625,19 @@
     print(deals_by_interest)
     ```
 
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("crm.deal.list", &json!({
+        "filter": {"UF_CRM_ENUM_ONE": std::env::var("SOURCE_ID")?.parse::<u64>()?},
+        "select": ["ID", "TITLE", "UF_CRM_ENUM_ONE"]
+    })).await?;
+    let result2: Value = client.call_json("crm.deal.list", &json!({
+        "filter": {"UF_CRM_ENUM_MULTI": 101},
+        "select": ["ID", "TITLE", "UF_CRM_ENUM_MULTI"]
+    })).await?;
+    ```
+
 {% endlist %}
 
 Сокращенный ответ:
@@ -678,6 +737,18 @@
     )
 
     print(updated_fields[0]["LIST"])
+    ```
+
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("crm.deal.userfield.update", &json!({
+        "id": std::env::var("SOURCE_FIELD_ID")?.parse::<u64>()?,
+        "fields": {
+            "LIST": [{"ID": std::env::var("SOURCE_ID")?.parse::<u64>()?, "VALUE": "Веб-сайт"}, {"VALUE": "Реклама"}]
+        }
+    })).await?;
+    let result2: Value = client.call_json("crm.deal.userfield.list", &json!({"filter": {"FIELD_NAME": "UF_CRM_ENUM_ONE"}})).await?;
     ```
 
 {% endlist %}

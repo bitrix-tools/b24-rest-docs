@@ -238,6 +238,17 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "process_id": "yh3gu929sf0d32lsfysqas2y1hlpp09q",
+        "message_id": ["b0c7f7c2a3f1e4d5c6b7a8f9e0d1c2b3"]
+    });
+    let result: Value = client.call_json("event.offline.error", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

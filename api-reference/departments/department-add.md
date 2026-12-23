@@ -267,6 +267,19 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "NAME": "Отдел продаж в регионах",
+        "SORT": 450,
+        "UF_HEAD": 1,
+        "PARENT": 1
+    });
+    let result: Value = client.call_json("department.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

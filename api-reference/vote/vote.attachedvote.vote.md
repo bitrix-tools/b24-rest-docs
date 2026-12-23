@@ -348,6 +348,14 @@
     echo '</PRE>';
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"attachId": 12, "ballot": {"1": ["2", "3"], "2": ["5"]}});
+    let result: Value = client.call_json("vote.AttachedVote.vote", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

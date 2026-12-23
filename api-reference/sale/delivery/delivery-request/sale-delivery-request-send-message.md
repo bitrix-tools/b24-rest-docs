@@ -383,6 +383,24 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "DELIVERY_ID": 225,
+        "REQUEST_ID": "4757aca4931a4f029f49c0db4374d13d",
+        "ADDRESSEE": "MANAGER",
+        "MESSAGE": {
+            "SUBJECT": "Your order is on its way",
+            "BODY": "Estimated delivery price: #MONEY#",
+            "MONEY_VALUES": {"#MONEY#": 351.2},
+            "STATUS": {"MESSAGE": "Success", "SEMANTIC": "success"}
+        }
+    });
+    let result: Value = client.call_json("sale.delivery.request.sendmessage", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -312,6 +312,22 @@ Array
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "PLACEMENT": "USER_PROFILE_MENU",
+        "HANDLER": "https://app.example/widgets/profile-menu-handler.php",
+        "TITLE": "Мои настройки интеграции",
+        "LANG_ALL": {
+            "ru": {"TITLE": "Мои настройки интеграции"},
+            "en": {"TITLE": "My integration settings"}
+        }
+    });
+    let result: Value = client.call_json("placement.bind", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Продолжите изучение

@@ -747,6 +747,35 @@
     }
     ```
 
+- Rust
+
+    [Подготовьте клиент Rust SDK](../../../sdk/b24rustsdk/index.md) и вставьте код в функцию `run` перед `Ok(())`.
+
+    ```rust
+    let types: Value = client
+        .call_json(
+            "crm.type.list",
+            &json!({"filter": {"title": "Закупка оборудования"}}),
+        )
+        .await?;
+    let kind = types["types"][0]["entityTypeId"]
+        .as_u64()
+        .ok_or("SPA not found")?;
+    let comment: Value = client
+        .call_json(
+            "crm.timeline.comment.add",
+            &json!({
+                "fields": {
+                    "ENTITY_ID": 19,
+                    "ENTITY_TYPE": format!("DYNAMIC_{kind}"),
+                    "COMMENT": "Confirm by email"
+                }
+            }),
+        )
+        .await?;
+    println!("{comment}");
+    ```
+
 {% endlist %}
 
 ## Продолжите изучение

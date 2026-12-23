@@ -277,6 +277,14 @@
     fmt.Println(item.Name, item.Type, item.Editable)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"name": "daysBeforeClose"});
+    let result: Value = client.call_json("crm.smartprocess.field.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

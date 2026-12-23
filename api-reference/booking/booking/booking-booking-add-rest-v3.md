@@ -508,6 +508,33 @@
     fmt.Printf("%+v\n", item)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "fields": {
+            "resourceIds": [99],
+            "name": "W-test v3 Консультация",
+            "description": "Первичный прием",
+            "datePeriod": {
+                "from": "2027-01-13T10:00:00+03:00",
+                "to": "2027-01-13T11:00:00+03:00",
+                "timeZoneFrom": "Europe/Moscow",
+                "timeZoneTo": "Europe/Moscow"
+            }
+        },
+        "clients": [
+            {
+                "id": 5049,
+                "type": {"module": "crm", "code": "CONTACT"}
+            }
+        ],
+        "allowOverbooking": false
+    });
+    let result: Value = client.call_json("booking.booking.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -383,6 +383,20 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "SEARCH_TEXT": "счет",
+        "SEARCH_TYPE": "rest|rest_notify",
+        "SEARCH_DATE_FROM": "2026-11-01T00:00:00+03:00",
+        "SEARCH_DATE_TO": "2026-11-10T00:00:00+03:00",
+        "LIMIT": 20
+    });
+    let result: Value = client.call_json("im.notify.history.search", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

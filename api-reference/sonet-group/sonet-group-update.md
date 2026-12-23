@@ -299,6 +299,14 @@
     fmt.Println("результат:", value)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"GROUP_ID": 77, "NAME": "Новый заголовок проекта"});
+    let result: Value = client.call_json("sonet_group.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -361,6 +361,20 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "TRACE": "{\"tags\":{\"list\":{\"utm_source\":\"yandex-maps\"}}}",
+        "ENTITIES": [
+            {"TYPE": "CONTACT", "ID": 17},
+            {"TYPE": "LEAD", "ID": 1000739}
+        ]
+    });
+    let result: Value = client.call_json("crm.tracking.trace.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

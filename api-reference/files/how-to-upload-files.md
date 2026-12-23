@@ -248,6 +248,20 @@ $base64 = base64_encode($fileData); // Кодируем в base64
     fmt.Println(item.ID, item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "name": "Пример шаблона",
+            "file": std::env::var("B24_FILE_BASE64")?,
+            "code": "example_template_code"
+        }
+    });
+    let result: Value = client.call_json("documentgenerator.template.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ### Массив «имя файла — Base64» {#array}
@@ -394,6 +408,18 @@ $base64 = base64_encode($fileData); // Кодируем в base64
     	return fmt.Errorf("разбор ответа: %w", err)
     }
     fmt.Println(item.ID, item.Name)
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "DOCUMENT_TYPE": ["lists", "BizprocDocument", "iblock_164"],
+        "NAME": "App template",
+        "TEMPLATE_DATA": ["bp-379.bpt", std::env::var("B24_FILE_BASE64")?]
+    });
+    let result: Value = client.call_json("bizproc.workflow.template.add", &params).await?;
     ```
 
 {% endlist %}
@@ -564,6 +590,22 @@ $base64 = base64_encode($fileData); // Кодируем в base64
     fmt.Println(item.ID, item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "iblockId": "24",
+            "name": "Пример товара",
+            "previewPicture": {
+                "fileData": ["example.jpg", std::env::var("B24_FILE_BASE64")?]
+            }
+        }
+    });
+    let result: Value = client.call_json("catalog.product.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ### Параметр fileContent {#filecontent}
@@ -707,6 +749,17 @@ $base64 = base64_encode($fileData); // Кодируем в base64
     fmt.Println(item.ID, item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 4,
+        "fileContent": ["1.gif", std::env::var("B24_FILE_BASE64")?]
+    });
+    let result: Value = client.call_json("disk.file.uploadversion", &params).await?;
+    ```
+
 {% endlist %}
 
 ### Параметры FILENAME и FILE_CONTENT {#filename}
@@ -843,6 +896,18 @@ $base64 = base64_encode($fileData); // Кодируем в base64
     	return fmt.Errorf("разбор ответа: %w", err)
     }
     fmt.Println(item.ID, item.Name)
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "CALL_ID": "externalCall.716f1cb73def9700a23842adf9c4c568.1773130779",
+        "FILENAME": "call-001.mp3",
+        "FILE_CONTENT": std::env::var("B24_FILE_BASE64")?
+    });
+    let result: Value = client.call_json("telephony.externalCall.attachRecord", &params).await?;
     ```
 
 {% endlist %}
@@ -1051,6 +1116,27 @@ $base64 = base64_encode($fileData); // Кодируем в base64
     	return fmt.Errorf("разбор ответа: %w", err)
     }
     fmt.Println(item.ID, item.Name)
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "entityTypeId": 2,
+        "fields": {
+            "title": "Новая сделка (специально для примера REST методов)",
+            "ufCrm_123456": [
+                [
+                    "green_pixel.png",
+                    std::env::var("B24_FILE_BASE64")?
+                ],
+                ["blue_pixel.png", std::env::var("B24_FILE_BASE64")?],
+                ["red_pixel.png", std::env::var("B24_FILE_BASE64")?]
+            ]
+        }
+    });
+    let result: Value = client.call_json("crm.item.add", &params).await?;
     ```
 
 {% endlist %}
@@ -1278,6 +1364,31 @@ $base64 = base64_encode($fileData); // Кодируем в base64
     fmt.Println(item.ID, item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "iblockId": 1,
+            "name": "Пример товара",
+            "PROPERTY_1077": [
+                {
+                    "value": {
+                        "fileData": ["blue_pixel.txt", "YmFzZSDRgtC10YHRgg=="]
+                    }
+                },
+                {
+                    "value": {
+                        "fileData": ["red_pixel.txt", "YmFzZSDRgtC10YHRgg=="]
+                    }
+                }
+            ]
+        }
+    });
+    let result: Value = client.call_json("catalog.product.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ### Массив объектов fileData {#multiple-filedata}
@@ -1476,6 +1587,26 @@ $base64 = base64_encode($fileData); // Кодируем в base64
     	return fmt.Errorf("разбор ответа: %w", err)
     }
     fmt.Println(item.ID, item.Name)
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "TITLE": "Пример лида",
+            "UF_CRM_1711610801": [
+                {
+                    "fileData": ["file1.png", std::env::var("B24_FILE_BASE64")?]
+                },
+                {
+                    "fileData": ["file2.png", std::env::var("B24_FILE_BASE64")?]
+                }
+            ]
+        }
+    });
+    let result: Value = client.call_json("crm.lead.add", &params).await?;
     ```
 
 {% endlist %}

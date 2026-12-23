@@ -249,6 +249,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 737});
+    let result: Value = client.call_json("landing.site.markFolderUnDelete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -337,6 +337,22 @@
     fmt.Println("результат:", value)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "siteId": 1817,
+        "fields": {
+            "TITLE": "Новая папка",
+            "CODE": "new-folder",
+            "ACTIVE": "Y",
+            "PARENT_ID": 736
+        }
+    });
+    let result: Value = client.call_json("landing.site.addFolder", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

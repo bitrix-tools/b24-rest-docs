@@ -536,6 +536,46 @@
     // Запускаем функцию
     transferActivity($serviceBuilder, $firstLeadId, $searchPhrase);
     ```
+- Rust
+
+    [Подготовьте клиент Rust SDK](../../../sdk/b24rustsdk/index.md) и вставьте код в функцию `run` перед `Ok(())`.
+
+    ```rust
+    let lead: u64 = std::env::var("CRM_LEAD_ID")?.parse()?;
+    let activity: u64 = std::env::var("CRM_ACTIVITY_ID")?.parse()?;
+    let found: Value = client
+        .call_json(
+            "crm.activity.list",
+            &json!({
+                "filter": {"OWNER_TYPE_ID": 1, "OWNER_ID": lead, "ID": activity},
+                "select": ["ID"]
+            }),
+        )
+        .await?;
+    if found.get(0).is_none() {
+        return Err("Activity not found on lead".into());
+    }
+    let target: Value = client
+        .call_json(
+            "crm.lead.add",
+            &json!({"fields": {"TITLE": "Second lead", "ASSIGNED_BY_ID": 1}}),
+        )
+        .await?;
+    let moved: Value = client
+        .call_json(
+            "crm.activity.binding.move",
+            &json!({
+                "activityId": activity,
+                "sourceEntityTypeId": 1,
+                "sourceEntityId": lead,
+                "targetEntityTypeId": 1,
+                "targetEntityId": target
+            }),
+        )
+        .await?;
+    println!("{moved}");
+    ```
+
 {% endlist %}
 
 ## Проверим результат

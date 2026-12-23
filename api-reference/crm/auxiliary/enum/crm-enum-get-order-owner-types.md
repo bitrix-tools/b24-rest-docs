@@ -223,6 +223,13 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let result: Value = client.call_json("crm.enum.getorderownertypes", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

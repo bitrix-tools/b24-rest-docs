@@ -319,6 +319,27 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "productId": 1,
+        "select": [
+            "id",
+            "name",
+            "productId",
+            "type",
+            "createTime",
+            "downloadUrl",
+            "detailUrl"
+        ]
+    });
+    let page = client.call("catalog.productImage.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -351,6 +351,14 @@
     fmt.Println(item.ID, item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"fields": {"iblockId": 87, "vatId": 3}});
+    let result: Value = client.call_json("catalog.catalog.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -264,6 +264,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"scope": "KNOWLEDGE"});
+    let result: Value = client.call_json("landing.role.getList", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

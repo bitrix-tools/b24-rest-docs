@@ -420,6 +420,22 @@ Array
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "PLACEMENT": "CALL_CARD",
+        "HANDLER": "https://app.example/widgets/call-card-handler.php",
+        "TITLE": "Карточка клиента",
+        "LANG_ALL": {
+            "ru": {"TITLE": "Карточка клиента"},
+            "en": {"TITLE": "Customer profile"}
+        }
+    });
+    let result: Value = client.call_json("placement.bind", &params).await?;
+    ```
+
 {% endlist %}
 
 Если регистрация прошла, метод вернет `result: true`. Чтобы вкладка появилась в карточке звонка, завершите установку приложения и перезагрузите страницу Битрикс24.

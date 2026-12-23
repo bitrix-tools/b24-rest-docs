@@ -254,6 +254,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"TASKID": 691, "ITEMID": 5, "ACTIONID": 1});
+    let result: Value = client.call_json("task.elapseditem.isActionAllowed", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

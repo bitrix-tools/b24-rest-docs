@@ -492,6 +492,36 @@
     fmt.Println(id)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "name": "Название",
+            "code": "meeting-room",
+            "isInfoNotificationOn": "Y",
+            "isConfirmationNotificationOn": "Y",
+            "templateTypeConfirmation": "animate",
+            "isReminderNotificationOn": "N",
+            "templateTypeReminder": "base",
+            "isFeedbackNotificationOn": "Y",
+            "templateTypeFeedback": "inanimate",
+            "isDelayedNotificationOn": "Y",
+            "templateTypeDelayed": "inanimate",
+            "infoNotificationDelay": 300,
+            "reminderNotificationDelay": -1,
+            "delayedNotificationDelay": 300,
+            "delayedCounterDelay": 7200,
+            "confirmationNotificationDelay": 86400,
+            "confirmationNotificationRepetitions": 0,
+            "confirmationNotificationRepetitionsInterval": 0,
+            "confirmationCounterDelay": 7200
+        }
+    });
+    let result: Value = client.call_json("booking.v1.resourceType.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

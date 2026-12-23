@@ -383,6 +383,19 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "mailboxId": 1,
+        "searchQuery": "договор",
+        "hasAttachments": true,
+        "pagination": {"page": 1, "limit": 20, "offset": 0}
+    });
+    let result: Value = client.call_json("mail.message.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

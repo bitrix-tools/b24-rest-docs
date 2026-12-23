@@ -429,6 +429,34 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "select": [
+            "ID",
+            "USER_ID",
+            "DATE_START",
+            "DATE_FINISH",
+            "DURATION",
+            "TIME_LEAKS",
+            "CURRENT_STATUS",
+            "APPROVED"
+        ],
+        "filter": {
+            "USER_ID": 503,
+            ">=RECORDED_START_TIMESTAMP": 1796072400,
+            "<RECORDED_START_TIMESTAMP": 1798750800
+        },
+        "order": {"ID": "ASC"},
+        "start": 0
+    });
+    let page = client.call("timeman.worktimerecord.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -332,6 +332,24 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "select": [
+            "name",
+            "type",
+            "title",
+            "description",
+            "filterable",
+            "sortable",
+            "multiple"
+        ]
+    });
+    let result: Value = client.call_json("tasks.task.field.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

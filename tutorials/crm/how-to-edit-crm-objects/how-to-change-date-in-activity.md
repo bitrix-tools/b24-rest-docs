@@ -381,6 +381,48 @@
     except BitrixAPIError as error:
         print(f"Ошибка: {error}")
     ```
+- Rust
+
+    [Подготовьте клиент Rust SDK](../../../sdk/b24rustsdk/index.md) и вставьте код в функцию `run` перед `Ok(())`.
+
+    Передайте завтрашнюю дату в `TOMORROW` в формате `YYYY-MM-DD`.
+
+    ```rust
+    let tomorrow = std::env::var("TOMORROW")?;
+    let deal = std::env::var("CRM_DEAL_ID")?.parse::<u64>()?;
+    let activities: Value = client
+        .call_json("crm.activity.list", &json!({
+            "filter": {
+                "OWNER_TYPE_ID": 2, "OWNER_ID": deal,
+                "COMPLETED": "N", "PROVIDER_ID": "CRM_TODO"
+            },
+            "select": ["ID", "SUBJECT", "DESCRIPTION", "RESPONSIBLE_ID", "DEADLINE"]
+        }))
+        .await?;
+    let todo = activities.get(0).ok_or("No open activity")?;
+    let time = todo["DEADLINE"]
+        .as_str()
+        .and_then(|s| s.get(10..))
+        .ok_or("Invalid deadline")?;
+    let updated: Value = client
+        .call_json(
+            "crm.activity.todo.update",
+            &json!({
+                "ownerTypeId": 2,
+                "ownerId": deal,
+                "id": todo["ID"],
+                "title": todo["SUBJECT"],
+                "description": todo["DESCRIPTION"].as_str().unwrap_or_default(),
+                "responsibleId": todo["RESPONSIBLE_ID"],
+                "deadline": format!("{tomorrow}{time}"),
+                "pingOffsets": [0, 15],
+                "colorId": "2"
+            }),
+        )
+        .await?;
+    println!("{updated}");
+    ```
+
 {% endlist %}
 
 Если дело обновлено успешно, метод вернет идентификатор дела.

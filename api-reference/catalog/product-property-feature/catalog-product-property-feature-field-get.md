@@ -301,6 +301,23 @@
     fmt.Println(item.Name, item.Type, item.EditableGroups)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "name": "isEnabled",
+        "select": [
+            "name",
+            "type",
+            "requiredGroups",
+            "sortable",
+            "editableGroups"
+        ]
+    });
+    let result: Value = client.call_json("catalog.product.property.feature.field.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

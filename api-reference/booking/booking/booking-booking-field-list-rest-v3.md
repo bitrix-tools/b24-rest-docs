@@ -253,6 +253,13 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let result: Value = client.call_json("booking.booking.field.list", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

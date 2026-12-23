@@ -470,6 +470,24 @@
     fmt.Println(result.Item.ID, result.Item.Name, result.Item.PropertyType, result.Item.ControlID)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "fields": {
+            "iblockId": 25,
+            "name": "Материал подкладки",
+            "propertyType": "S",
+            "code": "LINING_MATERIAL",
+            "sort": 500,
+            "filtrable": true,
+            "hint": "Из чего сделана подкладка"
+        }
+    });
+    let result: Value = client.call_json("catalog.product.property.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

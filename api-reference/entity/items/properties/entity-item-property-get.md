@@ -244,6 +244,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({"ENTITY": "dish"});
+    let result: Value = client.call_json("entity.item.property.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

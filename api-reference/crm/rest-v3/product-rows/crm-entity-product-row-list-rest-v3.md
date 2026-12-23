@@ -403,6 +403,19 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "filter": [["ownerId", "=", 37]],
+        "select": ["id", "productId", "productName", "price", "quantity"],
+        "order": {"sort": "asc"},
+        "pagination": {"limit": 50}
+    });
+    let result: Value = client.call_json("crm.smartprocess1038.productrow.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -219,6 +219,13 @@
     echo '</PRE>';
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let result = client.user().profile().await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

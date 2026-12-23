@@ -278,6 +278,14 @@
     fmt.Println(data.Count)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"filter": [["templateId", "=", 47]]});
+    let result: Value = client.call_json("tasks.template.history.count", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

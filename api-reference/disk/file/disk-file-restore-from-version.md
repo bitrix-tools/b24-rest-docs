@@ -268,6 +268,14 @@
     fmt.Println(item.ID, item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 9043, "versionId": 7199});
+    let result: Value = client.call_json("disk.file.restoreFromVersion", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

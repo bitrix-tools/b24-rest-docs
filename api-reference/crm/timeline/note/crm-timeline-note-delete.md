@@ -250,6 +250,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"ownerTypeId": 1, "ownerId": 1, "itemType": 1, "itemId": 2});
+    let result: Value = client.call_json("crm.timeline.note.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

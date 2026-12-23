@@ -244,6 +244,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"lid": 350});
+    let result: Value = client.call_json("landing.landing.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

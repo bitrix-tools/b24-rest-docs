@@ -308,6 +308,26 @@
     fmt.Println(result.Item.ID, result.Item.Name, result.Item.PropertyType, result.Item.ControlID)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 295,
+        "select": [
+            "id",
+            "iblockId",
+            "name",
+            "code",
+            "propertyType",
+            "listType",
+            "multiple",
+            "controlId"
+        ]
+    });
+    let result: Value = client.call_json("catalog.product.property.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

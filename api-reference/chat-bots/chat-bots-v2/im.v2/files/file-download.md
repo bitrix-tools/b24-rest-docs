@@ -181,6 +181,14 @@
     fmt.Println(item.DownloadUrl)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"dialogId": "chat5", "fileId": 138});
+    let result: Value = client.call_json("im.v2.File.download", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

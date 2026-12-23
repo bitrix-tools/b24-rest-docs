@@ -316,6 +316,18 @@ https://b24-test.bitrix24.shop/personalnyyrazdel/?SECTION=private&utm_source=new
     fmt.Println("результат:", value)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "siteId": 1390,
+        "type": "personal",
+        "additional": {"SECTION": "private"}
+    });
+    let result: Value = client.call_json("landing.syspage.getSpecialPage", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

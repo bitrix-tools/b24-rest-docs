@@ -288,6 +288,20 @@
     fmt.Println("провайдер изменен:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "id": 42,
+        "fields": {
+            "description": "Updated text about provider",
+            "publicKeyUri": "https://app.example/bitrix/public-2026.key"
+        }
+    });
+    let result: Value = client.call_json("sign.b2e.provider.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

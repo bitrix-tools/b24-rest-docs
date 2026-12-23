@@ -238,6 +238,38 @@
     print_r($result->getId());
     echo '</PRE>';
     ```
+- Rust
+
+    ```rust
+    // OAuth · REST v1
+    let result: Value = client.call_json("sale.delivery.handler.add", &json!({
+        "CODE": "uber",
+        "NAME": "Uber",
+        "SETTINGS": {
+            "CALCULATE_URL": "https://delivery.example/calculate.php",
+            "CREATE_DELIVERY_REQUEST_URL": "https://delivery.example/create_delivery_request.php",
+            "CANCEL_DELIVERY_REQUEST_URL": "https://delivery.example/cancel_delivery_request.php",
+            "HAS_CALLBACK_TRACKING_SUPPORT": "Y",
+            "CONFIG": [
+                {
+                    "TYPE": "STRING",
+                    "CODE": "MY_FIRST_SETTING",
+                    "NAME": "My first setting"
+                },
+                {
+                    "TYPE": "STRING",
+                    "CODE": "MY_SECOND_SETTING",
+                    "NAME": "My second setting"
+                }
+            ]
+        },
+        "PROFILES": [
+            {"NAME": "Taxi", "CODE": "TAXI", "DESCRIPTION": "Taxi Delivery"},
+            {"NAME": "Cargo", "CODE": "CARGO", "DESCRIPTION": "Cargo Delivery"}
+        ]
+    })).await?;
+    ```
+
 {% endlist %}
 
 Если обработчик успешно добавлен, метод вернет его идентификатор.
@@ -345,6 +377,22 @@
     print_r($result->getParent()->ID);
     echo '</PRE>';
     ```
+- Rust
+
+    ```rust
+    // OAuth · REST v1
+    let result: Value = client.call_json("sale.delivery.add", &json!({
+        "REST_CODE": "uber",
+        "NAME": "Uber Taxi",
+        "CURRENCY": "RUB",
+        "ACTIVE": "Y",
+        "CONFIG": [
+            {"CODE": "MY_FIRST_SETTING", "VALUE": "My first setting value"},
+            {"CODE": "MY_SECOND_SETTING", "VALUE": "My second setting value"}
+        ]
+    })).await?;
+    ```
+
 {% endlist %}
 
 Если служба доставки успешно создана, метод вернет объект родительской службы и массив профилей. Сохраните идентификаторы профилей из массива `profiles`: они понадобятся для привязки свойств отгрузки и дополнительных услуг.
@@ -472,6 +520,24 @@
     print_r($result->getId());
     echo '</PRE>';
     ```
+- Rust
+
+    ```rust
+    // OAuth · REST v1
+    let result: Value = client.call_json("sale.shipmentproperty.add", &json!({
+        "fields": {
+            "personTypeId": 3,
+            "propsGroupId": 6,
+            "name": "Address From",
+            "active": "Y",
+            "sort": "100",
+            "type": "ADDRESS",
+            "required": "Y",
+            "isAddressFrom": "Y"
+        }
+    })).await?;
+    ```
+
 {% endlist %}
 
 Если свойство успешно добавлено, метод вернет объект `property` с идентификатором свойства. Сохраните значение `property.id`: оно понадобится для привязки свойства к профилям доставки.
@@ -563,6 +629,24 @@
     print_r($result->getId());
     echo '</PRE>';
     ```
+- Rust
+
+    ```rust
+    // OAuth · REST v1
+    let result: Value = client.call_json("sale.shipmentproperty.add", &json!({
+        "fields": {
+            "personTypeId": 3,
+            "propsGroupId": 6,
+            "name": "Address To",
+            "active": "Y",
+            "sort": "100",
+            "type": "ADDRESS",
+            "required": "Y",
+            "isAddressTo": "Y"
+        }
+    })).await?;
+    ```
+
 {% endlist %}
 
 Если свойство успешно добавлено, метод вернет объект `property` с идентификатором свойства. Сохраните значение `property.id`: оно понадобится для привязки свойства к профилям доставки.
@@ -643,6 +727,13 @@
         'propertyId' => 102
     ]);
     ```
+- Rust
+
+    ```rust
+    // OAuth · REST v1
+    let result: Value = client.call_json("sale.propertyRelation.add", &json!({"fields": {"entityId": 227, "entityType": "D", "propertyId": 102}})).await?;
+    ```
+
 {% endlist %}
 
 Вызываем метод [sale.propertyRelation.add](../../api-reference/sale/property-relation/sale-property-relation-add.md) по очереди.
@@ -750,6 +841,20 @@
     print_r($result->getId());
     echo '</PRE>';
     ```
+- Rust
+
+    ```rust
+    // OAuth · REST v1
+    let result: Value = client.call_json("sale.delivery.extra.service.add", &json!({
+        "DELIVERY_ID": 227,
+        "ACTIVE": "Y",
+        "CODE": "door_delivery",
+        "NAME": "Door Delivery",
+        "TYPE": "checkbox",
+        "PRICE": 1000
+    })).await?;
+    ```
+
 {% endlist %}
 
 Если услуга добавлена, метод вернет идентификатор в параметре `result`.
@@ -873,6 +978,25 @@
     print_r($relationResponse->getResponseData()->getResult());
     print_r($extraServiceResponse->getResponseData()->getResult());
     ```
+- Rust
+
+    ```rust
+    // OAuth · REST v1
+    let result: Value = client.call_json("sale.delivery.getlist", &json!({
+        "SELECT": ["ID", "NAME", "PARENT_ID", "ACTIVE"],
+        "FILTER": {"=NAME": "Uber Taxi"}
+    })).await?;
+    let result2: Value = client.call_json("sale.shipmentproperty.list", &json!({
+        "select": ["id", "name", "isAddressFrom", "isAddressTo"],
+        "filter": {"=name": ["Address From", "Address To"]}
+    })).await?;
+    let result3: Value = client.call_json("sale.propertyRelation.list", &json!({
+        "select": ["entityId", "entityType", "propertyId"],
+        "filter": {"entityId": 227, "entityType": "D"}
+    })).await?;
+    let result4: Value = client.call_json("sale.delivery.extra.service.get", &json!({"DELIVERY_ID": 227})).await?;
+    ```
+
 {% endlist %}
 
 Успешное выполнение сценария подтверждают данные из ответов методов:

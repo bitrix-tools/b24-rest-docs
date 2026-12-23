@@ -318,6 +318,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"filter": [["productId", "=", 7537]]});
+    let result: Value = client.call_json("catalog.product.image.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

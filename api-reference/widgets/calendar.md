@@ -335,6 +335,22 @@ Array
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "PLACEMENT": "CALENDAR_GRIDVIEW",
+        "HANDLER": "https://app.example/widgets/calendar-gridview-handler.php",
+        "TITLE": "Загрузка команды",
+        "LANG_ALL": {
+            "ru": {"TITLE": "Загрузка команды"},
+            "en": {"TITLE": "Team workload"}
+        }
+    });
+    let result: Value = client.call_json("placement.bind", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Продолжите изучение

@@ -426,6 +426,31 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "DIALOG_ID": "chat2725",
+        "MESSAGE": "Выберите действие в меню",
+        "URL_PREVIEW": "Y",
+        "MENU": {
+            "ITEMS": [
+                {
+                    "TEXT": "Открыть сайт",
+                    "LINK": "https://app.example/"
+                },
+                {
+                    "TEXT": "Отправить текст",
+                    "ACTION": "SEND",
+                    "ACTION_VALUE": "Готово"
+                }
+            ]
+        }
+    });
+    let result: Value = client.call_json("im.message.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Как обновить или удалить контекстное меню

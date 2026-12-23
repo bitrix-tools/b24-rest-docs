@@ -337,6 +337,31 @@
     fmt.Println(template.ID, template.Title, template.Replicate)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 143,
+        "select": [
+            "id",
+            "title",
+            "description",
+            "creatorId",
+            "creator.name",
+            "responsibleCollection",
+            "auditors",
+            "priority",
+            "deadlineAfterTs",
+            "replicate",
+            "replicateParams",
+            "tags",
+            "permissions"
+        ]
+    });
+    let result: Value = client.call_json("tasks.template.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

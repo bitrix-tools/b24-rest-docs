@@ -194,6 +194,13 @@
     fmt.Println("результат:", value)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let result: Value = client.call_json("catalog.document.mode.status", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

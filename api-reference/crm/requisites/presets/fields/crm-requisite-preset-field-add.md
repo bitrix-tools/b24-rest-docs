@@ -315,6 +315,22 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "preset": {"ID": 27},
+        "fields": {
+            "FIELD_NAME": "RQ_NAME",
+            "FIELD_TITLE": "TEST",
+            "IN_SHORT_LIST": "N",
+            "SORT": 580
+        }
+    });
+    let result: Value = client.call_json("crm.requisite.preset.field.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

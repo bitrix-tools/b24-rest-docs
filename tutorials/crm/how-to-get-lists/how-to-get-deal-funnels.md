@@ -581,6 +581,35 @@
     }
     ```
 
+- Rust
+
+    [Подготовьте клиент Rust SDK](../../../sdk/b24rustsdk/index.md) и вставьте код в функцию `run` перед `Ok(())`.
+
+    Пример обрабатывает первую страницу каждого списка.
+
+    ```rust
+    let data: Value = client
+        .call_json("crm.category.list", &json!({"entityTypeId": 2}))
+        .await?;
+    for category in data["categories"].as_array().ok_or("Expected categories")? {
+        let id = category["id"].as_u64().ok_or("Missing ID")?;
+        let directory = if id == 0 {
+            "DEAL_STAGE".to_owned()
+        } else {
+            format!("DEAL_STAGE_{id}")
+        };
+        let stages: Value = client
+            .call_json(
+                "crm.status.list",
+                &json!({"filter": {"ENTITY_ID": directory}, "order": {"SORT": "ASC"}}),
+            )
+            .await?;
+        for stage in stages.as_array().ok_or("Expected stages")? {
+            println!("{} {}", stage["STATUS_ID"], stage["SEMANTICS"]);
+        }
+    }
+    ```
+
 {% endlist %}
 
 ## Если результат пустой или возникла ошибка

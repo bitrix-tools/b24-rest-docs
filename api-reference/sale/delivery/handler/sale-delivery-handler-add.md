@@ -664,6 +664,76 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "CODE": "uber",
+        "NAME": "Uber",
+        "DESCRIPTION": "Uber Description",
+        "SORT": 250,
+        "SETTINGS": {
+            "CALCULATE_URL": "https://app.example/calculate.php",
+            "CREATE_DELIVERY_REQUEST_URL": "https://app.example/create_delivery_request.php",
+            "CANCEL_DELIVERY_REQUEST_URL": "https://app.example/cancel_delivery_request.php",
+            "HAS_CALLBACK_TRACKING_SUPPORT": "Y",
+            "CONFIG": [
+                {
+                    "TYPE": "STRING",
+                    "CODE": "SETTING_1",
+                    "NAME": "String Example"
+                },
+                {
+                    "TYPE": "Y/N",
+                    "CODE": "SETTING_2",
+                    "NAME": "Checkbox Example"
+                },
+                {
+                    "TYPE": "NUMBER",
+                    "CODE": "SETTING_3",
+                    "NAME": "Number Example"
+                },
+                {
+                    "TYPE": "ENUM",
+                    "CODE": "SETTING_4",
+                    "NAME": "Enum Example",
+                    "OPTIONS": {
+                        "Option1Code": "Option1Value",
+                        "Option2Code": "Option2Value",
+                        "Option3Code": "Option3Value",
+                        "Option4Code": "Option4Value",
+                        "Option5Code": "Option5Value"
+                    }
+                },
+                {
+                    "TYPE": "DATE",
+                    "CODE": "SETTING_5",
+                    "NAME": "Date Example"
+                },
+                {
+                    "TYPE": "LOCATION",
+                    "CODE": "SETTING_6",
+                    "NAME": "Location Example"
+                }
+            ]
+        },
+        "PROFILES": [
+            {
+                "NAME": "Taxi",
+                "CODE": "TAXI",
+                "DESCRIPTION": "Taxi Delivery"
+            },
+            {
+                "NAME": "Cargo",
+                "CODE": "CARGO",
+                "DESCRIPTION": "Cargo Delivery"
+            }
+        ]
+    });
+    let result: Value = client.call_json("sale.delivery.handler.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

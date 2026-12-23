@@ -211,6 +211,13 @@
     fmt.Printf("%s\n", raw)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let result: Value = client.call_json("sale.propertyvariant.getFields", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

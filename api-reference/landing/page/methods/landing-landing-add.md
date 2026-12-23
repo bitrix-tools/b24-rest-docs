@@ -330,6 +330,21 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "TITLE": "Весенняя акция",
+            "SITE_ID": 292,
+            "CODE": "spring-sale",
+            "DESCRIPTION": "Страница для сезонной акции"
+        }
+    });
+    let result: Value = client.call_json("landing.landing.add", &params).await?;
+    ```
+
 {% endlist %}
 
 {% note warning %}

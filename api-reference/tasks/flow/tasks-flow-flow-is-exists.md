@@ -276,6 +276,14 @@
     fmt.Println(item.Exists)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"flowData": {"name": "Flow Name"}});
+    let result: Value = client.call_json("tasks.flow.Flow.isExists", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

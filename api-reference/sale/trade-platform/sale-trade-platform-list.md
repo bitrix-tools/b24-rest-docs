@@ -343,6 +343,21 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "select": ["id", "code"],
+        "filter": {"%code": "smart"},
+        "order": {"code": "asc"},
+        "start": 0
+    });
+    let page = client.call("sale.tradePlatform.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

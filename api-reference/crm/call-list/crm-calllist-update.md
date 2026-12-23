@@ -262,6 +262,19 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "LIST_ID": 123,
+        "ENTITY_TYPE": "CONTACT",
+        "ENTITIES": [1, 2, 3],
+        "WEBFORM_ID": 5
+    });
+    let result: Value = client.call_json("crm.calllist.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

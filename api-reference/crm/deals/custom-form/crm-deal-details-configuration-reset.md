@@ -301,6 +301,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"scope": "P", "userId": 1, "extras": {"dealCategoryId": 32}});
+    let result: Value = client.call_json("crm.deal.details.configuration.reset", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

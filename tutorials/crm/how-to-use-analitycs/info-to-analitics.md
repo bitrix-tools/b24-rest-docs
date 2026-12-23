@@ -188,6 +188,31 @@ b24Tracker.guest.getTrace()
     $traceId = $response->getResponseData()->getResult()[0];
     echo 'Trace ID: ' . $traceId;
     ```
+- Rust
+
+    [Подготовьте клиент Rust SDK](../../../sdk/b24rustsdk/index.md) и вставьте код в функцию `run` перед `Ok(())`.
+
+    Для теста передайте в `CRM_TRACE` строку, которую получили в браузере.
+
+    ```rust
+    let trace = std::env::var("CRM_TRACE")?;
+    let contact = 46;
+    let deal = 6917;
+    let id: Value = client
+        .call_json(
+            "crm.tracking.trace.add",
+            &json!({
+                "TRACE": trace,
+                "ENTITIES": [
+                    {"TYPE": "CONTACT", "ID": contact},
+                    {"TYPE": "DEAL", "ID": deal}
+                ]
+            }),
+        )
+        .await?;
+    println!("{id}");
+    ```
+
 {% endlist %}
 
 Этот способ подходит и для объектов, созданных универсальным методом [crm.item.add](../../../api-reference/crm/universal/crm-item-add.md): трейс к ним можно привязать после создания.

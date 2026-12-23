@@ -251,6 +251,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"DELIVERY_ID": 198});
+    let result: Value = client.call_json("sale.delivery.extra.service.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

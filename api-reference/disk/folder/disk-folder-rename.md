@@ -261,6 +261,14 @@
     fmt.Println(item.ID, item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 8968, "newName": "Новое имя папки"});
+    let result: Value = client.call_json("disk.folder.rename", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

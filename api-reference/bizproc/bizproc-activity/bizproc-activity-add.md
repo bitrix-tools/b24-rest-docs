@@ -688,6 +688,47 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "CODE": "md5_action",
+        "HANDLER": "https://app.example/ping.php",
+        "AUTH_USER_ID": 1,
+        "USE_SUBSCRIPTION": "Y",
+        "NAME": {"ru": "MD5 генератор", "en": "MD5 generator"},
+        "DESCRIPTION": {
+            "ru": "Действие возвращает MD5 хеш от входящего параметра",
+            "en": "Activity returns MD5 hash of input parameter"
+        },
+        "PROPERTIES": {
+            "inputString": {
+                "Name": {"ru": "Входящая строка", "en": "Input string"},
+                "Description": {
+                    "ru": "Введите строку, которую вы хотите хешировать",
+                    "en": "Input string for hashing"
+                },
+                "Type": "string",
+                "Required": "Y",
+                "Multiple": "N",
+                "Default": "{=Document:NAME}"
+            }
+        },
+        "RETURN_PROPERTIES": {
+            "outputString": {
+                "Name": {"ru": "MD5", "en": "MD5"},
+                "Type": "string",
+                "Multiple": "N",
+                "Default": null
+            }
+        },
+        "DOCUMENT_TYPE": ["lists", "BizprocDocument", "iblock_164"],
+        "FILTER": {"INCLUDE": [["lists"]]}
+    });
+    let result: Value = client.call_json("bizproc.activity.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

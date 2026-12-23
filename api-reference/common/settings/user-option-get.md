@@ -270,6 +270,14 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let result1: Value = client.call_json("user.option.get", &json!({"option": "data"})).await?;
+    let result2: Value = client.call_json("user.option.get", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

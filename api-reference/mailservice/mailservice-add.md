@@ -302,6 +302,22 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "NAME": "Мой почтовый сервис",
+        "ACTIVE": "Y",
+        "SERVER": "imap.my-mail.ru",
+        "PORT": 993,
+        "ENCRYPTION": "Y",
+        "LINK": "https://app.example/",
+        "SORT": 500
+    });
+    let result: Value = client.call_json("mailservice.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

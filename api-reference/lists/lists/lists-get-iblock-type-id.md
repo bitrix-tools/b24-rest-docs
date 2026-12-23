@@ -245,6 +245,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"IBLOCK_ID": 253});
+    let result: Value = client.call_json("lists.get.iblock.type.id", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

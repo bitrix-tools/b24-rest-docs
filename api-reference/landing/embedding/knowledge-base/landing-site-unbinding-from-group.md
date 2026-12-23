@@ -261,6 +261,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 32, "groupId": 174});
+    let result: Value = client.call_json("landing.site.unbindingFromGroup", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

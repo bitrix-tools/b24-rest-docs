@@ -341,6 +341,17 @@
     fmt.Println(updated.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 105,
+        "fields": {"name": "Закупки оборудования и мебели", "sort": 650}
+    });
+    let result: Value = client.call_json("crm.smartprocess1038.category.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

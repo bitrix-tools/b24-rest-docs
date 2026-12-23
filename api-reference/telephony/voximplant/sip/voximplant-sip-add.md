@@ -313,6 +313,20 @@
     fmt.Println(item.ID, item.Type)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "TYPE": "cloud",
+        "TITLE": "SIP line 1",
+        "SERVER": "sip.provider.com",
+        "LOGIN": "sip_user",
+        "PASSWORD": std::env::var("B24_PASSWORD")?
+    });
+    let result: Value = client.call_json("voximplant.sip.add", &params).await?;
+    ```
+
 {% endlist %}
 
 

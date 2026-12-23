@@ -279,6 +279,14 @@
     fmt.Println(item.ID, item.OwnerID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 999});
+    let result: Value = client.call_json("crm.activity.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

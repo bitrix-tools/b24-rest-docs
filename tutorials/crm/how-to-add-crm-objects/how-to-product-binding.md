@@ -1140,6 +1140,95 @@
     }
     ```
 
+- Rust
+
+    [Подготовьте клиент Rust SDK](../../../sdk/b24rustsdk/index.md) и вставьте код в функцию `run` перед `Ok(())`.
+
+    ```rust
+    let catalog: Value = client
+        .call_json(
+            "catalog.product.list",
+            &json!({
+                "filter": {"iblockId": 23, "active": "Y"},
+                "select": ["id", "name", "iblockId"]
+            }),
+        )
+        .await?;
+    let mut selected = None;
+    for product in catalog["products"].as_array().ok_or("Expected products")? {
+        let product_id = product.get("id").ok_or("Missing product ID")?;
+        let prices: Value = client
+            .call_json(
+                "catalog.price.list",
+                &json!({
+                    "filter": {"productId": product_id, ">price": 0},
+                    "select": ["price", "currency", "id", "productId"]
+                }),
+            )
+            .await?;
+        if let Some(price) = prices["prices"].get(0) {
+            selected = Some((product_id, price.clone()));
+            break;
+        }
+    }
+    let (product, price) = selected.ok_or("No priced product on this page")?;
+    let base: f64 = price["price"].to_string().trim_matches('"').parse()?;
+    let discount = (base / 2.0).min(100.0);
+    let created: Value = client
+        .call_json(
+            "crm.item.add",
+            &json!({
+                "entityTypeId": 2,
+                "fields": {"title": "Demo", "currencyId": price["currency"]}
+            }),
+        )
+        .await?;
+    let id = created["item"]["id"].as_u64().ok_or("Missing item ID")?;
+    let saved: Value = client
+        .call_json(
+            "crm.item.productrow.set",
+            &json!({
+                "ownerType": "D",
+                "ownerId": id,
+                "productRows": [
+                    {
+                        "productId": product,
+                        "quantity": 1,
+                        "price": base,
+                        "taxRate": 20,
+                        "taxIncluded": "N"
+                    },
+                    {
+                        "productId": product,
+                        "quantity": 1,
+                        "price": base*1.2,
+                        "taxRate": 20,
+                        "taxIncluded": "Y"
+                    },
+                    {
+                        "productId": product,
+                        "quantity": 1,
+                        "price": base-discount,
+                        "discountTypeId": 1,
+                        "discountSum": discount
+                    },
+                    {
+                        "productId": product,
+                        "quantity": 1,
+                        "price": base*0.9,
+                        "discountTypeId": 2,
+                        "discountRate": 10
+                    }
+                ]
+            }),
+        )
+        .await?;
+    println!(
+        "{}",
+        saved["productRows"].as_array().ok_or("Missing rows")?.len()
+    );
+    ```
+
 {% endlist %}
 
 ## Проверим результат

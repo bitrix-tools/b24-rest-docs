@@ -310,6 +310,18 @@
     fmt.Println(item.ID, item.UserID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "templateId": 139,
+        "checkListItemId": 37,
+        "attachmentsIds": [1119, 1121]
+    });
+    let result: Value = client.call_json("tasks.template.checklist.removeAttachments", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -584,6 +584,35 @@
     fmt.Println(result.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 49,
+        "updatedTime": "2026-10-21T17:48:29+03:00",
+        "fields": {
+            "click": {
+                "settings": {
+                    "type": "popup",
+                    "position": "left",
+                    "vertical": "bottom",
+                    "button": {
+                        "use": true,
+                        "text": "Оставить заявку",
+                        "font": "modern",
+                        "align": "right",
+                        "rounded": true,
+                        "color": {"text": "#ffffff", "background": "#3bc8f5"}
+                    }
+                }
+            },
+            "auto": {"settings": {"type": "panel", "delay": 10}}
+        }
+    });
+    let result: Value = client.call_json("crm.form.embedding.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

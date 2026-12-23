@@ -239,6 +239,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"TASKID": 13});
+    let result: Value = client.call_json("task.checklistitem.deleteall", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -385,6 +385,22 @@
     fmt.Println(result.Item.ID, result.Item.Subject)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "fields": {
+            "ownerId": 741,
+            "subject": "Коммерческое предложение",
+            "to": ["client@example.com"],
+            "body": "Добрый день! Направляем коммерческое предложение.",
+            "from": "sales@example.com"
+        }
+    });
+    let result: Value = client.call_json("crm.deal.activity.email.send", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

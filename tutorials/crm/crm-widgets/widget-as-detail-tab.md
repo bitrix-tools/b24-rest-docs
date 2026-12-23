@@ -160,6 +160,24 @@ URL обработчика должен быть доступен из внеш�
         echo $exception->getMessage();
     }
     ```
+- Rust
+
+    Используйте клиент с OAuth-сессией приложения.
+
+    ```rust
+    let bound: Value = client
+        .call_json(
+            "placement.bind",
+            &json!({
+                "PLACEMENT": "CRM_DEAL_DETAIL_TAB",
+                "HANDLER": "https://your-domain.example/deal-tab",
+                "TITLE": "Deal data"
+            }),
+        )
+        .await?;
+    println!("{bound}");
+    ```
+
 {% endlist %}
 
 Если обработчик успешно зарегистрирован, метод вернет `true`.

@@ -274,6 +274,19 @@
     fmt.Println(item.Result, item.CallID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "FROM_LINE": "reg151083",
+        "TO_NUMBER": "79991234567",
+        "TEXT_TO_PRONOUNCE": "Добрый день. Напоминаем о записи",
+        "VOICE": "ruinternalfemale"
+    });
+    let result: Value = client.call_json("voximplant.infocall.startwithtext", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

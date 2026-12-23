@@ -199,6 +199,20 @@ Cм. описание [списочных методов](../../../../settings/h
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "order": {"SORT": "ASC"},
+        "filter": {"IS_LOCKED": "N"},
+        "select": ["ID", "NAME", "SORT"]
+    });
+    let page = client.call("crm.dealcategory.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 

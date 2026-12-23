@@ -326,6 +326,16 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"filter": {"OWNER_ID": 999}});
+    let page = client.call("crm.timeline.bindings.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

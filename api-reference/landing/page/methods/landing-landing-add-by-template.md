@@ -347,6 +347,22 @@
     fmt.Println("результат:", value)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "siteId": 157,
+        "code": "krayt.monotovar@KraytPetShop",
+        "fields": {
+            "TITLE": "Весенняя акция",
+            "DESCRIPTION": "SEO-описание страницы акции",
+            "FOLDER_ID": 95
+        }
+    });
+    let result: Value = client.call_json("landing.landing.addByTemplate", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -367,6 +367,24 @@
     fmt.Println(item.ID, item.Status)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "docType": "S",
+            "currency": "RUB",
+            "responsibleId": 1269,
+            "docNumber": "OP-00042",
+            "title": "Оприходование излишков",
+            "commentary": "Излишки по итогам инвентаризации",
+            "dateDocument": "2026-11-05T10:00:00+03:00"
+        }
+    });
+    let result: Value = client.call_json("catalog.document.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

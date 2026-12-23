@@ -99,6 +99,19 @@
   }
   ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "botId": 456,
+        "botToken": std::env::var("B24_BOT_TOKEN")?,
+        "dialogId": "chat5",
+        "fields": {"message": "Введите строку поиска"}
+    });
+    let result: Value = client.call_json("imbot.v2.Chat.Message.send", &params).await?;
+    ```
+
 {% endlist %}
 
 `botId` возвращает метод [imbot.v2.Bot.register](./chat-bots-v2/imbot.v2/bots/bot-register.md) при регистрации бота. Формат `dialogId` — `chat{chatId}` для групповых чатов и `{userId}` для личных, подробнее: [Формат dialogId](./chat-bots-v2/index.md#dialog-id).

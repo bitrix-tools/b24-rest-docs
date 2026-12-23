@@ -244,6 +244,14 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"entityTypeId": 1268, "id": 1});
+    let result: Value = client.call_json("crm.item.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

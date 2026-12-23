@@ -352,6 +352,17 @@
     fmt.Println("Есть еще результаты:", result.HasMore)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "filter": [["query", "рецепт борща"]],
+        "pagination": {"limit": 50}
+    });
+    let result: Value = client.call_json("note.document.search.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -242,6 +242,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"MESSAGE_ID": 34247, "ACTION": "plus"});
+    let result: Value = client.call_json("im.message.like", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

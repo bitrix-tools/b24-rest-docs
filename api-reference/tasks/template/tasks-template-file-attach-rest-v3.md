@@ -283,6 +283,14 @@
     fmt.Println(item.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"templateId": 113, "fileIds": [11573, 11575]});
+    let result: Value = client.call_json("tasks.template.file.attach", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

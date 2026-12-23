@@ -441,6 +441,31 @@
     fmt.Println(item.HasMore)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "filter": {
+            "startDate": {
+                "from": "2026-01-01T00:00:00Z",
+                "to": "2026-01-31T23:59:59Z"
+            }
+        },
+        "select": [
+            "callId",
+            "startDate",
+            "participants",
+            "overview.topic",
+            "overview.actionItems"
+        ],
+        "order": {"startDate": "desc"},
+        "pagination": {"limit": 20},
+        "mentionFormat": "html"
+    });
+    let result: Value = client.call_json("call.followup.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

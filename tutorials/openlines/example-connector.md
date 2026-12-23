@@ -416,6 +416,13 @@ SDK выполняют исходящие вызовы методов. Вход�
     echo 'Коннектор зарегистрирован';
     ```
 
+- Rust
+
+    ```rust
+    // OAuth · REST v1
+    let result: Value = client.call_json("event.bind", &json!({"event": "ONIMCONNECTORMESSAGEADD", "handler": std::env::var("HANDLER_URL")?})).await?;
+    ```
+
 {% endlist %}
 
 Сокращенный ответ регистрации — `result.result: true`. Внешний `result` — обертка REST, внутренний — результат регистрации:
@@ -476,6 +483,13 @@ SDK выполняют исходящие вызовы методов. Вход�
     } elseif (($_POST['PLACEMENT'] ?? '') === 'SETTING_CONNECTOR') {
         handlePlacement();
     } else { handleEvent(); }
+    ```
+
+- Rust
+
+    ```rust
+    // OAuth · REST v1
+    let result: Value = client.call_json("app.info", &json!({})).await?;
     ```
 
 {% endlist %}
@@ -546,6 +560,23 @@ SDK выполняют исходящие вызовы методов. Вход�
     }
     ```
 
+- Rust
+
+    ```rust
+    // OAuth · REST v1
+    let result: Value = client.call_json("imconnector.activate", &json!({"CONNECTOR": "myconnector", "LINE": 107, "ACTIVE": 1})).await?;
+    if result != true { return Err("Activation failed".into()); }
+    let result2: Value = client.call_json("imconnector.connector.data.set", &json!({
+        "CONNECTOR": "myconnector",
+        "LINE": 107,
+        "DATA": {
+            "ID": "myconnector_107",
+            "URL_IM": "https://chat.example/chat",
+            "NAME": "ExampleSiteChat"
+        }
+    })).await?;
+    ```
+
 {% endlist %}
 
 Успешные `imconnector.activate` и `imconnector.connector.data.set` возвращают `{"result": true}`.
@@ -614,6 +645,25 @@ SDK выполняют исходящие вызовы методов. Вход�
         }
         http_response_code(200);
     }
+    ```
+
+- Rust
+
+    ```rust
+    // Подтвердите доставку только после ответа внешнего сервиса.
+    // OAuth · REST v1
+    let event = serde_json::from_str::<Value>(&std::env::var("VERIFIED_MESSAGE")?)?;
+    let result: Value = client.call_json("imconnector.send.status.delivery", &json!({
+        "CONNECTOR": "myconnector",
+        "LINE": 107,
+        "MESSAGES": [
+            {
+                "im": event["im"],
+                "chat": event["chat"],
+                "message": {"id": ["ext-msg-1001"], "date": std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_secs()}
+            }
+        ]
+    })).await?;
     ```
 
 {% endlist %}
@@ -699,6 +749,31 @@ SDK выполняют исходящие вызовы методов. Вход�
         saveMessage($chat, $message);
         echo json_encode(getChat($chat));
     } catch (Throwable $error) { http_response_code(502); }
+    ```
+
+- Rust
+
+    ```rust
+    // OAuth · REST v1
+    let result: Value = client.call_json("imconnector.send.messages", &json!({
+        "CONNECTOR": "myconnector",
+        "LINE": 107,
+        "MESSAGES": [
+            {
+                "user": {"id": "ext-user-42", "name": "Иван", "phone": std::env::var("TEST_PHONE_NUMBER")?},
+                "message": {
+                    "id": "ext-msg-1001",
+                    "date": std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_secs(),
+                    "text": "Добрый день"
+                },
+                "chat": {
+                    "id": "channel-123",
+                    "name": "Канал поддержки",
+                    "url": "https://chat.example/chats/123"
+                }
+            }
+        ]
+    })).await?;
     ```
 
 {% endlist %}

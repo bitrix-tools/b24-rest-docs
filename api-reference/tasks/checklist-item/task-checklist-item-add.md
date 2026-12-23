@@ -367,6 +367,24 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "TASKID": 13,
+        "FIELDS": {
+            "TITLE": "Подготовить отчет",
+            "PARENT_ID": 457,
+            "SORT_INDEX": 200,
+            "IS_COMPLETE": "N",
+            "IS_IMPORTANT": "Y",
+            "MEMBERS": {"547": {"TYPE": "A"}}
+        }
+    });
+    let result: Value = client.call_json("task.checklistitem.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

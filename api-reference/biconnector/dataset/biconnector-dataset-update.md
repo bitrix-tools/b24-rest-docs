@@ -356,6 +356,17 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({"id": 10, "fields": {"description": "Новое описание"}});
+    let result: Value = client.call_json("biconnector.dataset.update", &params).await?;
+    if result.get("error").is_some() {
+        return Err("BI Connector request failed".into());
+    }
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

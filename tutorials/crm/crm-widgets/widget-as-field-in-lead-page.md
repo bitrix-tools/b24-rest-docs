@@ -201,6 +201,25 @@ https://your-domain.example/handler.php
     $isRegistered = $response->getResponseData()->getResult()[0];
     echo $isRegistered ? 'User field type registered' : 'Error';
     ```
+- Rust
+
+    Используйте клиент с OAuth-сессией приложения.
+
+    ```rust
+    let registered: Value = client
+        .call_json(
+            "userfieldtype.add",
+            &json!({
+                "USER_TYPE_ID": "phone_data",
+                "TITLE": "Phone data",
+                "HANDLER": "https://your-domain.example/handler",
+                "OPTIONS": {"height": 60}
+            }),
+        )
+        .await?;
+    println!("{registered}");
+    ```
+
 {% endlist %}
 
 Если тип поля успешно зарегистрирован, метод вернет `true`. Если получили ошибку `error`, изучите описание возможных ошибок в документации метода [userfieldtype.add](../../../api-reference/widgets/user-field/userfieldtype-add.md).
@@ -416,6 +435,30 @@ https://your-domain.example/handler.php
         echo $exception->getMessage();
     }
     ```
+- Rust
+
+    Используйте клиент с OAuth-сессией приложения.
+
+    ```rust
+    let app: Value = client.call_json("app.info", &json!({})).await?;
+    let app_id: u64 = app["ID"].to_string().trim_matches('"').parse()?;
+    let field: Value = client
+        .call_json(
+            "crm.lead.userfield.add",
+            &json!({
+                "fields": {
+                    "USER_TYPE_ID": format!("rest_{app_id}_phone_data"),
+                    "FIELD_NAME": "PHONE_DATA",
+                    "XML_ID": "PHONE_DATA",
+                    "EDIT_FORM_LABEL": "Phone data",
+                    "LIST_COLUMN_LABEL": "Phone data"
+                }
+            }),
+        )
+        .await?;
+    println!("{field}");
+    ```
+
 {% endlist %}
 
 Если поле успешно создано, метод вернет его идентификатор. Если получили ошибку `error`, изучите описание возможных ошибок в документации метода [crm.lead.userfield.add](../../../api-reference/crm/leads/userfield/crm-lead-userfield-add.md).

@@ -168,6 +168,14 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"ID": "65e5a449e8f135.21284909"});
+    let result: Value = client.call_json("bizproc.workflow.kill", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

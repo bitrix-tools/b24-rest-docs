@@ -320,6 +320,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"ID": 1, "FIELDS": {"NAME": "Новое имя"}});
+    let result: Value = client.call_json("sale.cashbox.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

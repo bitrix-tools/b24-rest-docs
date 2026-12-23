@@ -330,6 +330,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"filter": ["categoryId", "=", 127]});
+    let result: Value = client.call_json("crm.smartprocess1038.category.stage.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

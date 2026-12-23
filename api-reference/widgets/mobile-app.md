@@ -410,6 +410,23 @@ Array
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "PLACEMENT": "IMMOBILE_CONTEXT_MENU",
+        "HANDLER": "https://app.example/widgets/immobile-context-menu-handler.php",
+        "TITLE": "Шаблоны ответов",
+        "LANG_ALL": {
+            "ru": {"TITLE": "Шаблоны ответов"},
+            "en": {"TITLE": "Reply templates"}
+        },
+        "OPTIONS": {"context": "CHAT;LINES", "role": "USER", "extranet": "N"}
+    });
+    let result: Value = client.call_json("placement.bind", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Связь с другими объектами

@@ -249,6 +249,14 @@
     fmt.Println(item.Name, item.Template)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 55});
+    let result: Value = client.call_json("documentgenerator.numerator.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

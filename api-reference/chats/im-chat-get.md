@@ -303,6 +303,14 @@ telegrambot|2|209607941|744
     fmt.Println(item.ID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"ENTITY_TYPE": "CRM", "ENTITY_ID": "DEAL|1663"});
+    let result: Value = client.call_json("im.chat.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

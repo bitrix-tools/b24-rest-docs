@@ -271,6 +271,18 @@
     fmt.Println(item.ID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "NUMBER": "74951234567",
+        "NAME": "Линия поддержки",
+        "CRM_AUTO_CREATE": "N"
+    });
+    let result: Value = client.call_json("telephony.externalLine.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

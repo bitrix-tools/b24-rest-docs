@@ -236,6 +236,14 @@
     fmt.Println("настроек в ответе:", len(keys))
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"type": "double"});
+    let result: Value = client.call_json("crm.userfield.settings.fields", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

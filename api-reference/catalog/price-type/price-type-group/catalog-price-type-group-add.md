@@ -293,6 +293,14 @@
     fmt.Println(item.Access, item.CatalogGroupID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"fields": {"catalogGroupId": 9, "groupId": 23, "access": "Y"}});
+    let result: Value = client.call_json("catalog.priceTypeGroup.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

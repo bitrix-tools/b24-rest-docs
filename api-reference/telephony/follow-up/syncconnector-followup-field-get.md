@@ -292,6 +292,14 @@
     fmt.Println(result.Item.Name, result.Item.Type)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"name": "uuid"});
+    let result: Value = client.call_json("syncconnector.followup.field.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

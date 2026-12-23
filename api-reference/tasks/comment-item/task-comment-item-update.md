@@ -273,6 +273,23 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    Для новой карточки задачи используйте [im.message.update](../../chats/messages/im-message-update.md).
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "TASKID": 8017,
+        "ITEMID": 3167,
+        "FIELDS": {
+            "POST_MESSAGE": "Комментарий обновлен",
+            "UF_FORUM_MESSAGE_DOC": ["n4755"]
+        }
+    });
+    let result: Value = client.call_json("task.commentitem.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

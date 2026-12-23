@@ -190,6 +190,16 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"botId": 456, "botToken": std::env::var("B24_BOT_TOKEN")?});
+    let page = client.call("imbot.v2.Command.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

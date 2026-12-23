@@ -347,6 +347,20 @@
     fmt.Println(updated.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 15,
+        "fields": {
+            "title": "Заявка на закупку оборудования",
+            "opportunity": 180000
+        }
+    });
+    let result: Value = client.call_json("crm.smartprocess1038.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -197,6 +197,15 @@
     fmt.Println("получено:", len(items))
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let page = client.call("messageservice.sender.list", &()).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

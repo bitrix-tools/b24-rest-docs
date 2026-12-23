@@ -336,6 +336,23 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "select": [
+            "name",
+            "type",
+            "title",
+            "description",
+            "filterable",
+            "sortable"
+        ]
+    });
+    let result: Value = client.call_json("humanresources.node.member.field.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -212,6 +212,14 @@
     fmt.Println(result.Alive)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({"id": 101});
+    let result: Value = client.call_json("humanresources.hcmlink.job.status.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -315,6 +315,17 @@
     fmt.Println(item.ID, item.Amount)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 101,
+        "fields": {"amount": 12, "purchasingPrice": 1180, "storeTo": 43}
+    });
+    let result: Value = client.call_json("catalog.document.element.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -299,6 +299,22 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "ID": 196,
+        "NAME": "Uber Taxi New Name",
+        "CURRENCY": "USD",
+        "DESCRIPTION": "Uber Taxi New Description",
+        "SORT": 100,
+        "ACTIVE": "N",
+        "LOGOTYPE": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+    });
+    let result: Value = client.call_json("sale.delivery.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

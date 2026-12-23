@@ -171,6 +171,14 @@
     fmt.Println(item.ID, item.ParentChatID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"DIALOG_ID": "chat2725"});
+    let result: Value = client.call_json("imbot.dialog.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -449,6 +449,21 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "select": ["id", "basketId", "value", "name", "code"],
+        "filter": {"basketId": 6806},
+        "order": {"id": "desc"},
+        "start": 0
+    });
+    let page = client.call("sale.basketproperties.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

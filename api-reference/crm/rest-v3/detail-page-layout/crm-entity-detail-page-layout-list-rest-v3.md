@@ -353,6 +353,17 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "filter": {"categoryId": 0},
+        "pagination": {"limit": 10, "page": 1}
+    });
+    let result: Value = client.call_json("crm.smartprocess1038.detailpagelayout.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

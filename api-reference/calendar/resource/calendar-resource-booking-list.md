@@ -323,6 +323,22 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "filter": {
+            "resourceTypeIdList": [10852, 10888, 10873, 10871, 10853],
+            "from": "2024-06-20",
+            "to": "2024-08-20"
+        }
+    });
+    let page = client.call("calendar.resource.booking.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 **Пример 2**. Получить бронирования по идентификаторам из пользовательских полей CRM.
@@ -567,6 +583,16 @@
     // Ответ приходит как json.RawMessage — разберите его
     // в структуру под форму ответа, показанную ниже на этой странице.
     fmt.Printf("%s\n", res.Result)
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"filter": {"resourceIdList": [10, 18, 17]}});
+    let page = client.call("calendar.resource.booking.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
     ```
 
 {% endlist %}

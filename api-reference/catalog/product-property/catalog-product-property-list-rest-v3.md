@@ -404,6 +404,27 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "select": [
+            "id",
+            "iblockId",
+            "name",
+            "code",
+            "propertyType",
+            "userType",
+            "multiple"
+        ],
+        "filter": [["iblockId", "=", 25], ["propertyType", "=", "L"]],
+        "order": {"sort": "ASC"},
+        "pagination": {"limit": 3}
+    });
+    let result: Value = client.call_json("catalog.product.property.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

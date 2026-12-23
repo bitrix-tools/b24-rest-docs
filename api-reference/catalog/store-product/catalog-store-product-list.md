@@ -368,6 +368,21 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "select": ["id", "productId", "storeId", "amount", "quantityReserved"],
+        "filter": {"productId": 6595, ">amount": 0},
+        "order": {"amount": "desc"},
+        "start": 0
+    });
+    let page = client.call("catalog.storeproduct.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -537,6 +537,34 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "filter": {
+            "GROUP_ID": 143,
+            ">=ID": 1,
+            "<=ID": 50,
+            "NAME": "%эпик%",
+            "!=DESCRIPTION": "old epic"
+        },
+        "order": {"ID": "asc", "NAME": "desc"},
+        "select": [
+            "ID",
+            "NAME",
+            "DESCRIPTION",
+            "CREATED_BY",
+            "MODIFIED_BY",
+            "COLOR"
+        ],
+        "start": 0
+    });
+    let page = client.call("tasks.api.scrum.epic.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

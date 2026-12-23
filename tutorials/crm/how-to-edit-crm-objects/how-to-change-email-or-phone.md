@@ -770,6 +770,92 @@
         echo 'Контактные данные не обновлены: ' . $e->getMessage();
     }
     ```
+- Rust
+
+    [Подготовьте клиент Rust SDK](../../../sdk/b24rustsdk/index.md) и вставьте код в функцию `run` перед `Ok(())`.
+
+    ```rust
+    let created: Value = client
+        .call_json(
+            "crm.item.add",
+            &json!({
+                "entityTypeId": 3,
+                "fields": {
+                    "name": "Alex",
+                    "fm": [
+                        {
+                            "typeId": "EMAIL",
+                            "valueType": "WORK",
+                            "value": "demo@example.com"
+                        },
+                        {
+                            "typeId": "PHONE",
+                            "valueType": "WORK",
+                            "value": "+12025550123"
+                        }
+                    ]
+                }
+            }),
+        )
+        .await?;
+    let id = created["item"]["id"].as_u64().ok_or("Missing item ID")?;
+    let contact: Value = client
+        .call_json(
+            "crm.item.get",
+            &json!({"entityTypeId": 3, "id": id}),
+        )
+        .await?;
+    let entries = contact["item"]["fm"].as_array().ok_or("Expected fm")?;
+    let key = |kind: &str| {
+        entries
+            .iter()
+            .find(|e| e["typeId"] == kind)
+            .and_then(|e| e["id"].as_u64())
+            .map(|id| id.to_string())
+            .ok_or("Missing field")
+    };
+    let email = key("EMAIL")?;
+    let phone = key("PHONE")?;
+    let _: Value = client
+        .call_json(
+            "crm.item.update",
+            &json!({
+                "entityTypeId": 3,
+                "id": id,
+                "fields": {
+                    "fm": {
+                        (email): {
+                            "typeId": "EMAIL",
+                            "valueType": "WORK",
+                            "value": "new@example.com"
+                        },
+                        (phone): {
+                            "typeId": "PHONE",
+                            "valueType": "WORK",
+                            "value": ""
+                        },
+                        "n0": {
+                            "typeId": "PHONE",
+                            "valueType": "MOBILE",
+                            "value": "+12025550125"
+                        }
+                    }
+                }
+            }),
+        )
+        .await?;
+    let saved: Value = client
+        .call_json(
+            "crm.item.get",
+            &json!({"entityTypeId": 3, "id": id}),
+        )
+        .await?;
+    println!(
+        "{}",
+        saved["item"]["fm"].as_array().ok_or("Expected fm")?.len()
+    );
+    ```
+
 {% endlist %}
 
 ## Продолжите изучение

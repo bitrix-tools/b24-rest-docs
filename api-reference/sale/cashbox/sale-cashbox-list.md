@@ -413,6 +413,20 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "SELECT": ["ID", "NAME"],
+        "FILTER": {"=NAME": "Моя Rest-касса", ">ID": 9},
+        "ORDER": {"ID": "DESC"}
+    });
+    let page = client.call("sale.cashbox.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

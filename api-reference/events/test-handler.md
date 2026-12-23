@@ -204,6 +204,17 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "event": "ONAPPTEST",
+        "handler": "https://example.com/handler.php"
+    });
+    let result: Value = client.call_json("event.bind", &params).await?;
+    ```
+
 {% endlist %}
 
 Успешная регистрация возвращает `true`. Регистрируйте обработчик один раз: повторный вызов с той же парой «событие — URL» вернет ошибку `Handler already binded`. В примере JS (UMD) регистрация запускается при каждом открытии приложения, поэтому перед ней проверяйте подписки методом [event.get](./event-get.md).
@@ -334,6 +345,14 @@
     	return fmt.Errorf("разбор ответа: %w", err)
     }
     fmt.Println("результат:", value)
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({"any": "data"});
+    let result: Value = client.call_json("event.test", &params).await?;
     ```
 
 {% endlist %}
@@ -552,6 +571,17 @@ array (
     	return fmt.Errorf("разбор ответа: %w", err)
     }
     fmt.Println("удалено:", out.Count)
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "event": "ONAPPTEST",
+        "handler": "https://example.com/handler.php"
+    });
+    let result: Value = client.call_json("event.unbind", &params).await?;
     ```
 
 {% endlist %}

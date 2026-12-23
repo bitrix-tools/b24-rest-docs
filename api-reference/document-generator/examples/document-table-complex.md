@@ -315,6 +315,21 @@
     $templateId = (int)$templateResponse->getResponseData()->getResult()['template']['id'];
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "name": "Программа конференции",
+            "file": ["program.docx", std::env::var("B24_FILE_BASE64")?],
+            "numeratorId": 1,
+            "region": "ru"
+        }
+    });
+    let result: Value = client.call_json("documentgenerator.template.add", &params).await?;
+    ```
+
 {% endlist %}
 
 Из ответа сохраните `template.id` — это `templateId` для шагов 2 и 3. Пример ответа сокращен, полное описание полей — на странице метода [documentgenerator.template.add](../templates/document-generator-template-add.md).
@@ -420,6 +435,14 @@ HTTP-статус: **200**
     // ключи templateFields — коды плейсхолдеров шаблона
     $templateFields = $fieldsResponse->getResponseData()->getResult()['templateFields'];
     print_r(array_keys($templateFields));
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 203});
+    let result: Value = client.call_json("documentgenerator.template.getfields", &params).await?;
     ```
 
 {% endlist %}
@@ -782,6 +805,96 @@ HTTP-статус: **200**
     } catch (Throwable $e) {
         echo $e->getMessage();
     }
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "templateId": 203,
+        "value": "EVENTS_2026",
+        "values": {
+            "Title": "Программа конференции Цифровой офис",
+            "Description": "<b>Расписание докладов и спикеров</b>",
+            "Events": [
+                {
+                    "Title": "Автоматизация продаж",
+                    "Description": "Как настроить роботов и триггеры в воронке",
+                    "SpeakerName": "{Event1SpeakersSpeakerName}",
+                    "SpeakerCompany": "{Event1SpeakersSpeakerCompany}",
+                    "SpeakerPosition": "{Event1SpeakersSpeakerPosition}"
+                },
+                {
+                    "Title": "Работа с документами",
+                    "Description": "Как создавать договоры и счета по шаблонам",
+                    "SpeakerName": "{Event2SpeakersSpeakerName}",
+                    "SpeakerCompany": "{Event2SpeakersSpeakerCompany}",
+                    "SpeakerPosition": "{Event2SpeakersSpeakerPosition}"
+                }
+            ],
+            "EventsEventTitle": "Events.Event.Title",
+            "EventsEventDescription": "Events.Event.Description",
+            "EventsEventSpeakerName": "Events.Event.SpeakerName",
+            "EventsEventSpeakerCompany": "Events.Event.SpeakerCompany",
+            "EventsEventSpeakerPosition": "Events.Event.SpeakerPosition",
+            "Event1Speakers": [
+                {
+                    "Name": "Иван Петров",
+                    "Company": "ООО Альфа-Софт",
+                    "Position": "Ведущий разработчик"
+                },
+                {
+                    "Name": "Анна Смирнова",
+                    "Company": "ООО Альфа-Софт",
+                    "Position": "Менеджер продукта"
+                }
+            ],
+            "Event1SpeakersSpeakerName": "Event1Speakers.Speaker.Name",
+            "Event1SpeakersSpeakerCompany": "Event1Speakers.Speaker.Company",
+            "Event1SpeakersSpeakerPosition": "Event1Speakers.Speaker.Position",
+            "Event2Speakers": [
+                {
+                    "Name": "Сергей Иванов",
+                    "Company": "АО Вектор",
+                    "Position": "Руководитель отдела"
+                }
+            ],
+            "Event2SpeakersSpeakerName": "Event2Speakers.Speaker.Name",
+            "Event2SpeakersSpeakerCompany": "Event2Speakers.Speaker.Company",
+            "Event2SpeakersSpeakerPosition": "Event2Speakers.Speaker.Position"
+        },
+        "fields": {
+            "Events": {
+                "PROVIDER": "Bitrix\\DocumentGenerator\\DataProvider\\ArrayDataProvider",
+                "OPTIONS": {
+                    "ITEM_NAME": "Event",
+                    "ITEM_PROVIDER": "Bitrix\\DocumentGenerator\\DataProvider\\HashDataProvider"
+                }
+            },
+            "Event1Speakers": {
+                "PROVIDER": "Bitrix\\DocumentGenerator\\DataProvider\\ArrayDataProvider",
+                "OPTIONS": {
+                    "ITEM_NAME": "Speaker",
+                    "ITEM_PROVIDER": "Bitrix\\DocumentGenerator\\DataProvider\\HashDataProvider"
+                }
+            },
+            "Event2Speakers": {
+                "PROVIDER": "Bitrix\\DocumentGenerator\\DataProvider\\ArrayDataProvider",
+                "OPTIONS": {
+                    "ITEM_NAME": "Speaker",
+                    "ITEM_PROVIDER": "Bitrix\\DocumentGenerator\\DataProvider\\HashDataProvider"
+                }
+            },
+            "Event1SpeakersSpeakerName": {"TITLE": "Имя спикера"},
+            "Event1SpeakersSpeakerCompany": {"TITLE": "Компания спикера"},
+            "Event1SpeakersSpeakerPosition": {"TITLE": "Должность спикера"},
+            "Event2SpeakersSpeakerName": {"TITLE": "Имя спикера"},
+            "Event2SpeakersSpeakerCompany": {"TITLE": "Компания спикера"},
+            "Event2SpeakersSpeakerPosition": {"TITLE": "Должность спикера"}
+        }
+    });
+    let result: Value = client.call_json("documentgenerator.document.add", &params).await?;
     ```
 
 {% endlist %}

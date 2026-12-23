@@ -379,6 +379,25 @@
     fmt.Println(field.Name, field.Type)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "name": "crm",
+        "select": [
+            "name",
+            "type",
+            "title",
+            "filterable",
+            "sortable",
+            "editable",
+            "multiple"
+        ]
+    });
+    let result: Value = client.call_json("crm.form.field.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

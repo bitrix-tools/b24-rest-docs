@@ -295,6 +295,20 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "ID": 11,
+        "PERSON_TYPE_ID": 1,
+        "SETTINGS": {
+            "REST_SERVICE_KEY_IFRAME": {"TYPE": "VALUE", "VALUE": "NEW_KEY"}
+        }
+    });
+    let result: Value = client.call_json("sale.paysystem.settings.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

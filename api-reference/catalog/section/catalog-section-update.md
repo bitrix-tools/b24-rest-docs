@@ -346,6 +346,22 @@
     fmt.Println(item.Active, item.Code)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 32,
+        "fields": {
+            "iblockId": 14,
+            "name": "Детские игрушки",
+            "description": "<H1>Детские игрушки</H1> <p>Товары для детей</p>",
+            "descriptionType": "html"
+        }
+    });
+    let result: Value = client.call_json("catalog.section.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

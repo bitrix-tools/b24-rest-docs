@@ -370,6 +370,19 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 9787,
+        "entityTypeIds": [31],
+        "userFieldsSync": "skip",
+        "fields": {"smartInvoice": {"title": "Счет по договору поставки"}}
+    });
+    let result: Value = client.call_json("crm.deal.convert", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -650,6 +650,47 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 536,
+        "fields": {
+            "MANDATORY": "N",
+            "SHOW_FILTER": "N",
+            "SETTINGS": {
+                "DEFAULT_VALUE": "Привет, мир! Значение по умолчанию (изменено)",
+                "ROWS": 10
+            },
+            "SORT": 2000,
+            "EDIT_IN_LIST": "N",
+            "LIST_FILTER_LABEL": "Привет, мир! Фильтр (изменено)",
+            "LIST_COLUMN_LABEL": {
+                "en": "Hello, World! Column (changed)",
+                "ru": "Привет, мир! Колонка (изменено)",
+                "de": "Hallo, Welt! Spalte (geändert)"
+            },
+            "EDIT_FORM_LABEL": {
+                "en": "Hello, World! Edit (changed)",
+                "ru": "Привет, мир! Редактировать (изменено)",
+                "de": "Hallo, Welt! Bearbeiten (geändert)"
+            },
+            "ERROR_MESSAGE": {
+                "en": "Hello, World! Error (changed)",
+                "ru": "Привет, мир! Ошибка (изменено)",
+                "de": "Hallo, Welt! Fehler (geändert)"
+            },
+            "HELP_MESSAGE": {
+                "en": "Hello, World! Help (changed)",
+                "ru": "Привет, мир! Помощь (изменено)",
+                "de": "Hallo, Welt! Hilfe (geändert)"
+            }
+        }
+    });
+    let result: Value = client.call_json("crm.company.userfield.update", &params).await?;
+    ```
+
 {% endlist %}
 
 

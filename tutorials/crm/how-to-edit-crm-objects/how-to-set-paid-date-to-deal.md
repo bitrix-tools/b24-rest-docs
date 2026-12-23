@@ -647,6 +647,46 @@
         echo 'Дата оплаты не записана: ' . $e->getMessage();
     }
     ```
+- Rust
+
+    [Подготовьте клиент Rust SDK](../../../sdk/b24rustsdk/index.md) и вставьте код в функцию `run` перед `Ok(())`.
+
+    ```rust
+    let id = 6917;
+    let meta: Value = client
+        .call_json("crm.item.fields", &json!({"entityTypeId": 2}))
+        .await?;
+    let (field, _) = meta["fields"]
+        .as_object()
+        .ok_or("Expected fields")?
+        .iter()
+        .find(|(_, f)| {
+            f["title"] == "Дата оплаты" && matches!(f["type"].as_str(), Some("date" | "datetime"))
+        })
+        .ok_or("Missing payment date field")?;
+    let data: Value = client
+        .call_json(
+            "crm.item.payment.list",
+            &json!({"entityTypeId": 2, "entityId": id}),
+        )
+        .await?;
+    let mut payments = data
+        .as_array()
+        .ok_or("Expected payments")?
+        .iter()
+        .filter(|p| p["paid"] == "Y");
+    let date = payments
+        .find_map(|p| p["datePaid"].as_str().filter(|s| !s.is_empty()))
+        .ok_or("No payment date")?;
+    let saved: Value = client
+        .call_json(
+            "crm.item.update",
+            &json!({"entityTypeId": 2, "id": id, "fields": {(field):date}}),
+        )
+        .await?;
+    println!("{}", saved["item"][field]);
+    ```
+
 {% endlist %}
 
 ## Продолжите изучение

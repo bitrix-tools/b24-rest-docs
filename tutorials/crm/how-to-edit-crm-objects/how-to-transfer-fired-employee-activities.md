@@ -836,6 +836,44 @@
     )
     ```
 
+- Rust
+
+    [Подготовьте клиент Rust SDK](../../../sdk/b24rustsdk/index.md) и вставьте код в функцию `run` перед `Ok(())`.
+
+    Обработаем первую страницу универсальных дел после проверки сотрудников.
+
+    ```rust
+    let old: u64 = std::env::var("FORMER_USER_ID")?.parse()?;
+    let new: u64 = std::env::var("NEW_USER_ID")?.parse()?;
+    let list: Value = client
+        .call_json(
+            "crm.activity.list",
+            &json!({
+                "filter": {
+                    "RESPONSIBLE_ID": old,
+                    "COMPLETED": "N",
+                    "PROVIDER_ID": "CRM_TODO"
+                },
+                "select": ["ID", "OWNER_TYPE_ID", "OWNER_ID"]
+            }),
+        )
+        .await?;
+    for todo in list.as_array().ok_or("Expected activities")? {
+        let _: Value = client
+            .call_json(
+                "crm.activity.todo.updateResponsibleUser",
+                &json!({
+                    "id": todo["ID"],
+                    "ownerTypeId": todo["OWNER_TYPE_ID"],
+                    "ownerId": todo["OWNER_ID"],
+                    "responsibleId": new
+                }),
+            )
+            .await?;
+        println!("{}", todo["ID"]);
+    }
+    ```
+
 {% endlist %}
 
 Сокращенный успешный ответ [crm.activity.update](../../../api-reference/crm/timeline/activities/activity-base/crm-activity-update.md):

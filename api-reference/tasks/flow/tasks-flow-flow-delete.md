@@ -274,6 +274,14 @@
     fmt.Println(item.Deleted)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"flowData": {"id": 517}});
+    let result: Value = client.call_json("tasks.flow.Flow.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

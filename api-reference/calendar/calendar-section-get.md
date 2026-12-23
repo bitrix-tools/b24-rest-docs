@@ -307,6 +307,14 @@
     fmt.Println("календарей:", len(sections))
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"type": "user", "ownerId": 1});
+    let result: Value = client.call_json("calendar.section.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -429,6 +429,23 @@ Array
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "PLACEMENT": "IM_CONTEXT_MENU",
+        "HANDLER": "https://app.example/widgets/im-context-menu-handler.php",
+        "TITLE": "Мой пункт меню",
+        "LANG_ALL": {
+            "ru": {"TITLE": "Мой пункт меню"},
+            "en": {"TITLE": "My menu item"}
+        },
+        "OPTIONS": {"context": "ALL", "role": "USER", "extranet": "N"}
+    });
+    let result: Value = client.call_json("placement.bind", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Типовые ошибки

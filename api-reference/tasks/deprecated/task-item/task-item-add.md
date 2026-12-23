@@ -211,6 +211,20 @@
     echo '</PRE>';
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "TITLE": "created via REST API at 2030-03-01 12:00",
+            "RESPONSIBLE_ID": 1,
+            "DEADLINE": "2013-05-13T16:06:06+03:00"
+        }
+    });
+    let result: Value = client.call_json("task.item.add", &params).await?;
+    ```
+
 {% endlist %}
 
 Пример записи значений с CRM.
@@ -396,6 +410,17 @@
     // Ответ приходит как json.RawMessage — разберите его
     // в структуру под форму ответа, показанную ниже на этой странице.
     fmt.Printf("%s\n", res.Result)
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "TASKID": 1,
+        "FIELDS": {"UF_CRM_TASK": ["L_4", "C_7", "CO_5", "D_10"]}
+    });
+    let result: Value = client.call_json("task.item.update", &params).await?;
     ```
 
 {% endlist %}

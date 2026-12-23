@@ -232,6 +232,14 @@
     fmt.Println(item.ID, item.DateCreate)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"ID": 123});
+    let result: Value = client.call_json("crm.calllist.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -347,6 +347,21 @@
     fmt.Println(item.ID, item.UserID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "templateId": 139,
+        "checkListItemId": 37,
+        "attachmentParameters": {
+            "NAME": "dashboard-note.txt",
+            "CONTENT": "RGFzaGJvYXJkIG5vdGU="
+        }
+    });
+    let result: Value = client.call_json("tasks.template.checklist.addAttachmentByContent", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

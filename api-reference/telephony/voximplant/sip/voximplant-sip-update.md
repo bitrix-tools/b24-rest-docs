@@ -248,6 +248,14 @@
     fmt.Println("результат:", value)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"CONFIG_ID": 5, "TITLE": "SIP line 1 (updated)"});
+    let result: Value = client.call_json("voximplant.sip.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

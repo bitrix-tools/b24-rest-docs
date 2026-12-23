@@ -292,6 +292,26 @@
     fmt.Println(result.Item.ID, result.Item.Subject, result.Item.IsCompleted)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 8463,
+        "select": [
+            "id",
+            "type",
+            "providerId",
+            "subject",
+            "isCompleted",
+            "assignedById",
+            "deadlineTime",
+            "bindings"
+        ]
+    });
+    let result: Value = client.call_json("crm.activity.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

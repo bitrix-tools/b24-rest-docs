@@ -298,6 +298,16 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"FIND": "Отдел", "USER_DATA": "Y", "OFFSET": 0, "LIMIT": 10});
+    let page = client.call("im.search.department.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

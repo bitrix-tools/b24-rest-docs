@@ -414,6 +414,16 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"order": {"deal_id": "ASC"}, "filter": {">COUNTER_REPEAT": 0}});
+    let page = client.call("crm.deal.recurring.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

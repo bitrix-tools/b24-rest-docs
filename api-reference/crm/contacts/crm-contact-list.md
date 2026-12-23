@@ -510,6 +510,38 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "FILTER": {
+            "SOURCE_ID": "WEBFORM",
+            "!=NAME": "",
+            "!=LAST_NAME": "",
+            "=%NAME": "И%",
+            "=%LAST_NAME": "И%",
+            "EMAIL": "special-for@example.com",
+            "@ASSIGNED_BY_ID": [1, 6],
+            "EXPORT": "Y",
+            ">=DATE_CREATE": std::env::var("B24_SIX_MONTH_AGO_DATE")?
+        },
+        "ORDER": {"LAST_NAME": "ASC", "NAME": "ASC"},
+        "SELECT": [
+            "ID",
+            "NAME",
+            "LAST_NAME",
+            "EMAIL",
+            "EXPORT",
+            "ASSIGNED_BY_ID",
+            "DATE_CREATE"
+        ]
+    });
+    let page = client.call("crm.contact.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

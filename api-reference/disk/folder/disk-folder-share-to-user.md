@@ -257,6 +257,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 8994, "userId": 1271, "taskName": "disk_access_read"});
+    let result: Value = client.call_json("disk.folder.shareToUser", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

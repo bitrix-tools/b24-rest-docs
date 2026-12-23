@@ -249,6 +249,14 @@
     fmt.Println(item.ID, item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({"id": 1366, "newName": "Bitrix REST API"});
+    let result: Value = client.call_json("disk.storage.rename", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

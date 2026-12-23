@@ -282,6 +282,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"lid": 351, "block": 6428, "selector": ".landing-block-card@0"});
+    let result: Value = client.call_json("landing.block.removecard", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

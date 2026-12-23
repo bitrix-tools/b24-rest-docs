@@ -378,6 +378,17 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "filter": [["collectionId", "=", 47]],
+        "pagination": {"limit": 2}
+    });
+    let result: Value = client.call_json("note.document.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

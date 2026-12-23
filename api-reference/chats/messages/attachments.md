@@ -351,6 +351,30 @@ ATTACH: [
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "DIALOG_ID": "chat2725",
+        "MESSAGE": "Карточка",
+        "ATTACH": {
+            "ID": 1,
+            "COLOR_TOKEN": "primary",
+            "BLOCKS": [
+                {"MESSAGE": "[B]Новая заявка[/B]"},
+                {
+                    "LINK": {
+                        "NAME": "Открыть",
+                        "LINK": "https://example.com"
+                    }
+                }
+            ]
+        }
+    });
+    let result: Value = client.call_json("im.message.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Продолжите изучение

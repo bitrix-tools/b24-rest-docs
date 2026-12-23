@@ -254,6 +254,14 @@
     fmt.Println(item.Status, item.TimeStart)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"USER_ID": 503});
+    let result: Value = client.call_json("timeman.pause", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -273,6 +273,20 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "ENTITY": "dish",
+        "PROPERTY": "new_prop",
+        "NAME": "Новое свойство",
+        "TYPE": "S",
+        "SORT": 100
+    });
+    let result: Value = client.call_json("entity.item.property.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

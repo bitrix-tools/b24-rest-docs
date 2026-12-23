@@ -311,6 +311,21 @@
     fmt.Println(item.BasketID, item.DateInsert)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "quantity": 3,
+            "basketId": 2722,
+            "paymentId": 1025,
+            "xmlId": "myXmlId"
+        }
+    });
+    let result: Value = client.call_json("sale.paymentitembasket.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

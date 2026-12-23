@@ -189,6 +189,13 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let result: Value = client.call_json("crm.company.details.configuration.forceCommonScopeForAll", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -253,6 +253,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"mode": 1});
+    let result: Value = client.call_json("landing.role.enable", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

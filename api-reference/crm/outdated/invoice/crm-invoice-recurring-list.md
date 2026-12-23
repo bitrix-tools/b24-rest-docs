@@ -201,6 +201,27 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "order": {"INVOICE_ID": "ASC"},
+        "filter": {">COUNTER_REPEAT": 5},
+        "select": [
+            "ID",
+            "INVOICE_ID",
+            "NEXT_EXECUTION",
+            "LAST_EXECUTION",
+            "SEND_BILL",
+            "IS_LIMIT"
+        ]
+    });
+    let page = client.call("crm.invoice.recurring.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 

@@ -437,6 +437,31 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "type": "DEPARTMENT",
+        "select": [
+            "id",
+            "name",
+            "type",
+            "structureId",
+            "parentId",
+            "description",
+            "accessCode",
+            "userCount",
+            "colorName",
+            "xmlId",
+            "createdAt",
+            "updatedAt"
+        ],
+        "pagination": {"page": 1, "limit": 20, "offset": 0}
+    });
+    let result: Value = client.call_json("humanresources.node.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -297,6 +297,18 @@
     fmt.Println(out.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "templateId": 117,
+        "templateIds": [119, 121],
+        "noOverride": true
+    });
+    let result: Value = client.call_json("tasks.template.relation.child.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

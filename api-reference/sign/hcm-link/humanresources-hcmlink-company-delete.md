@@ -216,6 +216,14 @@
     fmt.Println(deleted)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({"id": 15});
+    let result: Value = client.call_json("humanresources.hcmlink.company.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -303,6 +303,19 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "ENTITY": "dish",
+        "NAME": "Hello, world!",
+        "PROPERTY_VALUES": {"test": 11, "test1": 22},
+        "SECTION": 219
+    });
+    let result: Value = client.call_json("entity.item.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

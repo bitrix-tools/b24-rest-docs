@@ -279,6 +279,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 347, "fields": {"NAME": "ИП (архив)", "ACTIVE": "N"}});
+    let result: Value = client.call_json("crm.requisite.preset.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

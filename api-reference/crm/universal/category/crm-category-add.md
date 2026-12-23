@@ -336,6 +336,21 @@ fields: {
     fmt.Println(item.ID, item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "entityTypeId": 1152,
+        "fields": {
+            "name": "Новая воронка по умолчанию",
+            "sort": 50,
+            "isDefault": "Y"
+        }
+    });
+    let result: Value = client.call_json("crm.category.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

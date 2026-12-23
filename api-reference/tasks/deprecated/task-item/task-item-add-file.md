@@ -216,6 +216,20 @@
     echo '</PRE>';
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "TASK_ID": "140",
+        "FILE": {
+            "NAME": "desc.txt",
+            "CONTENT": std::env::var("B24_FILE_BASE64")?
+        }
+    });
+    let result: Value = client.call_json("task.item.addfile", &params).await?;
+    ```
+
 {% endlist %}
 
 

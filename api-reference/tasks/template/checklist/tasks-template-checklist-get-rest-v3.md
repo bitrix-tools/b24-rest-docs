@@ -358,6 +358,25 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "templateId": 115,
+        "select": [
+            "id",
+            "parentId",
+            "sortIndex",
+            "title",
+            "isComplete",
+            "accomplices.name",
+            "attachments.objectId"
+        ]
+    });
+    let result: Value = client.call_json("tasks.template.checklist.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -319,6 +319,20 @@
     fmt.Println(result.Item.ID, result.Item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 23,
+        "fields": {
+            "comments": "Для оплаты поставщикам",
+            "bankAddress": "Москва, ул. Вавилова, 19"
+        }
+    });
+    let result: Value = client.call_json("crm.company.requisite.bankrequisite.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

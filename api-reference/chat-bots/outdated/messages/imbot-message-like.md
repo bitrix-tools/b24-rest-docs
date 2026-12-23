@@ -186,6 +186,19 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "BOT_ID": 39,
+        "MESSAGE_ID": 19880117,
+        "ACTION": "auto",
+        "CLIENT_ID": std::env::var("B24_CLIENT_ID")?
+    });
+    let result: Value = client.call_json("imbot.message.like", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

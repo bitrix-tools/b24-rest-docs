@@ -192,6 +192,21 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "NAME": "Стул пластиковый",
+            "CURRENCY_ID": "RUB",
+            "PRICE": 4900,
+            "SORT": 500
+        }
+    });
+    let result: Value = client.call_json("crm.product.add", &params).await?;
+    ```
+
 {% endlist %}
 
 

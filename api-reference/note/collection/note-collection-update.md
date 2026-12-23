@@ -312,6 +312,14 @@
     fmt.Println(item.ID, item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": 42, "fields": {"name": "Документация продукта"}});
+    let result: Value = client.call_json("note.collection.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

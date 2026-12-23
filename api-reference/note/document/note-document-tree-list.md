@@ -286,6 +286,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"collectionId": 123});
+    let result: Value = client.call_json("note.document.tree.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

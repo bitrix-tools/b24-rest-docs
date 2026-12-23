@@ -312,6 +312,20 @@ Array
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "fields": {
+            "PLACEMENT": "LANDING_SETTINGS",
+            "PLACEMENT_HANDLER": "https://app.example/widgets/landing-settings-handler.php",
+            "TITLE": "Мои настройки"
+        }
+    });
+    let result: Value = client.call_json("landing.repo.bind", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Продолжите изучение

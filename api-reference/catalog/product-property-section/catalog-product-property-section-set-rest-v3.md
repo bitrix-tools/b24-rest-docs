@@ -377,6 +377,23 @@
     fmt.Println(item.PropertyID, item.SectionID, item.SmartFilter)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "propertyId": 1285,
+        "sectionId": 31,
+        "fields": {
+            "smartFilter": true,
+            "displayType": "F",
+            "displayExpanded": true,
+            "filterHint": "Выберите цвет"
+        }
+    });
+    let result: Value = client.call_json("catalog.product.property.section.set", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

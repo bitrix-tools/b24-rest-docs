@@ -348,6 +348,18 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "filter": [["documentId", "=", 325]],
+        "select": ["id", "documentId", "entityTypeId", "entityId"],
+        "order": {"id": "asc"}
+    });
+    let result: Value = client.call_json("catalog.document.contractor.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

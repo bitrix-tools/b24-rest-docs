@@ -283,6 +283,21 @@
     fmt.Println("результат:", value)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "CODE": "newbot",
+        "TYPE": "B",
+        "EVENT_HANDLER": "https://app.example/bot/events",
+        "OPENLINE": "N",
+        "PROPERTIES": {"NAME": "NewBot", "WORK_POSITION": "Support bot"},
+        "CLIENT_ID": std::env::var("B24_CLIENT_ID")?
+    });
+    let result: Value = client.call_json("imbot.register", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

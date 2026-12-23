@@ -244,6 +244,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 8593});
+    let result: Value = client.call_json("landing.syspage.deleteForLanding", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -242,6 +242,14 @@
     fmt.Println(item.Def, item.ID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 1739});
+    let result: Value = client.call_json("catalog.productPropertyEnum.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

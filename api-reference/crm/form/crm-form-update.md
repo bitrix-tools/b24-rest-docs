@@ -367,6 +367,26 @@
     fmt.Println(data.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 47,
+        "updatedTime": "2026-10-21T17:44:00+03:00",
+        "fields": {
+            "appearance": {
+                "title": "Оставьте заявку",
+                "buttonCaption": "Отправить заявку"
+            },
+            "submission": {
+                "success": {"text": "Спасибо! Мы перезвоним в течение часа."}
+            }
+        }
+    });
+    let result: Value = client.call_json("crm.form.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

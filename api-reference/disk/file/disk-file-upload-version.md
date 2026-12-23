@@ -297,6 +297,17 @@
     fmt.Println(item.ID, item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 9043,
+        "fileContent": ["Тест №2.docx", std::env::var("B24_FILE_BASE64")?]
+    });
+    let result: Value = client.call_json("disk.file.uploadVersion", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

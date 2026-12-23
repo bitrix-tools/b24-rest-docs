@@ -246,6 +246,14 @@
     fmt.Println("полей в ответе:", len(keys))
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"FILE_ID": 5155});
+    let result: Value = client.call_json("im.disk.file.save", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

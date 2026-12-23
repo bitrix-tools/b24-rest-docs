@@ -310,6 +310,24 @@
     fmt.Println(result.Item.ID, result.Item.Text)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 77161,
+        "select": [
+            "id",
+            "ownerTypeId",
+            "ownerId",
+            "text",
+            "authorId",
+            "createdTime"
+        ]
+    });
+    let result: Value = client.call_json("crm.deal.timeline.comment.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

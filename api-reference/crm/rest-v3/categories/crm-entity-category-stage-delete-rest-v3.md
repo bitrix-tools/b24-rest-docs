@@ -287,6 +287,14 @@
     fmt.Println(deleted.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": "DT1038_127:UC_WUHOJE"});
+    let result: Value = client.call_json("crm.smartprocess1038.category.stage.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

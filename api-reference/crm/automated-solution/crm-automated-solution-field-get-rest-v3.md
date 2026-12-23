@@ -278,6 +278,14 @@
     fmt.Println(out.Item.Name, out.Item.Type, out.Item.ElementType)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"name": "primarySmartProcessTypeIds"});
+    let result: Value = client.call_json("crm.automatedsolution.field.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -273,6 +273,14 @@
     fmt.Printf("%s\n", raw)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"entityTypeId": 1268, "useOriginalUfNames": "N"});
+    let result: Value = client.call_json("crm.item.fields", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

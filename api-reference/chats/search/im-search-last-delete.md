@@ -229,6 +229,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"DIALOG_ID": "chat17"});
+    let result: Value = client.call_json("im.search.last.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

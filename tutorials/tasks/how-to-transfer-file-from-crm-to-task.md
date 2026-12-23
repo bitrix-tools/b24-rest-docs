@@ -118,6 +118,12 @@
 
     $file = $item['ufCrm_1688736288'];
     ```
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("crm.item.get", &json!({"entityTypeId": 2, "id": 6533})).await?;
+    ```
+
 {% endlist %}
 
 В файловом поле придут три значения:
@@ -254,6 +260,16 @@
         ['contract.pdf', $fileContent]
     )->getFile();
     ```
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("disk.folder.uploadFile", &json!({
+        "id": 1739,
+        "data": {"NAME": "contract.pdf"},
+        "fileContent": ["contract.pdf", std::env::var("PDF_BASE64")?]
+    })).await?;
+    ```
+
 {% endlist %}
 
 В ответе придут два разных идентификатора, их важно не перепутать:
@@ -322,6 +338,12 @@
         ]
     )->getResponseData()->getResult();
     ```
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("tasks.task.files.attach", &json!({"taskId": 3709, "fileId": std::env::var("DISK_FILE_ID")?.parse::<u64>()?})).await?;
+    ```
+
 {% endlist %}
 
 Метод вернет `attachmentId` — идентификатор связи между файлом Диска и задачей.
@@ -381,6 +403,12 @@
 
     print_r($check);
     ```
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("disk.attachedObject.get", &json!({"id": std::env::var("ATTACHMENT_ID")?.parse::<u64>()?})).await?;
+    ```
+
 {% endlist %}
 
 Сценарий выполнен успешно, если:

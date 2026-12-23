@@ -242,6 +242,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"sprintId": 5});
+    let result: Value = client.call_json("tasks.api.scrum.kanban.getStages", &params).await?;
+    ```
+
 {% endlist %}
 
 

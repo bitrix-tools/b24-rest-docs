@@ -474,6 +474,21 @@
     // строится по параметру page, пока в ответе приходит 50 записей.
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "select": ["id", "name", "description"],
+        "filter": {"%=name": "sales%", "!description": "", "@sourceId": [2, 4]},
+        "order": {"dateCreate": "DESC"},
+        "page": 1
+    });
+    let page = client.call("biconnector.dataset.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

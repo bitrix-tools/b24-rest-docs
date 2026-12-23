@@ -271,6 +271,20 @@
     fmt.Println(item.HasNextPage)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "botToken": std::env::var("B24_BOT_TOKEN")?,
+        "filter": {"type": "bot"},
+        "limit": 10
+    });
+    let page = client.call("imbot.v2.Bot.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

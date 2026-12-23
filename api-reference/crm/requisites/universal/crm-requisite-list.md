@@ -336,6 +336,21 @@
         print_r($result);
         echo '</PRE>';
         ```
+
+    - Rust
+
+        ```rust
+        // REST v1
+        let params = json!({
+            "order": {"DATE_CREATE": "ASC"},
+            "filter": {"PRESET_ID": "1"},
+            "select": ["ENTITY_TYPE_ID", "ENTITY_ID", "ID", "NAME"]
+        });
+        let page = client.call("crm.requisite.list", &params).await?;
+        let result: Value = page.decode()?;
+        let next = page.next;
+        ```
+
     {% endlist %}
 
 2. Получение значения пользовательского поля в реквизитах
@@ -563,6 +578,21 @@
         print_r($result);
         echo '</PRE>';
         ```
+
+    - Rust
+
+        ```rust
+        // REST v1
+        let params = json!({
+            "order": {},
+            "filter": {"ID": "51"},
+            "select": ["UF_CRM_1707997209"]
+        });
+        let page = client.call("crm.requisite.list", &params).await?;
+        let result: Value = page.decode()?;
+        let next = page.next;
+        ```
+
     {% endlist %}
 
 ## Обработка ответа

@@ -349,6 +349,18 @@
     fmt.Println(item.ID, item.Src)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "block": 39556,
+        "picture": ["banner.png", std::env::var("B24_FILE_BASE64")?],
+        "params": {"width": 1200, "height": 675}
+    });
+    let result: Value = client.call_json("landing.block.uploadfile", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

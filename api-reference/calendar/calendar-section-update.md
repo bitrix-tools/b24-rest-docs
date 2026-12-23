@@ -301,6 +301,22 @@
     fmt.Println("результат:", value)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 325,
+        "type": "user",
+        "ownerId": 2,
+        "name": "Changed Section Name",
+        "description": "New description for section",
+        "color": "#9cbeaa",
+        "text_color": "#283099"
+    });
+    let result: Value = client.call_json("calendar.section.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

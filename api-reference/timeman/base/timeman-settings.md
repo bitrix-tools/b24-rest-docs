@@ -244,6 +244,14 @@
     fmt.Println(item.UFTimeman, item.UFTmFree)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"USER_ID": 503});
+    let result: Value = client.call_json("timeman.settings", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

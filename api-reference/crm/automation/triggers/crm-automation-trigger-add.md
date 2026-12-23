@@ -224,6 +224,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({"CODE": "call_done", "NAME": "Звонок завершен"});
+    let result: Value = client.call_json("crm.automation.trigger.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -242,6 +242,13 @@
     fmt.Println(item.View, item.MeetSection)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let result: Value = client.call_json("calendar.user.settings.get", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

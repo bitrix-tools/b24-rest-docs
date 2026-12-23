@@ -325,6 +325,21 @@
     fmt.Println(item.BasketID, item.Code)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 17,
+        "fields": {
+            "name": "Артикул",
+            "value": "123-456-789",
+            "code": "ARTICUL"
+        }
+    });
+    let result: Value = client.call_json("sale.basketproperties.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

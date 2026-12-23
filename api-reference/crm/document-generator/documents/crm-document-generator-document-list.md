@@ -457,6 +457,21 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "select": ["id", "title", "number", "entityId", "createTime"],
+        "order": {"id": "DESC"},
+        "filter": {"entityTypeId": 2, "entityId": 101},
+        "start": 0
+    });
+    let page = client.call("crm.documentgenerator.document.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

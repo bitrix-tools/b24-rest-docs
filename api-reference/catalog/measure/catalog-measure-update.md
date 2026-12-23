@@ -313,6 +313,21 @@
     fmt.Println(item.Code, item.ID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 8,
+        "fields": {
+            "symbol": "пар",
+            "symbolLetterIntl": "nrp",
+            "symbolIntl": "pr. 2"
+        }
+    });
+    let result: Value = client.call_json("catalog.measure.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -600,6 +600,40 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "SELECT": [
+            "ID",
+            "TITLE",
+            "TYPE_ID",
+            "CATEGORY_ID",
+            "STAGE_ID",
+            "OPPORTUNITY",
+            "IS_MANUAL_OPPORTUNITY",
+            "ASSIGNED_BY_ID",
+            "DATE_CREATE"
+        ],
+        "FILTER": {
+            "=%TITLE": "%а",
+            "CATEGORY_ID": 1,
+            "TYPE_ID": "COMPLEX",
+            "STAGE_ID": "C1:NEW",
+            ">OPPORTUNITY": 10000,
+            "<=OPPORTUNITY": 20000,
+            "IS_MANUAL_OPPORTUNITY": "Y",
+            "@ASSIGNED_BY_ID": [1, 6],
+            ">DATE_CREATE": "2025-09-01"
+        },
+        "ORDER": {"TITLE": "ASC", "OPPORTUNITY": "ASC"}
+    });
+    let page = client.call("crm.deal.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

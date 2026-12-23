@@ -191,6 +191,18 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "CHAT_ID": 2725,
+        "COLOR": "PINK",
+        "CLIENT_ID": std::env::var("B24_CLIENT_ID")?
+    });
+    let result: Value = client.call_json("imbot.chat.updateColor", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

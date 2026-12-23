@@ -274,6 +274,14 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"TASKID": 13, "ITEMID": 453, "AFTERITEMID": 447});
+    let result: Value = client.call_json("task.checklistitem.moveafteritem", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

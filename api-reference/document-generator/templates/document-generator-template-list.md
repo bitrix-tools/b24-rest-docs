@@ -501,6 +501,25 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "select": ["*", "users", "providers"],
+        "order": {"id": "desc"},
+        "filter": {
+            "region": "ru",
+            "active": "Y",
+            ">=createTime": "2026-03-18T00:00:00+03:00"
+        },
+        "start": 0
+    });
+    let page = client.call("documentgenerator.template.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -252,6 +252,14 @@
     fmt.Println(item.ID, item.Title, "статус:", item.Status)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"taskId": 1});
+    let result: Value = client.call_json("tasks.task.defer", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

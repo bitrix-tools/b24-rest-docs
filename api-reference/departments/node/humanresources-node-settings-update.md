@@ -341,6 +341,20 @@
     fmt.Println(updated.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 15,
+        "fields": {
+            "businessProcAuthority": ["HEAD", "DEPUTY_HEAD"],
+            "reportsAuthority": ["HEAD"]
+        }
+    });
+    let result: Value = client.call_json("humanresources.node.settings.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

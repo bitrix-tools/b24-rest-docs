@@ -1167,6 +1167,31 @@
             });
         </script>
     ```
+- Rust
+
+    [Подготовьте клиент Rust SDK](../../../sdk/b24rustsdk/index.md) и вставьте код в функцию `run` перед `Ok(())`.
+
+    Данные для одного поля формы. Экранируйте значения в HTML-шаблоне.
+
+    ```rust
+    let kind = 3;
+    let id: u64 = std::env::var("CRM_ITEM_ID")?.parse()?;
+    let metadata: Value = client
+        .call_json("crm.item.fields", &json!({"entityTypeId": kind}))
+        .await?;
+    let data: Value = client
+        .call_json(
+            "crm.item.get",
+            &json!({"entityTypeId": kind, "id": id}),
+        )
+        .await?;
+    let label = metadata["fields"]["name"]["title"]
+        .as_str()
+        .ok_or("Missing label")?;
+    let value = data["item"]["name"].as_str().unwrap_or_default();
+    let form = json!({"label":label,"value":value});
+    ```
+
 {% endlist %}
 
 ## 3. Сохраним данные формы
@@ -1590,6 +1615,22 @@
             echo json_encode(['error' => $error->getMessage()], JSON_UNESCAPED_UNICODE);
         }
     ```
+- Rust
+
+    После проверки прав и данных формы обновите только разрешенные поля.
+
+    ```rust
+    let id: u64 = std::env::var("CRM_ITEM_ID")?.parse()?;
+    let input = "Alex Demo";
+    let result: Value = client
+        .call_json(
+            "crm.item.update",
+            &json!({"entityTypeId": 3, "id": id, "fields": {"name": input}}),
+        )
+        .await?;
+    println!("{}", result["item"]["id"]);
+    ```
+
 {% endlist %}
 
 ## Проверим результат
