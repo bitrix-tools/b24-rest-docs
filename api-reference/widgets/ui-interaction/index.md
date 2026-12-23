@@ -50,7 +50,21 @@ BX24.ready(function () {
 }
 ```
 
-Команды из `command` вызывают методом [BX24.placement.call](./bx24-placement-call.md), на события из `event` подписываются методом [BX24.placement.bindEvent](./bx24-placement-bind-event.md). Пустые массивы означают, что у точки, где открыт виджет, собственных команд и событий нет.
+Пустые массивы означают, что у точки, где открыт виджет, собственных команд и событий нет.
+
+Чтобы вызвать команду из `command`, передайте методу [BX24.placement.call](./bx24-placement-call.md) ее имя, параметры и функцию обратного вызова. Чтобы подписаться на событие из `event`, передайте методу [BX24.placement.bindEvent](./bx24-placement-bind-event.md) имя события и обработчик. Параметры команд описаны на страницах точек встраивания — ссылки на них в таблице ниже.
+
+```js
+// внутри BX24.init, как в примере выше
+// у команды getStatus нет параметров — передаем пустой объект
+BX24.placement.call('getStatus', {}, function (status) {
+    console.log(status.CALL_ID, status.CALL_STATE);
+});
+
+BX24.placement.bindEvent('CallCard::CallStateChanged', function (callState) {
+    console.log(callState);
+});
+```
 
 ## Ограничения и особенности
 
