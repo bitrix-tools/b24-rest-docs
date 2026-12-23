@@ -240,6 +240,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"GROUP_ID": 77, "USER_ID": 1269});
+    let result: Value = client.call_json("sonet_group.setowner", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

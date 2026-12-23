@@ -409,6 +409,28 @@
     fmt.Println(item.ID, item.OwnerID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "ownerId": 13142,
+            "ownerType": "D",
+            "productId": 9621,
+            "price": 80000,
+            "quantity": 2,
+            "discountTypeId": 2,
+            "discountRate": 20,
+            "taxRate": 20,
+            "taxIncluded": "Y",
+            "measureCode": 796,
+            "sort": 10
+        }
+    });
+    let result: Value = client.call_json("crm.item.productrow.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Ответ в случае успеха

@@ -409,6 +409,29 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "TITLE": "КП на поставку мебели",
+            "STATUS_ID": "DRAFT",
+            "OPENED": "Y",
+            "ASSIGNED_BY_ID": 1,
+            "CURRENCY_ID": "RUB",
+            "OPPORTUNITY": 150000,
+            "COMPANY_ID": 1,
+            "MYCOMPANY_ID": 3,
+            "COMMENTS": "Подготовлено по запросу клиента",
+            "BEGINDATE": "2026-03-13T10:00:00+03:00",
+            "CLOSEDATE": "2026-03-20T18:00:00+03:00"
+        },
+        "params": {"IMPORT": "N"}
+    });
+    let result: Value = client.call_json("crm.quote.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

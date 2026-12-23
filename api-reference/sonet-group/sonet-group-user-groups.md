@@ -225,6 +225,13 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let result: Value = client.call_json("sonet_group.user.groups", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

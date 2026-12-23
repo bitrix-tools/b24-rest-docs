@@ -474,6 +474,35 @@ RIGHTS: {
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "IBLOCK_TYPE_ID": "lists",
+        "IBLOCK_ID": 253,
+        "FIELDS": {
+            "NAME": "Договоры с контрагентами",
+            "DESCRIPTION": "Реестр договоров с поставщиками и покупателями",
+            "SORT": 600,
+            "BIZPROC": "N"
+        },
+        "MESSAGES": {
+            "ELEMENTS_NAME": "Договоры",
+            "ELEMENT_NAME": "Договор",
+            "ELEMENT_ADD": "Создать договор",
+            "ELEMENT_EDIT": "Редактировать договор",
+            "ELEMENT_DELETE": "Удалить договор",
+            "SECTIONS_NAME": "Категории",
+            "SECTION_ADD": "Добавить категорию",
+            "SECTION_EDIT": "Редактировать категорию",
+            "SECTION_DELETE": "Удалить категорию"
+        },
+        "RIGHTS": {"D15": "W"}
+    });
+    let result: Value = client.call_json("lists.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

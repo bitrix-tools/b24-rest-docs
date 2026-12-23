@@ -305,6 +305,17 @@ fields: {
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 1,
+        "fields": {"epicId": 1, "storyPoints": "8", "entityId": 2}
+    });
+    let result: Value = client.call_json("tasks.api.scrum.task.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

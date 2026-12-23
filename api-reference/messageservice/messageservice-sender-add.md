@@ -348,6 +348,20 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "CODE": "provider1",
+        "TYPE": "SMS",
+        "HANDLER": "https://provider.example/api/handler",
+        "NAME": "Provider 1",
+        "DESCRIPTION": "Основной SMS-провайдер"
+    });
+    let result: Value = client.call_json("messageservice.sender.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

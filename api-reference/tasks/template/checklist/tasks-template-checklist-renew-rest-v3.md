@@ -268,6 +268,14 @@
     fmt.Println(item.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"templateId": 115});
+    let result: Value = client.call_json("tasks.template.checklist.renew", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

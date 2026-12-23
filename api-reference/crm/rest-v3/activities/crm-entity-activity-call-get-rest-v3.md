@@ -325,6 +325,30 @@
     fmt.Println(result.Item.ID, result.Item.Direction, result.Item.Outcome)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 8471,
+        "select": [
+            "id",
+            "direction",
+            "duration",
+            "outcome",
+            "record",
+            "comment",
+            "clientVote",
+            "portalLine",
+            "phoneNumber",
+            "assignedById",
+            "startTime",
+            "bindings"
+        ]
+    });
+    let result: Value = client.call_json("crm.smartprocess1038.activity.call.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

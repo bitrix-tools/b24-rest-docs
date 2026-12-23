@@ -178,6 +178,18 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "CHAT_ID": 2725,
+        "USER_ID": 1269,
+        "CLIENT_ID": std::env::var("B24_CLIENT_ID")?
+    });
+    let result: Value = client.call_json("imbot.chat.user.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

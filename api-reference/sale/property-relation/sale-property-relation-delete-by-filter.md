@@ -273,6 +273,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"fields": {"entityId": 6, "entityType": "D", "propertyId": 40}});
+    let result: Value = client.call_json("sale.propertyRelation.deleteByFilter", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

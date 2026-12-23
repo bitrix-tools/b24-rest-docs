@@ -410,6 +410,25 @@
     fmt.Println(item.ID, item.Name, item.Price)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "orderId": 923,
+            "productId": 0,
+            "name": "Доставка крупногабаритного груза",
+            "price": 1500,
+            "currency": "RUB",
+            "quantity": 1,
+            "measureCode": "796",
+            "measureName": "шт"
+        }
+    });
+    let result: Value = client.call_json("sale.basketitem.add", &params).await?;
+    ```
+
 {% endlist %}
 
 {% note tip "Частые кейсы и сценарии" %}

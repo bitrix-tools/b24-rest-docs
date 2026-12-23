@@ -249,6 +249,14 @@
     fmt.Printf("%s\n", raw)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"NOTIFY_ID": 288, "NOTIFY_VALUE": "Y"});
+    let result: Value = client.call_json("im.notify.confirm", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

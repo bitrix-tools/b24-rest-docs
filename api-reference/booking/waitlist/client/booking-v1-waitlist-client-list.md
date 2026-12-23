@@ -247,6 +247,16 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"waitListId": 13});
+    let page = client.call("booking.v1.waitlist.client.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

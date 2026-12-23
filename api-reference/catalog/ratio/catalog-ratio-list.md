@@ -389,6 +389,20 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "select": ["id", "productId", "ratio", "isDefault"],
+        "filter": {"@productId": [533, 6461], ">ratio": 0.5, "isDefault": "Y"},
+        "order": {"id": "desc"}
+    });
+    let page = client.call("catalog.ratio.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

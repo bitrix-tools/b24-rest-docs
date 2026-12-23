@@ -244,6 +244,14 @@
     fmt.Println(item.RegID, item.LastUpdated)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"REG_ID": 150907});
+    let result: Value = client.call_json("voximplant.sip.status", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

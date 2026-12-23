@@ -471,6 +471,28 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "filter": {"UF_DEPARTMENT": 1, "ACTIVE": true},
+        "select": [
+            "ID",
+            "NAME",
+            "LAST_NAME",
+            "EMAIL",
+            "WORK_POSITION",
+            "UF_DEPARTMENT",
+            "USER_TYPE"
+        ],
+        "sort": "LAST_NAME",
+        "order": "ASC",
+        "start": 0
+    });
+    let result: Value = client.call_json("user.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ### Фильтрация по имени, начинающемуся с «Ива»
@@ -715,6 +737,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"filter": {"NAME": "Ива%"}});
+    let result: Value = client.call_json("user.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ### Фильтрация по фамилии, не содержащей «ов»
@@ -957,6 +987,14 @@
     for _, it := range items {
     	fmt.Println(it.ID, it.Active)
     }
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"filter": {"!%LAST_NAME": "ов"}});
+    let result: Value = client.call_json("user.get", &params).await?;
     ```
 
 {% endlist %}
@@ -1205,6 +1243,14 @@
     for _, it := range items {
     	fmt.Println(it.ID, it.Active)
     }
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"filter": {"@PERSONAL_CITY": ["Москва", "Санкт-Петербург"]}});
+    let result: Value = client.call_json("user.get", &params).await?;
     ```
 
 {% endlist %}

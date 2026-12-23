@@ -241,6 +241,14 @@
     fmt.Println(item.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"botId": 456, "botToken": std::env::var("B24_BOT_TOKEN")?});
+    let result: Value = client.call_json("imbot.v2.Bot.unregister", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

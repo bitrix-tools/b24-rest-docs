@@ -385,6 +385,19 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "filter": [["ownerId", "=", 741], ["direction", "=", "outgoing"]],
+        "select": ["id", "body", "to", "deliveryStatus", "createdTime"],
+        "order": {"id": "desc"},
+        "pagination": {"limit": 50}
+    });
+    let result: Value = client.call_json("crm.deal.activity.sms.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

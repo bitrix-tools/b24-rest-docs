@@ -222,6 +222,15 @@
     )
     ```
 
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("user.get", &json!({
+        "FILTER": {"ACTIVE": false, "LAST_NAME": "Иванов"},
+        "SELECT": ["ID", "ACTIVE", "NAME", "LAST_NAME", "EMAIL"]
+    })).await?;
+    ```
+
 {% endlist %}
 
 Сокращенный ответ для уволенного сотрудника:
@@ -374,6 +383,18 @@
     tasks = get_employee_tasks(fired_user["ID"])
     ```
 
+- Rust
+
+    ```rust
+    // Пример для одной страницы.
+    let result: Value = client.call_json("tasks.task.list", &json!({
+        "order": {"ID": "asc"},
+        "filter": {"RESPONSIBLE_ID": std::env::var("EMPLOYEE_ID")?.parse::<u64>()?, "!REAL_STATUS": 5},
+        "select": ["ID", "TITLE", "RESPONSIBLE_ID", "STATUS"],
+        "start": 0
+    })).await?;
+    ```
+
 {% endlist %}
 
 Сокращенный ответ:
@@ -484,6 +505,15 @@
     allowed_tasks = filter_tasks_allowed_to_delegate(tasks)
     ```
 
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("tasks.task.getaccess", &json!({"taskId": std::env::var("TASK_ID")?.parse::<u64>()?})).await?;
+    let can_delegate = result["allowedActions"].as_object()
+        .and_then(|actions| actions.values().next())
+        .is_some_and(|actions| actions["DELEGATE"] == true);
+    ```
+
 {% endlist %}
 
 Сокращенный ответ:
@@ -592,6 +622,21 @@
     print(delegated_tasks)
     ```
 
+- Rust
+
+    ```rust
+    // Только для задачи, где DELEGATE = true.
+    let task_id = std::env::var("TASK_ID")?.parse::<u64>()?;
+    let access: Value = client.call_json("tasks.task.getaccess", &json!({"taskId": task_id})).await?;
+    let user_id = std::env::var("CURRENT_USER_ID")?;
+    if access["allowedActions"][user_id.as_str()]["DELEGATE"] != true {
+        return Err("Delegation is unavailable".into());
+    }
+    let result: Value = client.call_json("tasks.task.delegate", &json!({
+        "taskId": task_id, "userId": std::env::var("NEW_RESPONSIBLE_ID")?.parse::<u64>()?
+    })).await?;
+    ```
+
 {% endlist %}
 
 Сокращенный ответ:
@@ -681,6 +726,15 @@
         ).response.result
 
         print(check_result.get("tasks", []))
+    ```
+
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("tasks.task.list", &json!({
+        "filter": {"@ID": [3711, 3712], "RESPONSIBLE_ID": std::env::var("NEW_RESPONSIBLE_ID")?.parse::<u64>()?},
+        "select": ["ID", "TITLE", "RESPONSIBLE_ID"]
+    })).await?;
     ```
 
 {% endlist %}

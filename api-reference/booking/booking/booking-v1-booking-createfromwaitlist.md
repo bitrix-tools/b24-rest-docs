@@ -347,6 +347,29 @@ ID ресурсов можно получить методом [booking.v1.resou
     fmt.Println("результат:", value)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "waitListId": 10,
+        "fields": {
+            "resourceIds": [1, 2, 3],
+            "datePeriod": {
+                "from": {
+                    "timestamp": 1723446900,
+                    "timezone": "Europe/Moscow"
+                },
+                "to": {
+                    "timestamp": 1723447800,
+                    "timezone": "Europe/Moscow"
+                }
+            }
+        }
+    });
+    let result: Value = client.call_json("booking.v1.booking.createfromwaitlist", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

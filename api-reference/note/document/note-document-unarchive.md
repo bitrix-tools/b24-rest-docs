@@ -260,6 +260,14 @@
     fmt.Println(item.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": 125});
+    let result: Value = client.call_json("note.document.unarchive", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

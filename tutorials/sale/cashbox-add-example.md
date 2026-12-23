@@ -271,6 +271,45 @@
    print_r($result->getId());
    echo '</PRE>';
    ```
+- Rust
+
+    ```rust
+    // OAuth · REST v1
+    let result: Value = client.call_json("sale.cashbox.handler.add", &json!({
+        "CODE": "my_rest_cashbox",
+        "NAME": "Моя REST-касса",
+        "SORT": 100,
+        "SETTINGS": {
+            "PRINT_URL": "https://cashbox.example/rest_print.php",
+            "CHECK_URL": "https://cashbox.example/rest_check.php",
+            "CONFIG": {
+                "AUTH": {
+                    "LABEL": "Авторизация",
+                    "ITEMS": {
+                        "LOGIN": {"TYPE": "STRING", "REQUIRED": "Y", "LABEL": "Логин"},
+                        "PASSWORD": {"TYPE": "STRING", "REQUIRED": "Y", "LABEL": "Пароль"}
+                    }
+                },
+                "COMPANY": {
+                    "LABEL": "Данные об организации",
+                    "ITEMS": {"INN": {"TYPE": "STRING", "REQUIRED": "Y", "LABEL": "ИНН организации"}}
+                },
+                "INTERACTION": {
+                    "LABEL": "Настройки взаимодействия с кассой",
+                    "ITEMS": {
+                        "MODE": {
+                            "TYPE": "ENUM",
+                            "REQUIRED": "N",
+                            "LABEL": "Режим работы с кассой",
+                            "OPTIONS": {"ACTIVE": "боевой", "TEST": "тестовый"}
+                        }
+                    }
+                }
+            }
+        }
+    })).await?;
+    ```
+
 {% endlist %}
 
 Если обработчик успешно добавлен, метод вернет его идентификатор. Сохраните значение `result`: оно пригодится для поиска обработчика в списке.
@@ -409,6 +448,27 @@
    print_r($result->getId());
    echo '</PRE>';
    ```
+- Rust
+
+    ```rust
+    // Проверьте адреса обработчиков кассы перед передачей учетных данных.
+    // OAuth · REST v1
+    let result: Value = client.call_json("sale.cashbox.add", &json!({
+        "REST_CODE": "my_rest_cashbox",
+        "NAME": "REST касса",
+        "NUMBER_KKM": "1",
+        "OFD": "bx_firstofd",
+        "EMAIL": std::env::var("CASHBOX_EMAIL")?,
+        "USE_OFFLINE": "Y",
+        "ACTIVE": "Y",
+        "SETTINGS": {
+            "AUTH": {"LOGIN": std::env::var("CASHBOX_LOGIN")?, "PASSWORD": std::env::var("CASHBOX_PASSWORD")?},
+            "COMPANY": {"INN": std::env::var("COMPANY_INN")?},
+            "INTERACTION": {"MODE": "ACTIVE"}
+        }
+    })).await?;
+    ```
+
 {% endlist %}
 
 Если касса успешно добавлена, метод вернет ее идентификатор. Сохраните значение `result`: оно понадобится для проверки кассы в списке.
@@ -705,6 +765,23 @@ app.post('/rest_check.php', async (req, res) => {
    print_r($result->isSuccess());
    echo '</PRE>';
    ```
+- Rust
+
+    ```rust
+    // Используйте фактические данные чека из ответа кассы.
+    // OAuth · REST v1
+    let result: Value = client.call_json("sale.cashbox.check.apply", &json!({
+        "UUID": std::env::var("RECEIPT_UUID")?,
+        "PRINT_END_TIME": std::env::var("RECEIPT_PRINT_END_TIME")?,
+        "REG_NUMBER_KKT": std::env::var("RECEIPT_REG_NUMBER_KKT")?,
+        "FISCAL_DOC_ATTR": std::env::var("RECEIPT_FISCAL_DOC_ATTR")?,
+        "FISCAL_DOC_NUMBER": std::env::var("RECEIPT_FISCAL_DOC_NUMBER")?,
+        "FISCAL_RECEIPT_NUMBER": std::env::var("RECEIPT_FISCAL_RECEIPT_NUMBER")?,
+        "FN_NUMBER": std::env::var("RECEIPT_FN_NUMBER")?,
+        "SHIFT_NUMBER": std::env::var("RECEIPT_SHIFT_NUMBER")?
+    })).await?;
+    ```
+
 {% endlist %}
 
 Если чек успешно сохранен, метод вернет `true`.
@@ -775,6 +852,17 @@ app.post('/rest_check.php', async (req, res) => {
     print_r($handlerResponse->getResponseData()->getResult());
     print_r($cashboxResponse->getResponseData()->getResult());
     ```
+- Rust
+
+    ```rust
+    // OAuth · REST v1
+    let result: Value = client.call_json("sale.cashbox.handler.list", &json!({})).await?;
+    let result2: Value = client.call_json("sale.cashbox.list", &json!({
+        "SELECT": ["ID", "NAME", "NUMBER_KKM", "ACTIVE", "ENABLED"],
+        "FILTER": {"=NAME": "REST касса"}
+    })).await?;
+    ```
+
 {% endlist %}
 
 Метод `sale.cashbox.handler.list` возвращает все REST-обработчики касс. Найдите в ответе обработчик с `CODE: "my_rest_cashbox"`: его `ID` совпадает со значением `result` из шага 1, а в `SETTINGS` указаны адреса `PRINT_URL` и `CHECK_URL`. Фрагмент ответа, блок `CONFIG` сокращен:

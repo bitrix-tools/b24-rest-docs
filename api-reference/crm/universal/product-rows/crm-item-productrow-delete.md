@@ -233,6 +233,14 @@
     fmt.Println("товарная позиция удалена")
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 17655});
+    let result: Value = client.call_json("crm.item.productrow.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Ответ в случае успеха

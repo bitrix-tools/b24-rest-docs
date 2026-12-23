@@ -27,3 +27,7 @@ items:
     include:
       path: b24gosdk/b24-toc.yaml
       mode: link
+  - name: B24 Rust SDK
+    include:
+      path: b24rustsdk/b24-toc.yaml
+      mode: link

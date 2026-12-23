@@ -317,6 +317,25 @@
     fmt.Println(item.ID, item.Title, item.Status)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 343,
+        "select": [
+            "id",
+            "docType",
+            "title",
+            "status",
+            "total",
+            "currency",
+            "dateDocument"
+        ]
+    });
+    let result: Value = client.call_json("catalog.document.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

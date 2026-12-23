@@ -596,6 +596,28 @@
     fmt.Println(item.ID, item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 7651,
+        "fields": {
+            "name": "Футболка базовая белая",
+            "previewText": "Футболка из хлопка, белый цвет",
+            "detailPicture": {
+                "fileData": [
+                    "photo.png",
+                    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+                ]
+            },
+            "property301": {"valueId": 4083, "value": "TS-002"},
+            "property305": [{"valueId": 4085, "value": "Хлопок"}, {"value": "Лен"}]
+        }
+    });
+    let result: Value = client.call_json("catalog.product.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

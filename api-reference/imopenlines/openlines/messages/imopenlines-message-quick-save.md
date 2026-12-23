@@ -238,6 +238,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"CHAT_ID": 1331, "MESSAGE_ID": 83507});
+    let result: Value = client.call_json("imopenlines.message.quick.save", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

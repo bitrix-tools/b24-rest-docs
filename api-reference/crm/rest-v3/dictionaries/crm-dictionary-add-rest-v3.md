@@ -334,6 +334,16 @@
     fmt.Println(item.ID, item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "fields": {"id": "SUBSCRIPTION", "name": "Подписка", "sort": 60}
+    });
+    let result: Value = client.call_json("crm.dictionary.dealtype.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

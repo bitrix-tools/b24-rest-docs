@@ -247,6 +247,13 @@
     fmt.Println(item.Total)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0 · OAuth
+    let result: Value = client.call_json("humanresources.employee.multidepartment", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

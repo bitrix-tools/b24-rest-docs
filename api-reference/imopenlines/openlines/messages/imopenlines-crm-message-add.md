@@ -273,6 +273,20 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "CRM_ENTITY_TYPE": "lead",
+        "CRM_ENTITY": 1195,
+        "USER_ID": 27,
+        "CHAT_ID": 1341,
+        "MESSAGE": "Текст сообщения"
+    });
+    let result: Value = client.call_json("imopenlines.crm.message.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

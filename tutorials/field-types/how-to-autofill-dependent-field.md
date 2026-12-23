@@ -108,6 +108,13 @@
     print(response.result)
     ```
 
+- Rust
+
+    ```rust
+    // OAuth · REST v1
+    let result: Value = client.call_json("event.bind", &json!({"event": "ONCRMDEALUPDATE", "handler": std::env::var("HANDLER_URL")?})).await?;
+    ```
+
 {% endlist %}
 
 Успешная регистрация вернет `true`.
@@ -313,6 +320,14 @@
         return "", 200
     ```
 
+- Rust
+
+    ```rust
+    // OAuth · REST v1
+    let deal_id = std::env::var("DEAL_ID")?.parse::<u64>()?;
+    let result: Value = client.call_json("crm.item.get", &json!({"entityTypeId": 2, "id": deal_id, "useOriginalUfNames": "Y"})).await?;
+    ```
+
 {% endlist %}
 
 Ответ метода содержит сделку и пользовательские поля. В примере оставлены только поля, которые нужны для сценария. Поле `UF_CRM_DOCUMENTS` пустое, потому что зависимое поле еще не обновлено.
@@ -419,6 +434,28 @@ if (deal.UF_CRM_DOCUMENTS === documents) {
         },
         "useOriginalUfNames": "Y",
     })
+    ```
+
+- Rust
+
+    ```rust
+    // Сверьте ID сделки и значения полей на тестовом портале.
+    // OAuth · REST v1
+    let deal_id = std::env::var("DEAL_ID")?.parse::<u64>()?;
+    let current: Value = client.call_json("crm.item.get", &json!({"entityTypeId": 2, "id": deal_id, "useOriginalUfNames": "Y"})).await?;
+    let item = &current["item"];
+    let documents = match item["UF_CRM_SERVICE"].to_string().trim_matches('"') {
+        "102" => "Паспорт, заявление, договор",
+        "103" => "ИНН, доверенность, акт",
+        _ => return Ok(()),
+    };
+    if item["UF_CRM_DOCUMENTS"] == documents { return Ok(()); }
+    let result: Value = client.call_json("crm.item.update", &json!({
+        "entityTypeId": 2,
+        "id": deal_id,
+        "fields": {"UF_CRM_DOCUMENTS": documents},
+        "useOriginalUfNames": "Y"
+    })).await?;
     ```
 
 {% endlist %}

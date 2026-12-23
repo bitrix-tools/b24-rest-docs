@@ -323,6 +323,22 @@ Array
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "PLACEMENT": "CRM_DEAL_ROBOT_DESIGNER_TOOLBAR",
+        "HANDLER": "https://app.example/widgets/crm-robot-designer-handler.php",
+        "TITLE": "Мой пункт в дизайнере роботов",
+        "LANG_ALL": {
+            "ru": {"TITLE": "Мой пункт в дизайнере роботов"},
+            "en": {"TITLE": "My automation designer item"}
+        }
+    });
+    let result: Value = client.call_json("placement.bind", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Типовые ошибки

@@ -301,6 +301,17 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 1,
+        "fields": {"CONTACT_ID": 1010, "SORT": 10, "IS_PRIMARY": "Y"}
+    });
+    let result: Value = client.call_json("crm.lead.contact.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

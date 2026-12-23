@@ -290,6 +290,22 @@
     fmt.Println("результат:", value)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "sprintId": 1,
+            "name": "Первая стадия",
+            "type": "NEW",
+            "color": "00C4FB",
+            "sort": 100
+        }
+    });
+    let result: Value = client.call_json("tasks.api.scrum.kanban.addStage", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

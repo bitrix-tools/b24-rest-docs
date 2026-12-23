@@ -325,6 +325,14 @@
     fmt.Println(layout.ID, len(layout.Configuration))
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"categoryId": 0, "id": "17"});
+    let result: Value = client.call_json("crm.smartprocess1038.detailpagelayout.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

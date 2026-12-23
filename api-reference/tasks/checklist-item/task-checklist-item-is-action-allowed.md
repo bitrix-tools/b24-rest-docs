@@ -256,6 +256,14 @@
     fmt.Println("разрешено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"TASKID": 8017, "ITEMID": 475, "ACTIONID": 2});
+    let result: Value = client.call_json("task.checklistitem.isactionallowed", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

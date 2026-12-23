@@ -412,6 +412,37 @@
     fmt.Println(item.MessageID, item.VoteID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "chatId": 2988,
+        "IM_MESSAGE_VOTE_DATA": {
+            "QUESTIONS": [
+                {
+                    "QUESTION": "Когда проведем командную встречу?",
+                    "FIELD_TYPE": 0,
+                    "ANSWERS": [
+                        {
+                            "MESSAGE": "Вторник"
+                        },
+                        {
+                            "MESSAGE": "Среда"
+                        },
+                        {
+                            "MESSAGE": "Четверг"
+                        }
+                    ]
+                }
+            ],
+            "ANONYMITY": 1,
+            "OPTIONS": 1
+        }
+    });
+    let result: Value = client.call_json("vote.Integration.Im.send", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

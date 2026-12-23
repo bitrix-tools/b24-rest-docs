@@ -378,6 +378,24 @@
     fmt.Println(item.ID, item.GroupID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "name": "Sprint 1",
+            "groupId": 1,
+            "createdBy": 1,
+            "sort": 1,
+            "status": "planned",
+            "dateStart": "2021-11-22T00:00:00+02:00",
+            "dateEnd": "2021-11-29T00:00:00+02:00"
+        }
+    });
+    let result: Value = client.call_json("tasks.api.scrum.sprint.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

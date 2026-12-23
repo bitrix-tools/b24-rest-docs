@@ -237,6 +237,15 @@
 
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let page = client.call("sale.delivery.handler.list", &()).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

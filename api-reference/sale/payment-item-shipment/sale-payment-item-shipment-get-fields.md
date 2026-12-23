@@ -218,6 +218,13 @@
     fmt.Printf("%s\n", raw)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let result: Value = client.call_json("sale.paymentitemshipment.getfields", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

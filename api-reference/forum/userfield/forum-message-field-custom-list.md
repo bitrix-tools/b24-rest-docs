@@ -297,6 +297,16 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "select": ["id", "name", "userTypeId", "isMultiple", "editFormLabel"]
+    });
+    let result: Value = client.call_json("forum.message.field.custom.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

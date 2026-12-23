@@ -430,6 +430,17 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "filter": {"MULTIPLE": "Y", "MANDATORY": "Y", "LANG": "ru"},
+        "order": {"USER_TYPE_ID": "ASC", "SORT": "ASC"}
+    });
+    let result: Value = client.call_json("crm.deal.userfield.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

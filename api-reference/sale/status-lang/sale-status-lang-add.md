@@ -335,6 +335,21 @@ fields: {
     fmt.Println(item.Description, item.Lid)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "statusId": "RD",
+            "lid": "ru",
+            "name": "Возвращен покупателем",
+            "description": "Покупатель вернул товар по причине наличия дефекта"
+        }
+    });
+    let result: Value = client.call_json("sale.statusLang.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

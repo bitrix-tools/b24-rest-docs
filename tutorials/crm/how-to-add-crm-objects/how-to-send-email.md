@@ -735,6 +735,65 @@
         echo json_encode(['message' => 'Activity not added: ' . $e->getMessage()]);
     }
     ```
+- Rust
+
+    [Подготовьте клиент Rust SDK](../../../sdk/b24rustsdk/index.md) и вставьте код в функцию `run` перед `Ok(())`.
+
+    Письмо отправится сразу. Задайте ID тестового контакта в `B24_TEST_CONTACT_ID` и его первый адрес в `B24_TEST_EMAIL`. Используйте почтовый ящик, к которому у вас есть доступ.
+
+    ```rust
+    let contact_id = std::env::var("B24_TEST_CONTACT_ID")?.parse::<u64>()?;
+    if contact_id == 0 {
+        return Err("Invalid test contact ID".into());
+    }
+    let contact: Value = client
+        .call_json("crm.contact.get", &json!({"id": contact_id}))
+        .await?;
+    let staff_id = contact.get("ASSIGNED_BY_ID").ok_or("Missing assignee")?;
+    let value = contact["EMAIL"][0]["VALUE"]
+        .as_str()
+        .ok_or("Missing EMAIL")?;
+    let expected = std::env::var("B24_TEST_EMAIL")?;
+    if value != expected
+        || value.matches('@').count() != 1
+        || value.starts_with('@')
+        || value.ends_with('@')
+        || value.contains([',', ';', '<', '>'])
+        || value.chars().any(|c| c.is_whitespace() || c.is_control())
+    {
+        return Err("Expected a single verified test mailbox".into());
+    }
+    let staff: Value = client
+        .call_json("user.get", &json!({"FILTER": {"ID": staff_id}}))
+        .await?;
+    let sender = staff[0]["EMAIL"].as_str().ok_or("Missing sender")?;
+    let activity: Value = client
+        .call_json(
+            "crm.activity.add",
+            &json!({
+                "fields": {
+                    "OWNER_ID": contact_id,
+                    "OWNER_TYPE_ID": 3,
+                    "RESPONSIBLE_ID": staff_id,
+                    "SUBJECT": "Demo",
+                    "DESCRIPTION": "Product demo",
+                    "DESCRIPTION_TYPE": 3,
+                    "START_TIME": "2027-05-20T14:00:00+03:00",
+                    "END_TIME": "2027-05-20T15:00:00+03:00",
+                    "COMMUNICATIONS": [
+                        {"ENTITY_ID": contact_id, "ENTITY_TYPE_ID": 3, "VALUE": value}
+                    ],
+                    "TYPE_ID": 4,
+                    "COMPLETED": "Y",
+                    "DIRECTION": 2,
+                    "SETTINGS": {"MESSAGE_FROM": sender}
+                }
+            }),
+        )
+        .await?;
+    println!("{activity}");
+    ```
+
 {% endlist %}
 
 ## Продолжите изучение

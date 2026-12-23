@@ -1675,6 +1675,44 @@
         fmt.Printf("%s\n", res.Result)
         ```
 
+    - Rust
+
+        ```rust
+        // REST v1
+        let params = json!({
+            "entityTypeId": 2,
+            "fields": {
+                "title": "Поставка оборудования для склада",
+                "typeId": "SERVICE",
+                "categoryId": 9,
+                "stageId": "C9:UC_KN8KFI",
+                "probability": 50,
+                "currencyId": "RUB",
+                "isManualOpportunity": "Y",
+                "opportunity": 150000,
+                "companyId": 5,
+                "contactId": 4,
+                "contactIds": [4, 5],
+                "quoteId": 7,
+                "begindate": "2026-12-01",
+                "closedate": "2026-12-25",
+                "opened": "N",
+                "comments": "Клиент просит доставку до 20 декабря",
+                "assignedById": 6,
+                "sourceId": "WEB",
+                "sourceDescription": "Заявка с сайта",
+                "leadId": 102,
+                "additionalInfo": "Оплата после поставки",
+                "observers": [2, 3],
+                "utmSource": "google",
+                "utmMedium": "CPC",
+                "ufCrm_1721244707107": 1111.1,
+                "parentId1220": 2
+            }
+        });
+        let result: Value = client.call_json("crm.item.add", &params).await?;
+        ```
+
     {% endlist %}
 
 
@@ -2248,6 +2286,29 @@
         fmt.Println(item.ID, item.CreatedTime)
         ```
 
+    - Rust
+
+        ```rust
+        // REST v1
+        let params = json!({
+            "entityTypeId": 1302,
+            "fields": {
+                "ufCrm44_1721812760630": "Строка для пользовательского поля типа Строка",
+                "ufCrm44_1721812814433": 81,
+                "ufCrm44_1721812853419": "2030-03-01",
+                "ufCrm44_1721812885588": ["example.com", "second-example.com"],
+                "ufCrm44_1721812898903": [
+                    "green_pixel.png",
+                    "iVBORw0KGgoAAAANSUhEUgAAAIAAAAAMCAYAAACqTLVoAAAALklEQVR42u3SAQEAAAQDsEsuOj3YMqwy6fBWCSCAAAIgAAIgAAIgAAIgAAJw3QLOrRH1U/gU4gAAAABJRU5ErkJggg=="
+                ],
+                "ufCrm44_1721812915476": "300|RUB",
+                "ufCrm44_1721812935209": "Y",
+                "ufCrm44_1721812948498": 9999.9
+            }
+        });
+        let result: Value = client.call_json("crm.item.add", &params).await?;
+        ```
+
     {% endlist %}
 
 3. Пример создания счета по сделке
@@ -2545,6 +2606,27 @@
         	return fmt.Errorf("разбор ответа: %w", err)
         }
         fmt.Println(item.ID, item.AccountNumber, item.StageID)
+        ```
+
+    - Rust
+
+        ```rust
+        // REST v1
+        let params = json!({
+            "entityTypeId": 31,
+            "fields": {
+                "title": "Счет на поставку оборудования",
+                "parentId2": 351,
+                "mycompanyId": 3,
+                "isManualOpportunity": "Y",
+                "opportunity": 15000,
+                "currencyId": "RUB",
+                "begindate": "2026-12-03",
+                "closedate": "2026-12-17",
+                "comments": "Оплата в течение 14 дней"
+            }
+        });
+        let result: Value = client.call_json("crm.item.add", &params).await?;
         ```
 
     {% endlist %}

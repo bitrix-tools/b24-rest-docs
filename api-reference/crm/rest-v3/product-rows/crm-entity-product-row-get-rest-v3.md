@@ -297,6 +297,34 @@
     fmt.Println(result.Item.ID, result.Item.ProductName, result.Item.Price)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 2409,
+        "select": [
+            "id",
+            "ownerId",
+            "ownerTypeId",
+            "productId",
+            "productName",
+            "price",
+            "quantity",
+            "discountTypeId",
+            "discountRate",
+            "discountSum",
+            "taxRate",
+            "taxIncluded",
+            "measureCode",
+            "measureName",
+            "sort",
+            "productTypeId"
+        ]
+    });
+    let result: Value = client.call_json("crm.smartprocess1038.productrow.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

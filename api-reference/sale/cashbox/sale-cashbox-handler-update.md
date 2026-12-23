@@ -566,6 +566,65 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "ID": 1,
+        "FIELDS": {
+            "NAME": "Моя REST-касса с новым именем",
+            "SORT": 200,
+            "SETTINGS": {
+                "PRINT_URL": "https://app.example/receipt_print.php",
+                "CHECK_URL": "https://app.example/receipt_check.php",
+                "CONFIG": {
+                    "AUTH": {
+                        "LABEL": "Авторизация",
+                        "ITEMS": {
+                            "LOGIN": {
+                                "TYPE": "STRING",
+                                "REQUIRED": "Y",
+                                "LABEL": "Логин"
+                            },
+                            "PASSWORD": {
+                                "TYPE": "STRING",
+                                "REQUIRED": "Y",
+                                "LABEL": "Пароль"
+                            }
+                        }
+                    },
+                    "COMPANY": {
+                        "LABEL": "Данные об организации",
+                        "ITEMS": {
+                            "INN": {
+                                "TYPE": "STRING",
+                                "REQUIRED": "Y",
+                                "LABEL": "ИНН организации"
+                            }
+                        }
+                    },
+                    "INTERACTION": {
+                        "LABEL": "Настройки взаимодействия с кассой",
+                        "ITEMS": {
+                            "MODE": {
+                                "TYPE": "ENUM",
+                                "LABEL": "Режим работы с кассой",
+                                "OPTIONS": {
+                                    "ACTIVE": "боевой",
+                                    "TEST": "тестовый"
+                                }
+                            }
+                        }
+                    }
+                },
+                "SUPPORTS_FFD105": "N"
+            }
+        }
+    });
+    let result: Value = client.call_json("sale.cashbox.handler.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

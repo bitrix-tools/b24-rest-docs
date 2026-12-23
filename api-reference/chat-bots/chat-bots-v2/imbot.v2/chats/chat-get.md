@@ -196,6 +196,18 @@
     fmt.Println(item.ID, item.DialogID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "botId": 456,
+        "botToken": std::env::var("B24_BOT_TOKEN")?,
+        "dialogId": "chat5"
+    });
+    let result: Value = client.call_json("imbot.v2.Chat.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

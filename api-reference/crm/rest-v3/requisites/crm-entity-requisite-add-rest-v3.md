@@ -380,6 +380,24 @@
     fmt.Println(result.ID)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "fields": {
+            "companyId": 3167,
+            "presetId": 1,
+            "name": "Основной реквизит",
+            "companyTitle": "ООО «Ромашка»",
+            "inn": "7701234567",
+            "kpp": "770101001",
+            "ogrn": "1177746123456"
+        }
+    });
+    let result: Value = client.call_json("crm.company.requisite.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

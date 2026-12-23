@@ -388,6 +388,26 @@
     fmt.Println(item.ID, item.Title)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "title": "Россия (Пользовательский)",
+            "languageId": "ru",
+            "formatDate": "DD.MM.YYYY",
+            "formatDatetime": "DD.MM.YYYY HH:MI:SS",
+            "formatName": "#LAST_NAME# #NAME# #SECOND_NAME#",
+            "phrases": {
+                "TAX_INCLUDED": "НДС включен в цену",
+                "TAX_NOT_INCLUDED": "НДС не включен в цену"
+            }
+        }
+    });
+    let result: Value = client.call_json("documentgenerator.region.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

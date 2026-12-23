@@ -227,6 +227,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"documentIds": [142, 143, 144]});
+    let result: Value = client.call_json("catalog.document.conductList", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

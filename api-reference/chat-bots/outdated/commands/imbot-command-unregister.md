@@ -162,6 +162,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"COMMAND_ID": 99, "CLIENT_ID": std::env::var("B24_CLIENT_ID")?});
+    let result: Value = client.call_json("imbot.command.unregister", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

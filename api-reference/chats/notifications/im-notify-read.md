@@ -257,6 +257,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"ID": 101, "ACTION": "Y", "ONLY_CURRENT": "Y"});
+    let result: Value = client.call_json("im.notify.read", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

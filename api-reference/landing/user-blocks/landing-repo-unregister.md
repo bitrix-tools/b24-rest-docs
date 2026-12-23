@@ -241,6 +241,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"code": "myblockx"});
+    let result: Value = client.call_json("landing.repo.unregister", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

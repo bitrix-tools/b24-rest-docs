@@ -311,6 +311,14 @@
     fmt.Println(item.Status)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"params": {"entityTypeId": 3, "entityIds": [100, 101, 102]}});
+    let result: Value = client.call_json("crm.entity.mergeBatch", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

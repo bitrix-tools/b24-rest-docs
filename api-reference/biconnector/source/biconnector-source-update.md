@@ -415,6 +415,27 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "id": 4,
+        "fields": {
+            "title": "Новое название источника",
+            "description": "Обновленное описание источника",
+            "settings": {
+                "login": "new_admin",
+                "password": std::env::var("B24_PASSWORD")?
+            }
+        }
+    });
+    let result: Value = client.call_json("biconnector.source.update", &params).await?;
+    if result.get("error").is_some() {
+        return Err("BI Connector request failed".into());
+    }
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

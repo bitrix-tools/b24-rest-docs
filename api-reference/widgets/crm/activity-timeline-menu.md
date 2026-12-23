@@ -369,6 +369,22 @@ Array
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "PLACEMENT": "CRM_DEAL_ACTIVITY_TIMELINE_MENU",
+        "HANDLER": "https://app.example/widgets/crm-timeline-menu-handler.php",
+        "TITLE": "Мой пункт меню дела",
+        "LANG_ALL": {
+            "ru": {"TITLE": "Мой пункт меню дела"},
+            "en": {"TITLE": "My activity menu item"}
+        }
+    });
+    let result: Value = client.call_json("placement.bind", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Типовые ошибки

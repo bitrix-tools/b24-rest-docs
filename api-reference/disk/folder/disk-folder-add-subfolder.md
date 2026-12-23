@@ -342,6 +342,18 @@
     fmt.Println(item.ID, item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 8907,
+        "data": {"NAME": "Папка в папке"},
+        "rights": [{"TASK_ID": 71, "ACCESS_CODE": "U1271"}]
+    });
+    let result: Value = client.call_json("disk.folder.addSubFolder", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -333,6 +333,24 @@
     fmt.Println(out.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "resourceId": 99,
+        "slots": [
+            {
+                "from": 540,
+                "to": 1080,
+                "weekDays": ["Mon", "Tue", "Wed", "Thu", "Fri"],
+                "timezone": "Europe/Moscow"
+            }
+        ]
+    });
+    let result: Value = client.call_json("booking.resource.slots.set", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

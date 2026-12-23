@@ -535,6 +535,43 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 10,
+        "fields": {
+            "name": "Новое название",
+            "description": "Новое описание",
+            "typeId": 1,
+            "isMain": "N",
+            "isOverbookingAllowed": "Y",
+            "isDealCreationEnabled": "Y",
+            "dealCategoryId": 0,
+            "isInfoNotificationOn": "Y",
+            "templateTypeInfo": "inanimate",
+            "isConfirmationNotificationOn": "Y",
+            "templateTypeConfirmation": "animate",
+            "isReminderNotificationOn": "Y",
+            "templateTypeReminder": "base",
+            "isFeedbackNotificationOn": "N",
+            "templateTypeFeedback": "animate",
+            "isDelayedNotificationOn": "N",
+            "templateTypeDelayed": "animate",
+            "infoNotificationDelay": 300,
+            "reminderNotificationDelay": -1,
+            "delayedNotificationDelay": 300,
+            "delayedCounterDelay": 7200,
+            "confirmationNotificationDelay": 86400,
+            "confirmationNotificationRepetitions": 0,
+            "confirmationNotificationRepetitionsInterval": 0,
+            "confirmationCounterDelay": 7200
+        }
+    });
+    let result: Value = client.call_json("booking.v1.resource.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

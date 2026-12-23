@@ -216,6 +216,13 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let result: Value = client.call_json("event.get", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

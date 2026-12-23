@@ -307,6 +307,14 @@
     fmt.Println(result.IsAvailable, len(result.Channels), len(result.Recipients))
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"ownerId": 741});
+    let result: Value = client.call_json("crm.deal.activity.sms.sendconfig", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -534,6 +534,33 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "IBLOCK_TYPE_ID": "lists",
+        "IBLOCK_ID": 47,
+        "SELECT": [
+            "ID",
+            "CODE",
+            "NAME",
+            "IBLOCK_SECTION_ID",
+            "DATE_CREATE",
+            "PROPERTY_951",
+            "PROPERTY_1003"
+        ],
+        "FILTER": {
+            "NAME": "%ноутбук%",
+            "<=DATE_CREATE": "2025-12-31",
+            ">=DATE_CREATE": "2025-01-01"
+        },
+        "ELEMENT_ORDER": {"NAME": "asc"},
+        "start": 0
+    });
+    let result: Value = client.call_json("lists.element.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

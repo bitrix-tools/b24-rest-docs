@@ -447,6 +447,30 @@
     fmt.Println(len(forms))
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "select": [
+            "id",
+            "name",
+            "active",
+            "crm.entityScheme",
+            "responsible.userIds",
+            "updatedTime"
+        ],
+        "filter": [
+            ["active", "=", true],
+            ["crm.entityScheme", "=", 1],
+            ["createdTime", ">=", "2026-01-01T00:00:00+03:00"]
+        ],
+        "order": {"createdTime": "DESC"},
+        "pagination": {"limit": 50, "offset": 0}
+    });
+    let result: Value = client.call_json("crm.form.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

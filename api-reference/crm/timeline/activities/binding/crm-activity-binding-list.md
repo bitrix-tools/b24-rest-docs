@@ -250,6 +250,14 @@
 
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"activityId": 999});
+    let result: Value = client.call_json("crm.activity.binding.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

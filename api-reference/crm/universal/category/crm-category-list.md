@@ -285,6 +285,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"entityTypeId": 2});
+    let result: Value = client.call_json("crm.category.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

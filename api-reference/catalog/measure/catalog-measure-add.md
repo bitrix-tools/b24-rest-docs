@@ -327,6 +327,23 @@
     fmt.Println(item.Code, item.ID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "code": 715,
+            "measureTitle": "Пара",
+            "symbol": "пар",
+            "symbolLetterIntl": "NPR",
+            "symbolIntl": "pr; 2",
+            "isDefault": "N"
+        }
+    });
+    let result: Value = client.call_json("catalog.measure.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

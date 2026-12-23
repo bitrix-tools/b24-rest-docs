@@ -98,6 +98,13 @@
         'NAME' => 'Внешняя линия',
     ]);
     ```
+- Rust
+
+    ```rust
+    // OAuth · REST v1
+    let result: Value = client.call_json("telephony.externalLine.add", &json!({"NUMBER": "line-1", "NAME": "Внешняя линия"})).await?;
+    ```
+
 {% endlist %}
 
 Успешный ответ содержит идентификатор созданной линии.
@@ -145,6 +152,16 @@
         'handler' => 'https://your-domain.example/events',
     ]);
     ```
+- Rust
+
+    ```rust
+    // OAuth · REST v1
+    let result: Value = client.call_json("event.bind", &json!({
+        "event": "ONEXTERNALCALLSTART",
+        "handler": "https://your-domain.example/events"
+    })).await?;
+    ```
+
 {% endlist %}
 
 Успешная подписка возвращает `true`.
@@ -218,6 +235,20 @@
 
     $callId = $response->getResponseData()->getResult()['CALL_ID'];
     ```
+- Rust
+
+    ```rust
+    // OAuth · REST v1
+    let result: Value = client.call_json("telephony.externalCall.register", &json!({
+        "USER_ID": 1269,
+        "PHONE_NUMBER": std::env::var("TEST_PHONE_NUMBER")?,
+        "TYPE": 2,
+        "LINE_NUMBER": "line-1",
+        "EXTERNAL_CALL_ID": std::env::var("EXTERNAL_CALL_ID")?,
+        "SHOW": 1
+    })).await?;
+    ```
+
 {% endlist %}
 
 Успешный ответ содержит `CALL_ID`. Сохраните его: этот идентификатор нужен для показа, скрытия, завершения звонка и прикрепления записи.
@@ -294,6 +325,29 @@
         'USER_ID' => $usersToHide,
     ]);
     ```
+- Rust
+
+    Обрабатывайте события АТС отдельно. При входящем звонке задайте `CALL_EVENT=ringing`. После ответа передайте `CALL_EVENT=answered`, тот же `CALL_ID` и идентификатор ответившего сотрудника в `ANSWERED_USER_ID`.
+
+    ```rust
+    // Скрывайте карточки только после ответа одного из сотрудников.
+    // OAuth · REST v1
+    let call_id = std::env::var("CALL_ID")?;
+    let queue = [1269_u64, 1270, 1271];
+    let (method, users) = match std::env::var("CALL_EVENT")?.as_str() {
+        "ringing" => ("telephony.externalCall.show", queue.to_vec()),
+        "answered" => {
+            let answered = std::env::var("ANSWERED_USER_ID")?.parse::<u64>()?;
+            if !queue.contains(&answered) { return Err("Unknown employee".into()); }
+            let others = queue.into_iter().filter(|&id| id != answered).collect();
+            ("telephony.externalCall.hide", others)
+        }
+        _ => return Err("Unknown call event".into()),
+    };
+    let ok: bool = client.call_json(method, &json!({"CALL_ID": call_id, "USER_ID": users})).await?;
+    if !ok { return Err("Call card command failed".into()); }
+    ```
+
 {% endlist %}
 
 Методы `show` и `hide` возвращают `true`, если команда показа или скрытия карточки отправлена, и `false`, если `CALL_ID` не передан или звонок не найден.
@@ -416,6 +470,24 @@
         'USER_ID' => $assignedById,
     ]);
     ```
+- Rust
+
+    ```rust
+    // OAuth · REST v1
+    let result: Value = client.call_json("telephony.externalCall.searchCrmEntities", &json!({"PHONE_NUMBER": std::env::var("TEST_PHONE_NUMBER")?})).await?;
+    let assigned = result.pointer("/0/ASSIGNED_BY_ID").ok_or("No assignee")?;
+    let result2: Value = client.call_json("telephony.externalCall.register", &json!({
+        "USER_ID": assigned,
+        "PHONE_NUMBER": std::env::var("TEST_PHONE_NUMBER")?,
+        "TYPE": 2,
+        "LINE_NUMBER": "line-1",
+        "EXTERNAL_CALL_ID": std::env::var("EXTERNAL_CALL_ID")?,
+        "SHOW": 0
+    })).await?;
+    let call_id = result2["CALL_ID"].as_str().ok_or("Missing call ID")?;
+    let result3: Value = client.call_json("telephony.externalCall.show", &json!({"CALL_ID": call_id, "USER_ID": assigned})).await?;
+    ```
+
 {% endlist %}
 
 В ответе `register` сохраните `CALL_ID`. Он нужен для завершения звонка и прикрепления записи.
@@ -504,6 +576,18 @@
         ]);
     }
     ```
+- Rust
+
+    ```rust
+    // OAuth · REST v1
+    let result: Value = client.call_json("telephony.externalCall.finish", &json!({
+        "CALL_ID": std::env::var("CALL_ID")?,
+        "USER_ID": std::env::var("USER_ID")?.parse::<u64>()?,
+        "DURATION": 95,
+        "STATUS_CODE": "200"
+    })).await?;
+    ```
+
 {% endlist %}
 
 Обработчик должен вернуть HTTP-ответ `200`. После этого Битрикс24 считает событие доставленным.
@@ -559,6 +643,25 @@
         'CALL_ID' => $callId, 'FILENAME' => 'record.mp3', 'RECORD_URL' => 'https://your-domain.example/record.mp3',
     ]);
     ```
+- Rust
+
+    ```rust
+    // OAuth · REST v1
+    let call_id = std::env::var("CALL_ID")?;
+    let result: Value = client.call_json("telephony.externalCall.finish", &json!({
+        "CALL_ID": call_id,
+        "USER_ID": 1270,
+        "DURATION": 95,
+        "STATUS_CODE": "200",
+        "ADD_TO_CHAT": 1
+    })).await?;
+    let result2: Value = client.call_json("telephony.externalCall.attachRecord", &json!({
+        "CALL_ID": call_id,
+        "FILENAME": "record.mp3",
+        "RECORD_URL": "https://your-domain.example/record.mp3"
+    })).await?;
+    ```
+
 {% endlist %}
 
 Успешный ответ `finish` содержит запись статистики звонка. Поля `CALL_STATUS`, `CALL_FAILED_CODE`, `CRM_ACTIVITY_ID`, `CRM_ENTITY_TYPE` и `CRM_ENTITY_ID` помогают проверить, что звонок завершен и связан с CRM.
@@ -654,6 +757,27 @@
         'CALL_ID' => $callId, 'USER_ID' => 1269, 'DURATION' => 0, 'STATUS_CODE' => '304',
     ]);
     ```
+- Rust
+
+    ```rust
+    // OAuth · REST v1
+    let result: Value = client.call_json("telephony.externalCall.register", &json!({
+        "USER_ID": 1269,
+        "PHONE_NUMBER": std::env::var("TEST_PHONE_NUMBER")?,
+        "TYPE": 2,
+        "LINE_NUMBER": "line-1",
+        "EXTERNAL_CALL_ID": std::env::var("EXTERNAL_CALL_ID")?,
+        "SHOW": 0
+    })).await?;
+    let call_id = result["CALL_ID"].as_str().ok_or("Missing call ID")?;
+    let result2: Value = client.call_json("telephony.externalCall.finish", &json!({
+        "CALL_ID": call_id,
+        "USER_ID": 1269,
+        "DURATION": 0,
+        "STATUS_CODE": "304"
+    })).await?;
+    ```
+
 {% endlist %}
 
 ## Проверим результат

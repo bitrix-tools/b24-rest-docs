@@ -255,6 +255,14 @@
     fmt.Println(item.F1, item.F2)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 557});
+    let result: Value = client.call_json("landing.template.getLandingRef", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

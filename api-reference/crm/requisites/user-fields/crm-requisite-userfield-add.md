@@ -420,6 +420,28 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "USER_TYPE_ID": "string",
+            "ENTITY_ID": "CRM_REQUISITE",
+            "SORT": 100,
+            "MULTIPLE": "N",
+            "MANDATORY": "N",
+            "SHOW_FILTER": "Y",
+            "SHOW_IN_LIST": "Y",
+            "EDIT_FORM_LABEL": "Номер договора",
+            "LIST_COLUMN_LABEL": "Номер договора",
+            "LIST_FILTER_LABEL": "Номер договора",
+            "FIELD_NAME": "CONTRACT_NUMBER"
+        }
+    });
+    let result: Value = client.call_json("crm.requisite.userfield.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

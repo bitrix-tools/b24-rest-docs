@@ -280,6 +280,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"filter": {"iblockId": 27}});
+    let result: Value = client.call_json("catalog.product.offer.getFieldsByFilter", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

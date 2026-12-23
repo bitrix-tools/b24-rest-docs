@@ -288,6 +288,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"taskId": 8017});
+    let result: Value = client.call_json("tasks.task.result.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

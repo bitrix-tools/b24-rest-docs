@@ -317,6 +317,23 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "ID": 31,
+        "NAME": "Обновленный почтовый сервис",
+        "ACTIVE": "N",
+        "SERVER": "imap.my2-mail.ru",
+        "PORT": 993,
+        "ENCRYPTION": "Y",
+        "LINK": "https://app.example/",
+        "SORT": 600
+    });
+    let result: Value = client.call_json("mailservice.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

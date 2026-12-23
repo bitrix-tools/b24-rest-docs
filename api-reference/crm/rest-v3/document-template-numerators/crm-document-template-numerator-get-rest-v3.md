@@ -281,6 +281,24 @@
     fmt.Println(result.Item.Name, result.Item.Template)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 1107,
+        "select": [
+            "id",
+            "name",
+            "template",
+            "settings",
+            "createdTime",
+            "createdById"
+        ]
+    });
+    let result: Value = client.call_json("crm.document.template.numerator.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

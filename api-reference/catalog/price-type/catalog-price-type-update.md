@@ -314,6 +314,21 @@
     fmt.Println(item.Base, item.CreatedBy)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 2,
+        "fields": {
+            "name": "Partner wholesale price",
+            "sort": 1,
+            "xmlId": "partnerwholesale"
+        }
+    });
+    let result: Value = client.call_json("catalog.priceType.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -267,6 +267,14 @@
     fmt.Println(item.Sort, item.ActiveFrom)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"IBLOCK_TYPE_ID": "lists", "IBLOCK_ID": "123"});
+    let result: Value = client.call_json("lists.field.type.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

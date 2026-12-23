@@ -328,6 +328,37 @@
     fmt.Println("результат:", value)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "COMMAND_ID": 99,
+        "MESSAGE_ID": 33871,
+        "MESSAGE": "Принято. Выполняю команду.",
+        "SYSTEM": "N",
+        "URL_PREVIEW": "Y",
+        "ATTACH": {
+            "BLOCKS": [
+                {"MESSAGE": "Детали задачи"},
+                {"DELIMITER": true},
+                {
+                    "LINK": {
+                        "NAME": "Открыть",
+                        "LINK": "https://example.com"
+                    }
+                }
+            ]
+        },
+        "KEYBOARD": {
+            "BUTTONS": [{"TEXT": "Повторить", "COMMAND": "echo repeat"}]
+        },
+        "MENU": [{"TEXT": "bitrix24", "LINK": "https://app.example"}],
+        "CLIENT_ID": std::env::var("B24_CLIENT_ID")?
+    });
+    let result: Value = client.call_json("imbot.command.answer", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -240,6 +240,14 @@
     fmt.Println("результат:", value)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 1817});
+    let result: Value = client.call_json("landing.site.getPreview", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -249,6 +249,14 @@
     fmt.Println(item.CatalogGroupID, item.Currency)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 1});
+    let result: Value = client.call_json("catalog.price.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

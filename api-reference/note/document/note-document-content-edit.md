@@ -249,6 +249,23 @@
     fmt.Println(result.Item.Changed, result.Item.Markdown)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 42,
+        "edits": [
+            {
+                "old": "Старый текст",
+                "new": "Новый текст",
+                "replaceAll": false
+            }
+        ]
+    });
+    let result: Value = client.call_json("note.document.content.edit", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

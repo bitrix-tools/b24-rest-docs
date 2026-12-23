@@ -483,6 +483,21 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "CODE": "action_test_code",
+        "FIELDS": {
+            "AUTH_USER_ID": 1,
+            "USE_SUBSCRIPTION": "N",
+            "FILTER": {"INCLUDE": [["lists"], ["crm", "CCrmDocumentDeal"]]}
+        }
+    });
+    let result: Value = client.call_json("bizproc.activity.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

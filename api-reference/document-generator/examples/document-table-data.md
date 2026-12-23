@@ -302,6 +302,21 @@
     $templateId = (int)$templateResponse->getResponseData()->getResult()['template']['id'];
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "name": "Спецификация товаров",
+            "file": ["specification.docx", std::env::var("B24_FILE_BASE64")?],
+            "numeratorId": 1,
+            "region": "ru"
+        }
+    });
+    let result: Value = client.call_json("documentgenerator.template.add", &params).await?;
+    ```
+
 {% endlist %}
 
 Из ответа сохраните `template.id` — это `templateId` для шагов 2 и 3. Пример ответа сокращен, полное описание полей — на странице метода [documentgenerator.template.add](../templates/document-generator-template-add.md).
@@ -407,6 +422,14 @@ HTTP-статус: **200**
     // ключи templateFields — коды плейсхолдеров шаблона
     $templateFields = $fieldsResponse->getResponseData()->getResult()['templateFields'];
     print_r(array_keys($templateFields));
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 203});
+    let result: Value = client.call_json("documentgenerator.template.getfields", &params).await?;
     ```
 
 {% endlist %}
@@ -629,6 +652,45 @@ HTTP-статус: **200**
     } catch (Throwable $e) {
         echo $e->getMessage();
     }
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "templateId": 203,
+        "value": "ORDER_1024",
+        "values": {
+            "Table": [
+                {
+                    "Name": "Кофемашина",
+                    "Price": "24 990 ₽",
+                    "Image": "https://myrestapp.example/upload/product-1.png"
+                },
+                {
+                    "Name": "Кофемолка",
+                    "Price": "6 490 ₽",
+                    "Image": "https://myrestapp.example/upload/product-2.png"
+                }
+            ],
+            "TableItemName": "Table.Item.Name",
+            "TableItemImage": "Table.Item.Image",
+            "TableItemPrice": "Table.Item.Price",
+            "TableIndex": "Table.INDEX"
+        },
+        "fields": {
+            "Table": {
+                "PROVIDER": "Bitrix\\DocumentGenerator\\DataProvider\\ArrayDataProvider",
+                "OPTIONS": {
+                    "ITEM_NAME": "Item",
+                    "ITEM_PROVIDER": "Bitrix\\DocumentGenerator\\DataProvider\\HashDataProvider"
+                }
+            },
+            "TableItemImage": {"TYPE": "IMAGE"}
+        }
+    });
+    let result: Value = client.call_json("documentgenerator.document.add", &params).await?;
     ```
 
 {% endlist %}

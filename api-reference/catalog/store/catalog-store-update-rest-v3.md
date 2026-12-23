@@ -405,6 +405,21 @@
     fmt.Println(item.ID, item.Title, item.Address)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 51,
+        "fields": {
+            "title": "Склад на Московском проспекте",
+            "phone": "+7 4012 11-11-11",
+            "schedule": "Пн–Сб 9:00–20:00"
+        }
+    });
+    let result: Value = client.call_json("catalog.store.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

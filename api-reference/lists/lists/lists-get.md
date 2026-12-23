@@ -368,6 +368,18 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "IBLOCK_TYPE_ID": "lists",
+        "IBLOCK_ORDER": {"SORT": "asc", "NAME": "asc"},
+        "start": 0
+    });
+    let result: Value = client.call_json("lists.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

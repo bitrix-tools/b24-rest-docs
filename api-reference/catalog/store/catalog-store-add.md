@@ -425,6 +425,30 @@
     fmt.Println(item.ID, item.Address)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "address": "Калининград, Московский проспект, 52",
+            "title": "Склад на Московском",
+            "active": "Y",
+            "description": "Основной склад розничных товаров",
+            "gpsN": 54.71411,
+            "gpsS": 20.56675,
+            "phone": "+7 (4012) 21-28-50",
+            "schedule": "Пн-Пт 9:00-20:00, Сб-Вс 11:00-18:00",
+            "email": "store-kgd@example.com",
+            "issuingCenter": "Y",
+            "sort": 200,
+            "code": "store_kgd",
+            "xmlId": "store-kgd-01"
+        }
+    });
+    let result: Value = client.call_json("catalog.store.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

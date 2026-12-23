@@ -256,6 +256,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"entityId": 1, "entityType": "U"});
+    let result: Value = client.call_json("task.stages.canmovetask", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

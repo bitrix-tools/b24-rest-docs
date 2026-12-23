@@ -270,6 +270,14 @@
     fmt.Println(item.Currency, item.AmountCnt)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": "RUB"});
+    let result: Value = client.call_json("crm.currency.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

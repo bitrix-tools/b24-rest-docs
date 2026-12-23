@@ -273,6 +273,14 @@
     fmt.Println(out.Item.Name, out.Item.Type, out.Item.Multiple)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"name": "title"});
+    let result: Value = client.call_json("crm.emailtemplate.field.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -329,6 +329,22 @@ Array
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "PLACEMENT": "CONTACT_CENTER",
+        "HANDLER": "https://app.example/widgets/contact-center-handler.php",
+        "TITLE": "Мой канал связи",
+        "LANG_ALL": {
+            "ru": {"TITLE": "Мой канал связи"},
+            "en": {"TITLE": "My communication channel"}
+        }
+    });
+    let result: Value = client.call_json("placement.bind", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Продолжите изучение

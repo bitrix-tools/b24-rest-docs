@@ -305,6 +305,14 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"POST_ID": 217});
+    let result: Value = client.call_json("log.blogpost.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

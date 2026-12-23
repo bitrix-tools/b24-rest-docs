@@ -367,6 +367,26 @@
     fmt.Println(item.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "templateId": 129,
+        "items": [
+            {"id": 159, "title": "Этап 2"},
+            {"title": "Шаг 1", "parentId": 159},
+            {
+                "title": "Шаг 2",
+                "parentId": 159,
+                "isImportant": true,
+                "accomplices": [{"id": 1269}]
+            }
+        ]
+    });
+    let result: Value = client.call_json("tasks.template.checklist.save", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

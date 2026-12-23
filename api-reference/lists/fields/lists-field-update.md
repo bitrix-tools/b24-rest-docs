@@ -568,6 +568,41 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "IBLOCK_TYPE_ID": "lists",
+        "IBLOCK_ID": "123",
+        "FIELD_ID": "PROPERTY_1151",
+        "FIELDS": {
+            "NAME": "Статус задачи",
+            "SORT": "50",
+            "IS_REQUIRED": "N",
+            "MULTIPLE": "N",
+            "TYPE": "L",
+            "LIST": {
+                "1669": {"VALUE": "Планирование", "SORT": 10},
+                "1671": {"VALUE": "В активной работе", "SORT": 20},
+                "1673": {"VALUE": "Тестирование", "SORT": 30},
+                "1675": {"VALUE": "Завершен", "SORT": 40},
+                "1677": {"VALUE": "Отложен", "SORT": 50}
+            },
+            "LIST_TEXT_VALUES": "Архив",
+            "LIST_DEF": ["1671"],
+            "SETTINGS": {
+                "SHOW_ADD_FORM": "Y",
+                "SHOW_EDIT_FORM": "Y",
+                "ADD_READ_ONLY_FIELD": "N",
+                "EDIT_READ_ONLY_FIELD": "Y",
+                "SHOW_FIELD_PREVIEW": "N"
+            }
+        }
+    });
+    let result: Value = client.call_json("lists.field.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

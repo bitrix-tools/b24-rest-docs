@@ -352,6 +352,25 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "select": [
+            "id",
+            "title",
+            "priority",
+            "replicate",
+            "templateChildrenCount"
+        ],
+        "filter": [["title", "like", "%отчет%"], ["creatorId", "=", 1269]],
+        "order": {"id": "desc"},
+        "pagination": {"limit": 2}
+    });
+    let result: Value = client.call_json("tasks.template.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

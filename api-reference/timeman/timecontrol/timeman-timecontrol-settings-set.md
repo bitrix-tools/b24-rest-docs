@@ -330,6 +330,23 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "ACTIVE": true,
+        "MINIMUM_IDLE_FOR_REPORT": 15,
+        "REGISTER_OFFLINE": true,
+        "REGISTER_IDLE": true,
+        "REGISTER_DESKTOP": true,
+        "REPORT_REQUEST_TYPE": "all",
+        "REPORT_SIMPLE_TYPE": "all",
+        "REPORT_FULL_TYPE": "all"
+    });
+    let result: Value = client.call_json("timeman.timecontrol.settings.set", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

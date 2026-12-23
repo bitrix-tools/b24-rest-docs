@@ -238,6 +238,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"GROUP_ID": 69, "MESSAGE": "Прошу добавить меня в проект"});
+    let result: Value = client.call_json("sonet_group.user.request", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

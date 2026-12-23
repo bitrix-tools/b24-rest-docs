@@ -303,6 +303,17 @@
     fmt.Println(item.ID, item.Code, item.IsDefault)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 9,
+        "select": ["id", "code", "measureTitle", "symbol", "isDefault"]
+    });
+    let result: Value = client.call_json("catalog.measure.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -452,6 +452,28 @@
     fmt.Println(item.ID, item.Name, item.UserTypeID)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "fields": {
+            "name": "UF_EXTERNAL_ID",
+            "userTypeId": "string",
+            "xmlId": "EXTERNAL_ID",
+            "sort": 200,
+            "isMandatory": false,
+            "isSearchable": true,
+            "editFormLabel": {"ru": "Внешний код", "en": "External ID"},
+            "helpMessage": {
+                "ru": "Код сообщения во внешней системе",
+                "en": "Message code in the external system"
+            }
+        }
+    });
+    let result: Value = client.call_json("forum.message.field.custom.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

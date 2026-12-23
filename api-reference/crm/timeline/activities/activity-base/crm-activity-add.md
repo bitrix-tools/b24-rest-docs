@@ -507,6 +507,44 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "OWNER_TYPE_ID": 2,
+            "OWNER_ID": 102,
+            "TYPE_ID": 2,
+            "COMMUNICATIONS": [
+                {
+                    "VALUE": "+79832322323",
+                    "ENTITY_ID": 134,
+                    "ENTITY_TYPE_ID": 3
+                }
+            ],
+            "SUBJECT": "Новый звонок",
+            "START_TIME": "2023-12-31T12:00:00+00:00",
+            "END_TIME": "2023-12-31T12:30:00+00:00",
+            "COMPLETED": "N",
+            "PRIORITY": 3,
+            "RESPONSIBLE_ID": 1,
+            "DESCRIPTION": "Важный звонок",
+            "DESCRIPTION_TYPE": 3,
+            "DIRECTION": 2,
+            "FILES": [
+                {
+                    "fileData": [
+                        "example.jpg",
+                        std::env::var("B24_FILE_BASE64")?
+                    ]
+                }
+            ]
+        }
+    });
+    let result: Value = client.call_json("crm.activity.add", &params).await?;
+    ```
+
 {% endlist %}    
 
 ## Обработка ответа

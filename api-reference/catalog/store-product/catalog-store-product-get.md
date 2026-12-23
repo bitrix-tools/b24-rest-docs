@@ -249,6 +249,14 @@
     fmt.Println(item.ID, item.StoreID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 3});
+    let result: Value = client.call_json("catalog.storeproduct.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

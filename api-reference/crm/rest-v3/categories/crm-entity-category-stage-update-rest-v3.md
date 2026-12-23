@@ -344,6 +344,17 @@
     fmt.Println(updated.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": "DT1038_127:UC_WUHOJE",
+        "fields": {"name": "Проверка договора", "color": "#2FC6F6"}
+    });
+    let result: Value = client.call_json("crm.smartprocess1038.category.stage.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

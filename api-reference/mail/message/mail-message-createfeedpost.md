@@ -269,6 +269,16 @@
     fmt.Println(item.Success, item.PostID)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    // Публикацию увидят все сотрудники. Используйте только тестовое письмо.
+    let id = std::env::var("B24_TEST_MESSAGE_ID")?.parse::<u64>()?;
+    let params = json!({"messageId": id, "title": "Обсуждение договора"});
+    let result: Value = client.call_json("mail.message.createfeedpost", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

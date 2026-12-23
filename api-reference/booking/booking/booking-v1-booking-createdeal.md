@@ -242,6 +242,14 @@
     fmt.Println("создана сделка:", dealID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"bookingId": 25, "categoryId": 0});
+    let result: Value = client.call_json("booking.v1.booking.createDeal", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

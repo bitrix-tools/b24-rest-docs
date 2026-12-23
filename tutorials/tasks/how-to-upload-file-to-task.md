@@ -172,6 +172,16 @@
         ],
     ).response.result
     ```
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("disk.folder.uploadFile", &json!({
+        "id": 1739,
+        "data": {"NAME": "ava555.jpg"},
+        "fileContent": ["avatar.jpg", std::env::var("JPEG_BASE64")?]
+    })).await?;
+    ```
+
 {% endlist %}
 
 В результате загрузки файла на Диск получили два разных значения ID файла:
@@ -247,6 +257,12 @@
         file_id=int(uploaded_file["ID"]),
     ).response.result
     ```
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("tasks.task.files.attach", &json!({"taskId": 3709, "fileId": std::env::var("DISK_FILE_ID")?.parse::<u64>()?})).await?;
+    ```
+
 {% endlist %}
 
 Мы загрузили файл в задачу и в ответ получили ID связи между файлом Диска и задачей `423`. Чтобы проверить прикрепление файла к задаче по ID связи, используем метод [disk.attachedObject.get](../../api-reference/disk/attached-object/disk-attached-object-get.md).
@@ -310,6 +326,12 @@
 
     print(file)
     ```
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("disk.attachedObject.get", &json!({"id": std::env::var("ATTACHMENT_ID")?.parse::<u64>()?})).await?;
+    ```
+
 {% endlist %}
 
 Метод вернет данные прикрепленного файла. Сценарий выполнен успешно, если:

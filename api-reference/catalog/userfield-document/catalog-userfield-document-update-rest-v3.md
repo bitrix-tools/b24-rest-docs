@@ -327,6 +327,20 @@
     fmt.Println(item.ID, len(item.UserFields))
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 351,
+        "fields": {
+            "docType": "A",
+            "userFields": {"FIELD_7097": "Поставка по договору № 15"}
+        }
+    });
+    let result: Value = client.call_json("catalog.document.userfield.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

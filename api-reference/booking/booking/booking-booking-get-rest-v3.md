@@ -281,6 +281,14 @@
     fmt.Printf("%+v\n", item)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": 105});
+    let result: Value = client.call_json("booking.booking.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

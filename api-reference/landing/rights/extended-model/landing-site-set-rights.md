@@ -332,6 +332,17 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 645,
+        "rights": {"AU": ["read"], "U3": ["read", "edit", "sett", "public"]}
+    });
+    let result: Value = client.call_json("landing.site.setRights", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

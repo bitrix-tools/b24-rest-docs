@@ -220,6 +220,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({"CODE": "provider1"});
+    let result: Value = client.call_json("messageservice.sender.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

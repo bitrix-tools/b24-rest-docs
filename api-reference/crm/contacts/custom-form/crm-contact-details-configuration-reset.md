@@ -127,6 +127,14 @@
         fmt.Println("выполнено:", ok)
         ```
 
+    - Rust
+
+        ```rust
+        // REST v1
+        let params = json!({"scope": "C"});
+        let result: Value = client.call_json("crm.contact.details.configuration.reset", &params).await?;
+        ```
+
     {% endlist %}
 
 2. Сбросить личную конфигурацию
@@ -231,6 +239,14 @@
         	return fmt.Errorf("разбор ответа: %w", err)
         }
         fmt.Println("выполнено:", ok)
+        ```
+
+    - Rust
+
+        ```rust
+        // REST v1
+        let params = json!({"scope": "P", "userId": 6});
+        let result: Value = client.call_json("crm.contact.details.configuration.reset", &params).await?;
         ```
 
     {% endlist %}

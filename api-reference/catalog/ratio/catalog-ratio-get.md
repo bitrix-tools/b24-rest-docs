@@ -233,6 +233,14 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 285});
+    let result: Value = client.call_json("catalog.ratio.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

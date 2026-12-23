@@ -270,6 +270,14 @@
     fmt.Println(item.ID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 999, "ownerTypeId": 2, "ownerId": 1, "colorId": "3"});
+    let result: Value = client.call_json("crm.activity.todo.updateColor", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

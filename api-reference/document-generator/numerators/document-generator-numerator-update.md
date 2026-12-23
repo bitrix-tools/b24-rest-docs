@@ -464,6 +464,31 @@
     fmt.Println(item.Name, item.Template)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 55,
+        "fields": {
+            "name": "REST Invoice Numerator Updated",
+            "template": "INV-UPD-{NUMBER}",
+            "settings": {
+                "Bitrix_Main_Numerator_Generator_SequentNumberGenerator": {
+                    "start": 2000,
+                    "step": 10,
+                    "length": 8,
+                    "padString": "0",
+                    "periodicBy": "year",
+                    "timezone": "Europe/Moscow",
+                    "isDirectNumeration": false
+                }
+            }
+        }
+    });
+    let result: Value = client.call_json("documentgenerator.numerator.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

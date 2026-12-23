@@ -298,6 +298,16 @@ fields: {
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {"OWNER_ID": 1110, "ENTITY_ID": 10, "ENTITY_TYPE": "deal"}
+    });
+    let result: Value = client.call_json("crm.timeline.bindings.unbind", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -316,6 +316,27 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "ENTITY": "dish",
+        "NAME": "Тестовый раздел",
+        "SECTION": 671,
+        "ACTIVE": "Y",
+        "SORT": 500,
+        "CODE": "testovyy-razdel",
+        "DESCRIPTION": "Описание тестового раздела",
+        "PICTURE": ["section.jpg", std::env::var("B24_BASE64_SECTION_IMAGE")?],
+        "DETAIL_PICTURE": [
+            "section-detail.jpg",
+            std::env::var("B24_BASE64_SECTION_DETAIL_IMAGE")?
+        ]
+    });
+    let result: Value = client.call_json("entity.section.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

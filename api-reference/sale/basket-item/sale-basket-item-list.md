@@ -430,6 +430,21 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "select": ["id", "orderId", "productId", "name", "price", "currency"],
+        "filter": {"@orderId": [5147, 5146]},
+        "order": {"id": "desc"},
+        "start": 0
+    });
+    let page = client.call("sale.basketitem.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

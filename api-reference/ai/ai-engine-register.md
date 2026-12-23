@@ -536,6 +536,24 @@
     fmt.Println("результат:", value)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "name": "Acme GPT",
+        "code": "acme_gpt",
+        "category": "text",
+        "completions_url": "https://api.example.com/bitrix24/ai/completions",
+        "settings": {
+            "code_alias": "ChatGPT",
+            "model_context_type": "token",
+            "model_context_limit": 15666
+        }
+    });
+    let result: Value = client.call_json("ai.engine.register", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

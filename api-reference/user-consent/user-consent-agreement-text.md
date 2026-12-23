@@ -337,6 +337,26 @@
     fmt.Println(item.Label, item.Text)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 19,
+        "replace": {
+            "button_caption": "Я согласен",
+            "fields": {
+                "COMPANY_NAME": "ООО Пример",
+                "COMPANY_ADDRESS": "г. Москва, ул. Примерная, д. 1",
+                "PURPOSES": "Обработка персональных данных для улучшения сервиса",
+                "THIRD_PARTIES": "Партнеры компании для аналитики",
+                "EMAIL": "info@example.com"
+            }
+        }
+    });
+    let result: Value = client.call_json("userconsent.agreement.text", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

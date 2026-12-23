@@ -277,6 +277,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({"limit": 10, "offset": 0});
+    let result: Value = client.call_json("sign.b2e.provider.tail", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -218,6 +218,13 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let result: Value = client.call_json("catalog.enum.getRoundTypes", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

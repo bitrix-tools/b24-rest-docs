@@ -207,6 +207,13 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let result: Value = client.call_json("im.dialog.read.all", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

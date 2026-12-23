@@ -311,6 +311,18 @@
     fmt.Println(result.ActivityID, result.To)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "activityId": 747,
+        "body": "Здравствуйте! Спасибо за письмо, ответим до конца дня.",
+        "cc": ["manager@example.com"]
+    });
+    let result: Value = client.call_json("crm.activity.mail.reply", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

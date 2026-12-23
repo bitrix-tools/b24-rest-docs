@@ -309,6 +309,25 @@
     fmt.Println(item.SectionID, item.SmartFilter, item.FilterHint)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "propertyId": 1285,
+        "sectionId": 31,
+        "select": [
+            "propertyId",
+            "sectionId",
+            "smartFilter",
+            "displayType",
+            "displayExpanded",
+            "filterHint"
+        ]
+    });
+    let result: Value = client.call_json("catalog.product.property.section.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

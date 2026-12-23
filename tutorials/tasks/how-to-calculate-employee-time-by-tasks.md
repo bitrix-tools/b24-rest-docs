@@ -240,6 +240,23 @@
         return tasks
     ```
 
+- Rust
+
+    ```rust
+    // Пример для одной страницы.
+    let result: Value = client.call_json("tasks.task.list", &json!({
+        "order": {"ID": "asc"},
+        "filter": {
+            "GROUP_ID": 15,
+            "REAL_STATUS": 5,
+            ">=CLOSED_DATE": "2026-08-01",
+            "<=CLOSED_DATE": "2026-08-31"
+        },
+        "select": ["ID", "TITLE", "GROUP_ID", "CLOSED_DATE"],
+        "start": 0
+    })).await?;
+    ```
+
 {% endlist %}
 
 После выполнения шага сохраните массив задач. Для следующего шага нужен `id` каждой задачи. Роли участников задачи не нужны для расчета: отчет строится по записям учета времени, а не по полям `RESPONSIBLE_ID`, `ACCOMPLICES` или `AUDITORS`.
@@ -579,6 +596,24 @@
         return rows
     ```
 
+- Rust
+
+    ```rust
+    // Пример для одной страницы.
+    let params = json!({
+        "0": std::env::var("TASK_ID")?.parse::<u64>()?,
+        "1": {"ID": "asc"},
+        "2": {},
+        "3": ["ID", "TASK_ID", "USER_ID", "SECONDS", "MINUTES", "COMMENT_TEXT", "CREATED_DATE"],
+        "4": {"NAV_PARAMS": {"nPageSize": 50, "iNumPage": 1}}
+    });
+    let result: Value = client.call_json("task.elapseditem.getlist", &params).await?;
+    let seconds: u64 = result.as_array().ok_or("Missing entries")?.iter()
+        .map(|row| row["SECONDS"].to_string().trim_matches('"').parse::<u64>())
+        .collect::<Result<Vec<_>, _>>()?.into_iter().sum();
+    println!("{} s", seconds);
+    ```
+
 {% endlist %}
 
 После выполнения шага сохраните `USER_ID` из каждой записи времени. Эти идентификаторы понадобятся для получения имен сотрудников.
@@ -747,6 +782,13 @@
 
     petrov_report = add_user_names(build_employee_time_report(37))
     print(petrov_report)
+    ```
+
+- Rust
+
+    ```rust
+    // Пример для одной страницы.
+    let result: Value = client.call_json("user.get", &json!({"FILTER": {"@ID": [1, 2]}, "SELECT": ["ID", "NAME", "LAST_NAME"]})).await?;
     ```
 
 {% endlist %}

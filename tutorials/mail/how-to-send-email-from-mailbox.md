@@ -166,6 +166,13 @@
     sender = senders_result["items"][0]
     ```
 
+- Rust
+
+    ```rust
+    // REST v3
+    let result: Value = client.call_json("mail.mailbox.senders", &json!({"pagination": {"page": 1, "limit": 20, "offset": 0}})).await?;
+    ```
+
 {% endlist %}
 
 В результате получили список доступных отправителей. Для следующего шага сохраните `sender.email` — этот адрес передадим в `from`.
@@ -238,6 +245,16 @@
     ).response.result
 
     recipient_email = recipients_result["items"][0]["email"] if recipients_result["items"] else "client@example.com"
+    ```
+
+- Rust
+
+    ```rust
+    // REST v3
+    let result: Value = client.call_json("mail.recipient.listcontacts", &json!({
+        "query": "client@example.com",
+        "pagination": {"page": 1, "limit": 20, "offset": 0}
+    })).await?;
     ```
 
 {% endlist %}
@@ -314,6 +331,18 @@
     ).response.result
 
     print(send_result)
+    ```
+
+- Rust
+
+    ```rust
+    // REST v3
+    let result: Value = client.call_json("mail.message.send", &json!({
+        "from": std::env::var("SENDER_EMAIL")?,
+        "to": [std::env::var("RECIPIENT_EMAIL")?],
+        "subject": "Коммерческое предложение",
+        "body": "Здравствуйте. Отправляю материалы."
+    })).await?;
     ```
 
 {% endlist %}

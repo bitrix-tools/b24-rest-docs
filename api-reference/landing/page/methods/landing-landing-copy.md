@@ -273,6 +273,14 @@
     fmt.Println("результат:", value)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"lid": 1688, "toSiteId": 305, "toFolderId": 95});
+    let result: Value = client.call_json("landing.landing.copy", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

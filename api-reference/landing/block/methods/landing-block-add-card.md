@@ -299,6 +299,19 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "lid": 351,
+        "block": 6428,
+        "selector": ".landing-block-node-menu-list-item@0",
+        "content": "<li class=\"landing-block-node-menu-list-item nav-item\"><a href=\"#services\" class=\"landing-block-node-menu-list-item-link nav-link\">Услуги</a></li>"
+    });
+    let result: Value = client.call_json("landing.block.addcard", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

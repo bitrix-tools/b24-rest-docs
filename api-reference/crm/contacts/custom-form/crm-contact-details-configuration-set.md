@@ -666,6 +666,59 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "userId": 1,
+        "data": [
+            {
+                "name": "section_1",
+                "title": "Личные данные",
+                "type": "section",
+                "elements": [
+                    {"name": "NAME", "optionFlags": 1},
+                    {"name": "LAST_NAME", "optionFlags": 1},
+                    {"name": "SECOND_NAME"},
+                    {"name": "BIRTHDATE"},
+                    {
+                        "name": "PHONE",
+                        "optionFlags": 1,
+                        "options": {"defaultCountry": "GB"}
+                    },
+                    {
+                        "name": "ADDRESS",
+                        "optionFlags": 1,
+                        "options": {"defaultAddressType": 4}
+                    }
+                ]
+            },
+            {
+                "name": "section_2",
+                "title": "Основная информация",
+                "type": "section",
+                "elements": [
+                    {"name": "TYPE_ID"},
+                    {"name": "SOURCE_ID"},
+                    {"name": "POST"}
+                ]
+            },
+            {
+                "name": "section_3",
+                "title": "Дополнительная информация",
+                "type": "section",
+                "elements": [
+                    {"name": "PHOTO"},
+                    {"name": "COMMENTS"},
+                    {"name": "UF_CRM_1720697698689"}
+                ]
+            }
+        ]
+    });
+    let result: Value = client.call_json("crm.contact.details.configuration.set", &params).await?;
+    ```
+
 {% endlist %}
 
 

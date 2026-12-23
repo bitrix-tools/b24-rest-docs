@@ -349,6 +349,22 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "type": "user",
+        "ownerId": 2,
+        "name": "New Section",
+        "description": "Description for section",
+        "color": "#9cbeee",
+        "text_color": "#283000",
+        "export": {"ALLOW": false, "SET": "3_9"}
+    });
+    let result: Value = client.call_json("calendar.section.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -428,6 +428,21 @@
     print_r($result);
     echo '</PRE>';
     ```
+
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "order": {"TYPE_ID": "asc"},
+        "filter": {"ENTITY_TYPE_ID": 8, "ENTITY_ID": 7335},
+        "start": 0
+    });
+    let page = client.call("crm.address.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

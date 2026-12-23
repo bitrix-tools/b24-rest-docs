@@ -226,6 +226,13 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let result: Value = client.call_json("sale.statusLang.getListLangs", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

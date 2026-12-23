@@ -318,6 +318,23 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "templateId": 139,
+        "fields": {
+            "TITLE": "Подготовка еженедельного статуса по проекту и согласование",
+            "DESCRIPTION": "Обновленный шаблон задачи для подготовки еженедельного статуса по проекту и финального согласования перед отправкой",
+            "PRIORITY": 1,
+            "TASK_CONTROL": "Y",
+            "UF_CRM_TASK": ["L_1179", "D_1833"]
+        }
+    });
+    let result: Value = client.call_json("tasks.template.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

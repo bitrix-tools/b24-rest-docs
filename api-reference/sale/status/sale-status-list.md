@@ -390,6 +390,20 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "select": ["id", "type", "notify", "color", "sort", "xmlId"],
+        "filter": {"id": "N"},
+        "order": {"type": "asc"}
+    });
+    let page = client.call("sale.status.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

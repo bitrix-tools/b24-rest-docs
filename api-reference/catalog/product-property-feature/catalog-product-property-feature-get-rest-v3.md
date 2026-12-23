@@ -292,6 +292,17 @@
     fmt.Println(item.ID, item.FeatureID, item.IsEnabled)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 211,
+        "select": ["id", "propertyId", "moduleId", "featureId", "isEnabled"]
+    });
+    let result: Value = client.call_json("catalog.product.property.feature.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

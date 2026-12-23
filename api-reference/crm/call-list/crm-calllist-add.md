@@ -248,6 +248,18 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "ENTITY_TYPE": "CONTACT",
+        "ENTITIES": [9, 17, 19],
+        "WEBFORM_ID": 1
+    });
+    let result: Value = client.call_json("crm.calllist.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

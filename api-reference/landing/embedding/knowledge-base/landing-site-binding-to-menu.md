@@ -261,6 +261,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 31, "menuCode": "crm_switcher:deal"});
+    let result: Value = client.call_json("landing.site.bindingToMenu", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

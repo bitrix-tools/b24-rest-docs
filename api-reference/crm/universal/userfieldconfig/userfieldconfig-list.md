@@ -464,6 +464,22 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "moduleId": "crm",
+        "select": {"0": "*", "language": "ru"},
+        "order": {"id": "DESC"},
+        "filter": {"multiple": "Y"},
+        "start": 0
+    });
+    let page = client.call("userfieldconfig.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

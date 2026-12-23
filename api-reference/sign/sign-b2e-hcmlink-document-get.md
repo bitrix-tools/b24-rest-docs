@@ -216,6 +216,14 @@
     fmt.Println(item.Company, item.Employee, item.Document.FileName)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({"id": 3942});
+    let result: Value = client.call_json("sign.b2e.hcmlink.document.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -358,6 +358,18 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "select": ["id", "name", "percentage"],
+        "filter": [["percentage", ">", 0]],
+        "order": {"percentage": "desc"}
+    });
+    let result: Value = client.call_json("catalog.extra.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

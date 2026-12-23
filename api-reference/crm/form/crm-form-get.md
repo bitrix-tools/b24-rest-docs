@@ -299,6 +299,17 @@
     fmt.Println(form.ID, form.Name, form.Active)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 45,
+        "select": ["id", "name", "active", "updatedTime", "crm", "fields"]
+    });
+    let result: Value = client.call_json("crm.form.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

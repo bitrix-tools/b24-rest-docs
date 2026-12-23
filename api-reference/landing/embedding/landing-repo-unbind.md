@@ -260,6 +260,17 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "code": "LANDING_SETTINGS",
+        "handler": "https://app.example/widgets/landing-settings-handler.php"
+    });
+    let result: Value = client.call_json("landing.repo.unbind", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

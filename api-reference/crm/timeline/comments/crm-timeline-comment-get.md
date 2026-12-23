@@ -250,6 +250,14 @@
     fmt.Println(item.ID, item.EntityID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 999});
+    let result: Value = client.call_json("crm.timeline.comment.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

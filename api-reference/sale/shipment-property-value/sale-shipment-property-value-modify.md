@@ -412,6 +412,27 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "shipment": {
+                "id": 4120,
+                "propertyValues": [
+                    {
+                        "shipmentPropsId": 105,
+                        "value": "Позвонить за час до доставки"
+                    },
+                    {"shipmentPropsId": 106, "value": "5"}
+                ]
+            }
+        }
+    });
+    let result: Value = client.call_json("sale.shipmentpropertyvalue.modify", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -285,6 +285,14 @@
     fmt.Println(settings.Item.BusinessProcAuthority, settings.Item.ReportsAuthority)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": 15});
+    let result: Value = client.call_json("humanresources.node.settings.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

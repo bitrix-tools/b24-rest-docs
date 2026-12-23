@@ -332,6 +332,17 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "filter": [["docType", "=", "A"], ["id", "=", 351]],
+        "select": ["id", "docType", "userFields"]
+    });
+    let result: Value = client.call_json("catalog.document.userfield.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

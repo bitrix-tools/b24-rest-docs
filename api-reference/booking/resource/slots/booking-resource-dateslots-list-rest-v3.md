@@ -297,6 +297,18 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "resourceId": 99,
+        "dateFrom": "2027-01-01",
+        "dateTo": "2027-01-31"
+    });
+    let result: Value = client.call_json("booking.resource.dateslots.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

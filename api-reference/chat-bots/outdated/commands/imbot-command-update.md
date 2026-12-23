@@ -262,6 +262,35 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "COMMAND_ID": 99,
+        "FIELDS": {
+            "COMMAND": "echo2",
+            "EVENT_COMMAND_ADD": "https://example.com/bot/command.php",
+            "HIDDEN": "N",
+            "EXTRANET_SUPPORT": "Y",
+            "LANG": [
+                {
+                    "LANGUAGE_ID": "ru",
+                    "TITLE": "Эхо 2",
+                    "PARAMS": "текст"
+                },
+                {
+                    "LANGUAGE_ID": "en",
+                    "TITLE": "Echo 2",
+                    "PARAMS": "text"
+                }
+            ]
+        },
+        "CLIENT_ID": std::env::var("B24_CLIENT_ID")?
+    });
+    let result: Value = client.call_json("imbot.command.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

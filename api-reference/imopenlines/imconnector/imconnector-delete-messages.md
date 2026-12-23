@@ -352,6 +352,24 @@
     fmt.Println(item.Success)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "CONNECTOR": "myconnector",
+        "LINE": 107,
+        "MESSAGES": [
+            {
+                "user": {"id": "ext-user-42"},
+                "message": {"id": "ext-msg-1001"},
+                "chat": {"id": "channel-123"}
+            }
+        ]
+    });
+    let result: Value = client.call_json("imconnector.delete.messages", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

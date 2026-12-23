@@ -225,6 +225,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 142});
+    let result: Value = client.call_json("catalog.document.conduct", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

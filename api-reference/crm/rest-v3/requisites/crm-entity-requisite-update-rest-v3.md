@@ -311,6 +311,14 @@
     fmt.Println(result.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": 549, "fields": {"kpp": "770201001", "active": true}});
+    let result: Value = client.call_json("crm.company.requisite.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

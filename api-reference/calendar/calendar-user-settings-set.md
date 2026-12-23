@@ -554,6 +554,36 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "settings": {
+            "view": "month",
+            "meetSection": "4",
+            "crmSection": "4",
+            "showDeclined": true,
+            "denyBusyInvitation": false,
+            "collapseOffHours": "N",
+            "showWeekNumbers": "N",
+            "showTasks": "Y",
+            "syncTasks": "N",
+            "showCompletedTasks": "N",
+            "lastUsedSection": "false",
+            "sendFromEmail": "",
+            "defaultSections": {"user1": "4", "group6": "49"},
+            "syncPeriodPast": "3",
+            "syncPeriodFuture": "12",
+            "defaultReminders": {
+                "fullDay": [{"type": "min", "count": 15}],
+                "withTime": [{"type": "min", "count": 50}]
+            }
+        }
+    });
+    let result: Value = client.call_json("calendar.user.settings.set", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

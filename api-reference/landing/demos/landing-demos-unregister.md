@@ -241,6 +241,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"code": "ftmlt"});
+    let result: Value = client.call_json("landing.demos.unregister", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

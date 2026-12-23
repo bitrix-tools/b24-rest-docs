@@ -403,6 +403,33 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "PLACEMENT": "PLACEMENT_CODE",
+        "HANDLER": "https://app.example/handler/?type=1",
+        "OPTIONS": {"errorHandlerUrl": "https://app.example/error/"},
+        "TITLE": "title",
+        "DESCRIPTION": "description",
+        "GROUP_NAME": "group",
+        "LANG_ALL": {
+            "en": {
+                "TITLE": "title",
+                "DESCRIPTION": "description",
+                "GROUP_NAME": "group"
+            },
+            "ru": {
+                "TITLE": "заголовок",
+                "DESCRIPTION": "описание",
+                "GROUP_NAME": "группа"
+            }
+        }
+    });
+    let result: Value = client.call_json("placement.bind", &params).await?;
+    ```
+
 {% endlist %}
 
 {% note tip "Частые кейсы и сценарии" %}

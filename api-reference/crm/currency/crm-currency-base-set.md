@@ -237,6 +237,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": "RUB"});
+    let result: Value = client.call_json("crm.currency.base.set", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

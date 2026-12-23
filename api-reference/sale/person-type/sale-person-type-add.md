@@ -325,6 +325,22 @@ fields: {
     fmt.Println(item.Active, item.Code)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "name": "Физическое лицо",
+            "sort": "100",
+            "active": "Y",
+            "code": "MY_CRM_COMPANY",
+            "xmlId": "myXmlId"
+        }
+    });
+    let result: Value = client.call_json("sale.persontype.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

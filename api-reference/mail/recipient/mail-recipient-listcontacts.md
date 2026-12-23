@@ -304,6 +304,17 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "query": "client",
+        "pagination": {"page": 1, "limit": 20, "offset": 0}
+    });
+    let result: Value = client.call_json("mail.recipient.listcontacts", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

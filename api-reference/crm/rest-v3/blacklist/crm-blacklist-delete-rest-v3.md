@@ -258,6 +258,14 @@
     fmt.Println("Deleted:", out.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": 27});
+    let result: Value = client.call_json("crm.blacklist.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

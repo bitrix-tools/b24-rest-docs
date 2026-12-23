@@ -333,6 +333,14 @@
     fmt.Println(added.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": 27, "fieldName": "observersId", "value": 1});
+    let result: Value = client.call_json("crm.smartprocess1038.addfieldvalue", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

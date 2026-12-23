@@ -337,6 +337,22 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "scope": "KNOWLEDGE",
+        "fields": {
+            "TITLE": "База знаний компании",
+            "CODE": "",
+            "TYPE": "KNOWLEDGE",
+            "DESCRIPTION": "Сайт базы знаний"
+        }
+    });
+    let result: Value = client.call_json("landing.site.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

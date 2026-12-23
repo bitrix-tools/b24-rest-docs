@@ -153,6 +153,29 @@
 
     print_r([$one, $many]);
     ```
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("crm.deal.userfield.add", &json!({
+        "fields": {
+            "FIELD_NAME": "BIND_ONE",
+            "USER_TYPE_ID": "crm",
+            "MULTIPLE": "N",
+            "EDIT_FORM_LABEL": {"ru": "Ответственный контакт"},
+            "SETTINGS": {"LEAD": "N", "CONTACT": "Y", "COMPANY": "N", "DEAL": "N"}
+        }
+    })).await?;
+    let result2: Value = client.call_json("crm.deal.userfield.add", &json!({
+        "fields": {
+            "FIELD_NAME": "BIND_MANY",
+            "USER_TYPE_ID": "crm",
+            "MULTIPLE": "Y",
+            "EDIT_FORM_LABEL": {"ru": "Подрядчики"},
+            "SETTINGS": {"LEAD": "N", "CONTACT": "N", "COMPANY": "Y", "DEAL": "N"}
+        }
+    })).await?;
+    ```
+
 {% endlist %}
 
 Метод вернет идентификатор созданного поля.
@@ -226,6 +249,17 @@
         ],
     ]);
     ```
+- Rust
+
+    ```rust
+    // Сверьте ID сделки и значения полей на тестовом портале.
+    let result: Value = client.call_json("crm.item.update", &json!({
+        "entityTypeId": 2,
+        "id": 10,
+        "fields": {"ufCrmBindOne": "C_1", "ufCrmBindMany": ["CO_1", "CO_2"]}
+    })).await?;
+    ```
+
 {% endlist %}
 
 ## 3. Прочитаем привязки
@@ -272,6 +306,12 @@
     print_r($item['ufCrmBindOne']);   // 'C_1'
     print_r($item['ufCrmBindMany']);  // ['CO_1', 'CO_2']
     ```
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("crm.item.get", &json!({"entityTypeId": 2, "id": 10})).await?;
+    ```
+
 {% endlist %}
 
 Поля возвращаются в том же виде, в каком записывались: простое строкой, множественное массивом. Незаполненное поле приходит со значением `null`.
@@ -377,6 +417,15 @@
         print_r($element);
     }
     ```
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("crm.enum.ownertype", &json!({})).await?;
+    let contact = result.as_array().ok_or("Missing types")?.iter()
+        .find(|t| t["SYMBOL_CODE_SHORT"] == "C").ok_or("Missing contact type")?;
+    let result2: Value = client.call_json("crm.item.get", &json!({"entityTypeId": contact["ID"], "id": 1})).await?;
+    ```
+
 {% endlist %}
 
 Разбирайте значение по **последнему** подчеркиванию: код типа сам может его содержать. Например, у смарт-процессов код выглядит как `T80`, а у реквизитов — `RQ`.

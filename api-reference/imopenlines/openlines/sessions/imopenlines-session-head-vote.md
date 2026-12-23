@@ -260,6 +260,18 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "SESSION_ID": 1743,
+        "RATING": 5,
+        "COMMENT": "Отличная обработка"
+    });
+    let result: Value = client.call_json("imopenlines.session.head.vote", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

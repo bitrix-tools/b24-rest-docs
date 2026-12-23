@@ -142,6 +142,15 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("bizproc.workflow.instances", &json!({
+        "select": ["ID", "STARTED"],
+        "filter": {"<STARTED": "2025-01-01T00:00:00Z"}
+    })).await?;
+    ```
+
 {% endlist %}
 
 В ответе сохраните `ID` процессов, которые нужно удалить или остановить.
@@ -215,6 +224,13 @@
         log.Fatal(err)
     }
     log.Println(isKilled)
+    ```
+
+- Rust
+
+    ```rust
+    // Укажите ID одного проверенного процесса. Удаление необратимо.
+    let result: Value = client.call_json("bizproc.workflow.kill", &json!({"ID": std::env::var("CONFIRMED_WORKFLOW_ID")?})).await?;
     ```
 
 {% endlist %}
@@ -650,6 +666,12 @@
     for _, instance := range checkInstances {
         log.Println(instance.ID)
     }
+    ```
+
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("bizproc.workflow.instances", &json!({"select": ["ID"], "filter": {"<STARTED": "2025-01-01T00:00:00Z"}})).await?;
     ```
 
 {% endlist %}

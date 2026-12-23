@@ -278,6 +278,14 @@
     fmt.Println(deleted.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": "SUBSCRIPTION"});
+    let result: Value = client.call_json("crm.dictionary.dealtype.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

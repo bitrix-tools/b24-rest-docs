@@ -365,6 +365,24 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "IBLOCK_TYPE_ID": "lists",
+        "IBLOCK_ID": 47,
+        "ELEMENT_CODE": "laptop_purchase",
+        "LIST_ELEMENT_URL": "#list_id#/element/#section_id#/#element_id#/",
+        "FIELDS": {
+            "NAME": "Закупка ноутбуков",
+            "PROPERTY_951": ["15", "27"],
+            "PROPERTY_1003": "2024-12-31 23:59:59"
+        }
+    });
+    let result: Value = client.call_json("lists.element.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

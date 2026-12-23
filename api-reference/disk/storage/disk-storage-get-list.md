@@ -353,6 +353,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"filter": {"NAME": "%Битрикс24%"}, "order": {"NAME": "DESC"}});
+    let result: Value = client.call_json("disk.storage.getList", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -377,6 +377,25 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "IBLOCK_TYPE_ID": "lists",
+        "IBLOCK_ID": 95,
+        "SECTION_ID": 169,
+        "FIELDS": {
+            "NAME": "Обновленные документы маркетинга",
+            "EXTERNAL_ID": "ext_marketing_docs_002",
+            "XML_ID": "xml_marketing_docs_002",
+            "SORT": 600,
+            "ACTIVE": "Y"
+        }
+    });
+    let result: Value = client.call_json("lists.section.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -272,6 +272,14 @@
     fmt.Println(item.ConfirmationCounterDelay, item.ConfirmationNotificationDelay)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 15});
+    let result: Value = client.call_json("booking.v1.resource.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

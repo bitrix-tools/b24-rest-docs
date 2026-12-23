@@ -289,6 +289,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"ownerType": "D", "ownerId": 13144});
+    let result: Value = client.call_json("crm.item.productrow.getAvailableForPayment", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Ответ в случае успеха

@@ -379,6 +379,25 @@
     fmt.Println(item.ID, item.DetailURL)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "fields": {
+            "productId": 7537,
+            "type": "MORE_PHOTO",
+            "file": {
+                "upload": {
+                    "name": "photo.png",
+                    "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR4nGO4o6FBEmIY1TCqYfhqAAAyBCwQhvh37QAAAABJRU5ErkJggg=="
+                }
+            }
+        }
+    });
+    let result: Value = client.call_json("catalog.product.image.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -488,6 +488,34 @@
     fmt.Println(item.DownloadUrl, item.Title)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "templateId": 53,
+        "value": "SUPPLY_CONTRACT_2026_015",
+        "values": {
+            "DocumentNumber": "ДГ-2026-001",
+            "CurrentDate": "2026-03-18T00:00:00+03:00",
+            "ClientName": "ООО Ромашка",
+            "ClientPhone": "+7 999 123-45-67",
+            "Total": "125000",
+            "Comment": "Оплата в течение 5 рабочих дней после подписания",
+            "UserName": "Иван Петров"
+        },
+        "fields": {
+            "CurrentDate": {
+                "TYPE": "DATE",
+                "FORMAT": {"format": "d.m.Y"},
+                "TITLE": "Дата договора"
+            }
+        },
+        "stampsEnabled": 1
+    });
+    let result: Value = client.call_json("documentgenerator.document.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -234,6 +234,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"code": "acme_gpt"});
+    let result: Value = client.call_json("ai.engine.unregister", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

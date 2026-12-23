@@ -335,6 +335,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"order": {"SORT": "ASC"}, "filter": {"ENTITY_ID": "DEAL_STAGE"}});
+    let result: Value = client.call_json("crm.status.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

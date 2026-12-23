@@ -355,6 +355,21 @@ SE_PARAMETER: [
     fmt.Println(item.ID, item.Title)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "taskId": 11,
+        "fields": {
+            "UF_CRM_TASK": ["L_4", "C_7", "CO_5", "D_10"],
+            "UF_TASK_WEBDAV_FILES": ["n12345", "n67890"],
+            "RESPONSIBLE_ID": 123
+        }
+    });
+    let result: Value = client.call_json("tasks.task.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

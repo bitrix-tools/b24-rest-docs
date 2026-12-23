@@ -467,6 +467,29 @@ Array
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "PLACEMENT": "IM_SIDEBAR",
+        "HANDLER": "https://app.example/widgets/im-sidebar-handler.php",
+        "TITLE": "Мой пункт сайдбара",
+        "LANG_ALL": {
+            "ru": {"TITLE": "Мой пункт сайдбара"},
+            "en": {"TITLE": "My sidebar item"}
+        },
+        "OPTIONS": {
+            "iconName": "fa-file-text-o",
+            "context": "ALL",
+            "role": "USER",
+            "extranet": "N",
+            "color": "LIGHT_BLUE"
+        }
+    });
+    let result: Value = client.call_json("placement.bind", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Типовые ошибки

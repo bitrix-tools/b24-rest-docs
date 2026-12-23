@@ -333,6 +333,17 @@
     fmt.Println(created.ID)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 41,
+        "fields": {"title": "Копия заявки на закупку", "opportunity": 3000}
+    });
+    let result: Value = client.call_json("crm.smartprocess1038.copy", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

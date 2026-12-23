@@ -405,6 +405,29 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "filter": [
+            ["entityTypeId", "in", [2, 1038]],
+            ["deletedTime", ">=", "2026-11-01T00:00:00+03:00"]
+        ],
+        "select": [
+            "recordId",
+            "entityTypeId",
+            "id",
+            "title",
+            "deletedTime",
+            "deletedById"
+        ],
+        "order": {"deletedTime": "desc"},
+        "pagination": {"limit": 50}
+    });
+    let result: Value = client.call_json("crm.recyclebin.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

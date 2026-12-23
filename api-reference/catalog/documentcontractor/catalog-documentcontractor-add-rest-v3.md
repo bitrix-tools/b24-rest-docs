@@ -320,6 +320,14 @@
     fmt.Println(item.ID, item.EntityID)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"fields": {"documentId": 325, "entityTypeId": 3, "entityId": 1}});
+    let result: Value = client.call_json("catalog.document.contractor.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

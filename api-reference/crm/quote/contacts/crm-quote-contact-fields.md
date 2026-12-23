@@ -179,6 +179,13 @@
     fmt.Println("полей:", len(fields))
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let result: Value = client.call_json("crm.quote.contact.fields", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

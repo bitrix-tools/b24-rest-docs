@@ -390,6 +390,22 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "select": ["id", "type", "value", "comment", "createdTime"],
+        "filter": [
+            ["type", "=", "EMAIL"],
+            ["value", "like", "%partner-shop.ru%"]
+        ],
+        "order": {"id": "DESC"},
+        "pagination": {"limit": 50}
+    });
+    let result: Value = client.call_json("crm.blacklist.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

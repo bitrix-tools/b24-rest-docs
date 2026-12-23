@@ -298,6 +298,26 @@
     fmt.Println(result.Item.IsActive, string(result.Item.Schedule))
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 10235,
+        "select": [
+            "id",
+            "opportunity",
+            "currencyId",
+            "isActive",
+            "nextExecutionDate",
+            "createdCount",
+            "schedule",
+            "onCreate"
+        ]
+    });
+    let result: Value = client.call_json("crm.deal.recurring.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

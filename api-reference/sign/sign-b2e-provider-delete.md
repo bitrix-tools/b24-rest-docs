@@ -237,6 +237,14 @@
     fmt.Println("провайдер удален:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({"id": 42});
+    let result: Value = client.call_json("sign.b2e.provider.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

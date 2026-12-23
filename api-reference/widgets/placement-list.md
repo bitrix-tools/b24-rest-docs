@@ -247,6 +247,14 @@
     fmt.Println("получено:", len(items))
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({"SCOPE": "crm"});
+    let result: Value = client.call_json("placement.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

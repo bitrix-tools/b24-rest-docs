@@ -509,6 +509,29 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "select": [
+            "code",
+            "id",
+            "name",
+            "shipmentId",
+            "shipmentPropsId",
+            "shipmentPropsXmlId",
+            "value"
+        ],
+        "filter": {"@shipmentId": [4120]},
+        "order": {"id": "asc"},
+        "start": 0
+    });
+    let page = client.call("sale.shipmentpropertyvalue.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -278,6 +278,14 @@
     fmt.Println(record.ID, record.DateStart, record.Duration)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 195});
+    let result: Value = client.call_json("timeman.worktimerecord.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

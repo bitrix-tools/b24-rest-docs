@@ -264,6 +264,14 @@
     fmt.Println(deleted.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": 15});
+    let result: Value = client.call_json("crm.automatedsolution.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

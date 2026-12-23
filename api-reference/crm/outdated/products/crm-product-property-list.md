@@ -219,6 +219,19 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "order": {"SORT": "ASC"},
+        "filter": {"PROPERTY_TYPE": "S", "USER_TYPE": "HTML"}
+    });
+    let page = client.call("crm.product.property.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 

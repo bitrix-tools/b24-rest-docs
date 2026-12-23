@@ -221,6 +221,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"code": "missedCall"});
+    let result: Value = client.call_json("crm.activity.badge.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -269,6 +269,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"select": ["id", "name"]});
+    let result: Value = client.call_json("catalog.product.type.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

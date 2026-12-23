@@ -281,6 +281,14 @@
     fmt.Println(item.Title, item.ExistingCompaniesID)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"inn": "7701234567"});
+    let result: Value = client.call_json("crm.requisite.lookup", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -223,6 +223,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 1035});
+    let result: Value = client.call_json("crm.item.payment.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

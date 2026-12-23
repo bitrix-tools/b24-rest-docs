@@ -452,6 +452,29 @@
     fmt.Println(item.ID, item.StatusID, item.PriceDelivery)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 2452,
+        "fields": {
+            "allowDelivery": "N",
+            "deducted": "N",
+            "deliveryId": 3,
+            "statusId": "DD",
+            "deliveryDocDate": "2024-02-13T15:05:49",
+            "deliveryDocNum": "MyDocumentNumber",
+            "trackingNumber": "MyTrackingNumber",
+            "basePriceDelivery": 1999.99,
+            "comments": "My new comment for manager",
+            "responsibleId": 1,
+            "xmlId": "myNewXmlId"
+        }
+    });
+    let result: Value = client.call_json("sale.shipment.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

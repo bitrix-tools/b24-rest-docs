@@ -210,6 +210,14 @@
     echo '</PRE>';
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"scope": "user"});
+    let result: Value = client.call_json("methods", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

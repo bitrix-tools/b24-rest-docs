@@ -340,6 +340,22 @@ BX24.js и CRest не передают пустой массив. Вместо �
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "resourceId": 15,
+        "dates": [
+            {
+                "date": "2026-12-31",
+                "slots": [{"from": 600, "to": 900}]
+            }
+        ]
+    });
+    let result: Value = client.call_json("booking.v1.resource.dateslots.set", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

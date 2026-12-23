@@ -223,6 +223,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"waitListId": 14});
+    let result: Value = client.call_json("booking.v1.waitlist.externalData.unset", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

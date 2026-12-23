@@ -269,6 +269,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"extras": {"dealCategoryId": 32}});
+    let result: Value = client.call_json("crm.deal.details.configuration.forceCommonScopeForAll", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

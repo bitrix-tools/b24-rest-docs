@@ -228,6 +228,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"sprintId": 5, "taskId": 751});
+    let result: Value = client.call_json("tasks.api.scrum.kanban.deleteTask", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -323,6 +323,14 @@
     fmt.Println(item.ID, item.VoteID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"attachId": std::env::var("B24_ATTACH_ID")?});
+    let result: Value = client.call_json("vote.AttachedVote.recall", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

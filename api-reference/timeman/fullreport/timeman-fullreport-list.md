@@ -489,6 +489,39 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "filter": [
+            ["userId", 1],
+            [
+                "dateFrom",
+                "between",
+                [
+                    "2026-11-01T00:00:00+03:00",
+                    "2026-11-30T23:59:59+03:00"
+                ]
+            ]
+        ],
+        "select": [
+            "id",
+            "periodType",
+            "dateFrom",
+            "dateTo",
+            "textPlain",
+            "plans",
+            "assessment",
+            "assessedBy",
+            "assessedAt"
+        ],
+        "order": {"dateFrom": "DESC"},
+        "pagination": {"page": 1, "limit": 20}
+    });
+    let result: Value = client.call_json("timeman.fullreport.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

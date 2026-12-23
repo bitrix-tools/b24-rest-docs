@@ -371,6 +371,20 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "accesses": [
+            {"roleId": 9, "accessCode": "U1"},
+            {"roleId": 9, "accessCode": "D1"},
+            {"roleId": 9, "accessCode": "UA"}
+        ]
+    });
+    let result: Value = client.call_json("documentgenerator.role.fillaccesses", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

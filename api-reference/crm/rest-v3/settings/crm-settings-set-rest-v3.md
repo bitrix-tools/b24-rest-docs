@@ -289,6 +289,14 @@
     fmt.Println("Saved:", out.Item.ID, string(out.Item.Value))
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": "crm.deal.default_list_view", "value": 3});
+    let result: Value = client.call_json("crm.settings.set", &params).await?;
+    ```
+
 {% endlist %}
 
 ### Пример изменения настройки-объекта

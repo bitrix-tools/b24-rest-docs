@@ -442,6 +442,31 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "DEAL_ID": 7571,
+            "CATEGORY_ID": "2",
+            "IS_LIMIT": "D",
+            "LIMIT_DATE": "2027-03-05",
+            "START_DATE": "2026-04-05",
+            "PARAMS": {
+                "MODE": "multiple",
+                "MULTIPLE_TYPE": "month",
+                "MULTIPLE_INTERVAL": 1,
+                "OFFSET_BEGINDATE_TYPE": "day",
+                "OFFSET_BEGINDATE_VALUE": 1,
+                "OFFSET_CLOSEDATE_TYPE": "month",
+                "OFFSET_CLOSEDATE_VALUE": 2
+            }
+        }
+    });
+    let result: Value = client.call_json("crm.deal.recurring.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

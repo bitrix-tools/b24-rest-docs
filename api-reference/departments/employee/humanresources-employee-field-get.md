@@ -387,6 +387,29 @@
     fmt.Println(item.Editable, item.Filterable)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "name": "userId",
+        "select": [
+            "name",
+            "type",
+            "title",
+            "description",
+            "validationRules",
+            "requiredGroups",
+            "filterable",
+            "sortable",
+            "editable",
+            "multiple",
+            "elementType"
+        ]
+    });
+    let result: Value = client.call_json("humanresources.employee.field.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

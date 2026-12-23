@@ -14,6 +14,7 @@ SDK не меняют состав и поведение методов: пол�
 || [CRest PHP SDK](./crest-php-sdk/index.md) | PHP, сервер | [Вебхуки](../local-integrations/local-webhooks.md), [OAuth](../settings/oauth/index.md) | Быстрая проверка API или простая локальная интеграция ||
 || [B24PySDK](./b24pysdk/index.md) | Python, сервер | [Вебхуки](../local-integrations/local-webhooks.md), [OAuth](../settings/oauth/index.md) | Интеграция или автоматизация на Python, в том числе на Django, FastAPI и Flask ||
 || [B24GoSDK](./b24gosdk/index.md) | Go, сервер | [Вебхуки](../local-integrations/local-webhooks.md), [OAuth](../settings/oauth/index.md) | Фоновый сервис на Go с большими выгрузками и устойчивостью к обрывам ||
+|| [B24RustSDK](./b24rustsdk/index.md) | Rust, сервер | [Вебхуки](../local-integrations/local-webhooks.md), [OAuth](../settings/oauth/index.md) | Асинхронный сервис на Rust для REST и REST 3.0 ||
 |#
 
 ## Что важно учитывать
@@ -82,6 +83,10 @@ SDK не меняют состав и поведение методов: пол�
 - нужны [пакетные запросы](../settings/how-to-call-rest-api/batch.md) и выгрузка больших списков
 - нужно предсказуемое поведение при обрывах связи и превышении лимитов
 - нужен код без внешних зависимостей
+
+## Rust SDK
+
+[B24RustSDK](./b24rustsdk/index.md) позволяет вызывать методы по имени или через типизированные функции. SDK поддерживает пакетные запросы и постраничную загрузку данных. В инструкции есть шаблон проекта для запуска примеров со вкладки `Rust`.
 
 ## С чего начать
 

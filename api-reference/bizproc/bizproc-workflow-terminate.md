@@ -182,6 +182,17 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "ID": "65e5a449e8f135.21284909",
+        "STATUS": "Terminated by rest app."
+    });
+    let result: Value = client.call_json("bizproc.workflow.terminate", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

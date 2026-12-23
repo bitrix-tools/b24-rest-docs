@@ -318,6 +318,14 @@
     fmt.Println(result.Item.ID, result.Item.Subject, result.Item.Direction)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": 8697});
+    let result: Value = client.call_json("crm.deal.activity.email.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

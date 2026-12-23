@@ -218,6 +218,13 @@
     fmt.Println("полей в ответе:", len(keys))
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let result: Value = client.call_json("tasks.template.fields", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

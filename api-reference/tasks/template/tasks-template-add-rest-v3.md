@@ -459,6 +459,33 @@
     fmt.Println(template.ID, template.Title)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "fields": {
+            "title": "Еженедельный отчет по продажам",
+            "description": "Собрать данные о продажах за неделю",
+            "creatorId": 1269,
+            "responsibleId": 1269,
+            "auditors": [{"id": 1}],
+            "priority": "high",
+            "deadlineAfterTs": 86400,
+            "tags": [{"name": "отчет"}],
+            "replicate": true,
+            "replicateParams": {
+                "period": "weekly",
+                "everyWeek": "1",
+                "weekDays": [5],
+                "time": "10:00",
+                "repeatTill": "endless"
+            }
+        }
+    });
+    let result: Value = client.call_json("tasks.template.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

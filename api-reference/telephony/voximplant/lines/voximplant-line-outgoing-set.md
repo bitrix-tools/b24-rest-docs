@@ -236,6 +236,14 @@
     fmt.Println("результат:", value)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"LINE_ID": "reg150907"});
+    let result: Value = client.call_json("voximplant.line.outgoing.set", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

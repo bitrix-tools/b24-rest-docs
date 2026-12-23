@@ -457,6 +457,24 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "POST_TITLE": "Новый регламент",
+        "POST_MESSAGE": "С 1 ноября обновляется процесс согласования.",
+        "DEST": ["UA"],
+        "TAGS": "регламент,согласование,обновление",
+        "IMPORTANT": "Y",
+        "FILES": [
+            ["first-image.jpg", std::env::var("B24_FILE_BASE64")?],
+            ["second-image.jpg", std::env::var("B24_FILE_BASE64")?]
+        ]
+    });
+    let result: Value = client.call_json("log.blogpost.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

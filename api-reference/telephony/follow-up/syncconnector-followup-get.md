@@ -308,6 +308,14 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"callId": 128, "mentionFormat": "html"});
+    let result: Value = client.call_json("syncconnector.followup.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

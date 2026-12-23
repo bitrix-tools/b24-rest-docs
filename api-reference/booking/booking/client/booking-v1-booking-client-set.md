@@ -376,6 +376,20 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "bookingId": 14,
+        "clients": [
+            {"id": 1, "type": {"module": "crm", "code": "CONTACT"}},
+            {"id": 2, "type": {"module": "crm", "code": "CONTACT"}}
+        ]
+    });
+    let result: Value = client.call_json("booking.v1.booking.client.set", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

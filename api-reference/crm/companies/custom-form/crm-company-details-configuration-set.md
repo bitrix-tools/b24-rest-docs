@@ -521,6 +521,46 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "userId": 1,
+        "data": [
+            {
+                "name": "main",
+                "title": "О компании",
+                "type": "section",
+                "elements": [
+                    {"name": "TITLE"},
+                    {"name": "LOGO"},
+                    {"name": "COMPANY_TYPE"},
+                    {"name": "POST"},
+                    {
+                        "name": "PHONE",
+                        "options": {"defaultCountry": "RU"}
+                    },
+                    {"name": "EMAIL"},
+                    {"name": "CONTACT"}
+                ]
+            },
+            {
+                "name": "additional",
+                "title": "Дополнительно",
+                "type": "section",
+                "elements": [
+                    {"name": "INDUSTRY"},
+                    {"name": "OPENED"},
+                    {"name": "ASSIGNED_BY_ID"},
+                    {"name": "COMMENTS"}
+                ]
+            }
+        ]
+    });
+    let result: Value = client.call_json("crm.company.details.configuration.set", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

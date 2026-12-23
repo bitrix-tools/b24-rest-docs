@@ -299,6 +299,18 @@
     fmt.Println(item.ID, item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 44,
+        "name": "Отдел продаж B2B",
+        "description": "Работает с корпоративными клиентами"
+    });
+    let result: Value = client.call_json("humanresources.node.edit", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

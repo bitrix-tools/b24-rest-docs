@@ -341,6 +341,23 @@
     fmt.Println("результат:", value)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "lid": 351,
+        "block": 6428,
+        "meta": {
+            "name": "Блок с преимуществами",
+            "section": ["text", "features"],
+            "preview": 918273,
+            "tpl_code": "bitrix24"
+        }
+    });
+    let result: Value = client.call_json("landing.landing.favoriteBlock", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

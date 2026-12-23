@@ -311,6 +311,16 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"flowData": {"id": 517}, "withNavigation": true, "start": 0});
+    let page = client.call("tasks.flow.Team.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

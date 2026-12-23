@@ -300,6 +300,14 @@
     fmt.Println(item.ID, item.UserID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"templateId": 139, "checkListItemId": 37, "beforeItemId": 29});
+    let result: Value = client.call_json("tasks.template.checklist.moveBefore", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

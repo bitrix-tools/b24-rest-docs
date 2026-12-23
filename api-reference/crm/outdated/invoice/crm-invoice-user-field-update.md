@@ -202,6 +202,20 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": std::env::var("B24_ID")?,
+        "fields": {
+            "EDIT_FORM_LABEL": std::env::var("B24_LABEL")?,
+            "LIST_COLUMN_LABEL": std::env::var("B24_LABEL")?
+        }
+    });
+    let result: Value = client.call_json("crm.invoice.userfield.update", &params).await?;
+    ```
+
 {% endlist %}
 
 

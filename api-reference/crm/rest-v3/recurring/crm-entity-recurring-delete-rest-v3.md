@@ -270,6 +270,14 @@
     fmt.Println(result.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": 10231});
+    let result: Value = client.call_json("crm.deal.recurring.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

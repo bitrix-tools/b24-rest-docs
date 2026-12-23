@@ -405,6 +405,26 @@
     fmt.Println(result.ID)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "fields": {
+            "ownerId": 37,
+            "productId": 6461,
+            "price": 100.5,
+            "quantity": 2,
+            "discountTypeId": 2,
+            "discountRate": 10,
+            "taxRate": 20,
+            "taxIncluded": true,
+            "measureCode": 796
+        }
+    });
+    let result: Value = client.call_json("crm.smartprocess1038.productrow.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

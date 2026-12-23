@@ -350,6 +350,18 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "nodeId": 15,
+        "select": ["userId", "name", "workPosition", "role"],
+        "pagination": {"limit": 50, "page": 1}
+    });
+    let result: Value = client.call_json("humanresources.node.member.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

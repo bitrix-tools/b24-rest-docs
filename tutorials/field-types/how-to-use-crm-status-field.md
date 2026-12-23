@@ -153,6 +153,20 @@
     print(field_id)
     ```
 
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("crm.deal.userfield.add", &json!({
+        "fields": {
+            "FIELD_NAME": "CLIENT_INDUSTRY",
+            "USER_TYPE_ID": "crm_status",
+            "MULTIPLE": "N",
+            "EDIT_FORM_LABEL": {"ru": "Сфера клиента"},
+            "SETTINGS": {"ENTITY_TYPE": "INDUSTRY"}
+        }
+    })).await?;
+    ```
+
 {% endlist %}
 
 Метод возвращает идентификатор созданного поля.
@@ -235,6 +249,12 @@
     )["result"]
 
     print(items)
+    ```
+
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("crm.status.entity.items", &json!({"entityId": "INDUSTRY"})).await?;
     ```
 
 {% endlist %}
@@ -365,6 +385,18 @@
     print(item["UF_CRM_CLIENT_INDUSTRY"])
     ```
 
+- Rust
+
+    ```rust
+    // Сверьте ID сделки и значения полей на тестовом портале.
+    let result: Value = client.call_json("crm.item.update", &json!({
+        "entityTypeId": 2,
+        "id": 8417,
+        "useOriginalUfNames": "Y",
+        "fields": {"UF_CRM_CLIENT_INDUSTRY": "IT"}
+    })).await?;
+    ```
+
 {% endlist %}
 
 Сокращенный ответ:
@@ -459,6 +491,12 @@
     })["result"]["item"]
 
     print(item["UF_CRM_CLIENT_INDUSTRY"])
+    ```
+
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("crm.item.get", &json!({"entityTypeId": 2, "id": 8417, "useOriginalUfNames": "Y"})).await?;
     ```
 
 {% endlist %}

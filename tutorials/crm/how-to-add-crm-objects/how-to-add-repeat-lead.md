@@ -818,6 +818,58 @@
         echo json_encode(['message' => 'Lead not added: ' . $e->getMessage()]);
     }
     ```
+- Rust
+
+    [Подготовьте клиент Rust SDK](../../../sdk/b24rustsdk/index.md) и вставьте код в функцию `run` перед `Ok(())`.
+
+    Пример показывает серверную часть после проверки данных формы.
+
+    ```rust
+    let email = "demo@example.com";
+    let phone = "+12025550123";
+    let mut fields = json!({"TITLE":"Website","NAME":"Alex",
+    "PHONE":[{"VALUE":phone,"VALUE_TYPE":"HOME"}],
+    "EMAIL":[{"VALUE":email,"VALUE_TYPE":"HOME"}]});
+    let mut ids = Vec::new();
+    for (kind, value) in [("PHONE", phone), ("EMAIL", email)] {
+        let found: Value = client
+            .call_json(
+                "crm.duplicate.findbycomm",
+                &json!({"entity_type": "LEAD", "type": kind, "values": [value]}),
+            )
+            .await?;
+        if let Some(matches) = found["LEAD"].as_array() {
+            ids.extend_from_slice(matches);
+        }
+    }
+    if !ids.is_empty() {
+        let leads: Value = client
+            .call_json(
+                "crm.lead.list",
+                &json!({
+                    "filter": {"=ID": ids, "STATUS_ID": "CONVERTED"},
+                    "select": ["ID", "CONTACT_ID", "COMPANY_ID"]
+                }),
+            )
+            .await?;
+        let rows = leads.as_array().ok_or("Expected leads")?;
+        if rows.len() > 1 {
+            return Err("Choose a lead manually".into());
+        }
+        if let Some(row) = rows.first() {
+            for key in ["CONTACT_ID", "COMPANY_ID"] {
+                if let Some(id) = row[key].as_str().filter(|id| !id.is_empty() && *id != "0") {
+                    fields[key] = json!(id);
+                }
+            }
+        }
+    }
+    let id: Value = client
+        .call_json("crm.lead.add", &json!({"fields":fields}))
+        .await?;
+    println!("{id}");
+    ```
+
 {% endlist %}
 
 ## Продолжите изучение

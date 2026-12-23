@@ -347,6 +347,26 @@
         fmt.Printf("%s\n", res.Result)
         ```
 
+    - Rust
+
+        ```rust
+        // REST v1
+        let params = json!({
+            "id": 20,
+            "fields": {
+                "isAutomationEnabled": "N",
+                "isBeginCloseDatesEnabled": "N",
+                "isClientEnabled": "N",
+                "isObserversEnabled": "N",
+                "isSourceEnabled": "Y",
+                "isStagesEnabled": "Y",
+                "isUseInUserfieldEnabled": "Y",
+                "linkedUserFields": {"TASKS_TASK|UF_CRM_TASK": "true"}
+            }
+        });
+        let result: Value = client.call_json("crm.type.update", &params).await?;
+        ```
+
     {% endlist %}
 
 2. Допустим, у смарт-процесса с `id = 20` необходимо
@@ -631,6 +651,31 @@
         	return fmt.Errorf("разбор ответа: %w", err)
         }
         fmt.Println(item.ID, item.Title)
+        ```
+
+    - Rust
+
+        ```rust
+        // REST v1
+        let params = json!({
+            "id": 20,
+            "fields": {
+                "relations": {
+                    "parent": [],
+                    "child": [
+                        {
+                            "entityTypeId": 1,
+                            "isChildrenListEnabled": "true"
+                        },
+                        {
+                            "entityTypeId": 2,
+                            "isChildrenListEnabled": "false"
+                        }
+                    ]
+                }
+            }
+        });
+        let result: Value = client.call_json("crm.type.update", &params).await?;
         ```
 
     {% endlist %}

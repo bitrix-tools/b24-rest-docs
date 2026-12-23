@@ -282,6 +282,17 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 123,
+        "fields": {"NAME": "Новое название", "COLOR": "#00A9F4"}
+    });
+    let result: Value = client.call_json("crm.status.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

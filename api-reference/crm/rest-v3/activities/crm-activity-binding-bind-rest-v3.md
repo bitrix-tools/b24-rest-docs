@@ -296,6 +296,17 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "activityId": 8463,
+        "parent": {"entityTypeId": 2, "entityId": 9001}
+    });
+    let result: Value = client.call_json("crm.activity.binding.bind", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

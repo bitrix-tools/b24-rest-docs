@@ -211,6 +211,18 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "TASK_IDS": [1128, 1129, 1130],
+        "FROM_USER_ID": 15,
+        "TO_USER_ID": 37
+    });
+    let result: Value = client.call_json("bizproc.task.delegate", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -271,6 +271,30 @@
         fmt.Printf("%v\n", res.Result)
         ```
 
+    - Rust
+
+        ```rust
+        // REST v1
+        let params = json!({
+            "entityTypeId": 2,
+            "data": [
+                {
+                    "title": "Первая импортируемая сделка",
+                    "isRecurring": "N",
+                    "opportunity": 999.99,
+                    "currencyId": "RUB"
+                },
+                {
+                    "title": "Вторая импортируемая сделка",
+                    "isRecurring": "N",
+                    "opportunity": 1499.99,
+                    "currencyId": "RUB"
+                }
+            ]
+        });
+        let result: Value = client.call_json("crm.item.batchImport", &params).await?;
+        ```
+
     {% endlist %}
 
 
@@ -740,6 +764,44 @@
         }
 
         fmt.Printf("%s\n", raw)
+        ```
+
+    - Rust
+
+        ```rust
+        // REST v1
+        let params = json!({
+            "entityTypeId": 1302,
+            "data": [
+                {
+                    "ufCrm44_1721812760630": "Строка для пользовательского поля типа Строка",
+                    "ufCrm44_1721812814433": 81,
+                    "ufCrm44_1721812853419": "2024-08-21",
+                    "ufCrm44_1721812885588": ["example.com", "second-example.com"],
+                    "ufCrm44_1721812898903": [
+                        "green_pixel.png",
+                        "iVBORw0KGgoAAAANSUhEUgAAAIAAAAAMCAYAAACqTLVoAAAALklEQVR42u3SAQEAAAQDsEsuOj3YMqwy6fBWCSCAAAIgAAIgAAIgAAIgAAJw3QLOrRH1U/gU4gAAAABJRU5ErkJggg=="
+                    ],
+                    "ufCrm44_1721812915476": "300|RUB",
+                    "ufCrm44_1721812935209": "Y",
+                    "ufCrm44_1721812948498": 9999.9
+                },
+                {
+                    "ufCrm44_1721812760630": "Строка для пользовательского поля типа Строка",
+                    "ufCrm44_1721812814433": 45,
+                    "ufCrm44_1721812853419": "2024-08-21",
+                    "ufCrm44_1721812885588": ["example.com", "second-example.com"],
+                    "ufCrm44_1721812898903": [
+                        "green_pixel2.png",
+                        "iVBORw0KGgoAAAANSUhEUgAAAIAAAAAMCAYAAACqTLVoAAAALklEQVR42u3SAQEAAAQDsEsuOj3YMqwy6fBWCSCAAAIgAAIgAAIgAAIgAAJw3QLOrRH1U/gU4gAAAABJRU5ErkJggg=="
+                    ],
+                    "ufCrm44_1721812915476": "600|RUB",
+                    "ufCrm44_1721812935209": "N",
+                    "ufCrm44_1721812948498": 9999.9
+                }
+            ]
+        });
+        let result: Value = client.call_json("crm.item.batchImport", &params).await?;
         ```
 
     {% endlist %}

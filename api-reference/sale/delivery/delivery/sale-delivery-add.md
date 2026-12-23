@@ -464,6 +464,30 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "REST_CODE": "uber",
+        "NAME": "Uber Taxi",
+        "CURRENCY": "RUB",
+        "DESCRIPTION": "Uber Taxi Description",
+        "SORT": "500",
+        "ACTIVE": "Y",
+        "CONFIG": [
+            {"CODE": "SETTING_1", "VALUE": "SETTING_1 string value"},
+            {"CODE": "SETTING_2", "VALUE": "Y"},
+            {"CODE": "SETTING_3", "VALUE": 199.99},
+            {"CODE": "SETTING_4", "VALUE": "Option3Code"},
+            {"CODE": "SETTING_5", "VALUE": "10.04.2024"},
+            {"CODE": "SETTING_6", "VALUE": "0000144961"}
+        ],
+        "LOGOTYPE": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+    });
+    let result: Value = client.call_json("sale.delivery.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

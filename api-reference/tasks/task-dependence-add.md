@@ -251,6 +251,14 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"taskIdFrom": 100, "taskIdTo": 101, "linkType": 0});
+    let result: Value = client.call_json("task.dependence.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

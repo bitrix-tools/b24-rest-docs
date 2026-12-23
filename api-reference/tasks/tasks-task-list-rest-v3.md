@@ -435,6 +435,19 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "select": ["id", "title", "responsibleId", "deadline", "status"],
+        "filter": [["id", ">", 1000]],
+        "order": {"id": "ASC"},
+        "pagination": {"page": 1, "limit": 20, "offset": 0}
+    });
+    let result: Value = client.call_json("tasks.task.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

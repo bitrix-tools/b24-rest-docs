@@ -339,6 +339,21 @@
     fmt.Println(item.ID, item.Value, item.XMLID)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "fields": {
+            "fieldId": 6008093,
+            "value": "Высокий",
+            "sort": 10,
+            "xmlId": "HIGH"
+        }
+    });
+    let result: Value = client.call_json("forum.message.field.custom.enum.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

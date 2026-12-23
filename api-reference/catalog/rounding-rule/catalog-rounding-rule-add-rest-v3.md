@@ -338,6 +338,21 @@
     fmt.Println(item.ID, item.RoundType, item.RoundPrecision)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "fields": {
+            "catalogGroupId": 25,
+            "price": 1000,
+            "roundType": 2,
+            "roundPrecision": 10
+        }
+    });
+    let result: Value = client.call_json("catalog.roundingrule.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

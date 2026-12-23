@@ -445,6 +445,22 @@
     fmt.Println(item.ID, item.AccountNumber, item.Sum, item.Currency)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "orderId": 1161,
+            "paySystemId": 11,
+            "sum": 1500,
+            "datePayBefore": "2026-12-20T00:00:00+03:00",
+            "comments": "Предоплата по счету"
+        }
+    });
+    let result: Value = client.call_json("sale.payment.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

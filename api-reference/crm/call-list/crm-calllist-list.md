@@ -370,6 +370,19 @@
     // запрашивайте с start = 50, 100 и так далее, пока не придет меньше 50 записей.
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "SELECT": ["ID", "CREATED_BY_ID"],
+        "FILTER": {"ENTITY_TYPE_ID": 3},
+        "ORDER": {"ID": "DESC"}
+    });
+    let result: Value = client.call_json("crm.calllist.list", &params).await?;
+    // Если получено 50 записей, увеличьте start на 50 и повторите запрос.
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -400,6 +400,19 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "order": {"ENTITY_ID": "ASC"},
+        "filter": {"@ENTITY_TYPE_ID": [2, 7, 31]}
+    });
+    let page = client.call("crm.requisite.link.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

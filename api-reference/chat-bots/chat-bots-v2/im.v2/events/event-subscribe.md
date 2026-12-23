@@ -151,6 +151,13 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let result: Value = client.call_json("im.v2.Event.subscribe", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

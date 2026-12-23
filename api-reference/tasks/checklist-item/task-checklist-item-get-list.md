@@ -320,6 +320,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"TASKID": 8017, "ORDER": {"IS_COMPLETE": "ASC"}});
+    let result: Value = client.call_json("task.checklistitem.getlist", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

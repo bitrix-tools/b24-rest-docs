@@ -377,6 +377,26 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "SELECT": [
+            "ID",
+            "PARENT_ID",
+            "NAME",
+            "ACTIVE",
+            "DESCRIPTION",
+            "SORT",
+            "CURRENCY"
+        ],
+        "FILTER": {"@ID": [196, 197, 198]},
+        "ORDER": {"SORT": "ASC", "ID": "DESC"}
+    });
+    let result: Value = client.call_json("sale.delivery.getlist", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

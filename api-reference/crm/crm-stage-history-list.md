@@ -362,6 +362,21 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "entityTypeId": 2,
+        "order": {"ID": "ASC"},
+        "filter": {"OWNER_ID": 1},
+        "select": ["ID", "STAGE_ID", "CREATED_TIME"]
+    });
+    let page = client.call("crm.stagehistory.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 Получить историю движения по стадиям для смарт-процесса с `entityTypeId=130` и элементом `OWNER_ID=29`
@@ -653,6 +668,21 @@
     for _, it := range items {
     	fmt.Println(it.ID)
     }
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "entityTypeId": 130,
+        "order": {"ID": "ASC"},
+        "filter": {"OWNER_ID": 29},
+        "select": ["ID", "STAGE_ID", "CREATED_TIME"]
+    });
+    let page = client.call("crm.stagehistory.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
     ```
 
 {% endlist %}

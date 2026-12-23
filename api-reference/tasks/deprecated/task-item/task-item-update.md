@@ -200,6 +200,14 @@
     echo '</PRE>';
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"taskId": 1, "fields": {"TIME_ESTIMATE": 113}});
+    let result: Value = client.call_json("task.item.update", &params).await?;
+    ```
+
 {% endlist %}
 
 Пример записи значений с CRM.
@@ -365,6 +373,17 @@
     echo '<PRE>';
     print_r($result);
     echo '</PRE>';
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "taskId": 1,
+        "fields": {"UF_CRM_TASK": ["L_4", "C_7", "CO_5", "D_10"]}
+    });
+    let result: Value = client.call_json("task.item.update", &params).await?;
     ```
 
 {% endlist %}

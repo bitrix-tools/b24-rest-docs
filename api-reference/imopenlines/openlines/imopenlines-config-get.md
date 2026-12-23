@@ -283,6 +283,14 @@
     fmt.Println(item.ID, item.Active)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"CONFIG_ID": 15, "WITH_QUEUE": "Y", "SHOW_OFFLINE": "Y"});
+    let result: Value = client.call_json("imopenlines.config.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

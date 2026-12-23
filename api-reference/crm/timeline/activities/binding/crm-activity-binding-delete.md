@@ -254,6 +254,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"activityId": 999, "entityTypeId": 2, "entityId": 1});
+    let result: Value = client.call_json("crm.activity.binding.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

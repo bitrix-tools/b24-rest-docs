@@ -243,6 +243,14 @@
     fmt.Println(item.ID, item.SiteID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"ID": 31});
+    let result: Value = client.call_json("mailservice.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

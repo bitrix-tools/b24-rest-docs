@@ -412,6 +412,20 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "params": {
+            "select": ["ID", "TITLE", "TYPE"],
+            "filter": {"@TYPE": ["STORE", "SMN"], "=DELETED": "N"},
+            "order": {"ID": "DESC"}
+        }
+    });
+    let result: Value = client.call_json("landing.site.getList", &params).await?;
+    ```
+
 {% endlist %}
 
 Чтобы получить базы знаний, передайте в том же запросе верхнеуровневый параметр `scope`. Фильтр по типу в этом случае не нужен: с `scope` метод возвращает сайты только этого типа. Тело запроса:

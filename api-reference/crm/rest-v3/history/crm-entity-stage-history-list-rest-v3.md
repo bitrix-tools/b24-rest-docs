@@ -408,6 +408,27 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "filter": [["ownerId", "=", 69]],
+        "select": [
+            "id",
+            "createdTime",
+            "entryType",
+            "stageId",
+            "categoryId",
+            "previousStageId",
+            "previousCategoryId"
+        ],
+        "order": {"createdTime": "asc"},
+        "pagination": {"limit": 50}
+    });
+    let result: Value = client.call_json("crm.smartprocess1038.stagehistory.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

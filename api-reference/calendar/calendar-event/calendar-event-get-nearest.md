@@ -292,6 +292,21 @@
         fmt.Printf("%s\n", res.Result)
         ```
 
+    - Rust
+
+        ```rust
+        // REST v1
+        let params = json!({
+            "type": "user",
+            "ownerId": 2,
+            "days": 10,
+            "forCurrentUser": true,
+            "maxEventsCount": 100,
+            "detailUrl": "/company/personal/user/#user_id#/calendar/"
+        });
+        let result: Value = client.call_json("calendar.event.get.nearest", &params).await?;
+        ```
+
     {% endlist %}
 
 2. Получить события календаря компании.
@@ -504,6 +519,18 @@
         // Ответ приходит как json.RawMessage — разберите его
         // в структуру под форму ответа, показанную ниже на этой странице.
         fmt.Printf("%s\n", res.Result)
+        ```
+
+    - Rust
+
+        ```rust
+        // REST v1
+        let params = json!({
+            "type": "company_calendar",
+            "ownerId": 0,
+            "forCurrentUser": false
+        });
+        let result: Value = client.call_json("calendar.event.get.nearest", &params).await?;
         ```
 
     {% endlist %}

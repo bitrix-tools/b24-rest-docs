@@ -287,6 +287,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({"ENTITY": "dish", "ACCESS": {"U1": "W", "AU": "R"}});
+    let result: Value = client.call_json("entity.rights", &params).await?;
+    ```
+
 {% endlist %}
 
 Чтобы получить текущие права, передайте только `ENTITY`:

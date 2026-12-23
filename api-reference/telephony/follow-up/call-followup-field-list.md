@@ -254,6 +254,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"select": ["name", "type", "description"]});
+    let result: Value = client.call_json("call.followup.field.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

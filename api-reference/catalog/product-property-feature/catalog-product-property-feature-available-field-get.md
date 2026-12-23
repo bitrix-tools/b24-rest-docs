@@ -299,6 +299,17 @@
     fmt.Println(item.Name, item.Type, item.Filterable)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "name": "featureName",
+        "select": ["name", "type", "filterable", "editable"]
+    });
+    let result: Value = client.call_json("catalog.product.property.feature.available.field.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

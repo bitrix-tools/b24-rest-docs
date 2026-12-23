@@ -250,6 +250,14 @@
     fmt.Println(item.ID, item.Title)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 3897});
+    let result: Value = client.call_json("tasks.task.pin", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

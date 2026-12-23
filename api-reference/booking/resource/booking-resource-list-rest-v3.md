@@ -372,6 +372,18 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "searchQuery": "W-test v3",
+        "select": ["id", "name", "typeId"],
+        "order": {"name": "ASC"}
+    });
+    let result: Value = client.call_json("booking.resource.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

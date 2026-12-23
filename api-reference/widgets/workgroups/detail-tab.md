@@ -306,6 +306,22 @@ Array
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "PLACEMENT": "SONET_GROUP_DETAIL_TAB",
+        "HANDLER": "https://app.example/widgets/sonet-group-detail-tab-handler.php",
+        "TITLE": "Мой раздел группы",
+        "LANG_ALL": {
+            "ru": {"TITLE": "Мой раздел группы"},
+            "en": {"TITLE": "My group section"}
+        }
+    });
+    let result: Value = client.call_json("placement.bind", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Продолжите изучение

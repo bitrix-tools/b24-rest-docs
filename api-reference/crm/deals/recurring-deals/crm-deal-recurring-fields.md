@@ -213,6 +213,13 @@
     fmt.Println("полей в ответе:", len(keys))
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let result: Value = client.call_json("crm.deal.recurring.fields", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -353,6 +353,25 @@
     fmt.Println(len(records))
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "filter": [["templateId", "=", 47]],
+        "select": [
+            "id",
+            "type",
+            "created",
+            "message",
+            "relatedTaskId",
+            "errors"
+        ],
+        "pagination": {"limit": 3, "offset": 0}
+    });
+    let result: Value = client.call_json("tasks.template.history.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

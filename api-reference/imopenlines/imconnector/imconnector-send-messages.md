@@ -581,6 +581,49 @@
     fmt.Println(item.Success)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "CONNECTOR": "myconnector",
+        "LINE": 107,
+        "MESSAGES": [
+            {
+                "user": {
+                    "id": "ext-user-42",
+                    "last_name": "Иванов",
+                    "name": "Иван",
+                    "picture": {"url": "https://app.example/u42.png"},
+                    "url": "https://app.example/users/42",
+                    "gender": "male",
+                    "email": "ivan@example.ru",
+                    "phone": "+79990000000",
+                    "skip_phone_validate": "Y"
+                },
+                "message": {
+                    "id": "ext-msg-1001",
+                    "date": 1773265993,
+                    "text": "Добрый день",
+                    "files": [
+                        {
+                            "url": "https://app.example/files/spec.pdf",
+                            "name": "spec.pdf"
+                        }
+                    ],
+                    "disable_crm": "Y"
+                },
+                "chat": {
+                    "id": "channel-123",
+                    "name": "Канал поддержки",
+                    "url": "https://app.example/chats/123"
+                }
+            }
+        ]
+    });
+    let result: Value = client.call_json("imconnector.send.messages", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

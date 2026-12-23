@@ -279,6 +279,14 @@
     fmt.Println(item.Success, item.MovedCount)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"messageIds": [15, 16], "action": "spam"});
+    let result: Value = client.call_json("mail.message.movetofolder", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

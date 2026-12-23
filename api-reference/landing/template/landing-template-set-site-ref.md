@@ -304,6 +304,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 157, "data": {"1": 614, "2": 615, "3": 616}});
+    let result: Value = client.call_json("landing.template.setSiteRef", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -388,6 +388,23 @@
     fmt.Println(item.Charset, item.Code)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 326,
+        "params": {
+            "edit_mode": "Y",
+            "code": "myfirstsite2026",
+            "name": "Сайт автомастерской",
+            "description": "Сайт для автосервиса",
+            "preview_url": "https://example.com/previews/myfirstsite2026"
+        }
+    });
+    let result: Value = client.call_json("landing.site.fullExport", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

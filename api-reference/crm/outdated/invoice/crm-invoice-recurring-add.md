@@ -242,6 +242,27 @@
     echo '</PRE>';
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "INVOICE_ID": "10",
+            "IS_LIMIT": "N",
+            "START_DATE": "2030-03-01T12:00:00+03:00",
+            "PARAMS": {
+                "PERIOD": "day",
+                "IS_WORKING_ONLY": "N",
+                "INTERVAL": 30,
+                "DATE_PAY_BEFORE_OFFSET_TYPE": "month",
+                "DATE_PAY_BEFORE_OFFSET_VALUE": 1
+            }
+        }
+    });
+    let result: Value = client.call_json("crm.invoice.recurring.add", &params).await?;
+    ```
+
 {% endlist %}
 
 

@@ -321,6 +321,20 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "ENTITY": "dish",
+        "ID": 2333,
+        "NAME": "Hello, updated world!",
+        "PROPERTY_VALUES": {"test": 33, "test1": 44},
+        "SECTION": 219
+    });
+    let result: Value = client.call_json("entity.item.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

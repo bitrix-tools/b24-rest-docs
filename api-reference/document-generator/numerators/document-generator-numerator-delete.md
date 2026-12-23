@@ -228,6 +228,14 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 57});
+    let result: Value = client.call_json("documentgenerator.numerator.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

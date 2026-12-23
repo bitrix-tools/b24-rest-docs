@@ -264,6 +264,14 @@
     fmt.Println(item.Uid)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"uid": "b6f5f1f1-9d20-4b6b-ae0f-2f0a8a0c2b3c"});
+    let result: Value = client.call_json("sign.b2e.document.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

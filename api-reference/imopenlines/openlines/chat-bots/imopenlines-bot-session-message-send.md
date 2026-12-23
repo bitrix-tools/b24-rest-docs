@@ -254,6 +254,18 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "CHAT_ID": 112,
+        "NAME": "DEFAULT",
+        "MESSAGE": "Здравствуйте! Чем могу помочь?"
+    });
+    let result: Value = client.call_json("imopenlines.bot.session.message.send", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

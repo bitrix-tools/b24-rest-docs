@@ -289,6 +289,14 @@
     fmt.Println(out.Item.Name, out.Item.RequiredGroups, out.Item.Editable)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"name": "senderId"});
+    let result: Value = client.call_json("crm.deal.activity.sms.field.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

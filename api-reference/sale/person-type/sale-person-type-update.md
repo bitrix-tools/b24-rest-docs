@@ -306,6 +306,14 @@ fields: {
     fmt.Println(item.Active, item.Code)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 12, "fields": {"name": "Юр. лицо"}});
+    let result: Value = client.call_json("sale.persontype.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

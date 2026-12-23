@@ -446,6 +446,21 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "params": {
+            "select": ["ID", "NAME", "DATE_MODIFY"],
+            "filter": {"ACTIVE": "Y"},
+            "order": {"ID": "DESC"},
+            "group": ["ACTIVE"]
+        }
+    });
+    let result: Value = client.call_json("landing.repo.getList", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -301,6 +301,14 @@
     fmt.Println(field.Name, field.Type, field.Filterable)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"name": "barcode"});
+    let result: Value = client.call_json("catalog.product.barcode.field.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

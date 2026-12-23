@@ -422,6 +422,31 @@
     fmt.Println(item.Name, item.Template)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 45,
+        "fields": {
+            "name": "Нумератор из REST (обновлен)",
+            "template": "INV-{NUMBER}",
+            "settings": {
+                "Bitrix_Main_Numerator_Generator_SequentNumberGenerator": {
+                    "start": 100,
+                    "step": 1,
+                    "length": 6,
+                    "padString": "0",
+                    "periodicBy": "",
+                    "timezone": "",
+                    "isDirectNumeration": false
+                }
+            }
+        }
+    });
+    let result: Value = client.call_json("crm.documentgenerator.numerator.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

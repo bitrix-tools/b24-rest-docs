@@ -323,6 +323,14 @@
     fmt.Println(item.ID, item.Lang, item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": 313, "fields": {"lang": "fr", "name": "Prix de gros"}});
+    let result: Value = client.call_json("catalog.pricetype.lang.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

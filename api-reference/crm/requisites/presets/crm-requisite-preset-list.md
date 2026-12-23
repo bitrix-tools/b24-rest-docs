@@ -448,6 +448,20 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "order": {"ID": "ASC"},
+        "filter": {"COUNTRY_ID": "1"},
+        "select": ["ID", "NAME"]
+    });
+    let page = client.call("crm.requisite.preset.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -213,6 +213,20 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "order": {"NAME": "ASC"},
+        "filter": {"CATALOG_ID": 14},
+        "select": ["ID", "NAME"]
+    });
+    let page = client.call("crm.productsection.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 

@@ -288,6 +288,13 @@
     fmt.Println(len(item.EntitySchemes))
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let result: Value = client.call_json("crm.form.configuration.get", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

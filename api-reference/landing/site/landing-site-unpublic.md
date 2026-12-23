@@ -246,6 +246,14 @@
     fmt.Println("результат:", value)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 1688});
+    let result: Value = client.call_json("landing.site.unpublic", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

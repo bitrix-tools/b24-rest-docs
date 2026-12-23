@@ -474,6 +474,23 @@
     // строится по параметру page, пока в ответе приходит 50 записей.
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "select": ["id", "name", "description"],
+        "filter": {"%=name": "sales%", "!description": "", "@sourceId": [2, 4]},
+        "order": {"dateCreate": "DESC"},
+        "page": 1
+    });
+    let result: Value = client.call_json("biconnector.dataset.list", &params).await?;
+    if result.get("error").is_some() {
+        return Err("BI Connector request failed".into());
+    }
+    // Если получено 50 записей, увеличьте page на 1 и повторите запрос.
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

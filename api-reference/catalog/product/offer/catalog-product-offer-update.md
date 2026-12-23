@@ -439,6 +439,22 @@
     fmt.Println(item.ID, item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 7695,
+        "fields": {
+            "purchasingPrice": 850,
+            "quantity": 30,
+            "previewText": "Хлопок 100%, плотность 180 г/м²",
+            "property891": {"value": "Темно-красный"}
+        }
+    });
+    let result: Value = client.call_json("catalog.product.offer.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -264,6 +264,14 @@
     fmt.Println(item.NextOffset, item.HasMore)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"offset": 2000, "limit": 50});
+    let result: Value = client.call_json("im.v2.Event.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

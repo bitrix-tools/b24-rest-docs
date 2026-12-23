@@ -1341,6 +1341,32 @@
     fmt.Println(item.ID, item.CreatedTime)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "entityTypeId": 2,
+        "id": 351,
+        "fields": {
+            "title": "REST Сделка #1",
+            "stageId": "C9:UC_NYL06U",
+            "assignedById": 6,
+            "observers": [1, 2, 3],
+            "opened": "N",
+            "typeId": "SERVICE",
+            "opportunity": 10000,
+            "currencyId": "USD",
+            "additionalInfo": "Изменение сделки через REST",
+            "isManualOpportunity": "N",
+            "utmSource": "google",
+            "ufCrm_1721244707107": 200.05,
+            "parentId1220": 2
+        }
+    });
+    let result: Value = client.call_json("crm.item.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

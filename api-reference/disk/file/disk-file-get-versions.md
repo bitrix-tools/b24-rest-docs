@@ -334,6 +334,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 9043, "filter": {"NAME": "%тест%"}});
+    let result: Value = client.call_json("disk.file.getVersions", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

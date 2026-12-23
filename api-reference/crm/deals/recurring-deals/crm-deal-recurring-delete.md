@@ -231,6 +231,14 @@
     fmt.Println("ответ метода:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 15});
+    let result: Value = client.call_json("crm.deal.recurring.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

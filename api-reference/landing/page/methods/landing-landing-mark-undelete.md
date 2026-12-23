@@ -242,6 +242,14 @@
     fmt.Println("результат:", value)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"lid": 2227});
+    let result: Value = client.call_json("landing.landing.markUnDelete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

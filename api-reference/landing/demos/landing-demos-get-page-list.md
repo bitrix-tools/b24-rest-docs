@@ -309,6 +309,14 @@
     fmt.Println("полей в ответе:", len(keys))
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"type": "page", "filter": {"TYPE": "PAGE"}});
+    let result: Value = client.call_json("landing.demos.getPageList", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

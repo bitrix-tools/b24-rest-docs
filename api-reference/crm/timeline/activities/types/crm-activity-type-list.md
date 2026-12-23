@@ -207,6 +207,13 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let result: Value = client.call_json("crm.activity.type.list", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -271,6 +271,19 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "MESSAGE_ID": 34261,
+        "BOT_ID": 1291,
+        "COMMAND": "task",
+        "COMMAND_PARAMS": "task №1"
+    });
+    let result: Value = client.call_json("im.message.command", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

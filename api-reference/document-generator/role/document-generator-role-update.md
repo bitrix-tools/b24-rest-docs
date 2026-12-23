@@ -466,6 +466,24 @@
     fmt.Println(item.ID, item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 9,
+        "fields": {
+            "name": "Редакторы своих шаблонов",
+            "permissions": {
+                "SETTINGS": {"MODIFY": ""},
+                "TEMPLATES": {"MODIFY": "A"},
+                "DOCUMENTS": {"MODIFY": "X", "VIEW": "X"}
+            }
+        }
+    });
+    let result: Value = client.call_json("documentgenerator.role.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

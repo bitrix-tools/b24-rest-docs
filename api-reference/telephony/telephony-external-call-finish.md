@@ -379,6 +379,21 @@
     fmt.Println(item.CallID, item.PortalUserID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "CALL_ID": "externalCall.716f1cb73def9700a23842adf9c4c568.1773130779",
+        "USER_ID": 1269,
+        "DURATION": 95,
+        "STATUS_CODE": "200",
+        "VOTE": 5,
+        "ADD_TO_CHAT": 0
+    });
+    let result: Value = client.call_json("telephony.externalCall.finish", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

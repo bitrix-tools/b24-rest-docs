@@ -299,6 +299,20 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "DIALOG_ID": "chat2941",
+        "MESSAGE": "Текст сообщения",
+        "SYSTEM": "N",
+        "URL_PREVIEW": "Y",
+        "REPLY_ID": 34237
+    });
+    let result: Value = client.call_json("im.message.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

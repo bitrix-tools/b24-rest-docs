@@ -216,6 +216,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"ID": 31});
+    let result: Value = client.call_json("mailservice.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -162,6 +162,13 @@
     fmt.Println("результат:", value)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let result: Value = client.call_json("crm.settings.mode.get", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

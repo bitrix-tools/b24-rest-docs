@@ -289,6 +289,14 @@
     fmt.Println(result.Item.ID, result.Item.TypeID, result.Item.City, result.Item.Address1)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": 633});
+    let result: Value = client.call_json("crm.contact.address.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

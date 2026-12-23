@@ -234,6 +234,15 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({"limit": 50, "offset": 0});
+    let result: Value = client.call_json("humanresources.hcmlink.company.list", &params).await?;
+    // Для следующей страницы увеличьте offset на limit.
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

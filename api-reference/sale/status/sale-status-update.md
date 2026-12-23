@@ -329,6 +329,23 @@
     fmt.Println(item.Color, item.ID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": "MS",
+        "fields": {
+            "type": "D",
+            "notify": "N",
+            "sort": 100,
+            "color": "#00FF00",
+            "xmlId": "updatedXmlId"
+        }
+    });
+    let result: Value = client.call_json("sale.status.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

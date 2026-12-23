@@ -355,6 +355,24 @@
     fmt.Println(result.Item.ID, result.Item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "fields": {
+            "requisiteId": 549,
+            "name": "Основной счет",
+            "bankName": "ПАО Сбербанк",
+            "bik": "044525225",
+            "bankAccountNumber": "40702810938000000001",
+            "correspondentAccountNumber": "30101810400000000225",
+            "bankAccountCurrency": "RUB"
+        }
+    });
+    let result: Value = client.call_json("crm.company.requisite.bankrequisite.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

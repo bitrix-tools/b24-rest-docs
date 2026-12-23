@@ -306,6 +306,25 @@
     fmt.Printf("%s\n", raw)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 51,
+        "values": {
+            "DocumentNumber": "ДГ-2026-001",
+            "CurrentDate": "2026-03-18T00:00:00+03:00",
+            "ClientName": "ООО Ромашка",
+            "ClientPhone": "+7 999 123-45-67",
+            "Total": "51000",
+            "Comment": "Оплата в течение 5 рабочих дней после подписания",
+            "UserName": "Иван Петров"
+        }
+    });
+    let result: Value = client.call_json("documentgenerator.document.getfields", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

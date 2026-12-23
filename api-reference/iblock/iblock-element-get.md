@@ -310,6 +310,18 @@
     fmt.Println(item.ID, item.Name, len(item.Properties))
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "iblockId": 14,
+        "id": 215,
+        "select": ["id", "name", "iblockSectionId", "properties"]
+    });
+    let result: Value = client.call_json("iblock.element.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

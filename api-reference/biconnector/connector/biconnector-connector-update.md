@@ -524,6 +524,41 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "id": 4,
+        "fields": {
+            "title": "UPDATED REST CONNECTOR",
+            "logo": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjIiIGhlaWdodD0iMjIiIHZpZXdCb3g9IjAgMCAyMiAyMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KCTxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjEwIiBmaWxsPSIjMkZDN0Y3IiAvPgoJPHRleHQgeD0iMTEiIHk9IjEzIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNiIgZmlsbD0iI0ZGRkZGRiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9ImJvbGQiPlJFU1Q8L3RleHQ+Cjwvc3ZnPgo=",
+            "description": "Updated description",
+            "urlCheck": "http://example.com/api/new_check",
+            "urlTableList": "http://example.com/api/new_table_list",
+            "urlTableDescription": "http://example.com/api/new_table_description",
+            "urlData": "http://example.com/api/new_data",
+            "settings": [
+                {
+                    "name": "Идентификатор сотрудника",
+                    "type": "STRING",
+                    "code": "id"
+                },
+                {
+                    "name": "Пароль",
+                    "type": "STRING",
+                    "code": "password"
+                }
+            ],
+            "sort": 200
+        }
+    });
+    let result: Value = client.call_json("biconnector.connector.update", &params).await?;
+    if result.get("error").is_some() {
+        return Err("BI Connector request failed".into());
+    }
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

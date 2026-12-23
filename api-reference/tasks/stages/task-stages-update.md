@@ -300,6 +300,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 5, "fields": {"TITLE": "Новая стадия", "COLOR": "FF5733"}});
+    let result: Value = client.call_json("task.stages.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -267,6 +267,14 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"from": "2024-06-20", "to": "2024-12-20", "users": [1, 2, 34]});
+    let result: Value = client.call_json("calendar.accessibility.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

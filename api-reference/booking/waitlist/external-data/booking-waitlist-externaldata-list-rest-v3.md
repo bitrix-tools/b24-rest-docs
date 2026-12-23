@@ -273,6 +273,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"waitListId": 597});
+    let result: Value = client.call_json("booking.waitlist.externaldata.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

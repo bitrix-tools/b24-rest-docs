@@ -254,6 +254,14 @@
     fmt.Println(item.IP, item.Range)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"IP": "10.10.255.255"});
+    let result: Value = client.call_json("timeman.networkrange.check", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

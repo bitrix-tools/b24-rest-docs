@@ -269,6 +269,19 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "REPORT_ID": 123,
+        "TEXT": "Работал над проектом",
+        "TYPE": "WORK",
+        "CALENDAR": "Y"
+    });
+    let result: Value = client.call_json("timeman.timecontrol.report.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

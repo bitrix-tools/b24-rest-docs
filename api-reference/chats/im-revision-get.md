@@ -218,6 +218,13 @@
     fmt.Println(item.Rest, item.Web)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let result: Value = client.call_json("im.revision.get", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

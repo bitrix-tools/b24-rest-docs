@@ -294,6 +294,19 @@
     fmt.Printf("%+v\n", item)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "dateFrom": "2027-01-01",
+        "dateTo": "2027-01-31",
+        "timezone": "Europe/Moscow",
+        "resourceIds": [99]
+    });
+    let result: Value = client.call_json("booking.availability.dates", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

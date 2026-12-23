@@ -360,6 +360,21 @@
     fmt.Println(item.ID, item.CollectionID)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 77,
+        "fields": {
+            "title": "Глава 1 (обновлено)",
+            "markdown": "# Глава 1\n\nОбновленный текст\n\n[[image fileId=5001 width=30.98 align=left]]"
+        },
+        "overwrite": false
+    });
+    let result: Value = client.call_json("note.document.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

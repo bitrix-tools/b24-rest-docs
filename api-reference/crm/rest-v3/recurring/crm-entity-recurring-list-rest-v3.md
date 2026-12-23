@@ -400,6 +400,19 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "filter": [["isActive", "=", false]],
+        "select": ["id", "isActive", "nextExecutionDate", "createdCount"],
+        "order": {"id": "DESC"},
+        "pagination": {"limit": 3}
+    });
+    let result: Value = client.call_json("crm.deal.recurring.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

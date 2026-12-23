@@ -370,6 +370,22 @@
     fmt.Println(result.Item.ID, result.Item.MessageID)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "fields": {
+            "ownerId": 741,
+            "body": "Ваш заказ № 1075 готов к выдаче",
+            "to": std::env::var("B24_TEST_SMS_TO")?,
+            "senderId": "rest",
+            "from": std::env::var("B24_TEST_SMS_FROM")?
+        }
+    });
+    let result: Value = client.call_json("crm.deal.activity.sms.send", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

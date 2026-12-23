@@ -466,6 +466,21 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "CODE": "test_robot",
+        "FIELDS": {
+            "NAME": "Отправить сообщение автору",
+            "USE_SUBSCRIPTION": "N",
+            "FILTER": {"INCLUDE": [["crm", "CCrmDocumentDeal"]]}
+        }
+    });
+    let result: Value = client.call_json("bizproc.robot.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -317,6 +317,20 @@
     fmt.Println(result.File.FileName, result.File.Src)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "fields": {
+            "productId": 7551,
+            "fieldName": "DETAIL_PICTURE",
+            "fileId": 39453
+        }
+    });
+    let result: Value = client.call_json("catalog.product.service.download", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

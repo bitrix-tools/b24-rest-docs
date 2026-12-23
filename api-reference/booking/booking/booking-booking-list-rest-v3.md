@@ -425,6 +425,21 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "resourceIds": [99],
+        "withinFrom": "2027-01-13T00:00:00+03:00",
+        "withinTo": "2027-01-14T00:00:00+03:00",
+        "select": ["id", "name", "dateFrom", "dateTo", "isConfirmed"],
+        "order": {"dateFrom": "ASC"},
+        "pagination": {"limit": 20}
+    });
+    let result: Value = client.call_json("booking.booking.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

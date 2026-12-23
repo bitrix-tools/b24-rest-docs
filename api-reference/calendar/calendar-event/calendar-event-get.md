@@ -302,6 +302,20 @@
         fmt.Printf("%s\n", res.Result)
         ```
 
+    - Rust
+
+        ```rust
+        // REST v1
+        let params = json!({
+            "type": "user",
+            "ownerId": 1,
+            "from": "2024-06-20",
+            "to": "2024-08-20",
+            "section": [21, 44]
+        });
+        let result: Value = client.call_json("calendar.event.get", &params).await?;
+        ```
+
     {% endlist %}
 
 2. Получить события календаря компании.
@@ -507,6 +521,14 @@
         // Ответ приходит как json.RawMessage — разберите его
         // в структуру под форму ответа, показанную ниже на этой странице.
         fmt.Printf("%s\n", res.Result)
+        ```
+
+    - Rust
+
+        ```rust
+        // REST v1
+        let params = json!({"type": "company_calendar", "ownerId": 0});
+        let result: Value = client.call_json("calendar.event.get", &params).await?;
         ```
 
     {% endlist %}
@@ -725,6 +747,18 @@
         // Ответ приходит как json.RawMessage — разберите его
         // в структуру под форму ответа, показанную ниже на этой странице.
         fmt.Printf("%s\n", res.Result)
+        ```
+
+    - Rust
+
+        ```rust
+        // REST v1
+        let params = json!({
+            "type": "user",
+            "ownerId": 1,
+            "modified_since": "2026-10-13T09:00:00+03:00"
+        });
+        let result: Value = client.call_json("calendar.event.get", &params).await?;
         ```
 
     {% endlist %}

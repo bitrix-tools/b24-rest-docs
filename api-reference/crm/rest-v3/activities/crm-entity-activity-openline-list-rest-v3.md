@@ -412,6 +412,29 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "filter": [["ownerId", "=", 41]],
+        "select": [
+            "id",
+            "direction",
+            "lineName",
+            "connectorId",
+            "sessionId",
+            "chatId",
+            "clientVote",
+            "isCompleted",
+            "startTime"
+        ],
+        "order": {"startTime": "desc"},
+        "pagination": {"limit": 50}
+    });
+    let result: Value = client.call_json("crm.smartprocess1038.activity.openline.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

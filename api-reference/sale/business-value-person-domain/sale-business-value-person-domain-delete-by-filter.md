@@ -265,6 +265,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"fields": {"personTypeId": 3, "domain": "I"}});
+    let result: Value = client.call_json("sale.businessValuePersonDomain.deleteByFilter", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

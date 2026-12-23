@@ -243,6 +243,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"CHAT_ID": 1489, "FILE_ID": 5163});
+    let result: Value = client.call_json("im.disk.file.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

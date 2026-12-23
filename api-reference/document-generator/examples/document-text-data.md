@@ -298,6 +298,21 @@
     $templateId = (int)$templateResponse->getResponseData()->getResult()['template']['id'];
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "name": "Договор с клиентом",
+            "file": ["contract.docx", std::env::var("B24_FILE_BASE64")?],
+            "numeratorId": 1,
+            "region": "ru"
+        }
+    });
+    let result: Value = client.call_json("documentgenerator.template.add", &params).await?;
+    ```
+
 {% endlist %}
 
 Из ответа сохраните `template.id` — это `templateId` для шагов 2 и 3. Пример ответа сокращен, полное описание полей — на странице метода [documentgenerator.template.add](../templates/document-generator-template-add.md).
@@ -403,6 +418,14 @@ HTTP-статус: **200**
     // ключи templateFields — коды плейсхолдеров шаблона
     $templateFields = $fieldsResponse->getResponseData()->getResult()['templateFields'];
     print_r(array_keys($templateFields));
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 203});
+    let result: Value = client.call_json("documentgenerator.template.getfields", &params).await?;
     ```
 
 {% endlist %}
@@ -558,6 +581,23 @@ HTTP-статус: **200**
     } catch (Throwable $e) {
         echo $e->getMessage();
     }
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "templateId": 203,
+        "value": "ORDER_1024",
+        "values": {
+            "DocumentNumber": "ДГ-2026-001",
+            "CurrentDate": "18.03.2026",
+            "ClientName": "ООО Ромашка",
+            "Comment": "Оплата в течение 5 рабочих дней после подписания"
+        }
+    });
+    let result: Value = client.call_json("documentgenerator.document.add", &params).await?;
     ```
 
 {% endlist %}

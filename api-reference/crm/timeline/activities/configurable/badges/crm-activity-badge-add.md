@@ -275,6 +275,19 @@
     fmt.Println(item.Code, item.Title)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "code": "missedCall",
+        "title": "Статус звонка",
+        "value": "Пропущен",
+        "type": "failure"
+    });
+    let result: Value = client.call_json("crm.activity.badge.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -280,6 +280,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"select": ["name", "type", "filterable"]});
+    let result: Value = client.call_json("catalog.product.property.feature.available.field.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

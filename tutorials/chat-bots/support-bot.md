@@ -154,6 +154,13 @@
         return;
     }
     ```
+- Rust
+
+    ```rust
+    // OAuth · REST v1
+    let result: Value = client.call_json("imopenlines.network.join", &json!({"CODE": std::env::var("CONNECTOR_CODE")?})).await?;
+    ```
+
 {% endlist %}
 
 Успешный ответ:
@@ -234,6 +241,13 @@
         echo $e->getMessage();
     }
     ```
+- Rust
+
+    ```rust
+    // OAuth · REST v1
+    let result: Value = client.call_json("imopenlines.network.message.add", &json!({"CODE": std::env::var("CONNECTOR_CODE")?, "MESSAGE": "Здравствуйте!", "USER_ID": std::env::var("USER_ID")?.parse::<u64>()?})).await?;
+    ```
+
 {% endlist %}
 
 Успешный ответ:

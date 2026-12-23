@@ -245,6 +245,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 1875});
+    let result: Value = client.call_json("crm.deal.contact.items.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

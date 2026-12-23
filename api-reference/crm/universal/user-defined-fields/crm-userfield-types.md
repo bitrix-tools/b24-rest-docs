@@ -235,6 +235,13 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let result: Value = client.call_json("crm.userfield.types", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -222,6 +222,13 @@
     fmt.Println("полей в ответе:", len(keys))
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let result: Value = client.call_json("crm.currency.localizations.fields", &()).await?;
+    ```
+
 {% endlist %}
 
 

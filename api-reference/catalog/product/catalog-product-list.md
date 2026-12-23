@@ -662,6 +662,65 @@ filter: {
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "select": [
+            "id",
+            "iblockId",
+            "name",
+            "active",
+            "available",
+            "barcodeMulti",
+            "bundle",
+            "canBuyZero",
+            "code",
+            "createdBy",
+            "dateActiveFrom",
+            "dateActiveTo",
+            "dateCreate",
+            "detailPicture",
+            "detailText",
+            "detailTextType",
+            "height",
+            "iblockSectionId",
+            "length",
+            "measure",
+            "modifiedBy",
+            "previewPicture",
+            "previewText",
+            "previewTextType",
+            "purchasingCurrency",
+            "purchasingPrice",
+            "quantity",
+            "quantityReserved",
+            "quantityTrace",
+            "recurSchemeLength",
+            "recurSchemeType",
+            "sort",
+            "subscribe",
+            "timestampX",
+            "trialPriceId",
+            "type",
+            "vatId",
+            "vatIncluded",
+            "weight",
+            "width",
+            "withoutOrder",
+            "xmlId",
+            "property258",
+            "property259"
+        ],
+        "filter": {"iblockId": 23, ">id": 10, "vatId": [1, 2]},
+        "order": {"id": "desc"}
+    });
+    let page = client.call("catalog.product.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

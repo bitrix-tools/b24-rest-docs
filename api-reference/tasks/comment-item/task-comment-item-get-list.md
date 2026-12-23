@@ -325,6 +325,18 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "TASKID": 8017,
+        "ORDER": {"POST_DATE": "asc"},
+        "FILTER": {"AUTHOR_ID": 503, ">=POST_DATE": "2025-01-01"}
+    });
+    let result: Value = client.call_json("task.commentitem.getlist", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

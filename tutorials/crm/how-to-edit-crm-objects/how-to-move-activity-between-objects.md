@@ -593,6 +593,60 @@
     // Запускаем функцию
     transferActivityToCompany($serviceBuilder, $leadId, $companyName);
     ```
+- Rust
+
+    [Подготовьте клиент Rust SDK](../../../sdk/b24rustsdk/index.md) и вставьте код в функцию `run` перед `Ok(())`.
+
+    ```rust
+    let lead: u64 = std::env::var("CRM_LEAD_ID")?.parse()?;
+    let activity: u64 = std::env::var("CRM_ACTIVITY_ID")?.parse()?;
+    let companies: Value = client
+        .call_json(
+            "crm.company.list",
+            &json!({"filter": {"=TITLE": "Demo"}, "select": ["ID"]}),
+        )
+        .await?;
+    let [company] = companies.as_array().ok_or("Expected companies")?.as_slice() else {
+        return Err("Select exactly one company".into());
+    };
+    let company_id = company["ID"].to_string().trim_matches('"').parse::<u64>()?;
+    let request = json!({"activityId": activity});
+    let before: Vec<Value> = client
+        .call_json("crm.activity.binding.list", &request)
+        .await?;
+    let is_lead = |row: &Value| row["entityTypeId"] == 1 && row["entityId"] == lead;
+    if before.len() != 1 || !is_lead(&before[0]) {
+        return Err("Expected a single binding to the specified lead".into());
+    }
+    let added: Value = client
+        .call_json(
+            "crm.activity.binding.add",
+            &json!({
+                "activityId": activity,
+                "entityTypeId": 4,
+                "entityId": company_id
+            }),
+        )
+        .await?;
+    if added != true {
+        return Err("Check company binding".into());
+    }
+    let after: Vec<Value> = client
+        .call_json("crm.activity.binding.list", &request)
+        .await?;
+    let is_company = |row: &Value| row["entityTypeId"] == 4 && row["entityId"] == company_id;
+    if after.len() != 2 || !after.iter().any(is_lead) || !after.iter().any(is_company) {
+        return Err("Unexpected bindings. Check the activity before continuing".into());
+    }
+    let removed: Value = client
+        .call_json(
+            "crm.activity.binding.delete",
+            &json!({"activityId": activity, "entityTypeId": 1, "entityId": lead}),
+        )
+        .await?;
+    println!("{removed}");
+    ```
+
 {% endlist %}
 
 ## Проверим результат

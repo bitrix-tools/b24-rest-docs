@@ -611,6 +611,21 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "filter": {"ACTIVE": "Y", "CLOSED": "N", "%NAME": "группа"},
+        "select": ["ID", "NAME", "TYPE", "AVATAR"],
+        "order": {"ID": "DESC"},
+        "params": {"mode": "mobile", "shouldSelectDialogId": "Y"}
+    });
+    let page = client.call("socialnetwork.api.workgroup.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

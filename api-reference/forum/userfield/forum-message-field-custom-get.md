@@ -310,6 +310,14 @@
     fmt.Println(item.ID, item.Name, item.UserTypeID)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": 6008091});
+    let result: Value = client.call_json("forum.message.field.custom.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

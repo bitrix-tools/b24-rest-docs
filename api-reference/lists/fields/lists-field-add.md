@@ -544,6 +544,37 @@
     fmt.Println("результат:", value)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "IBLOCK_TYPE_ID": "lists",
+        "IBLOCK_ID": "123",
+        "FIELDS": {
+            "NAME": "Проект",
+            "IS_REQUIRED": "Y",
+            "MULTIPLE": "N",
+            "TYPE": "L",
+            "SORT": "10",
+            "CODE": "PROJECT",
+            "LIST": {
+                "10": {"VALUE": "Планирование", "SORT": 10, "DEF": "Y"},
+                "20": {"VALUE": "В разработке", "SORT": 20, "DEF": "N"}
+            },
+            "LIST_TEXT_VALUES": "Тестирование\nЗавершен\nОтложен",
+            "SETTINGS": {
+                "SHOW_ADD_FORM": "Y",
+                "SHOW_EDIT_FORM": "Y",
+                "ADD_READ_ONLY_FIELD": "N",
+                "EDIT_READ_ONLY_FIELD": "N",
+                "SHOW_FIELD_PREVIEW": "N"
+            }
+        }
+    });
+    let result: Value = client.call_json("lists.field.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

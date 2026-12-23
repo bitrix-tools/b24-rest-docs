@@ -421,6 +421,27 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "categoryId": 127,
+        "stages": [
+            {
+                "stageId": "DT1038_127:PREPARATION",
+                "name": "Подготовка заявки"
+            },
+            {
+                "stageId": "DT1038_127:UC_WUHOJE",
+                "name": "Проверка договора"
+            },
+            {"name": "Согласование бюджета", "color": "#FFA900"}
+        ]
+    });
+    let result: Value = client.call_json("crm.smartprocess1038.category.stage.replace", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

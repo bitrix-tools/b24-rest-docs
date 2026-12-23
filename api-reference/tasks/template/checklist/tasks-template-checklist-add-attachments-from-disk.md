@@ -316,6 +316,18 @@
     fmt.Println(item.ID, item.UserID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "templateId": 139,
+        "checkListItemId": 37,
+        "filesIds": ["n5065", "n5067"]
+    });
+    let result: Value = client.call_json("tasks.template.checklist.addAttachmentsFromDisk", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

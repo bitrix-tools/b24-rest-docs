@@ -497,6 +497,20 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "order": {"DATE_CREATE": "ASC"},
+        "filter": {"COUNTRY_ID": "1"},
+        "select": ["ENTITY_ID", "ID", "NAME"]
+    });
+    let page = client.call("crm.requisite.bankdetail.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

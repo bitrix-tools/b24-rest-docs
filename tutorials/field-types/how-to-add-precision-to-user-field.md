@@ -250,6 +250,21 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("userfieldconfig.add", &json!({
+        "moduleId": "crm",
+        "field": {
+            "entityId": "CRM_DEAL",
+            "fieldName": "UF_CRM_DEAL_NEW_DOUBLE_FIELD",
+            "userTypeId": "double",
+            "editFormLabel": {"ru": "Число с округлением", "en": "PRECISION double"},
+            "settings": {"PRECISION": 3}
+        }
+    })).await?;
+    ```
+
 {% endlist %}
 
 В результате получим данные созданного поля.
@@ -439,6 +454,12 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("crm.deal.userfield.list", &json!({"filter": {"LANG": "ru", "USER_TYPE_ID": "double"}})).await?;
+    ```
+
 {% endlist %}
 
 В результате получим все числовые поля сделок с названиями.
@@ -623,6 +644,20 @@
     if err := json.Unmarshal(res.Result, &updated); err != nil {
     	return fmt.Errorf("разбор изменённого поля: %w", err)
     }
+    ```
+
+- Rust
+
+    ```rust
+    let fields: Value = client.call_json("crm.deal.userfield.list", &json!({"filter": {"FIELD_NAME": "UF_CRM_DEAL_NEW_DOUBLE_FIELD"}})).await?;
+    let field = fields.get(0).ok_or("Missing field")?;
+    let mut settings = field["SETTINGS"].as_object().ok_or("Missing settings")?.clone();
+    settings.insert("PRECISION".into(), json!(3));
+    let result: Value = client.call_json("userfieldconfig.update", &json!({
+        "moduleId": "crm",
+        "id": field["ID"],
+        "field": {"settings": settings}
+    })).await?;
     ```
 
 {% endlist %}

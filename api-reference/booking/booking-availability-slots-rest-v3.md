@@ -304,6 +304,19 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "dateFrom": "2027-01-11",
+        "dateTo": "2027-01-12",
+        "timezone": "Europe/Moscow",
+        "resourceIds": [99]
+    });
+    let result: Value = client.call_json("booking.availability.slots", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

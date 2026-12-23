@@ -357,6 +357,32 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": "CLF",
+        "localizations": {
+            "en": {
+                "FULL_NAME": "Unidad de Fomento",
+                "FORMAT_STRING": "CLF#VALUE#",
+                "DEC_POINT": ".",
+                "THOUSANDS_VARIANT": "C",
+                "DECIMALS": 4
+            },
+            "ru": {
+                "FULL_NAME": "Единица развития",
+                "FORMAT_STRING": "#VALUE# CLF",
+                "DEC_POINT": ".",
+                "THOUSANDS_VARIANT": "B",
+                "DECIMALS": 4
+            }
+        }
+    });
+    let result: Value = client.call_json("crm.currency.localizations.set", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

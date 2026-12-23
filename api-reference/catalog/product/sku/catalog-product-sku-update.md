@@ -403,6 +403,22 @@
     fmt.Println(item.ID, item.TimestampX)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 7679,
+        "fields": {
+            "sort": 300,
+            "previewText": "Футболка свободного кроя из хлопка",
+            "property303": {"value": "Хлопковый двор"},
+            "property305": ["Хлопок"]
+        }
+    });
+    let result: Value = client.call_json("catalog.product.sku.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

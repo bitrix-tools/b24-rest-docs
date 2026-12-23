@@ -193,6 +193,14 @@
     echo '</PRE>';
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"TASKID": 13, "USERID": 1});
+    let result: Value = client.call_json("task.item.getdescription", &params).await?;
+    ```
+
 {% endlist %}
 
 

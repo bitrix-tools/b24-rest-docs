@@ -223,6 +223,29 @@
 
     var_dump($response->getResponseData()->getResult()[0]); // SDK возвращает скалярный result массивом
     ```
+- Rust
+
+    ```rust
+    // OAuth · REST v1
+    let result: Value = client.call_json("bizproc.robot.add", &json!({
+        "CODE": "robot",
+        "HANDLER": "https://your-domain.example/robot-handler.php",
+        "AUTH_USER_ID": 1,
+        "NAME": "Пример робота-встройки",
+        "USE_PLACEMENT": "Y",
+        "PLACEMENT_HANDLER": "https://your-domain.example/robot-settings.php",
+        "PROPERTIES": {
+            "string": {"Name": "Параметр 1", "Type": "string"},
+            "stringm": {
+                "Name": "Параметр 2",
+                "Type": "string",
+                "Multiple": "Y",
+                "Default": ["value 1", "value 2"]
+            }
+        }
+    })).await?;
+    ```
+
 {% endlist %}
 
 Успешный вызов вернет `true`.
@@ -323,6 +346,13 @@ await $b24.placement.call('setPropertyValue', {
     // Список роботов приложения
     $codes = $b24->getBizProcScope()->robot()->list()->getRobots();
     ```
+- Rust
+
+    ```rust
+    // OAuth · REST v1
+    let result: Value = client.call_json("bizproc.robot.list", &json!({})).await?;
+    ```
+
 {% endlist %}
 
 Метод `bizproc.robot.list` вернет массив кодов роботов приложения.

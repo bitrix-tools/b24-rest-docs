@@ -386,6 +386,20 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 8930,
+        "data": {"NAME": "test.png"},
+        "fileContent": ["test.png", std::env::var("B24_FILE_BASE64")?],
+        "generateUniqueName": true,
+        "rights": [{"TASK_ID": 75, "ACCESS_CODE": "U1271"}]
+    });
+    let result: Value = client.call_json("disk.folder.uploadFile", &params).await?;
+    ```
+
 {% endlist %}
 
 ### Загрузка файла через URL {#uploadurl}
@@ -589,6 +603,14 @@
         // Ответ приходит как json.RawMessage — разберите его
         // в структуру под форму ответа, показанную ниже на этой странице.
         fmt.Printf("%s\n", res.Result)
+        ```
+
+    - Rust
+
+        ```rust
+        // REST v1
+        let params = json!({"id": 8930});
+        let result: Value = client.call_json("disk.folder.uploadFile", &params).await?;
         ```
 
     {% endlist %}

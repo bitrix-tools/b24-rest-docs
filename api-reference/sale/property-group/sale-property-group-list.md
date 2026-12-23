@@ -438,6 +438,21 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "select": ["id", "name", "personTypeId", "sort"],
+        "filter": {"personTypeId": 7},
+        "order": {"name": "asc", "id": "desc"},
+        "start": 0
+    });
+    let page = client.call("sale.propertygroup.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

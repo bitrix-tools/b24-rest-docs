@@ -336,6 +336,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"QUERY": "тест", "TYPE": "all", "FILTER": {"STORAGE_ID": 1}});
+    let result: Value = client.call_json("disk.file.search", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

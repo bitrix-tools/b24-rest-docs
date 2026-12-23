@@ -291,6 +291,18 @@
     fmt.Println(data.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 47,
+        "updatedTime": "2026-10-21T17:48:05+03:00",
+        "confirmed": true
+    });
+    let result: Value = client.call_json("crm.form.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

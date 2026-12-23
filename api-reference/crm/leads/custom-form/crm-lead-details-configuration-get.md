@@ -284,6 +284,14 @@
         }
         ```
 
+    - Rust
+
+        ```rust
+        // REST v1
+        let params = json!({"scope": "P", "userId": 1});
+        let result: Value = client.call_json("crm.lead.details.configuration.get", &params).await?;
+        ```
+
     {% endlist %}
 
 2. Получить общую конфигурацию карточки
@@ -474,6 +482,14 @@
         for _, it := range items {
         	fmt.Println(it.Name, it.Title)
         }
+        ```
+
+    - Rust
+
+        ```rust
+        // REST v1
+        let params = json!({"scope": "C"});
+        let result: Value = client.call_json("crm.lead.details.configuration.get", &params).await?;
         ```
 
     {% endlist %}

@@ -352,6 +352,22 @@ fields: {
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "name": "Epic 1",
+            "groupId": 1,
+            "description": "Description text",
+            "color": "#69dafc",
+            "files": ["n428", "n345"]
+        }
+    });
+    let result: Value = client.call_json("tasks.api.scrum.epic.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

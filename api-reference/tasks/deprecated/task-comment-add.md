@@ -43,7 +43,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"TASKID":1,"FIELDS":{"POST_MESSAGE":"текст комментария"}}' \
+    -d '{"TASKID":1,"COMMENTTEXT":"текст комментария"}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/task.comment.add
     ```
 
@@ -53,7 +53,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"TASKID":1,"FIELDS":{"POST_MESSAGE":"текст комментария"},"auth":"**put_access_token_here**"}' \
+    -d '{"TASKID":1,"COMMENTTEXT":"текст комментария","auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/task.comment.add
     ```
 
@@ -76,9 +76,7 @@
         method: 'task.comment.add',
         params: {
           TASKID: 1,
-          FIELDS: {
-            POST_MESSAGE: 'comment text',
-          },
+          COMMENTTEXT: 'comment text',
         },
         requestId: Text.getUuidRfc4122()
       })
@@ -111,9 +109,7 @@
             method: 'task.comment.add',
             params: {
               TASKID: 1,
-              FIELDS: {
-                POST_MESSAGE: 'comment text',
-              },
+              COMMENTTEXT: 'comment text',
             },
             requestId: B24Js.Text.getUuidRfc4122()
           })
@@ -188,15 +184,21 @@
         'task.comment.add',
         [
             'TASKID' => 1,
-            'FIELDS' => [
-                'POST_MESSAGE' => 'текст комментария'
-            ]
+            'COMMENTTEXT' => 'текст комментария'
         ]
     );
 
     echo '<PRE>';
     print_r($result);
     echo '</PRE>';
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"TASKID": 1, "COMMENTTEXT": "текст комментария"});
+    let result: Value = client.call_json("task.comment.add", &params).await?;
     ```
 
 {% endlist %}

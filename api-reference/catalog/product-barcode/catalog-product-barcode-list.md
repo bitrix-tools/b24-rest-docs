@@ -348,6 +348,18 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "filter": [["productId", "=", 6595]],
+        "select": ["id", "productId", "barcode"],
+        "pagination": {"limit": 100}
+    });
+    let result: Value = client.call_json("catalog.product.barcode.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

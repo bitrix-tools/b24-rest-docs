@@ -241,6 +241,13 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let result: Value = client.call_json("crm.mycompany.getdefault", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

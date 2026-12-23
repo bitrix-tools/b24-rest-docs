@@ -521,6 +521,41 @@
     fmt.Println(item.Success)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "CONNECTOR": "myconnector",
+        "LINE": 107,
+        "MESSAGES": [
+            {
+                "user": {
+                    "id": "ext-user-42",
+                    "last_name": "Иванов",
+                    "name": "Иван",
+                    "picture": {"url": "https://app.example/u42.png"},
+                    "url": "https://app.example/users/42",
+                    "gender": "male",
+                    "email": "ivan@example.ru",
+                    "phone": "+79990000000"
+                },
+                "message": {
+                    "id": "ext-msg-1001",
+                    "date": 1773266050,
+                    "text": "Добрый день, уточнили детали"
+                },
+                "chat": {
+                    "id": "channel-123",
+                    "name": "Канал поддержки",
+                    "url": "https://app.example/chats/123"
+                }
+            }
+        ]
+    });
+    let result: Value = client.call_json("imconnector.update.messages", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

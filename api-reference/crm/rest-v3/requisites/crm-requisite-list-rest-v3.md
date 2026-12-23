@@ -357,6 +357,19 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "filter": [["ownerTypeId", "=", 4], ["inn", "=", "7701234567"]],
+        "select": ["id", "ownerTypeId", "ownerId", "presetId", "name", "inn"],
+        "order": {"id": "asc"},
+        "pagination": {"limit": 50}
+    });
+    let result: Value = client.call_json("crm.requisite.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

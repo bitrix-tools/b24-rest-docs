@@ -295,6 +295,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"templateIds": [117, 119]});
+    let result: Value = client.call_json("tasks.template.relation.child.listbyids", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

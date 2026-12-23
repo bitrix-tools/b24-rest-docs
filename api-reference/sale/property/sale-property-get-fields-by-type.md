@@ -252,6 +252,14 @@
     fmt.Printf("%s\n", raw)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"type": "NUMBER"});
+    let result: Value = client.call_json("sale.property.getfieldsbytype", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

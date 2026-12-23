@@ -259,6 +259,20 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "ownerTypeId": 1,
+        "ownerId": 1,
+        "itemType": 1,
+        "itemId": 2,
+        "text": "Test note"
+    });
+    let result: Value = client.call_json("crm.timeline.note.save", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

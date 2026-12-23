@@ -738,6 +738,43 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "entityTypeId": 1,
+        "select": [
+            "id",
+            "title",
+            "lastName",
+            "name",
+            "stageId",
+            "sourceId",
+            "assignedById",
+            "opportunity",
+            "isManualOpportunity"
+        ],
+        "filter": {
+            "0": {
+                "logic": "OR",
+                "0": {"!=name": ""},
+                "1": {"!=lastName": ""}
+            },
+            "@stageId": ["NEW", "IN_PROCESS"],
+            "@sourceId": ["WEB", "ADVERTISING"],
+            "@assignedById": [1, 6],
+            ">=opportunity": 5000,
+            "<=opportunity": 20000,
+            "isManualOpportunity": "Y"
+        },
+        "order": {"lastName": "ASC", "name": "ASC"}
+    });
+    let page = client.call("crm.item.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ### Пример запроса с фильтром по дате с логикой OR
@@ -1082,6 +1119,32 @@
     for _, it := range items {
     	fmt.Println(it.ID)
     }
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "entityTypeId": 2,
+        "select": ["id", "title", "createdTime"],
+        "filter": {
+            "0": {
+                "logic": "OR",
+                "0": {
+                    ">=createdTime": "2025-10-31T00:00:00+02:00",
+                    "<createdTime": "2025-11-01T00:00:00+02:00"
+                },
+                "1": {
+                    ">=createdTime": "2025-02-28T00:00:00+02:00",
+                    "<createdTime": "2025-03-01T00:00:00+02:00"
+                }
+            }
+        }
+    });
+    let page = client.call("crm.item.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
     ```
 
 {% endlist %}

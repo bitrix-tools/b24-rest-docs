@@ -329,6 +329,23 @@
     fmt.Println(result.ID.RequisiteID, result.ID.TypeID)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "fields": {
+            "requisiteId": 549,
+            "typeId": 6,
+            "address1": "ул. Тверская, д. 1",
+            "city": "Москва",
+            "postalCode": "125009",
+            "country": "Россия"
+        }
+    });
+    let result: Value = client.call_json("crm.company.requisite.address.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

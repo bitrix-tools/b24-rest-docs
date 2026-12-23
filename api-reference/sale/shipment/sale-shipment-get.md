@@ -303,6 +303,14 @@
     fmt.Println(item.ID, item.AccountNumber, item.StatusID, len(item.ShipmentItems))
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 2465});
+    let result: Value = client.call_json("sale.shipment.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

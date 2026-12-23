@@ -325,6 +325,23 @@
     fmt.Println(item.ID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "ownerTypeId": 2,
+        "ownerId": 1,
+        "deadline": "2030-03-01T12:00:00+03:00",
+        "title": "Заголовок дела",
+        "description": "Описание дела",
+        "responsibleId": 5,
+        "pingOffsets": [0, 15],
+        "colorId": "2"
+    });
+    let result: Value = client.call_json("crm.activity.todo.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

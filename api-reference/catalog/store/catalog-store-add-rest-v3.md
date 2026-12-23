@@ -503,6 +503,35 @@
     fmt.Println(item.ID, item.Title, item.Address)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "fields": {
+            "title": "Склад на Московском",
+            "address": "Калининград, Московский проспект, 51",
+            "description": "Склад для самовывоза",
+            "phone": "+7 4012 00-00-00",
+            "email": "store@example.com",
+            "schedule": "Пн–Пт 9:00–18:00",
+            "gpsN": 54.71411,
+            "gpsS": 20.56675,
+            "sort": 200,
+            "xmlId": "store-moscow-51",
+            "code": "moscow_51",
+            "issuingCenter": true,
+            "image": {
+                "upload": {
+                    "name": "store.png",
+                    "data": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR4nGO4o6FBEmIY1TCqYfhqAAAyBCwQhvh37QAAAABJRU5ErkJggg=="
+                }
+            }
+        }
+    });
+    let result: Value = client.call_json("catalog.store.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -289,6 +289,19 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "TASK_ID": 1501,
+        "STATUS": 3,
+        "COMMENT": "Добавлено",
+        "FIELDS": {"contractor": "C_607", "phone_number": "89991234567"}
+    });
+    let result: Value = client.call_json("bizproc.task.complete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

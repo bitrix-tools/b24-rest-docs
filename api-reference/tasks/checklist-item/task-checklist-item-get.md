@@ -278,6 +278,14 @@
     fmt.Println(item.ID, item.TaskID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"TASKID": 8017, "ITEMID": 495});
+    let result: Value = client.call_json("task.checklistitem.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -562,6 +562,37 @@
     fmt.Println(item.Uid)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "company": {"crmId": 12},
+            "members": [
+                {"userId": 25, "role": "signer"},
+                {"userId": 42, "role": "assignee"}
+            ],
+            "responsible": {"userId": 7},
+            "companyProviderUid": "d4f6b8a1-4c6d-4d8c-9c7c-2d1b1f6d0f2b",
+            "files": [
+                {
+                    "fileName": "contract.pdf",
+                    "fileType": "application/pdf",
+                    "fileContent": std::env::var("B24_FILE_BASE64")?
+                }
+            ],
+            "regionDocumentType": "12.999",
+            "externalSettings": {
+                "externalId": "EXT-123",
+                "externalDateCreate": "2025-02-18T09:19:34+03:00"
+            },
+            "message": "Пожалуйста, подпишите документ"
+        }
+    });
+    let result: Value = client.call_json("sign.b2e.document.send", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

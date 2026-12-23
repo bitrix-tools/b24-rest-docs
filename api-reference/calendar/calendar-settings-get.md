@@ -240,6 +240,13 @@
     fmt.Println(item.WorkTimeStart, item.WorkTimeEnd)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let result: Value = client.call_json("calendar.settings.get", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -586,6 +586,49 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "select": [
+            "id",
+            "active",
+            "code",
+            "defaultValue",
+            "description",
+            "inputFieldLocation",
+            "isAddress",
+            "isAddressFrom",
+            "isAddressTo",
+            "isEmail",
+            "isFiltered",
+            "isLocation",
+            "isLocation4tax",
+            "isPayer",
+            "isPhone",
+            "isProfileName",
+            "isZip",
+            "multiple",
+            "name",
+            "personTypeId",
+            "propsGroupId",
+            "required",
+            "settings",
+            "sort",
+            "type",
+            "userProps",
+            "util",
+            "xmlId"
+        ],
+        "filter": {"=type": "STRING", "%code": "EMAIL"},
+        "order": {"id": "desc"}
+    });
+    let page = client.call("sale.shipmentproperty.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

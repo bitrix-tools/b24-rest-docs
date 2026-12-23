@@ -1091,6 +1091,53 @@
     }
     ```
 
+- Rust
+
+    [Подготовьте клиент Rust SDK](../../../sdk/b24rustsdk/index.md) и вставьте код в функцию `run` перед `Ok(())`.
+
+    Пример обрабатывает первую страницу каждого списка.
+
+    ```rust
+    let mut results = Vec::new();
+    for (kind, value) in [("PHONE", "+12025550123"), ("EMAIL", "demo@example.com")] {
+        let found: Value = client
+            .call_json(
+                "crm.duplicate.findbycomm",
+                &json!({"type": kind, "values": [value]}),
+            )
+            .await?;
+        results.push(found);
+    }
+    for (name, kind) in [("CONTACT", 3), ("COMPANY", 4), ("LEAD", 1)] {
+        let mut ids = Vec::new();
+        for result in &results {
+            if let Some(matches) = result[name].as_array() {
+                for id in matches {
+                    if !ids.contains(id) {
+                        ids.push(id.clone());
+                    }
+                }
+            }
+        }
+        if ids.is_empty() {
+            continue;
+        }
+        let data: Value = client
+            .call_json(
+                "crm.item.list",
+                &json!({
+                    "entityTypeId": kind,
+                    "filter": {"@id": ids},
+                    "select": ["id", "title", "name", "lastName", "fm"]
+                }),
+            )
+            .await?;
+        for item in data["items"].as_array().ok_or("Expected items")? {
+            println!("{name} {}", item["id"]);
+        }
+    }
+    ```
+
 {% endlist %}
 
 ## Продолжите изучение

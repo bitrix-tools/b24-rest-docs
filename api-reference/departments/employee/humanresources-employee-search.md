@@ -351,6 +351,25 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "name": "Иван",
+        "select": [
+            "userId",
+            "name",
+            "workPosition",
+            "avatar",
+            "url",
+            "departments",
+            "teams"
+        ]
+    });
+    let result: Value = client.call_json("humanresources.employee.search", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

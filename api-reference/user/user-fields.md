@@ -217,6 +217,13 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let result = client.user().fields().await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

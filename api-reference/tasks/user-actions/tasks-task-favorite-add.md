@@ -234,6 +234,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"taskId": 119});
+    let result: Value = client.call_json("tasks.task.favorite.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -255,6 +255,14 @@ URL работает через [локальный входящий вебху�
     fmt.Println("запрос принят:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"target": "DEAL_57", "code": "c5u4m"});
+    let result: Value = client.call_json("crm.automation.trigger", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

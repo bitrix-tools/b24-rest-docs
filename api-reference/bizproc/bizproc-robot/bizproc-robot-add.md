@@ -537,6 +537,31 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "CODE": "test_robot",
+        "HANDLER": "https://example.com/robot.php",
+        "AUTH_USER_ID": 1,
+        "USE_SUBSCRIPTION": "Y",
+        "NAME": "Отправить сообщение",
+        "PROPERTIES": {
+            "datetime": {"Name": "Во сколько", "Type": "datetime"},
+            "text": {"Name": "Текст", "Type": "text"},
+            "user": {"Name": "Кому", "Type": "user", "Default": "Автор;"}
+        },
+        "FILTER": {
+            "INCLUDE": [
+                ["crm", "CCrmDocumentDeal"],
+                ["crm", "CCrmDocumentLead"]
+            ]
+        }
+    });
+    let result: Value = client.call_json("bizproc.robot.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

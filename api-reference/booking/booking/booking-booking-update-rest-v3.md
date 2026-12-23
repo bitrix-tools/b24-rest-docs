@@ -414,6 +414,28 @@
     fmt.Printf("%+v\n", item)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 105,
+        "fields": {
+            "datePeriod": {
+                "from": "2027-01-13T14:00:00+03:00",
+                "to": "2027-01-13T15:00:00+03:00",
+                "timeZoneFrom": "Europe/Moscow",
+                "timeZoneTo": "Europe/Moscow"
+            },
+            "isConfirmed": true,
+            "visitStatus": "visited"
+        },
+        "allowOverbooking": false,
+        "select": ["id", "datePeriod", "isConfirmed", "visitStatus"]
+    });
+    let result: Value = client.call_json("booking.booking.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -530,6 +530,31 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "lid": 311,
+        "block": 6058,
+        "data": {
+            ".landing-block-card": {
+                "source": [
+                    {"type": "card", "value": 0},
+                    {"type": "preset", "value": "preset_code"}
+                ],
+                "values": [
+                    {
+                        ".landing-block-node-title@0": "Первая карточка",
+                        ".landing-block-node-title@1": "Карточка из пресета"
+                    }
+                ]
+            }
+        }
+    });
+    let result: Value = client.call_json("landing.block.updateCards", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

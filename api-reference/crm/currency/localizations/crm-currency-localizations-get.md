@@ -248,6 +248,14 @@
     fmt.Println("полей в ответе:", len(keys))
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": "RUB"});
+    let result: Value = client.call_json("crm.currency.localizations.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

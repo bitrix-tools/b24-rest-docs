@@ -227,6 +227,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"code": "custom-info"});
+    let result: Value = client.call_json("crm.timeline.icon.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -325,6 +325,17 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "order": {"SORT": "ASC"},
+        "filter": {"MANDATORY": "N", "LANG": "ru"}
+    });
+    let result: Value = client.call_json("crm.requisite.userfield.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

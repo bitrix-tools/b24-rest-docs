@@ -240,6 +240,14 @@
     fmt.Println(item.IsExisting, item.IsAvailable)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"name": "user.get"});
+    let result: Value = client.call_json("method.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

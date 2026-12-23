@@ -218,6 +218,13 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let result: Value = client.call_json("disk.rights.getTasks", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

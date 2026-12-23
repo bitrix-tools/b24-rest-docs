@@ -301,6 +301,14 @@
     fmt.Println(item.CanUpdate, item.CanDelete, item.AllowedStagesID)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": 741});
+    let result: Value = client.call_json("crm.deal.permissions.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

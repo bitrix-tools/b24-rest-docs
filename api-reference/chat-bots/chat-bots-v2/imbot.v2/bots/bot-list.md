@@ -271,6 +271,19 @@
     fmt.Println(item.HasNextPage)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "botToken": std::env::var("B24_BOT_TOKEN")?,
+        "filter": {"type": "bot"},
+        "limit": 10
+    });
+    let result: Value = client.call_json("imbot.v2.Bot.list", &params).await?;
+    let has_more = result["hasNextPage"].as_bool().ok_or("Missing hasNextPage")?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

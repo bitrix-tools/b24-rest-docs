@@ -300,6 +300,20 @@
     fmt.Println(item.Status, item.TimeStart)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "USER_ID": 503,
+        "TIME": "2025-03-27T17:00:01+00:00",
+        "REPORT": "Забыла закрыть рабочий день",
+        "LAT": 53.548841,
+        "LON": 9.987274
+    });
+    let result: Value = client.call_json("timeman.close", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

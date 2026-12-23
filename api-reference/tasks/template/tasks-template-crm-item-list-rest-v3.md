@@ -293,6 +293,14 @@
     fmt.Println(len(items))
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"templateId": 125, "select": ["id", "type", "title"]});
+    let result: Value = client.call_json("tasks.template.crm.item.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

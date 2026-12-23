@@ -457,6 +457,27 @@
     fmt.Println(item.Active, item.Code)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "iblockId": 19,
+            "name": "Рубрика",
+            "code": "CATEGORY",
+            "propertyType": "S",
+            "userType": "directory",
+            "multiple": "N",
+            "isRequired": "N",
+            "active": "Y",
+            "sort": 100,
+            "userTypeSettings": {"tableName": "b_hlbd_categories"}
+        }
+    });
+    let result: Value = client.call_json("catalog.productProperty.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

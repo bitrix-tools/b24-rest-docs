@@ -310,6 +310,20 @@
     fmt.Println("Entry ID:", out.ID)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "fields": {
+            "type": "EMAIL",
+            "value": "News@Partner-Shop.ru",
+            "comment": "Клиент попросил не присылать письма"
+        }
+    });
+    let result: Value = client.call_json("crm.blacklist.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

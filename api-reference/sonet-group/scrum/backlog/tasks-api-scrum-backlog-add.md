@@ -286,6 +286,14 @@
     fmt.Println(item.ID, item.GroupID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"fields": {"groupId": 1, "createdBy": 1}});
+    let result: Value = client.call_json("tasks.api.scrum.backlog.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

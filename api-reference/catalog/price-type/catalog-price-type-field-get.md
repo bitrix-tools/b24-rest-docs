@@ -310,6 +310,17 @@
     fmt.Println(item.Name, item.Type, item.EditableGroups)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "name": "base",
+        "select": ["name", "type", "title", "requiredGroups", "editableGroups"]
+    });
+    let result: Value = client.call_json("catalog.pricetype.field.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

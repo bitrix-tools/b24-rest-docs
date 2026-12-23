@@ -1287,6 +1287,69 @@
     }
     ```
 
+- Rust
+
+    [Подготовьте клиент Rust SDK](../../../sdk/b24rustsdk/index.md) и вставьте код в функцию `run` перед `Ok(())`.
+
+    Пример обрабатывает первую страницу каждого списка.
+
+    Для основной воронки задайте `CRM_CATEGORY_ID=0` и `CRM_STAGE_ID=NEW`.
+
+    ```rust
+    let category_id = std::env::var("CRM_CATEGORY_ID")?.parse::<u64>()?;
+    let stage_id = std::env::var("CRM_STAGE_ID")?;
+    let data: Value = client
+        .call_json("crm.category.list", &json!({"entityTypeId": 2}))
+        .await?;
+    let category = data["categories"]
+        .as_array()
+        .ok_or("Expected categories")?
+        .iter()
+        .find(|c| c["id"] == category_id)
+        .ok_or("Category not found")?;
+    let directory = if category["id"] == 0 {
+        String::from("DEAL_STAGE")
+    } else {
+        format!("DEAL_STAGE_{category_id}")
+    };
+    let stages: Value = client
+        .call_json(
+            "crm.status.list",
+            &json!({"filter": {"ENTITY_ID": directory}}),
+        )
+        .await?;
+    let stage = stages
+        .as_array()
+        .ok_or("Expected stages")?
+        .iter()
+        .find(|s| s["STATUS_ID"] == stage_id)
+        .ok_or("Stage not found")?;
+    let items: Value = client
+        .call_json(
+            "crm.item.list",
+            &json!({
+                "entityTypeId": 2,
+                "select": ["id", "title", "assignedById", "opportunity"],
+                "filter": {"stageId": stage["STATUS_ID"]}
+            }),
+        )
+        .await?;
+    let ids: Vec<_> = items["items"]
+        .as_array()
+        .ok_or("Expected rows")?
+        .iter()
+        .filter_map(|row| row.get("assignedById"))
+        .collect();
+    if !ids.is_empty() {
+        let users: Value = client
+            .call_json("user.get", &json!({"FILTER": {"ID": ids}}))
+            .await?;
+        for user in users.as_array().ok_or("Expected users")? {
+            println!("{}", user["ID"]);
+        }
+    }
+    ```
+
 {% endlist %}
 
 ## Продолжите изучение

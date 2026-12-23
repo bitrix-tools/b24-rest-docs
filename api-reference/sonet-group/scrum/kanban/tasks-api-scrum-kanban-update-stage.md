@@ -286,6 +286,22 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "stageId": 65,
+        "fields": {
+            "name": "Обновленная стадия",
+            "type": "WORK",
+            "color": "00C4FB",
+            "sort": 100
+        }
+    });
+    let result: Value = client.call_json("tasks.api.scrum.kanban.updateStage", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

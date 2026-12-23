@@ -333,6 +333,16 @@
     fmt.Println(item.ID, item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "fields": {"name": "НДС 13%", "rate": 13, "sort": 10, "active": true}
+    });
+    let result: Value = client.call_json("catalog.vat.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -263,6 +263,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"lid": 2227, "toSiteId": 157});
+    let result: Value = client.call_json("landing.landing.move", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

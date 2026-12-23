@@ -316,6 +316,22 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "code": "support_bot",
+            "botToken": std::env::var("B24_BOT_TOKEN")?,
+            "properties": {"name": "Support Bot", "workPosition": "AI Assistant"},
+            "type": "bot",
+            "eventMode": "fetch"
+        }
+    });
+    let result: Value = client.call_json("imbot.v2.Bot.register", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

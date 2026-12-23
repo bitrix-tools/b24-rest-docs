@@ -290,6 +290,14 @@
     fmt.Println(out.Item.ID, out.Item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": 6008209});
+    let result: Value = client.call_json("crm.smartprocess1038.field.custom.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

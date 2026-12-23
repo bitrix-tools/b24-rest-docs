@@ -380,6 +380,30 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 1,
+        "select": [
+            "id",
+            "name",
+            "type",
+            "structureId",
+            "parentId",
+            "description",
+            "accessCode",
+            "userCount",
+            "colorName",
+            "xmlId",
+            "createdAt",
+            "updatedAt"
+        ]
+    });
+    let result: Value = client.call_json("humanresources.node.children", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

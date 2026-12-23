@@ -290,6 +290,14 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"attachId": 1});
+    let result: Value = client.call_json("vote.AttachedVote.get", &params).await?;
+    ```
+
 {% endlist %}
 
 Пример вызова через элемент с опросом.
@@ -524,6 +532,18 @@
     // Ответ приходит как json.RawMessage — разберите его
     // в структуру под форму ответа, показанную ниже на этой странице.
     fmt.Printf("%s\n", res.Result)
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "moduleId": "Im",
+        "entityType": "Bitrix\\Vote\\Attachment\\ImMessageConnector",
+        "entityId": 13
+    });
+    let result: Value = client.call_json("vote.AttachedVote.get", &params).await?;
     ```
 
 {% endlist %}

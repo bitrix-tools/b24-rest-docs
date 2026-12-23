@@ -368,6 +368,18 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "createdFrom": "2026-12-15T00:00:00+03:00",
+        "select": ["id", "note"],
+        "order": {"id": "DESC"}
+    });
+    let result: Value = client.call_json("booking.waitlist.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

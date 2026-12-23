@@ -216,6 +216,14 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"TASK_ID": 3, "ATTACHMENT_ID": 28});
+    let result: Value = client.call_json("task.item.deletefile", &params).await?;
+    ```
+
 {% endlist %}
 
 

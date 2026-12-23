@@ -268,6 +268,16 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "select": ["name", "type", "description", "filterable", "sortable"]
+    });
+    let result: Value = client.call_json("crm.recyclebin.field.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -296,6 +296,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"select": ["name", "type", "title", "multiple", "editable"]});
+    let result: Value = client.call_json("crm.smartprocess1038.field.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

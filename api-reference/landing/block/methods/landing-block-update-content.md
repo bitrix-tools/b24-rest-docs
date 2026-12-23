@@ -280,6 +280,19 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "lid": 311,
+        "block": 6058,
+        "content": "<section class=\"g-pt-60 g-pb-60\"><div class=\"container\"><h2 class=\"landing-block-node-title\">Весенняя акция</h2><p class=\"landing-block-node-text\" bxstyle=\"color:#1d1d1d;\">Скидка 15% до конца месяца</p></div></section>",
+        "preventHistory": true
+    });
+    let result: Value = client.call_json("landing.block.updatecontent", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

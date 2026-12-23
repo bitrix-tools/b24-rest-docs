@@ -779,6 +779,58 @@
     print(f"Осталось: {rest:.2f} {item['currencyId']}")
     ```
 
+- Rust
+
+    [Подготовьте клиент Rust SDK](../../../sdk/b24rustsdk/index.md) и вставьте код в функцию `run` перед `Ok(())`.
+
+    Пример для целых сумм из статьи. Создайте поле `ufCrmMoneyPaid` на первом шаге.
+
+    ```rust
+    let id = 8423;
+    let data: Value = client
+        .call_json(
+            "crm.item.payment.list",
+            &json!({"entityTypeId": 2, "entityId": id}),
+        )
+        .await?;
+    let mut payments = data
+        .as_array()
+        .ok_or("Expected payments")?
+        .iter()
+        .filter(|p| p["paid"] == "Y");
+    let first = payments.next().ok_or("No paid invoices")?;
+    let currency = first["currency"].as_str().ok_or("Missing currency")?;
+    let mut total = 0_i64;
+    for p in std::iter::once(first).chain(payments) {
+        if p["currency"] != currency {
+            return Err("Currency mismatch".into());
+        }
+        let amount = p["sum"].as_i64().ok_or("Expected whole currency units")?;
+        total = total.checked_add(amount).ok_or("Amount overflow")?;
+    }
+    let _: Value = client
+        .call_json(
+            "crm.item.update",
+            &json!({
+                "entityTypeId": 2,
+                "id": id,
+                "fields": {"ufCrmMoneyPaid": format!("{total}|{currency}")}
+            }),
+        )
+        .await?;
+    let saved: Value = client
+        .call_json(
+            "crm.item.get",
+            &json!({"entityTypeId": 2, "id": id}),
+        )
+        .await?;
+    let item = &saved["item"];
+    if item["currencyId"] == currency {
+        let amount = item["opportunity"].as_f64().ok_or("Missing amount")?;
+        println!("{}", amount - total as f64);
+    }
+    ```
+
 {% endlist %}
 
 ## Продолжите изучение

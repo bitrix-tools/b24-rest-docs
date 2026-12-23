@@ -248,6 +248,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"DIALOG_ID": "chat1489", "PIN": "Y"});
+    let result: Value = client.call_json("im.recent.pin", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

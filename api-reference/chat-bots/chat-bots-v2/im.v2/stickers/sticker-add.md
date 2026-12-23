@@ -312,6 +312,14 @@
     fmt.Println(item.Pack.ID, item.Pack.Name, len(item.Stickers))
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"packId": 7, "packType": "custom", "uuids": ["sticker_token_2"]});
+    let result: Value = client.call_json("im.v2.Sticker.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -317,6 +317,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"select": ["name", "type", "title", "filterable", "sortable"]});
+    let result: Value = client.call_json("note.file.field.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

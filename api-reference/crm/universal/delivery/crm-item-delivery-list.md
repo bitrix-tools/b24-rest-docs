@@ -323,6 +323,18 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "entityId": 13127,
+        "entityTypeId": 2,
+        "filter": {"@id": [4077, 4078]}
+    });
+    let result: Value = client.call_json("crm.item.delivery.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

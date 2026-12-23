@@ -454,6 +454,38 @@
         echo $e->getMessage();
     }
     ```
+- Rust
+
+    [Подготовьте клиент Rust SDK](../../../sdk/b24rustsdk/index.md) и вставьте код в функцию `run` перед `Ok(())`.
+
+    Пример обрабатывает первую страницу каждого списка.
+
+    ```rust
+    let data: Value = client
+        .call_json("crm.category.list", &json!({"entityTypeId": 3}))
+        .await?;
+    let category = data["categories"]
+        .as_array()
+        .ok_or("Expected categories")?
+        .iter()
+        .find(|c| c["code"] == "CATALOG_CONTRACTOR_CONTACT")
+        .and_then(|c| c["id"].as_u64())
+        .ok_or("No contractor category")?;
+    let data: Value = client
+        .call_json(
+            "crm.item.list",
+            &json!({
+                "entityTypeId": 3,
+                "filter": {"categoryId": category},
+                "select": ["id", "name", "lastName", "categoryId"]
+            }),
+        )
+        .await?;
+    for contractor in data["items"].as_array().ok_or("Expected contacts")? {
+        println!("{}", contractor["id"]);
+    }
+    ```
+
 {% endlist %}
 
 ## Продолжите изучение

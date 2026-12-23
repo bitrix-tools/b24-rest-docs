@@ -254,6 +254,18 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "TEMPLATE_ID": 1,
+        "DOCUMENT_ID": ["crm", "CCrmDocumentLead", "LEAD_1"],
+        "PARAMETERS": {"Parameter1": "user_1"}
+    });
+    let result: Value = client.call_json("bizproc.workflow.start", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

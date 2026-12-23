@@ -224,6 +224,13 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let result: Value = client.call_json("crm.enum.activitystatus", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

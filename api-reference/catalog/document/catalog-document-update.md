@@ -332,6 +332,20 @@
     fmt.Println(item.ID, item.DateModify)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 381,
+        "fields": {
+            "commentary": "Скорректировали дату документа",
+            "dateDocument": "2026-11-06T10:00:00+03:00"
+        }
+    });
+    let result: Value = client.call_json("catalog.document.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -267,6 +267,14 @@
     fmt.Println(item.ID, item.Title)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": 1});
+    let result: Value = client.call_json("crm.emailtemplate.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

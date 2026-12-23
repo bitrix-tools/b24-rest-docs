@@ -242,6 +242,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 123});
+    let result: Value = client.call_json("crm.status.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 Удаление системного элемента с флагом `FORCED`.
@@ -448,6 +456,14 @@
     	return fmt.Errorf("разбор ответа: %w", err)
     }
     fmt.Println("выполнено:", ok)
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 123, "params": {"FORCED": "Y"}});
+    let result: Value = client.call_json("crm.status.delete", &params).await?;
     ```
 
 {% endlist %}

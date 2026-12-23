@@ -349,6 +349,22 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "lid": 349,
+        "fields": {
+            "TITLE": "Весенняя акция 2026",
+            "CODE": "spring-sale-2026",
+            "DESCRIPTION": "Обновленное описание страницы акции",
+            "XML_ID": "promo-2026-landing"
+        }
+    });
+    let result: Value = client.call_json("landing.landing.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

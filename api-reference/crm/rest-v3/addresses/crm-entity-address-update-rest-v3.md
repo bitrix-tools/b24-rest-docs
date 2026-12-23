@@ -307,6 +307,17 @@
     fmt.Println(result.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 633,
+        "fields": {"address2": "офис 10", "postalCode": "191186"}
+    });
+    let result: Value = client.call_json("crm.contact.address.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

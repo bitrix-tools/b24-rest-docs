@@ -217,6 +217,23 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "CODE": "212",
+            "MEASURE_TITLE": "Ватт",
+            "SYMBOL_RUS": "Вт",
+            "SYMBOL_INTL": "W",
+            "SYMBOL_LETTER_INTL": "WTT",
+            "IS_DEFAULT": "N"
+        }
+    });
+    let result: Value = client.call_json("crm.measure.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Продолжите изучение

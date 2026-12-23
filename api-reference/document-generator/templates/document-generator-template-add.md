@@ -411,6 +411,30 @@
     fmt.Println(item.ID, item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "name": "SUPPLY_CONTRACT Template",
+            "file": [
+                "supply_contract.docx",
+                std::env::var("B24_FILE_BASE64")?
+            ],
+            "numeratorId": 1,
+            "region": "ru",
+            "code": "REST_TEMPLATE",
+            "users": ["UA"],
+            "active": "Y",
+            "withStamps": "N",
+            "sort": 500,
+            "timezone": "Europe/Moscow"
+        }
+    });
+    let result: Value = client.call_json("documentgenerator.template.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

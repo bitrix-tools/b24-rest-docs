@@ -324,6 +324,19 @@
     fmt.Println(item.Success, item.To)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "from": "user@example.com",
+        "to": ["client@example.com"],
+        "subject": "Коммерческое предложение",
+        "body": "Здравствуйте. Отправляю материалы."
+    });
+    let result: Value = client.call_json("mail.message.send", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

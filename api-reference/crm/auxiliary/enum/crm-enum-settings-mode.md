@@ -216,6 +216,13 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let result: Value = client.call_json("crm.enum.settings.mode", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

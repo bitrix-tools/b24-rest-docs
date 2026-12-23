@@ -259,6 +259,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"DEPARTMENT_ID": 15});
+    let result: Value = client.call_json("timeman.timecontrol.reports.users.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

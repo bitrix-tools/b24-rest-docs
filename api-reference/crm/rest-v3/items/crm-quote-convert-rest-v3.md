@@ -275,6 +275,14 @@
     fmt.Println(deal.ID)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": 37, "entityTypeId": 2});
+    let result: Value = client.call_json("crm.quote.convert", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

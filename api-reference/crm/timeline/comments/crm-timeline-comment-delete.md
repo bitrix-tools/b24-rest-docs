@@ -247,6 +247,14 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 999, "ownerTypeId": 2, "ownerId": 10});
+    let result: Value = client.call_json("crm.timeline.comment.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

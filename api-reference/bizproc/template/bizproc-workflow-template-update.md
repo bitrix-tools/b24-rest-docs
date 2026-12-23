@@ -225,6 +225,21 @@
     fmt.Println("результат:", value)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "ID": 525,
+        "FIELDS": {
+            "NAME": "Вывести время",
+            "DESCRIPTION": "Шаблон показывает сообщение с локальным и серверным временем",
+            "AUTO_EXECUTE": "0"
+        }
+    });
+    let result: Value = client.call_json("bizproc.workflow.template.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

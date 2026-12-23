@@ -505,6 +505,28 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "lid": 313,
+        "block": 6134,
+        "data": {
+            ".landing-block-node-text": {
+                "classList": [
+                    "landing-block-node-text",
+                    "g-color-white",
+                    "text-right"
+                ],
+                "affect": ["text-align", "color"],
+                "style": {"font-weight": "700"}
+            }
+        }
+    });
+    let result: Value = client.call_json("landing.block.updateStyles", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

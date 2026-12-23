@@ -231,6 +231,14 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"entityTypeId": 1});
+    let result: Value = client.call_json("crm.duplicate.volatileType.fields", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

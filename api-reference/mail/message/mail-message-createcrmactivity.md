@@ -247,6 +247,14 @@
     fmt.Println("выполнено:", item.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"messageId": 15});
+    let result: Value = client.call_json("mail.message.createcrmactivity", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

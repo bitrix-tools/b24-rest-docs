@@ -339,6 +339,14 @@
     fmt.Println(item.ID, item.Active)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"params": {"groupId": 622, "select": ["DEPARTMENTS", "TAGS"]}});
+    let result: Value = client.call_json("socialnetwork.api.workgroup.get", &params).await?;
+    ```
+
 {% endlist %}
 
 {% include [Сноска о примерах](../../_includes/examples.md) %}

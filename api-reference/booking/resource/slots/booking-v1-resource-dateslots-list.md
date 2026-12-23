@@ -269,6 +269,20 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "resourceId": 15,
+        "dateFrom": "2026-12-28",
+        "dateTo": "2027-01-10"
+    });
+    let page = client.call("booking.v1.resource.dateslots.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

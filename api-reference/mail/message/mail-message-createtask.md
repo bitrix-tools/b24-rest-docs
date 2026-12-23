@@ -280,6 +280,18 @@
     fmt.Println(item.Success, item.TaskID)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "messageId": 15,
+        "title": "Подготовить договор",
+        "responsibleId": 7
+    });
+    let result: Value = client.call_json("mail.message.createtask", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -297,6 +297,17 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "TASKID": 691,
+        "ARFIELDS": {"SECONDS": 113, "COMMENT_TEXT": "текст комментария"}
+    });
+    let result: Value = client.call_json("task.elapseditem.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

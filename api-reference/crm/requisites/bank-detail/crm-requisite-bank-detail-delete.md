@@ -222,6 +222,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 357});
+    let result: Value = client.call_json("crm.requisite.bankdetail.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

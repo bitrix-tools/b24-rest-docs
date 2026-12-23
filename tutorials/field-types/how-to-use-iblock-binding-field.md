@@ -168,6 +168,13 @@
     print(catalogs["catalogs"])
     ```
 
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("lists.get", &json!({"IBLOCK_TYPE_ID": "lists"})).await?;
+    let result2: Value = client.call_json("catalog.catalog.list", &json!({})).await?;
+    ```
+
 {% endlist %}
 
 Сокращенный ответ [lists.get](../../api-reference/lists/lists/lists-get.md):
@@ -323,6 +330,29 @@
     print(list_field_id, product_field_id)
     ```
 
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("crm.deal.userfield.add", &json!({
+        "fields": {
+            "FIELD_NAME": "UF_CRM_IB_LIST",
+            "USER_TYPE_ID": "iblock_element",
+            "MULTIPLE": "N",
+            "EDIT_FORM_LABEL": {"ru": "Элемент списка", "en": "List element"},
+            "SETTINGS": {"IBLOCK_ID": 123, "DISPLAY": "UI"}
+        }
+    })).await?;
+    let result2: Value = client.call_json("crm.deal.userfield.add", &json!({
+        "fields": {
+            "FIELD_NAME": "UF_CRM_IB_PROD",
+            "USER_TYPE_ID": "iblock_element",
+            "MULTIPLE": "Y",
+            "EDIT_FORM_LABEL": {"ru": "Товары каталога", "en": "Catalog products"},
+            "SETTINGS": {"IBLOCK_ID": 25, "DISPLAY": "UI"}
+        }
+    })).await?;
+    ```
+
 {% endlist %}
 
 Ответ содержит идентификатор поля:
@@ -449,6 +479,17 @@
     product_ids = [product["id"] for product in products["products"][:2]]
 
     print(element_id, product_ids)
+    ```
+
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("lists.element.get", &json!({"IBLOCK_TYPE_ID": "lists", "IBLOCK_ID": 123})).await?;
+    let result2: Value = client.call_json("catalog.product.list", &json!({
+        "select": ["id", "iblockId", "name"],
+        "filter": {"iblockId": 25},
+        "start": 0
+    })).await?;
     ```
 
 {% endlist %}
@@ -640,6 +681,17 @@
     )
     ```
 
+- Rust
+
+    ```rust
+    // Сверьте ID сделки и значения полей на тестовом портале.
+    // Используйте только проверенные ID списка и каталога.
+    let result: Value = client.call_json("crm.deal.update", &json!({
+        "id": 8415,
+        "fields": {"UF_CRM_IB_LIST": std::env::var("ELEMENT_ID")?.parse::<u64>()?, "UF_CRM_IB_PROD": [7075, 7076]}
+    })).await?;
+    ```
+
 {% endlist %}
 
 Сокращенный ответ:
@@ -758,6 +810,12 @@
 
     print(elements[0]["NAME"] if elements else None)
     print(bound_products)
+    ```
+
+- Rust
+
+    ```rust
+    let result: Value = client.call_json("crm.deal.get", &json!({"id": 8415})).await?;
     ```
 
 {% endlist %}

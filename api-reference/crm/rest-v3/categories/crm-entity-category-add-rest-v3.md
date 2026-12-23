@@ -336,6 +336,14 @@
     fmt.Println(created.ID)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"fields": {"name": "Закупки оборудования", "sort": 600}});
+    let result: Value = client.call_json("crm.smartprocess1038.category.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

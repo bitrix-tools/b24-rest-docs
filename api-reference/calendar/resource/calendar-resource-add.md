@@ -222,6 +222,14 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"name": "My resource title"});
+    let result: Value = client.call_json("calendar.resource.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

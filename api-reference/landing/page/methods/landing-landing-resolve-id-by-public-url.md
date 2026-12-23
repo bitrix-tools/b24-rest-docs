@@ -253,6 +253,14 @@
     fmt.Println("результат:", value)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"landingUrl": "/catalog/sale/", "siteId": 1817});
+    let result: Value = client.call_json("landing.landing.resolveIdByPublicUrl", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

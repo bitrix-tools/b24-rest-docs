@@ -212,6 +212,16 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"order": {"ID": "ASC"}, "filter": {"NAME": "CRM_COMPANY"}});
+    let page = client.call("crm.persontype.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 

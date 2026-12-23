@@ -372,6 +372,21 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "entityTypeId": 1,
+        "entityId": 1,
+        "order": {"created": "desc"},
+        "start": 0
+    });
+    let page = client.call("crm.timeline.logmessage.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

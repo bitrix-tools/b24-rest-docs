@@ -28,6 +28,7 @@
 || `PHP CRest` | [CRest PHP SDK](../sdk/crest-php-sdk/index.md) | Серверный PHP, вызовы через один метод `CRest::call` | [Входящий вебхук](../local-integrations/local-webhooks.md) или [OAuth 2.0](../settings/oauth/index.md) ||
 || `Python` | [B24PySDK](../sdk/b24pysdk/index.md) | Серверный Python | [Входящий вебхук](../local-integrations/local-webhooks.md) или [OAuth 2.0](../settings/oauth/index.md) ||
 || `Go` | [B24GoSDK](../sdk/b24gosdk/index.md) | Серверный Go, вызов метода по имени | [Входящий вебхук](../local-integrations/local-webhooks.md) или [OAuth 2.0](../settings/oauth/index.md) ||
+|| `Rust` | [B24RustSDK](../sdk/b24rustsdk/index.md) | Серверный Rust, вызов метода по имени | [Входящий вебхук](../local-integrations/local-webhooks.md) или [OAuth 2.0](../settings/oauth/index.md) ||
 |#
 
 Набор вкладок отличается на разных страницах: на каждой есть только те примеры, которые подготовлены для конкретного метода. Если примера на B24PhpSDK нет, используйте CRest или соберите вызов по описанию параметров метода.
@@ -132,6 +133,7 @@ https://**put_your_bitrix24_address**/rest/crm.item.add
 || `PHP CRest` | Строка `require_once('crest.php')` и вызов `CRest::call` | Файлы SDK на сервере и заполненный `settings.php` — [{#T}](../sdk/crest-php-sdk/index.md). Для работы через приложение установите его: при установке CRest получает токены ||
 || `Python` | Вызов через `client` | Клиент — [{#T}](../sdk/b24pysdk/index.md) ||
 || `Go` | Вызов через `client` и `ctx` | Клиент и контекст — [{#T}](../sdk/b24gosdk/index.md) ||
+|| `Rust` | Асинхронный вызов через `client` | Проект с Tokio и клиент — [{#T}](../sdk/b24rustsdk/index.md) ||
 |#
 
 Примеры на вкладках `JS (TS)`, `JS (UMD)` и `JS` рассчитаны на приложение, открытое во фрейме внутри интерфейса Битрикс24: `$b24` в них — объект `B24Frame`, его создает функция `initializeB24Frame`. Для серверного кода на Node.js нужен другой класс подключения — `B24Hook` или `B24OAuth`, они описаны в статье [{#T}](../sdk/b24jssdk/index.md).

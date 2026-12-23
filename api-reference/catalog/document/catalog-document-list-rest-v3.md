@@ -401,6 +401,19 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "select": ["id", "docType", "title", "status", "total"],
+        "filter": [["docType", "=", "A"], ["status", "=", false]],
+        "order": {"id": "desc"},
+        "pagination": {"limit": 2}
+    });
+    let result: Value = client.call_json("catalog.document.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

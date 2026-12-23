@@ -285,6 +285,14 @@
     fmt.Println(item.Name, item.New)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"section": "text"});
+    let result: Value = client.call_json("landing.block.getrepository", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

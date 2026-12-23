@@ -248,6 +248,29 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "botId": 456,
+        "botToken": std::env::var("B24_BOT_TOKEN")?,
+        "dialogId": "chat20921",
+        "fields": {
+            "message": "Вложение с цветом primary",
+            "attach": {
+                "COLOR_TOKEN": "primary",
+                "BLOCKS": [
+                    {
+                        "MESSAGE": "API будет доступно в обновлении [B]im 24.0.0[/B]"
+                    }
+                ]
+            }
+        }
+    });
+    let result: Value = client.call_json("imbot.v2.Chat.Message.send", &params).await?;
+    ```
+
 {% endlist %}
 
 ### Краткая форма ATTACH

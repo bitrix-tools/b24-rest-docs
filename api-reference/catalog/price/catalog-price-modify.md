@@ -450,6 +450,37 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "product": {
+                "id": 8,
+                "prices": [
+                    {
+                        "catalogGroupId": 1,
+                        "currency": "RUB",
+                        "price": 2001
+                    },
+                    {
+                        "catalogGroupId": 3,
+                        "currency": "RUB",
+                        "price": 2001
+                    },
+                    {
+                        "catalogGroupId": 5,
+                        "currency": "RUB",
+                        "price": 2001
+                    }
+                ]
+            }
+        }
+    });
+    let result: Value = client.call_json("catalog.price.modify", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

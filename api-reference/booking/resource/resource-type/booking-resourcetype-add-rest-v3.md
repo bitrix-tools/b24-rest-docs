@@ -429,6 +429,16 @@
     fmt.Printf("%+v\n", item)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "fields": {"name": "W-test v3 Кабинет", "code": "w-test-v3-room"}
+    });
+    let result: Value = client.call_json("booking.resourcetype.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

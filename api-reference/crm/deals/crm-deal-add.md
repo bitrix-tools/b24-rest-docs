@@ -610,6 +610,44 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "FIELDS": {
+            "TITLE": "Новая сделка #1",
+            "TYPE_ID": "COMPLEX",
+            "CATEGORY_ID": 0,
+            "STAGE_ID": "PREPARATION",
+            "IS_RECURRING": "N",
+            "IS_RETURN_CUSTOMER": "Y",
+            "IS_REPEATED_APPROACH": "Y",
+            "PROBABILITY": 99,
+            "CURRENCY_ID": "EUR",
+            "OPPORTUNITY": 1000000,
+            "IS_MANUAL_OPPORTUNITY": "Y",
+            "TAX_VALUE": 0.1,
+            "COMPANY_ID": 9,
+            "CONTACT_IDS": [84, 83],
+            "BEGINDATE": "2030-03-01T12:00:00+03:00",
+            "CLOSEDATE": "2030-03-11T12:00:00+03:00",
+            "OPENED": "Y",
+            "CLOSED": "N",
+            "COMMENTS": "Пример комментария",
+            "SOURCE_ID": "CALLBACK",
+            "SOURCE_DESCRIPTION": "Дополнительно об источнике",
+            "ADDITIONAL_INFO": "Дополнительная информация",
+            "UTM_SOURCE": "google",
+            "UTM_MEDIUM": "CPC",
+            "PARENT_ID_1220": 22,
+            "UF_CRM_1721244482250": "Привет мир!"
+        },
+        "PARAMS": {"REGISTER_SONET_EVENT": "N"}
+    });
+    let result: Value = client.call_json("crm.deal.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

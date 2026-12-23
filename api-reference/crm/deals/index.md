@@ -319,6 +319,18 @@
     echo '</PRE>';
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "entityTypeId": 2,
+        "id": 233,
+        "fields": {"STAGE_ID": "EXECUTING", "categoryId": 0}
+    });
+    let result: Value = client.call_json("crm.item.update", &params).await?;
+    ```
+
 {% endlist %}
 
 Перемещение сделки вызывает событие [onCrmDealMoveToCategory](./events/on-crm-deal-move-to-category.md), а не [onCrmDealUpdate](./events/on-crm-deal-update.md). Пример запроса и разбор ответа есть на странице метода [crm.item.update](../universal/crm-item-update.md).

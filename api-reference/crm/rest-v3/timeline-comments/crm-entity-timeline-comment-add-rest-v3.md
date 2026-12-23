@@ -325,6 +325,19 @@
     fmt.Println(created.ID)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "fields": {
+            "ownerId": 741,
+            "text": "Отправили коммерческое предложение, ждем ответа до 1 декабря"
+        }
+    });
+    let result: Value = client.call_json("crm.deal.timeline.comment.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

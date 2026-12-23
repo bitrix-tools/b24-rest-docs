@@ -278,6 +278,24 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "fields": {
+            "TYPE_ID": "1C",
+            "NAME": "Дело 1C",
+            "ICON_FILE": [
+                "icon.png",
+                "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="
+            ],
+            "IS_CONFIGURABLE_TYPE": "N"
+        }
+    });
+    let result: Value = client.call_json("crm.activity.type.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

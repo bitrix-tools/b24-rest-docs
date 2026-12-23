@@ -317,6 +317,20 @@
     fmt.Println(result.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 1107,
+        "fields": {
+            "template": "{PREFIX}-{NUMBER}/{YEAR}",
+            "settings": {"prefix": {"prefix": "МСК"}}
+        }
+    });
+    let result: Value = client.call_json("crm.document.template.numerator.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -261,6 +261,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"extras": {"leadCustomerType": 2}});
+    let result: Value = client.call_json("crm.lead.details.configuration.forceCommonScopeForAll", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

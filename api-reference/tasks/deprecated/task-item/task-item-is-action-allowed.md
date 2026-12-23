@@ -186,6 +186,14 @@
     echo '</PRE>';
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"TASKID": 13, "ACTION": 6});
+    let result: Value = client.call_json("task.item.isactionallowed", &params).await?;
+    ```
+
 {% endlist %}
 
 

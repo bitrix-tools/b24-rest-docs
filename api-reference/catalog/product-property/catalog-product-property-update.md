@@ -391,6 +391,23 @@
     fmt.Println(item.Active, item.ColCount)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 115,
+        "fields": {
+            "iblockId": 19,
+            "name": "Размер",
+            "propertyType": "L",
+            "isRequired": "Y",
+            "active": "Y"
+        }
+    });
+    let result: Value = client.call_json("catalog.productProperty.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

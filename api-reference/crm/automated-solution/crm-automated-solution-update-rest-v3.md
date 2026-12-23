@@ -324,6 +324,20 @@
     fmt.Println(updated.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 15,
+        "fields": {
+            "description": "Заявки поставщикам, договоры и счета",
+            "primarySmartProcessTypeIds": [1038, 1046]
+        }
+    });
+    let result: Value = client.call_json("crm.automatedsolution.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

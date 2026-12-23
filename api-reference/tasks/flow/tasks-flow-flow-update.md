@@ -525,6 +525,26 @@
     fmt.Println(item.ID, item.CreatorID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "flowData": {
+            "id": 517,
+            "name": "Updated Flow Name",
+            "description": "Updated description",
+            "plannedCompletionTime": 7200,
+            "distributionType": "manually",
+            "responsibleList": [["user", "3"]],
+            "taskCreators": [["meta-user", "all-users"]],
+            "matchWorkTime": 1,
+            "notifyAtHalfTime": 0
+        }
+    });
+    let result: Value = client.call_json("tasks.flow.Flow.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

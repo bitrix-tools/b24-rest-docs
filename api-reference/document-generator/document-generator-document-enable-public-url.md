@@ -240,6 +240,14 @@
     fmt.Println(item.PublicUrl)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 51, "status": 1});
+    let result: Value = client.call_json("documentgenerator.document.enablepublicurl", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

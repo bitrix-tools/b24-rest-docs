@@ -252,6 +252,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"resourceId": 15});
+    let result: Value = client.call_json("booking.v1.resource.slots.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

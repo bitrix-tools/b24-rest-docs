@@ -290,6 +290,20 @@ Array
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "PLACEMENT": "PAGE_BACKGROUND_WORKER",
+        "HANDLER": "https://app.example/widgets/background-handler.php",
+        "OPTIONS": {
+            "errorHandlerUrl": "https://app.example/widgets/background-error.php"
+        }
+    });
+    let result: Value = client.call_json("placement.bind", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Связь с другими объектами

@@ -284,6 +284,22 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "select": [
+            "name",
+            "type",
+            "requiredGroups",
+            "editableGroups",
+            "filterable"
+        ]
+    });
+    let result: Value = client.call_json("catalog.store.field.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

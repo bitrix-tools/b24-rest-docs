@@ -147,6 +147,7 @@ https://**put_your_bitrix24_address**/rest/api/**put_your_user_id_here**/**put_y
 
 #|
 || **SDK** | **Поддержка REST 3.0** ||
+|| [bitrix24](../sdk/b24rustsdk/index.md), Rust | Есть. Используйте отдельный клиент с адресом вебхука с сегментом `/rest/api/` или `Client::from_session_v3` для OAuth. Для пакетных запросов используйте `call_batch_v3`. ||
 || [b24gosdk](../sdk/b24gosdk/index.md), Go | Есть. Передайте базовый адрес с сегментом `/rest/api/`, больше ничего настраивать не нужно ||
 || [b24pysdk](../sdk/b24pysdk/index.md), Python | Есть. Передайте параметр `prefer_version=3` при создании клиента: `Client(..., prefer_version=3)`.
 
@@ -158,7 +159,7 @@ https://**put_your_bitrix24_address**/rest/api/**put_your_user_id_here**/**put_y
 
 {% note warning "" %}
 
-Постраничный обход и `batch` в b24gosdk и b24pysdk работают только со старой версией REST. На REST 3.0 вызывайте методы по одному, без `batch` и автоматического обхода страниц SDK.
+Постраничный обход и `batch` в b24gosdk и b24pysdk работают только со старой версией REST. В этих двух SDK на REST 3.0 вызывайте методы по одному, без `batch` и автоматического обхода страниц SDK.
 
 {% endnote %}
 

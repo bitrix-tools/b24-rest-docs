@@ -447,6 +447,23 @@
     fmt.Println(task.ID, task.Title)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "templateId": 125,
+        "fields": {
+            "title": "Подготовить отчет",
+            "deadline": "2026-12-31T18:00:00+03:00",
+            "priority": "high"
+        },
+        "withSubTasks": true,
+        "view": true
+    });
+    let result: Value = client.call_json("tasks.template.task.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

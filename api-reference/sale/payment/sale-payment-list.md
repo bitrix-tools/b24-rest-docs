@@ -657,6 +657,65 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "select": [
+            "paySystemXmlId",
+            "paySystemIsCash",
+            "accountNumber",
+            "id",
+            "orderId",
+            "paid",
+            "datePaid",
+            "empPaidId",
+            "paySystemId",
+            "psStatus",
+            "psStatusCode",
+            "psStatusDescription",
+            "psStatusMessage",
+            "psSum",
+            "psCurrency",
+            "psResponseDate",
+            "payVoucherNum",
+            "payVoucherDate",
+            "datePayBefore",
+            "dateBill",
+            "xmlId",
+            "sum",
+            "currency",
+            "paySystemName",
+            "companyId",
+            "payReturnNum",
+            "priceCod",
+            "payReturnDate",
+            "empReturnId",
+            "payReturnComment",
+            "responsibleId",
+            "empResponsibleId",
+            "dateResponsibleId",
+            "isReturn",
+            "comments",
+            "updated1c",
+            "id1c",
+            "version1c",
+            "externalPayment",
+            "psInvoiceId",
+            "marked",
+            "reasonMarked",
+            "dateMarked",
+            "empMarkedId"
+        ],
+        "filter": {"<id": 10, "paid": "N"},
+        "order": {"id": "desc"}
+    });
+    let page = client.call("sale.payment.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

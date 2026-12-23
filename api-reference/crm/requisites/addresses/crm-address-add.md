@@ -353,6 +353,27 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "TYPE_ID": 1,
+            "ENTITY_TYPE_ID": 8,
+            "ENTITY_ID": 1,
+            "ADDRESS_1": "проспект Мира, 4",
+            "ADDRESS_2": "Калининградский областной драматический театр",
+            "CITY": "Калининград",
+            "POSTAL_CODE": "236036",
+            "REGION": "городской округ Калининград",
+            "PROVINCE": "Калининградская область",
+            "COUNTRY": "Россия"
+        }
+    });
+    let result: Value = client.call_json("crm.address.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

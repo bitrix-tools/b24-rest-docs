@@ -244,6 +244,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"type": "user", "ownerId": 2, "id": 521});
+    let result: Value = client.call_json("calendar.section.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

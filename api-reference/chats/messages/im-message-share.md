@@ -258,6 +258,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"MESSAGE_ID": 34261, "DIALOG_ID": "chat2941", "TYPE": "TASK"});
+    let result: Value = client.call_json("im.message.share", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

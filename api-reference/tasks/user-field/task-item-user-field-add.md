@@ -544,6 +544,29 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "PARAMS": {
+            "USER_TYPE_ID": "string",
+            "FIELD_NAME": "UF_TASK_CLIENT_REQUEST",
+            "XML_ID": "UF_TASK_CLIENT_REQUEST",
+            "EDIT_FORM_LABEL": {"ru": "Запрос клиента", "en": "Client request"},
+            "LABEL": "Запрос клиента",
+            "SORT": 220,
+            "MULTIPLE": "N",
+            "MANDATORY": "Y",
+            "SETTINGS": {
+                "DEFAULT_VALUE": "Уточнить цель и ожидаемый результат",
+                "ROWS": 10
+            }
+        }
+    });
+    let result: Value = client.call_json("task.item.userfield.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

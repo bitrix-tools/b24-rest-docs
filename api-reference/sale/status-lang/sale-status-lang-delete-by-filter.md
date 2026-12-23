@@ -313,6 +313,14 @@ fields: {
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"fields": {"statusId": "RD", "lid": "la", "name": "-"}});
+    let result: Value = client.call_json("sale.statusLang.deleteByFilter", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

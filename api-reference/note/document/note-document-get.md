@@ -281,6 +281,14 @@
     fmt.Println(item.ID, item.CollectionID)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": 42});
+    let result: Value = client.call_json("note.document.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

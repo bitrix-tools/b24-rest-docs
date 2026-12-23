@@ -609,6 +609,40 @@
     fmt.Println(item.ID, item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "iblockId": 27,
+            "name": "Футболка красная, M",
+            "parentId": 7603,
+            "active": "Y",
+            "code": "tshirt-red-m",
+            "xmlId": "tshirt-red-m",
+            "sort": 100,
+            "measure": 9,
+            "vatId": 3,
+            "vatIncluded": "Y",
+            "purchasingPrice": 800,
+            "purchasingCurrency": "RUB",
+            "quantity": 25,
+            "weight": 200,
+            "width": 500,
+            "length": 700,
+            "height": 20,
+            "previewText": "Хлопок 100%",
+            "previewPicture": {
+                "fileData": ["tshirt-red.png", std::env::var("B24_FILE_BASE64")?]
+            },
+            "property907": 1603,
+            "property891": "Красный"
+        }
+    });
+    let result: Value = client.call_json("catalog.product.offer.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

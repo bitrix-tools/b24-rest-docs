@@ -255,6 +255,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"folderId": 737});
+    let result: Value = client.call_json("landing.site.unPublicFolder", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

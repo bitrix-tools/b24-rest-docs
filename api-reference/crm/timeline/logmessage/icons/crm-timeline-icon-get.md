@@ -243,6 +243,14 @@
     fmt.Println(item.Code, item.IsSystem)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"code": "custom-info"});
+    let result: Value = client.call_json("crm.timeline.icon.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

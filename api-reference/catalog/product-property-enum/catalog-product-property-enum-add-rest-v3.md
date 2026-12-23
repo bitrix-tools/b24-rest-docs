@@ -338,6 +338,21 @@
     fmt.Println(item.ID, item.Value)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "fields": {
+            "propertyId": 1285,
+            "value": "Желтый",
+            "xmlId": "color-yellow",
+            "sort": 300
+        }
+    });
+    let result: Value = client.call_json("catalog.product.property.enum.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

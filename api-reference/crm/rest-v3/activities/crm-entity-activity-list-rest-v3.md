@@ -409,6 +409,19 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "filter": [["ownerId", "=", 41], ["isCompleted", "=", false]],
+        "select": ["id", "subject", "isCompleted", "deadlineTime"],
+        "order": {"deadlineTime": "asc"},
+        "pagination": {"limit": 50}
+    });
+    let result: Value = client.call_json("crm.smartprocess1038.activity.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -435,6 +435,25 @@ SDK выполняют исходящие вызовы REST. Входящие с
         $store->saveBot((int)$result['bot']['id']);
     }
     ```
+- Rust
+
+    ```rust
+    // OAuth · REST v1
+    let result: Value = client.call_json("imbot.v2.Bot.register", &json!({
+        "fields": {
+            "code": "reporter",
+            "type": "bot",
+            "eventMode": "webhook",
+            "webhookUrl": std::env::var("HANDLER_URL")?,
+            "properties": {
+                "name": "Докладун",
+                "workPosition": "Докладываю о просроченных задачах",
+                "color": "aqua"
+            }
+        }
+    })).await?;
+    ```
+
 {% endlist %}
 
 Успешный ответ содержит объект бота. Сохраните `result.bot.id` — он понадобится, если приложение регистрирует несколько ботов.
@@ -535,6 +554,19 @@ SDK выполняют исходящие вызовы REST. Входящие с
         ]);
     }
     ```
+- Rust
+
+    ```rust
+    // OAuth · REST v1
+    let result: Value = client.call_json("imbot.v2.Chat.Message.send", &json!({
+        "botId": std::env::var("BOT_ID")?.parse::<u64>()?,
+        "dialogId": std::env::var("DIALOG_ID")?,
+        "fields": {
+            "message": "Привет! Я Докладун. Спросите [send=что горит]Что горит?[/send]"
+        }
+    })).await?;
+    ```
+
 {% endlist %}
 
 Успешный ответ содержит идентификатор отправленного сообщения:
@@ -706,6 +738,28 @@ SDK выполняют исходящие вызовы REST. Входящие с
         ]);
     }
     ```
+- Rust
+
+    ```rust
+    // OAuth · REST v1
+    let result: Value = client.call_json("tasks.task.list", &json!({
+        "filter": {
+            "RESPONSIBLE_ID": std::env::var("USER_ID")?.parse::<u64>()?,
+            "<DEADLINE": std::env::var("NOW_ISO8601")?,
+            "!REAL_STATUS": [4, 5]
+        },
+        "select": ["ID", "TITLE", "DEADLINE"],
+        "order": {"DEADLINE": "asc"}
+    })).await?;
+    let tasks = result["tasks"].as_array().ok_or("Missing tasks")?;
+    let message = format!("Просрочено на странице: {}", tasks.len());
+    let result2: Value = client.call_json("imbot.v2.Chat.Message.send", &json!({
+        "botId": std::env::var("BOT_ID")?.parse::<u64>()?,
+        "dialogId": std::env::var("DIALOG_ID")?,
+        "fields": {"message": message}
+    })).await?;
+    ```
+
 {% endlist %}
 
 Ответ `tasks.task.list` сокращен до полей, которые использует бот:

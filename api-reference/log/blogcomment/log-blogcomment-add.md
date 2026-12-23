@@ -286,6 +286,24 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "POST_ID": 403,
+        "TEXT": "Комментарий к посту",
+        "USER_ID": 27,
+        "FILES": [
+            [
+                "example.txt",
+                "SXQncyBhIHRlc3QgZmlsZSBmb3IgQml0cml4IFJlc3QgQVBJLg=="
+            ]
+        ]
+    });
+    let result: Value = client.call_json("log.blogcomment.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

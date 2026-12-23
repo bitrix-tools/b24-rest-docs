@@ -168,6 +168,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({"code": "md5_action"});
+    let result: Value = client.call_json("bizproc.activity.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

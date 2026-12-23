@@ -263,6 +263,14 @@
     fmt.Println("ключ создан, ID:", id)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({"fields": {"ACTIVE": "Y"}});
+    let result: Value = client.call_json("biconnector.key.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

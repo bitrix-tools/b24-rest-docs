@@ -324,6 +324,28 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "select": [
+            "ID",
+            "MODIFIED",
+            "OWNED_UNTIL",
+            "MODULE_ID",
+            "ENTITY",
+            "DOCUMENT_ID",
+            "STARTED",
+            "STARTED_BY",
+            "TEMPLATE_ID"
+        ],
+        "order": {"STARTED": "DESC"},
+        "filter": {">STARTED_BY": 0}
+    });
+    let result: Value = client.call_json("bizproc.workflow.instances", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

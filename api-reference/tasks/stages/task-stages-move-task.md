@@ -275,6 +275,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 1, "stageId": 2, "before": 3});
+    let result: Value = client.call_json("task.stages.movetask", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

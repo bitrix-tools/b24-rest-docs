@@ -267,6 +267,14 @@
     fmt.Println("получено:", len(items))
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"GROUP_ID": 69, "USER_ID": [1271, 1272], "ROLE": "E"});
+    let result: Value = client.call_json("sonet_group.user.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

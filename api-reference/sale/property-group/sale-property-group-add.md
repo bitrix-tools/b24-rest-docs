@@ -300,6 +300,20 @@
     fmt.Println(item.ID, item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "personTypeId": 5,
+            "name": "Новая группа свойств",
+            "sort": 100
+        }
+    });
+    let result: Value = client.call_json("sale.propertygroup.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

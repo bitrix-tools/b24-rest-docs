@@ -281,6 +281,14 @@
     fmt.Println(result.Item.RequisiteID, result.Item.BankRequisiteID)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": 43});
+    let result: Value = client.call_json("crm.smartprocess1038.clientrequisite.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

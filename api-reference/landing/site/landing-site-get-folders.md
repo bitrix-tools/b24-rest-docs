@@ -367,6 +367,17 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "siteId": 1817,
+        "filter": {"PARENT_ID": 0, "=DELETED": "N", "ACTIVE": "Y"}
+    });
+    let result: Value = client.call_json("landing.site.getFolders", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

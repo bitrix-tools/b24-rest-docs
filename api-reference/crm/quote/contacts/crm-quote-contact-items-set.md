@@ -314,6 +314,20 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 113,
+        "items": [
+            {"CONTACT_ID": 2649, "SORT": 10, "IS_PRIMARY": "Y"},
+            {"CONTACT_ID": 2647, "SORT": 20}
+        ]
+    });
+    let result: Value = client.call_json("crm.quote.contact.items.set", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -297,6 +297,14 @@
     fmt.Println(item.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"templateId": 115, "id": 153, "parentId": 149, "sortIndex": 0});
+    let result: Value = client.call_json("tasks.template.checklist.item.move", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

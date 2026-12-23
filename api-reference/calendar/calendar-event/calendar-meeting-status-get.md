@@ -224,6 +224,14 @@
     fmt.Println("результат:", value)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"eventId": 651});
+    let result: Value = client.call_json("calendar.meeting.status.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

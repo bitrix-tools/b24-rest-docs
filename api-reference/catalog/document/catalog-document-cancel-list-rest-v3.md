@@ -262,6 +262,14 @@
     fmt.Println(result.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"documentIds": [321, 323]});
+    let result: Value = client.call_json("catalog.document.cancellist", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

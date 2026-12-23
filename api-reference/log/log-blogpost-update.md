@@ -429,6 +429,18 @@
     fmt.Println("результат:", value)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "POST_ID": 217,
+        "POST_TITLE": "Новый заголовок сообщения",
+        "FILES": {"505": "del"}
+    });
+    let result: Value = client.call_json("log.blogpost.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

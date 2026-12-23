@@ -287,6 +287,14 @@
     fmt.Println(item.DateInsert, item.ID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 1181, "fields": {"xmlId": "1c-shipment-2471-v2"}});
+    let result: Value = client.call_json("sale.paymentitemshipment.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

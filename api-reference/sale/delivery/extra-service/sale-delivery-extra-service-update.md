@@ -311,6 +311,22 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "ID": 128,
+        "ACTIVE": "N",
+        "CODE": "door_delivery",
+        "NAME": "Door Delivery New Name",
+        "DESCRIPTION": "Door Delivery New Description",
+        "SORT": 200,
+        "PRICE": 399.99
+    });
+    let result: Value = client.call_json("sale.delivery.extra.service.update", &params).await?;
+    ```
+
 {% endlist %}
 
 Обновление услуги с типом `Список`:
@@ -624,6 +640,39 @@
     echo '<PRE>';
     print_r($result);
     echo '</PRE>';
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "ID": 129,
+        "ACTIVE": "N",
+        "CODE": "cargo_type",
+        "NAME": "Cargo Type New Name",
+        "DESCRIPTION": "Cargo Type New Description",
+        "TYPE": "enum",
+        "SORT": 500,
+        "ITEMS": [
+            {
+                "TITLE": "Small Package(s)",
+                "CODE": "small_package",
+                "PRICE": 129.99
+            },
+            {
+                "TITLE": "Documents",
+                "CODE": "documents",
+                "PRICE": 69.99
+            },
+            {
+                "TITLE": "Large Package(s)",
+                "CODE": "large_package",
+                "PRICE": 1290.99
+            }
+        ]
+    });
+    let result: Value = client.call_json("sale.delivery.extra.service.update", &params).await?;
     ```
 
 {% endlist %}

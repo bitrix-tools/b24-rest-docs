@@ -330,6 +330,17 @@
     fmt.Println(item.ID, item.Lid)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "block": 39556,
+        "params": {"edit_mode": true, "get_content": true}
+    });
+    let result: Value = client.call_json("landing.block.getbyid", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

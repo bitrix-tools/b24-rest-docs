@@ -264,6 +264,13 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let result: Value = client.call_json("crm.form.scenario.list", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

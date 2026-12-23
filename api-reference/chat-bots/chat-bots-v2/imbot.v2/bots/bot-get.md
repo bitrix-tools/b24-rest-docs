@@ -255,6 +255,17 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "botToken": std::env::var("B24_BOT_TOKEN")?,
+        "code": "support_bot"
+    });
+    let result: Value = client.call_json("imbot.v2.Bot.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

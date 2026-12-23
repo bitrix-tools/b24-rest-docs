@@ -189,6 +189,17 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "event_token": std::env::var("B24_EVENT_TOKEN")?,
+        "log_message": "Please wait for answer!"
+    });
+    let result: Value = client.call_json("bizproc.activity.log", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -418,6 +418,32 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    Если сервер вернёт `total = -1`, SDK 0.1.0 завершит вызов с ошибкой разбора ответа. При успешном вызове проверяйте `hasMore` и следуйте [правилам пагинации](#pagination).
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "LAST_MESSAGE_DATE": "2026-02-25T18:30:00+03:00",
+        "SKIP_OPENLINES": "N",
+        "SKIP_DIALOG": "N",
+        "SKIP_CHAT": "N",
+        "UNREAD_ONLY": "Y",
+        "PARSE_TEXT": "Y",
+        "GET_ORIGINAL_TEXT": "N",
+        "SKIP_UNDISTRIBUTED_OPENLINES": "Y",
+        "ONLY_COPILOT": "N",
+        "ONLY_CHANNEL": "N",
+        "CAN_MANAGE_MESSAGES": "Y",
+        "OFFSET": 0,
+        "LIMIT": 20
+    });
+    let page = client.call("im.recent.list", &params).await?;
+    let result: Value = page.decode()?;
+    let has_more = result["hasMore"].as_bool().ok_or("Missing hasMore")?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

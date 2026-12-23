@@ -267,6 +267,14 @@
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"nodeId": 15, "userIds": [18, 25, 31]});
+    let result: Value = client.call_json("humanresources.node.member.remove", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

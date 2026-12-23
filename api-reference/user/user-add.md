@@ -364,6 +364,14 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"EMAIL": "newuser1@example.com", "UF_DEPARTMENT": [1]});
+    let result: Value = client.call_json("user.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ### Пригласить пользователя экстранета
@@ -587,6 +595,18 @@
     	return fmt.Errorf("разбор ответа: %w", err)
     }
     fmt.Println("идентификатор:", newID)
+    ```
+
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "EMAIL": "partner@example.com",
+        "EXTRANET": "Y",
+        "SONET_GROUP_ID": [7]
+    });
+    let result: Value = client.call_json("user.add", &params).await?;
     ```
 
 {% endlist %}

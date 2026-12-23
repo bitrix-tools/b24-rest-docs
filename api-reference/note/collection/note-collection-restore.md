@@ -260,6 +260,14 @@
     fmt.Println(item.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": 49});
+    let result: Value = client.call_json("note.collection.restore", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

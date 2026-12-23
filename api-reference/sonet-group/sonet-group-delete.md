@@ -235,6 +235,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"GROUP_ID": 77});
+    let result: Value = client.call_json("sonet_group.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

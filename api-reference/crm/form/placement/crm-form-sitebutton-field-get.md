@@ -334,6 +334,17 @@
     fmt.Println(item.Name, item.Type)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "name": "bound",
+        "select": ["name", "type", "title", "filterable", "sortable"]
+    });
+    let result: Value = client.call_json("crm.form.sitebutton.field.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -230,6 +230,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"POST_ID": 211});
+    let result: Value = client.call_json("log.blogpost.delete", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

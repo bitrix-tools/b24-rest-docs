@@ -392,6 +392,22 @@
   print_r($result);
   echo '</PRE>';
   ```
+
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "select": ["*", "UF_*"],
+        "start": 50,
+        "filter": {"=OPPORTUNITY": 15000},
+        "order": {"STATUS_ID": "ASC"}
+    });
+    let page = client.call("crm.lead.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Некоторые практические примеры

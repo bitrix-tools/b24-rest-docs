@@ -332,6 +332,29 @@ Array
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "PLACEMENT": "TELEPHONY_ANALYTICS_MENU",
+        "HANDLER": "https://app.example/widgets/telephony-analytics-handler.php",
+        "TITLE": "Отчет по внешней телефонии",
+        "GROUP_NAME": "Моя телефония",
+        "LANG_ALL": {
+            "ru": {
+                "TITLE": "Отчет по внешней телефонии",
+                "GROUP_NAME": "Моя телефония"
+            },
+            "en": {
+                "TITLE": "External telephony report",
+                "GROUP_NAME": "My telephony"
+            }
+        }
+    });
+    let result: Value = client.call_json("placement.bind", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Типовые ошибки

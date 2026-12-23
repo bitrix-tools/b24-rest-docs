@@ -202,6 +202,13 @@
     fmt.Println("получено:", len(items))
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let result: Value = client.call_json("task.planner.getlist", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -312,6 +312,21 @@
     fmt.Printf("%+v\n", item)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 59,
+        "fields": {
+            "name": "W-test v3 Кабинет врача",
+            "isFeedbackNotificationOn": false
+        },
+        "select": ["id", "name", "code", "isFeedbackNotificationOn"]
+    });
+    let result: Value = client.call_json("booking.resourcetype.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

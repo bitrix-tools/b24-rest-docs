@@ -426,6 +426,19 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "filter": [["iblockId", "=", 25], ["active", "=", "Y"]],
+        "select": ["id", "name", "xmlId", "vatId", "measure"],
+        "order": {"id": "desc"},
+        "pagination": {"limit": 2}
+    });
+    let result: Value = client.call_json("catalog.product.service.list", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

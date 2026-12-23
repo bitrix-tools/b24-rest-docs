@@ -501,6 +501,31 @@
     fmt.Println(item.ID, item.Name)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 7697,
+        "fields": {
+            "name": "Монтаж кондиционера с выездом",
+            "previewText": "Установка сплит-системы с выездом мастера",
+            "detailPicture": {
+                "fileData": [
+                    "photo.png",
+                    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+                ]
+            },
+            "property301": {"valueId": 4159, "value": "SRV-AC-03"},
+            "property305": [
+                {"valueId": 4161, "value": "Выезд мастера"},
+                {"value": "Демонтаж старого блока"}
+            ]
+        }
+    });
+    let result: Value = client.call_json("catalog.product.service.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

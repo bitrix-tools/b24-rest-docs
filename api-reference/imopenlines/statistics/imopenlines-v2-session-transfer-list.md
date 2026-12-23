@@ -218,6 +218,16 @@
     fmt.Println(string(res.Result))
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"sessionId": [1024, 1025]});
+    let page = client.call("imopenlines.v2.Session.Transfer.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

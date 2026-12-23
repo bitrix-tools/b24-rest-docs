@@ -370,6 +370,22 @@
     fmt.Println(item.ID, item.Title)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "fields": {
+            "title": "Название задачи",
+            "deadline": "2025-12-31T23:59:59+02:00",
+            "creatorId": 29,
+            "responsibleId": 1,
+            "crmItemIds": ["L_1000959"]
+        }
+    });
+    let result: Value = client.call_json("tasks.task.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -321,6 +321,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"sort": "NAME", "order": "DESC", "PARENT": 1});
+    let result: Value = client.call_json("department.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

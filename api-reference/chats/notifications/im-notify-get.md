@@ -351,6 +351,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"LAST_ID": 1500, "LAST_TYPE": 3, "LIMIT": 20});
+    let result: Value = client.call_json("im.notify.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

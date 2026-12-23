@@ -342,6 +342,22 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 357,
+        "fields": {
+            "NAME": "ПАО Супербанк (не использовать)",
+            "COMMENTS": "Устаревший",
+            "SORT": 10000,
+            "ACTIVE": "N"
+        }
+    });
+    let result: Value = client.call_json("crm.requisite.bankdetail.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

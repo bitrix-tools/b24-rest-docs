@@ -653,6 +653,46 @@
         echo 'Документ не создан: ' . $e->getMessage();
     }
     ```
+- Rust
+
+    [Подготовьте клиент Rust SDK](../../../sdk/b24rustsdk/index.md) и вставьте код в функцию `run` перед `Ok(())`.
+
+    В `DOCX_BASE64` передайте небольшой тестовый шаблон DOCX в Base64. Шаблон будет доступен всем сотрудникам.
+
+    ```rust
+    let file = std::env::var("DOCX_BASE64")?;
+    let number: Value = client
+        .call_json(
+            "crm.documentgenerator.numerator.add",
+            &json!({"fields": {"name": "Demo", "template": "{NUMBER}"}}),
+        )
+        .await?;
+    let numerator = number["numerator"].get("id").ok_or("Missing numerator")?;
+    let template: Value = client
+        .call_json(
+            "crm.documentgenerator.template.add",
+            &json!({
+                "fields": {
+                    "name": "Invoice",
+                    "region": "ru",
+                    "users": ["UA"],
+                    "entityTypeId": ["2"],
+                    "numeratorId": numerator,
+                    "file": ["template.docx", file]
+                }
+            }),
+        )
+        .await?;
+    let template_id = template["template"].get("id").ok_or("Missing template")?;
+    let result: Value = client
+        .call_json(
+            "crm.documentgenerator.document.add",
+            &json!({"templateId": template_id, "entityTypeId": 2, "entityId": 8287}),
+        )
+        .await?;
+    println!("{}", result["document"]["id"]);
+    ```
+
 {% endlist %}
 
 ## Продолжите изучение

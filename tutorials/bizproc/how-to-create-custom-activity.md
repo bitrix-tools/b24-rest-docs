@@ -333,6 +333,44 @@
     print(result)  # True
     ```
 
+- Rust
+
+    ```rust
+    // OAuth · REST v1
+    let result: Value = client.call_json("bizproc.activity.add", &json!({
+        "CODE": "md5_action",
+        "HANDLER": "https://your-domain.example/bp-md5-handler",
+        "AUTH_USER_ID": 1,
+        "USE_SUBSCRIPTION": "Y",
+        "NAME": {"ru": "MD5 генератор", "en": "MD5 generator"},
+        "DESCRIPTION": {
+            "ru": "Действие возвращает MD5-хеш от входящего параметра",
+            "en": "Activity returns MD5 hash of input parameter"
+        },
+        "PROPERTIES": {
+            "inputString": {
+                "Name": {"ru": "Входящая строка", "en": "Input string"},
+                "Description": {
+                    "ru": "Введите строку для хеширования",
+                    "en": "Input string for hashing"
+                },
+                "Type": "string",
+                "Required": "Y",
+                "Multiple": "N",
+                "Default": "{=Document:NAME}"
+            }
+        },
+        "RETURN_PROPERTIES": {
+            "outputString": {
+                "Name": {"ru": "MD5", "en": "MD5"},
+                "Type": "string",
+                "Multiple": "N",
+                "Default": null
+            }
+        }
+    })).await?;
+    ```
+
 {% endlist %}
 
 Пример успешного ответа:
@@ -491,6 +529,16 @@
             "result": result,
             "outputString": output_string,
         }
+    ```
+
+- Rust
+
+    ```rust
+    // OAuth · REST v1
+    let result: Value = client.call_json("bizproc.event.send", &json!({
+        "EVENT_TOKEN": std::env::var("EVENT_TOKEN")?,
+        "RETURN_VALUES": {"outputString": std::env::var("OUTPUT_STRING")?}
+    })).await?;
     ```
 
 {% endlist %}

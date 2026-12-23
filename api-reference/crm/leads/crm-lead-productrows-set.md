@@ -502,6 +502,40 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 5,
+        "rows": [
+            {
+                "PRODUCT_ID": 456,
+                "PRICE": 1000,
+                "QUANTITY": 10,
+                "DISCOUNT_TYPE_ID": 1,
+                "DISCOUNT_SUM": 100,
+                "TAX_RATE": 22,
+                "MEASURE_CODE": 796,
+                "MEASURE_NAME": "шт",
+                "SORT": 10
+            },
+            {
+                "PRODUCT_NAME": "Товар #2",
+                "PRICE": 500,
+                "QUANTITY": 5,
+                "DISCOUNT_TYPE_ID": 2,
+                "DISCOUNT_RATE": 10,
+                "TAX_RATE": 22,
+                "MEASURE_CODE": 166,
+                "MEASURE_NAME": "кг",
+                "SORT": 20
+            }
+        ]
+    });
+    let result: Value = client.call_json("crm.lead.productrows.set", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

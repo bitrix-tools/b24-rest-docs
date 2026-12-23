@@ -241,6 +241,17 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "CALL_ID": "externalCall.716f1cb73def9700a23842adf9c4c568.1773130779",
+        "USER_ID": 1269
+    });
+    let result: Value = client.call_json("telephony.externalCall.hide", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

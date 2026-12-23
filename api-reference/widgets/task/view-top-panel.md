@@ -327,6 +327,22 @@ Array
     fmt.Printf("%s\n", res.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let params = json!({
+        "PLACEMENT": "TASK_VIEW_TOP_PANEL",
+        "HANDLER": "https://app.example/widgets/task-view-top-panel-handler.php",
+        "TITLE": "Мой виджет в задаче",
+        "LANG_ALL": {
+            "ru": {"TITLE": "Мой виджет в задаче"},
+            "en": {"TITLE": "My task widget"}
+        }
+    });
+    let result: Value = client.call_json("placement.bind", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Типовые ошибки

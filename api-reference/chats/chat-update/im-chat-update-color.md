@@ -262,6 +262,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"CHAT_ID": 2935, "COLOR": "SAND"});
+    let result: Value = client.call_json("im.chat.updateColor", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

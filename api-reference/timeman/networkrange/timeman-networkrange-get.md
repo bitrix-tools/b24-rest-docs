@@ -215,6 +215,13 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let result: Value = client.call_json("timeman.networkrange.get", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

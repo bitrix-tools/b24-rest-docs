@@ -319,6 +319,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"pagination": {"page": 1, "limit": 20}});
+    let result: Value = client.call_json("mail.mailbox.senders", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

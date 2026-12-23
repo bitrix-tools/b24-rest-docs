@@ -339,6 +339,18 @@
     fmt.Println(item.ChangeStampsEnabled, item.ChangeStampsDisabledReason)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 61,
+        "values": {"DocumentNumber": "2026-002"},
+        "stampsEnabled": 1
+    });
+    let result: Value = client.call_json("crm.documentgenerator.document.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

@@ -252,6 +252,26 @@
     fmt.Println("идентификатор:", newID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "TYPE": "CHAT",
+        "TITLE": "Новый чат",
+        "DESCRIPTION": "Важные новости",
+        "COLOR": "GREEN",
+        "MESSAGE": "Добро пожаловать!",
+        "USERS": [1271],
+        "AVATAR": std::env::var("B24_FILE_BASE64")?,
+        "ENTITY_TYPE": "CHAT",
+        "ENTITY_ID": "13",
+        "BOT_ID": 1291,
+        "CLIENT_ID": std::env::var("B24_CLIENT_ID")?
+    });
+    let result: Value = client.call_json("imbot.chat.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

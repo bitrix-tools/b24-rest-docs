@@ -213,6 +213,13 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1 · OAuth
+    let result: Value = client.call_json("im.notify.schema.get", &()).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

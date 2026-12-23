@@ -318,6 +318,19 @@
     fmt.Println(item.ID, item.ParentID, item.Position)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({
+        "id": 127,
+        "collectionId": 47,
+        "parentId": 125,
+        "position": 1500
+    });
+    let result: Value = client.call_json("note.document.move", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

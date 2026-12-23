@@ -178,6 +178,14 @@
     fmt.Println(item.ID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"ENTITY_TYPE": "CHAT", "ENTITY_ID": "13"});
+    let result: Value = client.call_json("imbot.chat.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

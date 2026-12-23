@@ -263,6 +263,14 @@
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"activityId": 12345});
+    let result: Value = client.call_json("crm.activity.call.getTranscript", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

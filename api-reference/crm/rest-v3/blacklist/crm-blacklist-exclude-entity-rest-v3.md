@@ -301,6 +301,14 @@
     fmt.Println("Excluded:", out.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"entityTypeId": 2, "id": 4521});
+    let result: Value = client.call_json("crm.blacklist.excludeEntity", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

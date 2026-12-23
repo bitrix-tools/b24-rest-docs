@@ -585,6 +585,48 @@ filter: {
     }
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "select": [
+            "id",
+            "iblockId",
+            "name",
+            "active",
+            "available",
+            "bundle",
+            "code",
+            "createdBy",
+            "dateActiveFrom",
+            "dateActiveTo",
+            "dateCreate",
+            "detailPicture",
+            "detailText",
+            "detailTextType",
+            "iblockSectionId",
+            "modifiedBy",
+            "previewPicture",
+            "previewText",
+            "previewTextType",
+            "sort",
+            "timestampX",
+            "type",
+            "vatId",
+            "vatIncluded",
+            "xmlId",
+            "property301",
+            "property305"
+        ],
+        "filter": {"iblockId": 25, ">id": 10, "vatId": [1, 2]},
+        "order": {"id": "desc"}
+    });
+    let page = client.call("catalog.product.service.list", &params).await?;
+    let result: Value = page.decode()?;
+    let next = page.next;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

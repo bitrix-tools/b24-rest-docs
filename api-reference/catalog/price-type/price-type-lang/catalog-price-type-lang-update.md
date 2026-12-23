@@ -289,6 +289,14 @@
     fmt.Println(item.CatalogGroupID, item.ID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"id": 6, "fields": {"name": "Base Price"}});
+    let result: Value = client.call_json("catalog.priceTypeLang.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

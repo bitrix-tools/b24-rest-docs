@@ -218,6 +218,20 @@
     fmt.Println(item.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "botId": 456,
+        "botToken": std::env::var("B24_BOT_TOKEN")?,
+        "dialogId": "chat5",
+        "statusMessageCode": "IMBOT_AGENT_ACTION_THINKING",
+        "duration": 30
+    });
+    let result: Value = client.call_json("imbot.v2.Chat.InputAction.notify", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

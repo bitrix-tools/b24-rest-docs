@@ -206,6 +206,17 @@
     fmt.Println("результат:", value)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "id": 7,
+        "fields": {"ACTIVE": "N", "NAME": "НДС 20% (неактивна)"}
+    });
+    let result: Value = client.call_json("crm.vat.update", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

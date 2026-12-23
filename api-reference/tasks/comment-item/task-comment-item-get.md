@@ -251,6 +251,14 @@
     fmt.Println(item.ID, item.AuthorID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"TASKID": 8017, "ITEMID": 3157});
+    let result: Value = client.call_json("task.commentitem.get", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

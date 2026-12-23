@@ -319,6 +319,22 @@
     fmt.Println(item.Description, item.ID)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({
+        "fields": {
+            "name": "Красный",
+            "orderPropsId": 49,
+            "value": "red",
+            "sort": 10,
+            "description": "Описание значения для красного цвета"
+        }
+    });
+    let result: Value = client.call_json("sale.propertyvariant.add", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

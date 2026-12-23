@@ -292,6 +292,14 @@
     fmt.Println(changed.Result)
     ```
 
+- Rust
+
+    ```rust
+    // REST 3.0
+    let params = json!({"id": 44, "direction": -1, "count": 1});
+    let result: Value = client.call_json("humanresources.node.changeorder", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа

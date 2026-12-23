@@ -250,6 +250,14 @@
     fmt.Println("выполнено:", ok)
     ```
 
+- Rust
+
+    ```rust
+    // REST v1
+    let params = json!({"CHAT_ID": 2043, "USER_ID": 15});
+    let result: Value = client.call_json("imopenlines.operator.transfer", &params).await?;
+    ```
+
 {% endlist %}
 
 ## Обработка ответа
