@@ -4,7 +4,7 @@
 >
 > Кто может выполнять методы:
 >
-> - `placement.bind` — администратор
+> - `placement.bind` — администратор или сотрудник с правом создавать приложения
 > - `crm.item.get` — любой пользователь с правом чтения сделки
 
 {% note tip "" %}
@@ -60,6 +60,8 @@ URL обработчика должен быть доступен из внеш�
 
 Метод `placement.bind` работает только в контексте приложения. Входящий вебхук для регистрации вкладки не подходит.
 
+JS-примеры импортируют `@bitrix24/b24jssdk` как модуль, поэтому соберите страницу сборщиком, например Vite. Идентификатор и секрет приложения в серверных примерах указаны строками для наглядности — на сервере храните их в переменных окружения или конфигурации, а не в коде.
+
 ## 2. Зарегистрируйте вкладку
 
 Зарегистрируем обработчик методом `placement.bind`. Передадим параметры:
@@ -68,6 +70,8 @@ URL обработчика должен быть доступен из внеш�
 - `HANDLER` — публичный URL страницы, которая откроется во вкладке
 - `TITLE` — название вкладки
 - `LANG_ALL` — локализованные названия вкладки
+
+В примерах на Python и PHP клиент SDK построен на токене приложения так же, как в туториале [Как встроить виджет в лид в виде пользовательского поля](./widget-as-field-in-lead-page.md).
 
 {% include [Сноска о примерах](../../../_includes/examples.md) %}
 
@@ -170,7 +174,7 @@ URL обработчика должен быть доступен из внеш�
             "placement.bind",
             &json!({
                 "PLACEMENT": "CRM_DEAL_DETAIL_TAB",
-                "HANDLER": "https://your-domain.example/deal-tab",
+                "HANDLER": "https://your-domain.example/deal-tab.php",
                 "TITLE": "Deal data"
             }),
         )
@@ -192,7 +196,7 @@ URL обработчика должен быть доступен из внеш�
 
 ## 3. Обработайте открытие вкладки
 
-При открытии вкладки Битрикс24 передает обработчику данные POST-запросом. Для карточки сделки основные параметры выглядят так:
+При открытии вкладки Битрикс24 передает обработчику данные POST-запросом. `DOMAIN` и `PROTOCOL` приходят в query-строке адреса обработчика, остальные параметры — в теле запроса. Для карточки сделки основные параметры выглядят так:
 
 ```text
 PLACEMENT=CRM_DEAL_DETAIL_TAB
@@ -215,7 +219,7 @@ PLACEMENT_OPTIONS={"ID":"3473"}
 || **PROTOCOL**
 [`string`](../../../api-reference/data-types.md) | Протокол для обращения к Битрикс24: `0` — HTTP, `1` — HTTPS ||
 || **AUTH_ID**
-[`string`](../../../api-reference/data-types.md) | OAuth-токен пользователя, который открыл вкладку. PHP-обработчик использует токен для вызова `crm.item.get` с правами этого пользователя ||
+[`string`](../../../api-reference/data-types.md) | OAuth-токен пользователя, который открыл вкладку. Серверный обработчик на PHP или Python использует токен для вызова `crm.item.get` с правами этого пользователя ||
 |#
 
 Полный набор служебных параметров запроса описан на странице [вкладки в карточке CRM](../../../api-reference/widgets/crm/detail-tab.md#handler-data).
@@ -294,6 +298,7 @@ PLACEMENT_OPTIONS={"ID":"3473"}
     ```python
     # pip install b24pysdk flask
     from flask import Flask, request
+    from markupsafe import escape
     from b24pysdk import BitrixApp, BitrixToken, Client
     from b24pysdk.errors import BitrixAPIError
     import json
@@ -306,7 +311,7 @@ PLACEMENT_OPTIONS={"ID":"3473"}
     )
 
 
-    @app.post("/deal-tab")
+    @app.post("/deal-tab.php")
     def deal_tab():
         placement = request.form.get("PLACEMENT", "")
         options = json.loads(request.form.get("PLACEMENT_OPTIONS", "{}") or "{}")
@@ -330,9 +335,10 @@ PLACEMENT_OPTIONS={"ID":"3473"}
                 bitrix_id=deal_id,
             ).response.result["item"]
         except BitrixAPIError as error:
-            return str(error)
+            return escape(str(error))
 
-        return f"{deal.get('title', 'Сделка без названия')} — стадия: {deal.get('stageId', '')}"
+        # Экранируйте данные сделки перед выводом в HTML
+        return f"{escape(deal.get('title', 'Сделка без названия'))} — стадия: {escape(deal.get('stageId', ''))}"
     ```
 
 
@@ -433,6 +439,18 @@ PLACEMENT_OPTIONS={"ID":"3473"}
 
 Если вкладка не появилась, проверьте регистрацию обработчика методом [placement.get](../../../api-reference/widgets/placement-get.md). В ответе должны быть код `CRM_DEAL_DETAIL_TAB` и URL страницы обработчика.
 
+## Ошибки и диагностика
+
+Если вкладка не появилась или метод вернул ошибку, проверьте шаг, на котором произошел сбой.
+
+- `WRONG_AUTH_TYPE` в `placement.bind` — метод вызван через вебхук. Регистрируйте вкладку из приложения, шаг 2
+- `ACCESS_DENIED` в `placement.bind` — у пользователя, который открыл страницу регистрации, нет права регистрировать виджеты приложения. Откройте ее под администратором и повторите шаг 2
+- `ERROR_PLACEMENT_NOT_FOUND` — у приложения нет scope `crm`, поэтому точка `CRM_DEAL_DETAIL_TAB` ему недоступна. Добавьте scope в настройках приложения, шаг 1
+- `ERROR_WRONG_HANDLER_URL` — в `HANDLER` указан `localhost` или адрес без домена. Укажите публичный HTTPS-адрес, шаг 1
+- Вкладки нет в карточке, а `placement.get` ее возвращает — установка приложения не завершена. Завершите установку и обновите карточку сделки
+- Вкладка пустая или браузер сообщает об отказе в загрузке — сервер запрещает iframe заголовком `X-Frame-Options` или `Content-Security-Policy`. Разрешите встраивание, шаг 1
+- `NOT_FOUND` или `ACCESS_DENIED` в `crm.item.get` — в `entityTypeId` передан тип другого объекта или у пользователя нет права на чтение сделки. Сверьте `entityTypeId` с кодом вкладки и права пользователя, шаг 4
+
 ## Другие карточки CRM
 
 По тому же сценарию можно добавить вкладку в карточки других объектов. Замените код в `PLACEMENT` и укажите соответствующий `entityTypeId` в `crm.item.get`.
@@ -446,7 +464,7 @@ PLACEMENT_OPTIONS={"ID":"3473"}
 || Счет | `CRM_SMART_INVOICE_DETAIL_TAB` | `31` ||
 |#
 
-Коды для коммерческих предложений и смарт-процессов смотрите в описании точки [CRM_XXX_DETAIL_TAB](../../../api-reference/widgets/crm/detail-tab.md).
+Для коммерческого предложения используйте `CRM_QUOTE_DETAIL_TAB` и `entityTypeId` `7`. Для смарт-процесса `entityTypeId` входит в код точки `CRM_DYNAMIC_XXX_DETAIL_TAB`, где `XXX` — идентификатор типа. Подробнее — в описании точки [CRM_XXX_DETAIL_TAB](../../../api-reference/widgets/crm/detail-tab.md).
 
 ## Продолжите изучение
 

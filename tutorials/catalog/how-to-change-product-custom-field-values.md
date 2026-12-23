@@ -2,9 +2,12 @@
 
 > Scope: [`catalog`](../../api-reference/scopes/permissions.md)
 >
-> Кто может выполнять методы:
-> - [catalog.product.list](../../api-reference/catalog/product/catalog-product-list.md), [catalog.product.get](../../api-reference/catalog/product/catalog-product-get.md), [catalog.productProperty.list](../../api-reference/catalog/product-property/catalog-product-property-list.md), [catalog.productPropertyEnum.list](../../api-reference/catalog/product-property-enum/catalog-product-property-enum-list.md) — пользователь с правом на просмотр каталога
-> - [catalog.product.update](../../api-reference/catalog/product/catalog-product-update.md) — администратор или пользователь с правом на изменение товаров
+> Кто может выполнять методы: чтобы пройти сценарий целиком, нужно самое строгое из перечисленных прав — «Редактирование товара»
+>
+> - [catalog.product.list](../../api-reference/catalog/product/catalog-product-list.md) и [catalog.product.get](../../api-reference/catalog/product/catalog-product-get.md) — пользователь с одним из прав «Просмотр каталога товаров», «Просмотр товаров каталога» или «Изменение цены продажи товара» и правом на чтение товаров инфоблока
+> - [catalog.productProperty.list](../../api-reference/catalog/product-property/catalog-product-property-list.md) — пользователь с правом на просмотр каталога
+> - [catalog.productPropertyEnum.list](../../api-reference/catalog/product-property-enum/catalog-product-property-enum-list.md) — пользователь с правом «Просмотр каталога товаров»
+> - [catalog.product.update](../../api-reference/catalog/product/catalog-product-update.md) — пользователь с правом «Редактирование товара» и одним из прав: «Просмотр каталога товаров», «Просмотр товаров каталога» или «Изменение цены продажи товара»
 
 {% note tip "" %}
 
@@ -15,9 +18,9 @@
 
 {% endnote %}
 
-Пользовательские поля товара в каталоге хранятся как свойства торгового каталога. Значения свойств можно изменить методом [catalog.product.update](../../api-reference/catalog/product/catalog-product-update.md).
+Пользовательские поля товара в каталоге хранятся как свойства торгового каталога. Значения свойств можно изменить методом [catalog.product.update](../../api-reference/catalog/product/catalog-product-update.md). В результате у товара одиночное списочное свойство получит новый вариант, а множественное — новый набор вариантов. Это видно в карточке товара и в ответе метода [catalog.product.get](../../api-reference/catalog/product/catalog-product-get.md).
 
-Сценарий состоит из пяти шагов.
+Сценарий состоит из пяти шагов. Сначала нужны идентификатор товара и его текущие значения, затем идентификаторы свойств и их вариантов списка — только после этого можно собрать `fields` для обновления.
 
 1. Найти товар методом [catalog.product.list](../../api-reference/catalog/product/catalog-product-list.md)
 2. Получить товар методом [catalog.product.get](../../api-reference/catalog/product/catalog-product-get.md)
@@ -37,7 +40,7 @@
 - одиночное списочное свойство `singlePropertyId`
 - множественное списочное свойство `multiplePropertyId`
 
-Идентификаторы свойств и вариантов списка вы получите в шагах 3 и 4.
+Оба свойства и их варианты списка должны уже быть в каталоге, а у одиночного свойства — не меньше двух вариантов. Идентификаторы свойств и вариантов списка вы получите в шагах 3 и 4.
 
 ## 1. Найдите товар
 
@@ -250,11 +253,11 @@
             },
             "property259": [
                 {
-                    "value": "435",
+                    "value": "439",
                     "valueId": "9744"
                 },
                 {
-                    "value": "437",
+                    "value": "443",
                     "valueId": "9745"
                 }
             ]
@@ -263,13 +266,13 @@
 }
 ```
 
-Сохраните `result.product.propertyN.valueId` для одиночного свойства и `result.product.propertyN[].valueId` для множественного свойства. `valueId` нужен на шаге 5 для обновления заполненного свойства. Если свойство сейчас пустое и возвращает `null`, при первом заполнении передайте только `value`.
+В `result.product.propertyN` приходят текущие значения свойства: `value` — идентификатор варианта списка, `valueId` — идентификатор записи значения. Пример передает `valueId` на шаге 5 в формате метода, но у списочных свойств он не влияет на результат. Если свойство пустое и возвращает `null`, передайте только `value`.
 
 ## 3. Найдите свойства товара
 
-Вызовите [catalog.productProperty.list](../../api-reference/catalog/product-property/catalog-product-property-list.md) с фильтром по `iblockId` из шага 1. Для списочных свойств поле `propertyType` равно `L`. Поле `multiple` показывает, одиночное это свойство или множественное.
+Вызовите [catalog.productProperty.list](../../api-reference/catalog/product-property/catalog-product-property-list.md) с фильтром по `iblockId` из раздела «Подготовьте данные». Для списочных свойств поле `propertyType` равно `L`. Поле `multiple` показывает, одиночное это свойство или множественное.
 
-Свойства с `userType = BoolEnum` обновляются значениями `Y` или `N`, а не идентификаторами вариантов списка:
+Одиночное списочное свойство, у которого ровно один вариант списка, `catalog.product.update` считает флажком. `catalog.productProperty.list` возвращает у такого свойства `userType: null`, поэтому флажок можно распознать только по числу вариантов на шаге 4. Флажок обновляется значениями `Y` или `N`, а не идентификатором варианта: любое другое значение очищает свойство.
 
 ```json
 {
@@ -281,7 +284,7 @@
 }
 ```
 
-Дальше в примере выберите свойства, у которых `userType` не равен `BoolEnum`, чтобы изменить обычные списочные свойства через идентификаторы вариантов списка.
+Дальше в примере используются обычные списочные свойства: одиночное с двумя и более вариантами и множественное. Их значения передаются идентификаторами вариантов списка.
 
 {% list tabs %}
 
@@ -301,7 +304,7 @@
             start: 0,
         })
 
-        return result.productProperties.filter((property) => property.userType !== 'BoolEnum')
+        return result.productProperties
     }
     ```
 
@@ -321,10 +324,7 @@
             "start": 0,
         })
 
-        return [
-            property for property in result["productProperties"]
-            if property.get("userType") != "BoolEnum"
-        ]
+        return result["productProperties"]
     ```
 
 
@@ -345,10 +345,7 @@
             'start' => 0,
         ]);
 
-        return array_values(array_filter(
-            $result['productProperties'],
-            static fn(array $property): bool => ($property['userType'] ?? null) !== 'BoolEnum'
-        ));
+        return $result['productProperties'];
     }
     ```
 - Rust
@@ -392,7 +389,7 @@
 }
 ```
 
-Сохраните `result.productProperties[].id` для свойств, у которых `userType` не равен `BoolEnum`. Идентификатор свойства нужен для имени поля `propertyN` в методе [catalog.product.update](../../api-reference/catalog/product/catalog-product-update.md), например `property258`.
+Сохраните `result.productProperties[].id` выбранных свойств. Идентификатор свойства нужен для имени поля `propertyN` в методе [catalog.product.update](../../api-reference/catalog/product/catalog-product-update.md), например `property258`.
 
 ## 4. Получите значения списочных свойств
 
@@ -494,7 +491,9 @@
 }
 ```
 
-Сохраните `result.productPropertyEnums[].id` для нужных вариантов списка. Эти идентификаторы нужно передать в `value` при обновлении списочного свойства.
+Сохраните `result.productPropertyEnums[].id` для нужных вариантов списка. Эти идентификаторы нужно передать в `value` при обновлении списочного свойства. Если у одиночного свойства вернулся один вариант, это флажок: выберите другое свойство или передавайте `Y` и `N`.
+
+Метод обновления не проверяет, что вариант принадлежит свойству: идентификатор варианта другого свойства не вызывает ошибку и не записывается, а прежние значения свойства при этом удаляются. Передавайте только `id` из ответа для этого свойства.
 
 ## 5. Обновите значения свойств
 
@@ -509,7 +508,7 @@
 }
 ```
 
-Для множественного свойства передайте массив объектов. Если нужно сохранить существующую строку значения, передайте ее `valueId`. Значения множественного свойства, для которых не передан `valueId`, будут заменены.
+Для множественного свойства передайте массив объектов со всеми вариантами, которые должны остаться у товара. Метод удаляет текущие значения списочного свойства и записывает переданный список целиком: вариант, которого нет в запросе, удаляется, даже если раньше передавали его `valueId`.
 
 {% list tabs %}
 
@@ -654,16 +653,16 @@
             "name": "Монитор",
             "property258": {
                 "value": "435",
-                "valueId": "9743"
+                "valueId": "9762"
             },
             "property259": [
                 {
                     "value": "439",
-                    "valueId": "9744"
+                    "valueId": "9763"
                 },
                 {
                     "value": "441",
-                    "valueId": "9745"
+                    "valueId": "9764"
                 }
             ]
         }
@@ -671,7 +670,7 @@
 }
 ```
 
-Проверьте в ответе поля `result.element.propertyN`. Значение `value` должно совпадать с идентификатором варианта списка, который вы передали в запросе. Сохраните новый `valueId` из ответа: он может измениться после обновления и понадобится для следующего изменения этого свойства.
+Проверьте в ответе поля `result.element.propertyN`. Значения `value` должны совпадать с идентификаторами вариантов списка из запроса. `valueId` в ответе новые: метод записал значения заново.
 
 ## Запустите сценарий
 
@@ -682,6 +681,8 @@
 - `multiplePropertyId` — идентификатор множественного списочного свойства
 - `singleEnumId` — новое значение одиночного свойства
 - `multipleEnumIds` — новые значения множественного свойства
+
+Пример обновляет первый активный товар каталога из шага 1 и перезаписывает значения выбранных свойств. Запускайте его на тестовом каталоге или замените `products[0].id` на идентификатор тестового товара.
 
 {% list tabs %}
 
@@ -706,8 +707,16 @@
     const multipleEnumValues = await getPropertyEnumValues(multiplePropertyId)
 
     console.log('Свойства товара:', properties)
-    console.log('Значения одиночного свойства:', singleEnumValues)
-    console.log('Значения множественного свойства:', multipleEnumValues)
+
+    // Метод обновления не отклоняет вариант другого свойства, поэтому проверяем заранее
+    const singleIds = singleEnumValues.map((item) => Number(item.id))
+    const multipleIds = multipleEnumValues.map((item) => Number(item.id))
+    if (singleIds.length < 2) {
+        throw new Error('У одиночного свойства один вариант: это флажок, передавайте Y или N')
+    }
+    if (!singleIds.includes(singleEnumId) || !multipleEnumIds.every((id) => multipleIds.includes(id))) {
+        throw new Error('Вариант списка не принадлежит свойству')
+    }
 
     const fields = buildPropertyUpdateFields(
         product,
@@ -741,8 +750,14 @@
     multiple_enum_values = get_property_enum_values(multiple_property_id)
 
     print("Свойства товара:", properties)
-    print("Значения одиночного свойства:", single_enum_values)
-    print("Значения множественного свойства:", multiple_enum_values)
+
+    # Метод обновления не отклоняет вариант другого свойства, поэтому проверяем заранее
+    single_ids = {int(item["id"]) for item in single_enum_values}
+    multiple_ids = {int(item["id"]) for item in multiple_enum_values}
+    if len(single_ids) < 2:
+        raise RuntimeError("У одиночного свойства один вариант: это флажок, передавайте Y или N")
+    if single_enum_id not in single_ids or not set(multiple_enum_ids) <= multiple_ids:
+        raise RuntimeError("Вариант списка не принадлежит свойству")
 
     fields = build_property_update_fields(
         product,
@@ -778,8 +793,16 @@
     $multipleEnumValues = getPropertyEnumValues($b24, $multiplePropertyId);
 
     print_r($properties);
-    print_r($singleEnumValues);
-    print_r($multipleEnumValues);
+
+    // Метод обновления не отклоняет вариант другого свойства, поэтому проверяем заранее
+    $singleIds = array_map('intval', array_column($singleEnumValues, 'id'));
+    $multipleIds = array_map('intval', array_column($multipleEnumValues, 'id'));
+    if (count($singleIds) < 2) {
+        throw new RuntimeException('У одиночного свойства один вариант: это флажок, передавайте Y или N');
+    }
+    if (!in_array($singleEnumId, $singleIds, true) || array_diff($multipleEnumIds, $multipleIds)) {
+        throw new RuntimeException('Вариант списка не принадлежит свойству');
+    }
 
     $fields = buildPropertyUpdateFields(
         $product,
@@ -806,19 +829,23 @@
 
 #|
 || **Код** | **Причина и действие** ||
-|| `200040300010` | Недостаточно прав для чтения торгового каталога. Проверьте права пользователя и scope `catalog` ||
-|| `200040300040` | Недостаточно прав для чтения или изменения товара. Проверьте права пользователя на каталог ||
-|| `100` | Не передан обязательный параметр. Проверьте `id`, `fields`, `filter` и `select` ||
-|| `0` | Каталог, товар, свойство или значение списка не найдено. Проверьте `iblockId`, `productId`, `singlePropertyId`, `multiplePropertyId` и идентификаторы значений ||
+|| `200040300010` | Нет права на просмотр каталога товаров. Проверьте права пользователя и scope `catalog` ||
+|| `200040300040`, `200040300043` | Нет права на чтение или изменение товара. Проверьте права пользователя на каталог ||
+|| `200040300000` | Инфоблок не найден. Проверьте `iblockId` ||
+|| Пустой код, `product does not exist.` | Товар не найден. Проверьте `productId` из шага 1 ||
+|| `0`, `Access Denied` | Нет права на просмотр каталога в `catalog.productProperty.list` или `catalog.productPropertyEnum.list` ||
+|| `0`, `Required filter fields: iblockId` | В `filter` метода `catalog.product.list` не передан `iblockId` ||
 |#
+
+Если метод вернул успех, но `value` в `propertyN` пустое или не то, значит передан вариант другого свойства или свойство — флажок. Проверьте идентификаторы вариантов и повторите сценарий с шага 4.
 
 ## Что важно учитывать
 
 - Методы `crm.product.*` устарели. Для товаров торгового каталога используйте методы [catalog.product.*](../../api-reference/catalog/product/index.md)
 - Для изменения цены товара используйте методы [catalog.price.*](../../api-reference/catalog/price/index.md)
 - Для изменения изображений товара используйте методы [catalog.productImage.*](../../api-reference/catalog/product-image/index.md) или поля `previewPicture` и `detailPicture` метода [catalog.product.update](../../api-reference/catalog/product/catalog-product-update.md)
-- Если передать значение свойства без `valueId`, метод запишет новое значение. После обновления сохраните новый `valueId` из ответа
-- Если передать не все текущие значения множественного свойства, существующие значения без `valueId` будут удалены
+- Списочное свойство из `fields` перезаписывается целиком: передавайте все варианты, которые должны остаться. Свойства, которых нет в `fields`, сохраняют значения
+- Чтобы адаптировать сценарий к строковому или числовому свойству, пропустите шаг 4 и передайте в `value` само значение. У таких свойств `valueId` учитывается: значение с `valueId` обновляется и сохраняет идентификатор, а текущие значения множественного свойства, чьих `valueId` нет в запросе, удаляются
 - Значения списочных свойств нужно передавать по идентификаторам из [catalog.productPropertyEnum.list](../../api-reference/catalog/product-property-enum/catalog-product-property-enum-list.md)
 
 ## Продолжите изучение
