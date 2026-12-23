@@ -13,7 +13,7 @@
 >
 > Кто может подписаться: любой пользователь
 
-Событие `onCrmRequisiteUserFieldAdd` вызывается при добавлении пользовательского поля реквизита.
+Событие `onCrmRequisiteUserFieldAdd` вызывается при добавлении пользовательского поля реквизита вручную или методом [crm.requisite.userfield.add](../user-fields/crm-requisite-userfield-add.md). В обработчик приходят идентификатор и код поля, его настройки запросите методом [crm.requisite.userfield.get](../user-fields/crm-requisite-userfield-get.md).
 
 {% note info "" %}
 
@@ -27,12 +27,13 @@
 
 ```json
 {
-    "event": "onCrmRequisiteUserFieldAdd",
+    "event": "ONCRMREQUISITEUSERFIELDADD",
+    "event_handler_id": "691",
     "data": {
         "FIELDS": {
-            "ID": 235,
+            "ID": 5157,
             "ENTITY_ID": "CRM_REQUISITE",
-            "FIELD_NAME": "NEWTECH_v1_STRING"
+            "FIELD_NAME": "UF_CRM_1698325419"
         }
     },
     "ts": "1466439714",
@@ -59,7 +60,9 @@
 || **event***
 [`string`](../../../data-types.md) | Символьный код события.
 
-В данном случае — `onCrmRequisiteUserFieldAdd` ||
+В данном случае — `ONCRMREQUISITEUSERFIELDADD`. Имя события приходит в верхнем регистре, даже если при подписке его передали как `onCrmRequisiteUserFieldAdd` ||
+|| **event_handler_id***
+[`integer`](../../../data-types.md) | Идентификатор обработчика события ||
 || **data***
 [`object`](../../../data-types.md) | Объект, содержащий данные добавленного пользовательского поля реквизита.
 
@@ -82,11 +85,11 @@
 || **Параметр**
 `тип` | **Описание** ||
 || **ID***
-[`integer`](../../../data-types.md) | Идентификатор добавленного пользовательского поля реквизита ||
+[`integer`](../../../data-types.md) | Идентификатор добавленного пользовательского поля, например `5157`. Передайте его в параметр `id` метода [crm.requisite.userfield.get](../user-fields/crm-requisite-userfield-get.md), чтобы получить настройки поля ||
 || **ENTITY_ID***
-[`string`](../../../data-types.md) | Символьный идентификатор объекта, для которого добавлено поле ||
+[`string`](../../../data-types.md) | Символьный идентификатор объекта, для которого добавлено поле. Для реквизитов всегда `CRM_REQUISITE` ||
 || **FIELD_NAME***
-[`string`](../../../data-types.md) | Символьный код добавленного пользовательского поля ||
+[`string`](../../../data-types.md) | Код добавленного поля, например `UF_CRM_1698325419`. Под этим ключом значение поля приходит в методах [реквизитов](../universal/index.md) ||
 |#
 
 ### Параметр auth {#auth}

@@ -13,7 +13,7 @@
 >
 > Кто может подписаться: любой пользователь
 
-Событие `onCrmRequisiteUpdate` вызывается при изменении реквизита.
+Событие `onCrmRequisiteUpdate` вызывается при изменении реквизита вручную или методом [crm.requisite.update](../universal/crm-requisite-update.md). Какие поля изменились, событие не сообщает: в обработчик приходит только идентификатор реквизита. Актуальные значения запросите методом [crm.requisite.get](../universal/crm-requisite-get.md).
 
 {% note info "" %}
 
@@ -27,7 +27,8 @@
 
 ```json
 {
-    "event": "onCrmRequisiteUpdate",
+    "event": "ONCRMREQUISITEUPDATE",
+    "event_handler_id": "691",
     "data": {
         "FIELDS": {
             "ID": 27
@@ -57,7 +58,9 @@
 || **event***
 [`string`](../../../data-types.md) | Символьный код события.
 
-В данном случае — `onCrmRequisiteUpdate` ||
+В данном случае — `ONCRMREQUISITEUPDATE`. Имя события приходит в верхнем регистре, даже если при подписке его передали как `onCrmRequisiteUpdate` ||
+|| **event_handler_id***
+[`integer`](../../../data-types.md) | Идентификатор обработчика события ||
 || **data***
 [`object`](../../../data-types.md) | Объект, содержащий данные измененного реквизита.
 
@@ -80,9 +83,7 @@
 || **Параметр**
 `тип` | **Описание** ||
 || **ID***
-[`integer`](../../../data-types.md) | Идентификатор реквизита. Его можно получить с помощью метода [crm.requisite.list](../universal/crm-requisite-list.md).
-
-Создается автоматически и уникален в рамках портала ||
+[`integer`](../../../data-types.md) | Идентификатор измененного реквизита, например `27`. Передайте его в параметр `id` метода [crm.requisite.get](../universal/crm-requisite-get.md), чтобы получить актуальные поля реквизита ||
 |#
 
 ### Параметр auth {#auth}

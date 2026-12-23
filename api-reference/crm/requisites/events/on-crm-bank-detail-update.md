@@ -13,7 +13,7 @@
 >
 > Кто может подписаться: любой пользователь
 
-Событие `onCrmBankDetailUpdate` вызывается при изменении банковского реквизита.
+Событие `onCrmBankDetailUpdate` вызывается при изменении банковского реквизита вручную или методом [crm.requisite.bankdetail.update](../bank-detail/crm-requisite-bank-detail-update.md). Какие поля изменились, событие не сообщает: в обработчик приходит только идентификатор. Актуальные значения запросите методом [crm.requisite.bankdetail.get](../bank-detail/crm-requisite-bank-detail-get.md).
 
 {% note info "" %}
 
@@ -27,7 +27,8 @@
 
 ```json
 {
-    "event": "onCrmBankDetailUpdate",
+    "event": "ONCRMBANKDETAILUPDATE",
+    "event_handler_id": "691",
     "data": {
         "FIELDS": {
             "ID": 357
@@ -57,7 +58,9 @@
 || **event***
 [`string`](../../../data-types.md) | Символьный код события.
 
-В данном случае — `onCrmBankDetailUpdate` ||
+В данном случае — `ONCRMBANKDETAILUPDATE`. Имя события приходит в верхнем регистре, даже если при подписке его передали как `onCrmBankDetailUpdate` ||
+|| **event_handler_id***
+[`integer`](../../../data-types.md) | Идентификатор обработчика события ||
 || **data***
 [`object`](../../../data-types.md) | Объект, содержащий данные измененного банковского реквизита.
 
@@ -80,7 +83,7 @@
 || **Параметр**
 `тип` | **Описание** ||
 || **ID***
-[`integer`](../../../data-types.md) | Идентификатор измененного банковского реквизита ||
+[`integer`](../../../data-types.md) | Идентификатор измененного банковского реквизита, например `357`. Передайте его в параметр `id` метода [crm.requisite.bankdetail.get](../bank-detail/crm-requisite-bank-detail-get.md), чтобы получить актуальные поля ||
 |#
 
 ### Параметр auth {#auth}

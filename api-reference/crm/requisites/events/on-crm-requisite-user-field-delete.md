@@ -13,7 +13,7 @@
 >
 > Кто может подписаться: любой пользователь
 
-Событие `onCrmRequisiteUserFieldDelete` вызывается при удалении пользовательского поля реквизита.
+Событие `onCrmRequisiteUserFieldDelete` вызывается при удалении пользовательского поля реквизита вручную или методом [crm.requisite.userfield.delete](../user-fields/crm-requisite-userfield-delete.md). Вместе с полем удаляются его значения во всех реквизитах. Получить настройки удаленного поля уже нельзя, поэтому в событии приходит его код.
 
 {% note info "" %}
 
@@ -27,12 +27,13 @@
 
 ```json
 {
-    "event": "onCrmRequisiteUserFieldDelete",
+    "event": "ONCRMREQUISITEUSERFIELDDELETE",
+    "event_handler_id": "691",
     "data": {
         "FIELDS": {
-            "ID": 235,
+            "ID": 5157,
             "ENTITY_ID": "CRM_REQUISITE",
-            "FIELD_NAME": "NEWTECH_v1_STRING"
+            "FIELD_NAME": "UF_CRM_1698325419"
         }
     },
     "ts": "1466439714",
@@ -59,7 +60,9 @@
 || **event***
 [`string`](../../../data-types.md) | Символьный код события.
 
-В данном случае — `onCrmRequisiteUserFieldDelete` ||
+В данном случае — `ONCRMREQUISITEUSERFIELDDELETE`. Имя события приходит в верхнем регистре, даже если при подписке его передали как `onCrmRequisiteUserFieldDelete` ||
+|| **event_handler_id***
+[`integer`](../../../data-types.md) | Идентификатор обработчика события ||
 || **data***
 [`object`](../../../data-types.md) | Объект, содержащий данные удаленного пользовательского поля реквизита.
 
@@ -82,11 +85,11 @@
 || **Параметр**
 `тип` | **Описание** ||
 || **ID***
-[`integer`](../../../data-types.md) | Идентификатор удаленного пользовательского поля реквизита ||
+[`integer`](../../../data-types.md) | Идентификатор удаленного пользовательского поля, например `5157` ||
 || **ENTITY_ID***
-[`string`](../../../data-types.md) | Символьный идентификатор объекта, для которого удалено поле ||
+[`string`](../../../data-types.md) | Символьный идентификатор объекта, для которого удалено поле. Для реквизитов всегда `CRM_REQUISITE` ||
 || **FIELD_NAME***
-[`string`](../../../data-types.md) | Символьный код удаленного пользовательского поля ||
+[`string`](../../../data-types.md) | Код удаленного поля, например `UF_CRM_1698325419`. По нему можно убрать поле из своей системы ||
 |#
 
 ### Параметр auth {#auth}

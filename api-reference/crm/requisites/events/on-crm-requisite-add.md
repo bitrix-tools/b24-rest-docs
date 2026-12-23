@@ -13,7 +13,7 @@
 >
 > Кто может подписаться: любой пользователь
 
-Событие `onCrmRequisiteAdd` вызывается при добавлении реквизита.
+Событие `onCrmRequisiteAdd` вызывается при добавлении реквизита компании или контакта вручную или методом [crm.requisite.add](../universal/crm-requisite-add.md). В обработчик приходит только идентификатор реквизита, поля реквизита запросите методом [crm.requisite.get](../universal/crm-requisite-get.md).
 
 {% note info "" %}
 
@@ -27,7 +27,8 @@
 
 ```json
 {
-    "event": "onCrmRequisiteAdd",
+    "event": "ONCRMREQUISITEADD",
+    "event_handler_id": "691",
     "data": {
         "FIELDS": {
             "ID": 27
@@ -57,7 +58,9 @@
 || **event***
 [`string`](../../../data-types.md) | Символьный код события.
 
-В данном случае — `onCrmRequisiteAdd` ||
+В данном случае — `ONCRMREQUISITEADD`. Имя события приходит в верхнем регистре, даже если при подписке его передали как `onCrmRequisiteAdd` ||
+|| **event_handler_id***
+[`integer`](../../../data-types.md) | Идентификатор обработчика события ||
 || **data***
 [`object`](../../../data-types.md) | Объект, содержащий данные добавленного реквизита.
 
@@ -80,9 +83,7 @@
 || **Параметр**
 `тип` | **Описание** ||
 || **ID***
-[`integer`](../../../data-types.md) | Идентификатор реквизита. Его можно получить с помощью метода [crm.requisite.list](../universal/crm-requisite-list.md).
-
-Создается автоматически и уникален в рамках портала ||
+[`integer`](../../../data-types.md) | Идентификатор добавленного реквизита, например `27`. Передайте его в параметр `id` метода [crm.requisite.get](../universal/crm-requisite-get.md), чтобы получить поля реквизита ||
 |#
 
 ### Параметр auth {#auth}

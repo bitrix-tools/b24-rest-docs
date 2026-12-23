@@ -13,7 +13,7 @@
 >
 > Кто может подписаться: любой пользователь
 
-Событие `onCrmBankDetailAdd` вызывается при добавлении банковского реквизита.
+Событие `onCrmBankDetailAdd` вызывается при добавлении банковского реквизита вручную или методом [crm.requisite.bankdetail.add](../bank-detail/crm-requisite-bank-detail-add.md). В обработчик приходит только идентификатор банковского реквизита, его поля и идентификатор реквизита, к которому он привязан, запросите методом [crm.requisite.bankdetail.get](../bank-detail/crm-requisite-bank-detail-get.md).
 
 {% note info "" %}
 
@@ -27,7 +27,8 @@
 
 ```json
 {
-    "event": "onCrmBankDetailAdd",
+    "event": "ONCRMBANKDETAILADD",
+    "event_handler_id": "691",
     "data": {
         "FIELDS": {
             "ID": 357
@@ -57,7 +58,9 @@
 || **event***
 [`string`](../../../data-types.md) | Символьный код события.
 
-В данном случае — `onCrmBankDetailAdd` ||
+В данном случае — `ONCRMBANKDETAILADD`. Имя события приходит в верхнем регистре, даже если при подписке его передали как `onCrmBankDetailAdd` ||
+|| **event_handler_id***
+[`integer`](../../../data-types.md) | Идентификатор обработчика события ||
 || **data***
 [`object`](../../../data-types.md) | Объект, содержащий данные добавленного банковского реквизита.
 
@@ -80,7 +83,7 @@
 || **Параметр**
 `тип` | **Описание** ||
 || **ID***
-[`integer`](../../../data-types.md) | Идентификатор добавленного банковского реквизита. Создается автоматически и уникален в рамках портала ||
+[`integer`](../../../data-types.md) | Идентификатор добавленного банковского реквизита, например `357`. Передайте его в параметр `id` метода [crm.requisite.bankdetail.get](../bank-detail/crm-requisite-bank-detail-get.md), чтобы получить поля банковского реквизита ||
 |#
 
 ### Параметр auth {#auth}

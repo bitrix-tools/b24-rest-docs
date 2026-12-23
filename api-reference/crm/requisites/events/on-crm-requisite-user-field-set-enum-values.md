@@ -13,7 +13,7 @@
 >
 > Кто может подписаться: любой пользователь
 
-Событие `onCrmRequisiteUserFieldSetEnumValues` вызывается при изменении набора значений пользовательского поля списочного типа.
+Событие `onCrmRequisiteUserFieldSetEnumValues` вызывается, когда меняется набор значений пользовательского поля реквизита типа «Список»: добавляют, переименовывают или удаляют вариант. Это происходит вручную или при передаче параметра `LIST` в метод [crm.requisite.userfield.update](../user-fields/crm-requisite-userfield-update.md). Новый набор значений возвращает метод [crm.requisite.userfield.get](../user-fields/crm-requisite-userfield-get.md) в поле `LIST`.
 
 {% note info "" %}
 
@@ -27,12 +27,13 @@
 
 ```json
 {
-    "event": "onCrmRequisiteUserFieldSetEnumValues",
+    "event": "ONCRMREQUISITEUSERFIELDSETENUMVALUES",
+    "event_handler_id": "691",
     "data": {
         "FIELDS": {
-            "ID": 235,
+            "ID": 5157,
             "ENTITY_ID": "CRM_REQUISITE",
-            "FIELD_NAME": "NEWTECH_v1_STRING"
+            "FIELD_NAME": "UF_CRM_1698325419"
         }
     },
     "ts": "1466439714",
@@ -59,7 +60,9 @@
 || **event***
 [`string`](../../../data-types.md) | Символьный код события.
 
-В данном случае — `onCrmRequisiteUserFieldSetEnumValues` ||
+В данном случае — `ONCRMREQUISITEUSERFIELDSETENUMVALUES`. Имя события приходит в верхнем регистре, даже если при подписке его передали как `onCrmRequisiteUserFieldSetEnumValues` ||
+|| **event_handler_id***
+[`integer`](../../../data-types.md) | Идентификатор обработчика события ||
 || **data***
 [`object`](../../../data-types.md) | Объект, содержащий данные пользовательского поля реквизита, для которого был изменен набор значений.
 
@@ -82,11 +85,11 @@
 || **Параметр**
 `тип` | **Описание** ||
 || **ID***
-[`integer`](../../../data-types.md) | Идентификатор пользовательского поля реквизита, для которого был изменен набор значений ||
+[`integer`](../../../data-types.md) | Идентификатор поля, у которого изменен набор значений, например `5157`. Передайте его в параметр `id` метода [crm.requisite.userfield.get](../user-fields/crm-requisite-userfield-get.md), чтобы получить новый набор значений ||
 || **ENTITY_ID***
-[`string`](../../../data-types.md) | Символьный идентификатор объекта, к которому относится пользовательское поле ||
+[`string`](../../../data-types.md) | Символьный идентификатор объекта, к которому относится поле. Для реквизитов всегда `CRM_REQUISITE` ||
 || **FIELD_NAME***
-[`string`](../../../data-types.md) | Символьный код пользовательского поля, для которого изменен набор значений ||
+[`string`](../../../data-types.md) | Код поля, у которого изменен набор значений, например `UF_CRM_1698325419` ||
 |#
 
 ### Параметр auth {#auth}
