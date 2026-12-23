@@ -13,7 +13,7 @@
 >
 > Кто может выполнять метод: любой пользователь
 
-Метод `booking.v1.waitlist.externalData.set` устанавливает связи для указанной записи в листе ожидания.
+Метод `booking.v1.waitlist.externalData.set` заменяет весь набор связей указанной записи в листе ожидания. Если у записи нет клиентов, метод добавит в нее контакты и компании из привязанных сделок.
 
 ## Параметры метода
 
@@ -23,10 +23,10 @@
 || **Название**
 `тип` | **Описание** ||
 || **waitListId***
-[`integer`](../../../data-types.md) | Идентификатор записи в лист ожидания. 
+[`integer`](../../../data-types.md) | Идентификатор записи в листе ожидания.
 Можно получить методами [booking.v1.waitlist.add](../booking-v1-waitlist-add.md) и [booking.v1.waitlist.list](../booking-v1-waitlist-list.md) ||
 || **externalData***
-[`array`](../../../data-types.md) | Массив объектов, содержащий объекты для привязки [(подробное описание)](#externalData) ||
+[`array`](../../../data-types.md) | Полный набор связей записи [(подробное описание)](#externalData). Новое значение заменяет все существующие связи. Пустой массив удаляет все связи ||
 |#
 
 ### Параметр externalData {#externalData}
@@ -35,14 +35,17 @@
 || **Название**
 `тип` | **Описание** ||
 || **moduleId***
-[`string`](../../../data-types.md) | Идентификатор модуля, например `crm` ||
+[`string`](../../../data-types.md) | Идентификатор модуля. Для сделки — `crm` ||
 || **entityTypeId***
-[`string`](../../../data-types.md) | ID типа объекта, например `DEAL` ||
+[`string`](../../../data-types.md) | Тип объекта. Для сделки — `DEAL` ||
 || **value***
-[`string`](../../../data-types.md) | ID элемента, например `1` ||
+[`string`](../../../data-types.md) | Идентификатор сделки, например `1`.
+Можно получить методами [crm.deal.add](../../../crm/deals/crm-deal-add.md) и [crm.deal.list](../../../crm/deals/crm-deal-list.md) ||
 |#
 
-Сейчас доступна установка связей только со [сделками](../../../crm/deals/index.md) CRM.
+Сейчас запись можно связать только со [сделками](../../../crm/deals/index.md) CRM. Метод не проверяет тип объекта и существование сделки: с другим типом или несуществующей сделкой он тоже сохранит связь и вернет `true`. Проверить сделку до вызова можно методом [crm.deal.get](../../../crm/deals/crm-deal-get.md).
+
+Чтобы добавить связь и сохранить прежние, получите их методом [booking.v1.waitlist.externalData.list](./booking-v1-waitlist-externaldata-list.md) и передайте вместе с новой.
 
 ## Примеры кода
 
@@ -56,8 +59,8 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"waitListId":14,"externalData":[{"moduleId":"crm","entityTypeId":"DEAL","value":"1"}],"auth":"**put_access_token_here**"}' \
-    https://**put_your_bitrix24_address**/rest/booking.v1.waitlist.externalData.set
+    -d '{"waitListId":14,"externalData":[{"moduleId":"crm","entityTypeId":"DEAL","value":"1"}]}' \
+    https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/booking.v1.waitlist.externalData.set
     ```
 
 - cURL (OAuth)
@@ -66,8 +69,8 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"waitListId":14,"externalData":[{"moduleId":"crm","entityTypeId":"DEAL","value":"1"}]}' \
-    https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/booking.v1.waitlist.externalData.set
+    -d '{"waitListId":14,"externalData":[{"moduleId":"crm","entityTypeId":"DEAL","value":"1"}],"auth":"**put_access_token_here**"}' \
+    https://**put_your_bitrix24_address**/rest/booking.v1.waitlist.externalData.set
     ```
 
 - JS (TS)
@@ -310,13 +313,14 @@ HTTP-статус: **200**
 {
     "result": true,
     "time": {
-        "start": 1724068028.331234,
-        "finish": 1724068028.726591,
-        "duration": 0.3953571319580078,
-        "processing": 0.13033390045166016,
-        "date_start": "2025-01-21T13:47:08+02:00",
-        "date_finish": "2025-01-21T13:47:08+02:00",
-        "operating": 0
+        "start": 1798019600.773563,
+        "finish": 1798019600.893085,
+        "duration": 0.1195220947265625,
+        "processing": 0.08533096313476562,
+        "date_start": "2026-12-23T12:53:20+03:00",
+        "date_finish": "2026-12-23T12:53:20+03:00",
+        "operating_reset_at": 1798019700,
+        "operating": 0.4275989532470703
     }
 }
 ```
@@ -338,7 +342,7 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error": 1040,
+    "error": "1040",
     "error_description": "Wait list not found"
 }
 ```
@@ -348,15 +352,23 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `0` | `Required fields:` | Не передан обязательный параметр внутри `externalData` ||
-|| `1040` | `Wait list not found` | Список ожидания с указанным `id` не найден ||
-|| `100` | `Could not find value for parameter` | Не передан обязательный параметр ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `1040` | Wait list not found | Запись с указанным `waitListId` не найдена. Проверьте идентификатор методом [booking.v1.waitlist.list](../booking-v1-waitlist-list.md) ||
+|| `400` | `100` | Could not find value for parameter {waitListId} | Не передан параметр `waitListId` ||
+|| `400` | `100` | Could not find value for parameter {externalData} | Не передан параметр `externalData` ||
+|| `400` | `100` | Invalid value {abc} to match with parameter {waitListId}. Should be value of type int. | В `waitListId` передано не число ||
+|| `400` | `100` | Invalid value {crm} to match with parameter {externalData}. Should be value of type array. | В `externalData` передан не массив ||
+|| `400` | `422` | Array's element must be array, string given | В `externalData` передан один объект вместо массива объектов ||
+|| `400` | `0` | Required fields: value | В объекте связи нет обязательного параметра. Его имя указано в тексте ошибки ||
+|| `400` | `1035` | Не заполнено обязательное поле "VALUE" | В `value` передана пустая строка ||
+|| `400` | `0` | Feature is not available | Лист ожидания недоступен на текущем тарифе ||
+|| `400` | `0` | Booking tool is disabled. Please contact your administrator. | Инструмент «Онлайн-запись» отключен администратором ||
 |#
 
 {% include [системные ошибки](../../../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 
+- [{#T}](./index.md)
 - [{#T}](./booking-v1-waitlist-externaldata-unset.md)
 - [{#T}](./booking-v1-waitlist-externaldata-list.md)

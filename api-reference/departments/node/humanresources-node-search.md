@@ -19,7 +19,7 @@
 
 {% endnote %}
 
-Метод `humanresources.node.search` ищет отделы или команды по названию.
+Метод `humanresources.node.search` ищет отделы или команды по части названия. Регистр букв не важен.
 
 ## Параметры метода
 
@@ -36,16 +36,27 @@
 - `DEPARTMENT` — отдел
 - `TEAM` — команда ||
 || **name***
-[`string`](../../data-types.md) | Строка поиска по части названия отдела или команды ||
+[`string`](../../data-types.md) | Название отдела или команды либо любая его часть ||
 || **parentId**
-[`integer`](../../data-types.md) | Идентификатор родительского отдела для ограничения поиска.
+[`integer`](../../data-types.md) | Идентификатор отдела или команды, где нужно искать. Без него метод ищет по всей структуре компании. В поиск попадают сам отдел или команда и дочерние на всех уровнях. Если отдела или команды с таким `id` нет, метод вернет пустой список.
 
 Идентификатор можно получить методом [humanresources.node.list](./humanresources-node-list.md) ||
 || **pagination**
-[`object`](../../data-types.md) | Параметр постраничной навигации.
-
-Для метода используется `limit` — количество записей на страницу. По умолчанию `50`, максимум `200` ||
+[`object`](../../data-types.md) | Ограничение количества результатов. [Описание объекта](#pagination) ||
 |#
+
+### Параметр pagination {#pagination}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **limit**
+[`integer`](../../data-types.md) | Сколько записей вернуть. По умолчанию `50`, максимум `200` ||
+|#
+
+Получить следующую страницу нельзя: с параметрами `page` и `offset` метод вернет те же записи.
+
+Если записей пришло столько же, сколько указано в `limit`, результатов может быть больше. Увеличьте `limit` до `200`, уточните `name` или задайте `parentId`.
 
 ## Примеры кода
 
@@ -100,8 +111,8 @@
       name: string
       type: string
       structureId: number
-      parentId: number | null
-      description: string | null
+      parentId: number
+      description: string
       accessCode: string
       userCount: number
       colorName: string | null
@@ -298,7 +309,7 @@
     	"pagination": b24.Params{
     		"limit": 20,
     	},
-    })
+    }, b24.WithIdempotent())
     if err != nil {
     	return fmt.Errorf("humanresources.node.search: %w", err)
     }
@@ -355,12 +366,12 @@ HTTP-статус: **200**
                 "structureId": 1,
                 "parentId": 1,
                 "description": "Работа с корпоративными клиентами",
-                "accessCode": "DR12",
+                "accessCode": "SN12",
                 "userCount": 9,
                 "colorName": null,
                 "xmlId": null,
-                "createdAt": "2026-05-20T10:15:00+03:00",
-                "updatedAt": "2026-06-01T16:30:00+03:00"
+                "createdAt": null,
+                "updatedAt": null
             }
         ]
     },
@@ -385,35 +396,40 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../data-types.md) | Объект с данными ответа ||
 || **items**
-[`array`](../../data-types.md) | Массив найденных отделов и команд ||
-|| **items[]**
-[`object`](../../data-types.md) | Объект найденного отдела или команды ||
+[`array`](../../data-types.md) | Найденные отделы или команды, которые пользователь может просматривать [(подробное описание)](#items). Если ничего не найдено — `[]` ||
+|| **time**
+[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
+|#
+
+#### Элемент массива items {#items}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
 || **id**
-[`integer`](../../data-types.md) | Идентификатор отдела ||
+[`integer`](../../data-types.md) | Идентификатор отдела или команды ||
 || **name**
-[`string`](../../data-types.md) | Название отдела ||
+[`string`](../../data-types.md) | Название отдела или команды ||
 || **type**
-[`string`](../../data-types.md) | Тип элемента структуры ||
+[`string`](../../data-types.md) | Тип элемента структуры: `DEPARTMENT` — отдел, `TEAM` — команда ||
 || **structureId**
 [`integer`](../../data-types.md) | Идентификатор структуры компании ||
 || **parentId**
-[`integer`](../../data-types.md) | Идентификатор родительского отдела ||
+[`integer`](../../data-types.md) | Идентификатор родительского отдела или команды. У корневого отдела — `0` ||
 || **description**
-[`string`](../../data-types.md) | Описание отдела ||
+[`string`](../../data-types.md) | Описание отдела или команды. Если не задано — пустая строка ||
 || **accessCode**
-[`string`](../../data-types.md) | Код доступа отдела ||
+[`string`](../../data-types.md) | Код, которым отдел или команду обозначают при выдаче прав доступа, например `D1` или `SN12` ||
 || **userCount**
-[`integer`](../../data-types.md) | Количество пользователей в отделе ||
+[`integer`](../../data-types.md) | Количество пользователей в отделе или команде без учета дочерних ||
 || **colorName**
-[`string`](../../data-types.md) | Цвет команды, если он задан ||
+[`string`](../../data-types.md) | Цвет команды. Если не задан — `null` ||
 || **xmlId**
-[`string`](../../data-types.md) | Внешний идентификатор отдела ||
+[`string`](../../data-types.md) | Внешний идентификатор. Метод всегда возвращает `null` ||
 || **createdAt**
-[`datetime`](../../data-types.md) | Дата и время создания отдела ||
+[`datetime`](../../data-types.md) | Дата и время создания. Метод всегда возвращает `null` ||
 || **updatedAt**
-[`datetime`](../../data-types.md) | Дата и время последнего обновления отдела ||
-|| **time**
-[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
+[`datetime`](../../data-types.md) | Дата и время последнего обновления. Метод всегда возвращает `null` ||
 |#
 
 ## Обработка ошибок
@@ -427,8 +443,8 @@ HTTP-статус: **400**
         "message": "Ошибка при валидации объекта запроса",
         "validation": [
             {
-                "message": "Обязательное поле `name` не указано",
-                "field": "name"
+                "message": "Parameter \"name\" is required.",
+                "field": "MISSING_NAME"
             }
         ]
     }
@@ -443,24 +459,27 @@ HTTP-статус: **400**
 
 Код ошибки: `BITRIX_REST_V3_EXCEPTION_VALIDATION_REQUESTVALIDATIONEXCEPTION`
 
+В ключе `field` объекта `validation` приходит код причины, а не имя параметра.
+
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `type`
-`name` | Обязательное поле `#FIELD#` не указано | Добавьте указанное поле в тело запроса ||
-|| `#FIELD#` | В поле `#FIELD#` требуется тип данных `#TYPE#` для такого запроса | Убедитесь, что передаваемое значение нужного типа ||
-|| `type` | Передано недопустимое значение типа отдела | Используйте `DEPARTMENT` для отдела или `TEAM` для команды ||
+|| `MISSING_NAME` | Parameter "name" is required. | Передайте в `name` непустую строку ||
+|| `MISSING_TYPE` | Parameter "type" is required. | Передайте `type` со значением `DEPARTMENT` или `TEAM` ||
+|| `INVALID_TYPE` | Invalid "type" value. Allowed: DEPARTMENT, TEAM. | Используйте `DEPARTMENT` для отдела или `TEAM` для команды ||
+|#
+
+#### Ошибки пагинации
+
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_INVALIDPAGINATIONEXCEPTION`
+
+#|
+|| **Поле** | **Описание ошибки** | **Как исправить** ||
+|| `limit` | Не удается распознать параметр пагинации `#PAGE#` | Передайте в `limit` число от `1` до `200` ||
 |#
 
 #### Ошибки доступа
 
-Код ошибки: `BITRIX_REST_V3_EXCEPTION_ACCESSDENIEDEXCEPTION`
-
-#|
-|| **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `-` | Доступ запрещен | У пользователя нет права просматривать отделы и команды ||
-|#
-
-Код ошибки: `BITRIX_REST_V3_EXCEPTION_INSUFFICIENTSCOPEEXCEPTION`
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_INSUFFICIENTSCOPEEXCEPTION`, HTTP-статус: **403**
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||

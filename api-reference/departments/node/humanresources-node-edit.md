@@ -19,7 +19,7 @@
 
 {% endnote %}
 
-Метод `humanresources.node.edit` обновляет свойства отдела или команды.
+Метод `humanresources.node.edit` обновляет название, описание и цвет отдела или команды. Перенести отдел или команду на новое место в структуре компании можно методом [humanresources.node.move](./humanresources-node-move.md).
 
 ## Параметры метода
 
@@ -33,9 +33,9 @@
 
 Идентификатор можно получить методом [humanresources.node.list](./humanresources-node-list.md) ||
 || **name**
-[`string`](../../data-types.md) | Новое название отдела или команды ||
+[`string`](../../data-types.md) | Новое название отдела или команды. Пустая строка название не изменит ||
 || **description**
-[`string`](../../data-types.md) | Новое описание отдела или команды ||
+[`string`](../../data-types.md) | Новое описание отдела или команды. Пустая строка удалит описание ||
 || **colorName**
 [`string`](../../data-types.md) | Новый цвет команды.
 
@@ -46,7 +46,9 @@
 - `cyan` — голубой
 - `orange` — оранжевый
 - `purple` — фиолетовый
-- `pink` — розовый ||
+- `pink` — розовый
+
+Метод не проверяет значение: другую строку он сохранит без ошибки. Пустая строка удалит цвет ||
 |#
 
 {% note info "" %}
@@ -326,7 +328,7 @@ HTTP-статус: **200**
         "structureId": 1,
         "parentId": 1,
         "description": "Работает с корпоративными клиентами",
-        "accessCode": "DR44",
+        "accessCode": "SN44",
         "userCount": 18,
         "colorName": null,
         "xmlId": null,
@@ -358,25 +360,25 @@ HTTP-статус: **200**
 || **name**
 [`string`](../../data-types.md) | Название отдела или команды ||
 || **type**
-[`string`](../../data-types.md) | Тип элемента структуры ||
+[`string`](../../data-types.md) | Тип элемента структуры: `DEPARTMENT` — отдел, `TEAM` — команда ||
 || **structureId**
 [`integer`](../../data-types.md) | Идентификатор структуры компании ||
 || **parentId**
-[`integer`](../../data-types.md) | Идентификатор родительского отдела или команды ||
+[`integer`](../../data-types.md) | Идентификатор родительского отдела или команды. У корневого отдела — `0` ||
 || **description**
-[`string`](../../data-types.md) | Описание отдела или команды ||
+[`string`](../../data-types.md) | Описание отдела или команды. Если не задано — пустая строка ||
 || **accessCode**
-[`string`](../../data-types.md) | Код доступа отдела или команды ||
+[`string`](../../data-types.md) | Код, которым отдел или команду обозначают при выдаче прав доступа, например `D1` или `SN44` ||
 || **userCount**
-[`integer`](../../data-types.md) | Количество пользователей в отделе или команде ||
+[`integer`](../../data-types.md) | Количество пользователей в отделе или команде без учета дочерних ||
 || **colorName**
-[`string`](../../data-types.md) | Цвет команды, если он задан ||
+[`string`](../../data-types.md) | Цвет команды. Если не задан — `null` ||
 || **xmlId**
-[`string`](../../data-types.md) | Внешний идентификатор отдела или команды ||
+[`string`](../../data-types.md) | Внешний идентификатор отдела или команды. Если не задан — `null` ||
 || **createdAt**
-[`datetime`](../../data-types.md) | Дата и время создания отдела или команды ||
+[`datetime`](../../data-types.md) | Дата и время создания отдела или команды. Метод может вернуть `null` вместо даты ||
 || **updatedAt**
-[`datetime`](../../data-types.md) | Дата и время последнего обновления отдела или команды ||
+[`datetime`](../../data-types.md) | Дата и время последнего обновления отдела или команды. Метод может вернуть `null` вместо даты ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -392,8 +394,8 @@ HTTP-статус: **400**
         "message": "Ошибка при валидации объекта запроса",
         "validation": [
             {
-                "message": "At least one of the following fields must be provided: name, description, colorName.",
-                "field": "name"
+                "message": "At least one of \"name\", \"description\", \"colorName\" must be provided.",
+                "field": "MISSING_FIELDS"
             }
         ]
     }
@@ -408,30 +410,37 @@ HTTP-статус: **400**
 
 Код ошибки: `BITRIX_REST_V3_EXCEPTION_VALIDATION_REQUESTVALIDATIONEXCEPTION`
 
+В ключе `field` объекта `validation` приходит код причины, а не имя параметра.
+
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `id` | Обязательное поле `id` не указано | Добавьте `id` в тело запроса ||
-|| `id` | В поле `id` требуется тип данных `int` для такого запроса | Убедитесь, что значение `id` передано числом ||
-|| `name`
-`description`
-`colorName` | Нужно передать хотя бы одно поле для изменения | Передайте `name`, `description` или `colorName` ||
-|| `colorName` | Передано недопустимое значение цвета | Используйте одно из допустимых значений из описания параметра `colorName` ||
+|| `MISSING_ID` | Parameter "id" is required. | Передайте идентификатор отдела или команды ||
+|| `MISSING_FIELDS` | At least one of "name", "description", "colorName" must be provided. | Передайте `name`, `description` или `colorName` ||
 |#
 
 #### Ошибки доступа
 
-Код ошибки: `BITRIX_REST_V3_EXCEPTION_ACCESSDENIEDEXCEPTION`
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_ACCESSDENIEDEXCEPTION`, HTTP-статус: **403**
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `-` | Доступ запрещен | У пользователя нет права редактировать указанный отдел или команду ||
+|| `-` | Доступ запрещен | Проверьте, что у пользователя есть право редактировать указанный отдел или команду ||
 |#
 
-Код ошибки: `BITRIX_REST_V3_EXCEPTION_INSUFFICIENTSCOPEEXCEPTION`
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_INSUFFICIENTSCOPEEXCEPTION`, HTTP-статус: **403**
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
 || `-` | Недостаточно прав доступа: отсутствует необходимый scope | Проверьте scope `humanresources` ||
+|#
+
+#### Ошибки нахождения данных
+
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_ENTITYNOTFOUNDEXCEPTION`
+
+#|
+|| **Поле** | **Описание ошибки** | **Как исправить** ||
+|| `-` | Запись с ID = `#ID#` не найдена | Отдела или команды с таким `id` нет. Проверьте идентификатор методом [humanresources.node.list](./humanresources-node-list.md). Если в тексте ошибки ID = `0`, в `id` передан ноль или не число ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

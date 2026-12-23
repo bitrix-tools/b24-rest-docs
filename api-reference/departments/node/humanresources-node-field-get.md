@@ -19,7 +19,7 @@
 
 {% endnote %}
 
-Метод `humanresources.node.field.get` возвращает описание поля отдела по имени.
+Метод `humanresources.node.field.get` возвращает описание поля отдела или команды по имени.
 
 ## Параметры метода
 
@@ -33,19 +33,19 @@
 
 Доступные поля:
 
-- `id` — идентификатор отдела
-- `name` — название отдела
+- `id` — идентификатор отдела или команды
+- `name` — название отдела или команды
 - `type` — тип элемента структуры
 - `structureId` — идентификатор структуры компании
-- `parentId` — идентификатор родительского отдела
-- `description` — описание отдела
-- `accessCode` — код доступа отдела
-- `userCount` — количество пользователей в отделе
+- `parentId` — идентификатор родительского отдела или команды
+- `description` — описание отдела или команды
+- `accessCode` — код доступа отдела или команды
+- `userCount` — количество пользователей в отделе или команде
 - `colorName` — цвет команды
-- `xmlId` — внешний идентификатор отдела
+- `xmlId` — внешний идентификатор отдела или команды
 - `createdAt` — дата и время создания
 - `updatedAt` — дата и время последнего обновления
-- `members` — список пользователей отдела ||
+- `members` — список участников отдела или команды ||
 || **select**
 [`array`](../../data-types.md) | Список полей описания, которые нужно вернуть в ответе.
 
@@ -56,12 +56,15 @@
 - `title` — заголовок
 - `description` — описание
 - `validationRules` — правила валидации
-- `requiredGroups` — группы обязательности
+- `requiredGroups` — методы, для которых поле обязательно
 - `filterable` — признак доступности в фильтре
 - `sortable` — признак доступности в сортировке
 - `editable` — признак редактируемости
+- `editableGroups` — методы, в которых можно задать значение
 - `multiple` — признак множественного значения
-- `elementType` — тип элемента для составных полей ||
+- `elementType` — тип элемента для составных полей
+
+Если параметр не передан, метод возвращает все поля описания ||
 |#
 
 ## Примеры кода
@@ -367,9 +370,40 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../data-types.md) | Объект с данными ответа ||
 || **item**
-[`object`](../../data-types.md) | Объект с данными отдела или команды. Структура ответа зависит от `select` ||
+[`object`](../../data-types.md) | Описание поля [(подробное описание)](#item). Состав зависит от `select` ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
+|#
+
+#### Объект item {#item}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **name**
+[`string`](../../data-types.md) | Имя поля, например `parentId` ||
+|| **type**
+[`string`](../../data-types.md) | Тип данных: `int`, `string` или `array` ||
+|| **title**
+[`string`](../../data-types.md) | Заголовок поля. Совпадает с `name` ||
+|| **description**
+[`string`](../../data-types.md) | Описание поля. У полей отдела и команды — `null` ||
+|| **validationRules**
+[`array`](../../data-types.md) | Правила проверки значения. У полей отдела и команды — `[]` ||
+|| **requiredGroups**
+[`array`](../../data-types.md) | Методы, для которых поле обязательно. У всех полей — `null`, но при создании отдела или команды методом [humanresources.node.add](./humanresources-node-add.md) поля `type`, `name` и `parentId` обязательны ||
+|| **filterable**
+[`boolean`](../../data-types.md) | Признак доступности в фильтре. Метод [humanresources.node.list](./humanresources-node-list.md) не фильтрует список даже по полям со значением `true` ||
+|| **sortable**
+[`boolean`](../../data-types.md) | Признак доступности в сортировке. Метод [humanresources.node.list](./humanresources-node-list.md) не сортирует список даже по полям со значением `true` ||
+|| **editable**
+[`boolean`](../../data-types.md) | Признак редактируемости. У всех полей — `false`, но `name`, `description` и `colorName` можно изменить методом [humanresources.node.edit](./humanresources-node-edit.md) ||
+|| **editableGroups**
+[`array`](../../data-types.md) | Методы, в которых можно задать значение. У полей отдела и команды — `null` ||
+|| **multiple**
+[`boolean`](../../data-types.md) | Признак множественного значения. У полей отдела и команды — `false` ||
+|| **elementType**
+[`string`](../../data-types.md) | Тип элемента для составных полей. У полей отдела и команды — `null` ||
 |#
 
 ## Обработка ошибок
@@ -397,7 +431,7 @@ HTTP-статус: **400**
 
 #### Ошибки доступа
 
-Код ошибки: `BITRIX_REST_V3_EXCEPTION_INSUFFICIENTSCOPEEXCEPTION`
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_INSUFFICIENTSCOPEEXCEPTION`, HTTP-статус: **403**
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
@@ -406,11 +440,11 @@ HTTP-статус: **400**
 
 #### Ошибки нахождения данных
 
-Код ошибки: `BITRIX_REST_V3_REALISATION_EXCEPTION_FIELDNOTFOUNDEXCEPTION`
+Код ошибки: `BITRIX_REST_V3_REALISATION_EXCEPTION_FIELDNOTFOUNDEXCEPTION`, HTTP-статус: **404**
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `name` | Поле `#FIELD#` не найдено | Укажите существующее имя поля ||
+|| `name` | Поле `#FIELD#` не найдено | Передайте имя поля из описания параметра `name` ||
 |#
 
 #### Ошибки валидации запроса
@@ -420,6 +454,7 @@ HTTP-статус: **400**
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
 || `name` | Обязательное поле `name` не указано | Передайте параметр `name` с существующим именем поля ||
+|| `name` | В поле `name` требуется тип данных `string` для такого запроса | Передайте одно имя поля строкой, а не массивом ||
 |#
 
 #### Ошибки в параметре `select`
@@ -428,7 +463,7 @@ HTTP-статус: **400**
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `select` | Неизвестное поле `#FIELD#` для сущности `DtoFieldDto` | Передайте только поля из списка: `name`, `type`, `title`, `description`, `validationRules`, `requiredGroups`, `filterable`, `sortable`, `editable`, `multiple`, `elementType` ||
+|| `select` | Неизвестное поле `#FIELD#` для сущности `DtoFieldDto` | Передайте только поля из списка: `name`, `type`, `title`, `description`, `validationRules`, `requiredGroups`, `filterable`, `sortable`, `editable`, `editableGroups`, `multiple`, `elementType` ||
 |#
 
 Код ошибки: `BITRIX_REST_V3_EXCEPTION_INVALIDSELECTEXCEPTION`

@@ -13,7 +13,7 @@
 >
 > Кто может выполнять метод: любой пользователь
 
-Метод `booking.v1.waitlist.externalData.list` возвращает связи для указанной записи в листе ожидания.
+Метод `booking.v1.waitlist.externalData.list` возвращает все связи указанной записи в листе ожидания, например со сделками CRM.
 
 ## Параметры метода
 
@@ -23,7 +23,7 @@
 || **Название**
 `тип` | **Описание** ||
 || **waitListId***
-[`integer`](../../../data-types.md) | Идентификатор записи в лист ожидания. 
+[`integer`](../../../data-types.md) | Идентификатор записи в листе ожидания.
 Можно получить методами [booking.v1.waitlist.add](../booking-v1-waitlist-add.md) и [booking.v1.waitlist.list](../booking-v1-waitlist-list.md) ||
 |#
 
@@ -73,16 +73,10 @@
     }
 
     try {
-      // booking.v1.waitlist.externalData.list returns a single page (max 50 records). For the whole result set
-      // use a list helper: $b24.actions.v2.callList.make() returns every record as one
-      // array, $b24.actions.v2.fetchList.make() yields them in chunks (async generator).
-      // NOTE: the list helpers do not accept `order` (it is excluded from their params, so
-      // passing it is a TS error) — keep this call.make + `start` variant when sort matters.
       const response = await $b24.actions.v2.call.make<ExternalDataListResult>({
         method: 'booking.v1.waitlist.externalData.list',
         params: {
           waitListId: 257,
-          start: 0,
         },
         requestId: Text.getUuidRfc4122()
       })
@@ -111,16 +105,10 @@
           // Initialize the SDK inside a Bitrix24 frame
           const $b24 = await B24Js.initializeB24Frame()
 
-          // booking.v1.waitlist.externalData.list returns a single page (max 50 records). For the whole result set
-          // use a list helper: $b24.actions.v2.callList.make() returns every record as one
-          // array, $b24.actions.v2.fetchList.make() yields them in chunks (async generator).
-          // NOTE: the list helpers do not accept `order` (it is excluded from their params, so
-          // passing it is a TS error) — keep this call.make + `start` variant when sort matters.
           const response = await $b24.actions.v2.call.make({
             method: 'booking.v1.waitlist.externalData.list',
             params: {
               waitListId: 257,
-              start: 0,
             },
             requestId: B24Js.Text.getUuidRfc4122()
           })
@@ -263,7 +251,6 @@
     let params = json!({"waitListId": 257});
     let page = client.call("booking.v1.waitlist.externalData.list", &params).await?;
     let result: Value = page.decode()?;
-    let next = page.next;
     ```
 
 {% endlist %}
@@ -288,13 +275,15 @@ HTTP-статус: **200**
             }
         ]
     },
+    "total": 0,
     "time": {
-        "start": 1724068028.331234,
-        "finish": 1724068028.726591,
-        "duration": 0.3953571319580078,
-        "processing": 0.13033390045166016,
-        "date_start": "2025-01-21T13:47:08+02:00",
-        "date_finish": "2025-01-21T13:47:08+02:00",
+        "start": 1798019601.16223,
+        "finish": 1798019601.27234,
+        "duration": 0.11011004447937012,
+        "processing": 0.0777580738067627,
+        "date_start": "2026-12-23T12:53:21+03:00",
+        "date_finish": "2026-12-23T12:53:21+03:00",
+        "operating_reset_at": 1798020180,
         "operating": 0
     }
 }
@@ -306,22 +295,26 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`object`](../../../data-types.md) | Корневой элемент ответа. Содержит массив объектов с информацией о связях. Структура описана [ниже](#externalData) ||
+[`object`](../../../data-types.md) | Корневой элемент ответа. Содержит массив `externalData` со связями записи [(подробное описание)](#externalData) ||
+|| **total**
+[`integer`](../../../data-types.md) | Служебный ключ. Всегда содержит `0` и не показывает количество связей ||
 || **time**
 [`time`](../../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
-#### Связи {#externalData}
+#### Ключ externalData {#externalData}
+
+`externalData` — массив объектов со связями записи. Если связей нет, метод возвращает пустой массив.
 
 #|
 || **Название**
 `тип` | **Описание** ||
 || **entityTypeId**
-[`string`](../../../data-types.md) | ID типа объекта ||
+[`string`](../../../data-types.md) | Тип связанного объекта, например `DEAL` ||
 || **moduleId**
-[`string`](../../../data-types.md) | Идентификатор модуля ||
+[`string`](../../../data-types.md) | Идентификатор модуля, например `crm` ||
 || **value**
-[`string`](../../../data-types.md) | ID элемента ||
+[`string`](../../../data-types.md) | Идентификатор связанного объекта, например `1` ||
 |#
 
 ## Обработка ошибок
@@ -330,7 +323,7 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error": 1040,
+    "error": "1040",
     "error_description": "Wait list not found"
 }
 ```
@@ -340,14 +333,17 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `1040` | `Wait list not found` | Лист ожидания с указанным `id` не найден ||
-|| `100` | `Could not find value for parameter` | Не передан обязательный параметр ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `1040` | Wait list not found | Запись с указанным `waitListId` не найдена. Проверьте идентификатор методом [booking.v1.waitlist.list](../booking-v1-waitlist-list.md) ||
+|| `400` | `100` | Could not find value for parameter {waitListId} | Не передан параметр `waitListId` ||
+|| `400` | `100` | Invalid value {abc} to match with parameter {waitListId}. Should be value of type int. | В `waitListId` передано не число ||
+|| `400` | `0` | Booking tool is disabled. Please contact your administrator. | Инструмент «Онлайн-запись» отключен администратором ||
 |#
 
 {% include [системные ошибки](../../../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 
+- [{#T}](./index.md)
 - [{#T}](./booking-v1-waitlist-externaldata-set.md)
 - [{#T}](./booking-v1-waitlist-externaldata-unset.md)

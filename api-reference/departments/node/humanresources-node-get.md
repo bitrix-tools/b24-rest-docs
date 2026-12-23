@@ -33,23 +33,23 @@
 
 Идентификатор можно получить методом [humanresources.node.list](./humanresources-node-list.md) ||
 || **select**
-[`array`](../../data-types.md) | Список полей отдела, которые нужно вернуть.
+[`array`](../../data-types.md) | Список полей отдела или команды. Параметр не сокращает ответ: метод всегда возвращает все поля, а неизвестное имя вызовет ошибку.
 
 Доступные поля:
 
-- `id` — идентификатор отдела
-- `name` — название отдела
+- `id` — идентификатор отдела или команды
+- `name` — название отдела или команды
 - `type` — тип элемента структуры
 - `structureId` — идентификатор структуры компании
-- `parentId` — идентификатор родительского отдела
-- `description` — описание отдела
-- `accessCode` — код доступа отдела
-- `userCount` — количество пользователей в отделе
+- `parentId` — идентификатор родительского отдела или команды
+- `description` — описание отдела или команды
+- `accessCode` — код доступа отдела или команды
+- `userCount` — количество пользователей в отделе или команде
 - `colorName` — цвет команды
-- `xmlId` — внешний идентификатор отдела
+- `xmlId` — внешний идентификатор отдела или команды
 - `createdAt` — дата и время создания
 - `updatedAt` — дата и время последнего обновления
-- `members` — список пользователей отдела ||
+- `members` — список участников отдела или команды ||
 |#
 
 ## Примеры кода
@@ -103,18 +103,18 @@
         name: string
         type: string
         structureId: number
-        parentId: number | null
+        parentId: number
         description: string
         accessCode: string
         userCount: number
         colorName: string | null
         xmlId: string | null
-        createdAt: ISODate
-        updatedAt: ISODate
+        createdAt: ISODate | null
+        updatedAt: ISODate | null
         members: Array<{
           userId: number
           name: string
-          workPosition: string
+          workPosition: string | null
           role: string
           avatar: string
           url: string
@@ -430,10 +430,10 @@ HTTP-статус: **200**
             "name": "Отдел продаж",
             "type": "DEPARTMENT",
             "structureId": 1,
-            "parentId": null,
+            "parentId": 0,
             "description": "Основной отдел продаж",
-            "accessCode": "DR1",
-            "userCount": 18,
+            "accessCode": "D1",
+            "userCount": 1,
             "colorName": null,
             "xmlId": null,
             "createdAt": "2026-05-20T10:15:00+03:00",
@@ -471,9 +471,75 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../data-types.md) | Объект с данными ответа ||
 || **item**
-[`object`](../../data-types.md) | Объект с данными отдела или команды. Структура ответа зависит от `select` ||
+[`object`](../../data-types.md) | Отдел или команда [(подробное описание)](#item) ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
+|#
+
+#### Объект item {#item}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **id**
+[`integer`](../../data-types.md) | Идентификатор отдела или команды ||
+|| **name**
+[`string`](../../data-types.md) | Название отдела или команды ||
+|| **type**
+[`string`](../../data-types.md) | Тип элемента структуры: `DEPARTMENT` — отдел, `TEAM` — команда ||
+|| **structureId**
+[`integer`](../../data-types.md) | Идентификатор структуры компании ||
+|| **parentId**
+[`integer`](../../data-types.md) | Идентификатор родительского отдела или команды. У корневого отдела — `0` ||
+|| **description**
+[`string`](../../data-types.md) | Описание отдела или команды. Если не задано — пустая строка ||
+|| **accessCode**
+[`string`](../../data-types.md) | Код, которым отдел или команду обозначают при выдаче прав доступа, например `D1` или `SN23` ||
+|| **userCount**
+[`integer`](../../data-types.md) | Количество пользователей в отделе или команде без учета дочерних ||
+|| **colorName**
+[`string`](../../data-types.md) | Цвет команды. Если не задан — `null` ||
+|| **xmlId**
+[`string`](../../data-types.md) | Внешний идентификатор. Если не задан — `null` ||
+|| **createdAt**
+[`datetime`](../../data-types.md) | Дата и время создания. Метод может вернуть `null` вместо даты ||
+|| **updatedAt**
+[`datetime`](../../data-types.md) | Дата и время последнего обновления. Метод может вернуть `null` вместо даты ||
+|| **members**
+[`array`](../../data-types.md) | Участники отдела или команды без учета дочерних [(подробное описание)](#members). Если участников нет — `[]`.
+
+В массиве не больше 100 участников. Если `userCount` больше 100, получите весь список методом [humanresources.node.member.list](../node-member/humanresources-node-member-list.md) ||
+|#
+
+#### Элемент массива members {#members}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **userId**
+[`integer`](../../data-types.md) | Идентификатор пользователя ||
+|| **name**
+[`string`](../../data-types.md) | Имя и фамилия пользователя ||
+|| **workPosition**
+[`string`](../../data-types.md) | Должность. Если не заполнена — `null` или пустая строка ||
+|| **role**
+[`string`](../../data-types.md) | Роль участника.
+
+Роли в отделе:
+
+- `MEMBER_HEAD` — руководитель отдела
+- `MEMBER_DEPUTY_HEAD` — заместитель руководителя отдела
+- `MEMBER_EMPLOYEE` — сотрудник отдела
+
+Роли в команде:
+
+- `MEMBER_TEAM_HEAD` — руководитель команды
+- `MEMBER_TEAM_DEPUTY_HEAD` — заместитель руководителя команды
+- `MEMBER_TEAM_EMPLOYEE` — участник команды ||
+|| **avatar**
+[`string`](../../data-types.md) | Ссылка на фотографию пользователя. Если фотографии нет — пустая строка ||
+|| **url**
+[`string`](../../data-types.md) | Относительная ссылка на профиль пользователя, например `/company/personal/user/7/` ||
 |#
 
 ## Обработка ошибок
@@ -504,14 +570,14 @@ HTTP-статус: **400**
 
 #### Ошибки доступа
 
-Код ошибки: `BITRIX_REST_V3_EXCEPTION_ACCESSDENIEDEXCEPTION`
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_ACCESSDENIEDEXCEPTION`, HTTP-статус: **403**
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `-` | Доступ запрещен | У пользователя нет права просматривать указанный отдел или команду  ||
+|| `-` | Доступ запрещен | Проверьте, что у пользователя есть право просматривать указанный отдел или команду ||
 |#
 
-Код ошибки: `BITRIX_REST_V3_EXCEPTION_INSUFFICIENTSCOPEEXCEPTION`
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_INSUFFICIENTSCOPEEXCEPTION`, HTTP-статус: **403**
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
@@ -524,7 +590,7 @@ HTTP-статус: **400**
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `id` | Запись с указанным идентификатором не найдена | Укажите идентификатор существующего отдела или команды ||
+|| `-` | Запись с ID = `#ID#` не найдена | Отдела или команды с таким `id` нет. Проверьте идентификатор методом [humanresources.node.list](./humanresources-node-list.md). Если в тексте ошибки ID = `0`, в `id` передан ноль или не число ||
 |#
 
 #### Ошибки в параметре `select`

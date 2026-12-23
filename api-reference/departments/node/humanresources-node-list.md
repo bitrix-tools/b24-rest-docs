@@ -36,7 +36,7 @@
 - `DEPARTMENT` — отдел
 - `TEAM` — команда ||
 || **select**
-[`array`](../../data-types.md) | Список полей отдела или команды, которые нужно вернуть.
+[`array`](../../data-types.md) | Список полей отдела или команды. Параметр не сокращает ответ: метод всегда возвращает все поля, а неизвестное имя вызовет ошибку.
 
 Доступные поля:
 
@@ -54,12 +54,16 @@
 - `updatedAt` — дата и время последнего обновления ||
 || **pagination**
 [`object`](../../data-types.md) | Параметры постраничной навигации:
-- `page` — номер страницы
+- `page` — номер страницы, начиная с `1`
 - `limit` — количество записей на страницу, по умолчанию `50`, максимум `200`
-- `offset` — смещение записей ||
+- `offset` — смещение записей. Если передан `page`, метод не учитывает `offset` ||
 |#
 
-Метод возвращает элементы по порядку сортировки в структуре компании, при одинаковом порядке — по возрастанию `id`. Порядок не меняется между запросами, поэтому при постраничной выборке элементы не пропускаются и не повторяются.
+Чтобы получить весь список, увеличивайте `page` на единицу, пока в `items` не придет меньше записей, чем указано в `limit`. Без `limit` сравнивайте с `50`. Не передавайте в `limit` больше `200`: метод вернет не больше 200 записей, а следующая страница начнется с пропуском.
+
+Метод возвращает элементы по порядку сортировки в структуре компании, при одинаковом порядке — по возрастанию `id`. Если между запросами структуру не меняли, метод не пропустит и не повторит элементы при листании.
+
+Метод не фильтрует и не сортирует список: параметры `filter` и `order` не влияют на ответ, но неизвестное поле в них вызовет ошибку. Найти отдел или команду по названию поможет метод [humanresources.node.search](./humanresources-node-search.md), получить дочерние отделы и команды — метод [humanresources.node.children](./humanresources-node-children.md).
 
 ## Примеры кода
 
@@ -110,7 +114,7 @@
       name: string
       type: string
       structureId: number
-      parentId: number | null
+      parentId: number
       description: string
       accessCode: string
       userCount: number
@@ -127,10 +131,7 @@
 
     try {
       // humanresources.node.list returns a single page (max 200 records). For the whole result set
-      // use a list helper: $b24.actions.v3.callList.make() returns every record as one
-      // array, $b24.actions.v3.fetchList.make() yields them in chunks (async generator).
-      // NOTE: the list helpers do not accept `order` (it is excluded from their params, so
-      // passing it is a TS error) — keep this call.make + pagination variant when sort matters.
+      // repeat the call with the next pagination.page until items has fewer records than limit.
       const response = await $b24.actions.v3.call.make<NodeListResult>({
         method: 'humanresources.node.list',
         params: {
@@ -182,10 +183,7 @@
           const $b24 = await B24Js.initializeB24Frame()
 
           // humanresources.node.list returns a single page (max 200 records). For the whole result set
-          // use a list helper: $b24.actions.v3.callList.make() returns every record as one
-          // array, $b24.actions.v3.fetchList.make() yields them in chunks (async generator).
-          // NOTE: the list helpers do not accept `order` (it is excluded from their params, so
-          // passing it is a TS error) — keep this call.make + pagination variant when sort matters.
+          // repeat the call with the next pagination.page until items has fewer records than limit.
           const response = await $b24.actions.v3.call.make({
             method: 'humanresources.node.list',
             params: {
@@ -477,14 +475,14 @@ HTTP-статус: **200**
                     "name": "Отдел продаж",
                     "type": "DEPARTMENT",
                     "structureId": 1,
-                    "parentId": null,
+                    "parentId": 0,
                     "description": "Основной отдел продаж",
-                    "accessCode": "DR1",
+                    "accessCode": "D1",
                     "userCount": 18,
                     "colorName": null,
                     "xmlId": null,
-                    "createdAt": "2026-05-20T10:15:00+03:00",
-                    "updatedAt": "2026-06-02T10:30:00+03:00"
+                    "createdAt": null,
+                    "updatedAt": null
                 },
                 {
                     "id": 2,
@@ -493,12 +491,12 @@ HTTP-статус: **200**
                     "structureId": 1,
                     "parentId": 1,
                     "description": "Отдел отвечает за продвижение продуктов компании",
-                    "accessCode": "DR2",
+                    "accessCode": "SN2",
                     "userCount": 9,
                     "colorName": null,
-                    "xmlId": "marketing_department",
-                    "createdAt": "2026-05-22T09:00:00+03:00",
-                    "updatedAt": "2026-06-02T11:45:00+03:00"
+                    "xmlId": null,
+                    "createdAt": null,
+                    "updatedAt": null
                 }
             ]
         },
@@ -523,9 +521,40 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../data-types.md) | Объект с данными ответа ||
 || **items**
-[`array`](../../data-types.md) | Массив объектов отделов или команд. Состав полей элемента зависит от `select` ||
+[`array`](../../data-types.md) | Отделы или команды, которые пользователь может просматривать [(подробное описание)](#items). Если таких нет или записи закончились — `[]`. Общего количества записей ответ не содержит ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
+|#
+
+#### Элемент массива items {#items}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **id**
+[`integer`](../../data-types.md) | Идентификатор отдела или команды ||
+|| **name**
+[`string`](../../data-types.md) | Название отдела или команды ||
+|| **type**
+[`string`](../../data-types.md) | Тип элемента структуры: `DEPARTMENT` — отдел, `TEAM` — команда ||
+|| **structureId**
+[`integer`](../../data-types.md) | Идентификатор структуры компании ||
+|| **parentId**
+[`integer`](../../data-types.md) | Идентификатор родительского отдела или команды. У корневого отдела — `0` ||
+|| **description**
+[`string`](../../data-types.md) | Описание отдела или команды. Если не задано — пустая строка ||
+|| **accessCode**
+[`string`](../../data-types.md) | Код, которым отдел или команду обозначают при выдаче прав доступа, например `D1` или `SN2` ||
+|| **userCount**
+[`integer`](../../data-types.md) | Количество пользователей в отделе или команде без учета дочерних ||
+|| **colorName**
+[`string`](../../data-types.md) | Цвет команды. Если не задан — `null` ||
+|| **xmlId**
+[`string`](../../data-types.md) | Внешний идентификатор. Метод всегда возвращает `null` ||
+|| **createdAt**
+[`datetime`](../../data-types.md) | Дата и время создания. Метод всегда возвращает `null` ||
+|| **updatedAt**
+[`datetime`](../../data-types.md) | Дата и время последнего обновления. Метод всегда возвращает `null` ||
 |#
 
 ## Обработка ошибок
@@ -553,17 +582,19 @@ HTTP-статус: **400**
 || **Поле** | **Описание ошибки** | **Как исправить** ||
 || `limit`
 `offset`
-`page` | Не удается распознать параметр пагинации `#PAGE#` | Передайте числовые значения. `limit` не должен быть равен `0` ||
+`page` | Не удается распознать параметр пагинации `#PAGE#` | Передайте числа: `limit` — от `1` до `200`, `page` — от `1`, `offset` — от `0` ||
 |#
 
 #### Ошибки валидации запроса
 
 Код ошибки: `BITRIX_REST_V3_EXCEPTION_VALIDATION_REQUESTVALIDATIONEXCEPTION`
 
+В ключе `field` объекта `validation` приходит код причины, а не имя параметра.
+
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `type` | Обязательное поле `type` не указано | Передайте `type` со значением `DEPARTMENT` или `TEAM` ||
-|| `type` | Передано недопустимое значение типа элемента структуры | Используйте `DEPARTMENT` для отдела или `TEAM` для команды ||
+|| `MISSING_TYPE` | Parameter "type" is required. | Передайте `type` со значением `DEPARTMENT` или `TEAM` ||
+|| `INVALID_TYPE` | Invalid "type" value. Allowed: DEPARTMENT, TEAM. | Используйте `DEPARTMENT` для отдела или `TEAM` для команды ||
 |#
 
 #### Ошибки в параметре `select`
@@ -584,14 +615,7 @@ HTTP-статус: **400**
 
 #### Ошибки доступа
 
-Код ошибки: `BITRIX_REST_V3_EXCEPTION_ACCESSDENIEDEXCEPTION`
-
-#|
-|| **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `-` | Доступ запрещен | У пользователя нет права просматривать отделы и команды  ||
-|#
-
-Код ошибки: `BITRIX_REST_V3_EXCEPTION_INSUFFICIENTSCOPEEXCEPTION`
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_INSUFFICIENTSCOPEEXCEPTION`, HTTP-статус: **403**
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
