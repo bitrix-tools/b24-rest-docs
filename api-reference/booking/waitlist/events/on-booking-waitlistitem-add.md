@@ -11,9 +11,9 @@
 
 > Scope: [`booking`](../../../scopes/permissions.md)
 >
-> Кто может подписаться: любой пользователь
+> Кто может подписаться: любой пользователь, для офлайн-событий нужны права администратора
 
-Событие `ONBOOKINGWAITLISTITEMADD` сработает при создании новой записи в листе ожидания вручную или методами [booking.v1.waitlist.add](../booking-v1-waitlist-add.md), [booking.v1.waitlist.createfrombooking](../booking-v1-waitlist-createfrombooking.md).
+Событие `ONBOOKINGWAITLISTITEMADD` сработает при создании новой записи в листе ожидания вручную, методами [booking.v1.waitlist.add](../booking-v1-waitlist-add.md) и [booking.v1.waitlist.createfrombooking](../booking-v1-waitlist-createfrombooking.md) или методами REST 3.0 [booking.waitlist.add](../booking-waitlist-add-rest-v3.md) и [booking.waitlist.createfrombooking](../booking-waitlist-createfrombooking-rest-v3.md).
 
 {% note info "" %}
 
@@ -42,7 +42,6 @@
         "status": "L",
         "client_endpoint": "https://some-domain.bitrix24.ru/rest/",
         "member_id": "60133c09d1f5d0fd6d7884a11fad4585",
-        "refresh_token": "4s386p3q0tr8dy89xvmt96234v3dljg8",
         "application_token": "tyb8wpqf7lwi471nsiv9yr1eybkafqcq"
     }
 }
@@ -60,16 +59,16 @@
 || **data**
 [`object`](../../../data-types.md) | Объект, содержащий информацию о созданной записи в листе ожидания.
 
-Содержит ключ `ID` ||
+Содержит единственный ключ `ID` ||
 || **data.ID**
-[`integer`](../../../data-types.md) | Идентификатор созданной записи в листе ожидания ||
+[`integer`](../../../data-types.md) | Идентификатор созданной записи в листе ожидания. В примере POST-запроса представлен строкой ||
 || **ts**
 [`timestamp`](../../../data-types.md) | Дата и время отправки события из [очереди событий](../../../events/index.md) ||
 || **auth**
-[`object`](../../../data-types.md) | Объект, содержащий параметры авторизации и данные о портале, на котором произошло событие.
-
-Структура описана [ниже](#auth) ||
+[`object`](../../../data-types.md) | Объект, содержащий параметры авторизации и данные о Битрикс24, в котором произошло событие [(подробное описание)](#auth) ||
 |#
+
+Событие передает только `ID` записи. Данные записи можно получить методом [booking.v1.waitlist.get](../booking-v1-waitlist-get.md).
 
 ### Параметр auth {#auth}
 
@@ -79,5 +78,7 @@
 
 - [{#T}](../../../events/index.md)
 - [{#T}](../../../events/event-bind.md)
+- [{#T}](./index.md)
 - [{#T}](./on-booking-waitlistitem-update.md)
 - [{#T}](./on-booking-waitlistitem-delete.md)
+- [{#T}](../booking-v1-waitlist-get.md)

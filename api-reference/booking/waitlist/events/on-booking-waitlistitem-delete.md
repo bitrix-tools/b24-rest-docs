@@ -11,9 +11,11 @@
 
 > Scope: [`booking`](../../../scopes/permissions.md)
 >
-> Кто может подписаться: любой пользователь
+> Кто может подписаться: любой пользователь, для офлайн-событий нужны права администратора
 
-Событие `ONBOOKINGWAITLISTITEMDELETE` сработает при удалении записи из листа ожидания вручную или методом [booking.v1.waitlist.delete](../booking-v1-waitlist-delete.md), а также при создании бронирования из записи методом [booking.v1.booking.createfromwaitlist](../../booking/booking-v1-booking-createfromwaitlist.md). При переносе событие приходит после события `onBookingAdd`.
+Событие `ONBOOKINGWAITLISTITEMDELETE` сработает при удалении записи из листа ожидания вручную, методом [booking.v1.waitlist.delete](../booking-v1-waitlist-delete.md) или методом REST 3.0 [booking.waitlist.delete](../booking-waitlist-delete-rest-v3.md).
+
+Событие приходит и при создании бронирования из записи методом [booking.v1.booking.createfromwaitlist](../../booking/booking-v1-booking-createfromwaitlist.md) или методом REST 3.0 [booking.booking.createfromwaitlist](../../booking/booking-booking-createfromwaitlist-rest-v3.md). Сначала приходит [onBookingAdd](../../booking/events/on-booking-add.md), затем `onBookingWaitListItemDelete`.
 
 {% note info "" %}
 
@@ -42,7 +44,6 @@
         "status": "L",
         "client_endpoint": "https://some-domain.bitrix24.ru/rest/",
         "member_id": "60133c09d1f5d0fd6d7884a11fad4585",
-        "refresh_token": "4s386p3q0tr8dy89xvmt96234v3dljg8",
         "application_token": "tyb8wpqf7lwi471nsiv9yr1eybkafqcq"
     }
 }
@@ -60,16 +61,16 @@
 || **data**
 [`object`](../../../data-types.md) | Объект, содержащий информацию об удаленной записи в листе ожидания.
 
-Содержит ключ `ID` ||
+Содержит единственный ключ `ID` ||
 || **data.ID**
-[`integer`](../../../data-types.md) | Идентификатор удаленной записи в листе ожидания ||
+[`integer`](../../../data-types.md) | Идентификатор удаленной записи в листе ожидания. В примере POST-запроса представлен строкой ||
 || **ts**
 [`timestamp`](../../../data-types.md) | Дата и время отправки события из [очереди событий](../../../events/index.md) ||
 || **auth**
-[`object`](../../../data-types.md) | Объект, содержащий параметры авторизации и данные о портале, на котором произошло событие.
-
-Структура описана [ниже](#auth) ||
+[`object`](../../../data-types.md) | Объект, содержащий параметры авторизации и данные о Битрикс24, в котором произошло событие [(подробное описание)](#auth) ||
 |#
+
+Событие передает только `ID` записи. К моменту обработки события запись уже удалена: метод [booking.v1.waitlist.get](../booking-v1-waitlist-get.md) вернет ошибку `1040`. Нужные данные записи сохраняйте заранее, например при обработке [onBookingWaitListItemAdd](./on-booking-waitlistitem-add.md) и [onBookingWaitListItemUpdate](./on-booking-waitlistitem-update.md).
 
 ### Параметр auth {#auth}
 
@@ -79,5 +80,7 @@
 
 - [{#T}](../../../events/index.md)
 - [{#T}](../../../events/event-bind.md)
+- [{#T}](./index.md)
 - [{#T}](./on-booking-waitlistitem-add.md)
 - [{#T}](./on-booking-waitlistitem-update.md)
+- [{#T}](../booking-v1-waitlist-get.md)

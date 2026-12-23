@@ -13,7 +13,9 @@
 >
 > Кто может выполнять метод: любой пользователь
 
-Метод `booking.v1.waitlist.externalData.unset` удаляет связи для указанной записи в листе ожидания. 
+Метод `booking.v1.waitlist.externalData.unset` удаляет все связи указанной записи в листе ожидания, например со сделками CRM. Сами сделки и клиенты записи остаются.
+
+Чтобы удалить только часть связей, получите их методом [booking.v1.waitlist.externalData.list](./booking-v1-waitlist-externaldata-list.md) и передайте в метод [booking.v1.waitlist.externalData.set](./booking-v1-waitlist-externaldata-set.md) те, которые нужно сохранить.
 
 ## Параметры метода
 
@@ -23,7 +25,7 @@
 || **Название**
 `тип` | **Описание** ||
 || **waitListId***
-[`integer`](../../../data-types.md) | Идентификатор записи в лист ожидания. 
+[`integer`](../../../data-types.md) | Идентификатор записи в листе ожидания.
 Можно получить методами [booking.v1.waitlist.add](../booking-v1-waitlist-add.md) и [booking.v1.waitlist.list](../booking-v1-waitlist-list.md) ||
 |#
 
@@ -39,8 +41,8 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"waitListId":14,"auth":"**put_access_token_here**"}' \
-    https://**put_your_bitrix24_address**/rest/booking.v1.waitlist.externalData.unset
+    -d '{"waitListId":14}' \
+    https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/booking.v1.waitlist.externalData.unset
     ```
 
 - cURL (OAuth)
@@ -49,8 +51,8 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"waitListId":14}' \
-    https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/booking.v1.waitlist.externalData.unset
+    -d '{"waitListId":14,"auth":"**put_access_token_here**"}' \
+    https://**put_your_bitrix24_address**/rest/booking.v1.waitlist.externalData.unset
     ```
 
 - JS (TS)
@@ -241,12 +243,13 @@ HTTP-статус: **200**
 {
     "result": true,
     "time": {
-        "start": 1724068028.331234,
-        "finish": 1724068028.726591,
-        "duration": 0.3953571319580078,
-        "processing": 0.13033390045166016,
-        "date_start": "2025-01-21T13:47:08+02:00",
-        "date_finish": "2025-01-21T13:47:08+02:00",
+        "start": 1798019601.538865,
+        "finish": 1798019601.666656,
+        "duration": 0.1277909278869629,
+        "processing": 0.09973001480102539,
+        "date_start": "2026-12-23T12:53:21+03:00",
+        "date_finish": "2026-12-23T12:53:21+03:00",
+        "operating_reset_at": 1798020180,
         "operating": 0
     }
 }
@@ -258,7 +261,7 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`boolean`](../../../data-types.md) | Корневой элемент ответа, содержит `true` в случае успеха ||
+[`boolean`](../../../data-types.md) | Корневой элемент ответа. Содержит `true`, если у записи больше нет связей. Если их не было до вызова, метод тоже вернет `true` ||
 || **time**
 [`time`](../../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -269,7 +272,7 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error": 1040,
+    "error": "1040",
     "error_description": "Wait list not found"
 }
 ```
@@ -279,14 +282,18 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `1040` | `Wait list not found` | Список ожидания с указанным `id` не найден ||
-|| `100` | `Could not find value for parameter` | Не передан обязательный параметр ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `1040` | Wait list not found | Запись с указанным `waitListId` не найдена. Проверьте идентификатор методом [booking.v1.waitlist.list](../booking-v1-waitlist-list.md) ||
+|| `400` | `100` | Could not find value for parameter {waitListId} | Не передан параметр `waitListId` ||
+|| `400` | `100` | Invalid value {abc} to match with parameter {waitListId}. Should be value of type int. | В `waitListId` передано не число ||
+|| `400` | `0` | Feature is not available | Лист ожидания недоступен на текущем тарифе ||
+|| `400` | `0` | Booking tool is disabled. Please contact your administrator. | Инструмент «Онлайн-запись» отключен администратором ||
 |#
 
 {% include [системные ошибки](../../../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 
+- [{#T}](./index.md)
 - [{#T}](./booking-v1-waitlist-externaldata-set.md)
 - [{#T}](./booking-v1-waitlist-externaldata-list.md)

@@ -33,7 +33,7 @@
 
 Идентификатор можно получить методом [humanresources.node.list](./humanresources-node-list.md) ||
 || **select**
-[`array`](../../data-types.md) | Список полей отдела или команды, которые нужно вернуть.
+[`array`](../../data-types.md) | Список полей отдела или команды. Параметр не сокращает ответ: метод всегда возвращает все поля, а неизвестное имя вызовет ошибку.
 
 Доступные поля:
 
@@ -50,6 +50,8 @@
 - `createdAt` — дата и время создания
 - `updatedAt` — дата и время последнего обновления ||
 |#
+
+Постраничной навигации у метода нет: он возвращает все дочерние отделы и команды сразу. Параметр `pagination` на ответ не влияет.
 
 ## Примеры кода
 
@@ -100,14 +102,14 @@
       name: string
       type: string
       structureId: number
-      parentId: number | null
-      description: string | null
+      parentId: number
+      description: string
       accessCode: string
       userCount: number
       colorName: string | null
       xmlId: string | null
-      createdAt: ISODate
-      updatedAt: ISODate
+      createdAt: ISODate | null
+      updatedAt: ISODate | null
     }
 
     // Shape of the payload returned in result (match the "response handling" section of the page)
@@ -353,7 +355,7 @@
     res, err := client.Core().Call(ctx, "humanresources.node.children", b24.Params{
     	"id":     1,
     	"select": []string{"id", "name", "type", "structureId", "parentId", "description", "accessCode", "userCount", "colorName", "xmlId", "createdAt", "updatedAt"},
-    })
+    }, b24.WithIdempotent())
     if err != nil {
     	return fmt.Errorf("humanresources.node.children: %w", err)
     }
@@ -421,12 +423,12 @@ HTTP-статус: **200**
                 "structureId": 1,
                 "parentId": 1,
                 "description": "Работа с корпоративными клиентами",
-                "accessCode": "DR12",
+                "accessCode": "SN12",
                 "userCount": 9,
                 "colorName": null,
                 "xmlId": null,
-                "createdAt": "2026-05-20T10:15:00+03:00",
-                "updatedAt": "2026-06-01T16:30:00+03:00"
+                "createdAt": null,
+                "updatedAt": null
             },
             {
                 "id": 18,
@@ -435,12 +437,12 @@ HTTP-статус: **200**
                 "structureId": 1,
                 "parentId": 1,
                 "description": "Продвижение продуктов и бренда",
-                "accessCode": "DR18",
+                "accessCode": "SN18",
                 "userCount": 6,
                 "colorName": null,
                 "xmlId": null,
-                "createdAt": "2026-05-22T11:40:00+03:00",
-                "updatedAt": "2026-06-03T10:05:00+03:00"
+                "createdAt": null,
+                "updatedAt": null
             }
         ]
     },
@@ -465,9 +467,40 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../data-types.md) | Объект с данными ответа ||
 || **items**
-[`array`](../../data-types.md) | Массив дочерних отделов и команд. Состав полей элемента зависит от `select` ||
+[`array`](../../data-types.md) | Дочерние отделы и команды, которые пользователь может просматривать [(подробное описание)](#items). Если таких нет — `[]` ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
+|#
+
+#### Элемент массива items {#items}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **id**
+[`integer`](../../data-types.md) | Идентификатор отдела или команды ||
+|| **name**
+[`string`](../../data-types.md) | Название отдела или команды ||
+|| **type**
+[`string`](../../data-types.md) | Тип элемента структуры: `DEPARTMENT` — отдел, `TEAM` — команда ||
+|| **structureId**
+[`integer`](../../data-types.md) | Идентификатор структуры компании ||
+|| **parentId**
+[`integer`](../../data-types.md) | Идентификатор родительского отдела или команды. Совпадает с `id` из запроса ||
+|| **description**
+[`string`](../../data-types.md) | Описание отдела или команды. Если не задано — пустая строка ||
+|| **accessCode**
+[`string`](../../data-types.md) | Код, которым отдел или команду обозначают при выдаче прав доступа, например `D1` или `SN12` ||
+|| **userCount**
+[`integer`](../../data-types.md) | Количество пользователей в отделе или команде без учета дочерних ||
+|| **colorName**
+[`string`](../../data-types.md) | Цвет команды. Если не задан — `null` ||
+|| **xmlId**
+[`string`](../../data-types.md) | Внешний идентификатор. Метод всегда возвращает `null` ||
+|| **createdAt**
+[`datetime`](../../data-types.md) | Дата и время создания. Метод всегда возвращает `null` ||
+|| **updatedAt**
+[`datetime`](../../data-types.md) | Дата и время последнего обновления. Метод всегда возвращает `null` ||
 |#
 
 ## Обработка ошибок
@@ -500,24 +533,47 @@ HTTP-статус: **400**
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
 || `id` | Обязательное поле `id` не указано | Добавьте `id` в тело запроса ||
-|| `id` | В поле `id` требуется тип данных `int` для такого запроса | Убедитесь, что значение `id` передано числом ||
-|| `select` | Передано неподдерживаемое имя поля для выборки | Используйте только значения из описания параметра `select` ||
 |#
 
 #### Ошибки доступа
 
-Код ошибки: `BITRIX_REST_V3_EXCEPTION_ACCESSDENIEDEXCEPTION`
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_ACCESSDENIEDEXCEPTION`, HTTP-статус: **403**
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `-` | Доступ запрещен | У пользователя нет права просматривать указанный отдел или команду ||
+|| `-` | Доступ запрещен | Проверьте, что у пользователя есть право просматривать указанный отдел или команду ||
 |#
 
-Код ошибки: `BITRIX_REST_V3_EXCEPTION_INSUFFICIENTSCOPEEXCEPTION`
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_INSUFFICIENTSCOPEEXCEPTION`, HTTP-статус: **403**
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
 || `-` | Недостаточно прав доступа: отсутствует необходимый scope | Проверьте scope `humanresources` ||
+|#
+
+#### Ошибки нахождения данных
+
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_ENTITYNOTFOUNDEXCEPTION`
+
+#|
+|| **Поле** | **Описание ошибки** | **Как исправить** ||
+|| `-` | Запись с ID = `#ID#` не найдена | Отдела или команды с таким `id` нет. Проверьте идентификатор методом [humanresources.node.list](./humanresources-node-list.md). Если в тексте ошибки ID = `0`, в `id` передан ноль или не число ||
+|#
+
+#### Ошибки в параметре `select`
+
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_UNKNOWNDTOPROPERTYEXCEPTION`
+
+#|
+|| **Поле** | **Описание ошибки** | **Как исправить** ||
+|| `select` | Неизвестное поле `#FIELD#` для сущности `NodeDto` | Передайте только поля из списка `select` ||
+|#
+
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_INVALIDSELECTEXCEPTION`
+
+#|
+|| **Поле** | **Описание ошибки** | **Как исправить** ||
+|| `select` | Не удается распознать выражение select `#SELECT#` | Передайте `select` как массив строк, например `["id","name"]` ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

@@ -11,7 +11,7 @@
 
 > Scope: [`humanresources`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: пользователь с правом «Просмотр отделов» или «Просмотр команд»
+> Кто может выполнять метод: пользователь с правами «Просмотр отделов» и «Просмотр команд»
 
 {% note info "" %}
 
@@ -19,7 +19,13 @@
 
 {% endnote %}
 
-Метод `humanresources.node.count` возвращает общее количество отделов и команд в структуре компании.
+Метод `humanresources.node.count` возвращает количество отделов и количество команд в структуре компании. Метод считает только те отделы и команды, которые пользователь может просматривать.
+
+{% note warning "" %}
+
+Метод работает, только если пользователь может просматривать и отделы, и команды. Без одного из этих прав метод вернет HTTP-статус **500** с ошибкой `INTERNAL_SERVER_ERROR`. Как посчитать отделы или команды с одним правом, описано в разделе [Внутренняя ошибка](#internal-error).
+
+{% endnote %}
 
 ## Параметры метода
 
@@ -205,7 +211,7 @@
 
     ```go
     // client и ctx уже созданы, базовый адрес клиента содержит /rest/api/
-    res, err := client.Core().Call(ctx, "humanresources.node.count", nil)
+    res, err := client.Core().Call(ctx, "humanresources.node.count", nil, b24.WithIdempotent())
     if err != nil {
     	return fmt.Errorf("humanresources.node.count: %w", err)
     }
@@ -260,29 +266,53 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../data-types.md) | Объект с итоговыми счетчиками ||
 || **departments**
-[`integer`](../../data-types.md) | Количество отделов ||
+[`integer`](../../data-types.md) | Количество отделов, включая корневой ||
 || **teams**
-[`integer`](../../data-types.md) | Количество команд ||
+[`integer`](../../data-types.md) | Количество команд. Если команд нет — `0` ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
 
+HTTP-статус: **403**
+
+```json
+{
+    "error": {
+        "code": "BITRIX_REST_V3_EXCEPTION_INSUFFICIENTSCOPEEXCEPTION",
+        "message": "Недостаточно прав доступа: отсутствует необходимый scope"
+    }
+}
+```
+
 {% include notitle [обработка ошибок](../../../_includes/error-info-v3.md) %}
 
 ### Возможные коды ошибок
 
-#### Ошибки доступа
+#### Внутренняя ошибка {#internal-error}
 
-Код ошибки: `BITRIX_REST_V3_EXCEPTION_ACCESSDENIEDEXCEPTION`
+Код ошибки: `INTERNAL_SERVER_ERROR`, HTTP-статус: **500**
+
+Ошибка приходит в формате предыдущей версии API, без поля `error.code`:
+
+```json
+{
+    "error": "INTERNAL_SERVER_ERROR",
+    "error_description": "Internal server error"
+}
+```
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `-` | Доступ запрещен | У пользователя нет права просматривать отделы и команды ||
+|| `-` | Internal server error | Пользователь не может просматривать ни одного отдела или ни одной команды. Проверьте, что у него есть оба права: «Просмотр отделов» и «Просмотр команд».
+
+Если право только одно, получите доступные отделы или команды методом [humanresources.node.list](./humanresources-node-list.md) и посчитайте записи в `items` на всех страницах ||
 |#
 
-Код ошибки: `BITRIX_REST_V3_EXCEPTION_INSUFFICIENTSCOPEEXCEPTION`
+#### Ошибки доступа
+
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_INSUFFICIENTSCOPEEXCEPTION`, HTTP-статус: **403**
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||

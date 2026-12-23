@@ -19,7 +19,7 @@
 
 {% endnote %}
 
-Метод `humanresources.node.field.list` возвращает список доступных полей отдела.
+Метод `humanresources.node.field.list` возвращает список полей отдела или команды с описанием.
 
 ## Параметры метода
 
@@ -38,12 +38,15 @@
 - `title` — заголовок
 - `description` — описание
 - `validationRules` — правила валидации
-- `requiredGroups` — группы обязательности
+- `requiredGroups` — методы, для которых поле обязательно
 - `filterable` — признак доступности в фильтре
 - `sortable` — признак доступности в сортировке
 - `editable` — признак редактируемости
+- `editableGroups` — методы, в которых можно задать значение
 - `multiple` — признак множественного значения
-- `elementType` — тип элемента для составных полей ||
+- `elementType` — тип элемента для составных полей
+
+Если параметр не передан, метод возвращает все поля описания ||
 |#
 
 ## Примеры кода
@@ -450,9 +453,40 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../data-types.md) | Объект с данными ответа ||
 || **items**
-[`array`](../../data-types.md) | Массив объектов с описанием полей. Структура ответа зависит от `select` ||
+[`array`](../../data-types.md) | Описания полей [(подробное описание)](#items). Состав описания зависит от `select` ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
+|#
+
+#### Элемент массива items {#items}
+
+#|
+|| **Название**
+`тип` | **Описание** ||
+|| **name**
+[`string`](../../data-types.md) | Имя поля, например `parentId` ||
+|| **type**
+[`string`](../../data-types.md) | Тип данных: `int`, `string` или `array` ||
+|| **title**
+[`string`](../../data-types.md) | Заголовок поля. Совпадает с `name` ||
+|| **description**
+[`string`](../../data-types.md) | Описание поля. У полей отдела и команды — `null` ||
+|| **validationRules**
+[`array`](../../data-types.md) | Правила проверки значения. У полей отдела и команды — `[]` ||
+|| **requiredGroups**
+[`array`](../../data-types.md) | Методы, для которых поле обязательно. У всех полей — `null`, но при создании отдела или команды методом [humanresources.node.add](./humanresources-node-add.md) поля `type`, `name` и `parentId` обязательны ||
+|| **filterable**
+[`boolean`](../../data-types.md) | Признак доступности в фильтре. Метод [humanresources.node.list](./humanresources-node-list.md) не фильтрует список даже по полям со значением `true` ||
+|| **sortable**
+[`boolean`](../../data-types.md) | Признак доступности в сортировке. Метод [humanresources.node.list](./humanresources-node-list.md) не сортирует список даже по полям со значением `true` ||
+|| **editable**
+[`boolean`](../../data-types.md) | Признак редактируемости. У всех полей — `false`, но `name`, `description` и `colorName` можно изменить методом [humanresources.node.edit](./humanresources-node-edit.md) ||
+|| **editableGroups**
+[`array`](../../data-types.md) | Методы, в которых можно задать значение. У полей отдела и команды — `null` ||
+|| **multiple**
+[`boolean`](../../data-types.md) | Признак множественного значения. У полей отдела и команды — `false` ||
+|| **elementType**
+[`string`](../../data-types.md) | Тип элемента для составных полей. У полей отдела и команды — `null` ||
 |#
 
 ## Обработка ошибок
@@ -474,7 +508,7 @@ HTTP-статус: **400**
 
 #### Ошибки доступа
 
-Код ошибки: `BITRIX_REST_V3_EXCEPTION_INSUFFICIENTSCOPEEXCEPTION`
+Код ошибки: `BITRIX_REST_V3_EXCEPTION_INSUFFICIENTSCOPEEXCEPTION`, HTTP-статус: **403**
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
@@ -487,7 +521,7 @@ HTTP-статус: **400**
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `select` | Неизвестное поле `#FIELD#` для сущности `DtoFieldDto` | Передайте только поля из списка: `name`, `type`, `title`, `description`, `validationRules`, `requiredGroups`, `filterable`, `sortable`, `editable`, `multiple`, `elementType` ||
+|| `select` | Неизвестное поле `#FIELD#` для сущности `DtoFieldDto` | Передайте только поля из списка: `name`, `type`, `title`, `description`, `validationRules`, `requiredGroups`, `filterable`, `sortable`, `editable`, `editableGroups`, `multiple`, `elementType` ||
 |#
 
 Код ошибки: `BITRIX_REST_V3_EXCEPTION_INVALIDSELECTEXCEPTION`

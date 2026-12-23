@@ -100,7 +100,8 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"nodeId":15,"select":["userId","name","workPosition","role"],"pagination":{"limit":50,"page":1},"auth":"**put_access_token_here**"}' \
+    -H "Authorization: Bearer **put_access_token_here**" \
+    -d '{"nodeId":15,"select":["userId","name","workPosition","role"],"pagination":{"limit":50,"page":1}}' \
     https://**put_your_bitrix24_address**/rest/api/humanresources.node.member.list
     ```
 

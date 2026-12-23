@@ -11,9 +11,9 @@
 
 > Scope: [`booking`](../../../scopes/permissions.md)
 >
-> Кто может подписаться: любой пользователь
+> Кто может подписаться: любой пользователь, для офлайн-событий нужны права администратора
 
-Событие `ONBOOKINGADD` сработает при создании нового бронирования вручную или методами [booking.v1.booking.add](../booking-v1-booking-add.md), [booking.v1.booking.createfromwaitlist](../booking-v1-booking-createfromwaitlist.md).
+Событие `ONBOOKINGADD` сработает при создании нового бронирования вручную, методами [booking.v1.booking.add](../booking-v1-booking-add.md) и [booking.v1.booking.createfromwaitlist](../booking-v1-booking-createfromwaitlist.md) или методами REST 3.0 [booking.booking.add](../booking-booking-add-rest-v3.md) и [booking.booking.createfromwaitlist](../booking-booking-createfromwaitlist-rest-v3.md).
 
 {% note info "" %}
 
@@ -42,7 +42,6 @@
         "status": "L",
         "client_endpoint": "https://some-domain.bitrix24.ru/rest/",
         "member_id": "60133c09d1f5d0fd6d7884a11fad4585",
-        "refresh_token": "4s386p3q0tr8dy89xvmt96234v3dljg8",
         "application_token": "tyb8wpqf7lwi471nsiv9yr1eybkafqcq"
     }
 }
@@ -60,16 +59,16 @@
 || **data**
 [`object`](../../../data-types.md) | Объект, содержащий информацию о созданном бронировании.
 
-Содержит ключ `ID` ||
+Содержит единственный ключ `ID` ||
 || **data.ID**
-[`integer`](../../../data-types.md) | Идентификатор созданного бронирования ||
+[`integer`](../../../data-types.md) | Идентификатор созданного бронирования. В примере POST-запроса представлен строкой ||
 || **ts**
 [`timestamp`](../../../data-types.md) | Дата и время отправки события из [очереди событий](../../../events/index.md) ||
 || **auth**
-[`object`](../../../data-types.md) | Объект, содержащий параметры авторизации и данные о портале, на котором произошло событие.
-
-Структура описана [ниже](#auth) ||
+[`object`](../../../data-types.md) | Объект, содержащий параметры авторизации и данные о Битрикс24, в котором произошло событие [(подробное описание)](#auth) ||
 |#
+
+Событие передает только `ID` бронирования. Данные бронирования можно получить методом [booking.v1.booking.get](../booking-v1-booking-get.md).
 
 ### Параметр auth {#auth}
 
@@ -79,5 +78,7 @@
 
 - [{#T}](../../../events/index.md)
 - [{#T}](../../../events/event-bind.md)
+- [{#T}](./index.md)
 - [{#T}](./on-booking-update.md)
 - [{#T}](./on-booking-delete.md)
+- [{#T}](../booking-v1-booking-get.md)

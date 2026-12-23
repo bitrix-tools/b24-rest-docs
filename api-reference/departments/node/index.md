@@ -23,23 +23,27 @@
 
 ## Чем отличаются отделы и команды
 
-**Отделы.** Используйте отделы, когда нужно описать постоянную структуру компании: направления работы, подчиненность и состав сотрудников. При создании отдела можно указать вышестоящий отдел, название, описание, руководителей, заместителей и подчиненных.
+**Отделы.** Используйте отделы, когда нужно описать постоянную структуру компании: направления работы, подчиненность и состав сотрудников. При создании отдела укажите название и вышестоящий отдел. Сразу можно добавить описание, руководителей, заместителей и сотрудников.
 
-**Команды.** Используйте команды, когда нужно собрать сотрудников из разных отделов для общей задачи или проекта. У команды тоже есть руководитель и заместитель. Для команды можно задать описание, цвет и вышестоящий отдел или команду.
+**Команды.** Используйте команды, когда нужно собрать сотрудников из разных отделов для общей задачи или проекта. У команды тоже есть руководитель и заместитель. При создании команды укажите название и вышестоящий отдел или команду. Дополнительно можно задать описание и цвет.
 
 ## Порядок работы с отделами и командами
 
-1. Получите описание полей методами [humanresources.node.field.list](./humanresources-node-field-list.md) и [humanresources.node.field.get](./humanresources-node-field-get.md), если нужно заранее понять, какие значения можно передавать для отдела или команды
+1. Если нужны имена и типы полей в ответе, получите их методами [humanresources.node.field.list](./humanresources-node-field-list.md) и [humanresources.node.field.get](./humanresources-node-field-get.md). Какие значения можно передавать, описано на страницах методов [humanresources.node.add](./humanresources-node-add.md) и [humanresources.node.edit](./humanresources-node-edit.md)
 2. Получите список отделов или команд через [humanresources.node.list](./humanresources-node-list.md). В запросе укажите `type`: `DEPARTMENT` для отделов или `TEAM` для команд
 3. Выберите нужный `id` и запросите детали через [humanresources.node.get](./humanresources-node-get.md). Если нужно найти отдел или команду по части названия, используйте [humanresources.node.search](./humanresources-node-search.md)
-4. Если работаете с иерархией, получите `parentId` родительского отдела или команды через [humanresources.node.list](./humanresources-node-list.md) или [humanresources.node.get](./humanresources-node-get.md), а затем запросите дочерние отделы и команды через [humanresources.node.children](./humanresources-node-children.md)
+4. Чтобы получить дочерние отделы и команды, передайте `id` родительского отдела или команды в метод [humanresources.node.children](./humanresources-node-children.md)
 5. Создайте новый отдел или команду методом [humanresources.node.add](./humanresources-node-add.md). При создании можно сразу передать список будущих участников, а также создать или привязать чаты, каналы и коллабы
 6. Измените свойства отдела или команды методом [humanresources.node.edit](./humanresources-node-edit.md), переместите их к новому родителю методом [humanresources.node.move](./humanresources-node-move.md), передвиньте среди соседних методом [humanresources.node.changeorder](./humanresources-node-changeorder.md) или удалите методом [humanresources.node.delete](./humanresources-node-delete.md). Полномочия руководителей возвращает метод [humanresources.node.settings.get](./humanresources-node-settings-get.md), изменяет — [humanresources.node.settings.update](./humanresources-node-settings-update.md)
 7. Используйте [humanresources.node.count](./humanresources-node-count.md), когда нужно быстро узнать количество отделов и команд без загрузки полного списка
 
 ## Ограничения раздела
 
-- Доступ к просмотру и изменению отделов и команд зависит от прав текущего пользователя
+- Методы вызываются только по адресу с `/rest/api/`, например `https://{адрес_установки}/rest/api/{id_пользователя}/{токен_вебхука}/humanresources.node.list`. По адресу без `/api/` Битрикс24 не найдет метод
+- Доступ к просмотру и изменению отделов и команд зависит от прав текущего пользователя. Методы [humanresources.node.list](./humanresources-node-list.md), [humanresources.node.search](./humanresources-node-search.md) и [humanresources.node.children](./humanresources-node-children.md) возвращают только те отделы и команды, которые пользователь может просматривать
+- Метод [humanresources.node.count](./humanresources-node-count.md) работает, только если пользователь может просматривать и отделы, и команды. Без одного из этих прав он возвращает ошибку `INTERNAL_SERVER_ERROR`
+- Фильтровать и сортировать список методом [humanresources.node.list](./humanresources-node-list.md) нельзя, даже если метод [humanresources.node.field.list](./humanresources-node-field-list.md) вернул для поля `filterable` или `sortable` со значением `true`
+- Отдел может быть дочерним только для другого отдела, команда — для отдела или другой команды
 
 {% note tip "Пользовательская документация" %}
 
@@ -69,9 +73,9 @@
 || [humanresources.node.add](./humanresources-node-add.md) | Создает отдел или команду ||
 || [humanresources.node.edit](./humanresources-node-edit.md) | Обновляет поля отдела или команды ||
 || [humanresources.node.get](./humanresources-node-get.md) | Возвращает отдел или команду по идентификатору ||
-|| [humanresources.node.list](./humanresources-node-list.md) | Возвращает список отделов и команд ||
+|| [humanresources.node.list](./humanresources-node-list.md) | Возвращает список отделов или команд ||
 || [humanresources.node.delete](./humanresources-node-delete.md) | Удаляет отдел или команду ||
-|| [humanresources.node.search](./humanresources-node-search.md) | Ищет отделы и команды по названию ||
+|| [humanresources.node.search](./humanresources-node-search.md) | Ищет отделы или команды по названию ||
 || [humanresources.node.children](./humanresources-node-children.md) | Возвращает дочерние отделы и команды ||
 || [humanresources.node.count](./humanresources-node-count.md) | Возвращает количество отделов и команд ||
 || [humanresources.node.move](./humanresources-node-move.md) | Перемещает отдел или команду к новому родителю ||
