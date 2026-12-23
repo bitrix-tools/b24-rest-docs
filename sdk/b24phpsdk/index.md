@@ -183,6 +183,50 @@ echo 'Created deal ID: ' . $dealId;
 
 Универсальный вызов удобен для методов, у которых еще нет отдельной обертки в SDK. При этом IDE не подскажет сигнатуру метода так же точно, как при вызове через готовый сервис.
 
+### Найдите лиды по началу названия города {#lead-like}
+
+В B24PhpSDK 3.9.0 и выше метод `like()` задает шаблон для строкового поля. Оператор доступен только для полей, которые его поддерживают. Например, [crm.lead.list в REST 3.0](../../api-reference/crm/rest-v3/items/crm-entity-list-rest-v3.md#filter) позволяет искать по городу в адресе лида `address.city`.
+
+Установите пакет командой `composer require bitrix24/b24phpsdk:"^3.9"`. Убедитесь, что в CRM включены лиды. Передайте в переменной окружения `BITRIX24_WEBHOOK` полный URL входящего вебхука с правом `crm`. Скрипт видит только лиды, доступные создателю вебхука.
+
+Сохраните код в `lead-like.php` рядом с `composer.json`. Замените числа в `[101, 102, 103, 104]` на ID своих тестовых лидов и запустите `php lead-like.php`. Третий аргумент `ApiVersion::v3` указывает версию REST для этого вызова.
+
+```php
+<?php
+
+declare(strict_types=1);
+
+use Bitrix24\SDK\Core\Contracts\ApiVersion;
+use Bitrix24\SDK\Filters\AbstractFilterBuilder;
+use Bitrix24\SDK\Filters\Types\StringFieldConditionBuilder;
+use Bitrix24\SDK\Services\ServiceBuilderFactory;
+
+require __DIR__ . '/vendor/autoload.php';
+
+$webhook = getenv('BITRIX24_WEBHOOK');
+if ($webhook === false || $webhook === '') {
+    throw new RuntimeException('Set BITRIX24_WEBHOOK.');
+}
+
+$b24Service = ServiceBuilderFactory::createServiceBuilderFromWebhook($webhook);
+$filter = new class extends AbstractFilterBuilder {};
+$filter->addCondition('id', 'in', [101, 102, 103, 104]);
+$city = new StringFieldConditionBuilder('address.city', $filter);
+$city->like('Бор%');
+
+$response = $b24Service->core->call('crm.lead.list', [
+    'select' => ['id'],
+    'filter' => $filter->toArray(),
+], ApiVersion::v3);
+
+$ids = array_column($response->getResponseData()->getResult()['items'], 'id');
+print_r($ids);
+```
+
+Скрипт выведет ID лидов из заданного списка, у которых название города начинается с «Бор». Шаблону `Бор%` соответствуют «Бор» и «Борисоглебск». «Сосновый Бор» и пустой адрес в выборку не попадут.
+
+В шаблоне `%` заменяет любое количество символов, включая ноль, а `_` — ровно один. Для поиска буквальных `%` и `_` используйте `\%` и `\_`. SDK передает шаблон без изменений. Пустая строка и непарная обратная косая черта на конце вызывают `Bitrix24\SDK\Core\Exceptions\InvalidArgumentException`. Если сервер отклонил условие, проверьте поддержку оператора и ограничение длины для этого поля. Повторный запрос без условия может вернуть лишние записи.
+
 ## Видео с примерами
 
 Текстовые сценарии выше показывают минимальный путь до первого вызова. Видео можно использовать как дополнительный разбор после настройки.
