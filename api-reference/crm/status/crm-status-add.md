@@ -348,7 +348,7 @@
             "ENTITY_ID": "DEAL_STAGE_1",
             "STATUS_ID": "DECISION",
             "NAME": "Принятие решения",
-            "SORT": 70,
+            "SORT": 45,
             "COLOR": "#FFA900"
         }
     });

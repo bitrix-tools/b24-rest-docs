@@ -333,9 +333,7 @@
         "order": {"SORT": "ASC"},
         "filter": {"MANDATORY": "N", "LANG": "ru"}
     });
-    let page = client.call("crm.requisite.userfield.list", &params).await?;
-    let result: Value = page.decode()?;
-    let next = page.next;
+    let result: Value = client.call_json("crm.requisite.userfield.list", &params).await?;
     ```
 
 {% endlist %}

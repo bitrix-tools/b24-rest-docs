@@ -201,9 +201,7 @@
 
     ```rust
     // REST v1 · OAuth
-    let page = client.call("messageservice.sender.list", &()).await?;
-    let result: Value = page.decode()?;
-    let next = page.next;
+    let result: Value = client.call_json("messageservice.sender.list", &()).await?;
     ```
 
 {% endlist %}

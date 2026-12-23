@@ -340,9 +340,7 @@
     ```rust
     // REST v1
     let params = json!({"order": {"SORT": "ASC"}, "filter": {"ENTITY_ID": "DEAL_STAGE"}});
-    let page = client.call("crm.status.list", &params).await?;
-    let result: Value = page.decode()?;
-    let next = page.next;
+    let result: Value = client.call_json("crm.status.list", &params).await?;
     ```
 
 {% endlist %}

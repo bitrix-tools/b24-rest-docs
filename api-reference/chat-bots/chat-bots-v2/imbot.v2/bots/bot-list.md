@@ -280,9 +280,8 @@
         "filter": {"type": "bot"},
         "limit": 10
     });
-    let page = client.call("imbot.v2.Bot.list", &params).await?;
-    let result: Value = page.decode()?;
-    let next = page.next;
+    let result: Value = client.call_json("imbot.v2.Bot.list", &params).await?;
+    let has_more = result["hasNextPage"].as_bool().ok_or("Missing hasNextPage")?;
     ```
 
 {% endlist %}

@@ -209,9 +209,7 @@
 
     ```rust
     // REST v1
-    let page = client.call("calendar.resource.list", &()).await?;
-    let result: Value = page.decode()?;
-    let next = page.next;
+    let result: Value = client.call_json("calendar.resource.list", &()).await?;
     ```
 
 {% endlist %}

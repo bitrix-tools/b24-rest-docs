@@ -342,9 +342,7 @@
         "paymentId": 1039,
         "filter": {">=quantity": 2, "@id": [1195, 1196]}
     });
-    let page = client.call("crm.item.payment.product.list", &params).await?;
-    let result: Value = page.decode()?;
-    let next = page.next;
+    let result: Value = client.call_json("crm.item.payment.product.list", &params).await?;
     ```
 
 {% endlist %}

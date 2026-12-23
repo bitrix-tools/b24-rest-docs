@@ -332,9 +332,7 @@
         "entityTypeId": 2,
         "filter": {"@id": [4077, 4078]}
     });
-    let page = client.call("crm.item.delivery.list", &params).await?;
-    let result: Value = page.decode()?;
-    let next = page.next;
+    let result: Value = client.call_json("crm.item.delivery.list", &params).await?;
     ```
 
 {% endlist %}

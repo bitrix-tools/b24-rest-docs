@@ -420,7 +420,35 @@ SDK выполняют исходящие вызовы методов. Вход�
 
     ```rust
     // OAuth · REST v1
-    let result: Value = client.call_json("event.bind", &json!({"event": "ONIMCONNECTORMESSAGEADD", "handler": std::env::var("HANDLER_URL")?})).await?;
+    let info: Value = client.call_json("app.info", &()).await?;
+    let client_id = std::env::var("B24_CLIENT_ID")?;
+    if client_id.is_empty() || info["CODE"] != client_id {
+        return Err("Unexpected application".into());
+    }
+    let admin: bool = client.call_json("user.admin", &()).await?;
+    if !admin { return Err("Administrator required".into()); }
+
+    let handler = std::env::var("HANDLER_URL")?;
+    let icon = json!({
+        "DATA_IMAGE": "data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2070%2070%22%3E%3Ccircle%20cx%3D%2235%22%20cy%3D%2235%22%20r%3D%2228%22%20fill%3D%22%23ffffff%22/%3E%3C/svg%3E",
+        "SIZE": "100%", "POSITION": "center", "COLOR": "#a6ffa3"
+    });
+    let mut disabled = icon.clone();
+    disabled["COLOR"] = json!("#ffb3a3");
+    let registration: Value = client.call_json("imconnector.register", &json!({
+        "ID": "example_site_chat", "NAME": "ExampleSiteChat",
+        "ICON": icon, "ICON_DISABLED": disabled, "PLACEMENT_HANDLER": handler
+    })).await?;
+    if registration["result"] != true { return Err("Registration failed".into()); }
+
+    let event = "ONIMCONNECTORMESSAGEADD";
+    let handlers: Vec<Value> = client.call_json("event.get", &()).await?;
+    if !handlers.iter().any(|h| h["event"] == event && h["handler"] == handler) {
+        let bound: bool = client.call_json("event.bind", &json!({
+            "event": event, "handler": handler
+        })).await?;
+        if !bound { return Err("Subscription failed".into()); }
+    }
     ```
 
 {% endlist %}
@@ -489,7 +517,11 @@ SDK выполняют исходящие вызовы методов. Вход�
 
     ```rust
     // OAuth · REST v1
-    let result: Value = client.call_json("app.info", &json!({})).await?;
+    let info: Value = client.call_json("app.info", &()).await?;
+    let client_id = std::env::var("B24_CLIENT_ID")?;
+    if client_id.is_empty() || info["CODE"] != client_id {
+        return Err("Unexpected application".into());
+    }
     ```
 
 {% endlist %}
@@ -564,17 +596,18 @@ SDK выполняют исходящие вызовы методов. Вход�
 
     ```rust
     // OAuth · REST v1
-    let result: Value = client.call_json("imconnector.activate", &json!({"CONNECTOR": "myconnector", "LINE": 107, "ACTIVE": 1})).await?;
+    let result: Value = client.call_json("imconnector.activate", &json!({"CONNECTOR": "example_site_chat", "LINE": 107, "ACTIVE": 1})).await?;
     if result != true { return Err("Activation failed".into()); }
     let result2: Value = client.call_json("imconnector.connector.data.set", &json!({
-        "CONNECTOR": "myconnector",
+        "CONNECTOR": "example_site_chat",
         "LINE": 107,
         "DATA": {
-            "ID": "myconnector_107",
+            "ID": "example_site_chat_107",
             "URL_IM": "https://chat.example/chat",
             "NAME": "ExampleSiteChat"
         }
     })).await?;
+    if result2 != true { return Err("Channel configuration failed".into()); }
     ```
 
 {% endlist %}
@@ -654,7 +687,7 @@ SDK выполняют исходящие вызовы методов. Вход�
     // OAuth · REST v1
     let event = serde_json::from_str::<Value>(&std::env::var("VERIFIED_MESSAGE")?)?;
     let result: Value = client.call_json("imconnector.send.status.delivery", &json!({
-        "CONNECTOR": "myconnector",
+        "CONNECTOR": "example_site_chat",
         "LINE": 107,
         "MESSAGES": [
             {
@@ -756,7 +789,7 @@ SDK выполняют исходящие вызовы методов. Вход�
     ```rust
     // OAuth · REST v1
     let result: Value = client.call_json("imconnector.send.messages", &json!({
-        "CONNECTOR": "myconnector",
+        "CONNECTOR": "example_site_chat",
         "LINE": 107,
         "MESSAGES": [
             {

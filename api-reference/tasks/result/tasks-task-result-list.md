@@ -293,9 +293,7 @@
     ```rust
     // REST v1
     let params = json!({"taskId": 8017});
-    let page = client.call("tasks.task.result.list", &params).await?;
-    let result: Value = page.decode()?;
-    let next = page.next;
+    let result: Value = client.call_json("tasks.task.result.list", &params).await?;
     ```
 
 {% endlist %}

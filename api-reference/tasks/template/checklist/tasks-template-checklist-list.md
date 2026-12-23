@@ -475,9 +475,7 @@
         ],
         "order": {"SORT_INDEX": "asc", "ID": "desc"}
     });
-    let page = client.call("tasks.template.checklist.list", &params).await?;
-    let result: Value = page.decode()?;
-    let next = page.next;
+    let result: Value = client.call_json("tasks.template.checklist.list", &params).await?;
     ```
 
 {% endlist %}

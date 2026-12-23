@@ -309,9 +309,7 @@
     ```rust
     // REST v1
     let params = json!({"start": 0});
-    let page = client.call("crm.documentgenerator.numerator.list", &params).await?;
-    let result: Value = page.decode()?;
-    let next = page.next;
+    let result: Value = client.call_json("crm.documentgenerator.numerator.list", &params).await?;
     ```
 
 {% endlist %}

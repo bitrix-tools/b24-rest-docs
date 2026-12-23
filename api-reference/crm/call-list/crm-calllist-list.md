@@ -379,9 +379,8 @@
         "FILTER": {"ENTITY_TYPE_ID": 3},
         "ORDER": {"ID": "DESC"}
     });
-    let page = client.call("crm.calllist.list", &params).await?;
-    let result: Value = page.decode()?;
-    let next = page.next;
+    let result: Value = client.call_json("crm.calllist.list", &params).await?;
+    // Если получено 50 записей, увеличьте start на 50 и повторите запрос.
     ```
 
 {% endlist %}

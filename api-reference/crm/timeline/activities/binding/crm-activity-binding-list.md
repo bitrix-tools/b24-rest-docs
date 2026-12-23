@@ -255,9 +255,7 @@
     ```rust
     // REST v1
     let params = json!({"activityId": 999});
-    let page = client.call("crm.activity.binding.list", &params).await?;
-    let result: Value = page.decode()?;
-    let next = page.next;
+    let result: Value = client.call_json("crm.activity.binding.list", &params).await?;
     ```
 
 {% endlist %}

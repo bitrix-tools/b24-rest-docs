@@ -279,8 +279,8 @@
     ```rust
     // REST v1
     let params = json!({
-        "FROM_LINE": "reg151083",
-        "TO_NUMBER": "79991234567",
+        "FROM_LINE": std::env::var("B24_TEST_LINE")?,
+        "TO_NUMBER": std::env::var("B24_TEST_PHONE")?,
         "TEXT_TO_PRONOUNCE": "Добрый день. Напоминаем о записи",
         "VOICE": "ruinternalfemale"
     });

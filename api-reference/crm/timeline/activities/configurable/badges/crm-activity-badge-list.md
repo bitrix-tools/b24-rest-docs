@@ -234,9 +234,7 @@
 
     ```rust
     // REST v1
-    let page = client.call("crm.activity.badge.list", &()).await?;
-    let result: Value = page.decode()?;
-    let next = page.next;
+    let result: Value = client.call_json("crm.activity.badge.list", &()).await?;
     ```
 
 {% endlist %}

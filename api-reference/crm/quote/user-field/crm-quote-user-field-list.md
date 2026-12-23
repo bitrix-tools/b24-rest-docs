@@ -477,9 +477,7 @@
         "filter": {"MULTIPLE": "Y", "MANDATORY": "Y", "LANG": "ru"},
         "order": {"USER_TYPE_ID": "ASC", "SORT": "ASC"}
     });
-    let page = client.call("crm.quote.userfield.list", &params).await?;
-    let result: Value = page.decode()?;
-    let next = page.next;
+    let result: Value = client.call_json("crm.quote.userfield.list", &params).await?;
     ```
 
 {% endlist %}

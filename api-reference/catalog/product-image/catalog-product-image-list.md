@@ -335,9 +335,7 @@
             "detailUrl"
         ]
     });
-    let page = client.call("catalog.productImage.list", &params).await?;
-    let result: Value = page.decode()?;
-    let next = page.next;
+    let result: Value = client.call_json("catalog.productImage.list", &params).await?;
     ```
 
 {% endlist %}

@@ -224,9 +224,7 @@
 
     ```rust
     // REST v1
-    let page = client.call("userconsent.agreement.list", &()).await?;
-    let result: Value = page.decode()?;
-    let next = page.next;
+    let result: Value = client.call_json("userconsent.agreement.list", &()).await?;
     ```
 
 {% endlist %}

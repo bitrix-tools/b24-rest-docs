@@ -334,9 +334,7 @@
             "to": "2024-08-20"
         }
     });
-    let page = client.call("calendar.resource.booking.list", &params).await?;
-    let result: Value = page.decode()?;
-    let next = page.next;
+    let result: Value = client.call_json("calendar.resource.booking.list", &params).await?;
     ```
 
 {% endlist %}
@@ -590,9 +588,7 @@
     ```rust
     // REST v1
     let params = json!({"filter": {"resourceIdList": [10, 18, 17]}});
-    let page = client.call("calendar.resource.booking.list", &params).await?;
-    let result: Value = page.decode()?;
-    let next = page.next;
+    let result: Value = client.call_json("calendar.resource.booking.list", &params).await?;
     ```
 
 {% endlist %}

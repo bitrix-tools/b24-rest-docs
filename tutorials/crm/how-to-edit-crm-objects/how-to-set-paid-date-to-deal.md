@@ -651,6 +651,8 @@
 
     [Подготовьте клиент Rust SDK](../../../sdk/b24rustsdk/index.md) и вставьте код в функцию `run` перед `Ok(())`.
 
+    Для сравнения дат с разными часовыми поясами выполните `cargo add chrono@0.4.42 --no-default-features --features std`.
+
     ```rust
     let id = 6917;
     let meta: Value = client
@@ -670,14 +672,16 @@
             &json!({"entityTypeId": 2, "entityId": id}),
         )
         .await?;
-    let mut payments = data
+    let payments = data
         .as_array()
         .ok_or("Expected payments")?
         .iter()
         .filter(|p| p["paid"] == "Y");
-    let date = payments
-        .find_map(|p| p["datePaid"].as_str().filter(|s| !s.is_empty()))
-        .ok_or("No payment date")?;
+    let dates = payments
+        .filter_map(|p| p["datePaid"].as_str().filter(|s| !s.is_empty()))
+        .map(chrono::DateTime::parse_from_rfc3339)
+        .collect::<Result<Vec<_>, _>>()?;
+    let date = dates.iter().max().ok_or("No payment date")?.to_rfc3339();
     let saved: Value = client
         .call_json(
             "crm.item.update",

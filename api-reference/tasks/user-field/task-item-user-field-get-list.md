@@ -344,7 +344,7 @@
 
     ```rust
     // REST v1
-    let params = json!({"ORDER": {"SORT": "ASC"}});
+    let params = json!({"0": {"SORT": "ASC"}, "1": {"MANDATORY": "N"}});
     let result: Value = client.call_json("task.item.userfield.getlist", &params).await?;
     ```
 

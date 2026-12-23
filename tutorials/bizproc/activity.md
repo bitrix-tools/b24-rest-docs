@@ -787,7 +787,8 @@
     let rows = serde_json::from_str::<Vec<Value>>(&std::env::var("PRODUCT_ROWS")?)?;
     if rows.is_empty() || rows.len() > 1000 { return Err("Invalid row count".into()); }
     let result: Value = client.call_json("crm.smartinvoice.add", &json!({"fields": fields})).await?;
-    let invoice_id = result.get("id").ok_or("Missing invoice ID")?;
+    let invoice_id = result["id"].as_u64().ok_or("Missing invoice ID")?;
+    println!("Создан смарт-счет {invoice_id}");
     let result2: Value = client.call_json("crm.smartinvoice.productrow.replace", &json!({
         "ownerId": invoice_id,
         "items": rows,

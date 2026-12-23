@@ -273,7 +273,9 @@
 
     ```rust
     // REST 3.0
-    let params = json!({"messageId": 15, "title": "Обсуждение договора"});
+    // Публикацию увидят все сотрудники. Используйте только тестовое письмо.
+    let id = std::env::var("B24_TEST_MESSAGE_ID")?.parse::<u64>()?;
+    let params = json!({"messageId": id, "title": "Обсуждение договора"});
     let result: Value = client.call_json("mail.message.createfeedpost", &params).await?;
     ```
 

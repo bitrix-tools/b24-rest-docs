@@ -337,9 +337,7 @@
     ```rust
     // REST v1
     let params = json!({"paymentId": 1040, "filter": {"@id": [1201], ">=quantity": 1}});
-    let page = client.call("crm.item.payment.delivery.list", &params).await?;
-    let result: Value = page.decode()?;
-    let next = page.next;
+    let result: Value = client.call_json("crm.item.payment.delivery.list", &params).await?;
     ```
 
 {% endlist %}

@@ -252,9 +252,7 @@
     ```rust
     // REST v1 · OAuth
     let params = json!({"SCOPE": "crm"});
-    let page = client.call("placement.list", &params).await?;
-    let result: Value = page.decode()?;
-    let next = page.next;
+    let result: Value = client.call_json("placement.list", &params).await?;
     ```
 
 {% endlist %}

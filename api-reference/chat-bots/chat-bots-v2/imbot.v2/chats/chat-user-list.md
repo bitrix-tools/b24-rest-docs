@@ -251,9 +251,7 @@
         "order": {"id": "ASC"},
         "limit": 50
     });
-    let page = client.call("imbot.v2.Chat.User.list", &params).await?;
-    let result: Value = page.decode()?;
-    let next = page.next;
+    let result: Value = client.call_json("imbot.v2.Chat.User.list", &params).await?;
     ```
 
 {% endlist %}

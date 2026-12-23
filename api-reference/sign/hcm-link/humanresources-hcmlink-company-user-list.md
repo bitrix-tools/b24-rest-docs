@@ -235,9 +235,8 @@
     ```rust
     // REST v1 · OAuth
     let params = json!({"limit": 50, "offset": 0});
-    let page = client.call("humanresources.hcmlink.company.user.list", &params).await?;
-    let result: Value = page.decode()?;
-    let next = page.next;
+    let result: Value = client.call_json("humanresources.hcmlink.company.user.list", &params).await?;
+    // Для следующей страницы увеличьте offset на limit.
     ```
 
 {% endlist %}
