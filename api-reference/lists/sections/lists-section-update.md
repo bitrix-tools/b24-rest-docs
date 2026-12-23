@@ -11,7 +11,7 @@
 
 > Scope: [`lists`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: пользователь с правом «Изменение» или «Изменение с ограничениями» для нужного списка
+> Кто может выполнять метод: пользователь с правом «Изменение» для нужного списка
 
 Метод `lists.section.update` обновляет раздел списка.
 
@@ -36,7 +36,7 @@
 
 Идентификатор можно получить с помощью метода [lists.get](../lists/lists-get.md) ||
 || **IBLOCK_CODE*** 
-[`string`](../../data-types.md) | Cимвольный код инфоблока.
+[`string`](../../data-types.md) | Символьный код инфоблока.
 
 Код можно получить с помощью метода [lists.get](../lists/lists-get.md)
 
@@ -50,15 +50,25 @@
 
 Идентификатор можно получить с помощью метода [lists.section.get](./lists-section-get.md) ||
 || **SECTION_CODE***
-[`string`](../../data-types.md) | Cимвольный код раздела.
+[`string`](../../data-types.md) | Символьный код раздела.
 
-Код можно получить с помощью метода [lists.section.get](./lists-section-get.md) 
+Код можно получить с помощью метода [lists.section.get](./lists-section-get.md)
+
+Если переданы и `SECTION_ID`, и `SECTION_CODE`, раздел ищется по `SECTION_ID`, а его символьный код меняется на значение `SECTION_CODE`
 
 {% note info "" %}
 
 Необходимо указать хотя бы один из параметров: `SECTION_ID` или `SECTION_CODE` 
 
 {% endnote %} ||
+|| **IBLOCK_SECTION_ID**
+[`integer`](../../data-types.md) | Идентификатор нового родительского раздела. Передайте параметр, чтобы перенести раздел. Значение `0` переносит раздел в корень списка.
+
+Родительский раздел можно передать и в `FIELDS.IBLOCK_SECTION_ID`. Если переданы оба параметра, используется значение из `FIELDS`.
+
+Целевой раздел должен существовать в этом же списке, и у пользователя должно быть право добавлять в него разделы. Раздел нельзя перенести внутрь себя или своего подраздела.
+
+Идентификатор можно получить с помощью метода [lists.section.get](./lists-section-get.md) ||
 || **FIELDS***
 [`array`](../../data-types.md) | Массив полей.
 
@@ -73,9 +83,13 @@
 || **Название**
 `тип` | **Описание** ||
 || **NAME***
-[`string`](../../data-types.md) | Название раздела ||
+[`string`](../../data-types.md) | Название раздела. Передавайте поле, даже если название не меняется ||
+|| **CODE**
+[`string`](../../data-types.md) | Новый символьный код раздела. Перекрывает значение параметра `SECTION_CODE` ||
+|| **IBLOCK_SECTION_ID**
+[`integer`](../../data-types.md) | Идентификатор нового родительского раздела. Перекрывает значение параметра `IBLOCK_SECTION_ID` верхнего уровня ||
 || **EXTERNAL_ID**
-[`string`](../../data-types.md) | Внешний идентификатор раздела ||
+[`string`](../../data-types.md) | Внешний идентификатор раздела. Синоним `XML_ID`: значение записывается в `XML_ID` и перезаписывает его, поэтому передавайте только одно из этих полей ||
 || **XML_ID**
 [`string`](../../data-types.md) | Внешний идентификатор (XML ID) ||
 || **SORT**
@@ -87,9 +101,9 @@
 || **PICTURE**
 [`array`](../../data-types.md) | Устаревший.
 
-Картинка. Объект в формате `{fileData: [value1, value2]}`, где `value1` — название файла картинки с расширением, `value2` — картинка в формате base64. 
+Картинка. Массив в формате `["имя файла", "содержимое в base64"]`, например `["logo.png", "iVBORw0KGgo..."]`. Имя файла указывайте с расширением.
 
-Для удаления картинки используется объект в формате `{remove: 'Y'}` ||
+Формат `{fileData: [...]}` не работает: картинка не сохраняется ||
 || **DESCRIPTION**
 [`string`](../../data-types.md) | Устаревший.
 
@@ -102,16 +116,10 @@
 - `html` — HTML
 
 По умолчанию устанавливается `text` ||
-|| **DETAIL_PICTURE**
-[`array`](../../data-types.md) | Устаревший.
-
-Детальная картинка. Объект в формате `{fileData: [value1, value2]}`, где `value1` — название файла картинки с расширением, `value2` — картинка в формате base64. 
-
-Для удаления картинки используется объект в формате `{remove: 'Y'}` ||
 || **SECTION_PROPERTY**
 [`array`](../../data-types.md) | Устаревший.
 
-Пользовательские свойства ||
+Привязка свойств списка к разделу для умного фильтра. Объект, где ключ — идентификатор свойства, значение — настройки привязки. Привязка сохраняется, только если в инфоблоке включены свойства разделов ||
 |#
 
 ## Примеры кода
@@ -126,7 +134,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"IBLOCK_TYPE_ID":"lists","IBLOCK_ID":95,"SECTION_ID":169,"FIELDS":{"NAME":"Обновленные документы маркетинга","EXTERNAL_ID":"ext_marketing_docs_002","XML_ID":"xml_marketing_docs_002","SORT":600,"ACTIVE":"Y"}}' \
+    -d '{"IBLOCK_TYPE_ID":"lists","IBLOCK_ID":95,"SECTION_ID":169,"FIELDS":{"NAME":"Обновленные документы маркетинга","EXTERNAL_ID":"ext_marketing_docs_002","SORT":600,"ACTIVE":"Y"}}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/lists.section.update
     ```
 
@@ -136,7 +144,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"IBLOCK_TYPE_ID":"lists","IBLOCK_ID":95,"SECTION_ID":169,"FIELDS":{"NAME":"Обновленные документы маркетинга","EXTERNAL_ID":"ext_marketing_docs_002","XML_ID":"xml_marketing_docs_002","SORT":600,"ACTIVE":"Y"},"auth":"**put_access_token_here**"}' \
+    -d '{"IBLOCK_TYPE_ID":"lists","IBLOCK_ID":95,"SECTION_ID":169,"FIELDS":{"NAME":"Обновленные документы маркетинга","EXTERNAL_ID":"ext_marketing_docs_002","SORT":600,"ACTIVE":"Y"},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/lists.section.update
     ```
 
@@ -160,7 +168,6 @@
           FIELDS: {
             NAME: 'Updated marketing documents',
             EXTERNAL_ID: 'ext_marketing_docs_002',
-            XML_ID: 'xml_marketing_docs_002',
             SORT: 600,
             ACTIVE: 'Y',
           },
@@ -201,7 +208,6 @@
               FIELDS: {
                 NAME: 'Updated marketing documents',
                 EXTERNAL_ID: 'ext_marketing_docs_002',
-                XML_ID: 'xml_marketing_docs_002',
                 SORT: 600,
                 ACTIVE: 'Y',
               },
@@ -235,7 +241,6 @@
     fields = {
         "NAME": "Обновленные документы маркетинга",
         "EXTERNAL_ID": "ext_marketing_docs_002",
-        "XML_ID": "xml_marketing_docs_002",
         "SORT": 600,
         "ACTIVE": "Y",
     }
@@ -276,7 +281,6 @@
                     'FIELDS' => [
                         'NAME' => 'Обновленные документы маркетинга',
                         'EXTERNAL_ID' => 'ext_marketing_docs_002',
-                        'XML_ID' => 'xml_marketing_docs_002',
                         'SORT' => 600,
                         'ACTIVE' => 'Y',
                     ]
@@ -309,7 +313,6 @@
             FIELDS: {
                 NAME: 'Обновленные документы маркетинга',  
                 EXTERNAL_ID: 'ext_marketing_docs_002',
-                XML_ID: 'xml_marketing_docs_002',
                 SORT: 600,
                 ACTIVE: 'Y',
             }
@@ -338,7 +341,6 @@
             'FIELDS' => [
                 'NAME' => 'Обновленные документы маркетинга',
                 'EXTERNAL_ID' => 'ext_marketing_docs_002',
-                'XML_ID' => 'xml_marketing_docs_002',
                 'SORT' => 600,
                 'ACTIVE' => 'Y',
             ]
@@ -361,7 +363,6 @@
     	"FIELDS": b24.Params{
     		"NAME":        "Обновленные документы маркетинга",
     		"EXTERNAL_ID": "ext_marketing_docs_002",
-    		"XML_ID":      "xml_marketing_docs_002",
     		"SORT":        600,
     		"ACTIVE":      "Y",
     	},
@@ -388,7 +389,6 @@
         "FIELDS": {
             "NAME": "Обновленные документы маркетинга",
             "EXTERNAL_ID": "ext_marketing_docs_002",
-            "XML_ID": "xml_marketing_docs_002",
             "SORT": 600,
             "ACTIVE": "Y"
         }
@@ -435,8 +435,8 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error":"ERROR_REQUIRED_PARAMETERS_MISSING",
-    "error_description":"Required parameter is missing"
+    "error": "ERROR_UPDATE_SECTION",
+    "error_description": "Нельзя перенести раздел внутрь себя.<br>"
 }
 ```
 
@@ -445,11 +445,20 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter `X` is missing | Обязательный параметр не передан ||
-|| `ERROR_SECTION_NOT_FOUND`| Section not found | Раздел с указанным `SECTION_ID` или `SECTION_CODE` не найден ||
-|| `ERROR_UPDATE_SECTION` | — | Ошибка при обновлении раздела ||
-|| `ACCESS_DENIED` | Access denied | Недостаточно прав для обновления раздела ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter "IBLOCK_ID" is missing | Не передан ни `IBLOCK_ID`, ни `IBLOCK_CODE` ||
+|| `400` | `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter "SECTION_CODE" is missing | Не передан ни `SECTION_ID`, ни `SECTION_CODE` ||
+|| `400` | `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter "NAME" is missing | В `FIELDS` не передано поле `NAME` ||
+|| `400` | `ERROR_SECTION_NOT_FOUND` | Section not found | Раздел с указанным `SECTION_ID` или `SECTION_CODE` не найден в списке ||
+|| `400` | `0` | Неверный тип информационного блока. | Тип из `IBLOCK_TYPE_ID` не передан, не существует или не совпадает с типом списка ||
+|| `400` | `ACCESS_DENIED` | Нет прав для просмотра и редактирования списка. | У пользователя нет права изменять раздел или добавлять разделы в целевой раздел из `IBLOCK_SECTION_ID` ||
+|| `400` | `ACCESS_DENIED` | Access denied | Целевой раздел из `IBLOCK_SECTION_ID` или `FIELDS.IBLOCK_SECTION_ID` не найден в списке, передан не числом или отрицательным числом ||
+|| `400` | `ACCESS_DENIED` | Access denied | В `FIELDS.IBLOCK_ID` передан идентификатор другого списка ||
+|| `400` | `ACCESS_DENIED` | Access denied | У пользователя нет права на просмотр списков группы, к которой относится список ||
+|| `403` | `ACCESS_DENIED` | Access denied! Available only on extended plans | Универсальные списки или процессы недоступны на тарифе Битрикс24 ||
+|| `400` | `ERROR_UPDATE_SECTION` | Нельзя перенести раздел внутрь себя.<br> | Раздел переносится внутрь себя или своего подраздела ||
+|| `400` | `ERROR_UPDATE_SECTION` | Не введено название раздела.<br> | В `FIELDS.NAME` передана пустая строка. С этим кодом метод возвращает и другие ошибки проверки полей раздела, в конце текста приходит HTML-тег `<br>` ||
+|| `400` | `0` | Internal error updating the list section. Try updating again. | Ошибка базы данных при обновлении раздела. Повторите запрос ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

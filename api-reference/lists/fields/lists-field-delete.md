@@ -38,7 +38,7 @@
 
 Идентификатор можно получить с помощью метода [lists.get](../lists/lists-get.md) ||
 || **IBLOCK_CODE*** 
-[`string`](../../data-types.md) | Cимвольный код инфоблока.
+[`string`](../../data-types.md) | Символьный код инфоблока.
 
 Код можно получить с помощью метода [lists.get](../lists/lists-get.md)
 
@@ -50,8 +50,16 @@
 || **FIELD_ID***
 [`string`](../../data-types.md) | Идентификатор поля. Для пользовательского поля имеет вид `PROPERTY_PropertyId`. Для системного поля является его символьным кодом.
 
-Идентификатор можно получить с помощью метода [lists.field.get](./lists-field-get.md) ||
+Идентификатор можно получить с помощью метода [lists.field.get](./lists-field-get.md).
+
+Если не передать `FIELD_ID`, передать название поля или идентификатор, которого нет в списке, метод вернет `true` и ничего не удалит ||
 |#
+
+{% note warning "" %}
+
+Удаление пользовательского поля удаляет его значения у всех элементов списка. Системное поле пропадает из списка полей, а если оно было обязательным, обязательность снимается
+
+{% endnote %}
 
 ## Примеры кода
 
@@ -295,7 +303,7 @@ HTTP-статус: **200**
         "operating_reset_at": 1765378163,
         "operating": 0
     }
-    }
+}
 ```
 
 ### Возвращаемые данные
@@ -304,7 +312,9 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`boolean`](../../data-types.md) | Возвращает `true`, если поле удалено успешно ||
+[`boolean`](../../data-types.md) | Возвращает `true` после выполнения запроса.
+
+Метод возвращает `true`, даже если поле не найдено. Чтобы убедиться, что поле удалено, проверьте список полей методом [lists.field.get](./lists-field-get.md) ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -316,7 +326,7 @@ HTTP-статус: **400**
 ```json
 {
     "error":"ERROR_REQUIRED_PARAMETERS_MISSING",
-    "error_description":"Required parameter `X` is missing"
+    "error_description":"Required parameter \"IBLOCK_TYPE_ID\" is missing"
 }
 ```
 
@@ -325,10 +335,15 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter `X` is missing | Обязательный параметр не передан ||
-|| `ERROR_IBLOCK_NOT_FOUND` | Iblock not found | Инфоблок не найден ||
-|| `ACCESS_DENIED` | Access denied | Недостаточно прав для удаления поля ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter "IBLOCK_TYPE_ID" is missing | Не передан параметр `IBLOCK_TYPE_ID` ||
+|| `400` | `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter "IBLOCK_CODE" is missing | Не передан ни `IBLOCK_ID`, ни `IBLOCK_CODE` ||
+|| `400` | `ERROR_IBLOCK_NOT_FOUND` | Iblock not found | Список с указанным `IBLOCK_ID` или `IBLOCK_CODE` не найден ||
+|| `400` | `0` | Неверный тип информационного блока. | Тип из `IBLOCK_TYPE_ID` не существует или не совпадает с типом списка ||
+|| `400` | `ACCESS_DENIED` | Нет прав для просмотра и редактирования списка. | У пользователя нет права изменять список ||
+|| `400` | `ACCESS_DENIED` | Функционал списков для этой группы отключен. | В группе, к которой относится список, выключен инструмент «Списки» ||
+|| `400` | `ACCESS_DENIED` | Access denied | У пользователя нет права на просмотр списков группы, к которой относится список ||
+|| `403` | `ACCESS_DENIED` | Access denied! Available only on extended plans | Универсальные списки или процессы недоступны на тарифе Битрикс24 ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

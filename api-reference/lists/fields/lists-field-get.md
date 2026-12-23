@@ -38,7 +38,7 @@
 
 Идентификатор можно получить с помощью метода [lists.get](../lists/lists-get.md) ||
 || **IBLOCK_CODE*** 
-[`string`](../../data-types.md) | Cимвольный код инфоблока.
+[`string`](../../data-types.md) | Символьный код инфоблока.
 
 Код можно получить с помощью метода [lists.get](../lists/lists-get.md)
 
@@ -322,36 +322,36 @@ HTTP-статус: **200**
 {
     "result": {
         "L": {
-        "FIELD_ID": "PROPERTY_1151",
-        "SORT": 50,
-        "NAME": "Статус задачи",
-        "IS_REQUIRED": "N",
-        "MULTIPLE": "N",
-        "DEFAULT_VALUE": "1685",
-        "TYPE": "L",
-        "PROPERTY_TYPE": "L",
-        "PROPERTY_USER_TYPE": false,
-        "CODE": "PROJECT",
-        "ID": "1151",
-        "LINK_IBLOCK_ID": null,
-        "ROW_COUNT": "1",
-        "COL_COUNT": "30",
-        "USER_TYPE_SETTINGS": null,
-        "SETTINGS": {
-            "SHOW_ADD_FORM": "Y",
-            "SHOW_EDIT_FORM": "Y",
-            "ADD_READ_ONLY_FIELD": "N",
-            "EDIT_READ_ONLY_FIELD": "Y",
-            "SHOW_FIELD_PREVIEW": "N"
-        },
-        "DISPLAY_VALUES_FORM": {
-            "1669": "Планирование",
-            "1671": "В активной работе",
-            "1673": "Тестирование",
-            "1675": "Завершен",
-            "1677": "Отложен",
-            "1679": "Архив"
-        }
+            "FIELD_ID": "PROPERTY_1151",
+            "SORT": 50,
+            "NAME": "Статус задачи",
+            "IS_REQUIRED": "N",
+            "MULTIPLE": "N",
+            "DEFAULT_VALUE": "1671",
+            "TYPE": "L",
+            "PROPERTY_TYPE": "L",
+            "PROPERTY_USER_TYPE": false,
+            "CODE": "PROJECT",
+            "ID": "1151",
+            "LINK_IBLOCK_ID": null,
+            "ROW_COUNT": "1",
+            "COL_COUNT": "30",
+            "USER_TYPE_SETTINGS": null,
+            "SETTINGS": {
+                "SHOW_ADD_FORM": "Y",
+                "SHOW_EDIT_FORM": "Y",
+                "ADD_READ_ONLY_FIELD": "N",
+                "EDIT_READ_ONLY_FIELD": "Y",
+                "SHOW_FIELD_PREVIEW": "N"
+            },
+            "DISPLAY_VALUES_FORM": {
+                "1669": "Планирование",
+                "1671": "В активной работе",
+                "1673": "Тестирование",
+                "1675": "Завершен",
+                "1677": "Отложен",
+                "1679": "Архив"
+            }
         }
     },
     "time": {
@@ -364,7 +364,7 @@ HTTP-статус: **200**
         "operating_reset_at": 1765376529,
         "operating": 0
     }
-    }
+}
 ```
 
 ### Возвращаемые данные
@@ -373,9 +373,26 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`array`](../../data-types.md) | Данные поля или массив полей.
+[`object`](../../data-types.md) | Данные поля или полей списка.
 
-Пустой массив означает, что в списке нет полей с указанным `FIELD_ID` ||
+Если передан `FIELD_ID`, ключ объекта — тип поля, например `L`. Если `FIELD_ID` не передан, ключи — идентификаторы полей, например `NAME`, `PROPERTY_1151`.
+
+Значение по ключу — объект поля:
+- `FIELD_ID` — идентификатор поля
+- `SORT` — сортировка
+- `NAME` — название
+- `IS_REQUIRED` — обязательность, `Y` или `N`
+- `MULTIPLE` — множественность, `Y` или `N`. Для системных полей всегда `N`
+- `DEFAULT_VALUE` — значение по умолчанию. Для поля типа Список — идентификатор значения по умолчанию
+- `TYPE` — тип поля, как в методе [lists.field.type.get](./lists-field-type-get.md)
+- `PROPERTY_TYPE`, `PROPERTY_USER_TYPE` — базовый и пользовательский тип свойства. Для системных полей — `false`
+- `SETTINGS` — настройки отображения
+- `CODE`, `ID`, `LINK_IBLOCK_ID`, `ROW_COUNT`, `COL_COUNT`, `USER_TYPE_SETTINGS` — символьный код, идентификатор свойства, связанный список, высота, ширина и настройки пользовательского типа. Возвращаются только для пользовательских полей
+- `DISPLAY_VALUES_FORM` — объект «идентификатор: название» с вариантами значения. Возвращается для полей типа Список, Привязка к разделам, Привязка к элементам и Привязка к элементам в виде списка
+
+Для поля типа Счетчик в `USER_TYPE_SETTINGS.VALUE` возвращается следующее значение счетчика.
+
+Если поле с указанным `FIELD_ID` не найдено, метод вернет пустой массив `[]` ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -387,7 +404,7 @@ HTTP-статус: **400**
 ```json
 {
     "error":"ERROR_REQUIRED_PARAMETERS_MISSING",
-    "error_description":"Required parameter `X` is missing"
+    "error_description":"Required parameter \"IBLOCK_TYPE_ID\" is missing"
 }
 ```
 
@@ -396,10 +413,15 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter `X` is missing | Обязательный параметр не передан ||
-|| `ERROR_IBLOCK_NOT_FOUND` | Iblock not found | Инфоблок не найден ||
-|| `ACCESS_DENIED` | Access denied | Недостаточно прав для чтения ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter "IBLOCK_TYPE_ID" is missing | Не передан параметр `IBLOCK_TYPE_ID` ||
+|| `400` | `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter "IBLOCK_CODE" is missing | Не передан ни `IBLOCK_ID`, ни `IBLOCK_CODE` ||
+|| `400` | `ERROR_IBLOCK_NOT_FOUND` | Iblock not found | Список с указанным `IBLOCK_ID` или `IBLOCK_CODE` не найден ||
+|| `400` | `0` | Неверный тип информационного блока. | Тип из `IBLOCK_TYPE_ID` не существует или не совпадает с типом списка ||
+|| `400` | `ACCESS_DENIED` | Нет прав для просмотра и редактирования списка. | У пользователя нет права на чтение списка ||
+|| `400` | `ACCESS_DENIED` | Функционал списков для этой группы отключен. | В группе, к которой относится список, выключен инструмент «Списки» ||
+|| `400` | `ACCESS_DENIED` | Access denied | У пользователя нет права на просмотр списков группы, к которой относится список ||
+|| `403` | `ACCESS_DENIED` | Access denied! Available only on extended plans | Универсальные списки или процессы недоступны на тарифе Битрикс24 ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

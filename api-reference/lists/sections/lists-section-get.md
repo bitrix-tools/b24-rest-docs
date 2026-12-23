@@ -36,13 +36,13 @@
 
 Идентификатор можно получить с помощью метода [lists.get](../lists/lists-get.md) ||
 || **IBLOCK_CODE*** 
-[`string`](../../data-types.md) | Cимвольный код инфоблока.
+[`string`](../../data-types.md) | Символьный код инфоблока.
 
 Код можно получить с помощью метода [lists.get](../lists/lists-get.md)
 
 {% note info "" %}
 
-Необходимо указать хотя бы один из параметров: `IBLOCK_ID` или `IBLOCK_CODE`
+Необходимо указать хотя бы один из параметров: `IBLOCK_ID` или `IBLOCK_CODE`. Если не передан ни один, метод вернет пустой массив без ошибки
 
 {% endnote %} ||
 || **FILTER**
@@ -52,7 +52,8 @@
 - `CODE` — символьный код раздела  
 - `XML_ID` — внешний идентификатор (XML ID)
 - `EXTERNAL_ID` — внешний идентификатор раздела
-- `NAME` — название раздела
+- `NAME` — название раздела. Для поиска по части названия используйте маску `%` в значении, например `"%маркетинг%"`
+- `SECTION_ID` — идентификатор родительского раздела. Возвращает только прямые подразделы, `0` — разделы верхнего уровня
 - `ACTIVE` — признак активности
 - `GLOBAL_ACTIVE` — глобальная активность
 - `IBLOCK_ACTIVE` — признак активности инфоблока
@@ -63,20 +64,14 @@
 - `DEPTH_LEVEL` — уровень вложенности
 - `LEFT_MARGIN` — левая граница дерева
 - `RIGHT_MARGIN` — правая граница дерева
-- `LEFT BORDER` — левая граница
-- `RIGHT BORDER` — правая граница
+- `LEFT_BORDER` — левая граница
+- `RIGHT_BORDER` — правая граница
 - `TIMESTAMP_X` — время последнего изменения
 - `DATE_CREATE` — дата создания раздела  
 - `CREATED_BY` — идентификатор пользователя, создавшего раздел  
 - `MODIFIED_BY` — идентификатор пользователя, изменившего раздел  
 
-Перед названием фильтруемого поля можно указать тип фильтрации:
-- `!` — не равно
-- `<` — меньше
-- `<=` — меньше либо равно
-- `>` — больше
-- `>=` — больше либо равно
-- `%` — поиск по подстроке
+Префиксы операций перед названием поля, например `!ID`, `>=ID` или `%NAME`, не поддерживаются: такие ключи молча игнорируются, и метод возвращает разделы без учета этого условия.
 
 По умолчанию записи не фильтруются ||
 || **SELECT**
@@ -104,7 +99,11 @@
 - `CREATED_BY` — идентификатор пользователя, создавшего раздел
 - `DETAIL_PICTURE` — детальная картинка (устаревшее)
   
-Если поля не указаны, возвращаются все доступные по умолчанию ||
+Если `SELECT` не передан, возвращаются все поля раздела, в том числе не перечисленные выше, например `IBLOCK_ID`, `SOCNET_GROUP_ID`, `LIST_PAGE_URL` ||
+|| **start**
+[`integer`](../../data-types.md) | Параметр для постраничной навигации. Метод возвращает до 50 разделов за запрос. Чтобы получить следующую страницу, передайте значение `next` из предыдущего ответа.
+
+Формула для расчета значения `start`: `start = (N - 1) * 50`, где `N` — номер нужной страницы ||
 |#
 
 {% note info "" %}
@@ -125,7 +124,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"IBLOCK_TYPE_ID":"lists","IBLOCK_ID":95,"FILTER":{"ID":169,"ACTIVE":"Y","NAME":"%маркетинг%","<=DATE_CREATE":"2025-12-31",">=DATE_CREATE":"2025-01-01"},"SELECT":["ID","CODE","XML_ID","EXTERNAL_ID","IBLOCK_SECTION_ID","TIMESTAMP_X","SORT","NAME","ACTIVE","GLOBAL_ACTIVE","LEFT_MARGIN","RIGHT_MARGIN","DEPTH_LEVEL","SEARCHABLE_CONTENT","MODIFIED_BY","DATE_CREATE","CREATED_BY"]}' \
+    -d '{"IBLOCK_TYPE_ID":"lists","IBLOCK_ID":95,"FILTER":{"ACTIVE":"Y","NAME":"%маркетинг%"},"SELECT":["ID","CODE","XML_ID","EXTERNAL_ID","IBLOCK_SECTION_ID","TIMESTAMP_X","SORT","NAME","ACTIVE","GLOBAL_ACTIVE","LEFT_MARGIN","RIGHT_MARGIN","DEPTH_LEVEL","SEARCHABLE_CONTENT","MODIFIED_BY","DATE_CREATE","CREATED_BY"]}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/lists.section.get
     ```
 
@@ -135,7 +134,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"IBLOCK_TYPE_ID":"lists","IBLOCK_ID":95,"FILTER":{"ID":169,"ACTIVE":"Y","NAME":"%маркетинг%","<=DATE_CREATE":"2025-12-31",">=DATE_CREATE":"2025-01-01"},"SELECT":["ID","CODE","XML_ID","EXTERNAL_ID","IBLOCK_SECTION_ID","TIMESTAMP_X","SORT","NAME","ACTIVE","GLOBAL_ACTIVE","LEFT_MARGIN","RIGHT_MARGIN","DEPTH_LEVEL","SEARCHABLE_CONTENT","MODIFIED_BY","DATE_CREATE","CREATED_BY"],"auth":"**put_access_token_here**"}' \
+    -d '{"IBLOCK_TYPE_ID":"lists","IBLOCK_ID":95,"FILTER":{"ACTIVE":"Y","NAME":"%маркетинг%"},"SELECT":["ID","CODE","XML_ID","EXTERNAL_ID","IBLOCK_SECTION_ID","TIMESTAMP_X","SORT","NAME","ACTIVE","GLOBAL_ACTIVE","LEFT_MARGIN","RIGHT_MARGIN","DEPTH_LEVEL","SEARCHABLE_CONTENT","MODIFIED_BY","DATE_CREATE","CREATED_BY"],"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/lists.section.get
     ```
 
@@ -177,11 +176,8 @@
           IBLOCK_TYPE_ID: 'lists',
           IBLOCK_ID: 95,
           FILTER: {
-            ID: 169,
             ACTIVE: 'Y',
             NAME: '%marketing%',
-            '>=DATE_CREATE': '2025-01-01',
-            '<=DATE_CREATE': '2025-12-31',
           },
           SELECT: [
             'ID',
@@ -236,11 +232,8 @@
               IBLOCK_TYPE_ID: 'lists',
               IBLOCK_ID: 95,
               FILTER: {
-                ID: 169,
                 ACTIVE: 'Y',
                 NAME: '%marketing%',
-                '>=DATE_CREATE': '2025-01-01',
-                '<=DATE_CREATE': '2025-12-31',
               },
               SELECT: [
                 'ID',
@@ -289,11 +282,8 @@
     from b24pysdk.errors import BitrixAPIError, BitrixSDKException
 
     filter = {
-        "ID": 169,
         "ACTIVE": "Y",
         "NAME": "%маркетинг%",
-        "<=DATE_CREATE": "2025-12-31",
-        ">=DATE_CREATE": "2025-01-01",
     }
 
     select = [
@@ -349,11 +339,8 @@
                     'IBLOCK_TYPE_ID' => 'lists',
                     'IBLOCK_ID' => 95,
                     'FILTER' => [
-                        'ID' => 169,
                         'ACTIVE' => 'Y',
                         'NAME' => '%маркетинг%',
-                        '>=DATE_CREATE' => '2025-01-01',
-                        '<=DATE_CREATE' => '2025-12-31'
                     ],
                     'SELECT' => [
                         'ID',
@@ -400,11 +387,8 @@
         IBLOCK_ID: 95,
         
         FILTER: {
-            'ID': 169,
             'ACTIVE': 'Y',
             'NAME': '%маркетинг%',
-            '>=DATE_CREATE': '2025-01-01',
-            '<=DATE_CREATE': '2025-12-31'
         },
 
         SELECT: [
@@ -448,11 +432,8 @@
             'IBLOCK_TYPE_ID' => 'lists',
             'IBLOCK_ID' => 95,
             'FILTER' => [
-                'ID' => 169,
                 'ACTIVE' => 'Y',
                 'NAME' => '%маркетинг%',
-                '>=DATE_CREATE' => '2025-01-01',
-                '<=DATE_CREATE' => '2025-12-31'
             ],
             'SELECT' => [
                 'ID',
@@ -489,11 +470,8 @@
     	"IBLOCK_TYPE_ID": "lists",
     	"IBLOCK_ID":      95,
     	"FILTER": b24.Params{
-    		"ID":            169,
-    		"ACTIVE":        "Y",
-    		"NAME":          "%маркетинг%",
-    		"<=DATE_CREATE": "2025-12-31",
-    		">=DATE_CREATE": "2025-01-01",
+    		"ACTIVE": "Y",
+    		"NAME":   "%маркетинг%",
     	},
     	"SELECT": []string{"ID", "CODE", "XML_ID", "EXTERNAL_ID", "IBLOCK_SECTION_ID", "TIMESTAMP_X", "SORT", "NAME", "ACTIVE", "GLOBAL_ACTIVE", "LEFT_MARGIN", "RIGHT_MARGIN", "DEPTH_LEVEL", "SEARCHABLE_CONTENT", "MODIFIED_BY", "DATE_CREATE", "CREATED_BY"},
     }, b24.WithIdempotent())
@@ -525,11 +503,8 @@
         "IBLOCK_TYPE_ID": "lists",
         "IBLOCK_ID": 95,
         "FILTER": {
-            "ID": 169,
             "ACTIVE": "Y",
-            "NAME": "%маркетинг%",
-            "<=DATE_CREATE": "2025-12-31",
-            ">=DATE_CREATE": "2025-01-01"
+            "NAME": "%маркетинг%"
         },
         "SELECT": [
             "ID",
@@ -603,9 +578,15 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`array`](../../data-types.md) | Данные раздела или массив разделов. Результат зависит от параметра SELECT.
+[`array`](../../data-types.md) | Массив разделов. Состав полей каждого раздела задается параметром `SELECT`, перечень полей — в описании этого параметра. Без `SELECT` возвращаются все поля.
 
-Пустой массив означает, что в списке нет разделов, либо разделы не соответствуют фильтру ||
+Пустой массив означает, что в списке нет разделов, либо разделы не соответствуют фильтру, либо не передан ни `IBLOCK_ID`, ни `IBLOCK_CODE`.
+
+Числовые значения возвращаются строками. У разделов верхнего уровня `IBLOCK_SECTION_ID` равен `null` ||
+|| **total**
+[`integer`](../../data-types.md) | Общее количество разделов, найденных по фильтру ||
+|| **next**
+[`integer`](../../data-types.md) | Значение `start` для получения следующей страницы. Возвращается, если найдено больше разделов, чем в текущем ответе ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -616,8 +597,8 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error":"ERROR_REQUIRED_PARAMETERS_MISSING",
-    "error_description":"Required parameter is missing"
+    "error": "0",
+    "error_description": "Неверный тип информационного блока."
 }
 ```
 
@@ -626,9 +607,11 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter `X` is missing | Обязательный параметр не передан ||
-|| `ACCESS_DENIED` | Access denied | Недостаточно прав для чтения коллекции разделов или раздела с указанным `IBLOCK_SECTION_ID` ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `0` | Неверный тип информационного блока. | Тип из `IBLOCK_TYPE_ID` не передан, не существует или не совпадает с типом списка ||
+|| `400` | `ACCESS_DENIED` | Нет прав для просмотра и редактирования списка. | У пользователя нет права на чтение разделов списка ||
+|| `400` | `ACCESS_DENIED` | Access denied | У пользователя нет права на просмотр списков группы, к которой относится список ||
+|| `403` | `ACCESS_DENIED` | Access denied! Available only on extended plans | Универсальные списки или процессы недоступны на тарифе Битрикс24 ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

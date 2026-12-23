@@ -36,7 +36,7 @@
 
 Идентификатор можно получить с помощью метода [lists.get](../lists/lists-get.md) ||
 || **IBLOCK_CODE*** 
-[`string`](../../data-types.md) | Cимвольный код инфоблока.
+[`string`](../../data-types.md) | Символьный код инфоблока.
 
 Код можно получить с помощью метода [lists.get](../lists/lists-get.md)
 
@@ -50,9 +50,15 @@
 
 Если параметр не передается, раздел создается в корне списка. Значение по умолчанию — `0`.
 
+Родительский раздел можно передать и в `FIELDS.IBLOCK_SECTION_ID`. Если переданы оба параметра, используется значение из `FIELDS`.
+
+Раздел должен существовать в этом же списке. Если раздела нет или он относится к другому списку, метод вернет ошибку `ACCESS_DENIED`.
+
 Идентификатор можно получить с помощью метода [lists.section.get](./lists-section-get.md) ||
 || **SECTION_CODE***
-[`string`](../../data-types.md) | Символьный код раздела ||
+[`string`](../../data-types.md) | Символьный код раздела.
+
+Код не проверяется на уникальность: в списке можно создать несколько разделов с одинаковым кодом. Если в `FIELDS` передан `CODE`, используется значение из `FIELDS` ||
 || **FIELDS***
 [`array`](../../data-types.md) | Массив полей.
 
@@ -68,8 +74,12 @@
 `тип` | **Описание** ||
 || **NAME***
 [`string`](../../data-types.md) | Название раздела ||
+|| **CODE**
+[`string`](../../data-types.md) | Символьный код раздела. Перекрывает значение параметра `SECTION_CODE` ||
+|| **IBLOCK_SECTION_ID**
+[`integer`](../../data-types.md) | Идентификатор родительского раздела. Перекрывает значение параметра `IBLOCK_SECTION_ID` верхнего уровня ||
 || **EXTERNAL_ID**
-[`string`](../../data-types.md) | Внешний идентификатор раздела ||
+[`string`](../../data-types.md) | Внешний идентификатор раздела. Синоним `XML_ID`: значение записывается в `XML_ID` и перезаписывает его, поэтому передавайте только одно из этих полей ||
 || **XML_ID**
 [`string`](../../data-types.md) | Внешний идентификатор (XML ID) ||
 || **SORT**
@@ -81,9 +91,9 @@
 || **PICTURE**
 [`array`](../../data-types.md) | Устаревший.
 
-Картинка. Объект в формате `{fileData: [value1, value2]}`, где `value1` — название файла картинки с расширением, `value2` — картинка в формате base64. 
+Картинка. Массив в формате `["имя файла", "содержимое в base64"]`, например `["logo.png", "iVBORw0KGgo..."]`. Имя файла указывайте с расширением.
 
-Для удаления картинки используется объект в формате `{remove: 'Y'}` ||
+Формат `{fileData: [...]}` не работает: картинка не сохраняется ||
 || **DESCRIPTION**
 [`string`](../../data-types.md) | Устаревший.
 
@@ -96,16 +106,10 @@
 - `html` — HTML
 
 По умолчанию устанавливается `text` ||
-|| **DETAIL_PICTURE**
-[`array`](../../data-types.md) | Устаревший.
-
-Детальная картинка. Объект в формате `{fileData: [value1, value2]}`, где `value1` — название файла картинки с расширением, `value2` — картинка в формате base64. 
-
-Для удаления картинки используется объект в формате `{remove: 'Y'}` ||
 || **SECTION_PROPERTY**
 [`array`](../../data-types.md) | Устаревший.
 
-Пользовательские свойства ||
+Привязка свойств списка к разделу для умного фильтра. Объект, где ключ — идентификатор свойства, значение — настройки привязки. Привязка сохраняется, только если в инфоблоке включены свойства разделов ||
 |#
 
 ## Примеры кода
@@ -120,7 +124,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"IBLOCK_TYPE_ID":"lists","IBLOCK_ID":95,"IBLOCK_SECTION_ID":0,"SECTION_CODE":"marketing_documents","FIELDS":{"NAME":"Документы отдела маркетинга","EXTERNAL_ID":"ext_marketing_docs_001","XML_ID":"xml_marketing_docs_001","SORT":500,"ACTIVE":"Y"}}' \
+    -d '{"IBLOCK_TYPE_ID":"lists","IBLOCK_ID":95,"IBLOCK_SECTION_ID":0,"SECTION_CODE":"marketing_documents","FIELDS":{"NAME":"Документы отдела маркетинга","EXTERNAL_ID":"ext_marketing_docs_001","SORT":500,"ACTIVE":"Y"}}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/lists.section.add
     ```
 
@@ -130,7 +134,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"IBLOCK_TYPE_ID":"lists","IBLOCK_ID":95,"IBLOCK_SECTION_ID":0,"SECTION_CODE":"marketing_documents","FIELDS":{"NAME":"Документы отдела маркетинга","EXTERNAL_ID":"ext_marketing_docs_001","XML_ID":"xml_marketing_docs_001","SORT":500,"ACTIVE":"Y"},"auth":"**put_access_token_here**"}' \
+    -d '{"IBLOCK_TYPE_ID":"lists","IBLOCK_ID":95,"IBLOCK_SECTION_ID":0,"SECTION_CODE":"marketing_documents","FIELDS":{"NAME":"Документы отдела маркетинга","EXTERNAL_ID":"ext_marketing_docs_001","SORT":500,"ACTIVE":"Y"},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/lists.section.add
     ```
 
@@ -155,7 +159,6 @@
           FIELDS: {
             NAME: 'Marketing department documents',
             EXTERNAL_ID: 'ext_marketing_docs_001',
-            XML_ID: 'xml_marketing_docs_001',
             SORT: 500,
             ACTIVE: 'Y',
           },
@@ -197,7 +200,6 @@
               FIELDS: {
                 NAME: 'Marketing department documents',
                 EXTERNAL_ID: 'ext_marketing_docs_001',
-                XML_ID: 'xml_marketing_docs_001',
                 SORT: 500,
                 ACTIVE: 'Y',
               },
@@ -231,7 +233,6 @@
     fields = {
         "NAME": "Документы отдела маркетинга",
         "EXTERNAL_ID": "ext_marketing_docs_001",
-        "XML_ID": "xml_marketing_docs_001",
         "SORT": 500,
         "ACTIVE": "Y",
     }
@@ -274,7 +275,6 @@
                     'FIELDS' => [
                         'NAME' => 'Документы отдела маркетинга',
                         'EXTERNAL_ID' => 'ext_marketing_docs_001',
-                        'XML_ID' => 'xml_marketing_docs_001',
                         'SORT' => 500,
                         'ACTIVE' => 'Y',
                     ]
@@ -308,7 +308,6 @@
             FIELDS: {
                 NAME: 'Документы отдела маркетинга',                     
                 EXTERNAL_ID: 'ext_marketing_docs_001', 
-                XML_ID: 'xml_marketing_docs_001',                                         
                 SORT: 500,                         
                 ACTIVE: 'Y',                                                                        
             }
@@ -338,7 +337,6 @@
             'FIELDS' => [
                 'NAME' => 'Документы отдела маркетинга',
                 'EXTERNAL_ID' => 'ext_marketing_docs_001',
-                'XML_ID' => 'xml_marketing_docs_001',
                 'SORT' => 500,
                 'ACTIVE' => 'Y',
             ]
@@ -362,7 +360,6 @@
     	"FIELDS": b24.Params{
     		"NAME":        "Документы отдела маркетинга",
     		"EXTERNAL_ID": "ext_marketing_docs_001",
-    		"XML_ID":      "xml_marketing_docs_001",
     		"SORT":        500,
     		"ACTIVE":      "Y",
     	},
@@ -390,7 +387,6 @@
         "FIELDS": {
             "NAME": "Документы отдела маркетинга",
             "EXTERNAL_ID": "ext_marketing_docs_001",
-            "XML_ID": "xml_marketing_docs_001",
             "SORT": 500,
             "ACTIVE": "Y"
         }
@@ -437,8 +433,8 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error":"ERROR_REQUIRED_PARAMETERS_MISSING",
-    "error_description":"Required parameter is missing"
+    "error": "ERROR_REQUIRED_PARAMETERS_MISSING",
+    "error_description": "Required parameter \"NAME\" is missing"
 }
 ```
 
@@ -447,10 +443,18 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter `X` is missing | Обязательный параметр не передан ||
-|| `ERROR_ADD_SECTION` | — | Ошибка при добавлении раздела ||
-|| `ACCESS_DENIED` | Access denied | Недостаточно прав для добавления раздела ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter "IBLOCK_ID" is missing | Не передан ни `IBLOCK_ID`, ни `IBLOCK_CODE` ||
+|| `400` | `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter "SECTION_CODE" is missing | Не передан параметр `SECTION_CODE` ||
+|| `400` | `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter "NAME" is missing | В `FIELDS` не передано поле `NAME` ||
+|| `400` | `0` | Неверный тип информационного блока. | Тип из `IBLOCK_TYPE_ID` не передан, не существует или не совпадает с типом списка либо списка с `IBLOCK_ID` нет ||
+|| `400` | `ACCESS_DENIED` | Нет прав для просмотра и редактирования списка. | У пользователя нет права добавлять разделы в список или в родительский раздел ||
+|| `400` | `ACCESS_DENIED` | Access denied | Родительский раздел из `IBLOCK_SECTION_ID` или `FIELDS.IBLOCK_SECTION_ID` не найден в списке, передан не числом или отрицательным числом ||
+|| `400` | `ACCESS_DENIED` | Access denied | В `FIELDS.IBLOCK_ID` передан идентификатор другого списка ||
+|| `400` | `ACCESS_DENIED` | Access denied | У пользователя нет права на просмотр списков группы, к которой относится список ||
+|| `403` | `ACCESS_DENIED` | Access denied! Available only on extended plans | Универсальные списки или процессы недоступны на тарифе Битрикс24 ||
+|| `400` | `ERROR_ADD_SECTION` | Не введено название раздела.<br> | В `FIELDS.NAME` передана пустая строка. С этим кодом метод возвращает и другие ошибки проверки полей раздела, в конце текста приходит HTML-тег `<br>` ||
+|| `400` | `0` | Internal error adding list section. Try adding again. | Ошибка базы данных при создании раздела. Повторите запрос ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

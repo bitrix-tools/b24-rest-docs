@@ -38,7 +38,7 @@
 
 Идентификатор можно получить с помощью метода [lists.get](../lists/lists-get.md) ||
 || **IBLOCK_CODE*** 
-[`string`](../../data-types.md) | Cимвольный код инфоблока.
+[`string`](../../data-types.md) | Символьный код инфоблока.
 
 Код можно получить с помощью метода [lists.get](../lists/lists-get.md)
 
@@ -47,10 +47,10 @@
 Необходимо указать хотя бы один из параметров: `IBLOCK_ID` или `IBLOCK_CODE`
 
 {% endnote %} ||
-|| **FIELD_ID** 
-[`integer`](../../data-types.md) | Идентификатор поля. Для пользовательского поля имеет вид `PROPERTY_PropertyId`. Для системного поля является его символьным кодом.
+|| **FIELD_ID**
+[`string`](../../data-types.md) | Идентификатор поля. Для пользовательского поля имеет вид `PROPERTY_PropertyId`. Для системного поля является его символьным кодом.
 
-Если указать идентификатор существующего в списке поля, его тип будет включен в результат. Для системных полей это означает, что их тип будет отображен, несмотря на то, что добавить их повторно нельзя ||
+Если указать идентификатор системного поля, которое уже есть в списке, его тип останется в результате, например `ACTIVE_FROM`, хотя добавить такое поле повторно нельзя ||
 |#
 
 ## Примеры кода
@@ -321,7 +321,7 @@ HTTP-статус: **200**
         "operating_reset_at": 1765380010,
         "operating": 0
     }
-    }
+}
 ```
 
 ### Возвращаемые данные
@@ -330,7 +330,9 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`array`](../../data-types.md) | Массив доступных типов полей для списка ||
+[`object`](../../data-types.md) | Доступные типы полей в формате «код типа: название». Код типа передается в `FIELDS.TYPE` метода [lists.field.add](./lists-field-add.md).
+
+Системные поля, которые уже есть в списке, в результат не входят, кроме поля из `FIELD_ID`. Тип `NAME` не возвращается: поле Название есть в каждом списке ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -342,7 +344,7 @@ HTTP-статус: **400**
 ```json
 {
     "error":"ERROR_REQUIRED_PARAMETERS_MISSING",
-    "error_description":"Required parameter `X` is missing"
+    "error_description":"Required parameter \"IBLOCK_TYPE_ID\" is missing"
 }
 ```
 
@@ -351,10 +353,15 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter `X` is missing | Обязательный параметр не передан ||
-|| `ERROR_IBLOCK_NOT_FOUND` | Iblock not found | Инфоблок не найден ||
-|| `ACCESS_DENIED` | Access denied | Недостаточно прав для чтения ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter "IBLOCK_TYPE_ID" is missing | Не передан параметр `IBLOCK_TYPE_ID` ||
+|| `400` | `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter "IBLOCK_CODE" is missing | Не передан ни `IBLOCK_ID`, ни `IBLOCK_CODE` ||
+|| `400` | `ERROR_IBLOCK_NOT_FOUND` | Iblock not found | Список с указанным `IBLOCK_ID` или `IBLOCK_CODE` не найден ||
+|| `400` | `0` | Неверный тип информационного блока. | Тип из `IBLOCK_TYPE_ID` не существует или не совпадает с типом списка ||
+|| `400` | `ACCESS_DENIED` | Нет прав для просмотра и редактирования списка. | У пользователя нет права изменять список. Метод требует то же право, что и [lists.field.add](./lists-field-add.md) ||
+|| `400` | `ACCESS_DENIED` | Функционал списков для этой группы отключен. | В группе, к которой относится список, выключен инструмент «Списки» ||
+|| `400` | `ACCESS_DENIED` | Access denied | У пользователя нет права на просмотр списков группы, к которой относится список ||
+|| `403` | `ACCESS_DENIED` | Access denied! Available only on extended plans | Универсальные списки или процессы недоступны на тарифе Битрикс24 ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

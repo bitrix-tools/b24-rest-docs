@@ -36,7 +36,7 @@
 
 Идентификатор можно получить с помощью метода [lists.get](../lists/lists-get.md) ||
 || **IBLOCK_CODE*** 
-[`string`](../../data-types.md) | Cимвольный код инфоблока.
+[`string`](../../data-types.md) | Символьный код инфоблока.
 
 Код можно получить с помощью метода [lists.get](../lists/lists-get.md)
 
@@ -50,7 +50,7 @@
 
 Идентификатор можно получить с помощью метода [lists.section.get](./lists-section-get.md) ||
 || **SECTION_CODE***
-[`string`](../../data-types.md) | Cимвольный код раздела.
+[`string`](../../data-types.md) | Символьный код раздела.
 
 Код можно получить с помощью метода [lists.section.get](./lists-section-get.md) 
 
@@ -60,6 +60,12 @@
 
 {% endnote %} ||
 |#
+
+{% note warning "" %}
+
+Удаление каскадное: вместе с разделом удаляются все вложенные разделы и элементы этих разделов. Отменить удаление нельзя. Элементы, которые привязаны еще и к другим разделам, не удаляются, а остаются в этих разделах
+
+{% endnote %}
 
 ## Примеры кода
 
@@ -319,8 +325,8 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error":"ERROR_REQUIRED_PARAMETERS_MISSING",
-    "error_description":"Required parameter is missing"
+    "error": "ERROR_SECTION_NOT_FOUND",
+    "error_description": "Section not found"
 }
 ```
 
@@ -329,11 +335,16 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter `X` is missing | Обязательный параметр не передан ||
-|| `ERROR_SECTION_NOT_FOUND`| Section not found | Раздел с указанным `SECTION_ID` или `SECTION_CODE` не найден ||
-|| `ERROR_DELETE_SECTION` | — | Ошибка при удалении раздела ||
-|| `ACCESS_DENIED` | Access denied | Недостаточно прав для удаления раздела ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter "IBLOCK_ID" is missing | Не передан ни `IBLOCK_ID`, ни `IBLOCK_CODE` ||
+|| `400` | `ERROR_REQUIRED_PARAMETERS_MISSING` | Required parameter "SECTION_CODE" is missing | Не передан ни `SECTION_ID`, ни `SECTION_CODE` ||
+|| `400` | `ERROR_SECTION_NOT_FOUND` | Section not found | Раздел с указанным `SECTION_ID` или `SECTION_CODE` не найден в списке, например уже удален ||
+|| `400` | `0` | Неверный тип информационного блока. | Тип из `IBLOCK_TYPE_ID` не передан, не существует или не совпадает с типом списка ||
+|| `400` | `ACCESS_DENIED` | Нет прав для просмотра и редактирования списка. | У пользователя нет права удалять раздел ||
+|| `400` | `ACCESS_DENIED` | Access denied | У пользователя нет права на просмотр списков группы, к которой относится список ||
+|| `403` | `ACCESS_DENIED` | Access denied! Available only on extended plans | Универсальные списки или процессы недоступны на тарифе Битрикс24 ||
+|| `400` | `ERROR_DELETE_SECTION` | Unknown error | Удаление прервано, например обработчик события запретил удалить раздел или вложенный элемент ||
+|| `400` | `0` | Internal error deleting list section. Try deleting again. | Ошибка базы данных при удалении раздела. Повторите запрос ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
