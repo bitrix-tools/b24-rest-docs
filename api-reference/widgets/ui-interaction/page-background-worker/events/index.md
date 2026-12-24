@@ -49,17 +49,19 @@ BX24.ready(function () {
 #|
 || **Сценарий** | **Что использовать** | **Что приходит в обработчик** ||
 || Приложение получило доступ к созданной карточке звонка | [BackgroundCallCard::initialized](initialized.md) | Стартовые данные звонка и привязки к CRM ||
-|| Оператор нажимает кнопки управления звонком | [BackgroundCallCard::muteButtonClick](mute-button-click.md), [BackgroundCallCard::holdButtonClick](hold-button-click.md), [BackgroundCallCard::hangupButtonClick](hang-up-button-click.md), [BackgroundCallCard::answerButtonClick](answer-button-click.md) | Данные конкретного действия в интерфейсе ||
-|| Оператор работает с переводом звонка | [BackgroundCallCard::transferButtonClick](transfer-button-click.md), [BackgroundCallCard::cancelTransferButtonClick](cancel-transfer-button-click.md), [BackgroundCallCard::completeTransferButtonClick](complete-transfer-button-click.md) | Данные по сценарию перевода ||
+|| Оператор нажимает кнопки управления звонком | [BackgroundCallCard::muteButtonClick](mute-button-click.md), [BackgroundCallCard::holdButtonClick](hold-button-click.md), [BackgroundCallCard::hangupButtonClick](hang-up-button-click.md), [BackgroundCallCard::answerButtonClick](answer-button-click.md) | `true` или `false` у микрофона и удержания, у остальных кнопок данных нет ||
+|| Оператор работает с переводом звонка | [BackgroundCallCard::transferButtonClick](transfer-button-click.md), [BackgroundCallCard::cancelTransferButtonClick](cancel-transfer-button-click.md), [BackgroundCallCard::completeTransferButtonClick](complete-transfer-button-click.md) | Номер собеседника и цель перевода у `transferButtonClick`, у остальных данных нет ||
 || Карточка начала загружать данные клиента из CRM или звонок привязали к другому объекту CRM | [BackgroundCallCard::entityChanged](entity-changed.md) | Номер клиента и текущая CRM-привязка ||
-|| Нужны дополнительные действия из интерфейса карточки, например сохранить комментарий или ввести цифру на клавиатуре | [BackgroundCallCard::addCommentButtonClick](add-comment-button-click.md), [BackgroundCallCard::dialpadButtonClick](dialpad-button-click.md), [BackgroundCallCard::notifyAdminButtonClick](notify-admin-button-click.md), [BackgroundCallCard::skipButtonClick](skip-button-click.md), [BackgroundCallCard::makeCallButtonClick](make-call-button-click.md), [BackgroundCallCard::closeButtonClick](close-button-click.md) | Значение, выбранное пользователем, или параметры действия ||
+|| Нужны дополнительные действия из интерфейса карточки, например сохранить комментарий или ввести цифру на клавиатуре | [BackgroundCallCard::addCommentButtonClick](add-comment-button-click.md), [BackgroundCallCard::dialpadButtonClick](dialpad-button-click.md), [BackgroundCallCard::notifyAdminButtonClick](notify-admin-button-click.md), [BackgroundCallCard::skipButtonClick](skip-button-click.md), [BackgroundCallCard::makeCallButtonClick](make-call-button-click.md), [BackgroundCallCard::closeButtonClick](close-button-click.md) | Текст комментария или нажатая клавиша, у остальных кнопок данных нет ||
 |#
 
 Какие кнопки видит оператор в каждом состоянии карточки и какое событие они вызывают, показано на странице [{#T}](../card.md).
 
 ## Пример данных в обработчике
 
-Большинство событий передают в обработчик одно значение: `true` или `false` у кнопок микрофона и удержания, пустой массив у кнопок «Позвонить» и «Завершить». Объект с данными звонка приходит в двух событиях — `entityChanged` и `initialized`. Когда карточка открывается и загружает данные CRM, первым приходит `entityChanged`. Данные перевода — номер и цель — приходят объектом в `transferButtonClick`.
+Данные приходят первым аргументом обработчика. Их вид для каждого события указан в [таблице](#all-events). Если данных нет, в BX24.js обработчик получит пустой массив.
+
+Когда карточка открывается и загружает данные CRM, `entityChanged` приходит раньше `initialized`.
 
 Так выглядят данные входящего звонка от клиента, который есть в CRM как контакт.
 
@@ -106,11 +108,11 @@ BX24.ready(function () {
 #|
 || **Событие** | **Вызывается** | **Данные в обработчике** ||
 || [BackgroundCallCard::initialized](initialized.md) | После создания карточки звонка | Объект с данными звонка ||
-|| [BackgroundCallCard::addCommentButtonClick](add-comment-button-click.md) | При сохранении комментария в карточке звонка | Строка с текстом комментария ||
-|| [BackgroundCallCard::muteButtonClick](mute-button-click.md) | При нажатии на кнопку микрофона | `boolean` — состояние микрофона ||
-|| [BackgroundCallCard::holdButtonClick](hold-button-click.md) | При нажатии на кнопку удержания звонка | `boolean` — состояние удержания ||
+|| [BackgroundCallCard::addCommentButtonClick](add-comment-button-click.md) | При сохранении комментария в карточке звонка | Строка с текстом комментария, например `"Перезвонить завтра"` ||
+|| [BackgroundCallCard::muteButtonClick](mute-button-click.md) | При нажатии на кнопку микрофона | `true` — микрофон выключен, `false` — включен ||
+|| [BackgroundCallCard::holdButtonClick](hold-button-click.md) | При нажатии на кнопку удержания звонка | `true` — звонок на удержании, `false` — удержание снято ||
 || [BackgroundCallCard::closeButtonClick](close-button-click.md) | При нажатии на кнопку закрытия карточки звонка | Нет данных ||
-|| [BackgroundCallCard::transferButtonClick](transfer-button-click.md) | При выборе оператора для перевода звонка | Объект с номером и целью перевода ||
+|| [BackgroundCallCard::transferButtonClick](transfer-button-click.md) | При выборе оператора для перевода звонка | Объект с номером и целью перевода, например `{"phoneNumber": "+79001234567", "target": 12}` ||
 || [BackgroundCallCard::cancelTransferButtonClick](cancel-transfer-button-click.md) | При нажатии на кнопку «вернуться к звонку» | Нет данных ||
 || [BackgroundCallCard::completeTransferButtonClick](complete-transfer-button-click.md) | При нажатии на кнопку «перенаправить» | Нет данных ||
 || [BackgroundCallCard::hangupButtonClick](hang-up-button-click.md) | При нажатии на кнопку «завершить» | Нет данных ||
@@ -119,7 +121,7 @@ BX24.ready(function () {
 || [BackgroundCallCard::answerButtonClick](answer-button-click.md) | При нажатии на кнопку «ответить» | Нет данных ||
 || [BackgroundCallCard::entityChanged](entity-changed.md) | При загрузке или смене связанного со звонком объекта CRM | Объект с номером и привязкой к CRM ||
 || [BackgroundCallCard::makeCallButtonClick](make-call-button-click.md) | При нажатии на кнопку «позвонить» или «перезвонить» | Нет данных ||
-|| [BackgroundCallCard::dialpadButtonClick](dialpad-button-click.md) | При нажатии на одну из цифровых кнопок телефона | Строка с нажатой клавишей ||
+|| [BackgroundCallCard::dialpadButtonClick](dialpad-button-click.md) | При нажатии на одну из цифровых кнопок телефона | Строка с нажатой клавишей, например `"8"` ||
 || [BackgroundCallCard::notifyAdminButtonClick](notify-admin-button-click.md) | При нажатии на кнопку «уведомить администратора» | Нет данных ||
 |#
 
@@ -128,7 +130,7 @@ BX24.ready(function () {
 #|
 || **Проблема** | **Причина и что сделать** ||
 || Обработчик не вызывается ни разу | Виджет открыт не в точке встраивания `PAGE_BACKGROUND_WORKER`. В других точках встраивания события `BackgroundCallCard::*` не зарегистрированы, и подписка молча не срабатывает ||
-|| Виджет в нужной точке встраивания, но события не приходят | Звонок не внешний. События эмитятся только для карточки, поднятой методом [telephony.externalCall.register](../../../../telephony/telephony-external-call-register.md); для звонков самого Битрикс24 интерфейс молчит ||
+|| Виджет в нужной точке встраивания, но события не приходят | Звонок не внешний. Зарегистрируйте его методом [telephony.externalCall.register](../../../../telephony/telephony-external-call-register.md): для звонков самого Битрикс24 события не приходят ||
 || Обработчик не вызывается только у одного события | Имя события набрано с ошибкой или в другом регистре. Список событий текущей точки встраивания возвращает [BX24.placement.getInterface](../../bx24-placement-get-interface.md) ||
 || События приходят, но команды управления карточкой возвращают ошибку | Команды вызваны до события [BackgroundCallCard::initialized](initialized.md), когда карточки еще нет ||
 || Приложение ждет подтверждения обработки события | События односторонние: вернуть значение в Битрикс24 из обработчика нельзя, реакция приложения — это отдельный вызов команды или метода REST ||

@@ -27,24 +27,31 @@
 
 Данные передаются в функцию обратного вызова метода [BX24.placement.bindEvent](../../bx24-placement-bind-event.md) {.b24-info}
 
-```js
-callback({
+```json
+{
     "CALL_ID": "externalCall.a33fa16db5c695dbda7d8dadb66696a2.1795102259",
     "PHONE_NUMBER": "+79001234567",
     "LINE_NUMBER": "sip-line-1",
     "LINE_NAME": "Линия поддержки",
     "CRM_ENTITY_TYPE": "CONTACT",
     "CRM_ENTITY_ID": 123,
-    "CRM_BINDINGS": [{"ENTITY_TYPE": "DEAL", "ENTITY_ID": 789}],
+    "CRM_BINDINGS": [
+        {
+            "ENTITY_TYPE": "DEAL",
+            "ENTITY_ID": 789
+        },
+        {
+            "ENTITY_TYPE": "CONTACT",
+            "ENTITY_ID": 123
+        }
+    ],
     "CALL_DIRECTION": "outgoing",
     "CALL_STATE": "idle",
     "CALL_LIST_MODE": false
-});
+}
 ```
 
 ## Параметры обработчика события
-
-{% include [Сноска об обязательных параметрах](../../../../../_includes/required.md) %}
 
 #|
 || **Параметр**
@@ -71,10 +78,6 @@ callback({
 [`integer`](../../../../data-types.md) | Идентификатор объекта CRM, к которому привязан звонок.
 
 `0`, если звонок не привязан к CRM ||
-|| **CRM_ACTIVITY_ID**
-[`integer`](../../../../data-types.md) | Идентификатор дела CRM, созданного для звонка.
-
-В этом событии ключ не приходит: события `BackgroundCallCard::*` приходят только из карточки внешнего звонка ||
 || **CRM_BINDINGS**
 [`object[]`](../../../../data-types.md) | Привязки звонка к объектам CRM [(подробное описание)](#crm_bindings).
 
@@ -90,18 +93,14 @@ callback({
 || **CALL_STATE**
 [`string`](../../../../data-types.md) | Состояние звонка.
 
-Возможные значения:
-
-- `idle` — соединение отсутствует
-- `connecting` — выполняется установка соединения
-- `connected` — соединение установлено
-
-В этом событии всегда `idle`: состояние интерфейса карточки задает приложение командой [CallCardSetUiState](../call-card-set-ui-state.md) ||
+В этом событии всегда `idle` — соединение отсутствует. Состояние интерфейса карточки задает приложение командой [CallCardSetUiState](../call-card-set-ui-state.md) ||
 || **CALL_LIST_MODE**
 [`boolean`](../../../../data-types.md) | Признак режима обзвона.
 
 В этом событии всегда `false`. Карточка обзвона — не внешняя: события `BackgroundCallCard::*` из нее не приходят ||
 |#
+
+Идентификатора дела CRM в данных нет: дело для внешнего звонка создает метод [telephony.externalCall.finish](../../../../telephony/telephony-external-call-finish.md), когда звонок завершают.
 
 ### Параметр CRM_BINDINGS {#crm_bindings}
 
@@ -195,11 +194,11 @@ callback({
 
 ## Ошибки
 
-Проверьте условия.
+Если событие не приходит, проверьте условия.
 
 - Виджет открыт в точке встраивания `PAGE_BACKGROUND_WORKER`. В других точках встраивания события `BackgroundCallCard::*` не зарегистрированы, и подписка молча не сработает
 - Имя события передано без опечаток и с учетом регистра. Список событий, доступных в текущей точке встраивания, возвращает [BX24.placement.getInterface](../../bx24-placement-get-interface.md)
-- Звонок поднят приложением методом [telephony.externalCall.register](../../../../telephony/telephony-external-call-register.md). Для звонков самого Битрикс24 события `BackgroundCallCard::*` не эмитятся вовсе
+- Звонок поднят приложением методом [telephony.externalCall.register](../../../../telephony/telephony-external-call-register.md). Для звонков самого Битрикс24 события `BackgroundCallCard::*` не приходят
 
 ## Продолжите изучение
 

@@ -33,6 +33,10 @@
 ```js
 BX24.ready(function () {
     BX24.init(function () {
+        // код точки встраивания и параметры — info возвращает их сразу
+        console.log(BX24.placement.info());
+
+        // getInterface передает результат в функцию обратного вызова
         BX24.placement.getInterface(function (result) {
             // result.command — доступные команды, result.event — доступные события
             console.log(result);
@@ -41,7 +45,7 @@ BX24.ready(function () {
 });
 ```
 
-Результат для виджета, открытого в карточке звонка `CALL_CARD`:
+Результат `BX24.placement.getInterface` для виджета, открытого в карточке звонка `CALL_CARD`:
 
 ```json
 {
@@ -66,6 +70,19 @@ BX24.placement.bindEvent('CallCard::CallStateChanged', function (callState) {
 });
 ```
 
+Поля ответа описаны на странице команды [getStatus](./call-card/get-status.md).
+
+Если точка встраивания знает команду, но не может ее выполнить, ошибка приходит в ту же функцию. Например, так в браузере отвечают команды фонового виджета `PAGE_BACKGROUND_WORKER`, которые управляют карточкой звонка, когда карточки нет:
+
+```json
+[
+    {
+        "result": "error",
+        "errorCode": "Call card is undefined"
+    }
+]
+```
+
 ## Ограничения и особенности
 
 - Набор команд и событий свой у каждой точки встраивания. Один и тот же вызов может быть валиден для `CALL_CARD` и не существовать в другом месте интерфейса
@@ -80,7 +97,7 @@ BX24.placement.bindEvent('CallCard::CallStateChanged', function (callState) {
 || **Точка встраивания** | **Что доступно** ||
 || [Карточка звонка `CALL_CARD`](./call-card/index.md) | Данные текущего звонка, управление автозакрытием карточки и события карточки звонка ||
 || [Карточка, дело и список CRM](#crm-card) | Команда `reloadData` для обновления данных в интерфейсе CRM ||
-|| [Дело в таймлайне CRM](../crm/detail-activity-area.md) | Команды отрисовки штатного интерфейса дела: `setLayout`, `setLayoutItemState`, `setPrimaryButtonState`, `setSecondaryButtonState`, `bindLayoutEventCallback`, `bindValueChangeCallback`, `lock`, `unlock`, `finish` ||
+|| [Дело в таймлайне CRM](../crm/detail-activity-area.md) | Команды отрисовки штатного интерфейса дела: `setLayout`, `setLayoutItemState`, `setPrimaryButtonState`, `setSecondaryButtonState`, `bindLayoutEventCallback`, `bindValueChangeCallback`, `bindPrimaryButtonClickCallback`, `bindSecondaryButtonClickCallback`, `bindEntityUpdateCallback`, `lock`, `unlock`, `finish` ||
 || [Поиск клиента в карточке CRM](../crm/detail-search.md) | Команды `crmShowFoundEntities` и `crmShowCreatedEntity`, событие `onCrmEntityIsNeedToCreate` ||
 || [Автозаполнение реквизитов](../crm/requisites-autocomplete/requisite-autocomplete.md) | Команды `crmShowFoundEntities` и `crmShowCreatedEntity`, событие `onCrmEntityIsNeedToCreate` ||
 || [Фоновая точка встраивания `PAGE_BACKGROUND_WORKER`](./page-background-worker/index.md) | Управление интерфейсом карточки звонка из фонового виджета и события действий оператора ||
@@ -97,8 +114,8 @@ BX24.placement.bindEvent('CallCard::CallStateChanged', function (callState) {
 Команда `reloadData` обновляет данные в интерфейсе CRM после действий приложения. Ее вызывают через [BX24.placement.call](./bx24-placement-call.md), а доступна она виджетам трех семейств точек встраивания:
 
 - `CRM_*_DETAIL_TAB` — вкладка карточки элемента, обновляется форма карточки
-- `CRM_*_DETAIL_ACTIVITY` — дело в таймлайне карточки, обновляется та же карточка
-- `CRM_*_LIST_MENU` — пункт меню над списком элементов, обновляется список
+- `CRM_*_DETAIL_ACTIVITY` — дело в таймлайне карточки, обновляется та же карточка. Команды нет, если дело открыто в [штатном интерфейсе](../crm/detail-activity-area.md)
+- `CRM_*_LIST_MENU` — пункт контекстного меню элемента в списке, обновляется список
 
 ```js
 BX24.placement.call('reloadData', {}, function () {
@@ -106,7 +123,7 @@ BX24.placement.call('reloadData', {}, function () {
 });
 ```
 
-Команда только обновляет интерфейс и вызывает функцию обратного вызова без аргументов. Сами данные она не меняет: сначала сохраните изменения методами REST, потом вызовите `reloadData`, чтобы пользователь их увидел.
+Команда только обновляет интерфейс и вызывает функцию обратного вызова, данных в нее не передает. Сами данные она не меняет: сначала сохраните изменения методами REST, потом вызовите `reloadData`, чтобы пользователь их увидел.
 
 ## Обзор методов {#all-methods}
 

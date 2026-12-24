@@ -13,7 +13,13 @@
 >
 > Кто может выполнять команду: сотрудник с доступом к приложению
 
-Команда `CallCardGetListUiStates` возвращает список состояний интерфейса карточки звонка, которые можно передать в параметр `uiState` команды [CallCardSetUiState](./call-card-set-ui-state.md). По этому списку приложение может проверить, что нужное состояние поддерживается, прежде чем переключить карточку.
+Команда `CallCardGetListUiStates` возвращает основные состояния интерфейса карточки звонка — их можно передать в параметр `uiState` команды [CallCardSetUiState](./call-card-set-ui-state.md). По этому списку приложение может проверить, что нужное состояние поддерживается, прежде чем переключить карточку.
+
+Список не зависит от звонка и текущего состояния карточки, поэтому достаточно получить его один раз при загрузке виджета. Если передать `CallCardSetUiState` неизвестное состояние, команда вернет ошибку `Invalid ui state`, и карточка не изменится.
+
+В список не входят служебные состояния `idle`, `externalCard` и `sipPhoneError`, но `CallCardSetUiState` принимает и их.
+
+Открытая карточка звонка команде не нужна: ее можно вызвать и до события [BackgroundCallCard::initialized](./events/initialized.md), и после закрытия карточки.
 
 {% note info "" %}
 
@@ -33,17 +39,11 @@ BX24.placement.call('CallCardGetListUiStates', {}, function (result) {
 
 ## Параметры команды
 
-Команда не принимает параметров. В BX24.js вторым аргументом передайте пустой объект `{}`, в B24JsSDK второй аргумент можно не указывать.
+Команда не принимает параметров. Вторым аргументом передайте пустой объект `{}`. Его можно не указывать — тогда в BX24.js функцию обратного вызова передают вторым аргументом.
 
 ## Примеры кода
 
 {% include [Сноска о примерах](../../../../_includes/examples.md) %}
-
-{% note info "" %}
-
-Команде не нужна открытая карточка звонка: ее можно вызвать и до события [BackgroundCallCard::initialized](./events/initialized.md), и после закрытия карточки.
-
-{% endnote %}
 
 {% list tabs %}
 
@@ -90,6 +90,18 @@ BX24.placement.call('CallCardGetListUiStates', {}, function (result) {
 
 {% endlist %}
 
+Так приложение проверяет состояние перед тем, как переключить карточку. Сама команда `CallCardSetUiState` работает только после события [BackgroundCallCard::initialized](./events/initialized.md):
+
+```js
+BX24.placement.call('CallCardGetListUiStates', {}, function (uiStates) {
+    if (uiStates.includes('connected')) {
+        BX24.placement.call('CallCardSetUiState', {uiState: 'connected'}, function (result) {
+            console.log(result);
+        });
+    }
+});
+```
+
 ## Результат команды
 
 ```json
@@ -128,7 +140,9 @@ BX24.placement.call('CallCardGetListUiStates', {}, function (result) {
 - `moneyError` — ошибка из-за недостатка средств
 - `redial` — повторный набор
 
-В списке нет служебных состояний `idle`, `externalCard` и `sipPhoneError`, хотя `CallCardSetUiState` принимает и их. В состоянии `externalCard` Битрикс24 показывает карточку внешнего звонка: внизу у нее только кнопка «Закрыть».
+Как выглядит карточка в каждом состоянии, показано на странице [{#T}](./card.md).
+
+В служебном состоянии `externalCard`, которого нет в списке, Битрикс24 открывает карточку внешнего звонка: внизу у нее только кнопка «Закрыть».
 
 ## Ошибки
 

@@ -15,7 +15,17 @@
 
 Команда `CallCardClose` закрывает карточку звонка. Обычно ее вызывают, когда разговор закончился в WebRTC-клиенте приложения и карточку в Битрикс24 нужно убрать.
 
-Команда управляет только карточкой внешнего звонка — ее показывает метод [telephony.externalCall.register](../../../telephony/telephony-external-call-register.md). Для звонков самого Битрикс24 команда в браузере вернет ошибку `Call card is undefined`. Вызывайте команду после события [BackgroundCallCard::initialized](./events/initialized.md): до него и после закрытия карточки придет та же ошибка.
+Если оператор сам нажал кнопку «Закрыть», команда не нужна: Битрикс24 отправит приложению событие [BackgroundCallCard::closeButtonClick](./events/close-button-click.md) и закроет карточку.
+
+Команда управляет только карточкой внешнего звонка — ее показывает метод [telephony.externalCall.register](../../../telephony/telephony-external-call-register.md). Вызывайте команду после события [BackgroundCallCard::initialized](./events/initialized.md), когда карточка уже создана.
+
+{% note warning "" %}
+
+Закрытие карточки не завершает звонок. Чтобы завершить его в Битрикс24, вызовите метод [telephony.externalCall.finish](../../../telephony/telephony-external-call-finish.md).
+
+После закрытия управлять карточкой нельзя: работает только команда [CallCardGetListUiStates](./call-card-get-list-ui-states.md), остальные вернут ошибку.
+
+{% endnote %}
 
 {% note info "" %}
 
@@ -35,15 +45,7 @@ BX24.placement.call('CallCardClose', {}, function (result) {
 
 ## Параметры команды
 
-Команда не принимает параметров. В BX24.js вторым аргументом передайте пустой объект `{}`, в B24JsSDK второй аргумент можно не указывать.
-
-{% note warning %}
-
-После вызова `CallCardClose` карточкой больше управлять нельзя: кроме [CallCardGetListUiStates](./call-card-get-list-ui-states.md), команды вернут ошибку `Call card is undefined`.
-
-Закрытие карточки не завершает звонок. Чтобы завершить его в Битрикс24, вызовите метод [telephony.externalCall.finish](../../../telephony/telephony-external-call-finish.md).
-
-{% endnote %}
+Команда не принимает параметров. Вторым аргументом передайте пустой объект `{}`. Его можно не указывать — тогда в BX24.js функцию обратного вызова передают вторым аргументом.
 
 ## Примеры кода
 
@@ -51,7 +53,7 @@ BX24.placement.call('CallCardClose', {}, function (result) {
 
 {% note info "" %}
 
-Примеры показывают сам вызов команды. В приложении его обычно помещают в обработчик события [BackgroundCallCard::initialized](./events/initialized.md).
+Примеры показывают сам вызов команды. В приложении выполняйте его, когда разговор закончен, например в обработчике события [BackgroundCallCard::hangupButtonClick](./events/hang-up-button-click.md) — оператор нажал «Завершить».
 
 {% endnote %}
 
@@ -106,7 +108,7 @@ BX24.placement.call('CallCardClose', {}, function (result) {
 
 ### Возвращаемые данные
 
-Пустой массив при успешном вызове. В браузере карточка закрывается сразу. Событие [BackgroundCallCard::closeButtonClick](./events/close-button-click.md) приходит, только когда оператор сам нажимает «Закрыть». После команды оно не придет.
+Пустой массив при успешном вызове. В браузере карточка закрывается сразу. Событие `BackgroundCallCard::closeButtonClick` после команды не приходит.
 
 ## Ошибки
 
@@ -125,7 +127,7 @@ BX24.placement.call('CallCardClose', {}, function (result) {
 
 #|
 || **Код** | **Описание** | **Значение** ||
-|| `Call card is undefined` | Карточка звонка недоступна | Карточки внешнего звонка нет. Команда вызвана:
+|| `Call card is undefined` | Карточка звонка недоступна | Карточки внешнего звонка нет. В браузере этот код приходит, если команда вызвана:
 
 - до события `BackgroundCallCard::initialized`
 - после закрытия карточки

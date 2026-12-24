@@ -9,13 +9,15 @@
 
 {% endnote %}
 
-Приложение телефонии со своим WebRTC-клиентом работает с карточкой звонка Битрикс24 в два шага: регистрирует фоновый обработчик один раз, а при каждом звонке регистрирует звонок, и Битрикс24 показывает его карточку. Команды и события карточки перечислены в обзоре раздела [{#T}](./index.md).
+Приложение телефонии со своим WebRTC-клиентом один раз регистрирует в Битрикс24 фоновый обработчик. Затем при каждом звонке обработчик регистрирует звонок, управляет его карточкой и после разговора завершает звонок. Команды и события карточки перечислены в обзоре раздела [{#T}](./index.md).
 
 ## Регистрация обработчика
 
-Обработчик WebRTC-клиента регистрируется один раз и загружается на каждой странице.
+Для WebRTC-клиента используйте точку встраивания `PAGE_BACKGROUND_WORKER` — невидимый фрейм, который загружается на каждой странице Битрикс24. Обработчик в нем работает, даже когда карточки звонка еще нет, поэтому клиент может принять звонок и сам показать карточку.
 
-Для этого есть специальная точка встраивания — невидимый фрейм на каждой странице Битрикс24. Приложение регистрирует в ней обработчик методом [placement.bind](../../placement-bind.md) из своего интерфейса, например при установке. Приложению нужны скоупы `placement` и `telephony`. Кто может вызывать [placement.bind](../../placement-bind.md), описано на странице метода. Обработчик начнет загружаться, когда установка приложения завершится.
+Точка встраивания [CALL_CARD](../../telephony/call-card.md) решает другую задачу: виджет в ней — вкладка внутри уже открытой карточки. Она подходит, чтобы показать оператору данные во время разговора.
+
+Приложение регистрирует обработчик один раз методом [placement.bind](../../placement-bind.md) из своего интерфейса, например при установке. Приложению нужны скоупы `placement` и `telephony`. Кто может вызывать [placement.bind](../../placement-bind.md), описано на странице метода. Обработчик начнет загружаться, когда установка приложения завершится.
 
 Примеры написаны на [BX24.js](../../../../sdk/bx24-js-sdk/index.md) — библиотеку подключают на странице приложения. Пример регистрации:
 
@@ -44,11 +46,61 @@ BX24.callMethod(
 
 Важное отличие от других точек — обязательный параметр `OPTIONS[errorHandlerUrl]`. Виджет загружается на каждой странице, поэтому обработчик должен отвечать быстро: если фрейм обработчика загружается дольше пяти секунд и это повторяется больше десяти раз за сутки на одном Битрикс24, регистрация удаляется. Об удалении Битрикс24 сообщает запросом на адрес из `errorHandlerUrl`, после чего обработчик нужно зарегистрировать заново. Подробнее — в статье [{#T}](../../universal/background-worker.md).
 
-## Сценарий использования
+## Обработка звонка
 
-Звонок регистрируют методом [telephony.externalCall.register](../../../telephony/telephony-external-call-register.md). Он же показывает карточку звонка сотруднику из параметра `USER_ID`. Вызывайте метод, когда WebRTC-клиент виджета начал обрабатывать звонок. Фоновый обработчик подписывается на события карточки раньше — при загрузке, методом [BX24.placement.bindEvent](../bx24-placement-bind-event.md). Событие, которое пришло до подписки, обработчик не получит.
+Код всех шагов работает в фоновом обработчике. Пример показывает входящий звонок, отличия исходящего — [ниже](#outgoing).
 
-Пример вызова:
+### 1. Подписаться на события карточки
+
+Подпишитесь на события методом [BX24.placement.bindEvent](../bx24-placement-bind-event.md) при загрузке обработчика: событие, которое пришло до подписки, он не получит.
+
+Управлять карточкой можно только после события [BackgroundCallCard::initialized](./events/initialized.md) — оно приходит, когда карточка создана. Исключение — команда [CallCardGetListUiStates](./call-card-get-list-ui-states.md), ей карточка не нужна.
+
+```js
+let callId = null;
+let startedAt = 0;
+
+BX24.ready(function () {
+    BX24.init(function () {
+        BX24.placement.bindEvent('BackgroundCallCard::initialized', function (eventData) {
+            callId = eventData.CALL_ID;
+            startedAt = 0; // разговор еще не начался
+            // входящий: кнопки «Ответить» и «Пропустить», исходящий: «Позвонить»
+            setCardState(eventData.CALL_DIRECTION === 'outgoing' ? 'outgoing' : 'incoming');
+        });
+
+        BX24.placement.bindEvent('BackgroundCallCard::answerButtonClick', function () {
+            // здесь соедините звонок в своем WebRTC-клиенте
+            startedAt = Date.now();
+            setCardState('connected');
+        });
+
+        BX24.placement.bindEvent('BackgroundCallCard::skipButtonClick', function () {
+            // здесь отклоните звонок в своем WebRTC-клиенте
+            finishCall('603'); // отклонено
+        });
+
+        BX24.placement.bindEvent('BackgroundCallCard::hangupButtonClick', function () {
+            // здесь завершите разговор в своем WebRTC-клиенте
+            finishCall(startedAt ? '200' : '603-S'); // успешный звонок или отмена до разговора
+        });
+    });
+});
+
+function setCardState(uiState) {
+    BX24.placement.call('CallCardSetUiState', {uiState: uiState}, function (result) {
+        console.log(result); // [] — состояние изменено
+    });
+}
+```
+
+Функция `finishCall` закрывает карточку и завершает звонок. Ее код — в [третьем шаге](#finish).
+
+Если карточка загружает данные CRM, раньше `initialized` приходит событие [BackgroundCallCard::entityChanged](./events/entity-changed.md) с номером собеседника и привязкой к CRM.
+
+### 2. Зарегистрировать звонок
+
+Когда WebRTC-клиент начал обрабатывать звонок, вызовите метод [telephony.externalCall.register](../../../telephony/telephony-external-call-register.md). Он показывает карточку сотруднику из параметра `USER_ID`. Передайте сотрудника, в браузере которого работает обработчик. Его идентификатор возвращает метод [user.current](../../../user/user-current.md) — для этого метода приложению нужен дополнительный скоуп: `user`, `user_brief` или `user_basic`.
 
 ```js
 BX24.callMethod(
@@ -63,15 +115,55 @@ BX24.callMethod(
         if (result.error()) {
             console.error(result.error());
         } else {
-            console.log(result.data().CALL_ID); // идентификатор звонка для telephony.externalCall.finish
+            console.log(result.data().CALL_ID); // тот же идентификатор придет в событии initialized
         }
     }
 );
 ```
 
-Далее виджет может взаимодействовать с открытой карточкой звонка. Для работы с карточкой через точку встраивания `PAGE_BACKGROUND_WORKER` есть 9 команд js-интерфейса для получения и изменения данных карточки и 16 событий для обработки действий оператора — полный список в обзоре раздела [{#T}](./index.md).
+### 3. Завершить звонок {#finish}
 
-Ключевое событие — [BackgroundCallCard::initialized](./events/initialized.md). Оно возникает при создании карточки звонка, и только после него карточкой можно управлять. Поэтому команды вызывайте после того, как оно придет. Исключение — команда [CallCardGetListUiStates](./call-card-get-list-ui-states.md): ей карточка не нужна. Номер собеседника и привязка к CRM приходят раньше `initialized` — в событии [BackgroundCallCard::entityChanged](./events/entity-changed.md), в полях `PHONE_NUMBER`, `CRM_ENTITY_TYPE`, `CRM_ENTITY_ID`. Это событие приходит, только если карточка загружает данные CRM.
+Когда разговор закончен, закройте карточку командой [CallCardClose](./call-card-close.md) и завершите звонок методом [telephony.externalCall.finish](../../../telephony/telephony-external-call-finish.md). Метод сохранит звонок в статистике, а если звонок связан с объектом CRM — создаст в CRM дело. Коды результата для `STATUS_CODE` перечислены на странице метода.
+
+```js
+function finishCall(statusCode) {
+    const duration = startedAt ? Math.round((Date.now() - startedAt) / 1000) : 0;
+
+    BX24.placement.call('CallCardClose', {}, function (result) {
+        console.log(result); // [] — карточка закрыта
+    });
+
+    BX24.callMethod(
+        'telephony.externalCall.finish',
+        {
+            CALL_ID: callId,
+            USER_ID: 1,              // тот же оператор, что при регистрации звонка
+            DURATION: duration,      // длительность разговора в секундах
+            STATUS_CODE: statusCode  // код результата звонка
+        },
+        function (result) {
+            if (result.error()) {
+                console.error(result.error());
+            } else {
+                console.log(result.data());
+            }
+        }
+    );
+}
+```
+
+Если звонок завершил собеседник, события карточки не будет. Вызовите `finishCall`, когда о завершении сообщит ваш WebRTC-клиент: с кодом `200` после разговора или `304`, если входящий звонок остался без ответа.
+
+### Чем отличается исходящий звонок {#outgoing}
+
+1. При регистрации передайте `TYPE: 1`
+2. В событии `BackgroundCallCard::initialized` придет `CALL_DIRECTION` со значением `outgoing`. По нему код из первого шага включит состояние `outgoing` с кнопкой «Позвонить»
+3. По событию [BackgroundCallCard::makeCallButtonClick](./events/make-call-button-click.md) начните звонок в своем WebRTC-клиенте и включите состояние `connectingOutgoing`
+4. Когда собеседник ответил, запомните время в `startedAt` и включите состояние `connected`
+
+Завершают исходящий звонок той же функцией `finishCall`.
+
+В состоянии `outgoing` оператор может закрыть карточку клавишей Esc. События при этом не будет, и звонок останется незавершенным. Предусмотрите его завершение, например по таймауту.
 
 ## Продолжите изучение
 
