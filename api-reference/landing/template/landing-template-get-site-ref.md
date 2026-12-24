@@ -15,7 +15,7 @@
 
 Метод `landing.template.getSiteRef` получает список включаемых областей, которые привязаны к сайту.
 
-В ответ входят только привязки, сохраненные для сайта. Привязки, настроенные у отдельных страниц этого сайта, метод не возвращает. Чтобы получить их, используйте [landing.template.getLandingRef](./landing-template-get-landing-ref.md).
+В ответ входят только привязки, сохраненные для сайта. Привязки, настроенные у отдельных страниц этого сайта, метод не возвращает. Чтобы получить их, используйте [landing.template.getLandingRef](./landing-template-get-landing-ref.md). Если привязки заданы и у сайта, и у страницы, на странице действуют привязки страницы.
 
 ## Параметры метода
 
@@ -70,7 +70,7 @@
     declare const $b24: B24Frame
 
     // Shape of the payload returned in result (match the "response handling" section of the page)
-    type SiteRefResult = Record<string, number> | true
+    type SiteRefResult = Record<string, string> | true
 
     try {
       const response = await $b24.actions.v2.call.make<SiteRefResult>({
@@ -86,7 +86,11 @@
         console.error(response.getErrorMessages().join('; '))
       } else {
         const result = response.getData()!.result
-        console.info('Site refs:', result)
+        if (result === true) {
+          console.info('No site refs configured')
+        } else {
+          console.info('Site refs:', result, 'Area count:', Object.keys(result).length)
+        }
       }
     } catch (error) {
       // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
@@ -120,7 +124,11 @@
           }
 
           const result = response.getData().result
-          console.info('Site refs:', result)
+          if (result === true) {
+            console.info('No site refs configured')
+          } else {
+            console.info('Site refs:', result, 'Area count:', Object.keys(result).length)
+          }
         } catch (error) {
           // Thrown on transport or SDK failures (AjaxError, SdkError, etc.)
           console.error(error)
@@ -231,19 +239,25 @@
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "landing.template.getSiteRef", b24.Params{
     	"id": 157,
-    })
+    }, b24.WithIdempotent())
     if err != nil {
     	return fmt.Errorf("landing.template.getSiteRef: %w", err)
     }
 
-    var item struct {
-    	F1 int `json:"1"`
-    	F2 int `json:"2"`
+    // Если привязок нет, в result приходит true
+    if string(res.Result) == "true" {
+    	fmt.Println("привязок нет")
+    	return nil
     }
-    if err := json.Unmarshal(res.Result, &item); err != nil {
+
+    // Ключ — номер области, значение — идентификатор страницы строкой
+    var refs map[string]string
+    if err := json.Unmarshal(res.Result, &refs); err != nil {
     	return fmt.Errorf("разбор ответа: %w", err)
     }
-    fmt.Println(item.F1, item.F2)
+    for area, pageID := range refs {
+    	fmt.Println("область", area, "страница", pageID)
+    }
     ```
 
 - Rust
@@ -267,8 +281,8 @@ HTTP-статус: **200**
 ```json
 {
     "result": {
-        "1": 735,
-        "2": 731
+        "1": "735",
+        "2": "731"
     },
     "time": {
         "start": 1774879192,
@@ -305,7 +319,7 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`object`](../../data-types.md) \| [`boolean`](../../data-types.md) | Привязки включаемых областей сайта в формате `{"<ID_ОБЛАСТИ>": <ID_СТРАНИЦЫ>}`.
+[`object`](../../data-types.md) \| [`boolean`](../../data-types.md) | Привязки включаемых областей сайта в формате `{"<номер_области>": "<ID_страницы>"}`.
 
 Если для сайта сохранены привязки, метод возвращает объект. Если привязок нет, метод возвращает `true` [(подробное описание)](#result) ||
 || **time**
@@ -317,8 +331,10 @@ HTTP-статус: **200**
 #|
 || **Название**
 `тип` | **Описание** ||
-|| **<ID_ОБЛАСТИ>**
-[`integer`](../../data-types.md) | Идентификатор включаемой области шаблона. Значение по этому ключу содержит идентификатор страницы, назначенной в эту область ||
+|| **<номер_области>**
+[`string`](../../data-types.md) | Ключ — номер включаемой области шаблона, значение — идентификатор страницы, назначенной в эту область. Идентификатор страницы приходит строкой, например `"735"`.
+
+Если номера областей идут подряд с `0`, например после того как в `data` метода установки передали массив, `result` придет JSON-массивом ||
 |#
 
 ## Обработка ошибок
@@ -337,10 +353,10 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `MISSING_PARAMS` | Не передан обязательный параметр `id` ||
-|| `ENTITY_NOT_FOUND` | Сайт не найден или недоступен ||
-|| `ACCESS_DENIED` | Недостаточно прав для просмотра сайта ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `MISSING_PARAMS` | Недостаточно параметров вызова, пропущены: id | Не передан обязательный параметр `id` ||
+|| `400` | `ENTITY_NOT_FOUND` | Сущность не найдена | Сайт с таким `id` не найден, удален или у пользователя нет права «просмотр» этого сайта. Ту же ошибку метод вернет, если передать в `id` не число ||
+|| `400` | `ACCESS_DENIED` | Недостаточно прав. | У пользователя нет доступа к разделу «Сайты и магазины» ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

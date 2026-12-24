@@ -13,9 +13,13 @@
 >
 > Кто может выполнять метод: администратор CRM (право «Разрешить изменять настройки»)
 
-Метод возвращает список REST-обработчиков платежной системы.
+Метод `sale.paysystem.handler.list` возвращает список REST-обработчиков платежных систем.
+
+## Параметры метода
 
 Без параметров.
+
+Метод возвращает все REST-обработчики Битрикс24 одним списком, без постраничной навигации, фильтра и сортировки. В список входят и обработчики, добавленные другими приложениями. Приложение может изменить или удалить только обработчики, которые добавило само, — для чужих методы [sale.paysystem.handler.update](./sale-pay-system-handler-update.md) и [sale.paysystem.handler.delete](./sale-pay-system-handler-delete.md) возвращают `ACCESS_DENIED`.
 
 ## Примеры кода
 
@@ -63,16 +67,10 @@
     }
 
     try {
-      // sale.paysystem.handler.list returns a single page (max 50 records). For the whole result set
-      // use a list helper: $b24.actions.v2.callList.make() returns every record as one
-      // array, $b24.actions.v2.fetchList.make() yields them in chunks (async generator).
-      // NOTE: the list helpers do not accept `order` (it is excluded from their params, so
-      // passing it is a TS error) — keep this call.make + `start` variant when sort matters.
+      // sale.paysystem.handler.list returns all handlers in one response, without pagination
       const response = await $b24.actions.v2.call.make<HandlerItem[]>({
         method: 'sale.paysystem.handler.list',
-        params: {
-          start: 0,
-        },
+        params: {},
         requestId: Text.getUuidRfc4122()
       })
 
@@ -100,16 +98,10 @@
           // Initialize the SDK inside a Bitrix24 frame
           const $b24 = await B24Js.initializeB24Frame()
 
-          // sale.paysystem.handler.list returns a single page (max 50 records). For the whole result set
-          // use a list helper: $b24.actions.v2.callList.make() returns every record as one
-          // array, $b24.actions.v2.fetchList.make() yields them in chunks (async generator).
-          // NOTE: the list helpers do not accept `order` (it is excluded from their params, so
-          // passing it is a TS error) — keep this call.make + `start` variant when sort matters.
+          // sale.paysystem.handler.list returns all handlers in one response, without pagination
           const response = await $b24.actions.v2.call.make({
             method: 'sale.paysystem.handler.list',
-            params: {
-              start: 0,
-            },
+            params: {},
             requestId: B24Js.Text.getUuidRfc4122()
           })
 
@@ -137,9 +129,7 @@
     from b24pysdk.errors import BitrixAPIError, BitrixSDKException
 
     try:
-        bitrix_response = client.sale.paysystem.handler.list(
-            start=0,
-        ).response
+        bitrix_response = client.sale.paysystem.handler.list().response
         result = bitrix_response.result
         print(result)
     except BitrixAPIError as error:
@@ -229,21 +219,13 @@
     for _, it := range items {
     	fmt.Println(it.ID, it.Name)
     }
-
-    // Total и Next заполняют списочные методы; для полного
-    // обхода списка есть client.Core().Pages и Scan.
-    if res.Total != nil {
-    	fmt.Println("всего:", *res.Total)
-    }
     ```
 
 - Rust
 
     ```rust
     // REST v1
-    let page = client.call("sale.paysystem.handler.list", &()).await?;
-    let result: Value = page.decode()?;
-    let next = page.next;
+    let result: Value = client.call_json("sale.paysystem.handler.list", &json!({})).await?;
     ```
 
 {% endlist %}
@@ -272,7 +254,9 @@ HTTP-статус: **200**
                             "VISIBLE": "Y",
                             "CODE": {
                                 "NAME": "Номер телефона",
-                                "TYPE": "STRING"
+                                "INPUT": {
+                                    "TYPE": "STRING"
+                                }
                             }
                         },
                         "paymentId": {
@@ -321,7 +305,7 @@ HTTP-статус: **200**
                         }
                     },
                     "PS_WORK_MODE": {
-                        "NAME": "Режим работы платёжной системы",
+                        "NAME": "Режим работы платежной системы",
                         "SORT": "1100",
                         "INPUT": {
                             "TYPE": "ENUM",
@@ -354,7 +338,9 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`sale_paysystem_handler[]`](../sale/data-types.md) | Список зарегистрированных REST-обработчиков платежных систем ||
+[`sale_paysystem_handler[]`](../sale/data-types.md#sale_paysystem_handler) | Список REST-обработчиков платежных систем. У каждого обработчика возвращаются поля `ID`, `NAME`, `CODE`, `SORT` и `SETTINGS`. `ID` и `SORT` приходят строками.
+
+`SETTINGS` возвращается в том виде, в котором его сохранили при добавлении или обновлении обработчика. Пустые объекты в `SETTINGS`, например `"CODES": {}`, приходят пустым массивом `[]`. Если обработчиков нет, `result` — пустой массив ||
 || **time**
 [`time`](../data-types.md) | Информация о времени выполнения запроса ||
 |#
@@ -375,8 +361,8 @@ HTTP-статус: **403**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Статус** ||
-|| `ACCESS_DENIED` | Доступ запрещен. Приложение пытается изменить обработчик, добавленный другим приложением, либо недостаточно прав для обновления обработчика | 403 ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `403` | `ACCESS_DENIED` | Access denied! | У пользователя нет прав администратора CRM ||
 |#
 
 {% include [системные ошибки](../../_includes/system-errors.md) %}

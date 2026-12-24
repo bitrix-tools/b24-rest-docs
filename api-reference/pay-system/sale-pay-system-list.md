@@ -13,7 +13,7 @@
 >
 > Кто может выполнять метод: администратор CRM (право «Разрешить изменять настройки»)
 
-Метод возвращает список платежных систем.
+Метод `sale.paysystem.list` возвращает список платежных систем: системных и созданных через REST-обработчики.
 
 ## Параметры метода
 
@@ -21,48 +21,32 @@
 || **Название**
 `тип` | **Описание** ||
 || **SELECT**
-[`array`](../data-types.md) | Массив, содержащий список полей, которые необходимо выбрать (смотрите поля объекта [`sale_paysystem`](../sale/data-types.md)).
- 
-Если массив не передан или же передан пустой массив, то будут выбраны все доступные поля платежных систем
-||
+[`array`](../data-types.md) | Список полей объекта [`sale_paysystem`](../sale/data-types.md#sale_paysystem), которые нужно получить. Допустимые поля: `ID`, `PERSON_TYPE_ID`, `NAME`, `PSA_NAME`, `SORT`, `DESCRIPTION`, `ACTION_FILE`, `RESULT_FILE`, `NEW_WINDOW`, `TARIF`, `PS_MODE`, `HAVE_PAYMENT`, `HAVE_ACTION`, `HAVE_RESULT`, `HAVE_PREPAY`, `HAVE_PRICE`, `HAVE_RESULT_RECEIVE`, `ENCODING`, `ACTIVE`, `ALLOW_EDIT_PAYMENT`, `IS_CASH`, `AUTO_CHANGE_1C`, `CAN_PRINT_CHECK`, `ENTITY_REGISTRY_TYPE`, `XML_ID`. Поле `TARIF` можно указать и как `TARIFF`, в ответе оно приходит в ключе `TARIFF`.
+
+Другое поле вызывает ошибку `ERROR_CHECK_FAILURE`. Например, логотип получить нельзя: поле `LOGOTYPE` метод переименовывает во внутреннее `LOGOTIP` и возвращает ошибку `LOGOTIP not allowed for select`.
+
+Если параметр не передан или передан пустой массив, метод возвращает все допустимые поля ||
 || **FILTER**
-[`object`](../data-types.md) | Объект для фильтрации выбранных платежных систем в формате `{"field_1": "value_1", ... "field_N": "value_N"}`.
+[`object`](../data-types.md) | Фильтр в формате `{"поле": "значение"}`, например `{"ACTION_FILE": "resthandlerform", "ACTIVE": "Y"}`. Можно фильтровать по полям, допустимым в `SELECT`.
 
-Возможные значения для `field` соответствуют полям объекта [sale_paysystem](../sale/data-types.md). 
+Каждое условие работает как точное совпадение. Чтобы выбрать несколько значений, передайте массив: `{"ID": [45, 47]}`. Условия по разным полям объединяются через И.
 
-Ключу можно задать дополнительный префикс, уточняющий поведение фильтра. Возможные значения префикса:
-- `>=` — больше либо равно
-- `>` — больше
-- `<=` — меньше либо равно
-- `<` — меньше
-- `@` — IN, в качестве значения передается массив
-- `!@` — NOT IN, в качестве значения передаётся массив
-- `%` — LIKE, поиск по подстроке. Символ `%` в значении фильтра передавать не нужно. Поиск ищет подстроку в любой позиции строки
-- `=%` — LIKE, поиск по подстроке. Символ `%` нужно передавать в значении. Примеры:
-    - `"мол%"` — ищет значения, начинающиеся с «мол»
-    - `"%мол"` — ищет значения, заканчивающиеся на «мол»
-    - `"%мол%"` — ищет значения, где «мол» может быть в любой позиции
-- `%=` — LIKE (аналогично `=%`)
-- `!%` — NOT LIKE, поиск по подстроке. Символ `%` в значении фильтра передавать не нужно. Поиск идет с обеих сторон
-- `!=%` — NOT LIKE, поиск по подстроке. Символ `%` нужно передавать в значении. Примеры:
-    - `"мол%"` — ищет значения, не начинающиеся с «мол»
-    - `"%мол"` — ищет значения, не заканчивающиеся на «мол»
-    - `"%мол%"` — ищет значения, где подстроки «мол» нет в любой позиции
-- `!%=` — NOT LIKE (аналогично `!=%`)
-- `=` — равно, точное совпадение (используется по умолчанию)
-- `!=` — не равно
-- `!` — не равно
-||
+Префиксы операций в ключе, например `>`, `!`, `%`, `@`, метод принимает, но не применяет: `{">ID": 40}` работает как `{"ID": 40}`.
+
+Другое поле вызывает ошибку `ERROR_CHECK_FAILURE`. По умолчанию фильтр не задан ||
 || **ORDER**
-[`object`](../data-types.md) | Объект для сортировки выбранных платежных систем в формате `{"field_1": "order_1", ... "field_N": "order_N"}`.
+[`object`](../data-types.md) | Сортировка в формате `{"поле": "направление"}`, например `{"SORT": "ASC", "ID": "DESC"}`. Можно сортировать по полям, допустимым в `SELECT`.
 
-Возможные значения для `field` соответствуют полям объекта [sale_paysystem](../sale/data-types.md).
+Возможные направления:
+- `ASC` — по возрастанию
+- `DESC` — по убыванию
 
-Возможные значения для `order`:
-- `ASC` — в порядке возрастания
-- `DESC` — в порядке убывания
-||
+Другое поле вызывает ошибку `ERROR_CHECK_FAILURE`, другое направление — ошибку `ERROR_ARGUMENT`. По умолчанию порядок не задан ||
 |#
+
+Метод возвращает все подходящие записи одним ответом, постраничной навигации нет: параметр `start` игнорируется, ключей `next` и `total` в ответе нет.
+
+Ключи параметров и названия полей можно передавать в любом регистре: метод приводит их к верхнему регистру.
 
 ## Примеры кода
 
@@ -76,7 +60,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"SELECT":["ID","PERSON_TYPE_ID","NAME","PSA_NAME","SORT","DESCRIPTION","ACTION_FILE","RESULT_FILE","NEW_WINDOW","TARIF","PS_MODE","HAVE_PAYMENT","HAVE_ACTION","HAVE_RESULT","HAVE_PREPAY","HAVE_PRICE","HAVE_RESULT_RECEIVE","ENCODING","ACTIVE","ALLOW_EDIT_PAYMENT","IS_CASH","AUTO_CHANGE_1C","CAN_PRINT_CHECK","ENTITY_REGISTRY_TYPE","XML_ID"],"FILTER":{"@ID":[117,118]},"ORDER":{"SORT":"ASC","ID":"DESC"}}' \
+    -d '{"SELECT":["ID","PERSON_TYPE_ID","NAME","PSA_NAME","SORT","DESCRIPTION","ACTION_FILE","RESULT_FILE","NEW_WINDOW","TARIF","PS_MODE","HAVE_PAYMENT","HAVE_ACTION","HAVE_RESULT","HAVE_PREPAY","HAVE_PRICE","HAVE_RESULT_RECEIVE","ENCODING","ACTIVE","ALLOW_EDIT_PAYMENT","IS_CASH","AUTO_CHANGE_1C","CAN_PRINT_CHECK","ENTITY_REGISTRY_TYPE","XML_ID"],"FILTER":{"ID":[45,47]},"ORDER":{"SORT":"ASC","ID":"DESC"}}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/sale.paysystem.list
     ```
 
@@ -86,7 +70,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"SELECT":["ID","PERSON_TYPE_ID","NAME","PSA_NAME","SORT","DESCRIPTION","ACTION_FILE","RESULT_FILE","NEW_WINDOW","TARIF","PS_MODE","HAVE_PAYMENT","HAVE_ACTION","HAVE_RESULT","HAVE_PREPAY","HAVE_PRICE","HAVE_RESULT_RECEIVE","ENCODING","ACTIVE","ALLOW_EDIT_PAYMENT","IS_CASH","AUTO_CHANGE_1C","CAN_PRINT_CHECK","ENTITY_REGISTRY_TYPE","XML_ID"],"FILTER":{"@ID":[117,118]},"ORDER":{"SORT":"ASC","ID":"DESC"},"auth":"**put_access_token_here**"}' \
+    -d '{"SELECT":["ID","PERSON_TYPE_ID","NAME","PSA_NAME","SORT","DESCRIPTION","ACTION_FILE","RESULT_FILE","NEW_WINDOW","TARIF","PS_MODE","HAVE_PAYMENT","HAVE_ACTION","HAVE_RESULT","HAVE_PREPAY","HAVE_PRICE","HAVE_RESULT_RECEIVE","ENCODING","ACTIVE","ALLOW_EDIT_PAYMENT","IS_CASH","AUTO_CHANGE_1C","CAN_PRINT_CHECK","ENTITY_REGISTRY_TYPE","XML_ID"],"FILTER":{"ID":[45,47]},"ORDER":{"SORT":"ASC","ID":"DESC"},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/sale.paysystem.list
     ```
 
@@ -130,11 +114,7 @@
     }
 
     try {
-      // sale.paysystem.list returns a single page (max 50 records). For the whole result set
-      // use a list helper: $b24.actions.v2.callList.make() returns every record as one
-      // array, $b24.actions.v2.fetchList.make() yields them in chunks (async generator).
-      // NOTE: the list helpers do not accept `order` (it is excluded from their params, so
-      // passing it is a TS error) — keep this call.make + `start` variant when sort matters.
+      // sale.paysystem.list returns all matching records in one response, without pagination
       const response = await $b24.actions.v2.call.make<PaySystemItem[]>({
         method: 'sale.paysystem.list',
         params: {
@@ -166,13 +146,12 @@
             'XML_ID',
           ],
           FILTER: {
-            '@ID': [117, 118],
+            ID: [45, 47],
           },
           ORDER: {
             SORT: 'ASC',
             ID: 'DESC',
           },
-          start: 0,
         },
         requestId: Text.getUuidRfc4122()
       })
@@ -201,11 +180,7 @@
           // Initialize the SDK inside a Bitrix24 frame
           const $b24 = await B24Js.initializeB24Frame()
 
-          // sale.paysystem.list returns a single page (max 50 records). For the whole result set
-          // use a list helper: $b24.actions.v2.callList.make() returns every record as one
-          // array, $b24.actions.v2.fetchList.make() yields them in chunks (async generator).
-          // NOTE: the list helpers do not accept `order` (it is excluded from their params, so
-          // passing it is a TS error) — keep this call.make + `start` variant when sort matters.
+          // sale.paysystem.list returns all matching records in one response, without pagination
           const response = await $b24.actions.v2.call.make({
             method: 'sale.paysystem.list',
             params: {
@@ -237,13 +212,12 @@
                 'XML_ID',
               ],
               FILTER: {
-                '@ID': [117, 118],
+                ID: [45, 47],
               },
               ORDER: {
                 SORT: 'ASC',
                 ID: 'DESC',
               },
-              start: 0,
             },
             requestId: B24Js.Text.getUuidRfc4122()
           })
@@ -301,16 +275,15 @@
                 "XML_ID",
             ],
             filter={
-                "@ID": [
-                    117,
-                    118,
+                "ID": [
+                    45,
+                    47,
                 ],
             },
             order={
                 "SORT": "ASC",
                 "ID": "DESC",
             },
-            start=0,
         ).response
         result = bitrix_response.result
         print(result)
@@ -362,9 +335,9 @@
                 "XML_ID",
             ],
             filter={
-                "@ID": [
-                    117,
-                    118,
+                "ID": [
+                    45,
+                    47,
                 ],
             },
             order={
@@ -372,67 +345,6 @@
                 "ID": "DESC",
             },
         ).as_list().response
-        result = bitrix_response.result
-        for item in result:
-            print(item)
-    except BitrixAPIError as error:
-        print(
-            "Ошибка Bitrix API",
-            f"error: {error.error}",
-            f"error_description: {error.error_description}",
-            sep="\n",
-        )
-    except BitrixSDKException as error:
-        print(f"Ошибка Bitrix SDK: {error.message}")
-    except Exception as error:
-        print(f"Непредвиденная ошибка: {error}")
-    ```
-
-    Пример `as_list_fast`
-
-    ```python
-    from b24pysdk.errors import BitrixAPIError, BitrixSDKException
-
-    try:
-        bitrix_response = client.sale.paysystem.list(
-            select=[
-                "ID",
-                "PERSON_TYPE_ID",
-                "NAME",
-                "PSA_NAME",
-                "SORT",
-                "DESCRIPTION",
-                "ACTION_FILE",
-                "RESULT_FILE",
-                "NEW_WINDOW",
-                "TARIF",
-                "PS_MODE",
-                "HAVE_PAYMENT",
-                "HAVE_ACTION",
-                "HAVE_RESULT",
-                "HAVE_PREPAY",
-                "HAVE_PRICE",
-                "HAVE_RESULT_RECEIVE",
-                "ENCODING",
-                "ACTIVE",
-                "ALLOW_EDIT_PAYMENT",
-                "IS_CASH",
-                "AUTO_CHANGE_1C",
-                "CAN_PRINT_CHECK",
-                "ENTITY_REGISTRY_TYPE",
-                "XML_ID",
-            ],
-            filter={
-                "@ID": [
-                    117,
-                    118,
-                ],
-            },
-            order={
-                "SORT": "ASC",
-                "ID": "DESC",
-            },
-        ).as_list_fast(descending=True).response
         result = bitrix_response.result
         for item in result:
             print(item)
@@ -487,7 +399,7 @@
                         "XML_ID",
                     ],
                     'FILTER' => [
-                        "@ID" => [117, 118],
+                        "ID" => [45, 47],
                     ],
                     'ORDER' => [
                         'SORT' => "ASC",
@@ -541,7 +453,7 @@
                 "XML_ID",
             ],
             FILTER: {
-                "@ID": [117, 118],
+                "ID": [45, 47],
             },
             ORDER: {
                 SORT: "ASC",
@@ -594,7 +506,7 @@
                 "XML_ID",
             ],
             'FILTER' => [
-                "@ID" => [117, 118],
+                "ID" => [45, 47],
             ],
             'ORDER' => [
                 "SORT" => "ASC",
@@ -615,7 +527,7 @@
     res, err := client.Core().Call(ctx, "sale.paysystem.list", b24.Params{
     	"SELECT": []string{"ID", "PERSON_TYPE_ID", "NAME", "PSA_NAME", "SORT", "DESCRIPTION", "ACTION_FILE", "RESULT_FILE", "NEW_WINDOW", "TARIF", "PS_MODE", "HAVE_PAYMENT", "HAVE_ACTION", "HAVE_RESULT", "HAVE_PREPAY", "HAVE_PRICE", "HAVE_RESULT_RECEIVE", "ENCODING", "ACTIVE", "ALLOW_EDIT_PAYMENT", "IS_CASH", "AUTO_CHANGE_1C", "CAN_PRINT_CHECK", "ENTITY_REGISTRY_TYPE", "XML_ID"},
     	"FILTER": b24.Params{
-    		"@ID": []int{117, 118},
+    		"ID": []int{45, 47},
     	},
     	"ORDER": b24.Params{
     		"SORT": "ASC",
@@ -639,12 +551,6 @@
     }
     for _, it := range items {
     	fmt.Println(it.Name, it.PsaName)
-    }
-
-    // Total и Next заполняют списочные методы; для полного
-    // обхода списка есть client.Core().Pages и Scan.
-    if res.Total != nil {
-    	fmt.Println("всего:", *res.Total)
     }
     ```
 
@@ -680,12 +586,10 @@
             "ENTITY_REGISTRY_TYPE",
             "XML_ID"
         ],
-        "FILTER": {"@ID": [117, 118]},
+        "FILTER": {"ID": [45, 47]},
         "ORDER": {"SORT": "ASC", "ID": "DESC"}
     });
-    let page = client.call("sale.paysystem.list", &params).await?;
-    let result: Value = page.decode()?;
-    let next = page.next;
+    let result: Value = client.call_json("sale.paysystem.list", &params).await?;
     ```
 
 {% endlist %}
@@ -700,7 +604,7 @@ HTTP-статус: **200**
         {
             "NAME":"Новая оплата картой",
             "PSA_NAME":"Новая оплата картой",
-            "DESCRIPTION":"Легко оплачивайте покупки картой.",
+            "DESCRIPTION":"Оплата банковской картой на сайте",
             "ACTION_FILE":"resthandlerform",
             "RESULT_FILE":null,
             "NEW_WINDOW":"N",
@@ -718,19 +622,19 @@ HTTP-статус: **200**
             "AUTO_CHANGE_1C":"N",
             "CAN_PRINT_CHECK":"N",
             "ENTITY_REGISTRY_TYPE":"ORDER",
-            "XML_ID":"my_ps_id",
-            "ID":118,
-            "PERSON_TYPE_ID":3,
+            "XML_ID":"my_ps_id_2",
+            "ID":47,
+            "PERSON_TYPE_ID":1,
             "SORT":100,
             "TARIFF":null
         },
         {
-            "NAME":"Оплата картой",
+            "NAME":"Оплата картой онлайн",
             "PSA_NAME":"Оплата картой",
-            "DESCRIPTION":"Легко оплачивайте покупки картой.",
+            "DESCRIPTION":"Оплата банковской картой на сайте",
             "ACTION_FILE":"resthandlerform",
             "RESULT_FILE":null,
-            "NEW_WINDOW":"Y",
+            "NEW_WINDOW":"N",
             "PS_MODE":"",
             "HAVE_PAYMENT":"N",
             "HAVE_ACTION":"N",
@@ -746,8 +650,8 @@ HTTP-статус: **200**
             "CAN_PRINT_CHECK":"N",
             "ENTITY_REGISTRY_TYPE":"ORDER",
             "XML_ID":"my_ps_id",
-            "ID":117,
-            "PERSON_TYPE_ID":3,
+            "ID":45,
+            "PERSON_TYPE_ID":1,
             "SORT":100,
             "TARIFF":null
         }
@@ -758,7 +662,9 @@ HTTP-статус: **200**
         "duration":0.20178794860839844,
         "processing":0.027898073196411133,
         "date_start":"2024-05-06T14:06:17+03:00",
-        "date_finish":"2024-05-06T14:06:17+03:00"
+        "date_finish":"2024-05-06T14:06:17+03:00",
+        "operating_reset_at":1714994177,
+        "operating":0
     }
 }
 ```
@@ -769,9 +675,11 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`sale_paysystem[]`](../sale/data-types.md) | Массив объектов с информацией о выбранных платежных системах ||
+[`sale_paysystem[]`](../sale/data-types.md#sale_paysystem) | Массив платежных систем с полями из `SELECT`. Если подходящих платежных систем нет, возвращается пустой массив `[]`.
+
+У платежных систем с REST-обработчиком в поле `ACTION_FILE` приходит код обработчика, у системных — код или путь системного обработчика, например `bill` ||
 || **time**
-[`time`](../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
@@ -780,8 +688,8 @@ HTTP-статус: **400**, **403**
 
 ```json
 {
-    "error":"ACCESS_DENIED",
-    "error_description":"Access denied!"
+    "error": "ERROR_CHECK_FAILURE",
+    "error_description": "LOGOTIP not allowed for select"
 }
 ```
 
@@ -790,9 +698,12 @@ HTTP-статус: **400**, **403**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Статус** ||
-|| `ERROR_CHECK_FAILURE` | Ошибка валидации входящих параметров (детали смотрите в описании ошибки) | 400 ||
-|| `ACCESS_DENIED` | Недостаточно прав для получения списка платежных систем | 403 ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `ERROR_CHECK_FAILURE` | LOGOTIP not allowed for select | В `SELECT` передано недопустимое поле. В тексте ошибки — список таких полей ||
+|| `400` | `ERROR_CHECK_FAILURE` | LOGOTIP not allowed for filter | В `FILTER` передано недопустимое поле ||
+|| `400` | `ERROR_CHECK_FAILURE` | FOO not allowed for order | В `ORDER` передано недопустимое поле ||
+|| `400` | `ERROR_ARGUMENT` | Invalid order "WRONG" | В `ORDER` передано направление, отличное от `ASC` и `DESC` ||
+|| `403` | `ACCESS_DENIED` | Access denied! | У пользователя нет прав администратора CRM ||
 |#
 
 {% include [системные ошибки](../../_includes/system-errors.md) %}

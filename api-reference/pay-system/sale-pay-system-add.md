@@ -13,7 +13,7 @@
 >
 > Кто может выполнять метод: администратор CRM (право «Разрешить изменять настройки»)
 
-Метод добавляет платежную систему.
+Метод `sale.paysystem.add` добавляет платежную систему, которая работает через REST-обработчик.
 
 ## Параметры метода
 
@@ -23,55 +23,66 @@
 || **Название**
 `тип` | **Описание** ||
 || **NAME***
-[`string`](../data-types.md) | Название платежной системы ||
+[`string`](../data-types.md) | Название платежной системы. Это же значение сохраняется в поле `PSA_NAME` — заголовок платежной системы ||
 || **DESCRIPTION**
-[`string`](../data-types.md) | Описание платежной системы ||
+[`string`](../data-types.md) | Описание платежной системы.
+
+По умолчанию — пустое значение ||
 || **PERSON_TYPE_ID***
-[`sale_person_type.id`](../sale/data-types.md) | Идентификатор типа плательщика ||
+[`sale_person_type.id`](../sale/data-types.md#sale_person_type) | Идентификатор типа плательщика. Получить идентификаторы можно методом [sale.persontype.list](../sale/person-type/sale-person-type-list.md).
+
+Тип плательщика должен относиться к типу привязки из `ENTITY_REGISTRY_TYPE`. Если параметр не передан или тип плательщика относится к другой привязке, метод вернет ошибку `ERROR_PERSON_TYPE_NOT_FOUND` ||
 || **BX_REST_HANDLER***
-[`sale_paysystem_handler.CODE`](../sale/data-types.md#sale_paysystem_handler) | Код REST-обработчика, указанный при добавлении обработчика методом [sale.paysystem.handler.add](./sale-pay-system-handler-add.md) ||
+[`sale_paysystem_handler.CODE`](../sale/data-types.md#sale_paysystem_handler) | Код REST-обработчика — параметр `CODE` метода [sale.paysystem.handler.add](./sale-pay-system-handler-add.md).
+
+Получить коды обработчиков можно методом [sale.paysystem.handler.list](./sale-pay-system-handler-list.md) ||
 || **ACTIVE**
-[`string`](../data-types.md) | Индикатор активности платежной системы. Возможные значения:
-- `Y` — да
-- `N` — нет
+[`string`](../data-types.md) | Активность платежной системы. Возможные значения:
+- `Y` — активна
+- `N` — неактивна
 
-Если не передано, то по умолчанию `N` ||
+Любое значение, кроме `Y`, сохраняется как `N`. Значение по умолчанию — `N` ||
 || **SETTINGS**
-[`object`](../data-types.md) | Список значений настроек обработчика в формате `{"field_1": "value_1", ... "field_N": "value_N"}`, где `field` — название настройки, а `value` — объект, содержащий ключи [TYPE](#vozmozhnye-znacheniya-klyucha-type) и [VALUE](#vozmozhnye-znacheniya-klyucha-value) (описание смотрите ниже). 
+[`object`](../data-types.md) | Значения настроек обработчика в формате `{"код_настройки": {"TYPE": "источник", "VALUE": "значение"}}`, например `{"REST_SERVICE_ID": {"TYPE": "VALUE", "VALUE": "shop-001"}}`. Значения ключей описаны в таблицах [TYPE](#vozmozhnye-znacheniya-klyucha-type) и [VALUE](#vozmozhnye-znacheniya-klyucha-value) ниже.
 
-Структура настроек задается при добавлении обработчика платежной системы в методе [sale.paysystem.handler.add](./sale-pay-system-handler-add.md) в ключе `CODES` параметра `SETTINGS`  ||
+Коды настроек задаются в ключе `CODES` параметра `SETTINGS` метода [sale.paysystem.handler.add](./sale-pay-system-handler-add.md). Метод приводит все ключи к верхнему регистру и не проверяет коды и значения `TYPE`.
+
+По умолчанию настройки не заполняются, их можно задать позже методом [sale.paysystem.settings.update](./sale-pay-system-settings-update.md) ||
 || **ENTITY_REGISTRY_TYPE**
-[`string`](../data-types.md) | Привязка платежной системы:
-- `ORDER` — значение для заказов магазина, сделок, смарт-процессов
-- `CRM_INVOICE` — значение для счетов CRM
-- `CRM_QUOTE` — значение для коммерческих предложений CRM
+[`string`](../data-types.md) | Тип привязки — где будет доступна платежная система. Возможные значения:
+- `ORDER` — заказы магазина, сделки, смарт-процессы
+- `CRM_INVOICE` — счета CRM
+- `CRM_QUOTE` — коммерческие предложения CRM
 
-Если не передано, то по умолчанию `CRM_INVOICE`.
-
-Тип плательщика `PERSON_TYPE_ID` должен относиться к тому же типу привязки
-||
+Значение по умолчанию — `CRM_INVOICE`. Изменить тип привязки после создания нельзя: метод [sale.paysystem.update](./sale-pay-system-update.md) его не меняет ||
 || **LOGOTYPE**
-[`string`](../data-types.md) | Логотип платежной системы (картинка в формате Base64) ||
+[`string`](../data-types.md) | Логотип платежной системы — содержимое изображения в Base64 без префикса `data:`. Вместо строки можно передать массив `["имя_файла.png", "содержимое в Base64"]`, чтобы задать имя файла.
+
+Метод [sale.paysystem.list](./sale-pay-system-list.md) логотип не возвращает ||
 || **NEW_WINDOW**
-[`string`](../data-types.md) | Флаг, отвечающий за настройку «Открывать в новом окне». Возможные значения:
+[`string`](../data-types.md) | Настройка «Открывать в новом окне». Возможные значения:
 - `Y` — да
 - `N` — нет
 
-Если не передано, то по умолчанию `N` ||
+Любое значение, кроме `Y`, сохраняется как `N`. Значение по умолчанию — `N` ||
 || **XML_ID**
-[`string`](../data-types.md) | Внешний идентификатор платежной системы. Может быть использован как дополнительный параметр для фильтрации в [sale.paysystem.list](./sale-pay-system-list.md) ||
+[`string`](../data-types.md) | Внешний идентификатор платежной системы, например код в учетной системе. По нему можно искать платежную систему в фильтре метода [sale.paysystem.list](./sale-pay-system-list.md).
+
+По умолчанию — пустое значение ||
 |#
+
+Ключи параметров можно передавать в любом регистре: метод приводит их к верхнему регистру.
 
 ### Возможные значения ключа TYPE
 
 #|
 || **Название** | **Описание** ||
-|| **ORDER** | Параметры ||
-|| **PROPERTY** | Свойства счета ||
-|| **PAYMENT** | Оплата ||
-|| **USER** | Пользователь ||
-|| **VALUE** | Произвольное значение типа строка ||
-|| **Y\N** | Флажок ||
+|| **ORDER** | Поле заказа. Код поля передается в `VALUE` ||
+|| **PROPERTY** | Свойство заказа, для счетов — свойство счета. Идентификатор свойства передается в `VALUE`. Для свойства «Местоположение» можно передать `<ID>_COUNTRY`, `<ID>_REGION` или `<ID>_CITY` ||
+|| **PAYMENT** | Поле оплаты. Код поля передается в `VALUE` ||
+|| **USER** | Поле пользователя-покупателя. Код поля передается в `VALUE` ||
+|| **VALUE** | Произвольное строковое значение из `VALUE`, например идентификатор магазина или секретный ключ ||
+|| **INPUT** | Значение настройки, для которой в `CODES` обработчика задан ключ `INPUT`: для флажка `Y/N` — `Y` или `N`, для списка `ENUM` — ключ из `OPTIONS` ||
 |#
 
 ### Возможные значения ключа VALUE
@@ -111,20 +122,20 @@
 - `PAY_VOUCHER_NUM` — номер ваучера
 - `PAY_VOUCHER_DATE` — дата ваучера
 - `DATE_PAY_BEFORE` — оплатить до
-- `XML_ID` — индентификатор XML
+- `XML_ID` — внешний идентификатор оплаты
 - `PAY_SYSTEM_NAME` — название платежной системы
 - `COMPANY_ID` — код компании
 - `PAY_RETURN_NUM` — номер возврата
 - `PAY_RETURN_DATE` — дата возврата
-- `PAY_RETURN_COMMENT` — коментарий возврата
+- `PAY_RETURN_COMMENT` — комментарий возврата
 ||
 || **USER** | 
-- `ID` — код покупателя,
+- `ID` — код покупателя
 - `LOGIN` — логин
 - `NAME` — имя
 - `SECOND_NAME` — отчество
 - `LAST_NAME` — фамилия
-- `EMAIL` — EMail
+- `EMAIL` — email
 - `PERSONAL_PROFESSION` — профессия
 - `PERSONAL_WWW` — персональный веб-сайт
 - `PERSONAL_ICQ` — номер ICQ
@@ -164,7 +175,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"NAME":"Оплата картой","DESCRIPTION":"Легко оплачивайте покупки картой.","XML_ID":"my_ps_id","PERSON_TYPE_ID":1,"BX_REST_HANDLER":"resthandlercode","ACTIVE":"Y","ENTITY_REGISTRY_TYPE":"ORDER","LOGOTYPE":"/* base64 image */","NEW_WINDOW":"N","SETTINGS":{"REST_SERVICE_ID":{"TYPE":"VALUE","VALUE":"SERVICE ID VALUE"},"REST_SERVICE_KEY":{"TYPE":"VALUE","VALUE":"KEY ID VALUE"},"PAYMENT_ID":{"TYPE":"PAYMENT","VALUE":"ACCOUNT_NUMBER"}}}' \
+    -d '{"NAME":"Оплата картой","DESCRIPTION":"Оплата банковской картой на сайте","XML_ID":"my_ps_id","PERSON_TYPE_ID":1,"BX_REST_HANDLER":"resthandlerform","ACTIVE":"Y","ENTITY_REGISTRY_TYPE":"ORDER","LOGOTYPE":"/* base64 image */","NEW_WINDOW":"N","SETTINGS":{"REST_SERVICE_ID":{"TYPE":"VALUE","VALUE":"shop-001"},"REST_SERVICE_KEY":{"TYPE":"VALUE","VALUE":"a1b2c3d4e5"},"PAYMENT_ID":{"TYPE":"PAYMENT","VALUE":"ACCOUNT_NUMBER"}}}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/sale.paysystem.add
     ```
 
@@ -174,7 +185,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"NAME":"Оплата картой","DESCRIPTION":"Легко оплачивайте покупки картой.","XML_ID":"my_ps_id","PERSON_TYPE_ID":1,"BX_REST_HANDLER":"resthandlercode","ACTIVE":"Y","ENTITY_REGISTRY_TYPE":"ORDER","LOGOTYPE":"/* base64 image */","NEW_WINDOW":"N","SETTINGS":{"REST_SERVICE_ID":{"TYPE":"VALUE","VALUE":"SERVICE ID VALUE"},"REST_SERVICE_KEY":{"TYPE":"VALUE","VALUE":"KEY ID VALUE"},"PAYMENT_ID":{"TYPE":"PAYMENT","VALUE":"ACCOUNT_NUMBER"}},"auth":"**put_access_token_here**"}' \
+    -d '{"NAME":"Оплата картой","DESCRIPTION":"Оплата банковской картой на сайте","XML_ID":"my_ps_id","PERSON_TYPE_ID":1,"BX_REST_HANDLER":"resthandlerform","ACTIVE":"Y","ENTITY_REGISTRY_TYPE":"ORDER","LOGOTYPE":"/* base64 image */","NEW_WINDOW":"N","SETTINGS":{"REST_SERVICE_ID":{"TYPE":"VALUE","VALUE":"shop-001"},"REST_SERVICE_KEY":{"TYPE":"VALUE","VALUE":"a1b2c3d4e5"},"PAYMENT_ID":{"TYPE":"PAYMENT","VALUE":"ACCOUNT_NUMBER"}},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/sale.paysystem.add
     ```
 
@@ -192,11 +203,11 @@
       const response = await $b24.actions.v2.call.make<number>({
         method: 'sale.paysystem.add',
         params: {
-          NAME: 'Card payment',
-          DESCRIPTION: 'Pay for your purchases easily by card.',
+          NAME: 'Оплата картой',
+          DESCRIPTION: 'Оплата банковской картой на сайте',
           XML_ID: 'my_ps_id',
           PERSON_TYPE_ID: 1,
-          BX_REST_HANDLER: 'resthandlercode',
+          BX_REST_HANDLER: 'resthandlerform',
           ACTIVE: 'Y',
           ENTITY_REGISTRY_TYPE: 'ORDER',
           LOGOTYPE: '/* base64 image */',
@@ -204,11 +215,11 @@
           SETTINGS: {
             REST_SERVICE_ID: {
               TYPE: 'VALUE',
-              VALUE: 'SERVICE ID VALUE',
+              VALUE: 'shop-001',
             },
             REST_SERVICE_KEY: {
               TYPE: 'VALUE',
-              VALUE: 'KEY ID VALUE',
+              VALUE: 'a1b2c3d4e5',
             },
             PAYMENT_ID: {
               TYPE: 'PAYMENT',
@@ -246,11 +257,11 @@
           const response = await $b24.actions.v2.call.make({
             method: 'sale.paysystem.add',
             params: {
-              NAME: 'Card payment',
-              DESCRIPTION: 'Pay for your purchases easily by card.',
+              NAME: 'Оплата картой',
+              DESCRIPTION: 'Оплата банковской картой на сайте',
               XML_ID: 'my_ps_id',
               PERSON_TYPE_ID: 1,
-              BX_REST_HANDLER: 'resthandlercode',
+              BX_REST_HANDLER: 'resthandlerform',
               ACTIVE: 'Y',
               ENTITY_REGISTRY_TYPE: 'ORDER',
               LOGOTYPE: '/* base64 image */',
@@ -258,11 +269,11 @@
               SETTINGS: {
                 REST_SERVICE_ID: {
                   TYPE: 'VALUE',
-                  VALUE: 'SERVICE ID VALUE',
+                  VALUE: 'shop-001',
                 },
                 REST_SERVICE_KEY: {
                   TYPE: 'VALUE',
-                  VALUE: 'KEY ID VALUE',
+                  VALUE: 'a1b2c3d4e5',
                 },
                 PAYMENT_ID: {
                   TYPE: 'PAYMENT',
@@ -299,11 +310,11 @@
     settings = {
         "REST_SERVICE_ID": {
             "TYPE": "VALUE",
-            "VALUE": "SERVICE ID VALUE",
+            "VALUE": "shop-001",
         },
         "REST_SERVICE_KEY": {
             "TYPE": "VALUE",
-            "VALUE": "KEY ID VALUE",
+            "VALUE": "a1b2c3d4e5",
         },
         "PAYMENT_ID": {
             "TYPE": "PAYMENT",
@@ -313,11 +324,11 @@
 
     try:
         bitrix_response = client.sale.paysystem.add(
-            name="Card payment",
-            description="Pay for your purchases easily by card.",
+            name="Оплата картой",
+            description="Оплата банковской картой на сайте",
             xml_id="my_ps_id",
             person_type_id=1,
-            bx_rest_handler="resthandlercode",
+            bx_rest_handler="resthandlerform",
             active=True,
             entity_registry_type="ORDER",
             logotype="/* base64 image */",
@@ -350,10 +361,10 @@
                 'sale.paysystem.add',
                 [
                     'NAME'               => 'Оплата картой',
-                    'DESCRIPTION'        => 'Легко оплачивайте покупки картой.',
+                    'DESCRIPTION'        => 'Оплата банковской картой на сайте',
                     'XML_ID'             => 'my_ps_id',
                     'PERSON_TYPE_ID'     => 1,
-                    'BX_REST_HANDLER'    => 'resthandlercode',
+                    'BX_REST_HANDLER'    => 'resthandlerform',
                     'ACTIVE'             => 'Y',
                     'ENTITY_REGISTRY_TYPE' => 'ORDER',
                     'LOGOTYPE'           => '/* base64 image */',
@@ -361,11 +372,11 @@
                     'SETTINGS'           => [
                         'REST_SERVICE_ID' => [
                             'TYPE'  => 'VALUE',
-                            'VALUE' => 'SERVICE ID VALUE',
+                            'VALUE' => 'shop-001',
                         ],
                         'REST_SERVICE_KEY' => [
                             'TYPE'  => 'VALUE',
-                            'VALUE' => 'KEY ID VALUE',
+                            'VALUE' => 'a1b2c3d4e5',
                         ],
                         'PAYMENT_ID'      => [
                             'TYPE'  => 'PAYMENT',
@@ -394,10 +405,10 @@
         "sale.paysystem.add",
         {
             'NAME' : 'Оплата картой',
-            'DESCRIPTION': 'Легко оплачивайте покупки картой.',
+            'DESCRIPTION': 'Оплата банковской картой на сайте',
             'XML_ID': 'my_ps_id',
             'PERSON_TYPE_ID' : 1,
-            'BX_REST_HANDLER' : 'resthandlercode',
+            'BX_REST_HANDLER' : 'resthandlerform',
             'ACTIVE' : 'Y',
             'ENTITY_REGISTRY_TYPE': 'ORDER',
             'LOGOTYPE': '/* base64 image */',
@@ -405,11 +416,11 @@
             'SETTINGS' : {
                 'REST_SERVICE_ID' : {
                     'TYPE' : 'VALUE',
-                    'VALUE' : 'SERVICE ID VALUE'
+                    'VALUE' : 'shop-001'
                 },
                 'REST_SERVICE_KEY' : {
                     'TYPE' : 'VALUE',
-                    'VALUE' : 'KEY ID VALUE'
+                    'VALUE' : 'a1b2c3d4e5'
                 },
                 'PAYMENT_ID': {
                     'TYPE': 'PAYMENT',
@@ -440,10 +451,10 @@
         'sale.paysystem.add',
         [
             'NAME' => 'Оплата картой',
-            'DESCRIPTION' => 'Легко оплачивайте покупки картой.',
+            'DESCRIPTION' => 'Оплата банковской картой на сайте',
             'XML_ID' => 'my_ps_id',
             'PERSON_TYPE_ID' => 1,
-            'BX_REST_HANDLER' => 'resthandlercode',
+            'BX_REST_HANDLER' => 'resthandlerform',
             'ACTIVE' => 'Y',
             'ENTITY_REGISTRY_TYPE' => 'ORDER',
             'LOGOTYPE' => '/* base64 image */',
@@ -451,11 +462,11 @@
             'SETTINGS' => [
                 'REST_SERVICE_ID' => [
                     'TYPE' => 'VALUE',
-                    'VALUE' => 'SERVICE ID VALUE'
+                    'VALUE' => 'shop-001'
                 ],
                 'REST_SERVICE_KEY' => [
                     'TYPE' => 'VALUE',
-                    'VALUE' => 'KEY ID VALUE'
+                    'VALUE' => 'a1b2c3d4e5'
                 ],
                 'PAYMENT_ID' => [
                     'TYPE' => 'PAYMENT',
@@ -476,10 +487,10 @@
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "sale.paysystem.add", b24.Params{
     	"NAME":                 "Оплата картой",
-    	"DESCRIPTION":          "Легко оплачивайте покупки картой.",
+    	"DESCRIPTION":          "Оплата банковской картой на сайте",
     	"XML_ID":               "my_ps_id",
     	"PERSON_TYPE_ID":       1,
-    	"BX_REST_HANDLER":      "resthandlercode",
+    	"BX_REST_HANDLER":      "resthandlerform",
     	"ACTIVE":               "Y",
     	"ENTITY_REGISTRY_TYPE": "ORDER",
     	"LOGOTYPE":             "/* base64 image */",
@@ -487,11 +498,11 @@
     	"SETTINGS": b24.Params{
     		"REST_SERVICE_ID": b24.Params{
     			"TYPE":  "VALUE",
-    			"VALUE": "SERVICE ID VALUE",
+    			"VALUE": "shop-001",
     		},
     		"REST_SERVICE_KEY": b24.Params{
     			"TYPE":  "VALUE",
-    			"VALUE": "KEY ID VALUE",
+    			"VALUE": "a1b2c3d4e5",
     		},
     		"PAYMENT_ID": b24.Params{
     			"TYPE":  "PAYMENT",
@@ -516,17 +527,17 @@
     // REST v1
     let params = json!({
         "NAME": "Оплата картой",
-        "DESCRIPTION": "Легко оплачивайте покупки картой.",
+        "DESCRIPTION": "Оплата банковской картой на сайте",
         "XML_ID": "my_ps_id",
         "PERSON_TYPE_ID": 1,
-        "BX_REST_HANDLER": "resthandlercode",
+        "BX_REST_HANDLER": "resthandlerform",
         "ACTIVE": "Y",
         "ENTITY_REGISTRY_TYPE": "ORDER",
         "LOGOTYPE": "/* base64 image */",
         "NEW_WINDOW": "N",
         "SETTINGS": {
-            "REST_SERVICE_ID": {"TYPE": "VALUE", "VALUE": "SERVICE ID VALUE"},
-            "REST_SERVICE_KEY": {"TYPE": "VALUE", "VALUE": "KEY ID VALUE"},
+            "REST_SERVICE_ID": {"TYPE": "VALUE", "VALUE": "shop-001"},
+            "REST_SERVICE_KEY": {"TYPE": "VALUE", "VALUE": "a1b2c3d4e5"},
             "PAYMENT_ID": {"TYPE": "PAYMENT", "VALUE": "ACCOUNT_NUMBER"}
         }
     });
@@ -541,16 +552,16 @@ HTTP-статус: **200**
 
 ```json
 {
-    "result": 1,
+    "result": 45,
     "time": {
-        "start": 1712132792.910734,
-        "finish": 1712132793.530359,
-        "duration": 0.6196250915527344,
-        "processing": 0.032338857650756836,
-        "date_start": "2024-04-03T10:26:32+02:00",
-        "date_finish": "2024-04-03T10:26:33+02:00",
-        "operating_reset_at": 1705765533,
-        "operating": 3.3076241016387939
+        "start": 1798120320.340386,
+        "finish": 1798120320.643134,
+        "duration": 0.3027482032775879,
+        "processing": 0.277785062789917,
+        "date_start": "2026-12-24T16:52:00+03:00",
+        "date_finish": "2026-12-24T16:52:00+03:00",
+        "operating_reset_at": 1798120920,
+        "operating": 0.2775280475616455
     }
 }
 ```
@@ -561,9 +572,9 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`integer`](../data-types.md) | Идентификатор добавленной платежной системы ||
+[`sale_paysystem.ID`](../sale/data-types.md#sale_paysystem) | Идентификатор добавленной платежной системы. Передайте его в параметр `ID` методов [sale.paysystem.update](./sale-pay-system-update.md), [sale.paysystem.settings.get](./sale-pay-system-settings-get.md) и [sale.paysystem.delete](./sale-pay-system-delete.md) ||
 || **time**
-[`time`](../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
@@ -582,12 +593,13 @@ HTTP-статус: **400**, **403**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Статус** ||
-|| `ACCESS_DENIED` | Недостаточно прав для добавления платежной системы | 403 ||
-|| `ERROR_CHECK_FAILURE` | Не указано значение обязательного поля либо значение одного из полей указано неверно | 400 ||
-|| `ERROR_PAY_SYSTEM_ADD` | Прочие ошибки. Подробную информацию об ошибке смотрите в `error_description` | 400 ||
-|| `ERROR_HANDLER_NOT_FOUND` | Обработчик, указанный в параметре `BX_REST_HANDLER`, не найден | 400 ||
-|| `ERROR_PERSON_TYPE_NOT_FOUND` | Тип плательщика, указанный в параметре `PERSON_TYPE_ID`, не найден | 400 ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `ERROR_CHECK_FAILURE` | Parameter BX_REST_HANDLER is not defined | Не передан параметр `BX_REST_HANDLER` ||
+|| `400` | `ERROR_HANDLER_NOT_FOUND` | Handler not found | Обработчик с кодом из `BX_REST_HANDLER` не найден ||
+|| `400` | `ERROR_CHECK_FAILURE` | Parameter NAME is not defined | Не передан параметр `NAME` или передана пустая строка ||
+|| `400` | `ERROR_PERSON_TYPE_NOT_FOUND` | Incorrect person type id! | Не передан `PERSON_TYPE_ID`, тип плательщика не найден или относится к другому типу привязки `ENTITY_REGISTRY_TYPE` ||
+|| `400` | `ERROR_PAY_SYSTEM_ADD` | Текст ошибки сохранения | Не удалось сохранить платежную систему, текст ошибки — в `error_description` ||
+|| `403` | `ACCESS_DENIED` | Access denied! | У пользователя нет прав администратора CRM или обработчик создан другим приложением ||
 |#
 
 {% include [системные ошибки](../../_includes/system-errors.md) %}

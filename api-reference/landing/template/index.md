@@ -45,6 +45,7 @@
 || `header_footer` | С шапкой и подвалом ||
 || `without_left` | Без левого сайдбара ||
 || `without_right` | Без правого сайдбара ||
+|| `header_only` | Только с шапкой ||
 |#
 
 ## Как работают включаемые области
@@ -59,25 +60,29 @@
 
 - `#AREA_2#` — вторая дополнительная область
 
-Чтобы настроить области, нужно знать:
+Если удалить страницу, назначенную в область, ее привязка удаляется вместе с ней.
 
-- идентификатор сайта или страницы, для которых сохраняется привязка, и идентификатор страницы, которую нужно подставить в область. Идентификатор сайта можно получить методом [landing.site.getList](../site/landing-site-get-list.md), а идентификатор страницы — методом [landing.landing.getList](../page/methods/landing-landing-get-list.md)
+## Порядок работы
 
-- номер области из `CONTENT` шаблона. Поле `CONTENT` возвращает метод [landing.template.getlist](./landing-template-get-list.md), а его структура описана в статье [Поля шаблона представления](./fields.md)
+1. Получите шаблоны методом [landing.template.getlist](./landing-template-get-list.md) с `select` `["ID", "XML_ID", "AREA_COUNT", "CONTENT"]`. В `CONTENT` найдите макросы `#AREA_N#`: число `N` — номер области, который передается ключом в `data`. Структура поля описана в статье [Поля шаблона представления](./fields.md)
 
-- итоговый набор привязок для чтения или записи. Нужные методы перечислены в [обзоре ниже](#all-methods)
+2. Получите идентификатор сайта методом [landing.site.getList](../site/landing-site-get-list.md) или страницы методом [landing.landing.getList](../page/methods/landing-landing-get-list.md). Тем же методом найдите страницу, которую нужно подставить в область. Если шаблон еще не выбран, передайте его `ID` в поле `TPL_ID` сайта или страницы
+
+3. Сохраните привязки методом [landing.template.setSiteRef](./landing-template-set-site-ref.md) для сайта или [landing.template.setLandingRef](./landing-template-set-landing-ref.md) для страницы. В `data` передайте полный набор привязок объектом, например `{"1": 614, "2": 615}`: области, которых нет в `data`, будут отвязаны
+
+4. Проверьте результат методом [landing.template.getSiteRef](./landing-template-get-site-ref.md) или [landing.template.getLandingRef](./landing-template-get-landing-ref.md). Метод вернет объект вида `{"1": "614", "2": "615"}`, а если привязок нет — `true`. Если набор не совпадает с переданным, проверьте номера областей, идентификаторы страниц и право «изменение настроек»: при ошибке в них метод установки все равно возвращает `true`
 
 ## Обзор методов {#all-methods}
 
 > Scope: [`landing`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: в зависимости от метода
+> Кто может выполнять метод: `landing.template.getlist` — пользователь с доступом к разделу «Сайты и магазины», `getSiteRef` и `getLandingRef` — с правом «просмотр» сайта, `setSiteRef` и `setLandingRef` — с правом «изменение настроек» сайта или страницы
 
 ### Шаблоны представления
 
 #|
 || **Метод** | **Описание** ||
-|| [landing.template.getlist](./landing-template-get-list.md) | Получает список шаблонов представления ||
+|| [landing.template.getlist](./landing-template-get-list.md) | Получает список шаблонов представления с [полями шаблона](./fields.md) ||
 |#
 
 ### Включаемые области сайта

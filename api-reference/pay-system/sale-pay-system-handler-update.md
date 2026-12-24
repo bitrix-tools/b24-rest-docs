@@ -13,7 +13,7 @@
 >
 > Кто может выполнять метод: администратор CRM (право «Разрешить изменять настройки»)
 
-Метод обновляет REST-обработчик платежной системы.
+Метод `sale.paysystem.handler.update` обновляет REST-обработчик платежной системы.
 
 ## Параметры метода
 
@@ -23,9 +23,9 @@
 || **Название**
 `тип` | **Описание** ||
 || **ID***
-[`sale_paysystem_handler.ID`](../sale/data-types.md) | Идентификатор REST-обработчика ||
+[`sale_paysystem_handler.ID`](../sale/data-types.md#sale_paysystem_handler) | Идентификатор REST-обработчика. Идентификатор возвращает метод [sale.paysystem.handler.add](./sale-pay-system-handler-add.md), список обработчиков — метод [sale.paysystem.handler.list](./sale-pay-system-handler-list.md) ||
 || **FIELDS***
-[`object`](../data-types.md) | Набор значений для обновления (подробное описание приведено [ниже](#parametr-fields)) ||
+[`object`](../data-types.md) | Набор значений для обновления (подробное описание приведено [ниже](#parametr-fields)). Обновляются только переданные поля ||
 |#
 
 ### Параметр FIELDS
@@ -34,14 +34,24 @@
 || **Название**
 `тип` | **Описание** ||
 || **NAME**
-[`string`](../data-types.md) | Название обработчика ||
+[`string`](../data-types.md) | Название обработчика, от 1 до 255 символов ||
 || **CODE**
-[`string`](../data-types.md) | Уникальный код обработчика в системе ||
+[`string`](../data-types.md) | Код обработчика, до 50 символов. Должен быть уникальным среди всех обработчиков Битрикс24. Ограничения на символы такие же, как в [sale.paysystem.handler.add](./sale-pay-system-handler-add.md) ||
 || **SETTINGS**
-[`object`](../data-types.md) | Настройки обработчика. Формат аналогичен формату в [sale.paysystem.handler.add](./sale-pay-system-handler-add.md) ||
+[`object`](../data-types.md) | Настройки обработчика. Формат аналогичен параметру `SETTINGS` в [sale.paysystem.handler.add](./sale-pay-system-handler-add.md#parametr-settings).
+
+Объект заменяет сохраненные настройки целиком: передавайте `CODES`, режим работы `FORM_DATA`, `CHECKOUT_DATA` или `IFRAME_DATA` и остальные ключи, даже если они не меняются. Текущие настройки возвращает метод [sale.paysystem.handler.list](./sale-pay-system-handler-list.md): возьмите из него `SETTINGS`, измените нужные ключи и передайте объект целиком ||
 || **SORT**
-[`integer`](../data-types.md) | Сортировка ||
+[`integer`](../data-types.md) | Сортировка. Если не передать, текущее значение не меняется ||
 |#
+
+{% note warning "" %}
+
+При обновлении метод проверяет в `SETTINGS` только `CLIENT_TYPE` и описание полей `FIELDS` в режимах работы. Наличие `CODES` и `ACTION_URI` не проверяется: если их не передать, они будут удалены из настроек.
+
+Если изменить `CODE`, платежные системы, созданные с этим обработчиком, сохранят старый код и потеряют связь с обработчиком. Меняйте код, только если платежных систем с обработчиком нет. Проверить это можно методом [sale.paysystem.list](./sale-pay-system-list.md) с фильтром по `ACTION_FILE`.
+
+{% endnote %}
 
 ## Примеры кода
 
@@ -55,7 +65,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"ID":3,"FIELDS":{"CODE":"newresthandlercode","NAME":"Новое название обработчика","SORT":200,"SETTINGS":{"CURRENCY":["RUB","BYN"],"FORM_DATA":{"ACTION_URI":"http://example.com/payment_form.php","METHOD":"POST","PARAMS":{"serviceid":"REST_SERVICE_ID_2","invoiceNumber":"PAYMENT_ID_2","Sum":"PAYMENT_SHOULD_PAY_2","customer":"PAYMENT_BUYER_ID_2"},"CODES":{"REST_SERVICE_ID_2":{"NAME":"Номер магазина","DESCRIPTION":"Номер магазина","SORT":"100"},"REST_SERVICE_KEY_2":{"NAME":"Секретный ключ","DESCRIPTION":"Секретный ключ","SORT":"300"},"PAYMENT_ID_2":{"NAME":"Номер оплаты","SORT":"400","GROUP":"PAYMENT","DEFAULT":{"PROVIDER_KEY":"PAYMENT","PROVIDER_VALUE":"ACCOUNT_NUMBER"}},"PAYMENT_SHOULD_PAY_2":{"NAME":"Сумма оплаты","SORT":"600","GROUP":"PAYMENT","DEFAULT":{"PROVIDER_KEY":"PAYMENT","PROVIDER_VALUE":"SUM"}},"PS_CHANGE_STATUS_PAY_2":{"NAME":"Автоматическая смена статуса оплаты","SORT":"700","INPUT":{"TYPE":"Y/N"}},"PAYMENT_BUYER_ID_2":{"NAME":"Код покупателя","SORT":"1000","GROUP":"PAYMENT","DEFAULT":{"PROVIDER_KEY":"ORDER","PROVIDER_VALUE":"USER_ID"}}}}}}' \
+    -d '{"ID":3,"FIELDS":{"CODE":"newresthandlercode","NAME":"Новое название обработчика","SORT":200,"SETTINGS":{"CURRENCY":["RUB","BYN"],"FORM_DATA":{"ACTION_URI":"http://example.com/payment_form.php","METHOD":"POST","FIELDS":{"serviceid":{"CODE":"REST_SERVICE_ID_2"},"invoiceNumber":{"CODE":"PAYMENT_ID_2","VISIBLE":"Y"},"Sum":{"CODE":"PAYMENT_SHOULD_PAY_2"},"customer":{"CODE":"PAYMENT_BUYER_ID_2"}}},"CODES":{"REST_SERVICE_ID_2":{"NAME":"Номер магазина","DESCRIPTION":"Номер магазина","SORT":"100"},"REST_SERVICE_KEY_2":{"NAME":"Секретный ключ","DESCRIPTION":"Секретный ключ","SORT":"300"},"PAYMENT_ID_2":{"NAME":"Номер оплаты","SORT":"400","GROUP":"PAYMENT","DEFAULT":{"PROVIDER_KEY":"PAYMENT","PROVIDER_VALUE":"ACCOUNT_NUMBER"}},"PAYMENT_SHOULD_PAY_2":{"NAME":"Сумма оплаты","SORT":"600","GROUP":"PAYMENT","DEFAULT":{"PROVIDER_KEY":"PAYMENT","PROVIDER_VALUE":"SUM"}},"PS_CHANGE_STATUS_PAY_2":{"NAME":"Автоматическая смена статуса оплаты","SORT":"700","INPUT":{"TYPE":"Y/N"}},"PAYMENT_BUYER_ID_2":{"NAME":"Код покупателя","SORT":"1000","GROUP":"PAYMENT","DEFAULT":{"PROVIDER_KEY":"ORDER","PROVIDER_VALUE":"USER_ID"}}}}}}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/sale.paysystem.handler.update
     ```
 
@@ -65,7 +75,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"ID":3,"FIELDS":{"CODE":"newresthandlercode","NAME":"Новое название обработчика","SORT":200,"SETTINGS":{"CURRENCY":["RUB","BYN"],"FORM_DATA":{"ACTION_URI":"http://example.com/payment_form.php","METHOD":"POST","PARAMS":{"serviceid":"REST_SERVICE_ID_2","invoiceNumber":"PAYMENT_ID_2","Sum":"PAYMENT_SHOULD_PAY_2","customer":"PAYMENT_BUYER_ID_2"},"CODES":{"REST_SERVICE_ID_2":{"NAME":"Номер магазина","DESCRIPTION":"Номер магазина","SORT":"100"},"REST_SERVICE_KEY_2":{"NAME":"Секретный ключ","DESCRIPTION":"Секретный ключ","SORT":"300"},"PAYMENT_ID_2":{"NAME":"Номер оплаты","SORT":"400","GROUP":"PAYMENT","DEFAULT":{"PROVIDER_KEY":"PAYMENT","PROVIDER_VALUE":"ACCOUNT_NUMBER"}},"PAYMENT_SHOULD_PAY_2":{"NAME":"Сумма оплаты","SORT":"600","GROUP":"PAYMENT","DEFAULT":{"PROVIDER_KEY":"PAYMENT","PROVIDER_VALUE":"SUM"}},"PS_CHANGE_STATUS_PAY_2":{"NAME":"Автоматическая смена статуса оплаты","SORT":"700","INPUT":{"TYPE":"Y/N"}},"PAYMENT_BUYER_ID_2":{"NAME":"Код покупателя","SORT":"1000","GROUP":"PAYMENT","DEFAULT":{"PROVIDER_KEY":"ORDER","PROVIDER_VALUE":"USER_ID"}}}}},"auth":"**put_access_token_here**"}' \
+    -d '{"ID":3,"FIELDS":{"CODE":"newresthandlercode","NAME":"Новое название обработчика","SORT":200,"SETTINGS":{"CURRENCY":["RUB","BYN"],"FORM_DATA":{"ACTION_URI":"http://example.com/payment_form.php","METHOD":"POST","FIELDS":{"serviceid":{"CODE":"REST_SERVICE_ID_2"},"invoiceNumber":{"CODE":"PAYMENT_ID_2","VISIBLE":"Y"},"Sum":{"CODE":"PAYMENT_SHOULD_PAY_2"},"customer":{"CODE":"PAYMENT_BUYER_ID_2"}}},"CODES":{"REST_SERVICE_ID_2":{"NAME":"Номер магазина","DESCRIPTION":"Номер магазина","SORT":"100"},"REST_SERVICE_KEY_2":{"NAME":"Секретный ключ","DESCRIPTION":"Секретный ключ","SORT":"300"},"PAYMENT_ID_2":{"NAME":"Номер оплаты","SORT":"400","GROUP":"PAYMENT","DEFAULT":{"PROVIDER_KEY":"PAYMENT","PROVIDER_VALUE":"ACCOUNT_NUMBER"}},"PAYMENT_SHOULD_PAY_2":{"NAME":"Сумма оплаты","SORT":"600","GROUP":"PAYMENT","DEFAULT":{"PROVIDER_KEY":"PAYMENT","PROVIDER_VALUE":"SUM"}},"PS_CHANGE_STATUS_PAY_2":{"NAME":"Автоматическая смена статуса оплаты","SORT":"700","INPUT":{"TYPE":"Y/N"}},"PAYMENT_BUYER_ID_2":{"NAME":"Код покупателя","SORT":"1000","GROUP":"PAYMENT","DEFAULT":{"PROVIDER_KEY":"ORDER","PROVIDER_VALUE":"USER_ID"}}}}},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/sale.paysystem.handler.update
     ```
 
@@ -93,11 +103,11 @@
               FORM_DATA: {
                 ACTION_URI: 'http://example.com/payment_form.php',
                 METHOD: 'POST',
-                PARAMS: {
-                  serviceid: 'REST_SERVICE_ID_2',
-                  invoiceNumber: 'PAYMENT_ID_2',
-                  Sum: 'PAYMENT_SHOULD_PAY_2',
-                  customer: 'PAYMENT_BUYER_ID_2',
+                FIELDS: {
+                  serviceid: { CODE: 'REST_SERVICE_ID_2' },
+                  invoiceNumber: { CODE: 'PAYMENT_ID_2', VISIBLE: 'Y' },
+                  Sum: { CODE: 'PAYMENT_SHOULD_PAY_2' },
+                  customer: { CODE: 'PAYMENT_BUYER_ID_2' },
                 },
               },
               CODES: {
@@ -189,11 +199,11 @@
                   FORM_DATA: {
                     ACTION_URI: 'http://example.com/payment_form.php',
                     METHOD: 'POST',
-                    PARAMS: {
-                      serviceid: 'REST_SERVICE_ID_2',
-                      invoiceNumber: 'PAYMENT_ID_2',
-                      Sum: 'PAYMENT_SHOULD_PAY_2',
-                      customer: 'PAYMENT_BUYER_ID_2',
+                    FIELDS: {
+                      serviceid: { CODE: 'REST_SERVICE_ID_2' },
+                      invoiceNumber: { CODE: 'PAYMENT_ID_2', VISIBLE: 'Y' },
+                      Sum: { CODE: 'PAYMENT_SHOULD_PAY_2' },
+                      customer: { CODE: 'PAYMENT_BUYER_ID_2' },
                     },
                   },
                   CODES: {
@@ -283,11 +293,11 @@
             "FORM_DATA": {
                 "ACTION_URI": "http://example.com/payment_form.php",
                 "METHOD": "POST",
-                "PARAMS": {
-                    "serviceid": "REST_SERVICE_ID_2",
-                    "invoiceNumber": "PAYMENT_ID_2",
-                    "Sum": "PAYMENT_SHOULD_PAY_2",
-                    "customer": "PAYMENT_BUYER_ID_2",
+                "FIELDS": {
+                    "serviceid": {"CODE": "REST_SERVICE_ID_2"},
+                    "invoiceNumber": {"CODE": "PAYMENT_ID_2", "VISIBLE": "Y"},
+                    "Sum": {"CODE": "PAYMENT_SHOULD_PAY_2"},
+                    "customer": {"CODE": "PAYMENT_BUYER_ID_2"},
                 },
             },
             "CODES": {
@@ -379,11 +389,11 @@
                             'FORM_DATA' => [
                                 'ACTION_URI' => 'http://example.com/payment_form.php',
                                 'METHOD'     => 'POST',
-                                'PARAMS'     => [
-                                    'serviceid'    => 'REST_SERVICE_ID_2',
-                                    'invoiceNumber' => 'PAYMENT_ID_2',
-                                    'Sum'          => 'PAYMENT_SHOULD_PAY_2',
-                                    'customer'     => 'PAYMENT_BUYER_ID_2',
+                                'FIELDS'     => [
+                                    'serviceid'     => ['CODE' => 'REST_SERVICE_ID_2'],
+                                    'invoiceNumber' => ['CODE' => 'PAYMENT_ID_2', 'VISIBLE' => 'Y'],
+                                    'Sum'           => ['CODE' => 'PAYMENT_SHOULD_PAY_2'],
+                                    'customer'      => ['CODE' => 'PAYMENT_BUYER_ID_2'],
                                 ],
                             ],
                             'CODES'    => [
@@ -467,11 +477,11 @@
                     "FORM_DATA": {
                         "ACTION_URI": "http://example.com/payment_form.php",
                         "METHOD": "POST",
-                        "PARAMS": {
-                            "serviceid": "REST_SERVICE_ID_2",
-                            "invoiceNumber": "PAYMENT_ID_2",
-                            "Sum": "PAYMENT_SHOULD_PAY_2",
-                            "customer": "PAYMENT_BUYER_ID_2"
+                        "FIELDS": {
+                            "serviceid": {"CODE": "REST_SERVICE_ID_2"},
+                            "invoiceNumber": {"CODE": "PAYMENT_ID_2", "VISIBLE": "Y"},
+                            "Sum": {"CODE": "PAYMENT_SHOULD_PAY_2"},
+                            "customer": {"CODE": "PAYMENT_BUYER_ID_2"}
                         }
                     },
                     "CODES": {
@@ -553,11 +563,11 @@
                     'FORM_DATA' => [
                         'ACTION_URI' => 'http://example.com/payment_form.php',
                         'METHOD' => 'POST',
-                        'PARAMS' => [
-                            'serviceid' => 'REST_SERVICE_ID_2',
-                            'invoiceNumber' => 'PAYMENT_ID_2',
-                            'Sum' => 'PAYMENT_SHOULD_PAY_2',
-                            'customer' => 'PAYMENT_BUYER_ID_2'
+                        'FIELDS' => [
+                            'serviceid' => ['CODE' => 'REST_SERVICE_ID_2'],
+                            'invoiceNumber' => ['CODE' => 'PAYMENT_ID_2', 'VISIBLE' => 'Y'],
+                            'Sum' => ['CODE' => 'PAYMENT_SHOULD_PAY_2'],
+                            'customer' => ['CODE' => 'PAYMENT_BUYER_ID_2']
                         ]
                     ],
                     'CODES' => [
@@ -631,54 +641,54 @@
                 "FORM_DATA": {
                     "ACTION_URI": "http://example.com/payment_form.php",
                     "METHOD": "POST",
-                    "PARAMS": {
-                        "serviceid": "REST_SERVICE_ID_2",
-                        "invoiceNumber": "PAYMENT_ID_2",
-                        "Sum": "PAYMENT_SHOULD_PAY_2",
-                        "customer": "PAYMENT_BUYER_ID_2"
+                    "FIELDS": {
+                        "serviceid": {"CODE": "REST_SERVICE_ID_2"},
+                        "invoiceNumber": {"CODE": "PAYMENT_ID_2", "VISIBLE": "Y"},
+                        "Sum": {"CODE": "PAYMENT_SHOULD_PAY_2"},
+                        "customer": {"CODE": "PAYMENT_BUYER_ID_2"}
+                    }
+                },
+                "CODES": {
+                    "REST_SERVICE_ID_2": {
+                        "NAME": "Номер магазина",
+                        "DESCRIPTION": "Номер магазина",
+                        "SORT": "100"
                     },
-                    "CODES": {
-                        "REST_SERVICE_ID_2": {
-                            "NAME": "Номер магазина",
-                            "DESCRIPTION": "Номер магазина",
-                            "SORT": "100"
-                        },
-                        "REST_SERVICE_KEY_2": {
-                            "NAME": "Секретный ключ",
-                            "DESCRIPTION": "Секретный ключ",
-                            "SORT": "300"
-                        },
-                        "PAYMENT_ID_2": {
-                            "NAME": "Номер оплаты",
-                            "SORT": "400",
-                            "GROUP": "PAYMENT",
-                            "DEFAULT": {
-                                "PROVIDER_KEY": "PAYMENT",
-                                "PROVIDER_VALUE": "ACCOUNT_NUMBER"
-                            }
-                        },
-                        "PAYMENT_SHOULD_PAY_2": {
-                            "NAME": "Сумма оплаты",
-                            "SORT": "600",
-                            "GROUP": "PAYMENT",
-                            "DEFAULT": {
-                                "PROVIDER_KEY": "PAYMENT",
-                                "PROVIDER_VALUE": "SUM"
-                            }
-                        },
-                        "PS_CHANGE_STATUS_PAY_2": {
-                            "NAME": "Автоматическая смена статуса оплаты",
-                            "SORT": "700",
-                            "INPUT": {"TYPE": "Y/N"}
-                        },
-                        "PAYMENT_BUYER_ID_2": {
-                            "NAME": "Код покупателя",
-                            "SORT": "1000",
-                            "GROUP": "PAYMENT",
-                            "DEFAULT": {
-                                "PROVIDER_KEY": "ORDER",
-                                "PROVIDER_VALUE": "USER_ID"
-                            }
+                    "REST_SERVICE_KEY_2": {
+                        "NAME": "Секретный ключ",
+                        "DESCRIPTION": "Секретный ключ",
+                        "SORT": "300"
+                    },
+                    "PAYMENT_ID_2": {
+                        "NAME": "Номер оплаты",
+                        "SORT": "400",
+                        "GROUP": "PAYMENT",
+                        "DEFAULT": {
+                            "PROVIDER_KEY": "PAYMENT",
+                            "PROVIDER_VALUE": "ACCOUNT_NUMBER"
+                        }
+                    },
+                    "PAYMENT_SHOULD_PAY_2": {
+                        "NAME": "Сумма оплаты",
+                        "SORT": "600",
+                        "GROUP": "PAYMENT",
+                        "DEFAULT": {
+                            "PROVIDER_KEY": "PAYMENT",
+                            "PROVIDER_VALUE": "SUM"
+                        }
+                    },
+                    "PS_CHANGE_STATUS_PAY_2": {
+                        "NAME": "Автоматическая смена статуса оплаты",
+                        "SORT": "700",
+                        "INPUT": {"TYPE": "Y/N"}
+                    },
+                    "PAYMENT_BUYER_ID_2": {
+                        "NAME": "Код покупателя",
+                        "SORT": "1000",
+                        "GROUP": "PAYMENT",
+                        "DEFAULT": {
+                            "PROVIDER_KEY": "ORDER",
+                            "PROVIDER_VALUE": "USER_ID"
                         }
                     }
                 }
@@ -716,7 +726,7 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`boolean`](../data-types.md) | Результат обновления REST-обработчика ||
+[`boolean`](../data-types.md) | `true`, если обработчик обновлен. Метод возвращает `true` и при пустом объекте `FIELDS`. Проверить сохраненные значения можно методом [sale.paysystem.handler.list](./sale-pay-system-handler-list.md) ||
 || **time**
 [`time`](../data-types.md) | Информация о времени выполнения запроса ||
 |#
@@ -737,17 +747,17 @@ HTTP-статус: **400**, **403**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Статус** ||
-|| `ACCESS_DENIED` | Доступ запрещен. Приложение пытается изменить обработчик, добавленный другим приложением, либо недостаточно прав для обновления обработчика | 403 ||
-|| `ERROR_CHECK_FAILURE` | Возможные причины:
-- не указано значение поля `ID` либо `FIELDS`
-- `FIELDS[SETTINGS]` передан не объектом или в нем указан недопустимый `CLIENT_TYPE`
-- в `FORM_DATA`, `CHECKOUT_DATA` или `IFRAME_DATA` параметр `FIELDS` передан не объектом — `Parameter SETTINGS[<режим>][FIELDS] is invalid`
-- описание поля формы не объект, в нем нет ключа `CODE` или `CODE` — пустая строка — `Parameter SETTINGS[<режим>][FIELDS] contains invalid field` | 400 ||
-|| `ERROR_HANDLER_NOT_FOUND` | Обработчик с указанным `ID` не найден | 400 ||
-|| `ERROR_HANDLER_UPDATE` | Прочие ошибки. Подробную информацию об ошибке смотрите в `error_description` | 400 ||
-|| `ERROR_HANDLER_ALREADY_EXIST` | Handler already exists! Обработчик с кодом, указанным в параметре `CODE`, уже существует | 400 ||
-|| `ERROR_UNEXPECTED_ANSWER` | Неожиданный ответ сервера | 400 ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `403` | `ACCESS_DENIED` | Access denied! | У пользователя нет прав администратора CRM или приложение изменяет обработчик, добавленный другим приложением ||
+|| `400` | `ERROR_CHECK_FAILURE` | Parameter FIELDS is not defined | Не передан параметр `FIELDS` или он передан не объектом ||
+|| `400` | `ERROR_CHECK_FAILURE` | Parameter FIELDS[SETTINGS] is invalid | `FIELDS.SETTINGS` передан не объектом ||
+|| `400` | `ERROR_CHECK_FAILURE` | Parameter value FIELDS[SETTINGS][CLIENT_TYPE] is invalid | В `CLIENT_TYPE` передано значение, отличное от `b2c` и `b2b` ||
+|| `400` | `ERROR_CHECK_FAILURE` | Parameter SETTINGS[FORM_DATA][FIELDS] is invalid | `FIELDS` в режиме работы передан не объектом. Для `CHECKOUT_DATA` и `IFRAME_DATA` в тексте ошибки указан соответствующий ключ ||
+|| `400` | `ERROR_CHECK_FAILURE` | Parameter SETTINGS[FORM_DATA][FIELDS] contains invalid field | Описание поля в `FIELDS` не объект, в нем нет ключа `CODE` или `CODE` — пустая строка. Для `CHECKOUT_DATA` и `IFRAME_DATA` в тексте ошибки указан соответствующий ключ ||
+|| `400` | `ERROR_CHECK_FAILURE` | Parameter CODE contains invalid characters | В `FIELDS.CODE` передана пустая строка или недопустимые символы ||
+|| `400` | `ERROR_HANDLER_NOT_FOUND` | Handler not found | Не передан `ID` или обработчик с таким `ID` не найден ||
+|| `400` | `ERROR_HANDLER_ALREADY_EXIST` | Handler already exists! | Другой обработчик с кодом из `FIELDS.CODE` уже существует ||
+|| `400` | `ERROR_HANDLER_UPDATE` | Значение поля "NAME" недостаточно длинное. Минимальная длина: 1. | В `FIELDS.NAME` передана пустая строка. Если `FIELDS.CODE` длиннее 50 символов, метод возвращает этот код с текстом `Для значения поля "CODE" превышена максимальная длина: 50.` ||
 |#
 
 {% include [системные ошибки](../../_includes/system-errors.md) %}

@@ -40,7 +40,9 @@
 }
 ```
 
-Список доступных полей описан [ниже](#params) ||
+Список доступных полей описан [ниже](#params).
+
+Если не передать `params` или передать пустой объект `{}`, метод вернет все поля всех шаблонов портала, включая неактивные ||
 |#
 
 ### Параметр params {#params}
@@ -53,19 +55,23 @@
 
 Если параметр не передан, метод возвращает все доступные поля шаблона.
 
-Поля вида `CREATED_BY.NAME` не поддерживаются ||
+Поля вида `CREATED_BY.NAME` не поддерживаются. Неизвестное поле в `select` приводит к ошибке `SYSTEM_ERROR` ||
 || **filter**
 [`object`](../../data-types.md) | Фильтр по полям из [полей объекта Шаблон представления](./fields.md).
 
 Если параметр не передан, метод возвращает все шаблоны текущего портала, включая неактивные.
 
-Поля вида `CREATED_BY.NAME` не поддерживаются ||
+Перед именем поля можно указать оператор: `=` — равно, `!` — не равно, `>`, `>=`, `<`, `<=` — сравнение. Чтобы выбрать несколько значений, передайте массив, например `{"=XML_ID": ["empty", "header_only"]}`. Ищите шаблоны по `XML_ID`, а не по `TITLE`: в базе название хранится не в том виде, в каком приходит в ответе, поэтому фильтр по `TITLE` ничего не находит.
+
+Поля вида `CREATED_BY.NAME` не поддерживаются. Неизвестное поле в `filter` приводит к ошибке `SYSTEM_ERROR` ||
 || **order**
 [`object`](../../data-types.md) | Сортировка в формате `{"FIELD": "ASC"}` или `{"FIELD": "DESC"}`.
 
-Можно передать несколько полей. Если параметр не передан, метод не задает собственную сортировку ||
+Можно передать несколько полей. Если параметр не передан, шаблоны приходят по возрастанию `ID` ||
 || **group**
-[`array`](../../data-types.md) | Массив имен полей для группировки, например `["ACTIVE"]` или `["ACTIVE", "SORT"]`.
+[`string[]`](../../data-types.md) | Массив имен полей для группировки, например `["ACTIVE"]` или `["ACTIVE", "SORT"]`.
+
+Метод возвращает уникальные сочетания значений полей из `select`. Указывайте в `select` только поля группировки: если в `select` есть `ID` или `select` не передан, каждый шаблон придет отдельной строкой и группировка ничего не даст.
 
 Вычисляемые поля через `runtime` не поддерживаются ||
 || **limit**
@@ -162,11 +168,8 @@
     }
 
     try {
-      // landing.template.getlist returns a single page (max 50 records). For the whole result set
-      // use a list helper: $b24.actions.v2.callList.make() returns every record as one
-      // array, $b24.actions.v2.fetchList.make() yields them in chunks (async generator).
-      // NOTE: the list helpers do not accept `order` (it is excluded from their params, so
-      // passing it is a TS error) — keep this call.make + `start` variant when sort matters.
+      // landing.template.getlist returns all matching templates unless `limit` is set;
+      // page through the result with `limit` and `offset`, not `start`
       const response = await $b24.actions.v2.call.make<TemplateItem[]>({
         method: 'landing.template.getlist',
         params: {
@@ -217,11 +220,8 @@
           // Initialize the SDK inside a Bitrix24 frame
           const $b24 = await B24Js.initializeB24Frame()
 
-          // landing.template.getlist returns a single page (max 50 records). For the whole result set
-          // use a list helper: $b24.actions.v2.callList.make() returns every record as one
-          // array, $b24.actions.v2.fetchList.make() yields them in chunks (async generator).
-          // NOTE: the list helpers do not accept `order` (it is excluded from their params, so
-          // passing it is a TS error) — keep this call.make + `start` variant when sort matters.
+          // landing.template.getlist returns all matching templates unless `limit` is set;
+          // page through the result with `limit` and `offset`, not `start`
           const response = await $b24.actions.v2.call.make({
             method: 'landing.template.getlist',
             params: {
@@ -504,19 +504,19 @@ HTTP-статус: **200**
     "result": [
         {
             "ID": "1",
-            "TITLE": "С шапкой и подвалом",
-            "XML_ID": "header_footer",
+            "TITLE": "Пустой",
+            "XML_ID": "empty",
             "SORT": "100",
             "ACTIVE": "Y",
-            "DATE_MODIFY": "10/10/2022 03:25:30 pm"
+            "DATE_MODIFY": "04/20/2020 01:48:10 pm"
         },
         {
-            "ID": "2",
+            "ID": "3",
             "TITLE": "С сайдбаром слева",
             "XML_ID": "sidebar_left",
             "SORT": "200",
             "ACTIVE": "Y",
-            "DATE_MODIFY": "10/10/2022 03:25:30 pm"
+            "DATE_MODIFY": "04/20/2020 01:48:10 pm"
         }
     ],
     "time": {
@@ -551,9 +551,9 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **FIELD**
-[`string`](../../data-types.md) \| [`integer`](../../data-types.md) \| `null` | Поле шаблона представления из [полей объекта Шаблон представления](./fields.md), если оно попало в выборку.
+[`string`](../../data-types.md) | Поле шаблона представления из [полей объекта Шаблон представления](./fields.md), если оно попало в выборку. Все значения приходят строками, в том числе числовые поля `ID`, `SORT` и `AREA_COUNT`. Чтобы узнать номера областей шаблона, добавьте в `select` поля `AREA_COUNT` и `CONTENT`: в `CONTENT` области обозначены макросами `#AREA_1#`, `#AREA_2#` и далее.
 
-Для полей `DATE_CREATE` и `DATE_MODIFY` метод всегда возвращает строку, например `04/20/2020 12:48:10 pm` ||
+Для полей `DATE_CREATE` и `DATE_MODIFY` метод всегда возвращает строку, например `04/20/2020 01:48:10 pm` ||
 |#
 
 Особенности ответа:
@@ -577,10 +577,10 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `ACCESS_DENIED` | Недостаточно прав для работы с разделом «Сайты и магазины» ||
-|| `TYPE_ERROR` | Ошибка типа данных при обработке параметров вызова ||
-|| `SYSTEM_ERROR` | Внутренняя ошибка при выполнении метода ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `ACCESS_DENIED` | Недостаточно прав. | У пользователя нет доступа к разделу «Сайты и магазины» ||
+|| `400` | `TYPE_ERROR` | Неверный тип аргумента вызова: params | `params` передан не объектом, например строкой ||
+|| `400` | `SYSTEM_ERROR` | Внутренняя ошибка. Подробности записаны в журнал событий. | В `select` или `filter` передано несуществующее поле ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

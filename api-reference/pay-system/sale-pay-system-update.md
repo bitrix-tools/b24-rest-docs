@@ -13,7 +13,7 @@
 >
 > Кто может выполнять метод: администратор CRM (право «Разрешить изменять настройки»)
 
-Метод изменяет платежную систему.
+Метод `sale.paysystem.update` изменяет платежную систему, которая работает через REST-обработчик.
 
 ## Параметры метода
 
@@ -23,9 +23,13 @@
 || **Название**
 `тип` | **Описание** ||
 || **ID***
-[`sale_paysystem.ID`](../sale/data-types.md) | Идентификатор платежной системы ||
+[`sale_paysystem.ID`](../sale/data-types.md#sale_paysystem) | Идентификатор платежной системы. Его возвращает метод [sale.paysystem.add](./sale-pay-system-add.md), получить идентификаторы существующих платежных систем можно методом [sale.paysystem.list](./sale-pay-system-list.md).
+
+Метод изменяет только платежные системы с REST-обработчиком. Для системных платежных систем, например с обработчиком `bill` или `inner`, метод вернет ошибку `ACCESS_DENIED` ||
 || **FIELDS**
-[`object`](../data-types.md) | Объект, содержащий новые значения полей (подробное описание приведено [ниже](#parametr-fields)) ||
+[`object`](../data-types.md) | Новые значения полей платежной системы [(подробное описание)](#parametr-fields).
+
+Передавайте только поля, которые нужно изменить. Если параметр не передан, метод ничего не меняет и возвращает `true` ||
 |#
 
 ### Параметр FIELDS
@@ -34,28 +38,38 @@
 || **Название**
 `тип` | **Описание** ||
 || **NAME**
-[`string`](../data-types.md) | Название платежной системы ||
+[`string`](../data-types.md) | Название платежной системы. Заголовок `PSA_NAME` при этом не меняется ||
 || **DESCRIPTION**
 [`string`](../data-types.md) | Описание платежной системы ||
 || **PERSON_TYPE_ID**
-[`sale_person_type.id`](../sale/data-types.md) | Идентификатор типа плательщика ||
+[`sale_person_type.id`](../sale/data-types.md#sale_person_type) | Идентификатор типа плательщика. Получить идентификаторы можно методом [sale.persontype.list](../sale/person-type/sale-person-type-list.md).
+
+Тип плательщика должен относиться к типу привязки `ENTITY_REGISTRY_TYPE` платежной системы, иначе метод вернет ошибку `ERROR_PERSON_TYPE_NOT_FOUND` ||
 || **BX_REST_HANDLER**
-[`sale_paysystem_handler.CODE`](../sale/data-types.md#sale_paysystem_handler) | Код REST-обработчика, указанный при добавлении обработчика методом [sale.paysystem.handler.add](./sale-pay-system-handler-add.md) ||
+[`sale_paysystem_handler.CODE`](../sale/data-types.md#sale_paysystem_handler) | Код REST-обработчика — параметр `CODE` метода [sale.paysystem.handler.add](./sale-pay-system-handler-add.md).
+
+Получить коды обработчиков можно методом [sale.paysystem.handler.list](./sale-pay-system-handler-list.md) ||
 || **ACTIVE**
-[`string`](../data-types.md) | Индикатор активности платежной системы. Возможные значения:
-- `Y` — да
-- `N` — нет
-||
+[`string`](../data-types.md) | Активность платежной системы. Возможные значения:
+- `Y` — активна
+- `N` — неактивна
+
+С другим значением метод ничего не сохраняет и возвращает `false` без описания ошибки ||
 || **LOGOTYPE**
-[`string`](../data-types.md) | Логотип платежной системы (картинка в формате Base64) ||
+[`string`](../data-types.md) | Логотип платежной системы — содержимое изображения в Base64 без префикса `data:`. Вместо строки можно передать массив `["имя_файла.png", "содержимое в Base64"]`, чтобы задать имя файла ||
 || **NEW_WINDOW**
-[`string`](../data-types.md) | Флаг, отвечающий за настройку «Открывать в новом окне». Возможные значения:
+[`string`](../data-types.md) | Настройка «Открывать в новом окне». Возможные значения:
 - `Y` — да
 - `N` — нет
-||
+
+С другим значением метод ничего не сохраняет и возвращает `false` без описания ошибки ||
 || **XML_ID**
-[`string`](../data-types.md) | Внешний идентификатор платежной системы ||
+[`string`](../data-types.md) | Внешний идентификатор платежной системы, например код в учетной системе ||
 |#
+
+Тип привязки `ENTITY_REGISTRY_TYPE` и настройки обработчика метод не меняет: эти поля в `FIELDS` игнорируются. Настройки обработчика изменяет метод [sale.paysystem.settings.update](./sale-pay-system-settings-update.md).
+
+Ключи параметров можно передавать в любом регистре: метод приводит их к верхнему регистру.
 
 ## Примеры кода
 
@@ -69,7 +83,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"ID":12,"FIELDS":{"NAME":"Новое название платёжной системы","DESCRIPTION":"Новое описание платёжной системы","PERSON_TYPE_ID":1,"BX_REST_HANDLER":"resthandlercode","ACTIVE":"Y","NEW_WINDOW":"N","LOGOTYPE":"/* base64 image */"}}' \
+    -d '{"ID":45,"FIELDS":{"NAME":"Оплата картой онлайн","DESCRIPTION":"Оплата банковской картой на сайте и в приложении","PERSON_TYPE_ID":1,"BX_REST_HANDLER":"resthandlerform","ACTIVE":"Y","NEW_WINDOW":"N","LOGOTYPE":"/* base64 image */"}}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/sale.paysystem.update
     ```
 
@@ -79,7 +93,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"ID":12,"FIELDS":{"NAME":"Новое название платёжной системы","DESCRIPTION":"Новое описание платёжной системы","PERSON_TYPE_ID":1,"BX_REST_HANDLER":"resthandlercode","ACTIVE":"Y","NEW_WINDOW":"N","LOGOTYPE":"/* base64 image */"},"auth":"**put_access_token_here**"}' \
+    -d '{"ID":45,"FIELDS":{"NAME":"Оплата картой онлайн","DESCRIPTION":"Оплата банковской картой на сайте и в приложении","PERSON_TYPE_ID":1,"BX_REST_HANDLER":"resthandlerform","ACTIVE":"Y","NEW_WINDOW":"N","LOGOTYPE":"/* base64 image */"},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/sale.paysystem.update
     ```
 
@@ -97,12 +111,12 @@
       const response = await $b24.actions.v2.call.make<boolean>({
         method: 'sale.paysystem.update',
         params: {
-          ID: 12,
+          ID: 45,
           FIELDS: {
-            NAME: 'New payment system name',
-            DESCRIPTION: 'New payment system description',
+            NAME: 'Оплата картой онлайн',
+            DESCRIPTION: 'Оплата банковской картой на сайте и в приложении',
             PERSON_TYPE_ID: 1,
-            BX_REST_HANDLER: 'resthandlercode',
+            BX_REST_HANDLER: 'resthandlerform',
             ACTIVE: 'Y',
             NEW_WINDOW: 'N',
             LOGOTYPE: '/* base64 image */',
@@ -138,12 +152,12 @@
           const response = await $b24.actions.v2.call.make({
             method: 'sale.paysystem.update',
             params: {
-              ID: 12,
+              ID: 45,
               FIELDS: {
-                NAME: 'New payment system name',
-                DESCRIPTION: 'New payment system description',
+                NAME: 'Оплата картой онлайн',
+                DESCRIPTION: 'Оплата банковской картой на сайте и в приложении',
                 PERSON_TYPE_ID: 1,
-                BX_REST_HANDLER: 'resthandlercode',
+                BX_REST_HANDLER: 'resthandlerform',
                 ACTIVE: 'Y',
                 NEW_WINDOW: 'N',
                 LOGOTYPE: '/* base64 image */',
@@ -176,10 +190,10 @@
     from b24pysdk.errors import BitrixAPIError, BitrixSDKException
 
     fields = {
-        "NAME": "New payment system name",
-        "DESCRIPTION": "New payment system description",
+        "NAME": "Оплата картой онлайн",
+        "DESCRIPTION": "Оплата банковской картой на сайте и в приложении",
         "PERSON_TYPE_ID": 1,
-        "BX_REST_HANDLER": "resthandlercode",
+        "BX_REST_HANDLER": "resthandlerform",
         "ACTIVE": "Y",
         "NEW_WINDOW": "N",
         "LOGOTYPE": "/* base64 image */",
@@ -187,7 +201,7 @@
 
     try:
         bitrix_response = client.sale.paysystem.update(
-            bitrix_id=12,
+            bitrix_id=45,
             fields=fields,
         ).response
         result = bitrix_response.result
@@ -215,12 +229,12 @@
             ->call(
                 'sale.paysystem.update',
                 [
-                    'ID'          => 12,
+                    'ID'          => 45,
                     'FIELDS'      => [
-                        'NAME'           => 'Новое название платёжной системы',
-                        'DESCRIPTION'    => 'Новое описание платёжной системы',
+                        'NAME'           => 'Оплата картой онлайн',
+                        'DESCRIPTION'    => 'Оплата банковской картой на сайте и в приложении',
                         'PERSON_TYPE_ID' => 1,
-                        'BX_REST_HANDLER' => 'resthandlercode',
+                        'BX_REST_HANDLER' => 'resthandlerform',
                         'ACTIVE'         => 'Y',
                         'NEW_WINDOW'     => 'N',
                         'LOGOTYPE'       => '/* base64 image */',
@@ -245,12 +259,12 @@
     ```js
     BX24.callMethod('sale.paysystem.update',
     {
-        "ID": 12,
+        "ID": 45,
         "FIELDS": {
-            "NAME": "Новое название платёжной системы",
-            "DESCRIPTION": "Новое описание платёжной системы",
+            "NAME": "Оплата картой онлайн",
+            "DESCRIPTION": "Оплата банковской картой на сайте и в приложении",
             "PERSON_TYPE_ID": 1,
-            "BX_REST_HANDLER": 'resthandlercode',
+            "BX_REST_HANDLER": 'resthandlerform',
             "ACTIVE": 'Y',
             'NEW_WINDOW': 'N',
             'LOGOTYPE': '/* base64 image */',
@@ -278,12 +292,12 @@
     $result = CRest::call(
         'sale.paysystem.update',
         [
-            'ID' => 12,
+            'ID' => 45,
             'FIELDS' => [
-                'NAME' => 'Новое название платёжной системы',
-                'DESCRIPTION' => 'Новое описание платёжной системы',
+                'NAME' => 'Оплата картой онлайн',
+                'DESCRIPTION' => 'Оплата банковской картой на сайте и в приложении',
                 'PERSON_TYPE_ID' => 1,
-                'BX_REST_HANDLER' => 'resthandlercode',
+                'BX_REST_HANDLER' => 'resthandlerform',
                 'ACTIVE' => 'Y',
                 'NEW_WINDOW' => 'N',
                 'LOGOTYPE' => '/* base64 image */',
@@ -301,12 +315,12 @@
     ```go
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "sale.paysystem.update", b24.Params{
-    	"ID": 12,
+    	"ID": 45,
     	"FIELDS": b24.Params{
-    		"NAME":            "Новое название платёжной системы",
-    		"DESCRIPTION":     "Новое описание платёжной системы",
+    		"NAME":            "Оплата картой онлайн",
+    		"DESCRIPTION":     "Оплата банковской картой на сайте и в приложении",
     		"PERSON_TYPE_ID":  1,
-    		"BX_REST_HANDLER": "resthandlercode",
+    		"BX_REST_HANDLER": "resthandlerform",
     		"ACTIVE":          "Y",
     		"NEW_WINDOW":      "N",
     		"LOGOTYPE":        "/* base64 image */",
@@ -328,12 +342,12 @@
     ```rust
     // REST v1
     let params = json!({
-        "ID": 12,
+        "ID": 45,
         "FIELDS": {
-            "NAME": "Новое название платёжной системы",
-            "DESCRIPTION": "Новое описание платёжной системы",
+            "NAME": "Оплата картой онлайн",
+            "DESCRIPTION": "Оплата банковской картой на сайте и в приложении",
             "PERSON_TYPE_ID": 1,
-            "BX_REST_HANDLER": "resthandlercode",
+            "BX_REST_HANDLER": "resthandlerform",
             "ACTIVE": "Y",
             "NEW_WINDOW": "N",
             "LOGOTYPE": "/* base64 image */"
@@ -352,14 +366,14 @@ HTTP-статус: **200**
 {
     "result": true,
     "time": {
-        "start": 1712135335.026931,
-        "finish": 1712135335.407762,
-        "duration": 0.3808310031890869,
-        "processing": 0.0336611270904541,
-        "date_start": "2024-04-03T11:08:55+02:00",
-        "date_finish": "2024-04-03T11:08:55+02:00",
-        "operating_reset_at": 1705765533,
-        "operating": 3.3076241016387939
+        "start": 1798120596.177908,
+        "finish": 1798120596.403364,
+        "duration": 0.22545599937438965,
+        "processing": 0.1989898681640625,
+        "date_start": "2026-12-24T16:56:36+03:00",
+        "date_finish": "2026-12-24T16:56:36+03:00",
+        "operating_reset_at": 1798120920,
+        "operating": 0.4447958469390869
     }
 }
 ```
@@ -370,9 +384,13 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`boolean`](../data-types.md) | Результат обновления платежной системы ||
+[`boolean`](../data-types.md) | Результат обновления:
+- `true` — изменения сохранены
+- `false` — изменения не сохранены, например из-за недопустимого значения `ACTIVE` или `NEW_WINDOW`
+
+Проверить новые значения можно методом [sale.paysystem.list](./sale-pay-system-list.md) ||
 || **time**
-[`time`](../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
@@ -381,8 +399,8 @@ HTTP-статус: **400**, **403**
 
 ```json
 {
-    "error": "ERROR_HANDLER_NOT_FOUND",
-    "error_description": "Handler not found"
+    "error": "ERROR_PAY_SYSTEM_NOT_FOUND",
+    "error_description": "Pay system not found"
 }
 ```
 
@@ -391,12 +409,12 @@ HTTP-статус: **400**, **403**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Статус** ||
-|| `ACCESS_DENIED` | Доступ запрещен. Приложение пытается изменить платежную систему, добавленную другим приложением, либо недостаточно прав для изменения платежной системы | 403 ||
-|| `ERROR_HANDLER_NOT_FOUND` | Обработчик, указанный в параметре `BX_REST_HANDLER`, не найден | 400 ||
-|| `ERROR_PERSON_TYPE_NOT_FOUND` | Тип плательщика, указанный в параметре `PERSON_TYPE_ID`, не найден | 400 ||
-|| `ERROR_PAY_SYSTEM_NOT_FOUND` | Платежная система с указанным `ID` не найдена | 400 ||
-|| `ERROR_CHECK_FAILURE` | Не указан параметр `ID` | 400 ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `ERROR_HANDLER_NOT_FOUND` | Handler not found | Обработчик с кодом из `FIELDS.BX_REST_HANDLER` не найден ||
+|| `400` | `ERROR_CHECK_FAILURE` | Parameter ID is not defined | Не передан параметр `ID` или передано нечисловое значение ||
+|| `400` | `ERROR_PAY_SYSTEM_NOT_FOUND` | Pay system not found | Платежная система с указанным `ID` не найдена ||
+|| `400` | `ERROR_PERSON_TYPE_NOT_FOUND` | Incorrect person type id! | Тип плательщика из `FIELDS.PERSON_TYPE_ID` не найден или относится к другому типу привязки ||
+|| `403` | `ACCESS_DENIED` | Access denied! | У пользователя нет прав администратора CRM, платежная система системная или ее обработчик создан другим приложением ||
 |#
 
 {% include [системные ошибки](../../_includes/system-errors.md) %}

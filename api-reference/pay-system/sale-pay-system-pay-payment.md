@@ -11,11 +11,9 @@
 
 > Scope: [`pay_system`](../scopes/permissions.md)
 >
-> Кто может выполнять метод: пользователь с правами на создание и редактирование заказов в CRM
+> Кто может выполнять метод: пользователь с правом на создание или изменение заказов в CRM
 
-Метод служит для оплаты заказа через конкретную платежную систему. Он вызывается после обработки ответа от платежной системы.
-
-Для выполнения оплаты в системе должна существовать оплата, привязанная к указанной платежной системе.
+Метод `sale.paysystem.pay.payment` отмечает оплату заказа оплаченной после того, как платежный сервис подтвердил платеж.
 
 ## Параметры метода
 
@@ -25,12 +23,40 @@
 || **Название**
 `тип` | **Описание** ||
 || **PAYMENT_ID***
-[`sale_order_payment.id`](../sale/data-types.md) | Идентификатор оплаты
+[`sale_order_payment.id`](../sale/data-types.md#sale_order_payment) | Идентификатор оплаты, которую нужно отметить оплаченной. Получить идентификатор можно методом [sale.payment.list](../sale/payment/sale-payment-list.md).
+
+Оплата должна быть привязана к платежной системе из `PAY_SYSTEM_ID`: в поле `paySystemId` оплаты должен стоять этот идентификатор. Заказ оплаты не должен быть отменен
 ||
 || **PAY_SYSTEM_ID***
-[`sale_paysystem.ID`](../sale/data-types.md) | Идентификатор платежной системы
+[`sale_paysystem.ID`](../sale/data-types.md#sale_paysystem) | Идентификатор платежной системы, через которую прошла оплата. Получить идентификатор можно методом [sale.paysystem.list](./sale-pay-system-list.md)
+||
+|| **PS_INVOICE_ID**
+[`string`](../data-types.md) | Идентификатор платежа в платежном сервисе. Сохраняется в поле `psInvoiceId` оплаты
+||
+|| **PS_STATUS_CODE**
+[`string`](../data-types.md) | Код статуса платежа в платежном сервисе, например `succeeded`. Сохраняется в поле `psStatusCode` оплаты. По умолчанию `Y`
+||
+|| **PS_STATUS_DESCRIPTION**
+[`string`](../data-types.md) | Описание статуса платежа. Сохраняется в поле `psStatusDescription` оплаты
+||
+|| **PS_STATUS_MESSAGE**
+[`string`](../data-types.md) | Сообщение платежного сервиса о платеже. Сохраняется в поле `psStatusMessage` оплаты
+||
+|| **PS_SUM**
+[`double`](../data-types.md) | Сумма, которую подтвердил платежный сервис. Сохраняется в поле `psSum` оплаты. Сумму оплаты `sum` параметр не меняет
+||
+|| **PS_CURRENCY**
+[`string`](../data-types.md) | Валюта суммы `PS_SUM`, например `RUB`. Сохраняется в поле `psCurrency` оплаты
+||
+|| **PS_CARD_NUMBER**
+[`string`](../data-types.md) | Маскированный номер карты, которой оплатил покупатель, например `220220******4242`
+||
+|| **PS_RECURRING_TOKEN**
+[`string`](../data-types.md) | Токен платежного сервиса для повторных списаний без участия покупателя
 ||
 |#
+
+Параметры с префиксом `PS_` необязательны. Метод сохраняет их в оплате вместе с признаком `psStatus` = `Y`, датой ответа платежного сервиса `psResponseDate` и датой оплаты `payVoucherDate`. Проверить сохраненные данные можно методом [sale.payment.get](../sale/payment/sale-payment-get.md).
 
 ## Примеры кода
 
@@ -44,7 +70,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"PAYMENT_ID":1,"PAY_SYSTEM_ID":1}' \
+    -d '{"PAYMENT_ID":673,"PAY_SYSTEM_ID":45,"PS_INVOICE_ID":"txn_20261224_0042","PS_STATUS_CODE":"succeeded","PS_SUM":100,"PS_CURRENCY":"RUB"}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/sale.paysystem.pay.payment
     ```
 
@@ -54,7 +80,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"PAYMENT_ID":1,"PAY_SYSTEM_ID":1,"auth":"**put_access_token_here**"}' \
+    -d '{"PAYMENT_ID":673,"PAY_SYSTEM_ID":45,"PS_INVOICE_ID":"txn_20261224_0042","PS_STATUS_CODE":"succeeded","PS_SUM":100,"PS_CURRENCY":"RUB","auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/sale.paysystem.pay.payment
     ```
 
@@ -72,8 +98,12 @@
       const response = await $b24.actions.v2.call.make<boolean>({
         method: 'sale.paysystem.pay.payment',
         params: {
-          PAYMENT_ID: 1,
-          PAY_SYSTEM_ID: 1,
+          PAYMENT_ID: 673,
+          PAY_SYSTEM_ID: 45,
+          PS_INVOICE_ID: 'txn_20261224_0042',
+          PS_STATUS_CODE: 'succeeded',
+          PS_SUM: 100,
+          PS_CURRENCY: 'RUB',
         },
         requestId: Text.getUuidRfc4122()
       })
@@ -105,8 +135,12 @@
           const response = await $b24.actions.v2.call.make({
             method: 'sale.paysystem.pay.payment',
             params: {
-              PAYMENT_ID: 1,
-              PAY_SYSTEM_ID: 1,
+              PAYMENT_ID: 673,
+              PAY_SYSTEM_ID: 45,
+              PS_INVOICE_ID: 'txn_20261224_0042',
+              PS_STATUS_CODE: 'succeeded',
+              PS_SUM: 100,
+              PS_CURRENCY: 'RUB',
             },
             requestId: B24Js.Text.getUuidRfc4122()
           })
@@ -136,8 +170,8 @@
 
     try:
         bitrix_response = client.sale.paysystem.pay.payment(
-            payment_id=1,
-            paysystem_id=1,
+            payment_id=673,
+            paysystem_id=45,
         ).response
         result = bitrix_response.result
         print(result)
@@ -164,8 +198,12 @@
             ->call(
                 'sale.paysystem.pay.payment',
                 [
-                    'PAYMENT_ID'    => 1,
-                    'PAY_SYSTEM_ID' => 1,
+                    'PAYMENT_ID'     => 673,
+                    'PAY_SYSTEM_ID'  => 45,
+                    'PS_INVOICE_ID'  => 'txn_20261224_0042',
+                    'PS_STATUS_CODE' => 'succeeded',
+                    'PS_SUM'         => 100,
+                    'PS_CURRENCY'    => 'RUB',
                 ]
             );
     
@@ -183,8 +221,12 @@
 
     ```js
     BX24.callMethod('sale.paysystem.pay.payment', {
-            "PAYMENT_ID": 1,
-            "PAY_SYSTEM_ID": 1,
+            "PAYMENT_ID": 673,
+            "PAY_SYSTEM_ID": 45,
+            "PS_INVOICE_ID": "txn_20261224_0042",
+            "PS_STATUS_CODE": "succeeded",
+            "PS_SUM": 100,
+            "PS_CURRENCY": "RUB",
         }, 
         function(result) 
         { 
@@ -208,8 +250,12 @@
     $result = CRest::call(
         'sale.paysystem.pay.payment',
         [
-            'PAYMENT_ID' => 1,
-            'PAY_SYSTEM_ID' => 1
+            'PAYMENT_ID' => 673,
+            'PAY_SYSTEM_ID' => 45,
+            'PS_INVOICE_ID' => 'txn_20261224_0042',
+            'PS_STATUS_CODE' => 'succeeded',
+            'PS_SUM' => 100,
+            'PS_CURRENCY' => 'RUB'
         ]
     );
 
@@ -223,8 +269,12 @@
     ```go
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "sale.paysystem.pay.payment", b24.Params{
-    	"PAYMENT_ID":    1,
-    	"PAY_SYSTEM_ID": 1,
+    	"PAYMENT_ID":     673,
+    	"PAY_SYSTEM_ID":  45,
+    	"PS_INVOICE_ID":  "txn_20261224_0042",
+    	"PS_STATUS_CODE": "succeeded",
+    	"PS_SUM":         100,
+    	"PS_CURRENCY":    "RUB",
     })
     if err != nil {
     	return fmt.Errorf("sale.paysystem.pay.payment: %w", err)
@@ -241,7 +291,14 @@
 
     ```rust
     // REST v1
-    let params = json!({"PAYMENT_ID": 1, "PAY_SYSTEM_ID": 1});
+    let params = json!({
+        "PAYMENT_ID": 673,
+        "PAY_SYSTEM_ID": 45,
+        "PS_INVOICE_ID": "txn_20261224_0042",
+        "PS_STATUS_CODE": "succeeded",
+        "PS_SUM": 100,
+        "PS_CURRENCY": "RUB"
+    });
     let result: Value = client.call_json("sale.paysystem.pay.payment", &params).await?;
     ```
 
@@ -273,9 +330,11 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`boolean`](../data-types.md) | Результат оплаты заказа ||
+[`boolean`](../data-types.md) | `true` — оплата отмечена оплаченной: поле `paid` оплаты принимает значение `Y`, в `datePaid` записывается время вызова.
+
+Повторный вызов для уже оплаченной оплаты тоже возвращает `true`. Снять отметку об оплате можно методом [sale.payment.update](../sale/payment/sale-payment-update.md) ||
 || **time**
-[`time`](../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
@@ -284,8 +343,8 @@ HTTP-статус: **400**, **403**
 
 ```json
 {
-    "error": "ERROR_CHECK_FAILURE",
-    "error_description": "Pay system not found"
+    "error": "ERROR_PROCESS_REQUEST_RESULT",
+    "error_description": "Заказ №1203 отменен"
 }
 ```
 
@@ -294,10 +353,13 @@ HTTP-статус: **400**, **403**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Статус** ||
-|| `ACCESS_DENIED` | Недостаточно прав для изменения статуса оплаты | 403 ||
-|| `ERROR_CHECK_FAILURE` | Не указано значение одного из обязательных полей, не найдена указанная платежная система либо не найдена оплата с указанным `ID` и указанной платежной системой (детали смотрите в описании ошибки) | 400 ||
-|| `ERROR_PROCESS_REQUEST_RESULT` | Ошибка при обработке запроса платежной системой (детали смотрите в описании ошибки) | 400 ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `403` | `ACCESS_DENIED` | Access denied! | Нет права на создание или изменение заказов ||
+|| `400` | `ERROR_CHECK_FAILURE` | Empty field PAY_SYSTEM_ID! | Не передан параметр `PAY_SYSTEM_ID` ||
+|| `400` | `ERROR_CHECK_FAILURE` | Pay system not found | Платежная система с указанным `PAY_SYSTEM_ID` не найдена. Методы `sale.paysystem.update` и `sale.paysystem.delete` в этом случае возвращают другой код — `ERROR_PAY_SYSTEM_NOT_FOUND` ||
+|| `400` | `ERROR_CHECK_FAILURE` | Empty field PAYMENT_ID | Не передан параметр `PAYMENT_ID` ||
+|| `400` | `ERROR_CHECK_FAILURE` | Payment with ID=673 and PAY_SYSTEM_ID=45 not found | Оплата не найдена или привязана к другой платежной системе. В тексте ошибки указаны переданные идентификаторы ||
+|| `400` | `ERROR_PROCESS_REQUEST_RESULT` | Заказ №1203 отменен | Заказ, к которому относится оплата, отменен. В тексте ошибки указан номер заказа ||
 |#
 
 {% include [системные ошибки](../../_includes/system-errors.md) %}
@@ -315,3 +377,4 @@ HTTP-статус: **400**, **403**
 - [{#T}](./sale-pay-system-settings-get.md)
 - [{#T}](./sale-pay-system-settings-update.md)
 - [{#T}](./sale-pay-system-settings-payment-get.md)
+- [{#T}](../sale/payment/sale-payment-get.md)

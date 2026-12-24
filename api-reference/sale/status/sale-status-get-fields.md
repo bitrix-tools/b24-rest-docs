@@ -32,7 +32,7 @@
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
     -d '{}' \
-    https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/sale.status.getfields
+    https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/sale.status.getFields
     ```
 
 - cURL (OAuth)
@@ -42,7 +42,7 @@
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
     -d '{"auth":"**put_access_token_here**"}' \
-    https://**put_your_bitrix24_address**/rest/sale.status.getfields
+    https://**put_your_bitrix24_address**/rest/sale.status.getFields
     ```
 
 - JS (TS)
@@ -69,7 +69,7 @@
 
     try {
       const response = await $b24.actions.v2.call.make<StatusFieldsResult>({
-        method: 'sale.status.getfields',
+        method: 'sale.status.getFields',
         params: {},
         requestId: Text.getUuidRfc4122()
       })
@@ -99,7 +99,7 @@
           const $b24 = await B24Js.initializeB24Frame()
 
           const response = await $b24.actions.v2.call.make({
-            method: 'sale.status.getfields',
+            method: 'sale.status.getFields',
             params: {},
             requestId: B24Js.Text.getUuidRfc4122()
           })
@@ -152,7 +152,7 @@
         $response = $b24Service
             ->core
             ->call(
-                'sale.status.getfields',
+                'sale.status.getFields',
                 []
             );
     
@@ -170,7 +170,7 @@
 
     ```js
     BX24.callMethod(
-        "sale.status.getfields", {},
+        "sale.status.getFields", {},
         function(result) {
             if (result.error()) {
                 console.error(result.error());
@@ -186,7 +186,7 @@
     ```php
     require_once('crest.php');
 
-    $result = CRest::call('sale.status.getfields', []);
+    $result = CRest::call('sale.status.getFields', []);
 
     echo '<PRE>';
     print_r($result);
@@ -197,9 +197,9 @@
 
     ```go
     // client и ctx уже созданы — см. раздел «SDK для Go»
-    res, err := client.Core().Call(ctx, "sale.status.getfields", nil, b24.WithIdempotent())
+    res, err := client.Core().Call(ctx, "sale.status.getFields", nil, b24.WithIdempotent())
     if err != nil {
-    	return fmt.Errorf("sale.status.getfields: %w", err)
+    	return fmt.Errorf("sale.status.getFields: %w", err)
     }
 
     // Метод заворачивает ответ в объект с ключом "status".
@@ -215,7 +215,7 @@
 
     ```rust
     // REST v1
-    let result: Value = client.call_json("sale.status.getfields", &()).await?;
+    let result: Value = client.call_json("sale.status.getFields", &()).await?;
     ```
 
 {% endlist %}
@@ -285,7 +285,9 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../data-types.md) | Корневой элемент ответа ||
 || **status**
-[`object`](../../data-types.md) | Объект в формате `{"field_1": "value_1", ... "field_N": "value_N"}`, где `field` — идентификатор поля объекта [sale_status](../data-types.md), а `value` — объект типа [rest_field_description](../data-types.md)
+[`object`](../../data-types.md) | Объект в формате `{"field_1": "value_1", ... "field_N": "value_N"}`, где `field` — идентификатор поля объекта [sale_status](../data-types.md#sale_status), а `value` — объект типа [rest_field_description](../data-types.md#rest_field_description). Вложен в `result`.
+
+Поле `id` имеет признак `isImmutable: true`: после создания статуса идентификатор изменить нельзя, можно только создать новый статус
 ||
 || **time**
 [`time`](../../data-types.md) | Информация о времени выполнения запроса ||
@@ -297,8 +299,8 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error":0,
-    "error_description":"error"
+    "error":200040300010,
+    "error_description":"Access Denied"
 }
 ```
 
@@ -307,9 +309,8 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `200040300010` | Недостаточно прав для чтения доступных полей статусов ||
-|| `0` | Другие ошибки (например, фатальные ошибки) ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `200040300010` | Access Denied | Нет права на чтение модуля магазина ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

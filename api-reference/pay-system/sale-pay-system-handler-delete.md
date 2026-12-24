@@ -13,7 +13,7 @@
 >
 > Кто может выполнять метод: администратор CRM (право «Разрешить изменять настройки»)
 
-Метод удаляет REST-обработчик платежной системы.
+Метод `sale.paysystem.handler.delete` удаляет REST-обработчик платежной системы.
 
 ## Параметры метода
 
@@ -23,8 +23,10 @@
 || **Название**
 `тип` | **Описание** ||
 || **ID***
-[`sale_paysystem_handler.ID`](../sale/data-types.md) | Идентификатор REST-обработчика ||
+[`sale_paysystem_handler.ID`](../sale/data-types.md#sale_paysystem_handler) | Идентификатор REST-обработчика. Идентификатор возвращает метод [sale.paysystem.handler.add](./sale-pay-system-handler-add.md), список обработчиков — метод [sale.paysystem.handler.list](./sale-pay-system-handler-list.md) ||
 |#
+
+Обработчик нельзя удалить, пока есть платежные системы, созданные с ним. Найдите их методом [sale.paysystem.list](./sale-pay-system-list.md) с фильтром по `ACTION_FILE`, равному коду обработчика, и удалите методом [sale.paysystem.delete](./sale-pay-system-delete.md).
 
 ## Примеры кода
 
@@ -262,7 +264,7 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`boolean`](../data-types.md) | Результат удаления REST-обработчика ||
+[`boolean`](../data-types.md) | `true`, если обработчик удален ||
 || **time**
 [`time`](../data-types.md) | Информация о времени выполнения запроса ||
 |#
@@ -273,8 +275,8 @@ HTTP-статус: **400**, **403**
 
 ```json
 {
-    "error": "ERROR_HANDLER_NOT_FOUND",
-    "error_description": "Handler not found"
+    "error": "ERROR_PAY_SYSTEM_DELETE",
+    "error_description": "Pay system with handler RESTHANDLERFORM exists!"
 }
 ```
 
@@ -283,11 +285,11 @@ HTTP-статус: **400**, **403**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Статус** ||
-|| `ACCESS_DENIED` | Недостаточно прав для удаления обработчика | 403 ||
-|| `ERROR_PAY_SYSTEM_DELETE` | Не указано значение поля `ID` либо на портале остались кассы, привязанные к этому обработчику | 400 ||
-|| `ERROR_HANDLER_NOT_FOUND` | Обработчик с указанным `ID` не найден | 400 ||
-|| `ERROR_HANDLER_DELETE` | Прочие ошибки. Подробную информацию об ошибке смотрите в `error_description` | 400 ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `403` | `ACCESS_DENIED` | Access denied! | У пользователя нет прав администратора CRM или приложение удаляет обработчик, добавленный другим приложением ||
+|| `400` | `ERROR_HANDLER_NOT_FOUND` | Handler not found | Не передан `ID` или обработчик с таким `ID` не найден ||
+|| `400` | `ERROR_PAY_SYSTEM_DELETE` | Pay system with handler RESTHANDLERFORM exists! | Есть платежные системы, созданные с этим обработчиком. В тексте ошибки указан код обработчика в верхнем регистре ||
+|| `400` | `ERROR_HANDLER_DELETE` | Зависит от причины | Не удалось удалить запись обработчика из базы данных после всех проверок метода. Своих проверок на этом шаге у метода нет: в `error_description` возвращаются сообщения слоя данных, объединенные переводом строки ||
 |#
 
 {% include [системные ошибки](../../_includes/system-errors.md) %}

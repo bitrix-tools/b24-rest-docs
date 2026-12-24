@@ -43,7 +43,7 @@
 
 Имя метод ищет сначала в адресной книге почты пользователя, затем среди сотрудников. Если найдено несколько совпадений или ни одного, метод вернет ошибку `RESOLVE_RECIPIENTS_ERROR`. Чтобы не зависеть от поиска, передавайте e-mail.
 
-Адреса из адресной книги можно получить методом [mail.recipient.listContacts](../recipient/mail-recipient-listcontacts.md), адреса сотрудников — методом [mail.recipient.listEmployees](../recipient/mail-recipient-listemployees.md) ||
+Адреса из адресной книги можно получить методом [mail.recipient.listcontacts](../recipient/mail-recipient-listcontacts.md), адреса сотрудников — методом [mail.recipient.listemployees](../recipient/mail-recipient-listemployees.md) ||
 || **subject***
 [`string`](../../data-types.md) | Тема письма. Пустая строка не допускается ||
 || **body***

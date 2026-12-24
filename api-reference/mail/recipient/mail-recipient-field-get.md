@@ -50,8 +50,11 @@
 - `filterable` — признак доступности в фильтре
 - `sortable` — признак доступности в сортировке
 - `editable` — признак редактируемости
+- `editableGroups` — группы редактируемости
 - `multiple` — признак множественного значения
-- `elementType` — тип элемента для составных полей ||
+- `elementType` — тип элемента для составных полей
+
+Если параметр не передан, метод возвращает все свойства описания ||
 |#
 
 ## Примеры кода
@@ -60,7 +63,7 @@
 
 {% note info "" %}
 
-Вызов нового api отличается добавлением параметра `/api/` в запросе:
+Вызов нового API отличается добавлением параметра `/api/` в запросе:
 
 `https://{адрес_установки}/rest/api/{id_пользователя}/{токен_вебхука}/mail.recipient.field.get`
 
@@ -240,7 +243,7 @@
 
 - BX24.js
 
-    SDK пока не поддерживают в вызовах адрес /rest/api/. Используйте прямые HTTP-запросы, например, через curl, fetch.
+    SDK пока не поддерживает вызовы по адресу `/rest/api/`. Используйте прямой HTTP-запрос, например через cURL или fetch.
 
     ```js
     BX24.callMethod(
@@ -262,7 +265,7 @@
 
 - PHP CRest
 
-    SDK пока не поддерживают в вызовах адрес /rest/api/. Используйте прямые HTTP-запросы, например, через curl, fetch.
+    SDK пока не поддерживает вызовы по адресу `/rest/api/`. Используйте прямой HTTP-запрос, например через cURL или fetch.
 
     ```php
     require_once('crest.php');
@@ -341,8 +344,8 @@ HTTP-статус: **200**
         "finish": 1769780771.081992,
         "duration": 0.08199191093444824,
         "processing": 0,
-        "date_start": "2026-05-25T16:46:11+03:00",
-        "date_finish": "2026-05-25T16:46:11+03:00",
+        "date_start": "2026-01-30T16:46:11+03:00",
+        "date_finish": "2026-01-30T16:46:11+03:00",
         "operating_reset_at": 1769781371,
         "operating": 0
     }
@@ -357,7 +360,9 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../data-types.md) | Объект с данными ответа ||
 || **item**
-[`object`](../../data-types.md) | Объект с описанием поля. Структура ответа зависит от `select` ||
+[`object`](../../data-types.md) | Объект с описанием поля. Структура ответа зависит от `select`.
+
+У всех полей получателя `filterable` и `sortable` равны `false`: фильтра и сортировки у методов получателей нет ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -396,11 +401,11 @@ HTTP-статус: **400**
 
 #### Ошибки нахождения данных
 
-Код ошибки: `BITRIX_REST_V3_REALISATION_EXCEPTION_FIELDNOTFOUNDEXCEPTION`
+Код ошибки: `BITRIX_REST_V3_REALISATION_EXCEPTION_FIELDNOTFOUNDEXCEPTION`, HTTP-статус **404**
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `name` | Поле `#FIELD#` не найдено | Укажите существующее имя поля ||
+|| `name` | Поле `phone` не найдено | Передайте одно из имен: `id`, `email`, `name` ||
 |#
 
 #### Ошибки валидации запроса
@@ -418,14 +423,14 @@ HTTP-статус: **400**
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `select` | Неизвестное поле `#FIELD#` для сущности `DtoFieldDto` | Передайте только поля из списка: `name`, `type`, `title`, `description`, `validationRules`, `requiredGroups`, `filterable`, `sortable`, `editable`, `multiple`, `elementType` ||
+|| `select` | Неизвестное поле `unknownField` для сущности `DtoFieldDto` | Передайте только поля из списка: `name`, `type`, `title`, `description`, `validationRules`, `requiredGroups`, `filterable`, `sortable`, `editable`, `editableGroups`, `multiple`, `elementType` ||
 |#
 
 Код ошибки: `BITRIX_REST_V3_EXCEPTION_INVALIDSELECTEXCEPTION`
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `select` | Не удается распознать выражение select `#SELECT#` | Передайте `select` как массив строк, например `["name","type"]` ||
+|| `select` | Не удается распознать выражение select `["name"]` | Передайте `select` массивом строк без вложенных массивов, например `["name","type"]` ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

@@ -13,7 +13,7 @@
 >
 > Кто может подписаться: любой пользователь
 
-Событие `ONSONETGROUPDELETE` срабатывает при удалении рабочей группы или проекта.
+Событие `ONSONETGROUPDELETE` срабатывает при удалении рабочей группы или проекта в интерфейсе или методом [sonet_group.delete](../sonet-group-delete.md).
 
 {% note info "" %}
 
@@ -38,7 +38,7 @@
     "auth": {
         "access_token": "s6p6eclrvim6da22ft9ch94ekreb52lv",
         "expires_in": "3600",
-        "scope": "sonet",
+        "scope": "sonet_group",
         "domain": "some-domain.bitrix24.com",
         "server_endpoint": "https://oauth.bitrix24.tech/rest/",
         "status": "L",
@@ -49,26 +49,29 @@
     }
 }
 ```
+
+{% include [Сноска об обязательных параметрах](../../../_includes/required.md) %}
+
 #|
 || **Параметр**
 `тип` | **Описание** ||
-|| **event**
+|| **event***
 [`string`](../../data-types.md) | Символьный код события.
 
 В данном случае — `ONSONETGROUPDELETE` ||
-|| **event_handler_id**
+|| **event_handler_id***
 [`integer`](../../data-types.md) | Идентификатор обработчика события ||
-|| **data**
+|| **data***
 [`object`](../../data-types.md) | Объект, содержащий информацию об удалении рабочей группы.
 
 Содержит единственный ключ `FIELDS` ||
-|| **data.FIELDS**
+|| **data.FIELDS***
 [`object`](../../data-types.md) | Объект, содержащий информацию о полях удаленной группы.
 
 Структура описана [ниже](#fields) ||
-|| **ts**
+|| **ts***
 [`timestamp`](../../data-types.md) | Дата и время отправки события из [очереди событий](../../events/index.md) ||
-|| **auth**
+|| **auth***
 [`object`](../../data-types.md) | Объект, содержащий параметры авторизации и данные о портале, на котором произошло событие.
 
 Структура описана [ниже](#auth) ||
@@ -76,11 +79,15 @@
 
 ### Параметр FIELDS {#fields}
 
+{% include [Сноска об обязательных параметрах](../../../_includes/required.md) %}
+
 #|
 || **Параметр**
 `тип` | **Описание** ||
-|| **ID**
-[`integer`](../../data-types.md) | Идентификатор удаленной рабочей группы ||
+|| **ID***
+[`integer`](../../data-types.md) | Идентификатор удаленной рабочей группы, например `6675`. В POST-запросе приходит строкой.
+
+Данные группы к моменту получения события уже удалены, метод [socialnetwork.api.workgroup.get](../socialnetwork-api-workgroup-get.md) их не вернет. Сохраняйте нужные данные заранее, например при событиях [onSonetGroupAdd](./on-sonet-group-add.md) и [onSonetGroupUpdate](./on-sonet-group-update.md) ||
 |#
 
 ### Параметр auth {#auth}

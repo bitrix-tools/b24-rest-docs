@@ -13,7 +13,7 @@
 >
 > Кто может выполнять метод: администратор CRM (право «Разрешить изменять настройки»)
 
-Метод удаляет платежную систему.
+Метод `sale.paysystem.delete` удаляет платежную систему, которая работает через REST-обработчик.
 
 ## Параметры метода
 
@@ -23,8 +23,12 @@
 || **Название**
 `тип` | **Описание** ||
 || **ID***
-[`sale_paysystem.ID`](../sale/data-types.md) | Идентификатор платежной системы ||
+[`sale_paysystem.ID`](../sale/data-types.md#sale_paysystem) | Идентификатор платежной системы. Его возвращает метод [sale.paysystem.add](./sale-pay-system-add.md), получить идентификаторы существующих платежных систем можно методом [sale.paysystem.list](./sale-pay-system-list.md).
+
+Метод удаляет только платежные системы с REST-обработчиком. Для системных платежных систем, например с обработчиком `bill` или `inner`, метод вернет ошибку `ACCESS_DENIED` ||
 |#
+
+Вместе с платежной системой удаляются ее логотип, ограничения по типу плательщика и значения настроек обработчика. REST-обработчик остается — удалить его можно методом [sale.paysystem.handler.delete](./sale-pay-system-handler-delete.md), когда у обработчика не останется платежных систем.
 
 ## Примеры кода
 
@@ -38,7 +42,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"ID":1}' \
+    -d '{"ID":45}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/sale.paysystem.delete
     ```
 
@@ -48,7 +52,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"ID":1,"auth":"**put_access_token_here**"}' \
+    -d '{"ID":45,"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/sale.paysystem.delete
     ```
 
@@ -66,7 +70,7 @@
       const response = await $b24.actions.v2.call.make<boolean>({
         method: 'sale.paysystem.delete',
         params: {
-          ID: 1,
+          ID: 45,
         },
         requestId: Text.getUuidRfc4122()
       })
@@ -98,7 +102,7 @@
           const response = await $b24.actions.v2.call.make({
             method: 'sale.paysystem.delete',
             params: {
-              ID: 1,
+              ID: 45,
             },
             requestId: B24Js.Text.getUuidRfc4122()
           })
@@ -128,7 +132,7 @@
 
     try:
         bitrix_response = client.sale.paysystem.delete(
-            bitrix_id=1,
+            bitrix_id=45,
         ).response
         result = bitrix_response.result
         print(result)
@@ -155,7 +159,7 @@
             ->call(
                 'sale.paysystem.delete',
                 [
-                    'ID' => 1
+                    'ID' => 45
                 ]
             );
     
@@ -173,7 +177,7 @@
 
     ```js
     BX24.callMethod('sale.paysystem.delete', {
-            "ID": 1
+            "ID": 45
         },
         function(result)
         {
@@ -197,7 +201,7 @@
     $result = CRest::call(
         'sale.paysystem.delete',
         [
-            'ID' => 1
+            'ID' => 45
         ]
     );
 
@@ -211,7 +215,7 @@
     ```go
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "sale.paysystem.delete", b24.Params{
-    	"ID": 1,
+    	"ID": 45,
     })
     if err != nil {
     	return fmt.Errorf("sale.paysystem.delete: %w", err)
@@ -228,7 +232,7 @@
 
     ```rust
     // REST v1
-    let params = json!({"ID": 1});
+    let params = json!({"ID": 45});
     let result: Value = client.call_json("sale.paysystem.delete", &params).await?;
     ```
 
@@ -242,14 +246,14 @@ HTTP-статус: **200**
 {
     "result": true,
     "time": {
-        "start": 1712135335.026931,
-        "finish": 1712135335.407762,
-        "duration": 0.3808310031890869,
-        "processing": 0.0336611270904541,
-        "date_start": "2024-04-03T11:08:55+02:00",
-        "date_finish": "2024-04-03T11:08:55+02:00",
-        "operating_reset_at": 1705765533,
-        "operating": 3.3076241016387939
+        "start": 1798120389.521289,
+        "finish": 1798120389.577775,
+        "duration": 0.056485891342163086,
+        "processing": 0.03143191337585449,
+        "date_start": "2026-12-24T16:53:09+03:00",
+        "date_finish": "2026-12-24T16:53:09+03:00",
+        "operating_reset_at": 1798120980,
+        "operating": 0
     }
 }
 ```
@@ -260,9 +264,11 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`boolean`](../data-types.md) | Результат удаления платежной системы ||
+[`boolean`](../data-types.md) | Результат удаления:
+- `true` — платежная система удалена
+- `false` — внутренняя ошибка при удалении записи из базы данных. Текст ошибки метод не возвращает ||
 || **time**
-[`time`](../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
@@ -281,10 +287,10 @@ HTTP-статус: **400**, **403**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Статус** ||
-|| `ACCESS_DENIED` | Доступ запрещен. Приложение пытается изменить платежную систему, добавленную другим приложением, либо недостаточно прав для удаления платежной системы | 403 ||
-|| `ERROR_PAY_SYSTEM_NOT_FOUND` | Платежная система с указанным `ID` не найдена | 400 ||
-|| `ERROR_CHECK_FAILURE` | Не указан параметр `ID` | 400 ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `ERROR_CHECK_FAILURE` | Parameter ID is not defined | Не передан параметр `ID` или передано нечисловое значение ||
+|| `400` | `ERROR_PAY_SYSTEM_NOT_FOUND` | Pay system not found | Платежная система с указанным `ID` не найдена, например уже удалена ||
+|| `403` | `ACCESS_DENIED` | Access denied! | У пользователя нет прав администратора CRM, платежная система системная или ее обработчик создан другим приложением ||
 |#
 
 {% include [системные ошибки](../../_includes/system-errors.md) %}

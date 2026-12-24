@@ -13,7 +13,7 @@
 >
 > Кто может выполнять метод: пользователь с правом на создание или изменение заказов в CRM и правом чтения платежа `PAYMENT_ID`
 
-Метод возвращает настройки платежной системы для конкретной оплаты.
+Метод `sale.paysystem.settings.payment.get` возвращает значения настроек платежной системы, подставленные для конкретной оплаты.
 
 ## Параметры метода
 
@@ -23,10 +23,14 @@
 || **Название**
 `тип` | **Описание** ||
 || **PAYMENT_ID***
-[`sale_order_payment.id`](../sale/data-types.md) | Идентификатор оплаты
+[`sale_order_payment.id`](../sale/data-types.md#sale_order_payment) | Идентификатор оплаты. Получить идентификатор можно методом [sale.payment.list](../sale/payment/sale-payment-list.md).
+
+Оплата должна быть привязана к платежной системе из `PAY_SYSTEM_ID`: в поле `paySystemId` оплаты должен стоять этот идентификатор
 ||
 || **PAY_SYSTEM_ID***
-[`sale_paysystem.ID`](../sale/data-types.md) | Идентификатор платежной системы
+[`sale_paysystem.ID`](../sale/data-types.md#sale_paysystem) | Идентификатор платежной системы. Получить идентификатор можно методом [sale.paysystem.list](./sale-pay-system-list.md).
+
+Платежная система должна работать на REST-обработчике, добавленном методом [sale.paysystem.handler.add](./sale-pay-system-handler-add.md). Для платежных систем на системных обработчиках метод вернет ошибку `ACCESS_DENIED`. Если обработчик добавило приложение, настройки не получит другое приложение
 ||
 |#
 
@@ -42,7 +46,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"PAYMENT_ID":10,"PAY_SYSTEM_ID":11}' \
+    -d '{"PAYMENT_ID":673,"PAY_SYSTEM_ID":45}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/sale.paysystem.settings.payment.get
     ```
 
@@ -52,7 +56,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"PAYMENT_ID":10,"PAY_SYSTEM_ID":11,"auth":"**put_access_token_here**"}' \
+    -d '{"PAYMENT_ID":673,"PAY_SYSTEM_ID":45,"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/sale.paysystem.settings.payment.get
     ```
 
@@ -67,14 +71,14 @@
     declare const $b24: B24Frame
 
     // Shape of the payload returned in result (match the "response handling" section of the page)
-    type PaySystemSettingsResult = Record<string, string>
+    type PaySystemSettingsResult = Record<string, string | number | null>
 
     try {
       const response = await $b24.actions.v2.call.make<PaySystemSettingsResult>({
         method: 'sale.paysystem.settings.payment.get',
         params: {
-          PAYMENT_ID: 10,
-          PAY_SYSTEM_ID: 11,
+          PAYMENT_ID: 673,
+          PAY_SYSTEM_ID: 45,
         },
         requestId: Text.getUuidRfc4122()
       })
@@ -106,8 +110,8 @@
           const response = await $b24.actions.v2.call.make({
             method: 'sale.paysystem.settings.payment.get',
             params: {
-              PAYMENT_ID: 10,
-              PAY_SYSTEM_ID: 11,
+              PAYMENT_ID: 673,
+              PAY_SYSTEM_ID: 45,
             },
             requestId: B24Js.Text.getUuidRfc4122()
           })
@@ -137,8 +141,8 @@
 
     try:
         bitrix_response = client.sale.paysystem.settings.payment.get(
-            payment_id=10,
-            pay_system_id=11,
+            payment_id=673,
+            pay_system_id=45,
         ).response
         result = bitrix_response.result
         print(result)
@@ -165,8 +169,8 @@
             ->call(
                 'sale.paysystem.settings.payment.get',
                 [
-                    'PAYMENT_ID'    => 10,
-                    'PAY_SYSTEM_ID' => 11,
+                    'PAYMENT_ID'    => 673,
+                    'PAY_SYSTEM_ID' => 45,
                 ]
             );
     
@@ -188,8 +192,8 @@
 
     ```js
     BX24.callMethod('sale.paysystem.settings.payment.get', {
-            "PAYMENT_ID": 10,
-            "PAY_SYSTEM_ID": 11
+            "PAYMENT_ID": 673,
+            "PAY_SYSTEM_ID": 45
         }, 
         function(result) 
         { 
@@ -213,8 +217,8 @@
     $result = CRest::call(
         'sale.paysystem.settings.payment.get',
         [
-            'PAYMENT_ID' => 10,
-            'PAY_SYSTEM_ID' => 11
+            'PAYMENT_ID' => 673,
+            'PAY_SYSTEM_ID' => 45
         ]
     );
 
@@ -228,29 +232,26 @@
     ```go
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "sale.paysystem.settings.payment.get", b24.Params{
-    	"PAYMENT_ID":    10,
-    	"PAY_SYSTEM_ID": 11,
+    	"PAYMENT_ID":    673,
+    	"PAY_SYSTEM_ID": 45,
     }, b24.WithIdempotent())
     if err != nil {
     	return fmt.Errorf("sale.paysystem.settings.payment.get: %w", err)
     }
 
-    var item struct {
-    	RestServiceIDIframe  string `json:"REST_SERVICE_ID_IFRAME"`
-    	RestServiceKeyIframe string `json:"REST_SERVICE_KEY_IFRAME"`
-    	PsWorkModeIframe     string `json:"PS_WORK_MODE_IFRAME"`
-    }
-    if err := json.Unmarshal(res.Result, &item); err != nil {
+    // ключи — коды из CODES обработчика; значения — строки, числа или null
+    var settings map[string]any
+    if err := json.Unmarshal(res.Result, &settings); err != nil {
     	return fmt.Errorf("разбор ответа: %w", err)
     }
-    fmt.Println(item.RestServiceIDIframe, item.RestServiceKeyIframe)
+    fmt.Println(settings["REST_SERVICE_ID"], settings["PAYMENT_SHOULD_PAY"])
     ```
 
 - Rust
 
     ```rust
     // REST v1
-    let params = json!({"PAYMENT_ID": 10, "PAY_SYSTEM_ID": 11});
+    let params = json!({"PAYMENT_ID": 673, "PAY_SYSTEM_ID": 45});
     let result: Value = client.call_json("sale.paysystem.settings.payment.get", &params).await?;
     ```
 
@@ -263,9 +264,11 @@ HTTP-статус: **200**
 ```json
 {
     "result": {
-        "REST_SERVICE_ID_IFRAME": "snum",
-        "REST_SERVICE_KEY_IFRAME": "skey",
-        "PS_WORK_MODE_IFRAME": "REGULAR"
+        "REST_SERVICE_ID": "shop-001",
+        "REST_SERVICE_KEY": "sk_live_7f3a",
+        "PAYMENT_ID": "1203/1",
+        "PAYMENT_SHOULD_PAY": 100,
+        "PS_WORK_MODE": "REGULAR"
     },
     "time": {
         "start": 1712135335.026931,
@@ -286,16 +289,17 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`object`](../data-types.md) | Корневой элемент ответа. 
+[`object`](../data-types.md) | Настройки платежной системы для оплаты. Ключи объекта — коды параметров из `CODES`, указанные при добавлении обработчика методом [sale.paysystem.handler.add](./sale-pay-system-handler-add.md).
 
-Ключами объекта являются коды параметров, указанные при добавлении обработчика через [sale.paysystem.handler.add](./sale-pay-system-handler-add.md) в параметре `CODES`. 
+Значения — итоговые значения параметров для этой оплаты:
+- для источника `VALUE` — значение из настроек платежной системы, например `shop-001`
+- для остальных источников, например `PAYMENT` или `ORDER`, — значение поля оплаты или заказа: номер оплаты `1203/1`, сумма `100`
+- `null` — значение не задано или у заказа нет такого поля
 
-Значениями объекта являются значения параметров:
-- либо заполненные пользователем вручную при создании платежной системы
-- либо указанные при добавлении платежной системы через [sale.paysystem.add](./sale-pay-system-add.md)
+Значение может быть строкой или числом. Метод берет настройки для типа плательщика заказа, а если для него отдельных настроек нет — общие настройки. Источники и коды полей без подстановки возвращает метод [sale.paysystem.settings.get](./sale-pay-system-settings-get.md)
 ||
 || **time**
-[`time`](../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
@@ -314,10 +318,13 @@ HTTP-статус: **400**, **403**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Статус** ||
-|| `ACCESS_DENIED` | Недостаточно прав для получения настроек. Текст ошибки: `Access denied!` | 403 ||
-|| `ERROR_CHECK_FAILURE` | Не указано значение одного из обязательных полей, не найдена платежная система с указанным `ID` либо не найдена оплата с указанным `ID` и привязанная к указанной платежной системе (детали смотрите в описании ошибки) | 400 ||
-|| `ERROR_INTERNAL_ORDER_NOT_FOUND` | Не найден заказ, к которому привязана указанная оплата | 400 ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `403` | `ACCESS_DENIED` | Access denied! | Недостаточно прав: нет права на создание или изменение заказов, нет права на чтение оплаты, платежная система работает на системном обработчике или обработчик добавлен другим приложением ||
+|| `400` | `ERROR_CHECK_FAILURE` | Empty field PAY_SYSTEM_ID! | Не передан параметр `PAY_SYSTEM_ID` ||
+|| `400` | `ERROR_CHECK_FAILURE` | Empty field PAYMENT_ID | Не передан параметр `PAYMENT_ID` ||
+|| `400` | `ERROR_CHECK_FAILURE` | Pay system not found | Платежная система с указанным `PAY_SYSTEM_ID` не найдена. Методы `sale.paysystem.update` и `sale.paysystem.delete` в этом случае возвращают другой код — `ERROR_PAY_SYSTEM_NOT_FOUND` ||
+|| `400` | `ERROR_CHECK_FAILURE` | Payment with ID=673 and PAY_SYSTEM_ID=45 not found | Оплата не найдена или привязана к другой платежной системе. В тексте ошибки указаны переданные идентификаторы ||
+|| `400` | `ERROR_INTERNAL_ORDER_NOT_FOUND` | Order #1203 not found | Не найден заказ, к которому привязана оплата. В тексте ошибки указан идентификатор заказа ||
 |#
 
 {% include [системные ошибки](../../_includes/system-errors.md) %}
@@ -331,7 +338,7 @@ HTTP-статус: **400**, **403**
 - [{#T}](./sale-pay-system-add.md)
 - [{#T}](./sale-pay-system-update.md)
 - [{#T}](./sale-pay-system-list.md)
+- [{#T}](./sale-pay-system-delete.md)
 - [{#T}](./sale-pay-system-settings-get.md)
 - [{#T}](./sale-pay-system-settings-update.md)
-- [{#T}](./sale-pay-system-delete.md)
 - [{#T}](./sale-pay-system-pay-payment.md)

@@ -13,7 +13,7 @@
 >
 > Кто может выполнять метод: администратор CRM (право «Разрешить изменять настройки»)
 
-Метод обновляет настройки платежной системы. Структура настроек задается при добавлении обработчика платежной системы в методе [sale.paysystem.handler.add](./sale-pay-system-handler-add.md) в ключе `CODES` параметра `SETTINGS`.
+Метод `sale.paysystem.settings.update` обновляет настройки платежной системы, созданной на REST-обработчике.
 
 ## Параметры метода
 
@@ -23,13 +23,19 @@
 || **Название**
 `тип` | **Описание** ||
 || **ID***
-[`sale_paysystem.ID`](../sale/data-types.md) | Идентификатор платежной системы, для которой нужно получить настройки
+[`sale_paysystem.ID`](../sale/data-types.md#sale_paysystem) | Идентификатор платежной системы, настройки которой нужно обновить. Получить идентификатор можно методом [sale.paysystem.list](./sale-pay-system-list.md).
+
+Платежная система должна работать на REST-обработчике, добавленном методом [sale.paysystem.handler.add](./sale-pay-system-handler-add.md). Для платежных систем на системных обработчиках метод вернет ошибку `ACCESS_DENIED`. Если обработчик добавило приложение, настройки не изменит другое приложение
 ||
 || **PERSON_TYPE_ID**
-[`sale_person_type.id`](../sale/data-types.md) | Идентификатор типа плательщика, для которого нужно получить настройки
+[`sale_person_type.id`](../sale/data-types.md#sale_person_type) | Идентификатор типа плательщика, для которого нужно сохранить настройки. Получить идентификатор можно методом [sale.persontype.list](../sale/person-type/sale-person-type-list.md).
+
+Если параметр не передан или равен `0`, метод обновит общие настройки. Они действуют для всех типов плательщиков, у которых нет отдельных настроек. Метод не проверяет, существует ли тип плательщика
 ||
 || **SETTINGS***
-[`object`](../data-types.md) | Настройки, которые нужно обновить. Ключами выступают названия настроек, значениями — объекты, структура которых описана [ниже](#parametr-settings)
+[`object`](../data-types.md) | Настройки, которые нужно обновить, в формате `{"код": {"TYPE": "...", "VALUE": "..."}}`. Ключи — коды параметров из `CODES`, указанные при добавлении обработчика. Коды обработчика возвращает метод [sale.paysystem.handler.list](./sale-pay-system-handler-list.md) в поле `SETTINGS.CODES`.
+
+Метод меняет только переданные коды, остальные настройки сохраняются. Структура значения описана [ниже](#parametr-settings)
 ||
 |#
 
@@ -39,10 +45,17 @@
 || **Название**
 `тип` | **Описание** ||
 || **TYPE**
-[`string`](../data-types.md) | Источник значения параметра ||
+[`string`](../data-types.md) | Источник значения параметра, например:
+- `VALUE` — значение задано строкой в поле `VALUE`
+- `PAYMENT` — значение берется из поля оплаты
+- `ORDER` — значение берется из поля заказа
+
+Все источники перечислены на странице [sale.paysystem.handler.add](./sale-pay-system-handler-add.md) в описании параметра `DEFAULT` ||
 || **VALUE**
-[`string`](../data-types.md) | Код параметра у источника либо значение параметра (для `TYPE="VALUE"`) ||
+[`string`](../data-types.md) | Значение параметра для `TYPE` = `VALUE` или код поля источника для остальных источников, например `ACCOUNT_NUMBER` или `SUM` для `PAYMENT` ||
 |#
+
+Метод не проверяет коды и источники: значение с кодом, которого нет в `CODES`, или с несуществующим `TYPE` сохраняется без ошибки, и метод возвращает `true`. Проверить результат можно методом [sale.paysystem.settings.get](./sale-pay-system-settings-get.md).
 
 ## Примеры кода
 
@@ -56,7 +69,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"ID":11,"PERSON_TYPE_ID":1,"SETTINGS":{"REST_SERVICE_KEY_IFRAME":{"TYPE":"VALUE","VALUE":"NEW_KEY"}}}' \
+    -d '{"ID":45,"PERSON_TYPE_ID":1,"SETTINGS":{"REST_SERVICE_KEY":{"TYPE":"VALUE","VALUE":"sk_live_7f3a"}}}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/sale.paysystem.settings.update
     ```
 
@@ -66,7 +79,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"ID":11,"PERSON_TYPE_ID":1,"SETTINGS":{"REST_SERVICE_KEY_IFRAME":{"TYPE":"VALUE","VALUE":"NEW_KEY"}},"auth":"**put_access_token_here**"}' \
+    -d '{"ID":45,"PERSON_TYPE_ID":1,"SETTINGS":{"REST_SERVICE_KEY":{"TYPE":"VALUE","VALUE":"sk_live_7f3a"}},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/sale.paysystem.settings.update
     ```
 
@@ -84,12 +97,12 @@
       const response = await $b24.actions.v2.call.make<boolean>({
         method: 'sale.paysystem.settings.update',
         params: {
-          ID: 11,
+          ID: 45,
           PERSON_TYPE_ID: 1,
           SETTINGS: {
-            REST_SERVICE_KEY_IFRAME: {
+            REST_SERVICE_KEY: {
               TYPE: 'VALUE',
-              VALUE: 'NEW_KEY',
+              VALUE: 'sk_live_7f3a',
             },
           },
         },
@@ -123,12 +136,12 @@
           const response = await $b24.actions.v2.call.make({
             method: 'sale.paysystem.settings.update',
             params: {
-              ID: 11,
+              ID: 45,
               PERSON_TYPE_ID: 1,
               SETTINGS: {
-                REST_SERVICE_KEY_IFRAME: {
+                REST_SERVICE_KEY: {
                   TYPE: 'VALUE',
-                  VALUE: 'NEW_KEY',
+                  VALUE: 'sk_live_7f3a',
                 },
               },
             },
@@ -159,15 +172,15 @@
     from b24pysdk.errors import BitrixAPIError, BitrixSDKException
 
     settings = {
-        "REST_SERVICE_KEY_IFRAME": {
+        "REST_SERVICE_KEY": {
             "TYPE": "VALUE",
-            "VALUE": "NEW_KEY",
+            "VALUE": "sk_live_7f3a",
         },
     }
 
     try:
         bitrix_response = client.sale.paysystem.settings.update(
-            sale_payment_id=11,
+            sale_payment_id=45,
             person_type_id=1,
             settings=settings,
         ).response
@@ -196,12 +209,12 @@
             ->call(
                 'sale.paysystem.settings.update',
                 [
-                    'ID'            => 11,
+                    'ID'            => 45,
                     'PERSON_TYPE_ID' => 1,
                     'SETTINGS'      => [
-                        'REST_SERVICE_KEY_IFRAME' => [
+                        'REST_SERVICE_KEY' => [
                             'TYPE'  => 'VALUE',
-                            'VALUE' => 'NEW_KEY',
+                            'VALUE' => 'sk_live_7f3a',
                         ],
                     ],
                 ]
@@ -225,12 +238,12 @@
 
     ```js
     BX24.callMethod('sale.paysystem.settings.update', {
-        'ID': 11,
+        'ID': 45,
         'PERSON_TYPE_ID': 1,
         'SETTINGS': {
-            'REST_SERVICE_KEY_IFRAME': {
+            'REST_SERVICE_KEY': {
                 'TYPE': 'VALUE',
-                'VALUE': 'NEW_KEY',
+                'VALUE': 'sk_live_7f3a',
             }
         }
     }, 
@@ -254,12 +267,12 @@
     $result = CRest::call(
         'sale.paysystem.settings.update',
         [
-            'ID' => 11,
+            'ID' => 45,
             'PERSON_TYPE_ID' => 1,
             'SETTINGS' => [
-                'REST_SERVICE_KEY_IFRAME' => [
+                'REST_SERVICE_KEY' => [
                     'TYPE' => 'VALUE',
-                    'VALUE' => 'NEW_KEY',
+                    'VALUE' => 'sk_live_7f3a',
                 ]
             ]
         ]
@@ -275,12 +288,12 @@
     ```go
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "sale.paysystem.settings.update", b24.Params{
-    	"ID":             11,
+    	"ID":             45,
     	"PERSON_TYPE_ID": 1,
     	"SETTINGS": b24.Params{
-    		"REST_SERVICE_KEY_IFRAME": b24.Params{
+    		"REST_SERVICE_KEY": b24.Params{
     			"TYPE":  "VALUE",
-    			"VALUE": "NEW_KEY",
+    			"VALUE": "sk_live_7f3a",
     		},
     	},
     })
@@ -300,10 +313,10 @@
     ```rust
     // REST v1
     let params = json!({
-        "ID": 11,
+        "ID": 45,
         "PERSON_TYPE_ID": 1,
         "SETTINGS": {
-            "REST_SERVICE_KEY_IFRAME": {"TYPE": "VALUE", "VALUE": "NEW_KEY"}
+            "REST_SERVICE_KEY": {"TYPE": "VALUE", "VALUE": "sk_live_7f3a"}
         }
     });
     let result: Value = client.call_json("sale.paysystem.settings.update", &params).await?;
@@ -337,9 +350,13 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`boolean`](../data-types.md) | Результат обновления настроек платежной системы ||
+[`boolean`](../data-types.md) | Результат обновления настроек:
+- `true` — настройки сохранены
+- `false` — одну из настроек сохранить не удалось. Настройки, переданные в `SETTINGS` до нее, уже сохранены
+
+Сохраненные настройки возвращает метод [sale.paysystem.settings.get](./sale-pay-system-settings-get.md) ||
 || **time**
-[`time`](../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
@@ -358,10 +375,12 @@ HTTP-статус: **400**, **403**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Статус** ||
-|| `ACCESS_DENIED` | Недостаточно прав для чтения настроек | 403 ||
-|| `ERROR_CHECK_FAILURE` | Не указано значение одного из обязательных полей либо не найдена указанная платежная система (детали смотрите в описании ошибки) | 400 ||
-|| `ERROR_HANDLER_NOT_FOUND` | Не указано значение поля `SETTINGS` либо передан пустой объект | 400 ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `403` | `ACCESS_DENIED` | Access denied! | Пользователь не администратор CRM, платежная система работает на системном обработчике или обработчик добавлен другим приложением ||
+|| `400` | `ERROR_CHECK_FAILURE` | Parameter ID is not defined | Не передан параметр `ID` ||
+|| `400` | `ERROR_CHECK_FAILURE` | Pay system not found | Платежная система с указанным `ID` не найдена. Методы `sale.paysystem.update` и `sale.paysystem.delete` в этом случае возвращают другой код — `ERROR_PAY_SYSTEM_NOT_FOUND` ||
+|| `400` | `ERROR_CHECK_FAILURE` | The value of SETTINGS[REST_SERVICE_ID] is not valid | Значение кода в `SETTINGS` передано не объектом с полями `TYPE` и `VALUE`, а строкой или числом. В тексте ошибки указан код настройки ||
+|| `400` | `ERROR_HANDLER_NOT_FOUND` | Parameter SETTINGS is not defined or empty | Не передан параметр `SETTINGS` или передан пустой объект. Несмотря на название, код не связан с обработчиком: проверьте, что в запросе передан непустой `SETTINGS` ||
 |#
 
 {% include [системные ошибки](../../_includes/system-errors.md) %}
@@ -375,7 +394,7 @@ HTTP-статус: **400**, **403**
 - [{#T}](./sale-pay-system-add.md)
 - [{#T}](./sale-pay-system-update.md)
 - [{#T}](./sale-pay-system-list.md)
-- [{#T}](./sale-pay-system-settings-get.md)
 - [{#T}](./sale-pay-system-delete.md)
-- [{#T}](./sale-pay-system-pay-payment.md)
+- [{#T}](./sale-pay-system-settings-get.md)
 - [{#T}](./sale-pay-system-settings-payment-get.md)
+- [{#T}](./sale-pay-system-pay-payment.md)

@@ -13,7 +13,7 @@
 >
 > Кто может выполнять метод: администратор CRM (право «Разрешить изменять настройки»)
 
-Метод возвращает настройки платежной системы. Структура настроек задается при добавлении обработчика платежной системы в методе [sale.paysystem.handler.add](./sale-pay-system-handler-add.md) в ключе `CODES` параметра `SETTINGS`.
+Метод `sale.paysystem.settings.get` возвращает настройки платежной системы, созданной на REST-обработчике, для указанного типа плательщика.
 
 ## Параметры метода
 
@@ -23,10 +23,14 @@
 || **Название**
 `тип` | **Описание** ||
 || **ID***
-[`sale_paysystem.ID`](../sale/data-types.md) | Идентификатор платежной системы, для которой нужно получить настройки
+[`sale_paysystem.ID`](../sale/data-types.md#sale_paysystem) | Идентификатор платежной системы, для которой нужно получить настройки. Получить идентификатор можно методом [sale.paysystem.list](./sale-pay-system-list.md).
+
+Платежная система должна работать на REST-обработчике, добавленном методом [sale.paysystem.handler.add](./sale-pay-system-handler-add.md). Для платежных систем на системных обработчиках, например `bill` или `cashondeliverycalc`, метод вернет ошибку `ACCESS_DENIED`. Если обработчик добавило приложение, настройки не получит другое приложение
 ||
 || **PERSON_TYPE_ID***
-[`sale_person_type.id`](../sale/data-types.md) | Идентификатор типа плательщика, для которого нужно получить настройки. Для получения настроек по умолчанию передайте `0`
+[`sale_person_type.id`](../sale/data-types.md#sale_person_type) | Идентификатор типа плательщика, для которого нужно получить настройки. Получить идентификатор можно методом [sale.persontype.list](../sale/person-type/sale-person-type-list.md).
+
+Передайте `0`, чтобы получить общие настройки, которые действуют для всех типов плательщиков. Если для указанного типа плательщика отдельные настройки не заданы, метод вернет общие настройки
 ||
 |#
 
@@ -42,7 +46,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"ID":11,"PERSON_TYPE_ID":1}' \
+    -d '{"ID":45,"PERSON_TYPE_ID":1}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/sale.paysystem.settings.get
     ```
 
@@ -52,7 +56,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"ID":11,"PERSON_TYPE_ID":1,"auth":"**put_access_token_here**"}' \
+    -d '{"ID":45,"PERSON_TYPE_ID":1,"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/sale.paysystem.settings.get
     ```
 
@@ -67,13 +71,13 @@
     declare const $b24: B24Frame
 
     // Shape of the payload returned in result (match the "response handling" section of the page)
-    type PaySystemSettingsResult = Record<string, string>
+    type PaySystemSettingsResult = Record<string, { TYPE: string | null, VALUE: string | null }>
 
     try {
       const response = await $b24.actions.v2.call.make<PaySystemSettingsResult>({
         method: 'sale.paysystem.settings.get',
         params: {
-          ID: 11,
+          ID: 45,
           PERSON_TYPE_ID: 1,
         },
         requestId: Text.getUuidRfc4122()
@@ -106,7 +110,7 @@
           const response = await $b24.actions.v2.call.make({
             method: 'sale.paysystem.settings.get',
             params: {
-              ID: 11,
+              ID: 45,
               PERSON_TYPE_ID: 1,
             },
             requestId: B24Js.Text.getUuidRfc4122()
@@ -137,7 +141,7 @@
 
     try:
         bitrix_response = client.sale.paysystem.settings.get(
-            sale_paysystem_id=11,
+            sale_paysystem_id=45,
             person_type_id=1,
         ).response
         result = bitrix_response.result
@@ -165,7 +169,7 @@
             ->call(
                 'sale.paysystem.settings.get',
                 [
-                    'ID'            => 11,
+                    'ID'            => 45,
                     'PERSON_TYPE_ID' => 1,
                 ]
             );
@@ -188,7 +192,7 @@
 
     ```js
     BX24.callMethod('sale.paysystem.settings.get', {
-        'ID': 11,
+        'ID': 45,
         'PERSON_TYPE_ID': 1,
     }, 
         function(result) 
@@ -211,7 +215,7 @@
     $result = CRest::call(
         'sale.paysystem.settings.get',
         [
-            'ID' => 11,
+            'ID' => 45,
             'PERSON_TYPE_ID' => 1
         ]
     );
@@ -226,29 +230,31 @@
     ```go
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "sale.paysystem.settings.get", b24.Params{
-    	"ID":             11,
+    	"ID":             45,
     	"PERSON_TYPE_ID": 1,
     }, b24.WithIdempotent())
     if err != nil {
     	return fmt.Errorf("sale.paysystem.settings.get: %w", err)
     }
 
-    var item struct {
-    	RestServiceIDIframe  string `json:"REST_SERVICE_ID_IFRAME"`
-    	RestServiceKeyIframe string `json:"REST_SERVICE_KEY_IFRAME"`
-    	PsWorkModeIframe     string `json:"PS_WORK_MODE_IFRAME"`
+    // ключи — коды из CODES обработчика, значения — источник и значение настройки
+    var settings map[string]struct {
+    	Type  *string `json:"TYPE"`
+    	Value *string `json:"VALUE"`
     }
-    if err := json.Unmarshal(res.Result, &item); err != nil {
+    if err := json.Unmarshal(res.Result, &settings); err != nil {
     	return fmt.Errorf("разбор ответа: %w", err)
     }
-    fmt.Println(item.RestServiceIDIframe, item.RestServiceKeyIframe)
+    if s, ok := settings["REST_SERVICE_ID"]; ok && s.Value != nil {
+    	fmt.Println("REST_SERVICE_ID:", *s.Value)
+    }
     ```
 
 - Rust
 
     ```rust
     // REST v1
-    let params = json!({"ID": 11, "PERSON_TYPE_ID": 1});
+    let params = json!({"ID": 45, "PERSON_TYPE_ID": 1});
     let result: Value = client.call_json("sale.paysystem.settings.get", &params).await?;
     ```
 
@@ -261,9 +267,26 @@ HTTP-статус: **200**
 ```json
 {
     "result": {
-        "REST_SERVICE_ID_IFRAME": "snum",
-        "REST_SERVICE_KEY_IFRAME": "skey",
-        "PS_WORK_MODE_IFRAME": "REGULAR"
+        "REST_SERVICE_ID": {
+            "TYPE": "VALUE",
+            "VALUE": "shop-001"
+        },
+        "REST_SERVICE_KEY": {
+            "TYPE": "VALUE",
+            "VALUE": "sk_live_7f3a"
+        },
+        "PAYMENT_ID": {
+            "TYPE": "PAYMENT",
+            "VALUE": "ACCOUNT_NUMBER"
+        },
+        "PAYMENT_SHOULD_PAY": {
+            "TYPE": "PAYMENT",
+            "VALUE": "SUM"
+        },
+        "PS_WORK_MODE": {
+            "TYPE": null,
+            "VALUE": null
+        }
     },
     "time": {
         "start": 1712135335.026931,
@@ -284,16 +307,17 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`object`](../data-types.md) | Корневой элемент ответа. 
+[`object`](../data-types.md) | Настройки платежной системы. Ключи объекта — коды параметров из `CODES`, указанные при добавлении обработчика методом [sale.paysystem.handler.add](./sale-pay-system-handler-add.md). Метод возвращает все коды из `CODES`, даже если значение для них не задано.
 
-Ключами объекта являются коды параметров, указанные при добавлении обработчика через [sale.paysystem.handler.add](./sale-pay-system-handler-add.md) в параметре `CODES`. 
+Значение каждого ключа — объект с двумя полями:
+- `TYPE` — источник значения, например `VALUE` — значение задано строкой, `PAYMENT` — поле оплаты, `ORDER` — поле заказа. Все источники перечислены в [таблице значений TYPE](./sale-pay-system-add.md#vozmozhnye-znacheniya-klyucha-type)
+- `VALUE` — само значение для источника `VALUE` или код поля для остальных источников, например `ACCOUNT_NUMBER` для `PAYMENT`. Коды полей перечислены в [таблице значений VALUE](./sale-pay-system-add.md#vozmozhnye-znacheniya-klyucha-value)
 
-Значениями объекта являются значения параметров:
-- либо заполненные пользователем вручную при создании платежной системы
-- либо указанные при добавлении платежной системы через [sale.paysystem.add](./sale-pay-system-add.md)
-- либо указанные при выполнении метода [sale.paysystem.settings.update](./sale-pay-system-settings-update.md) ||
+Если значение не задано, оба поля равны `null`. Значения задают вручную в настройках платежной системы, в параметре `SETTINGS` метода [sale.paysystem.add](./sale-pay-system-add.md), методом [sale.paysystem.settings.update](./sale-pay-system-settings-update.md) или в `DEFAULT` при добавлении обработчика.
+
+Метод возвращает источники и коды полей, а не итоговые значения. Значения, подставленные для конкретной оплаты, возвращает метод [sale.paysystem.settings.payment.get](./sale-pay-system-settings-payment-get.md) ||
 || **time**
-[`time`](../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
@@ -312,9 +336,11 @@ HTTP-статус: **400**, **403**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Статус** ||
-|| `ACCESS_DENIED` | Недостаточно прав для чтения настроек | 403 ||
-|| `ERROR_CHECK_FAILURE` | Не указано значение одного из обязательных полей либо не найдена указанная платежная система (детали смотрите в описании ошибки) | 400 ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `403` | `ACCESS_DENIED` | Access denied! | Пользователь не администратор CRM, платежная система работает на системном обработчике или обработчик добавлен другим приложением ||
+|| `400` | `ERROR_CHECK_FAILURE` | Parameter PERSON_TYPE_ID is not defined | Не передан параметр `PERSON_TYPE_ID` ||
+|| `400` | `ERROR_CHECK_FAILURE` | Parameter ID is not defined | Не передан параметр `ID` ||
+|| `400` | `ERROR_CHECK_FAILURE` | Pay system not found | Платежная система с указанным `ID` не найдена. Методы `sale.paysystem.update` и `sale.paysystem.delete` в этом случае возвращают другой код — `ERROR_PAY_SYSTEM_NOT_FOUND` ||
 |#
 
 {% include [системные ошибки](../../_includes/system-errors.md) %}
@@ -328,7 +354,7 @@ HTTP-статус: **400**, **403**
 - [{#T}](./sale-pay-system-add.md)
 - [{#T}](./sale-pay-system-update.md)
 - [{#T}](./sale-pay-system-list.md)
-- [{#T}](./sale-pay-system-settings-update.md)
 - [{#T}](./sale-pay-system-delete.md)
-- [{#T}](./sale-pay-system-pay-payment.md)
+- [{#T}](./sale-pay-system-settings-update.md)
 - [{#T}](./sale-pay-system-settings-payment-get.md)
+- [{#T}](./sale-pay-system-pay-payment.md)

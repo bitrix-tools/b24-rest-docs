@@ -13,7 +13,7 @@
 >
 > Кто может подписаться: любой пользователь
 
-Событие `ONSONETGROUPUPDATE` срабатывает при изменении рабочей группы или проекта.
+Событие `ONSONETGROUPUPDATE` срабатывает при изменении рабочей группы или проекта в интерфейсе, методами [sonet_group.update](../sonet-group-update.md) и [sonet_group.setowner](../sonet-group-setowner.md).
 
 {% note info "" %}
 
@@ -38,7 +38,7 @@
     "auth": {
         "access_token": "s6p6eclrvim6da22ft9ch94ekreb52lv",
         "expires_in": "3600",
-        "scope": "sonet",
+        "scope": "sonet_group",
         "domain": "some-domain.bitrix24.com",
         "server_endpoint": "https://oauth.bitrix24.tech/rest/",
         "status": "L",
@@ -49,26 +49,29 @@
     }
 }
 ```
+
+{% include [Сноска об обязательных параметрах](../../../_includes/required.md) %}
+
 #|
 || **Параметр**
 `тип` | **Описание** ||
-|| **event**
+|| **event***
 [`string`](../../data-types.md) | Символьный код события.
 
 В данном случае — `ONSONETGROUPUPDATE` ||
-|| **event_handler_id**
+|| **event_handler_id***
 [`integer`](../../data-types.md) | Идентификатор обработчика события ||
-|| **data**
+|| **data***
 [`object`](../../data-types.md) | Объект, содержащий информацию об изменении рабочей группы.
 
 Содержит единственный ключ `FIELDS` ||
-|| **data.FIELDS**
+|| **data.FIELDS***
 [`object`](../../data-types.md) | Объект, содержащий информацию о полях измененной рабочей группы.
 
 Структура описана [ниже](#fields) ||
-|| **ts**
+|| **ts***
 [`timestamp`](../../data-types.md) | Дата и время отправки события из [очереди событий](../../events/index.md) ||
-|| **auth**
+|| **auth***
 [`object`](../../data-types.md) | Объект, содержащий параметры авторизации и данные о портале, на котором произошло событие.
 
 Структура описана [ниже](#auth) ||
@@ -76,11 +79,17 @@
 
 ### Параметр FIELDS {#fields}
 
+{% include [Сноска об обязательных параметрах](../../../_includes/required.md) %}
+
 #|
 || **Параметр**
 `тип` | **Описание** ||
-|| **ID**
-[`integer`](../../data-types.md) | Идентификатор измененной рабочей группы ||
+|| **ID***
+[`integer`](../../data-types.md) | Идентификатор измененной рабочей группы, например `6675`. В POST-запросе приходит строкой.
+
+Событие не сообщает, какие поля изменились. При изменении состава участников группы оно не вызывается. Чтобы получить новые значения, передайте идентификатор в параметр `params.groupId` метода [socialnetwork.api.workgroup.get](../socialnetwork-api-workgroup-get.md) и сравните их с сохраненными.
+
+Если группу меняют несколько раз за один запрос к Битрикс24, приложение получит одно событие. Если группу создают и меняют за один запрос, придет только [onSonetGroupAdd](./on-sonet-group-add.md) ||
 |#
 
 ### Параметр auth {#auth}

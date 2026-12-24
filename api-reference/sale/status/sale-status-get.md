@@ -23,7 +23,7 @@
 || **Название**
 `тип` | **Описание** ||
 || **id***
-[`sale_status.id`](../data-types.md) | Символьный идентификатор статуса ||
+[`sale_status.id`](../data-types.md#sale_status) | Символьный идентификатор статуса. Получить идентификаторы можно методом [sale.status.list](./sale-status-list.md) ||
 |#
 
 ## Примеры кода
@@ -65,10 +65,10 @@
     // Shape of the payload returned in result (match the "response handling" section of the page)
     type SaleStatusGetResult = {
       status: {
-        color: string
+        color: string | null
         id: string
         notify: string
-        sort: number
+        sort: number | null
         type: string
         xmlId: string | null
       }
@@ -287,7 +287,9 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../data-types.md) | Корневой элемент ответа ||
 || **status**
-[`sale_status`](../data-types.md) | Информация о статусе ||
+[`sale_status`](../data-types.md#sale_status) | Объект с информацией о статусе. Вложен в `result`.
+
+У статусов по умолчанию, например `N` и `F`, поле `xmlId` приходит со значением `null` ||
 || **time**
 [`time`](../../data-types.md) | Информация о времени выполнения запроса ||
 |#
@@ -308,11 +310,10 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `201340400001` | Статус не найден ||
-|| `200040300010` | Недостаточно прав для чтения статуса ||
-|| `100` | Не указан параметр `id` ||
-|| `0` | Другие ошибки (например, фатальные ошибки) ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `201340400001` | status is not exists | Статус с переданным идентификатором не найден ||
+|| `400` | `200040300010` | Access Denied | Нет права на чтение модуля магазина ||
+|| `400` | `100` | Could not find value for parameter {id} | Не передан параметр `id` ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

@@ -13,7 +13,7 @@
 >
 > Кто может выполнять метод: администратор CRM (право «Разрешить изменять настройки»)
 
-Метод добавляет REST-обработчик платежной системы.
+Метод `sale.paysystem.handler.add` добавляет REST-обработчик платежной системы и возвращает его идентификатор.
 
 ## Параметры метода
 
@@ -23,26 +23,34 @@
 || **Название**
 `тип` | **Описание** ||
 || **NAME***
-[`string`](../data-types.md) | Название REST-обработчика ||
+[`string`](../data-types.md) | Название REST-обработчика, от 1 до 255 символов ||
 || **SORT**
 [`integer`](../data-types.md) | Сортировка. По умолчанию `100` ||
 || **CODE***
-[`string`](../data-types.md) | Код REST-обработчика. Должен быть уникальным среди всех обработчиков ||
+[`string`](../data-types.md) | Код REST-обработчика, до 50 символов. Должен быть уникальным среди всех обработчиков Битрикс24.
+
+Код не может быть пустым и не должен содержать символы ```\ / : * ? " ' < > | ~ # & ;```.
+
+По этому коду обработчик указывают в параметре `BX_REST_HANDLER` при создании платежной системы методом [sale.paysystem.add](./sale-pay-system-add.md) ||
 || **SETTINGS***
 [`object`](../data-types.md) | Настройки обработчика (подробное описание приведено [ниже](#parametr-settings)) ||
 |#
+
+Названия параметров верхнего уровня можно передавать в любом регистре. Ключи внутри `SETTINGS` передавайте в верхнем регистре, как в таблицах ниже.
 
 ### Параметр SETTINGS
 
 {% include [Сноска об обязательных параметрах](../../_includes/required.md) %}
 
-В зависимости от используемого режима работы обязательно наличие одного из следующих параметров: `FORM_DATA`, `CHECKOUT_DATA`, `IFRAME_DATA`.
+В зависимости от используемого режима работы обязательно наличие одного из следующих параметров: `FORM_DATA`, `CHECKOUT_DATA`, `IFRAME_DATA`. Если передать несколько, при оплате используется `IFRAME_DATA`, затем `CHECKOUT_DATA`, затем `FORM_DATA`.
 
 #|
 || **Название**
 `тип` | **Описание** ||
 || **CODES***
 [`object`](../data-types.md) | Список параметров обработчика. Ключами являются коды параметров (`string`), значениями — описания параметров (подробное описание приведено [ниже](#parametr-codes)).
+
+Ключ обязателен, но может быть пустым объектом `{}`. Пустой объект метод [sale.paysystem.handler.list](./sale-pay-system-handler-list.md) возвращает пустым массивом `[]`.
 
 Значения параметров будут доступны администратору для заполнения в настройках созданной платежной системы. Их можно задать при добавлении платежной системы в методе [sale.paysystem.add](./sale-pay-system-add.md) в параметре `SETTINGS` и изменить при помощи метода [sale.paysystem.settings.update](./sale-pay-system-settings-update.md) ||
 || **FORM_DATA**
@@ -56,7 +64,7 @@
 - `b2c` — физические лица
 - `b2b` — юридические лица
 
-Значение по умолчанию `b2c`
+Значения чувствительны к регистру: `B2B` вернет ошибку `Parameter value SETTINGS[CLIENT_TYPE] is invalid`. Значение по умолчанию `b2c`
 ||
 || **CURRENCY**
 [`crm_currency.CURRENCY[]`](../crm/data-types.md) | Список валют, работа с которыми поддерживается платежной системой. По умолчанию пуст ||
@@ -79,11 +87,12 @@
 [`object`](../data-types.md) | Описание значения по умолчанию (подробное описание приведено [ниже](#parametr-default))
 ||
 || **INPUT**
-[`object`](../data-types.md) | Объект, описывающий поле ввода. Структура объекта содержит параметр `TYPE` — тип поля. Поддерживаемые поля: 
+[`object`](../data-types.md) | Объект, описывающий поле ввода. Структура объекта содержит параметр `TYPE` — тип поля. Поддерживаемые поля:
 - `STRING` — строка
 - `Y/N` — флажок
 - `ENUM` — список
- ||
+
+Для `ENUM` варианты передаются в ключе `OPTIONS` объектом, где ключ — код варианта, значение — его название, например `{"TYPE": "ENUM", "OPTIONS": {"TEST": "Тестовый", "REGULAR": "Рабочий"}}`. Если `INPUT` не передан, используется строка ||
 |#
 
 ### Параметр DEFAULT
@@ -94,19 +103,23 @@
 || **PROVIDER_KEY**
 [`string`](../data-types.md) | Ключ провайдера, из которого будет браться значение по умолчанию. Возможные значения ключа приведены [ниже](#vozmozhnye-znacheniya-klyucha-provider_key) ||
 || **PROVIDER_VALUE**
-[`string`](../data-types.md) | Код значения, которое будет взято у провайдера. Возможные значения ключа приведены [ниже](#vozmozhnye-znacheniya-klyucha-provider_value) ||
+[`string`](../data-types.md) | Код значения, которое будет взято у провайдера. Возможные значения ключа приведены [ниже](#vozmozhnye-znacheniya-klyucha-provider_value).
+
+Для `PROVIDER_KEY` со значениями `VALUE` и `INPUT` передайте само значение по умолчанию ||
 |#
+
+Значения по умолчанию из `DEFAULT` подставляются в настройки платежной системы при ее создании методом [sale.paysystem.add](./sale-pay-system-add.md). Метод [sale.paysystem.settings.get](./sale-pay-system-settings-get.md) возвращает их в виде `{"TYPE": "<PROVIDER_KEY>", "VALUE": "<PROVIDER_VALUE>"}`.
 
 ### Возможные значения ключа PROVIDER_KEY 
 
 #|
 || **Название** | **Описание** ||
 || **ORDER** | Заказ ||
-|| **PROPERTY** | Свойства счета ||
+|| **PROPERTY** | Свойство заказа, для счетов — свойство счета. В `PROVIDER_VALUE` передают идентификатор свойства. Для свойства типа «Местоположение» можно передать `<ID>_COUNTRY`, `<ID>_REGION` или `<ID>_CITY`, чтобы получить страну, регион или город ||
 || **PAYMENT** | Оплата ||
 || **USER** | Пользователь ||
-|| **VALUE** | Произвольное значение типа строка ||
-|| **Y\N** | Флажок ||
+|| **VALUE** | Произвольная строка. Строку передают в `PROVIDER_VALUE` ||
+|| **INPUT** | Значение поля ввода из `INPUT` для типов `Y/N` и `ENUM`. В `PROVIDER_VALUE` передают `Y` или `N` для флажка либо код варианта из `OPTIONS` для списка ||
 |#
 
 ### Возможные значения ключа PROVIDER_VALUE 
@@ -146,15 +159,15 @@
 - `PAY_VOUCHER_NUM` — номер ваучера
 - `PAY_VOUCHER_DATE` — дата ваучера
 - `DATE_PAY_BEFORE` — оплатить до
-- `XML_ID` — индентификатор XML
+- `XML_ID` — идентификатор XML
 - `PAY_SYSTEM_NAME` — название платежной системы
 - `COMPANY_ID` — код компании
 - `PAY_RETURN_NUM` — номер возврата
 - `PAY_RETURN_DATE` — дата возврата
-- `PAY_RETURN_COMMENT` — коментарий возврата
+- `PAY_RETURN_COMMENT` — комментарий возврата
 ||
 || **USER** | 
-- `ID` — код покупателя,
+- `ID` — код покупателя
 - `LOGIN` — логин
 - `NAME` — имя
 - `SECOND_NAME` — отчество
@@ -212,7 +225,7 @@
 || **Название**
 `тип` | **Описание** ||
 || **ACTION_URI***
-[`string`](../data-types.md) | URL, на который отправляется форма ||
+[`string`](../data-types.md) | URL, на который отправляется форма. Нужен полный адрес с протоколом `http` или `https` и именем хоста либо путь от корня сайта, который начинается с `/`. Иначе вместо формы покупатель увидит ошибку `Не указан параметр ACTION_URI` ||
 || **METHOD**
 [`string`](../data-types.md) | HTTP-метод, используемый при отправке формы. По умолчанию пусто, при этом используется метод [GET](https://htmlbook.ru/html/form/method) ||
 || **FIELDS**
@@ -258,9 +271,12 @@
 || **NAME**
 [`string`](../data-types.md) | Название поля ||
 || **INPUT**
-[`object`](../data-types.md) | Описание поля ввода. Содержит ключ `TYPE` — тип поля, который может принимать значения: 
+[`object`](../data-types.md) | Описание поля ввода. Содержит ключ `TYPE` — тип поля, который может принимать значения:
 - `STRING` — строка
 - `Y/N` — флажок
+- `ENUM` — список, варианты передаются в ключе `OPTIONS`, как в [параметре CODES](#parametr-codes)
+
+Если `INPUT` не передан, поле выводится как строка
 ||
 |#
 
@@ -276,7 +292,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"NAME":"Обработчик.Rest FORM","CODE":"resthandlerform","SORT":100,"SETTINGS":{"CURRENCY":["RUB"],"CLIENT_TYPE":"b2c","FORM_DATA":{"ACTION_URI":"http://example.com/payment_form.php","METHOD":"POST","FIELDS":{"phone":{"VISIBLE":"Y","CODE":{"NAME":"Номер телефона","TYPE":"STRING"}},"selection":{"VISIBLE":"Y","CODE":{"NAME":"Иллюзия выбора","INPUT":{"TYPE":"Y/N"}}},"paymentId":{"CODE":"PAYMENT_ID","VISIBLE":"Y"},"serviceid":{"CODE":"REST_SERVICE_ID"}}},"CODES":{"REST_SERVICE_ID":{"NAME":"Номер магазина","DESCRIPTION":"Номер магазина","SORT":"100"},"REST_SERVICE_KEY":{"NAME":"Секретный ключ","DESCRIPTION":"Секретный ключ","SORT":"300"},"PAYMENT_ID":{"NAME":"Номер оплаты","SORT":"400","GROUP":"PAYMENT","DEFAULT":{"PROVIDER_KEY":"PAYMENT","PROVIDER_VALUE":"ACCOUNT_NUMBER"}},"PAYMENT_SHOULD_PAY":{"NAME":"Сумма оплаты","SORT":"600","GROUP":"PAYMENT","DEFAULT":{"PROVIDER_KEY":"PAYMENT","PROVIDER_VALUE":"SUM"}},"PS_CHANGE_STATUS_PAY":{"NAME":"Автоматическая смена статуса оплаты","SORT":"700","INPUT":{"TYPE":"Y/N"}},"PAYMENT_BUYER_ID":{"NAME":"Код покупателя","SORT":"1000","GROUP":"PAYMENT","DEFAULT":{"PROVIDER_KEY":"ORDER","PROVIDER_VALUE":"USER_ID"}},"PS_WORK_MODE":{"NAME":"Режим работы платёжной системы","SORT":"1100","INPUT":{"TYPE":"ENUM","OPTIONS":{"TEST":"Тестовый","REGULAR":"Рабочий"}}}}}' \
+    -d '{"NAME":"Обработчик.Rest FORM","CODE":"resthandlerform","SORT":100,"SETTINGS":{"CURRENCY":["RUB"],"CLIENT_TYPE":"b2c","FORM_DATA":{"ACTION_URI":"http://example.com/payment_form.php","METHOD":"POST","FIELDS":{"phone":{"VISIBLE":"Y","CODE":{"NAME":"Номер телефона","INPUT":{"TYPE":"STRING"}}},"selection":{"VISIBLE":"Y","CODE":{"NAME":"Иллюзия выбора","INPUT":{"TYPE":"Y/N"}}},"paymentId":{"CODE":"PAYMENT_ID","VISIBLE":"Y"},"serviceid":{"CODE":"REST_SERVICE_ID"}}},"CODES":{"REST_SERVICE_ID":{"NAME":"Номер магазина","DESCRIPTION":"Номер магазина","SORT":"100"},"REST_SERVICE_KEY":{"NAME":"Секретный ключ","DESCRIPTION":"Секретный ключ","SORT":"300"},"PAYMENT_ID":{"NAME":"Номер оплаты","SORT":"400","GROUP":"PAYMENT","DEFAULT":{"PROVIDER_KEY":"PAYMENT","PROVIDER_VALUE":"ACCOUNT_NUMBER"}},"PAYMENT_SHOULD_PAY":{"NAME":"Сумма оплаты","SORT":"600","GROUP":"PAYMENT","DEFAULT":{"PROVIDER_KEY":"PAYMENT","PROVIDER_VALUE":"SUM"}},"PS_CHANGE_STATUS_PAY":{"NAME":"Автоматическая смена статуса оплаты","SORT":"700","INPUT":{"TYPE":"Y/N"}},"PAYMENT_BUYER_ID":{"NAME":"Код покупателя","SORT":"1000","GROUP":"PAYMENT","DEFAULT":{"PROVIDER_KEY":"ORDER","PROVIDER_VALUE":"USER_ID"}},"PS_WORK_MODE":{"NAME":"Режим работы платежной системы","SORT":"1100","INPUT":{"TYPE":"ENUM","OPTIONS":{"TEST":"Тестовый","REGULAR":"Рабочий"}}}}}}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/sale.paysystem.handler.add
     ```
 
@@ -286,7 +302,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"NAME":"Обработчик.Rest FORM","CODE":"resthandlerform","SORT":100,"SETTINGS":{"CURRENCY":["RUB"],"CLIENT_TYPE":"b2c","FORM_DATA":{"ACTION_URI":"http://example.com/payment_form.php","METHOD":"POST","FIELDS":{"phone":{"VISIBLE":"Y","CODE":{"NAME":"Номер телефона","TYPE":"STRING"}},"selection":{"VISIBLE":"Y","CODE":{"NAME":"Иллюзия выбора","INPUT":{"TYPE":"Y/N"}}},"paymentId":{"CODE":"PAYMENT_ID","VISIBLE":"Y"},"serviceid":{"CODE":"REST_SERVICE_ID"}}},"CODES":{"REST_SERVICE_ID":{"NAME":"Номер магазина","DESCRIPTION":"Номер магазина","SORT":"100"},"REST_SERVICE_KEY":{"NAME":"Секретный ключ","DESCRIPTION":"Секретный ключ","SORT":"300"},"PAYMENT_ID":{"NAME":"Номер оплаты","SORT":"400","GROUP":"PAYMENT","DEFAULT":{"PROVIDER_KEY":"PAYMENT","PROVIDER_VALUE":"ACCOUNT_NUMBER"}},"PAYMENT_SHOULD_PAY":{"NAME":"Сумма оплаты","SORT":"600","GROUP":"PAYMENT","DEFAULT":{"PROVIDER_KEY":"PAYMENT","PROVIDER_VALUE":"SUM"}},"PS_CHANGE_STATUS_PAY":{"NAME":"Автоматическая смена статуса оплаты","SORT":"700","INPUT":{"TYPE":"Y/N"}},"PAYMENT_BUYER_ID":{"NAME":"Код покупателя","SORT":"1000","GROUP":"PAYMENT","DEFAULT":{"PROVIDER_KEY":"ORDER","PROVIDER_VALUE":"USER_ID"}},"PS_WORK_MODE":{"NAME":"Режим работы платёжной системы","SORT":"1100","INPUT":{"TYPE":"ENUM","OPTIONS":{"TEST":"Тестовый","REGULAR":"Рабочий"}}}},"auth":"**put_access_token_here**"}' \
+    -d '{"NAME":"Обработчик.Rest FORM","CODE":"resthandlerform","SORT":100,"SETTINGS":{"CURRENCY":["RUB"],"CLIENT_TYPE":"b2c","FORM_DATA":{"ACTION_URI":"http://example.com/payment_form.php","METHOD":"POST","FIELDS":{"phone":{"VISIBLE":"Y","CODE":{"NAME":"Номер телефона","INPUT":{"TYPE":"STRING"}}},"selection":{"VISIBLE":"Y","CODE":{"NAME":"Иллюзия выбора","INPUT":{"TYPE":"Y/N"}}},"paymentId":{"CODE":"PAYMENT_ID","VISIBLE":"Y"},"serviceid":{"CODE":"REST_SERVICE_ID"}}},"CODES":{"REST_SERVICE_ID":{"NAME":"Номер магазина","DESCRIPTION":"Номер магазина","SORT":"100"},"REST_SERVICE_KEY":{"NAME":"Секретный ключ","DESCRIPTION":"Секретный ключ","SORT":"300"},"PAYMENT_ID":{"NAME":"Номер оплаты","SORT":"400","GROUP":"PAYMENT","DEFAULT":{"PROVIDER_KEY":"PAYMENT","PROVIDER_VALUE":"ACCOUNT_NUMBER"}},"PAYMENT_SHOULD_PAY":{"NAME":"Сумма оплаты","SORT":"600","GROUP":"PAYMENT","DEFAULT":{"PROVIDER_KEY":"PAYMENT","PROVIDER_VALUE":"SUM"}},"PS_CHANGE_STATUS_PAY":{"NAME":"Автоматическая смена статуса оплаты","SORT":"700","INPUT":{"TYPE":"Y/N"}},"PAYMENT_BUYER_ID":{"NAME":"Код покупателя","SORT":"1000","GROUP":"PAYMENT","DEFAULT":{"PROVIDER_KEY":"ORDER","PROVIDER_VALUE":"USER_ID"}},"PS_WORK_MODE":{"NAME":"Режим работы платежной системы","SORT":"1100","INPUT":{"TYPE":"ENUM","OPTIONS":{"TEST":"Тестовый","REGULAR":"Рабочий"}}}}},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/sale.paysystem.handler.add
     ```
 
@@ -318,7 +334,9 @@
                   VISIBLE: 'Y',
                   CODE: {
                     NAME: 'Phone number',
-                    TYPE: 'STRING',
+                    INPUT: {
+                      TYPE: 'STRING',
+                    },
                   },
                 },
                 selection: {
@@ -442,7 +460,9 @@
                       VISIBLE: 'Y',
                       CODE: {
                         NAME: 'Phone number',
-                        TYPE: 'STRING',
+                        INPUT: {
+                          TYPE: 'STRING',
+                        },
                       },
                     },
                     selection: {
@@ -561,7 +581,9 @@
                     "VISIBLE": "Y",
                     "CODE": {
                         "NAME": "Phone number",
-                        "TYPE": "STRING",
+                        "INPUT": {
+                            "TYPE": "STRING",
+                        },
                     },
                 },
                 "selection": {
@@ -650,8 +672,10 @@
                                 'phone'     => [
                                     'VISIBLE' => 'Y',
                                     'CODE'    => [
-                                        'NAME' => 'Номер телефона',
-                                        'TYPE' => 'STRING',
+                                        'NAME'  => 'Номер телефона',
+                                        'INPUT' => [
+                                            'TYPE' => 'STRING',
+                                        ],
                                     ],
                                 ],
                                 'selection' => [
@@ -718,7 +742,7 @@
                                 ],
                             ],
                             'PS_WORK_MODE'        => [
-                                'NAME'  => 'Режим работы платёжной системы',
+                                'NAME'  => 'Режим работы платежной системы',
                                 'SORT'  => '1100',
                                 'INPUT' => [
                                     'TYPE'    => 'ENUM',
@@ -767,7 +791,9 @@
                             "VISIBLE": "Y",
                             "CODE": {
                                 "NAME": "Номер телефона",
-                                "TYPE": "STRING"
+                                "INPUT": {
+                                    "TYPE": "STRING"
+                                }
                             }
                         },
                         "selection": {
@@ -834,7 +860,7 @@
                         }
                     },
                     "PS_WORK_MODE": {
-                        "NAME": "Режим работы платёжной системы",
+                        "NAME": "Режим работы платежной системы",
                         "SORT": "1100",
                         "INPUT": {
                             "TYPE": "ENUM",
@@ -883,7 +909,9 @@
                             'VISIBLE' => 'Y',
                             'CODE' => [
                                 'NAME' => 'Номер телефона',
-                                'TYPE' => 'STRING'
+                                'INPUT' => [
+                                    'TYPE' => 'STRING'
+                                ]
                             ]
                         ],
                         'selection' => [
@@ -950,7 +978,7 @@
                         ]
                     ],
                     'PS_WORK_MODE' => [
-                        'NAME' => 'Режим работы платёжной системы',
+                        'NAME' => 'Режим работы платежной системы',
                         'SORT' => '1100',
                         'INPUT' => [
                             'TYPE' => 'ENUM',
@@ -987,7 +1015,7 @@
                 "FIELDS": {
                     "phone": {
                         "VISIBLE": "Y",
-                        "CODE": {"NAME": "Номер телефона", "TYPE": "STRING"}
+                        "CODE": {"NAME": "Номер телефона", "INPUT": {"TYPE": "STRING"}}
                     },
                     "selection": {
                         "VISIBLE": "Y",
@@ -1044,7 +1072,7 @@
                     }
                 },
                 "PS_WORK_MODE": {
-                    "NAME": "Режим работы платёжной системы",
+                    "NAME": "Режим работы платежной системы",
                     "SORT": "1100",
                     "INPUT": {
                         "TYPE": "ENUM",
@@ -1118,7 +1146,7 @@
 || **Название**
 `тип` | **Описание** ||
 || **ACTION_URI***
-[`string`](../data-types.md) | URL, на который отправляется запрос на создание оплаты ||
+[`string`](../data-types.md) | URL, на который отправляется запрос на создание оплаты. Битрикс24 отправляет POST-запрос со своего сервера, поэтому нужен полный адрес с протоколом, доступный из интернета. Скрипт должен ответить с HTTP-статусом `200` и вернуть JSON. Формат адреса при добавлении обработчика не проверяется ||
 || **FIELDS**
 [`object`](../data-types.md) | Описание полей, передаваемых на `ACTION_URI`. Формат аналогичен полю [FIELDS](#parametr-fields) в режиме работы в форме (`FORM_DATA`) ||
 |#
@@ -1135,7 +1163,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"NAME":"Обработчик.Rest CHECKOUT","CODE":"resthandlercheckout","SORT":100,"SETTINGS":{"CURRENCY":["RUB"],"CLIENT_TYPE":"b2c","CHECKOUT_DATA":{"ACTION_URI":"http://example.com/payment_checkout.php","FIELDS":{"serviceKey":{"CODE":"REST_SERVICE_KEY_CHECKOUT"},"serviceid":{"CODE":"REST_SERVICE_ID_CHECKOUT"}}},"CODES":{"REST_SERVICE_ID_CHECKOUT":{"NAME":"Номер магазина","DESCRIPTION":"Номер магазина","SORT":"100"},"REST_SERVICE_KEY_CHECKOUT":{"NAME":"Секретный ключ","DESCRIPTION":"Секретный ключ","SORT":"300"},"PS_WORK_MODE_CHECKOUT":{"NAME":"Режим работы платёжной системы","SORT":"1100","INPUT":{"TYPE":"ENUM","OPTIONS":{"TEST":"Тестовый","REGULAR":"Рабочий"}}}}}' \
+    -d '{"NAME":"Обработчик.Rest CHECKOUT","CODE":"resthandlercheckout","SORT":100,"SETTINGS":{"CURRENCY":["RUB"],"CLIENT_TYPE":"b2c","CHECKOUT_DATA":{"ACTION_URI":"http://example.com/payment_checkout.php","FIELDS":{"serviceKey":{"CODE":"REST_SERVICE_KEY_CHECKOUT"},"serviceid":{"CODE":"REST_SERVICE_ID_CHECKOUT"}}},"CODES":{"REST_SERVICE_ID_CHECKOUT":{"NAME":"Номер магазина","DESCRIPTION":"Номер магазина","SORT":"100"},"REST_SERVICE_KEY_CHECKOUT":{"NAME":"Секретный ключ","DESCRIPTION":"Секретный ключ","SORT":"300"},"PS_WORK_MODE_CHECKOUT":{"NAME":"Режим работы платежной системы","SORT":"1100","INPUT":{"TYPE":"ENUM","OPTIONS":{"TEST":"Тестовый","REGULAR":"Рабочий"}}}}}}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/sale.paysystem.handler.add
     ```
 
@@ -1145,7 +1173,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"NAME":"Обработчик.Rest CHECKOUT","CODE":"resthandlercheckout","SORT":100,"SETTINGS":{"CURRENCY":["RUB"],"CLIENT_TYPE":"b2c","CHECKOUT_DATA":{"ACTION_URI":"http://example.com/payment_checkout.php","FIELDS":{"serviceKey":{"CODE":"REST_SERVICE_KEY_CHECKOUT"},"serviceid":{"CODE":"REST_SERVICE_ID_CHECKOUT"}}},"CODES":{"REST_SERVICE_ID_CHECKOUT":{"NAME":"Номер магазина","DESCRIPTION":"Номер магазина","SORT":"100"},"REST_SERVICE_KEY_CHECKOUT":{"NAME":"Секретный ключ","DESCRIPTION":"Секретный ключ","SORT":"300"},"PS_WORK_MODE_CHECKOUT":{"NAME":"Режим работы платёжной системы","SORT":"1100","INPUT":{"TYPE":"ENUM","OPTIONS":{"TEST":"Тестовый","REGULAR":"Рабочий"}}}},"auth":"**put_access_token_here**"}' \
+    -d '{"NAME":"Обработчик.Rest CHECKOUT","CODE":"resthandlercheckout","SORT":100,"SETTINGS":{"CURRENCY":["RUB"],"CLIENT_TYPE":"b2c","CHECKOUT_DATA":{"ACTION_URI":"http://example.com/payment_checkout.php","FIELDS":{"serviceKey":{"CODE":"REST_SERVICE_KEY_CHECKOUT"},"serviceid":{"CODE":"REST_SERVICE_ID_CHECKOUT"}}},"CODES":{"REST_SERVICE_ID_CHECKOUT":{"NAME":"Номер магазина","DESCRIPTION":"Номер магазина","SORT":"100"},"REST_SERVICE_KEY_CHECKOUT":{"NAME":"Секретный ключ","DESCRIPTION":"Секретный ключ","SORT":"300"},"PS_WORK_MODE_CHECKOUT":{"NAME":"Режим работы платежной системы","SORT":"1100","INPUT":{"TYPE":"ENUM","OPTIONS":{"TEST":"Тестовый","REGULAR":"Рабочий"}}}}},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/sale.paysystem.handler.add
     ```
 
@@ -1403,7 +1431,7 @@
                                 'SORT'        => '300'
                             ],
                             'PS_WORK_MODE_CHECKOUT'     => [
-                                'NAME'  => 'Режим работы платёжной системы',
+                                'NAME'  => 'Режим работы платежной системы',
                                 'SORT'  => '1100',
                                 'INPUT' => [
                                     'TYPE'    => 'ENUM',
@@ -1467,7 +1495,7 @@
                         "SORT": "300"
                     },
                     "PS_WORK_MODE_CHECKOUT": {
-                        "NAME": "Режим работы платёжной системы",
+                        "NAME": "Режим работы платежной системы",
                         "SORT": "1100",
                         "INPUT": {
                             "TYPE": "ENUM",
@@ -1531,7 +1559,7 @@
                         'SORT' => '300'
                     ],
                     'PS_WORK_MODE_CHECKOUT' => [
-                        'NAME' => 'Режим работы платёжной системы',
+                        'NAME' => 'Режим работы платежной системы',
                         'SORT' => '1100',
                         'INPUT' => [
                             'TYPE' => 'ENUM',
@@ -1581,7 +1609,7 @@
                     "SORT": "300"
                 },
                 "PS_WORK_MODE_CHECKOUT": {
-                    "NAME": "Режим работы платёжной системы",
+                    "NAME": "Режим работы платежной системы",
                     "SORT": "1100",
                     "INPUT": {
                         "TYPE": "ENUM",
@@ -1625,9 +1653,11 @@
 || **PAYMENT_ID**
 [`sale_order_payment.id`](../sale/data-types.md) | Идентификатор оплаты ||
 || **SUM**
-[`string`](../data-types.md) | Сумма платежа ||
+[`double`](../data-types.md) | Сумма платежа ||
 || **CURRENCY**
 [`string`](../data-types.md) | Валюта ||
+|| **EXTERNAL_PAYMENT_ID**
+[`string`](../data-types.md) | Идентификатор платежа в платежной системе, если он уже сохранен в оплате ||
 |#
 
 Получить значения в iframe можно через обработчик события `message`, например:
@@ -1635,7 +1665,7 @@
 ```js
 document.addEventListener("DOMContentLoaded", function() {
 	window.addEventListener("message", function (event) {
-		// получение данных от сайта (от платёжной системы)
+		// получение данных от сайта (от платежной системы)
 		var paymentData = event.data;
 		// работа с BX_SYSTEM_PARAMS
 		if (paymentData.BX_SYSTEM_PARAMS)
@@ -1693,7 +1723,7 @@ document.addEventListener("DOMContentLoaded", function() {
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"NAME":"Обработчик.Rest IFrame","CODE":"resthandleriframe","SORT":100,"SETTINGS":{"CURRENCY":["RUB"],"CLIENT_TYPE":"b2c","IFRAME_DATA":{"ACTION_URI":"http://example.com/payment_iframe.php","FIELDS":{"serviceKey":{"CODE":"REST_SERVICE_KEY_IFRAME"},"serviceid":{"CODE":"REST_SERVICE_ID_IFRAME"}}},"CODES":{"REST_SERVICE_ID_IFRAME":{"NAME":"Номер магазина","DESCRIPTION":"Номер магазина","SORT":"100"},"REST_SERVICE_KEY_IFRAME":{"NAME":"Секретный ключ","DESCRIPTION":"Секретный ключ","SORT":"300"},"PS_WORK_MODE_IFRAME":{"NAME":"Режим работы платёжной системы","SORT":"1100","INPUT":{"TYPE":"ENUM","OPTIONS":{"TEST":"Тестовый","REGULAR":"Рабочий"}}}}}' \
+    -d '{"NAME":"Обработчик.Rest IFrame","CODE":"resthandleriframe","SORT":100,"SETTINGS":{"CURRENCY":["RUB"],"CLIENT_TYPE":"b2c","IFRAME_DATA":{"ACTION_URI":"http://example.com/payment_iframe.php","FIELDS":{"serviceKey":{"CODE":"REST_SERVICE_KEY_IFRAME"},"serviceid":{"CODE":"REST_SERVICE_ID_IFRAME"}}},"CODES":{"REST_SERVICE_ID_IFRAME":{"NAME":"Номер магазина","DESCRIPTION":"Номер магазина","SORT":"100"},"REST_SERVICE_KEY_IFRAME":{"NAME":"Секретный ключ","DESCRIPTION":"Секретный ключ","SORT":"300"},"PS_WORK_MODE_IFRAME":{"NAME":"Режим работы платежной системы","SORT":"1100","INPUT":{"TYPE":"ENUM","OPTIONS":{"TEST":"Тестовый","REGULAR":"Рабочий"}}}}}}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/sale.paysystem.handler.add
     ```
 
@@ -1703,7 +1733,7 @@ document.addEventListener("DOMContentLoaded", function() {
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"NAME":"Обработчик.Rest IFrame","CODE":"resthandleriframe","SORT":100,"SETTINGS":{"CURRENCY":["RUB"],"CLIENT_TYPE":"b2c","IFRAME_DATA":{"ACTION_URI":"http://example.com/payment_iframe.php","FIELDS":{"serviceKey":{"CODE":"REST_SERVICE_KEY_IFRAME"},"serviceid":{"CODE":"REST_SERVICE_ID_IFRAME"}}},"CODES":{"REST_SERVICE_ID_IFRAME":{"NAME":"Номер магазина","DESCRIPTION":"Номер магазина","SORT":"100"},"REST_SERVICE_KEY_IFRAME":{"NAME":"Секретный ключ","DESCRIPTION":"Секретный ключ","SORT":"300"},"PS_WORK_MODE_IFRAME":{"NAME":"Режим работы платёжной системы","SORT":"1100","INPUT":{"TYPE":"ENUM","OPTIONS":{"TEST":"Тестовый","REGULAR":"Рабочий"}}}},"auth":"**put_access_token_here**"}' \
+    -d '{"NAME":"Обработчик.Rest IFrame","CODE":"resthandleriframe","SORT":100,"SETTINGS":{"CURRENCY":["RUB"],"CLIENT_TYPE":"b2c","IFRAME_DATA":{"ACTION_URI":"http://example.com/payment_iframe.php","FIELDS":{"serviceKey":{"CODE":"REST_SERVICE_KEY_IFRAME"},"serviceid":{"CODE":"REST_SERVICE_ID_IFRAME"}}},"CODES":{"REST_SERVICE_ID_IFRAME":{"NAME":"Номер магазина","DESCRIPTION":"Номер магазина","SORT":"100"},"REST_SERVICE_KEY_IFRAME":{"NAME":"Секретный ключ","DESCRIPTION":"Секретный ключ","SORT":"300"},"PS_WORK_MODE_IFRAME":{"NAME":"Режим работы платежной системы","SORT":"1100","INPUT":{"TYPE":"ENUM","OPTIONS":{"TEST":"Тестовый","REGULAR":"Рабочий"}}}}},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/sale.paysystem.handler.add
     ```
 
@@ -1961,7 +1991,7 @@ document.addEventListener("DOMContentLoaded", function() {
                                 'SORT'        => '300'
                             ],
                             'PS_WORK_MODE_IFRAME'     => [
-                                'NAME'  => 'Режим работы платёжной системы',
+                                'NAME'  => 'Режим работы платежной системы',
                                 'SORT'  => '1100',
                                 'INPUT' => [
                                     'TYPE'    => 'ENUM',
@@ -2025,7 +2055,7 @@ document.addEventListener("DOMContentLoaded", function() {
                         "SORT": "300"
                     },
                     "PS_WORK_MODE_IFRAME": {
-                        "NAME": "Режим работы платёжной системы",
+                        "NAME": "Режим работы платежной системы",
                         "SORT": "1100",
                         "INPUT": {
                             "TYPE": "ENUM",
@@ -2089,7 +2119,7 @@ document.addEventListener("DOMContentLoaded", function() {
                         'SORT' => '300'
                     ],
                     'PS_WORK_MODE_IFRAME' => [
-                        'NAME' => 'Режим работы платёжной системы',
+                        'NAME' => 'Режим работы платежной системы',
                         'SORT' => '1100',
                         'INPUT' => [
                             'TYPE' => 'ENUM',
@@ -2139,7 +2169,7 @@ document.addEventListener("DOMContentLoaded", function() {
                     "SORT": "300"
                 },
                 "PS_WORK_MODE_IFRAME": {
-                    "NAME": "Режим работы платёжной системы",
+                    "NAME": "Режим работы платежной системы",
                     "SORT": "1100",
                     "INPUT": {
                         "TYPE": "ENUM",
@@ -2180,7 +2210,7 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`sale_paysystem_handler.ID`](../sale/data-types.md#sale_paysystem_handler) | Идентификатор созданного обработчика, используемый в дальнейшем для его обновления и удаления ||
+[`sale_paysystem_handler.ID`](../sale/data-types.md#sale_paysystem_handler) | Идентификатор созданного обработчика. Передайте его в `ID` методов [sale.paysystem.handler.update](./sale-pay-system-handler-update.md) и [sale.paysystem.handler.delete](./sale-pay-system-handler-delete.md). Приходит числом, а в ответе [sale.paysystem.handler.list](./sale-pay-system-handler-list.md) — строкой ||
 || **time**
 [`time`](../data-types.md) | Информация о времени выполнения запроса ||
 |#
@@ -2201,15 +2231,22 @@ HTTP-статус: **400**, **403**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Статус** ||
-|| `ACCESS_DENIED` | Недостаточно прав для добавления обработчика | 403 ||
-|| `ERROR_CHECK_FAILURE` | Не указано значение обязательного поля либо значение одного из полей указано неверно.
-
-Для описания полей формы в `FORM_DATA`, `CHECKOUT_DATA` или `IFRAME_DATA` метод возвращает ошибку:
-- `Parameter SETTINGS[<режим>][FIELDS] is invalid` — `FIELDS` передан не объектом
-- `Parameter SETTINGS[<режим>][FIELDS] contains invalid field` — описание поля не объект, в нем нет ключа `CODE` или `CODE` — пустая строка | 400 ||
-|| `ERROR_HANDLER_ALREADY_EXIST` | Обработчик с кодом, указанным в параметре `CODE`, уже существует в системе | 400 ||
-|| `ERROR_HANDLER_ADD` | Прочие ошибки. Подробную информацию об ошибке смотрите в `error_description` | 400 ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `403` | `ACCESS_DENIED` | Access denied! | У пользователя нет прав администратора CRM ||
+|| `400` | `ERROR_CHECK_FAILURE` | Parameter NAME is not defined | Не передан параметр `NAME` ||
+|| `400` | `ERROR_CHECK_FAILURE` | Parameter CODE is not defined | Не передан параметр `CODE` ||
+|| `400` | `ERROR_CHECK_FAILURE` | Parameter CODE contains invalid characters | В `CODE` передана пустая строка или недопустимые символы ||
+|| `400` | `ERROR_CHECK_FAILURE` | Parameter SETTINGS is not defined | Не передан параметр `SETTINGS` ||
+|| `400` | `ERROR_CHECK_FAILURE` | Parameter SETTINGS[CODES] is not defined | В `SETTINGS` нет ключа `CODES` ||
+|| `400` | `ERROR_CHECK_FAILURE` | Parameter SETTINGS[FORM_DATA] or SETTINGS[CHECKOUT_DATA] or SETTINGS[IFRAME_DATA] is not defined | В `SETTINGS` не передан ни один из режимов работы ||
+|| `400` | `ERROR_CHECK_FAILURE` | Parameter SETTINGS[FORM_DATA][ACTION_URI] is not defined | В `FORM_DATA` не передан `ACTION_URI` ||
+|| `400` | `ERROR_CHECK_FAILURE` | Parameter SETTINGS[IFRAME_DATA][ACTION_URI] is not defined | В `IFRAME_DATA` или `CHECKOUT_DATA` не передан `ACTION_URI`. Для `CHECKOUT_DATA` метод возвращает тот же текст с `IFRAME_DATA` ||
+|| `400` | `ERROR_CHECK_FAILURE` | Parameter value SETTINGS[CLIENT_TYPE] is invalid | В `CLIENT_TYPE` передано значение, отличное от `b2c` и `b2b` ||
+|| `400` | `ERROR_CHECK_FAILURE` | Parameter SETTINGS[FORM_DATA][FIELDS] is invalid | `FIELDS` передан не объектом. Для `CHECKOUT_DATA` и `IFRAME_DATA` в тексте ошибки указан соответствующий ключ ||
+|| `400` | `ERROR_CHECK_FAILURE` | Parameter SETTINGS[FORM_DATA][FIELDS] contains invalid field | Описание поля в `FIELDS` не объект, в нем нет ключа `CODE` или `CODE` — пустая строка. Для `CHECKOUT_DATA` и `IFRAME_DATA` в тексте ошибки указан соответствующий ключ ||
+|| `400` | `ERROR_HANDLER_ALREADY_EXIST` | Handler already exists! | Обработчик с кодом из `CODE` уже существует ||
+|| `400` | `ERROR_HANDLER_ADD` | Значение поля "NAME" недостаточно длинное. Минимальная длина: 1. | В `NAME` передана пустая строка ||
+|| `400` | `ERROR_HANDLER_ADD` | Для значения поля "CODE" превышена максимальная длина: 50. | `CODE` длиннее 50 символов ||
 |#
 
 {% include [системные ошибки](../../_includes/system-errors.md) %}

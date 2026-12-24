@@ -24,6 +24,10 @@
 - [исходящий вебхук](../../../local-integrations/local-webhooks.md)
 - [приложение](../../../settings/app-installation/index.md) и метод [event.bind](../../events/event-bind.md)
 
+В `event.bind` имя события можно передать в любом регистре, в обработчик оно придет в верхнем регистре, например `ONSONETGROUPADD`.
+
+Событие передает только идентификатор группы в `data.FIELDS.ID`. Чтобы получить данные группы, например название, владельца и тип, вызовите с этим идентификатором метод [socialnetwork.api.workgroup.get](../socialnetwork-api-workgroup-get.md) в параметре `params.groupId`. Для него нужен scope `socialnetwork`. После события `onSonetGroupDelete` группы уже нет, ее данные метод не вернет. Остальные методы для работы с группами описаны в [обзоре раздела](../index.md).
+
 Пример кода обработчика для события описан в статье [Как проверить свой обработчик для обработки событий Битрикс24](../../events/test-handler.md).
 
 ## Доступность серверов для отправки и получения событий
@@ -39,6 +43,6 @@
 #|
 || **Событие** | **Вызывается** ||
 || [onSonetGroupAdd](./on-sonet-group-add.md) | При добавлении рабочей группы вручную или методом [sonet_group.create](../sonet-group-create.md) ||
-|| [onSonetGroupUpdate](./on-sonet-group-update.md) | При редактировании рабочей группы вручную или методом [sonet_group.update](../sonet-group-update.md) ||
+|| [onSonetGroupUpdate](./on-sonet-group-update.md) | При редактировании рабочей группы вручную, методом [sonet_group.update](../sonet-group-update.md) и при смене владельца методом [sonet_group.setowner](../sonet-group-setowner.md). Событие не сообщает, какие поля изменились. При изменении состава участников событие не вызывается ||
 || [onSonetGroupDelete](./on-sonet-group-delete.md) | При удалении рабочей группы вручную или методом [sonet_group.delete](../sonet-group-delete.md) ||
 |#

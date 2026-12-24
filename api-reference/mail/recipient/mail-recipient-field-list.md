@@ -42,8 +42,11 @@
 - `filterable` — признак доступности в фильтре
 - `sortable` — признак доступности в сортировке
 - `editable` — признак редактируемости
+- `editableGroups` — группы редактируемости
 - `multiple` — признак множественного значения
-- `elementType` — тип элемента для составных полей ||
+- `elementType` — тип элемента для составных полей
+
+Если параметр не передан, метод возвращает все свойства описания ||
 |#
 
 ## Примеры кода
@@ -52,7 +55,7 @@
 
 {% note info "" %}
 
-Вызов нового api отличается добавлением параметра `/api/` в запросе:
+Вызов нового API отличается добавлением параметра `/api/` в запросе:
 
 `https://{адрес_установки}/rest/api/{id_пользователя}/{токен_вебхука}/mail.recipient.field.list`
 
@@ -104,11 +107,6 @@
     }
 
     try {
-      // mail.recipient.field.list returns a single page (max 50 records). For the whole result set
-      // use a list helper: $b24.actions.v3.callList.make() returns every record as one
-      // array, $b24.actions.v3.fetchList.make() yields them in chunks (async generator).
-      // NOTE: the list helpers do not accept `order` (it is excluded from their params, so
-      // passing it is a TS error) — keep this call.make + `start` variant when sort matters.
       const response = await $b24.actions.v3.call.make<FieldListResult>({
         method: 'mail.recipient.field.list',
         params: {
@@ -119,7 +117,6 @@
             'filterable',
             'sortable',
           ],
-          start: 0,
         },
         requestId: Text.getUuidRfc4122()
       })
@@ -147,11 +144,6 @@
           // Initialize the SDK inside a Bitrix24 frame
           const $b24 = await B24Js.initializeB24Frame()
 
-          // mail.recipient.field.list returns a single page (max 50 records). For the whole result set
-          // use a list helper: $b24.actions.v3.callList.make() returns every record as one
-          // array, $b24.actions.v3.fetchList.make() yields them in chunks (async generator).
-          // NOTE: the list helpers do not accept `order` (it is excluded from their params, so
-          // passing it is a TS error) — keep this call.make + `start` variant when sort matters.
           const response = await $b24.actions.v3.call.make({
             method: 'mail.recipient.field.list',
             params: {
@@ -162,7 +154,6 @@
                 'filterable',
                 'sortable',
               ],
-              start: 0,
             },
             requestId: B24Js.Text.getUuidRfc4122()
           })
@@ -216,6 +207,7 @@
     except Exception as error:
         print(f"Непредвиденная ошибка: {error}")
     ```
+
 - PHP
 
     ```php
@@ -252,7 +244,7 @@
 
 - BX24.js
 
-    SDK пока не поддерживают в вызовах адрес /rest/api/. Используйте прямые HTTP-запросы, например, через curl, fetch.
+    SDK пока не поддерживает вызовы по адресу `/rest/api/`. Используйте прямой HTTP-запрос, например через cURL или fetch.
 
     ```js
     BX24.callMethod(
@@ -275,7 +267,7 @@
 
 - PHP CRest
 
-    SDK пока не поддерживают в вызовах адрес /rest/api/. Используйте прямые HTTP-запросы, например, через curl, fetch.
+    SDK пока не поддерживает вызовы по адресу `/rest/api/`. Используйте прямой HTTP-запрос, например через cURL или fetch.
 
     ```php
     require_once('crest.php');
@@ -392,7 +384,9 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../data-types.md) | Объект с данными ответа ||
 || **items**
-[`array`](../../data-types.md) | Массив объектов с описанием полей. Структура ответа зависит от `select` ||
+[`array`](../../data-types.md) | Массив объектов с описанием полей. Структура ответа зависит от `select`.
+
+У получателя три поля: `id` типа `int`, `email` и `name` типа `string`. У всех полей `description` равен `null`, `validationRules` — пустой массив, а `editable`, `filterable` и `sortable` равны `false`: фильтра и сортировки у методов получателей нет ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -429,14 +423,14 @@ HTTP-статус: **400**
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `select` | Неизвестное поле `#FIELD#` для сущности `DtoFieldDto` | Передайте только поля из списка: `name`, `type`, `title`, `description`, `validationRules`, `requiredGroups`, `filterable`, `sortable`, `editable`, `multiple`, `elementType` ||
+|| `select` | Неизвестное поле `unknownField` для сущности `DtoFieldDto` | Передайте только поля из списка: `name`, `type`, `title`, `description`, `validationRules`, `requiredGroups`, `filterable`, `sortable`, `editable`, `editableGroups`, `multiple`, `elementType` ||
 |#
 
 Код ошибки: `BITRIX_REST_V3_EXCEPTION_INVALIDSELECTEXCEPTION`
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `select` | Не удается распознать выражение select `#SELECT#` | Передайте `select` как массив строк, например `["name","type"]` ||
+|| `select` | Не удается распознать выражение select `["name"]` | Передайте `select` массивом строк без вложенных массивов, например `["name","type"]` ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

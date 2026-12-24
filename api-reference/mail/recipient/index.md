@@ -12,8 +12,8 @@
 Получатели в почте Битрикс24 — это контакты и сотрудники, которых можно выбрать при адресации письма.
 
 Методы раздела позволяют:
-- искать контакты из адресной книги по строке поиска
-- искать сотрудников по имени и e-mail
+- искать контакты из адресной книги по части имени или адреса или получать последние контакты
+- искать сотрудников по имени, фамилии или должности
 - получать список полей получателя и описание конкретного поля
 
 > Быстрый переход: [все методы](#all-methods)
@@ -30,7 +30,7 @@
 
 Используйте [mail.recipient.listcontacts](./mail-recipient-listcontacts.md), когда нужно подобрать внешних получателей из адресной книги для письма.
 
-Используйте [mail.recipient.listemployees](./mail-recipient-listemployees.md), когда нужно найти сотрудника Битрикс24 по имени или e-mail.
+Используйте [mail.recipient.listemployees](./mail-recipient-listemployees.md), когда нужно найти сотрудника Битрикс24 по имени, фамилии или должности и получить его e-mail.
 
 Используйте [mail.recipient.field.list](./mail-recipient-field-list.md) и [mail.recipient.field.get](./mail-recipient-field-get.md), когда нужно:
 - узнать доступные поля получателя
@@ -39,11 +39,15 @@
 ## Порядок работы с получателями
 
 1. Подберите адресатов письма: внешних получателей через [mail.recipient.listcontacts](./mail-recipient-listcontacts.md), сотрудников через [mail.recipient.listemployees](./mail-recipient-listemployees.md)
-2. Проверьте структуру данных получателя: список полей через [mail.recipient.field.list](./mail-recipient-field-list.md) и описание поля через [mail.recipient.field.get](./mail-recipient-field-get.md)
+2. При необходимости проверьте структуру данных получателя: список полей через [mail.recipient.field.list](./mail-recipient-field-list.md) и описание поля через [mail.recipient.field.get](./mail-recipient-field-get.md)
+3. Передайте значение поля `email` найденного получателя элементом массива `to`, `cc` или `bcc` в методы [mail.message.send](../message/mail-message-send.md), [mail.message.reply](../message/mail-message-reply.md) или [mail.message.forward](../message/mail-message-forward.md). Эти методы принимают и имя получателя, но e-mail надежнее: если по имени найдено несколько совпадений или ни одного, метод вернет ошибку `RESOLVE_RECIPIENTS_ERROR`
 
 ## Ограничения раздела
 
-- Результаты поиска зависят от поисковой строки и доступности данных текущему пользователю
+- `mail.recipient.listcontacts` ищет только в адресной книге текущего пользователя
+- `mail.recipient.listemployees` не ищет по e-mail и возвращает только активных сотрудников с заполненным e-mail из отделов структуры компании, без пользователей экстранета
+- Методы поиска возвращают до 200 записей за вызов, по умолчанию 50
+- Имена методов пишутся в нижнем регистре: вызов `mail.recipient.listContacts` возвращает ошибку «метод не найден»
 - Методы раздела подбирают адресатов и не выполняют отправку писем
 
 ## Связь с другими объектами
@@ -58,8 +62,8 @@
 
 #|
 || **Метод** | **Описание** ||
-|| [mail.recipient.listcontacts](./mail-recipient-listcontacts.md) | Ищет контакты из адресной книги ||
-|| [mail.recipient.listemployees](./mail-recipient-listemployees.md) | Ищет сотрудников по имени или e-mail ||
+|| [mail.recipient.listcontacts](./mail-recipient-listcontacts.md) | Ищет контакты в адресной книге текущего пользователя ||
+|| [mail.recipient.listemployees](./mail-recipient-listemployees.md) | Ищет сотрудников по имени, фамилии или должности ||
 || [mail.recipient.field.list](./mail-recipient-field-list.md) | Возвращает список полей получателя ||
 || [mail.recipient.field.get](./mail-recipient-field-get.md) | Возвращает описание поля получателя ||
 |#

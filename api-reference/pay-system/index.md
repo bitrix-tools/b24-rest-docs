@@ -23,11 +23,11 @@
 
 **Тип плательщика.** Параметр `PERSON_TYPE_ID` определяет, для какого типа плательщика работает платежная система.
 
-**Оплата.** Пара `PAYMENT_ID` и `PAY_SYSTEM_ID` связывает оплату с конкретной платежной системой. Настройки оплаты возвращает метод [sale.paysystem.settings.payment.get](./sale-pay-system-settings-payment-get.md), оплату запускает [sale.paysystem.pay.payment](./sale-pay-system-pay-payment.md).
+**Оплата.** Пара `PAYMENT_ID` и `PAY_SYSTEM_ID` связывает оплату с конкретной платежной системой. Настройки оплаты возвращает метод [sale.paysystem.settings.payment.get](./sale-pay-system-settings-payment-get.md), отметить оплату оплаченной после подтверждения платежа сервисом можно методом [sale.paysystem.pay.payment](./sale-pay-system-pay-payment.md).
 
 **Заказ.** В сценарии счета CRM оплата выполняется через связанный заказ на уровне API. При оплате счета система изменяет статус оплаты этого заказа. Связку счета с заказом возвращает метод [crm.orderentity.list](../crm/universal/order-entity/crm-order-entity-list.md).
 
-**REST-обработчик.** Код `BX_REST_HANDLER` связывает платежную систему с внешним платежным провайдером.
+**REST-обработчик.** Код `BX_REST_HANDLER` связывает платежную систему с внешним платежным провайдером. Коды обработчиков возвращает метод [sale.paysystem.handler.list](./sale-pay-system-handler-list.md). Изменять и удалять через API можно только платежные системы с REST-обработчиком. Системные платежные системы, например с обработчиком `bill`, доступны только для чтения через [sale.paysystem.list](./sale-pay-system-list.md). Удалить обработчик можно, когда у него не осталось платежных систем.
 
 ## Типы привязки платежной системы
 
@@ -60,14 +60,16 @@
 3. Создайте платежную систему методом [sale.paysystem.add](./sale-pay-system-add.md). Передайте `PERSON_TYPE_ID`, код обработчика `BX_REST_HANDLER` и тип привязки `ENTITY_REGISTRY_TYPE`.
 4. Проверьте результат методом [sale.paysystem.list](./sale-pay-system-list.md). При необходимости обновите данные методом [sale.paysystem.update](./sale-pay-system-update.md).
 5. Настройте параметры работы методами [sale.paysystem.settings.get](./sale-pay-system-settings-get.md) и [sale.paysystem.settings.update](./sale-pay-system-settings-update.md).
-6. Для оплаты заказа получите `PAYMENT_ID` методом [sale.payment.list](../sale/payment/sale-payment-list.md), затем запустите оплату через [sale.paysystem.pay.payment](./sale-pay-system-pay-payment.md).
+6. Для оплаты заказа получите `PAYMENT_ID` методом [sale.payment.list](../sale/payment/sale-payment-list.md), после подтверждения платежа сервисом отметьте оплату оплаченной методом [sale.paysystem.pay.payment](./sale-pay-system-pay-payment.md).
 7. Для счета CRM используйте отдельный сценарий: получите `orderId` через [crm.orderentity.list](../crm/universal/order-entity/crm-order-entity-list.md), затем найдите `PAYMENT_ID` в [sale.payment.list](../sale/payment/sale-payment-list.md) с фильтром `{"=orderId": <orderId>}` и передайте этот идентификатор в [crm.item.payment.pay](../crm/universal/payment/crm-item-payment-pay.md).
 
 ## Что возвращают методы
 
-- [sale.paysystem.list](./sale-pay-system-list.md) возвращает массив платежных систем с идентификаторами, названиями, типами плательщика и типами привязки. Полный состав объекта [`sale_paysystem`](../sale/data-types.md#sale_paysystem) приведен в справочнике типов
-- [sale.paysystem.settings.get](./sale-pay-system-settings-get.md) возвращает объект настроек: его ключи — коды из `CODES` обработчика, значения — настройки платежной системы
-- [sale.paysystem.pay.payment](./sale-pay-system-pay-payment.md) возвращает логическое значение `result` — результат оплаты заказа. Пример ответа приведен на странице метода
+- [sale.paysystem.add](./sale-pay-system-add.md) возвращает идентификатор новой платежной системы, [sale.paysystem.update](./sale-pay-system-update.md) и [sale.paysystem.delete](./sale-pay-system-delete.md) — логическое значение `result`
+- [sale.paysystem.list](./sale-pay-system-list.md) возвращает массив платежных систем с идентификаторами, названиями, типами плательщика и типами привязки. Метод отдает все подходящие записи одним ответом без постраничной навигации, а фильтр работает только на точное совпадение. Полный состав объекта [`sale_paysystem`](../sale/data-types.md#sale_paysystem) приведен в справочнике типов
+- [sale.paysystem.settings.get](./sale-pay-system-settings-get.md) возвращает объект настроек: его ключи — коды из `CODES` обработчика, значения — объекты с ключами `TYPE` и `VALUE`, например `{"REST_SERVICE_ID": {"TYPE": "VALUE", "VALUE": "shop-001"}}`
+- [sale.paysystem.settings.payment.get](./sale-pay-system-settings-payment-get.md) возвращает итоговые значения настроек для конкретной оплаты, а не источники, например `{"REST_SERVICE_ID": "shop-001"}`
+- [sale.paysystem.pay.payment](./sale-pay-system-pay-payment.md) возвращает логическое значение `result` — удалось ли отметить оплату оплаченной. Пример ответа приведен на странице метода
 
 ## Обзор методов {#all-methods}
 
@@ -96,7 +98,7 @@
 || [sale.paysystem.settings.get](./sale-pay-system-settings-get.md) | Возвращает настройки платежной системы ||
 || [sale.paysystem.settings.update](./sale-pay-system-settings-update.md) | Обновляет настройки платежной системы ||
 || [sale.paysystem.settings.payment.get](./sale-pay-system-settings-payment-get.md) | Возвращает настройки платежной системы для конкретной оплаты ||
-|| [sale.paysystem.pay.payment](./sale-pay-system-pay-payment.md) | Запускает оплату заказа через выбранную платежную систему ||
+|| [sale.paysystem.pay.payment](./sale-pay-system-pay-payment.md) | Отмечает оплату заказа оплаченной после подтверждения платежа сервисом ||
 |#
 
 Методы для старых счетов CRM вынесены в [группу устаревших методов](./outdated/index.md).
