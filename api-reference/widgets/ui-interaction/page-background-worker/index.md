@@ -39,9 +39,10 @@
 BX24.ready(function () {
     BX24.init(function () {
         BX24.placement.bindEvent('BackgroundCallCard::initialized', function (eventData) {
+            // eventData: {CALL_ID: 'externalCall.6e8971b8...', PHONE_NUMBER: '+74012001001', CALL_DIRECTION: 'incoming', ...}
             // карточка создана — для входящего звонка показываем «Ответить» и «Пропустить»
             BX24.placement.call('CallCardSetUiState', {uiState: 'incoming'}, function (result) {
-                console.log(result);
+                console.log(result); // [] — состояние изменено
             });
         });
 

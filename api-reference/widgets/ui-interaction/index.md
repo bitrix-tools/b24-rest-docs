@@ -34,7 +34,7 @@
 BX24.ready(function () {
     BX24.init(function () {
         // код точки встраивания и параметры — info возвращает их сразу
-        console.log(BX24.placement.info());
+        console.log(BX24.placement.info()); // {placement: 'CALL_CARD', options: {PHONE_NUMBER: '+79990001199', ...}}
 
         // getInterface передает результат в функцию обратного вызова
         BX24.placement.getInterface(function (result) {
@@ -62,11 +62,11 @@ BX24.ready(function () {
 // внутри BX24.init, как в примере выше
 // у команды getStatus нет параметров — передаем пустой объект
 BX24.placement.call('getStatus', {}, function (status) {
-    console.log(status.CALL_ID, status.CALL_STATE);
+    console.log(status.CALL_ID, status.CALL_STATE); // externalCall.440f80ef... connected
 });
 
 BX24.placement.bindEvent('CallCard::CallStateChanged', function (callState) {
-    console.log(callState);
+    console.log(callState); // connected
 });
 ```
 
