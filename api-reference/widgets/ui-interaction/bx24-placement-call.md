@@ -122,8 +122,6 @@ BX24.placement.call('setValue', value, () => {});
 
 {% endlist %}
 
-Поля ответа описаны на странице команды [getStatus](./call-card/get-status.md).
-
 Фоновый виджет `PAGE_BACKGROUND_WORKER` вызывает свои команды `CallCard*` тем же методом. Так он меняет заголовок карточки звонка. Команда работает, пока открыта карточка внешнего звонка, — после события [BackgroundCallCard::initialized](./page-background-worker/events/initialized.md):
 
 ```js
@@ -143,6 +141,21 @@ BX24.placement.call('CallCardSetCardTitle', {title: 'Звонок из CRM'}, fu
 - данные — например, `getStatus` возвращает данные звонка, а `getValue` — значение поля
 - пустой массив `[]` — действие выполнено, например `CallCardSetCardTitle` изменила заголовок. В BX24.js так же отвечает `reloadData`
 - ничего — функция не вызывается. Так в браузере ведет себя `CallCardStartTimer`, когда таймер запущен
+
+Сокращенный ответ команды `getStatus`:
+
+```json
+{
+    "CALL_ID": "externalCall.440f80efd51b08c719713286819ab5d7.1795683625",
+    "PHONE_NUMBER": "+79990001199",
+    "CRM_ENTITY_TYPE": "CONTACT",
+    "CRM_ENTITY_ID": 4597,
+    "CALL_DIRECTION": "incoming",
+    "CALL_STATE": "connected"
+}
+```
+
+Полный ответ и описание полей — на странице команды [getStatus](./call-card/get-status.md).
 
 В b24jssdk результат возвращает промис. Если ответа нет, через 900 миллисекунд промис завершится со значением `{ isSafely: true }`.
 
