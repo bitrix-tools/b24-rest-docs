@@ -63,7 +63,7 @@ BX24.proxy(func: callable, thisObject: object): callable;
 
 ## Обработка ответа
 
-Метод синхронно возвращает результат типа `function`. Прокси-функция передает в `func` все свои параметры и возвращает ее результат.
+Метод синхронно возвращает результат типа `function`. Прокси-функция передает в `func` все свои параметры и возвращает ее результат. Если `func` или `thisObject` не передан, метод возвращает `func` без прокси, а если `func` не функция — выбрасывает исключение `TypeError` сразу или при вызове прокси. Все случаи перечислены в разделе [Обработка ошибок](#errors).
 
 ### Возвращаемые данные
 
@@ -82,7 +82,7 @@ const counter = { onClick: function () {} };
 BX24.proxy(counter.onClick, counter) === BX24.proxy(counter.onClick, counter); // true
 ```
 
-## Обработка ошибок
+## Обработка ошибок {#errors}
 
 Кодов ошибок метод не возвращает.
 
@@ -102,3 +102,4 @@ BX24.proxy(counter.onClick, counter) === BX24.proxy(counter.onClick, counter); /
 - [{#T}](./index.md)
 - [{#T}](./bx24-proxy-context.md)
 - [{#T}](./bx24-bind.md)
+- [{#T}](./bx24-unbind.md)

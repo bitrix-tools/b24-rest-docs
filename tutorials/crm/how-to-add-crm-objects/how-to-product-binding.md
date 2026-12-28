@@ -55,6 +55,8 @@
 
 Для примеров с b24pysdk нужен Python 3.9 или новее.
 
+Адрес входящего вебхука содержит секретный код. Примеры читают его из переменных окружения: `B24_HOOK` в JS и PHP, `B24_WEBHOOK_TOKEN` в Python, `B24_WEBHOOK_URL` в Go и Rust. Не записывайте код вебхука в файлы, которые попадают в репозиторий или выполняются в браузере.
+
 ## 1. Найдите товар в каталоге
 
 Вызовите [catalog.product.list](../../../api-reference/catalog/product/catalog-product-list.md) с фильтром по `iblockId`. В `select` передайте обязательные поля `id` и `iblockId`, а также `name`, чтобы использовать название товара в диагностике.
@@ -103,11 +105,14 @@
 
     ```python
     # pip install b24pysdk
+    import os
+
     from b24pysdk import BitrixWebhook
 
     token = BitrixWebhook(
         domain="your-domain.bitrix24.ru",
-        webhook_token="USER_ID/TOKEN",
+        # B24_WEBHOOK_TOKEN = 'USER_ID/TOKEN'
+        webhook_token=os.environ["B24_WEBHOOK_TOKEN"],
     )
 
     def call_method(method: str, params: dict):
@@ -138,7 +143,8 @@
 
     use Bitrix24\SDK\Services\ServiceBuilderFactory;
 
-    $webhookUrl = 'https://your-domain.bitrix24.ru/rest/USER_ID/TOKEN/';
+    $webhookUrl = getenv('B24_HOOK');
+    // B24_HOOK = 'https://your-domain.bitrix24.ru/rest/USER_ID/TOKEN/'
     $b24 = ServiceBuilderFactory::createServiceBuilderFromWebhook($webhookUrl);
 
     function callMethod($b24, string $method, array $params): array
@@ -496,6 +502,8 @@
 - товар с фиксированной скидкой в валюте цены
 - товар со скидкой 10%
 
+В поле `price` передается цена за единицу с учетом скидок и налогов при любом значении `taxIncluded`: цену без налога метод вычисляет из `price` и `taxRate`, а `taxIncluded` сохраняет как признак. Поэтому для позиции с налогом сверху пример передает цену каталога, увеличенную на 20%, а для позиции с налогом в цене — цену каталога без изменений.
+
 Для фиксированной скидки пример берет меньшее значение: 100 единиц валюты или половину цены товара. Так итоговая цена товарной позиции не станет отрицательной.
 
 {% note info "" %}
@@ -516,7 +524,7 @@
         return [
             {
                 productId: productId,
-                price: price,
+                price: price * 1.2,
                 taxRate: 20,
                 taxIncluded: 'N',
                 quantity: 1,
@@ -524,7 +532,7 @@
             },
             {
                 productId: productId,
-                price: price * 1.2,
+                price: price,
                 taxRate: 20,
                 taxIncluded: 'Y',
                 quantity: 1,
@@ -569,7 +577,7 @@
         return [
             {
                 "productId": product_id,
-                "price": base_price,
+                "price": base_price * 1.2,
                 "taxRate": 20,
                 "taxIncluded": "N",
                 "quantity": 1,
@@ -577,7 +585,7 @@
             },
             {
                 "productId": product_id,
-                "price": base_price * 1.2,
+                "price": base_price,
                 "taxRate": 20,
                 "taxIncluded": "Y",
                 "quantity": 1,
@@ -621,7 +629,7 @@
         return [
             [
                 'productId' => $productId,
-                'price' => $basePrice,
+                'price' => $basePrice * 1.2,
                 'taxRate' => 20,
                 'taxIncluded' => 'N',
                 'quantity' => 1,
@@ -629,7 +637,7 @@
             ],
             [
                 'productId' => $productId,
-                'price' => $basePrice * 1.2,
+                'price' => $basePrice,
                 'taxRate' => 20,
                 'taxIncluded' => 'Y',
                 'quantity' => 1,
@@ -674,11 +682,11 @@
     fixedDiscount := math.Min(100, basePrice/2)
 
     rows := []b24.Params{
-    	// Налог 20%, налог НЕ включён в цену.
-    	{"productId": chosenID, "price": basePrice,
-    		"taxRate": 20, "taxIncluded": "N", "quantity": 1, "sort": 10},
-    	// Налог 20%, налог включён в цену.
+    	// Налог 20% начисляется сверху: в price передаем цену с налогом.
     	{"productId": chosenID, "price": basePrice * 1.2,
+    		"taxRate": 20, "taxIncluded": "N", "quantity": 1, "sort": 10},
+    	// Налог 20% уже включен в цену каталога.
+    	{"productId": chosenID, "price": basePrice,
     		"taxRate": 20, "taxIncluded": "Y", "quantity": 1, "sort": 20},
     	// Фиксированная скидка: discountTypeId = 1.
     	{"productId": chosenID, "price": basePrice - fixedDiscount,
@@ -725,7 +733,7 @@
                 "ownerId": 342,
                 "ownerType": "D",
                 "productId": 1243,
-                "price": 1000,
+                "price": 1200,
                 "quantity": 1,
                 "taxRate": 20,
                 "taxIncluded": "N"
@@ -996,11 +1004,11 @@
     	fixedDiscount := math.Min(100, basePrice/2)
 
     	rows := []b24.Params{
-    		// Налог 20%, налог НЕ включён в цену.
-    		{"productId": chosenID, "price": basePrice,
-    			"taxRate": 20, "taxIncluded": "N", "quantity": 1, "sort": 10},
-    		// Налог 20%, налог включён в цену.
+    		// Налог 20% начисляется сверху: в price передаем цену с налогом.
     		{"productId": chosenID, "price": basePrice * 1.2,
+    			"taxRate": 20, "taxIncluded": "N", "quantity": 1, "sort": 10},
+    		// Налог 20% уже включен в цену каталога.
+    		{"productId": chosenID, "price": basePrice,
     			"taxRate": 20, "taxIncluded": "Y", "quantity": 1, "sort": 20},
     		// Фиксированная скидка: discountTypeId = 1.
     		{"productId": chosenID, "price": basePrice - fixedDiscount,
@@ -1145,11 +1153,17 @@
     [Подготовьте клиент Rust SDK](../../../sdk/b24rustsdk/index.md) и вставьте код в функцию `run` перед `Ok(())`.
 
     ```rust
+    // Тип объекта CRM и торговый каталог: пара entityTypeId и ownerType из таблицы
+    // в разделе «Подготовьте данные», iblockId — из метода catalog.catalog.list.
+    let entity_type_id = 2;
+    let owner_type = "D";
+    let iblock_id = 23;
+
     let catalog: Value = client
         .call_json(
             "catalog.product.list",
             &json!({
-                "filter": {"iblockId": 23, "active": "Y"},
+                "filter": {"iblockId": iblock_id, "active": "Y"},
                 "select": ["id", "name", "iblockId"]
             }),
         )
@@ -1178,8 +1192,8 @@
         .call_json(
             "crm.item.add",
             &json!({
-                "entityTypeId": 2,
-                "fields": {"title": "Demo", "currencyId": price["currency"]}
+                "entityTypeId": entity_type_id,
+                "fields": {"title": "Сделка с товарами", "currencyId": price["currency"]}
             }),
         )
         .await?;
@@ -1188,43 +1202,48 @@
         .call_json(
             "crm.item.productrow.set",
             &json!({
-                "ownerType": "D",
+                "ownerType": owner_type,
                 "ownerId": id,
                 "productRows": [
                     {
                         "productId": product,
                         "quantity": 1,
-                        "price": base,
+                        "price": base*1.2,
                         "taxRate": 20,
-                        "taxIncluded": "N"
+                        "taxIncluded": "N",
+                        "sort": 10
                     },
                     {
                         "productId": product,
                         "quantity": 1,
-                        "price": base*1.2,
+                        "price": base,
                         "taxRate": 20,
-                        "taxIncluded": "Y"
+                        "taxIncluded": "Y",
+                        "sort": 20
                     },
                     {
                         "productId": product,
                         "quantity": 1,
                         "price": base-discount,
                         "discountTypeId": 1,
-                        "discountSum": discount
+                        "discountSum": discount,
+                        "sort": 30
                     },
                     {
                         "productId": product,
                         "quantity": 1,
                         "price": base*0.9,
                         "discountTypeId": 2,
-                        "discountRate": 10
+                        "discountRate": 10,
+                        "sort": 40
                     }
                 ]
             }),
         )
         .await?;
+    println!("Создан объект CRM #{}", id);
     println!(
-        "{}",
+        "Сохранено товарных позиций: {}",
         saved["productRows"].as_array().ok_or("Missing rows")?.len()
     );
     ```
@@ -1245,6 +1264,179 @@
 - `=ownerType` — краткий символьный код типа объекта CRM
 - `=ownerId` — идентификатор созданного объекта CRM
 
+{% list tabs %}
+
+- JS
+
+    ```js
+    async function getProductRows(ownerType, ownerId) {
+        const result = await call('crm.item.productrow.list', {
+            filter: {
+                '=ownerType': ownerType,
+                '=ownerId': ownerId,
+            },
+        })
+
+        return result.productRows
+    }
+
+    const rows = await getProductRows(crmEntity.ownerType, itemId)
+    console.log(`Товарных позиций: ${rows.length}`)
+    ```
+
+- Python
+
+    ```python
+    def get_product_rows(owner_type: str, owner_id: int):
+        result = call_method("crm.item.productrow.list", {
+            "filter": {
+                "=ownerType": owner_type,
+                "=ownerId": owner_id,
+            },
+        })
+
+        return result["productRows"]
+
+    rows = get_product_rows(crm_entity["ownerType"], item_id)
+    print("Товарных позиций: %s" % len(rows))
+    ```
+
+- PHP
+
+    ```php
+    function getProductRows($b24, string $ownerType, int $ownerId): array
+    {
+        $result = callMethod($b24, 'crm.item.productrow.list', [
+            'filter' => [
+                '=ownerType' => $ownerType,
+                '=ownerId' => $ownerId,
+            ],
+        ]);
+
+        return $result['productRows'];
+    }
+
+    $rows = getProductRows($b24, $crmEntity['ownerType'], $itemId);
+    print('Товарных позиций: ' . count($rows) . PHP_EOL);
+    ```
+
+- Go
+
+    ```go
+    res, err = core.Call(ctx, "crm.item.productrow.list", b24.Params{
+    	// Знак «=» в имени ключа — часть фильтра, а не опечатка: это точное
+    	// сравнение.
+    	"filter": b24.Params{"=ownerType": ownerType, "=ownerId": itemID},
+    }, b24.WithIdempotent())
+    if err != nil {
+    	return fmt.Errorf("crm.item.productrow.list: %w", err)
+    }
+    rawRows, ok := b24.Unwrap(res.Result, "productRows")
+    if !ok {
+    	return fmt.Errorf("нет productRows в %s", res.Result)
+    }
+    var check []json.RawMessage
+    if err := json.Unmarshal(rawRows, &check); err != nil {
+    	return fmt.Errorf("разбор проверки: %w", err)
+    }
+    fmt.Printf("в объекте %d товарных позиций: %d\n", itemID, len(check))
+    ```
+
+- Rust
+
+    Вставьте код после кода из раздела «Запустите сценарий»: в нем уже заданы `owner_type` и `id`.
+
+    ```rust
+    let rows: Value = client
+        .call_json(
+            "crm.item.productrow.list",
+            &json!({
+                "filter": {"=ownerType": owner_type, "=ownerId": id}
+            }),
+        )
+        .await?;
+    println!(
+        "Товарных позиций: {}",
+        rows["productRows"].as_array().ok_or("Missing rows")?.len()
+    );
+    ```
+
+{% endlist %}
+
+Сокращенный ответ для цены товара 1000:
+
+```json
+{
+    "result": {
+        "productRows": [
+            {
+                "id": 17654,
+                "ownerId": 342,
+                "ownerType": "D",
+                "productId": 1243,
+                "price": 1200,
+                "priceExclusive": 1000,
+                "quantity": 1,
+                "discountTypeId": 2,
+                "discountRate": 0,
+                "discountSum": 0,
+                "taxRate": 20,
+                "taxIncluded": "N",
+                "sort": 10
+            },
+            {
+                "id": 17656,
+                "ownerId": 342,
+                "ownerType": "D",
+                "productId": 1243,
+                "price": 1000,
+                "priceExclusive": 833.33333333,
+                "quantity": 1,
+                "discountTypeId": 2,
+                "discountRate": 0,
+                "discountSum": 0,
+                "taxRate": 20,
+                "taxIncluded": "Y",
+                "sort": 20
+            },
+            {
+                "id": 17658,
+                "ownerId": 342,
+                "ownerType": "D",
+                "productId": 1243,
+                "price": 900,
+                "priceExclusive": 900,
+                "quantity": 1,
+                "discountTypeId": 1,
+                "discountRate": 10,
+                "discountSum": 100,
+                "taxRate": null,
+                "taxIncluded": "N",
+                "sort": 30
+            },
+            {
+                "id": 17660,
+                "ownerId": 342,
+                "ownerType": "D",
+                "productId": 1243,
+                "price": 900,
+                "priceExclusive": 900,
+                "quantity": 1,
+                "discountTypeId": 2,
+                "discountRate": 10,
+                "discountSum": 100,
+                "taxRate": null,
+                "taxIncluded": "N",
+                "sort": 40
+            }
+        ]
+    },
+    "total": 4
+}
+```
+
+В ответе четыре позиции, `total` равен `4`. Цену без налога показывает `priceExclusive`: у позиции с налогом сверху это цена каталога 1000, у позиции с налогом в цене — 833.33. У позиций со скидкой метод сам заполняет второе поле скидки: для фиксированной скидки 100 — `discountRate` 10, для скидки 10% — `discountSum` 100. Сумма объекта `opportunity` после сохранения позиций равна 4000.
+
 ## Ошибки и диагностика
 
 Если метод вернул ошибку, проверьте данные запроса.
@@ -1257,6 +1449,10 @@
 || `ENTITY_TYPE_NOT_SUPPORTED` | В `ownerType` передан неподдерживаемый тип объекта CRM ||
 || `100` | Не переданы обязательные параметры. Проверьте `entityTypeId`, `fields`, `ownerType`, `ownerId` и `productRows` ||
 |#
+
+Если функция поиска товара на шаге 2 выбросила исключение «В каталоге нет активного товара с ценой больше нуля», проверьте `iblockId` и наличие в каталоге активного товара с ценой больше нуля среди первых 50 товаров.
+
+Если ошибку вернул шаг 4, объект CRM уже создан. Исправьте `productRows` и повторите вызов [crm.item.productrow.set](../../../api-reference/crm/universal/product-rows/crm-item-productrow-set.md) с тем же `itemId`: повторный запуск всего сценария создаст еще один объект CRM.
 
 ## Что важно учитывать
 
