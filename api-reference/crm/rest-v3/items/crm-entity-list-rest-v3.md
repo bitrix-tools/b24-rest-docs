@@ -164,7 +164,7 @@
 - метка UTM — `["utm.source", "=", "google"]`, поля `source`, `medium`, `campaign`, `content`, `term`
 - время последней коммуникации — `["lastCommunication.callTime", ">", "2026-11-01T00:00:00+03:00"]`
 - текст основного клиента у сделок, счетов и смарт-процессов — `["contact.fullName", "=", "иван"]`, `["contact.comments", "=", "доставка"]`, `["company.comments", "=", "опт"]`. Оператор `=` ищет по части текста без учета регистра. У предложений работает только `contact.fullName`. Подробнее — на странице [полей сделки](./fields-deal.md#client-fields)
-- адрес лида — `["address.city", "=", "Казань"]`. Для полей адреса есть еще оператор `like`. Подробнее — на странице [полей лида](./fields-lead.md#address)
+- адрес лида — `["address.city", "=", "Казань"]`. Для полей адреса есть еще оператор `like`. Подробнее — на странице [полей лида](./fields-lead.md#address). См. также [пример поиска по городу в B24PhpSDK](../../../../sdk/b24phpsdk/index.md#lead-like)
 - реквизиты контакта и компании — `["requisite.inn", "=", "7707083893"]`, `["requisite.addresses.city", "like", "%Казан%"]`. Подробнее — на странице [полей компании](./fields-company.md#requisite)
 
 Поля сотрудников, стадий, воронок и других справочников через точку не фильтруются: `["assignedBy.lastName", "=", "Иванова"]` вызывает ошибку `BITRIX_REST_V3_EXCEPTION_INVALIDFILTEREXCEPTION`. Фильтруйте по идентификатору: `assignedById`, `stageId`, `categoryId`.
