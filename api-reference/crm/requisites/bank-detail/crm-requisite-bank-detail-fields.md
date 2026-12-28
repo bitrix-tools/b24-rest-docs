@@ -15,11 +15,13 @@
 
 {% note warning "DEPRECATED" %}
 
-Развитие метода остановлено. Используйте метод REST 3.0 [crm.<тип>.requisite.bankrequisite.field.list](../../rest-v3/requisites/index.md).
+Развитие метода остановлено. Используйте метод REST 3.0 [crm.<тип>.requisite.bankrequisite.field.list](../../rest-v3/requisites/index.md#bank-fields).
 
 {% endnote %}
 
-Метод возвращает формальное описание полей банковских реквизитов.
+Метод `crm.requisite.bankdetail.fields` возвращает описание полей банковского реквизита: тип, обязательность и доступность для изменения.
+
+## Параметры метода
 
 Без параметров.
 
@@ -550,12 +552,12 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`object`](../../../data-types.md) | Объект в формате `{"field_1": "value_1", ... "field_N": "value_N"}`, где `field` — идентификатор поля, а `value` — объект с [атрибутами поля](#attributes) ||
+[`object`](../../../data-types.md) | Объект в формате `{"field_1": "value_1", ... "field_N": "value_N"}`, где `field` — идентификатор [поля банковского реквизита](#result-fields), а `value` — объект с [атрибутами поля](#attributes) ||
 || **time**
-[`time`](../../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
-### Описание полей банковских реквизитов
+#### Поля банковского реквизита {#result-fields}
 
 #|
 || **Название**
@@ -567,20 +569,19 @@ HTTP-статус: **200**
 
 Идентификаторы реквизитов можно получить с помощью метода [`crm.requisite.list`](../universal/crm-requisite-list.md) ||
 || **COUNTRY_ID**
-[`integer`](../../../data-types.md) | Идентификатор страны, которой соответствует набор полей банковского реквизита (смотрите метод [crm.requisite.preset.countries](../presets/crm-requisite-preset-countries.md) для получения доступных значений).
+[`integer`](../../../data-types.md) | Идентификатор страны, которой соответствует набор полей банковского реквизита. Доступные значения возвращает метод [crm.requisite.preset.countries](../presets/crm-requisite-preset-countries.md).
 
-Код страны банковского реквизита совпадает с кодом страны в привязанном шаблоне реквизитов, идентификатор которого указан в поле `ENTITY_ID` 
-||
+Если страну не передали при создании, возвращается `0` ||
 || **DATE_CREATE**
 [`datetime`](../../../data-types.md) | Дата создания ||
 || **DATE_MODIFY**
 [`datetime`](../../../data-types.md) | Дата изменения ||
 || **CREATED_BY_ID**
-[`user`](../../../data-types.md) | Идентификатор пользователя, создавшего реквизит ||
+[`user`](../../../data-types.md) | Идентификатор пользователя, создавшего банковский реквизит ||
 || **MODIFY_BY_ID**
-[`user`](../../../data-types.md) | Идентификатор пользователя, изменившего реквизит ||
+[`user`](../../../data-types.md) | Идентификатор пользователя, изменившего банковский реквизит ||
 || **NAME**
-[`string`](../../../data-types.md) | Название банковского реквизита ||
+[`string`](../../../data-types.md) | Название банковского реквизита. Метод возвращает для поля `isRequired: false`, но [crm.requisite.bankdetail.add](./crm-requisite-bank-detail-add.md) без `NAME` вернет ошибку ||
 || **CODE**
 [`string`](../../../data-types.md) | Символьный код реквизита ||
 || **XML_ID**
@@ -590,19 +591,19 @@ HTTP-статус: **200**
 
 Рекомендуется использовать уникальный префикс для избежания коллизий с другими приложениями ||
 || **ACTIVE**
-[`char`](../../../data-types.md) | Признак активности. Используются значения `Y` или `N`. 
+[`char`](../../../data-types.md) | Признак активности. Используются значения `Y` или `N`, по умолчанию `Y`.
 
 Сейчас поле фактически ни на что не влияет ||
 || **SORT**
-[`integer`](../../../data-types.md) | Сортировка ||
+[`integer`](../../../data-types.md) | Сортировка, по умолчанию `500` ||
 || **RQ_BANK_NAME**
 [`string`](../../../data-types.md) | Наименование банка ||
 || **RQ_BANK_ADDR**
 [`string`](../../../data-types.md) | Адрес банка ||
 || **RQ_BANK_CODE**
-[`string`](../../../data-types.md) | Código do banco (для страны BR) ||
+[`string`](../../../data-types.md) | Код банка (`Código do banco`, для страны BR) ||
 || **RQ_BANK_ROUTE_NUM**
-[`string`](../../../data-types.md) | Bank Routing Number ||
+[`string`](../../../data-types.md) | Маршрутный номер банка (`Bank Routing Number`) ||
 || **RQ_BIK**
 [`string`](../../../data-types.md) | БИК ||
 || **RQ_CODEB**
@@ -614,13 +615,13 @@ HTTP-статус: **200**
 || **RQ_MFO**
 [`string`](../../../data-types.md) | МФО ||
 || **RQ_ACC_NAME**
-[`string`](../../../data-types.md) | Bank Account Holder Name ||
+[`string`](../../../data-types.md) | Имя владельца банковского счета (`Bank Account Holder Name`) ||
 || **RQ_ACC_NUM**
-[`string`](../../../data-types.md) | Bank Account Number ||
+[`string`](../../../data-types.md) | Номер банковского счета (`Bank Account Number`) ||
 || **RQ_ACC_TYPE**
-[`string`](../../../data-types.md) | Tipo da conta (для страны BR) ||
+[`string`](../../../data-types.md) | Тип счета (`Tipo da conta`, для страны BR) ||
 || **RQ_AGENCY_NAME**
-[`string`](../../../data-types.md) | Agência (для страны BR) ||
+[`string`](../../../data-types.md) | Название отделения банка (`Agência`, для страны BR) ||
 || **RQ_IIK**
 [`string`](../../../data-types.md) | ИИК ||
 || **RQ_ACC_CURRENCY**
@@ -639,7 +640,7 @@ HTTP-статус: **200**
 [`string`](../../../data-types.md) | Идентификатор внешней информационной базы. Назначение поля может меняться конечным разработчиком ||
 |#
 
-### Описание атрибутов {#attributes}
+#### Описание атрибутов {#attributes}
 
 #|
 || **Название**
@@ -657,7 +658,7 @@ HTTP-статус: **200**
 - false — нет 
 ||
 || **isImmutable**
-[`boolean`](../../../data-types.md) | Атрибут «неизменяемое». Возможные значения:
+[`boolean`](../../../data-types.md) | Атрибут «неизменяемое»: значение задается при создании и не меняется методом update. Возможные значения:
 - true — да
 - false — нет 
 ||
@@ -672,10 +673,12 @@ HTTP-статус: **200**
 - false — нет
 ||
 || **title**
-[`string`](../../../data-types.md) | Идентификатор поля ||
+[`string`](../../../data-types.md) | Название поля на языке Битрикс24. Если названия нет, возвращается код поля, например `RQ_IBAN` ||
 |#
 
 ## Обработка ошибок
+
+{% include notitle [обработка ошибок](../../../../_includes/error-info.md) %}
 
 {% include [системные ошибки](../../../../_includes/system-errors.md) %}
 

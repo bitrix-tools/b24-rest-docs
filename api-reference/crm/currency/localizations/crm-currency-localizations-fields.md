@@ -11,9 +11,11 @@
 
 > Scope: [`crm`](../../../scopes/permissions.md)
 >
-> Кто может выполнять метод: любой пользователь с доступом к настройкам CRM
+> Кто может выполнять метод: пользователь с доступом на чтение хотя бы одного объекта CRM
 
-Метод получает доступные поля локализации валюты, то есть настроек, зависящих от языка.
+Метод `crm.currency.localizations.fields` возвращает описание полей локализации валюты — настроек вывода суммы, которые зависят от языка.
+
+## Параметры метода
 
 Без параметров.
 
@@ -39,8 +41,8 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{}' \
-    https://**put_your_bitrix24_address**/rest/crm.currency.localizations.fields?auth=**put_access_token_here**
+    -d '{"auth":"**put_access_token_here**"}' \
+    https://**put_your_bitrix24_address**/rest/crm.currency.localizations.fields
     ```
 
 - JS (TS)
@@ -321,7 +323,9 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`object`](../../../data-types.md) | Объект со списком доступных полей в формате `{"field_1": "value_1", ... "field_N": "value_N"}`, где `field_N` — идентификатор поля объекта [crm_currency_localization](../../data-types.md#crm_currency_localization), а `value` — объект типа [crm_rest_field_description](../../data-types.md#crm_rest_field_description). ||
+[`object`](../../../data-types.md) | Объект со списком доступных полей в формате `{"field_1": "value_1", ... "field_N": "value_N"}`, где `field_N` — идентификатор поля объекта [crm_currency_localization](../../data-types.md#crm_currency_localization), а `value` — объект типа [crm_rest_field_description](../../data-types.md#crm_rest_field_description).
+
+В `type` указан тип значения при записи. Метод [crm.currency.localizations.get](./crm-currency-localizations-get.md) возвращает все значения строками, например `"DECIMALS": "2"` ||
 || **time**
 [`time`](../../../data-types.md) | Информация о времени выполнения запроса ||
 |#
@@ -342,14 +346,15 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| Пустая строка | Access denied. | Недостаточно прав доступа ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | Пустое значение | `Access denied.` | У пользователя нет доступа на чтение ни одного объекта CRM ||
 |#
 
 {% include [системные ошибки](../../../../_includes/system-errors.md) %}
 
-## Продолжите изучение 
+## Продолжите изучение
 
+- [{#T}](./index.md)
 - [{#T}](./crm-currency-localizations-get.md)
 - [{#T}](./crm-currency-localizations-set.md)
 - [{#T}](./crm-currency-localizations-delete.md)

@@ -11,9 +11,15 @@
 
 > Scope: [`crm`](../../../scopes/permissions.md)
 >
-> Кто может выполнять метод: любой пользователь с доступом к изменению настроек CRM
+> Кто может выполнять метод: пользователь с правом «Разрешить изменять настройки» в CRM
 
-Метод обновляет локализации для валюты или добавляет, если локализация для указанного языка не существует.
+Метод `crm.currency.localizations.set` изменяет локализации валюты для переданных языков и добавляет их, если для языка локализации еще нет.
+
+{% note warning %}
+
+Метод не проверяет, есть ли валюта с переданным кодом, и может создать локализацию для несуществующей валюты. Берите код из ответа метода [crm.currency.list](../crm-currency-list.md).
+
+{% endnote %}
 
 ## Параметры метода
 
@@ -25,15 +31,19 @@
 || **id***
 [`string`](../../../data-types.md) | Идентификатор валюты.
 
-Соответствует стандарту ISO 4217.
+Соответствует стандарту ISO 4217. Регистр не важен: `usd` и `USD` обозначают одну валюту.
 
 Идентификатор можно получить методом [crm.currency.list](../crm-currency-list.md)
  ||
 || **localizations***
 [`object`](../../../data-types.md) | Параметры локализации валюты.
-Объект в формате `{"lang_1": "value_1", ... "lang_N": "value_N"}`, где `lang_N` — идентификатор языка, для которого надо добавить/изменить локализацию, а `value` — объект типа [crm_currency_localization](../../data-types.md#crm_currency_localization).
+Объект в формате `{"lang_1": "value_1", ... "lang_N": "value_N"}`, где `lang_N` — код языка, для которого нужно добавить или изменить локализацию, а `value` — объект типа [crm_currency_localization](../../data-types.md#crm_currency_localization).
 
-Существующие локализации, которые не переданы в метод, не будут изменены.
+Код языка передается в нижнем регистре, например `ru` или `en`. Языки с кодом, которого нет в Битрикс24, например `RU` или `zz`, метод пропускает без ошибки. Неизвестные поля в объекте локализации игнорируются.
+
+Чтобы добавить локализацию для нового языка, передайте `FORMAT_STRING`, остальные поля получат значения по умолчанию. В существующей локализации меняются только переданные поля.
+
+Локализации языков, которых нет в объекте, не изменяются
   ||
 |#
 
@@ -49,7 +59,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":"CLF","localizations":{"en":{"FULL_NAME":"Unidad de Fomento","FORMAT_STRING":"CLF#VALUE#","DEC_POINT":".","THOUSANDS_VARIANT":"C","DECIMALS":4},"ru":{"FULL_NAME":"Единица развития","FORMAT_STRING":"#VALUE# CLF","DEC_POINT":".","THOUSANDS_VARIANT":"B","DECIMALS":4}}}' \
+    -d '{"id":"CLF","localizations":{"en":{"FULL_NAME":"Unidad de Fomento","FORMAT_STRING":"CLF #","DEC_POINT":".","THOUSANDS_VARIANT":"C","DECIMALS":4},"ru":{"FULL_NAME":"Единица развития","FORMAT_STRING":"# CLF","DEC_POINT":".","THOUSANDS_VARIANT":"B","DECIMALS":4}}}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/crm.currency.localizations.set
     ```
 
@@ -59,7 +69,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":"CLF","localizations":{"en":{"FULL_NAME":"Unidad de Fomento","FORMAT_STRING":"CLF#VALUE#","DEC_POINT":".","THOUSANDS_VARIANT":"C","DECIMALS":4},"ru":{"FULL_NAME":"Единица развития","FORMAT_STRING":"#VALUE# CLF","DEC_POINT":".","THOUSANDS_VARIANT":"B","DECIMALS":4}},"auth":"**put_access_token_here**"}' \
+    -d '{"id":"CLF","localizations":{"en":{"FULL_NAME":"Unidad de Fomento","FORMAT_STRING":"CLF #","DEC_POINT":".","THOUSANDS_VARIANT":"C","DECIMALS":4},"ru":{"FULL_NAME":"Единица развития","FORMAT_STRING":"# CLF","DEC_POINT":".","THOUSANDS_VARIANT":"B","DECIMALS":4}},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/crm.currency.localizations.set
     ```
 
@@ -81,14 +91,14 @@
           localizations: {
             en: {
               FULL_NAME: 'Unidad de Fomento',
-              FORMAT_STRING: 'CLF#VALUE#',
+              FORMAT_STRING: 'CLF #',
               DEC_POINT: '.',
               THOUSANDS_VARIANT: 'C',
               DECIMALS: 4,
             },
             ru: {
-              FULL_NAME: 'Unit of Account',
-              FORMAT_STRING: '#VALUE# CLF',
+              FULL_NAME: 'Единица развития',
+              FORMAT_STRING: '# CLF',
               DEC_POINT: '.',
               THOUSANDS_VARIANT: 'B',
               DECIMALS: 4,
@@ -129,14 +139,14 @@
               localizations: {
                 en: {
                   FULL_NAME: 'Unidad de Fomento',
-                  FORMAT_STRING: 'CLF#VALUE#',
+                  FORMAT_STRING: 'CLF #',
                   DEC_POINT: '.',
                   THOUSANDS_VARIANT: 'C',
                   DECIMALS: 4,
                 },
                 ru: {
-                  FULL_NAME: 'Unit of Account',
-                  FORMAT_STRING: '#VALUE# CLF',
+                  FULL_NAME: 'Единица развития',
+                  FORMAT_STRING: '# CLF',
                   DEC_POINT: '.',
                   THOUSANDS_VARIANT: 'B',
                   DECIMALS: 4,
@@ -175,14 +185,14 @@
             localizations={
                 "en": {
                     "FULL_NAME": "Unidad de Fomento",
-                    "FORMAT_STRING": "CLF#VALUE#",
+                    "FORMAT_STRING": "CLF #",
                     "DEC_POINT": ".",
                     "THOUSANDS_VARIANT": "C",
                     "DECIMALS": 4,
                 },
                 "ru": {
                     "FULL_NAME": "Единица развития",
-                    "FORMAT_STRING": "#VALUE# CLF",
+                    "FORMAT_STRING": "# CLF",
                     "DEC_POINT": ".",
                     "THOUSANDS_VARIANT": "B",
                     "DECIMALS": 4,
@@ -218,14 +228,14 @@
                     'localizations' => [
                         'en' => [
                             'FULL_NAME'        => 'Unidad de Fomento',
-                            'FORMAT_STRING'    => 'CLF#VALUE#',
+                            'FORMAT_STRING'    => 'CLF #',
                             'DEC_POINT'        => '.',
                             'THOUSANDS_VARIANT' => 'C',
                             'DECIMALS'         => 4,
                         ],
                         'ru' => [
                             'FULL_NAME'        => 'Единица развития',
-                            'FORMAT_STRING'    => '#VALUE# CLF',
+                            'FORMAT_STRING'    => '# CLF',
                             'DEC_POINT'        => '.',
                             'THOUSANDS_VARIANT' => 'B',
                             'DECIMALS'         => 4,
@@ -256,14 +266,14 @@
             localizations: {
                 en: {
                     FULL_NAME: 'Unidad de Fomento',
-                    FORMAT_STRING: 'CLF#VALUE#',
+                    FORMAT_STRING: 'CLF #',
                     DEC_POINT: '.',
                     THOUSANDS_VARIANT: 'C',
                     DECIMALS: 4,
                 },
                 ru: {
                     FULL_NAME: 'Единица развития',
-                    FORMAT_STRING: '#VALUE# CLF',
+                    FORMAT_STRING: '# CLF',
                     DEC_POINT: '.',
                     THOUSANDS_VARIANT: 'B',
                     DECIMALS: 4,
@@ -302,14 +312,14 @@
             'localizations' => [
                 'en' => [
                     'FULL_NAME' => 'Unidad de Fomento',
-                    'FORMAT_STRING' => 'CLF#VALUE#',
+                    'FORMAT_STRING' => 'CLF #',
                     'DEC_POINT' => '.',
                     'THOUSANDS_VARIANT' => 'C',
                     'DECIMALS' => 4,
                 ],
                 'ru' => [
                     'FULL_NAME' => 'Единица развития',
-                    'FORMAT_STRING' => '#VALUE# CLF',
+                    'FORMAT_STRING' => '# CLF',
                     'DEC_POINT' => '.',
                     'THOUSANDS_VARIANT' => 'B',
                     'DECIMALS' => 4,
@@ -332,14 +342,14 @@
     	"localizations": b24.Params{
     		"en": b24.Params{
     			"FULL_NAME":         "Unidad de Fomento",
-    			"FORMAT_STRING":     "CLF#VALUE#",
+    			"FORMAT_STRING":     "CLF #",
     			"DEC_POINT":         ".",
     			"THOUSANDS_VARIANT": "C",
     			"DECIMALS":          4,
     		},
     		"ru": b24.Params{
     			"FULL_NAME":         "Единица развития",
-    			"FORMAT_STRING":     "#VALUE# CLF",
+    			"FORMAT_STRING":     "# CLF",
     			"DEC_POINT":         ".",
     			"THOUSANDS_VARIANT": "B",
     			"DECIMALS":          4,
@@ -366,14 +376,14 @@
         "localizations": {
             "en": {
                 "FULL_NAME": "Unidad de Fomento",
-                "FORMAT_STRING": "CLF#VALUE#",
+                "FORMAT_STRING": "CLF #",
                 "DEC_POINT": ".",
                 "THOUSANDS_VARIANT": "C",
                 "DECIMALS": 4
             },
             "ru": {
                 "FULL_NAME": "Единица развития",
-                "FORMAT_STRING": "#VALUE# CLF",
+                "FORMAT_STRING": "# CLF",
                 "DEC_POINT": ".",
                 "THOUSANDS_VARIANT": "B",
                 "DECIMALS": 4
@@ -410,12 +420,15 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`boolean`](../../../data-types.md) | Возвращает:
-- `true` — в случае успеха
-- `false` – в случае, когда операцию выполнить не удалось, но ошибки нет, либо ситуация не считается ошибочной. Возможные варианты:
-  - отсутствует модуль валют
-  - передан пустой объект с локализациями
-  - не была добавлена/изменена ни одна локализация
+[`boolean`](../../../data-types.md) | `true` — хотя бы для одного языка из Битрикс24 переданы поля локализации.
+
+`true` не гарантирует, что значения сохранены. Значения, которые не прошли проверку, метод не записывает и ошибку не возвращает. Например, локализация не изменится, если для нового языка не передан `FORMAT_STRING`, передан пустой `FORMAT_STRING` или разделитель дробной части совпадает с разделителем триад. Проверьте результат методом [crm.currency.localizations.get](./crm-currency-localizations-get.md).
+
+`false` — ничего не изменено. Метод вернет `false` без ошибки, если:
+- параметр `localizations` не передан, пустой или не объект
+- ни один код языка не совпал с кодами языков Битрикс24
+- в объектах локализации нет известных полей
+- модуль валют не установлен
  ||
 || **time**
 [`time`](../../../data-types.md) | Информация о времени выполнения запроса ||
@@ -437,15 +450,17 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Значение** ||
-|| Пустая строка | Access denied. | Недостаточно прав доступа ||
-|| Пустая строка | The parameter id is invalid or not defined. | Пустой идентификатор валюты ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | Пустое значение | `The parameter id is invalid or not defined.` | Не передан параметр `id` ||
+|| `400` | Пустое значение | `The parameter id is not string.` | Параметр `id` передан не строкой, например массивом ||
+|| `400` | Пустое значение | `Access denied.` | У пользователя нет права «Разрешить изменять настройки» в CRM ||
 |#
 
 {% include [системные ошибки](../../../../_includes/system-errors.md) %}
 
-## Продолжите изучение 
+## Продолжите изучение
 
+- [{#T}](./index.md)
 - [{#T}](./crm-currency-localizations-get.md)
 - [{#T}](./crm-currency-localizations-delete.md)
 - [{#T}](./crm-currency-localizations-fields.md)

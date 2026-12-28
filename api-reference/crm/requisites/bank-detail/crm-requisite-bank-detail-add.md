@@ -19,7 +19,7 @@
 
 {% endnote %}
 
-Метод создает новый банковский реквизит.
+Метод `crm.requisite.bankdetail.add` создает банковский реквизит и привязывает его к реквизиту контакта или компании.
 
 ## Параметры метода
 
@@ -29,10 +29,10 @@
 || **Название**
 `тип` | **Описание** ||
 || **fields***
-[`object`](../../../data-types.md) | Набор полей — объект вида `{"поле": "значение"[, ...]}` для добавления банковского реквизита ||
+[`object`](../../../data-types.md) | Набор полей — объект вида `{"поле": "значение"[, ...]}` для добавления банковского реквизита [(подробное описание)](#fields) ||
 |#
 
-### Параметр fields
+### Параметр fields {#fields}
 
 {% include [Сноска об обязательных параметрах](../../../../_includes/required.md) %}
 
@@ -42,10 +42,9 @@
 || **ENTITY_ID***
 [`integer`](../../../data-types.md) | Идентификатор родительского объекта. Сейчас может быть только идентификатор реквизита. Идентификаторы реквизитов можно получить с помощью метода [`crm.requisite.list`](../universal/crm-requisite-list.md) ||
 || **COUNTRY_ID**
-[`integer`](../../../data-types.md) | Идентификатор страны, которой соответствует набор полей банковского реквизита (смотрите метод [crm.requisite.preset.countries](../presets/crm-requisite-preset-countries.md) для получения доступных значений).
+[`integer`](../../../data-types.md) | Идентификатор страны, которой соответствует набор полей банковского реквизита. Доступные значения возвращает метод [crm.requisite.preset.countries](../presets/crm-requisite-preset-countries.md).
 
-Код страны банковского реквизита совпадает с кодом страны в привязанном шаблоне реквизитов, идентификатор которого указан в поле `ENTITY_ID` 
-||
+Если поле не передать при создании, сохранится `0`. Метод не сверяет значение со страной шаблона реквизита ||
 || **NAME***
 [`string`](../../../data-types.md) | Название банковского реквизита ||
 || **CODE**
@@ -57,19 +56,19 @@
 
 Рекомендуется использовать уникальный префикс для избежания коллизий с другими приложениями ||
 || **ACTIVE**
-[`char`](../../../data-types.md) | Признак активности. Используются значения `Y` или `N`. 
+[`char`](../../../data-types.md) | Признак активности. Используются значения `Y` или `N`, по умолчанию `Y`. Любое другое значение сохраняется как `Y`.
 
 Сейчас поле фактически ни на что не влияет ||
 || **SORT**
-[`integer`](../../../data-types.md) | Сортировка ||
+[`integer`](../../../data-types.md) | Сортировка, по умолчанию `500` ||
 || **RQ_BANK_NAME**
 [`string`](../../../data-types.md) | Наименование банка ||
 || **RQ_BANK_ADDR**
 [`string`](../../../data-types.md) | Адрес банка ||
 || **RQ_BANK_CODE**
-[`string`](../../../data-types.md) | Código do banco (для страны BR) ||
+[`string`](../../../data-types.md) | Код банка (`Código do banco`, для страны BR) ||
 || **RQ_BANK_ROUTE_NUM**
-[`string`](../../../data-types.md) | Bank Routing Number ||
+[`string`](../../../data-types.md) | Маршрутный номер банка (`Bank Routing Number`) ||
 || **RQ_BIK**
 [`string`](../../../data-types.md) | БИК ||
 || **RQ_CODEB**
@@ -81,13 +80,13 @@
 || **RQ_MFO**
 [`string`](../../../data-types.md) | МФО ||
 || **RQ_ACC_NAME**
-[`string`](../../../data-types.md) | Bank Account Holder Name ||
+[`string`](../../../data-types.md) | Имя владельца банковского счета (`Bank Account Holder Name`) ||
 || **RQ_ACC_NUM**
-[`string`](../../../data-types.md) | Bank Account Number ||
+[`string`](../../../data-types.md) | Номер банковского счета (`Bank Account Number`) ||
 || **RQ_ACC_TYPE**
-[`string`](../../../data-types.md) | Tipo da conta (для страны BR) ||
+[`string`](../../../data-types.md) | Тип счета (`Tipo da conta`, для страны BR) ||
 || **RQ_AGENCY_NAME**
-[`string`](../../../data-types.md) | Agência (для страны BR) ||
+[`string`](../../../data-types.md) | Название отделения банка (`Agência`, для страны BR) ||
 || **RQ_IIK**
 [`string`](../../../data-types.md) | ИИК ||
 || **RQ_ACC_CURRENCY**
@@ -106,6 +105,8 @@
 [`string`](../../../data-types.md) | Идентификатор внешней информационной базы. Назначение поля может меняться конечным разработчиком ||
 |#
 
+Метод сохраняет поля `RQ_*` при любом значении `COUNTRY_ID`. Поля `ID`, `DATE_CREATE`, `CREATED_BY_ID` заполняются автоматически, переданные значения игнорируются.
+
 ## Примеры кода
 
 {% include [Сноска о примерах](../../../../_includes/examples.md) %}
@@ -118,7 +119,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"fields":{"ENTITY_ID":27,"COUNTRY_ID":1,"NAME":"Супербанк","RQ_BANK_NAME":"ПАО Супербанк","RQ_BANK_ADDR":"117312, г. Москва, улица Вавилова, дом 19","RQ_BIK":"044525225","RQ_ACC_NUM":"40702810938000060473","RQ_ACC_CURRENCY":"RUR","RQ_COR_ACC_NUM":"30101810400000000225","XML_ID":"1e4641fd-2dd9-31e6-b2f2-105056c00008","ACTIVE":"Y","SORT":600}}' \
+    -d '{"fields":{"ENTITY_ID":27,"COUNTRY_ID":1,"NAME":"Супербанк","RQ_BANK_NAME":"ПАО Супербанк","RQ_BANK_ADDR":"123456, г. Москва, ул. Примерная, д. 1","RQ_BIK":"044525999","RQ_ACC_NUM":"40702810938000060473","RQ_ACC_CURRENCY":"RUR","RQ_COR_ACC_NUM":"30101810000000000999","XML_ID":"1e4641fd-2dd9-31e6-b2f2-105056c00008","ACTIVE":"Y","SORT":600}}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/crm.requisite.bankdetail.add
     ```
 
@@ -128,7 +129,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"fields":{"ENTITY_ID":27,"COUNTRY_ID":1,"NAME":"Супербанк","RQ_BANK_NAME":"ПАО Супербанк","RQ_BANK_ADDR":"117312, г. Москва, улица Вавилова, дом 19","RQ_BIK":"044525225","RQ_ACC_NUM":"40702810938000060473","RQ_ACC_CURRENCY":"RUR","RQ_COR_ACC_NUM":"30101810400000000225","XML_ID":"1e4641fd-2dd9-31e6-b2f2-105056c00008","ACTIVE":"Y","SORT":600},"auth":"**put_access_token_here**"}' \
+    -d '{"fields":{"ENTITY_ID":27,"COUNTRY_ID":1,"NAME":"Супербанк","RQ_BANK_NAME":"ПАО Супербанк","RQ_BANK_ADDR":"123456, г. Москва, ул. Примерная, д. 1","RQ_BIK":"044525999","RQ_ACC_NUM":"40702810938000060473","RQ_ACC_CURRENCY":"RUR","RQ_COR_ACC_NUM":"30101810000000000999","XML_ID":"1e4641fd-2dd9-31e6-b2f2-105056c00008","ACTIVE":"Y","SORT":600},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/crm.requisite.bankdetail.add
     ```
 
@@ -149,13 +150,13 @@
           fields: {
             ENTITY_ID: 27,           // Requisite ID
             COUNTRY_ID: 1,           // Country code (Russia)
-            NAME: 'Superbank',       // Bank detail name
-            RQ_BANK_NAME: 'JSC Superbank',  // Bank name
-            RQ_BANK_ADDR: '117312, Moscow, Vavilova str., 19',
-            RQ_BIK: '044525225',
+            NAME: 'Супербанк',       // Bank detail name
+            RQ_BANK_NAME: 'ПАО Супербанк',  // Bank name
+            RQ_BANK_ADDR: '123456, г. Москва, ул. Примерная, д. 1',
+            RQ_BIK: '044525999',
             RQ_ACC_NUM: '40702810938000060473',
             RQ_ACC_CURRENCY: 'RUR',
-            RQ_COR_ACC_NUM: '30101810400000000225',
+            RQ_COR_ACC_NUM: '30101810000000000999',
             XML_ID: '1e4641fd-2dd9-31e6-b2f2-105056c00008',
             ACTIVE: 'Y',
             SORT: 600,
@@ -194,13 +195,13 @@
               fields: {
                 ENTITY_ID: 27,           // Requisite ID
                 COUNTRY_ID: 1,           // Country code (Russia)
-                NAME: 'Superbank',       // Bank detail name
-                RQ_BANK_NAME: 'JSC Superbank',  // Bank name
-                RQ_BANK_ADDR: '117312, Moscow, Vavilova str., 19',
-                RQ_BIK: '044525225',
+                NAME: 'Супербанк',       // Bank detail name
+                RQ_BANK_NAME: 'ПАО Супербанк',  // Bank name
+                RQ_BANK_ADDR: '123456, г. Москва, ул. Примерная, д. 1',
+                RQ_BIK: '044525999',
                 RQ_ACC_NUM: '40702810938000060473',
                 RQ_ACC_CURRENCY: 'RUR',
-                RQ_COR_ACC_NUM: '30101810400000000225',
+                RQ_COR_ACC_NUM: '30101810000000000999',
                 XML_ID: '1e4641fd-2dd9-31e6-b2f2-105056c00008',
                 ACTIVE: 'Y',
                 SORT: 600,
@@ -239,11 +240,11 @@
                 "COUNTRY_ID": 1,
                 "NAME": "Супербанк",
                 "RQ_BANK_NAME": "ПАО Супербанк",
-                "RQ_BANK_ADDR": "117312, г. Москва, улица Вавилова, дом 19",
-                "RQ_BIK": "044525225",
+                "RQ_BANK_ADDR": "123456, г. Москва, ул. Примерная, д. 1",
+                "RQ_BIK": "044525999",
                 "RQ_ACC_NUM": "40702810938000060473",
                 "RQ_ACC_CURRENCY": "RUR",
-                "RQ_COR_ACC_NUM": "30101810400000000225",
+                "RQ_COR_ACC_NUM": "30101810000000000999",
                 "XML_ID": "1e4641fd-2dd9-31e6-b2f2-105056c00008",
                 "ACTIVE": "Y",
                 "SORT": 600,
@@ -279,11 +280,11 @@
                         'COUNTRY_ID'      => 1,
                         'NAME'            => 'Супербанк',
                         'RQ_BANK_NAME'    => 'ПАО Супербанк',
-                        'RQ_BANK_ADDR'    => '117312, г. Москва, улица Вавилова, дом 19',
-                        'RQ_BIK'          => '044525225',
+                        'RQ_BANK_ADDR'    => '123456, г. Москва, ул. Примерная, д. 1',
+                        'RQ_BIK'          => '044525999',
                         'RQ_ACC_NUM'      => '40702810938000060473',
                         'RQ_ACC_CURRENCY' => 'RUR',
-                        'RQ_COR_ACC_NUM'  => '30101810400000000225',
+                        'RQ_COR_ACC_NUM'  => '30101810000000000999',
                         'XML_ID'          => '1e4641fd-2dd9-31e6-b2f2-105056c00008',
                         'ACTIVE'          => 'Y',
                         'SORT'            => 600,
@@ -315,11 +316,11 @@
                 "COUNTRY_ID": 1,                 // Код страны (Россия)
                 "NAME": "Супербанк",              // Название банковского реквизита
                 "RQ_BANK_NAME": "ПАО Супербанк",  // Наименование банка
-                "RQ_BANK_ADDR": "117312, г. Москва, улица Вавилова, дом 19",
-                "RQ_BIK": "044525225",
+                "RQ_BANK_ADDR": "123456, г. Москва, ул. Примерная, д. 1",
+                "RQ_BIK": "044525999",
                 "RQ_ACC_NUM": "40702810938000060473",
                 "RQ_ACC_CURRENCY": "RUR",
-                "RQ_COR_ACC_NUM": "30101810400000000225",
+                "RQ_COR_ACC_NUM": "30101810000000000999",
                 "XML_ID":"1e4641fd-2dd9-31e6-b2f2-105056c00008",
                 "ACTIVE":"Y",
                 "SORT":600
@@ -348,11 +349,11 @@
                 'COUNTRY_ID' => 1,
                 'NAME' => 'Супербанк',
                 'RQ_BANK_NAME' => 'ПАО Супербанк',
-                'RQ_BANK_ADDR' => '117312, г. Москва, улица Вавилова, дом 19',
-                'RQ_BIK' => '044525225',
+                'RQ_BANK_ADDR' => '123456, г. Москва, ул. Примерная, д. 1',
+                'RQ_BIK' => '044525999',
                 'RQ_ACC_NUM' => '40702810938000060473',
                 'RQ_ACC_CURRENCY' => 'RUR',
-                'RQ_COR_ACC_NUM' => '30101810400000000225',
+                'RQ_COR_ACC_NUM' => '30101810000000000999',
                 'XML_ID' => '1e4641fd-2dd9-31e6-b2f2-105056c00008',
                 'ACTIVE' => 'Y',
                 'SORT' => 600
@@ -375,11 +376,11 @@
     		"COUNTRY_ID":      1,
     		"NAME":            "Супербанк",
     		"RQ_BANK_NAME":    "ПАО Супербанк",
-    		"RQ_BANK_ADDR":    "117312, г. Москва, улица Вавилова, дом 19",
-    		"RQ_BIK":          "044525225",
+    		"RQ_BANK_ADDR":    "123456, г. Москва, ул. Примерная, д. 1",
+    		"RQ_BIK":          "044525999",
     		"RQ_ACC_NUM":      "40702810938000060473",
     		"RQ_ACC_CURRENCY": "RUR",
-    		"RQ_COR_ACC_NUM":  "30101810400000000225",
+    		"RQ_COR_ACC_NUM":  "30101810000000000999",
     		"XML_ID":          "1e4641fd-2dd9-31e6-b2f2-105056c00008",
     		"ACTIVE":          "Y",
     		"SORT":            600,
@@ -406,11 +407,11 @@
             "COUNTRY_ID": 1,
             "NAME": "Супербанк",
             "RQ_BANK_NAME": "ПАО Супербанк",
-            "RQ_BANK_ADDR": "117312, г. Москва, улица Вавилова, дом 19",
-            "RQ_BIK": "044525225",
+            "RQ_BANK_ADDR": "123456, г. Москва, ул. Примерная, д. 1",
+            "RQ_BIK": "044525999",
             "RQ_ACC_NUM": "40702810938000060473",
             "RQ_ACC_CURRENCY": "RUR",
-            "RQ_COR_ACC_NUM": "30101810400000000225",
+            "RQ_COR_ACC_NUM": "30101810000000000999",
             "XML_ID": "1e4641fd-2dd9-31e6-b2f2-105056c00008",
             "ACTIVE": "Y",
             "SORT": 600
@@ -448,12 +449,12 @@ HTTP-статус: **200**
 || **result**
 [`integer`](../../../data-types.md) | Идентификатор созданного банковского реквизита ||
 || **time**
-[`time`](../../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
 
-HTTP-статус: **40x**, **50x**
+HTTP-статус: **400**
 
 ```json
 {
@@ -467,9 +468,10 @@ HTTP-статус: **40x**, **50x**
 ### Возможные коды ошибок
 
 #|  
-|| **Текст ошибки** | **Описание** ||
-|| `ENTITY_ID is not defined or invalid` | Идентификатор реквизита не определен или имеет недопустимое значение ||
-|| `Access denied` | Нет права на добавление объектов типа владельца реквизита или на изменение самого владельца, либо реквизит не найден ||
+|| **Код** | **Текст ошибки** | **Описание** ||
+|| Пустое значение | ENTITY_ID is not defined or invalid. | Не передан `ENTITY_ID` или передано не число ||
+|| Пустое значение | Access denied. | Нет права на добавление объектов типа владельца реквизита или на изменение самого владельца, либо реквизит с переданным `ENTITY_ID` не найден ||
+|| Пустое значение | Array | Не передано поле `NAME`, передана пустая строка или значение поля не прошло проверку. Причина в тексте ошибки не передается ||
 |#
 
 {% include [системные ошибки](../../../../_includes/system-errors.md) %}
@@ -481,3 +483,4 @@ HTTP-статус: **40x**, **50x**
 - [{#T}](./crm-requisite-bank-detail-list.md)
 - [{#T}](./crm-requisite-bank-detail-delete.md)
 - [{#T}](./crm-requisite-bank-detail-fields.md)
+- [{#T}](../events/on-crm-bank-detail-add.md)

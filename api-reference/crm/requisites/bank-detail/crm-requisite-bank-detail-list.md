@@ -19,7 +19,7 @@
 
 {% endnote %}
 
-Метод возвращает список банковских реквизитов по фильтру.
+Метод `crm.requisite.bankdetail.list` возвращает список банковских реквизитов по фильтру. Чтобы получить счета одного реквизита, передайте в `filter` поле `ENTITY_ID`.
 
 ## Параметры метода
 
@@ -29,7 +29,7 @@
 || **select**
 [`array`](../../../data-types.md) | Массив содержит список полей, которые необходимо выбрать (смотрите [поля банковского реквизита](#fields)).
 
-Если массив не передан или же передан пустой массив, то будут выбраны все доступные поля банковских реквизитов ||
+Если массив не передан или же передан пустой массив, то будут выбраны все доступные поля банковских реквизитов. Поле не из списка вызывает ошибку ||
 || **filter**
 [`object`](../../../data-types.md) | Объект для фильтрации выбранных банковских реквизитов в формате `{"field_1": "value_1", ... "field_N": "value_N"}`.
 
@@ -56,8 +56,9 @@
 - `!%=` — NOT LIKE (аналогично `!=%`)
 - `=` — равно, точное совпадение (используется по умолчанию)
 - `!=` — не равно
-- `!` — не равно 
-||
+- `!` — не равно
+
+Ключи, которых нет среди полей банковского реквизита, метод игнорирует без ошибки. Если все ключи фильтра неизвестны, вернутся все доступные банковские реквизиты ||
 || **order**
 [`object`](../../../data-types.md) | Объект для сортировки выбранных банковских реквизитов в формате `{"field_1": "order_1", ... "field_N": "order_N"}`.
 
@@ -66,6 +67,8 @@
 Возможные значения для `order`:
 - `asc` — в порядке возрастания
 - `desc` — в порядке убывания
+
+Регистр значения не важен: `ASC` и `asc` работают одинаково
 ||
 || **start**
 [`integer`](../../../data-types.md) | Параметр используется для управления постраничной навигацией.
@@ -92,18 +95,17 @@
 
 Идентификаторы реквизитов можно получить с помощью метода [`crm.requisite.list`](../universal/crm-requisite-list.md) ||
 || **COUNTRY_ID**
-[`integer`](../../../data-types.md) | Идентификатор страны, которой соответствует набор полей банковского реквизита (смотрите метод [crm.requisite.preset.countries](../presets/crm-requisite-preset-countries.md) для получения доступных значений).
+[`integer`](../../../data-types.md) | Идентификатор страны, которой соответствует набор полей банковского реквизита. Доступные значения возвращает метод [crm.requisite.preset.countries](../presets/crm-requisite-preset-countries.md).
 
-Код страны банковского реквизита совпадает с кодом страны в привязанном шаблоне реквизитов, идентификатор которого указан в поле `ENTITY_ID` 
-||
+Если страну не передали при создании, возвращается `0` ||
 || **DATE_CREATE**
 [`datetime`](../../../data-types.md) | Дата создания ||
 || **DATE_MODIFY**
 [`datetime`](../../../data-types.md) | Дата изменения ||
 || **CREATED_BY_ID**
-[`user`](../../../data-types.md) | Идентификатор пользователя, создавшего реквизит ||
+[`user`](../../../data-types.md) | Идентификатор пользователя, создавшего банковский реквизит ||
 || **MODIFY_BY_ID**
-[`user`](../../../data-types.md) | Идентификатор пользователя, изменившего реквизит ||
+[`user`](../../../data-types.md) | Идентификатор пользователя, изменившего банковский реквизит ||
 || **NAME**
 [`string`](../../../data-types.md) | Название банковского реквизита ||
 || **CODE**
@@ -115,7 +117,7 @@
 
 Рекомендуется использовать уникальный префикс для избежания коллизий с другими приложениями ||
 || **ACTIVE**
-[`char`](../../../data-types.md) | Признак активности. Используются значения `Y` или `N`. 
+[`char`](../../../data-types.md) | Признак активности. Используются значения `Y` или `N`.
 
 Сейчас поле фактически ни на что не влияет ||
 || **SORT**
@@ -125,9 +127,9 @@
 || **RQ_BANK_ADDR**
 [`string`](../../../data-types.md) | Адрес банка ||
 || **RQ_BANK_CODE**
-[`string`](../../../data-types.md) | Código do banco (для страны BR) ||
+[`string`](../../../data-types.md) | Код банка (`Código do banco`, для страны BR) ||
 || **RQ_BANK_ROUTE_NUM**
-[`string`](../../../data-types.md) | Bank Routing Number ||
+[`string`](../../../data-types.md) | Маршрутный номер банка (`Bank Routing Number`) ||
 || **RQ_BIK**
 [`string`](../../../data-types.md) | БИК ||
 || **RQ_CODEB**
@@ -139,13 +141,13 @@
 || **RQ_MFO**
 [`string`](../../../data-types.md) | МФО ||
 || **RQ_ACC_NAME**
-[`string`](../../../data-types.md) | Bank Account Holder Name ||
+[`string`](../../../data-types.md) | Имя владельца банковского счета (`Bank Account Holder Name`) ||
 || **RQ_ACC_NUM**
-[`string`](../../../data-types.md) | Bank Account Number ||
+[`string`](../../../data-types.md) | Номер банковского счета (`Bank Account Number`) ||
 || **RQ_ACC_TYPE**
-[`string`](../../../data-types.md) | Tipo da conta (для страны BR) ||
+[`string`](../../../data-types.md) | Тип счета (`Tipo da conta`, для страны BR) ||
 || **RQ_AGENCY_NAME**
-[`string`](../../../data-types.md) | Agência (для страны BR) ||
+[`string`](../../../data-types.md) | Название отделения банка (`Agência`, для страны BR) ||
 || **RQ_IIK**
 [`string`](../../../data-types.md) | ИИК ||
 || **RQ_ACC_CURRENCY**
@@ -176,7 +178,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"order":{"DATE_CREATE":"ASC"},"filter":{"COUNTRY_ID":"1"},"select":["ENTITY_ID","ID","NAME"]}' \
+    -d '{"order":{"DATE_CREATE":"ASC"},"filter":{"ENTITY_ID":27},"select":["ENTITY_ID","ID","NAME"]}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/crm.requisite.bankdetail.list
     ```
 
@@ -186,7 +188,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"order":{"DATE_CREATE":"ASC"},"filter":{"COUNTRY_ID":"1"},"select":["ENTITY_ID","ID","NAME"],"auth":"**put_access_token_here**"}' \
+    -d '{"order":{"DATE_CREATE":"ASC"},"filter":{"ENTITY_ID":27},"select":["ENTITY_ID","ID","NAME"],"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/crm.requisite.bankdetail.list
     ```
 
@@ -217,7 +219,7 @@
         method: 'crm.requisite.bankdetail.list',
         params: {
           order: { DATE_CREATE: 'ASC' },
-          filter: { COUNTRY_ID: '1' },
+          filter: { ENTITY_ID: 27 },
           select: ['ENTITY_ID', 'ID', 'NAME'],
           start: 0,
         },
@@ -257,7 +259,7 @@
             method: 'crm.requisite.bankdetail.list',
             params: {
               order: { DATE_CREATE: 'ASC' },
-              filter: { COUNTRY_ID: '1' },
+              filter: { ENTITY_ID: 27 },
               select: ['ENTITY_ID', 'ID', 'NAME'],
               start: 0,
             },
@@ -295,7 +297,7 @@
                 "DATE_CREATE": "ASC",
             },
             filter={
-                "COUNTRY_ID": "1",
+                "ENTITY_ID": 27,
             },
             select=[
                 "ENTITY_ID",
@@ -330,7 +332,7 @@
                 "DATE_CREATE": "ASC",
             },
             filter={
-                "COUNTRY_ID": "1",
+                "ENTITY_ID": 27,
             },
             select=[
                 "ENTITY_ID",
@@ -362,7 +364,7 @@
     try:
         bitrix_response = client.crm.requisite.bankdetail.list(
             filter={
-                "COUNTRY_ID": "1",
+                "ENTITY_ID": 27,
             },
             select=[
                 "ENTITY_ID",
@@ -400,7 +402,7 @@
                 'crm.requisite.bankdetail.list',
                 [
                     'order'  => ['DATE_CREATE' => 'ASC'],
-                    'filter' => ['COUNTRY_ID' => '1'],
+                    'filter' => ['ENTITY_ID' => 27],
                     'select' => ['ENTITY_ID', 'ID', 'NAME'],
                 ]
             );
@@ -425,7 +427,7 @@
         "crm.requisite.bankdetail.list",
         {
             order: { "DATE_CREATE": "ASC" },
-            filter: { "COUNTRY_ID": "1" },
+            filter: { "ENTITY_ID": 27 },
             select: [ "ENTITY_ID", "ID", "NAME" ]
         },
         function(result)
@@ -451,7 +453,7 @@
         'crm.requisite.bankdetail.list',
         [
             'order' => ['DATE_CREATE' => 'ASC'],
-            'filter' => ['COUNTRY_ID' => '1'],
+            'filter' => ['ENTITY_ID' => 27],
             'select' => ['ENTITY_ID', 'ID', 'NAME']
         ]
     );
@@ -470,7 +472,7 @@
     		"DATE_CREATE": "ASC",
     	},
     	"filter": b24.Params{
-    		"COUNTRY_ID": "1",
+    		"ENTITY_ID": 27,
     	},
     	"select": []string{"ENTITY_ID", "ID", "NAME"},
     }, b24.WithIdempotent())
@@ -503,7 +505,7 @@
     // REST v1
     let params = json!({
         "order": {"DATE_CREATE": "ASC"},
-        "filter": {"COUNTRY_ID": "1"},
+        "filter": {"ENTITY_ID": 27},
         "select": ["ENTITY_ID", "ID", "NAME"]
     });
     let page = client.call("crm.requisite.bankdetail.list", &params).await?;
@@ -522,31 +524,16 @@ HTTP-статус: **200**
     "result": [
         {
             "ENTITY_ID": "27",
-            "ID": "11",
-            "NAME": "Тинькофф"
+            "ID": "355",
+            "NAME": "Резервный счет"
         },
         {
-            "ENTITY_ID": "30",
-            "ID": "15",
-            "NAME": "АО \"АЛЬФА-БАНК\""
-        },
-        {
-            "ENTITY_ID": "30",
-            "ID": "16",
-            "NAME": "АО \"Тинькофф Банк\""
-        },
-        {
-            "ENTITY_ID": "45",
-            "ID": "17",
-            "NAME": "АО \"Тинькофф Банк\""
-        },
-        {
-            "ENTITY_ID": "45",
-            "ID": "18",
-            "NAME": "АО \"АЛЬФА-БАНК\""
+            "ENTITY_ID": "27",
+            "ID": "357",
+            "NAME": "Супербанк"
         }
     ],
-    "total": 5,
+    "total": 2,
     "time": {
         "start": 1717498684.70562,
         "finish": 1717498685.13295,
@@ -569,12 +556,12 @@ HTTP-статус: **200**
 || **total**
 [`integer`](../../../data-types.md) | Общее количество найденных записей ||
 || **time**
-[`time`](../../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
 
-HTTP-статус: **40x**, **50x**
+HTTP-статус: **400**
 
 ```json
 {
@@ -588,8 +575,9 @@ HTTP-статус: **40x**, **50x**
 ### Возможные коды ошибок
 
 #|  
-|| **Текст ошибки** | **Описание** ||
-|| `Access denied` | Недостаточно прав доступа для получения списка банковских реквизитов ||
+|| **Код** | **Текст ошибки** | **Описание** ||
+|| Пустое значение | Access denied. | Нет права на чтение контактов и компаний ||
+|| `100` | ```Unknown field definition `FOO` (FOO) for \Bitrix\Crm\BankDetail Entity.``` | В `select` или `order` передано поле, которого нет у банковского реквизита ||
 |#
 
 {% include [системные ошибки](../../../../_includes/system-errors.md) %}

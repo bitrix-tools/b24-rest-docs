@@ -9,14 +9,9 @@
 
 {% endnote %}
 
-Банковские реквизиты — это строгая последовательность цифр, необходимых для осуществления операций с расчетным счетом. По реквизитам можно отправить безналичный платеж или внести деньги на счет через кассу.
+Банковский реквизит хранит данные банковского счета: название и адрес банка, номер счета, БИК, корреспондентский счет, IBAN, SWIFT. Он привязан к [реквизиту](../universal/index.md) контакта или компании через поле `ENTITY_ID`. У одного реквизита может быть несколько банковских реквизитов.
 
-К обязательным банковским реквизитам относятся:
-- номер расчетного счета
-- номер корреспондентского счета
-- банковский идентификационный код (БИК) и полное наименование банка
-
-В CRM банковские реквизиты связываются с объектом универсальных реквизитов. Несколько банковских реквизитов могут быть привязаны к одному реквизиту.
+Развитие методов `crm.requisite.bankdetail.*` остановлено. Для новых интеграций используйте методы REST 3.0 [crm.<тип>.requisite.bankrequisite.*](../../rest-v3/requisites/index.md). Поля банковского реквизита в REST 3.0 названы в camelCase и описаны в разделе [Поля банковского реквизита](../../rest-v3/requisites/index.md#bank-fields).
 
 > Быстрый переход: [все методы](#all-methods)
 >
@@ -25,10 +20,10 @@
 ## Как начать работу
 
 1. Получите идентификатор реквизита `ENTITY_ID` методом [crm.requisite.list](../universal/crm-requisite-list.md)
-2. Создайте банковский реквизит методом [crm.requisite.bankdetail.add](./crm-requisite-bank-detail-add.md)
+2. Создайте банковский реквизит методом [crm.requisite.bankdetail.add](./crm-requisite-bank-detail-add.md): передайте `ENTITY_ID`, `NAME` и поля счета `RQ_*`
 3. Измените данные счета методом [crm.requisite.bankdetail.update](./crm-requisite-bank-detail-update.md)
 4. Получите банковский реквизит по ID методом [crm.requisite.bankdetail.get](./crm-requisite-bank-detail-get.md)
-5. Найдите реквизиты по фильтру методом [crm.requisite.bankdetail.list](./crm-requisite-bank-detail-list.md)
+5. Найдите банковские реквизиты реквизита по фильтру `ENTITY_ID` методом [crm.requisite.bankdetail.list](./crm-requisite-bank-detail-list.md)
 6. Удалите банковский реквизит методом [crm.requisite.bankdetail.delete](./crm-requisite-bank-detail-delete.md)
 
 ## Идентификаторы банковского реквизита
@@ -36,6 +31,10 @@
 - `ID` — идентификатор банковского реквизита. Его возвращают методы [crm.requisite.bankdetail.add](./crm-requisite-bank-detail-add.md), [crm.requisite.bankdetail.get](./crm-requisite-bank-detail-get.md) и [crm.requisite.bankdetail.list](./crm-requisite-bank-detail-list.md)
 - `ENTITY_ID` — идентификатор реквизита, к которому привязан банковский реквизит. Его можно получить методом [crm.requisite.list](../universal/crm-requisite-list.md)
 - `COUNTRY_ID` — идентификатор страны для набора банковских полей. Доступные значения возвращает метод [crm.requisite.preset.countries](../presets/crm-requisite-preset-countries.md)
+
+Привязку к реквизиту изменить нельзя: метод [crm.requisite.bankdetail.update](./crm-requisite-bank-detail-update.md) игнорирует поле `ENTITY_ID`. При удалении реквизита методом [crm.requisite.delete](../universal/crm-requisite-delete.md) удаляются и его банковские реквизиты.
+
+О добавлении, изменении и удалении банковских реквизитов сообщают события [onCrmBankDetailAdd](../events/on-crm-bank-detail-add.md), [onCrmBankDetailUpdate](../events/on-crm-bank-detail-update.md) и [onCrmBankDetailDelete](../events/on-crm-bank-detail-delete.md).
 
 ## Поля банковских реквизитов
 
@@ -47,22 +46,21 @@
 || **ID**
 [`integer`](../../../data-types.md) | Идентификатор банковского реквизита. Создается автоматически и уникален в рамках портала ||
 || **ENTITY_ID***
-[`integer`](../../../data-types.md) | Идентификатор родительского объекта. Сейчас может быть только идентификатор реквизита.
+[`integer`](../../../data-types.md) | Идентификатор родительского объекта. Сейчас может быть только идентификатор реквизита. После создания не меняется.
 
 Идентификаторы реквизитов можно получить с помощью метода [`crm.requisite.list`](../universal/crm-requisite-list.md) ||
 || **COUNTRY_ID**
-[`integer`](../../../data-types.md) | Идентификатор страны, которой соответствует набор полей банковского реквизита (смотрите метод [crm.requisite.preset.countries](../presets/crm-requisite-preset-countries.md) для получения доступных значений).
+[`integer`](../../../data-types.md) | Идентификатор страны, которой соответствует набор полей банковского реквизита. Доступные значения возвращает метод [crm.requisite.preset.countries](../presets/crm-requisite-preset-countries.md).
 
-Код страны банковского реквизита совпадает с кодом страны в привязанном шаблоне реквизитов, идентификатор которого указан в поле `ENTITY_ID`
-||
+Если поле не передать при создании, сохранится `0`. Метод не сверяет значение со страной шаблона реквизита ||
 || **DATE_CREATE**
 [`datetime`](../../../data-types.md) | Дата создания ||
 || **DATE_MODIFY**
 [`datetime`](../../../data-types.md) | Дата изменения ||
 || **CREATED_BY_ID**
-[`user`](../../../data-types.md) | Идентификатор пользователя, создавшего реквизит ||
+[`user`](../../../data-types.md) | Идентификатор пользователя, создавшего банковский реквизит ||
 || **MODIFY_BY_ID**
-[`user`](../../../data-types.md) | Идентификатор пользователя, изменившего реквизит ||
+[`user`](../../../data-types.md) | Идентификатор пользователя, изменившего банковский реквизит ||
 || **NAME***
 [`string`](../../../data-types.md) | Название банковского реквизита ||
 || **CODE**
@@ -74,11 +72,11 @@
 
 Рекомендуется использовать уникальный префикс для избежания коллизий с другими приложениями ||
 || **ACTIVE**
-[`char`](../../../data-types.md) | Признак активности. Используются значения `Y` или `N`.
+[`char`](../../../data-types.md) | Признак активности. Используются значения `Y` или `N`, по умолчанию `Y`. Любое другое значение сохраняется как `Y`.
 
 Сейчас поле фактически ни на что не влияет ||
 || **SORT**
-[`integer`](../../../data-types.md) | Сортировка ||
+[`integer`](../../../data-types.md) | Сортировка, по умолчанию `500` ||
 || **RQ_BANK_NAME**
 [`string`](../../../data-types.md) | Наименование банка ||
 || **RQ_BANK_ADDR**
