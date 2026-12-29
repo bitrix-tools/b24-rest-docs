@@ -1638,7 +1638,7 @@
 || **BX_SYSTEM_PARAMS**
 [`object`](../data-types.md) | Системные параметры ||
 || **BX_COMPUTED_STYLE**
-[`object`](../data-types.md) | Cтили родительского элемента iframe, полученные методом [window.getComputedStyle()](https://developer.mozilla.org/ru/docs/Web/API/Window/getComputedStyle) ||
+[`object`](../data-types.md) | Стили родительского элемента iframe, полученные методом [window.getComputedStyle()](https://developer.mozilla.org/ru/docs/Web/API/Window/getComputedStyle) ||
 |#
 
 Данные, передаваемые в `BX_SYSTEM_PARAMS`:

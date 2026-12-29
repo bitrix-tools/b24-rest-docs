@@ -345,7 +345,7 @@ HTTP-статус: **400 или 403**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Cообщение об ошибке** | **Описание** ||
+|| **Код** | **Сообщение об ошибке** | **Описание** ||
 || `ERROR_CORE` | Unable to update User Field Type: Handler already binded | `HANDLER` уже занят другим типом пользовательских полей этого приложения ||
 || `ERROR_ARGUMENT` | Argument 'USER_TYPE_ID' is null or empty | Не задан `USER_TYPE_ID` ||
 || `ERROR_ARGUMENT` | Argument 'HANDLER\|TITLE\|DESCRIPTION' is null or empty | Не переданы настройки для изменения: `HANDLER`, `TITLE`, `DESCRIPTION`, `OPTIONS` или `LANG_ALL` ||
