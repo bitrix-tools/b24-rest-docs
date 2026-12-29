@@ -216,7 +216,7 @@
 
     ```rust
     // REST v1
-    let params = json!({"id": 42});
+    let params = json!({"id": 37});
     let result: Value = client.call_json("sale.persontype.get", &params).await?;
     ```
 
