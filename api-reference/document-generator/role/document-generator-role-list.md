@@ -11,7 +11,7 @@
 
 > Scope: [`documentgenerator`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: пользователь с правом на изменение настроек генератора документов
+> Кто может выполнять метод: администратор Битрикс24 или пользователь с правом «Изменение» для настроек генератора документов
 
 Метод `documentgenerator.role.list` возвращает список ролей без детализации прав.
 
@@ -29,7 +29,11 @@
 
 Формула расчета значения параметра `start`:
 
-`start = (N — 1) * 50`, где `N` — номер нужной страницы ||
+`start = (N — 1) * 50`, где `N` — номер нужной страницы.
+
+Если значение больше числа ролей, метод вернет пустой массив `roles` и `total` со значением `0`.
+
+Поле `next` в ответе не возвращается: чтобы получить следующую страницу, увеличьте `start` на 50, пока в `roles` не придет меньше 50 записей ||
 |#
 
 ## Примеры кода
@@ -80,11 +84,7 @@
   }
 
   try {
-    // documentgenerator.role.list returns a single page (max 50 records). For the whole result set
-    // use a list helper: $b24.actions.v2.callList.make() returns every record as one
-    // array, $b24.actions.v2.fetchList.make() yields them in chunks (async generator).
-    // NOTE: the list helpers do not accept `order` (it is excluded from their params, so
-    // passing it is a TS error) — keep this call.make + `start` variant when sort matters.
+    // documentgenerator.role.list returns one page of up to 50 roles
     const response = await $b24.actions.v2.call.make<RoleListResult>({
       method: 'documentgenerator.role.list',
       params: {
@@ -117,11 +117,7 @@
         // Initialize the SDK inside a Bitrix24 frame
         const $b24 = await B24Js.initializeB24Frame()
 
-        // documentgenerator.role.list returns a single page (max 50 records). For the whole result set
-        // use a list helper: $b24.actions.v2.callList.make() returns every record as one
-        // array, $b24.actions.v2.fetchList.make() yields them in chunks (async generator).
-        // NOTE: the list helpers do not accept `order` (it is excluded from their params, so
-        // passing it is a TS error) — keep this call.make + `start` variant when sort matters.
+        // documentgenerator.role.list returns one page of up to 50 roles
         const response = await $b24.actions.v2.call.make({
           method: 'documentgenerator.role.list',
           params: {
@@ -195,7 +191,9 @@
   ```js
   BX24.callMethod(
       'documentgenerator.role.list',
-      {},
+      {
+          start: 0
+      },
       function(result)
       {
           if (result.error())
@@ -205,11 +203,6 @@
           else
           {
               console.log(result.data());
-
-              if (result.more())
-              {
-                  result.next();
-              }
           }
       }
   );
@@ -265,9 +258,7 @@
     ```rust
     // REST v1
     let params = json!({"start": 0});
-    let page = client.call("documentgenerator.role.list", &params).await?;
-    let result: Value = page.decode()?;
-    let next = page.next;
+    let result: Value = client.call_json("documentgenerator.role.list", &params).await?;
     ```
 
 {% endlist %}
@@ -319,7 +310,7 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../data-types.md) | Корневой элемент ответа [(подробное описание)](#result) ||
 || **total**
-[`integer`](../../data-types.md) | Количество ролей в текущей выборке ||
+[`integer`](../../data-types.md) | Количество ролей на текущей странице выборки, не больше 50. Общее число ролей метод не возвращает ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -371,6 +362,7 @@ HTTP-статус: **400**, **403**
 
 ## Продолжите изучение
 
+- [{#T}](./index.md)
 - [{#T}](./document-generator-role-add.md)
 - [{#T}](./document-generator-role-update.md)
 - [{#T}](./document-generator-role-get.md)

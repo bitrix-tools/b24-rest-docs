@@ -11,7 +11,7 @@
 
 > Scope: [`documentgenerator`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: пользователь с правом на изменение настроек генератора документов
+> Кто может выполнять метод: администратор Битрикс24 или пользователь с правом «Изменение» для настроек генератора документов
 
 Метод `documentgenerator.role.delete` удаляет роль по идентификатору.
 
@@ -213,8 +213,6 @@
     	return fmt.Errorf("documentgenerator.role.delete: %w", err)
     }
 
-    // Ответ приходит как json.RawMessage — разберите его
-    // в структуру под форму ответа, показанную ниже на этой странице.
     fmt.Printf("%s\n", res.Result)
     ```
 
@@ -254,7 +252,7 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-`null` | Метод удаляет роль и возвращает `null` ||
+`null` | Метод удаляет роль вместе с ее правами и привязками к кодам доступа и возвращает `null` ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -276,8 +274,8 @@ HTTP-статус: **400**, **403**
 
 #|
 || **Статус** | **Код** | **Описание** | **Значение** ||
-|| `400` | `100` | Bitrix\DocumentGenerator\Model\Role All parameters in the constructor must have real class type | Не передан обязательный параметр `id` ||
-|| `400` | `100` | Could not construct parameter {role} | Передан несуществующий параметр `id` ||
+|| `400` | `100` | Could not find value for parameter {id} | Не передан обязательный параметр `id` ||
+|| `400` | `100` | Could not construct parameter {role} | Роль с переданным `id` не найдена или `id` не является числом ||
 || `400` | `0` | You do not have permissions to modify settings | Недостаточно прав на изменение настроек генератора документов ||
 || `403` | `DOCGEN_ACCESS_ERROR` | Your plan does not support this operation | На тарифе недоступна функция разграничения прав для генератора документов ||
 |#
@@ -286,6 +284,7 @@ HTTP-статус: **400**, **403**
 
 ## Продолжите изучение
 
+- [{#T}](./index.md)
 - [{#T}](./document-generator-role-add.md)
 - [{#T}](./document-generator-role-update.md)
 - [{#T}](./document-generator-role-get.md)

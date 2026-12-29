@@ -11,13 +11,13 @@
 
 > Scope: [`documentgenerator`](../../scopes/permissions.md)
 >
-> Кто может выполнять метод: пользователь с правом на изменение настроек генератора документов
+> Кто может выполнять метод: администратор Битрикс24 или пользователь с правом «Изменение» для настроек генератора документов
 
-Метод `documentgenerator.role.fillaccesses` полностью перезаписывает карту привязок ролей к кодам доступа.
+Метод `documentgenerator.role.fillaccesses` заменяет привязки всех ролей к кодам доступа переданным списком.
 
 {% note warning "" %}
 
-Метод перезаписывает настройки полностью.
+Перед записью метод удаляет привязки всех ролей, а не только ролей из `accesses`. Методы ролей не возвращают текущие привязки, поэтому в `accesses` передавайте полный список привязок для всех ролей, которые должны остаться назначенными.
 
 {% endnote %}
 
@@ -29,10 +29,12 @@
 || **Название**
 `тип` | **Описание** ||
 || **accesses**
-[`array`](../../data-types.md) | Массив привязок роли к коду доступа [(подробное описание)](#accesses) ||
+[`array`](../../data-types.md) | Массив привязок ролей к кодам доступа [(подробное описание)](#accesses).
+
+Если параметр не передать или передать пустой массив, метод удалит привязки у всех ролей и вернет `null` ||
 |#
 
-#### Элемент массива accesses {#accesses}
+### Элемент массива accesses {#accesses}
 
 #|
 || **Название**
@@ -40,7 +42,9 @@
 || **roleId***
 [`integer`](../../data-types.md) | Идентификатор роли.
 
-Получить идентификатор можно после [создания роли](./document-generator-role-add.md) или методом [получения списка ролей](./document-generator-role-list.md) ||
+Получить идентификатор можно после [создания роли](./document-generator-role-add.md) или методом [получения списка ролей](./document-generator-role-list.md).
+
+Метод не проверяет, существует ли роль с таким идентификатором ||
 || **accessCode***
 [`string`](../../data-types.md) | Код доступа пользователя, группы или отдела.
 
@@ -56,7 +60,8 @@
 - `SG{id}_A` — владелец рабочей группы или проекта
 - `SG{id}_E` — модераторы рабочей группы или проекта
 - `SG{id}_K` — все члены рабочей группы или проекта
- ||
+
+Метод не проверяет, существует ли пользователь, отдел или группа с таким кодом ||
 |#
 
 ## Примеры кода
@@ -83,7 +88,11 @@
         },
         {
           "roleId": 9,
-          "accessCode": "UA"
+          "accessCode": "AU"
+        },
+        {
+          "roleId": 1,
+          "accessCode": "U1"
         }
       ]
     }' \
@@ -108,7 +117,11 @@
         },
         {
           "roleId": 9,
-          "accessCode": "UA"
+          "accessCode": "AU"
+        },
+        {
+          "roleId": 1,
+          "accessCode": "U1"
         }
       ],
       "auth": "**put_access_token_here**"
@@ -141,7 +154,11 @@
             },
             {
               roleId: 9,
-              accessCode: 'UA',
+              accessCode: 'AU',
+            },
+            {
+              roleId: 1,
+              accessCode: 'U1',
             },
           ],
         },
@@ -186,7 +203,11 @@
                 },
                 {
                   roleId: 9,
-                  accessCode: 'UA',
+                  accessCode: 'AU',
+                },
+                {
+                  roleId: 1,
+                  accessCode: 'U1',
                 },
               ],
             },
@@ -229,7 +250,11 @@
               },
               {
                   "roleId": 9,
-                  "accessCode": "UA",
+                  "accessCode": "AU",
+              },
+              {
+                  "roleId": 1,
+                  "accessCode": "U1",
               },
           ],
       ).response
@@ -266,7 +291,11 @@
                   ],
                   [
                       'roleId' => 9,
-                      'accessCode' => 'UA',
+                      'accessCode' => 'AU',
+                  ],
+                  [
+                      'roleId' => 1,
+                      'accessCode' => 'U1',
                   ],
               ],
           ]
@@ -296,7 +325,11 @@
               },
               {
                   roleId: 9,
-                  accessCode: 'UA'
+                  accessCode: 'AU'
+              },
+              {
+                  roleId: 1,
+                  accessCode: 'U1'
               }
           ]
       },
@@ -333,7 +366,11 @@
               ],
               [
                   'roleId' => 9,
-                  'accessCode' => 'UA',
+                  'accessCode' => 'AU',
+              ],
+              [
+                  'roleId' => 1,
+                  'accessCode' => 'U1',
               ],
           ],
       ]
@@ -358,7 +395,11 @@
     		},
     		{
     			"roleId":     9,
-    			"accessCode": "UA",
+    			"accessCode": "AU",
+    		},
+    		{
+    			"roleId":     1,
+    			"accessCode": "U1",
     		},
     	},
     })
@@ -366,8 +407,6 @@
     	return fmt.Errorf("documentgenerator.role.fillaccesses: %w", err)
     }
 
-    // Ответ приходит как json.RawMessage — разберите его
-    // в структуру под форму ответа, показанную ниже на этой странице.
     fmt.Printf("%s\n", res.Result)
     ```
 
@@ -379,7 +418,8 @@
         "accesses": [
             {"roleId": 9, "accessCode": "U1"},
             {"roleId": 9, "accessCode": "D1"},
-            {"roleId": 9, "accessCode": "UA"}
+            {"roleId": 9, "accessCode": "AU"},
+            {"roleId": 1, "accessCode": "U1"}
         ]
     });
     let result: Value = client.call_json("documentgenerator.role.fillaccesses", &params).await?;
@@ -413,13 +453,12 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-`null` | Метод применяет новые привязки и возвращает `null`.
+`null` | Метод удаляет прежние привязки всех ролей, записывает переданные и возвращает `null`.
 
 Также возвращает `null` без ошибок:
-- если не передан обязательный параметр `accesses` 
-- передан несуществующий `roleId`
-- передан несуществующий `accessCode` 
-||
+- если параметр `accesses` не передан — все привязки при этом удаляются
+- если передан несуществующий `roleId`
+- если передан несуществующий `accessCode` ||
 || **time**
 [`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
@@ -441,8 +480,8 @@ HTTP-статус: **400**, **403**
 
 #|
 || **Статус** | **Код** | **Описание** | **Значение** ||
-|| `400` | `BX_EMPTY_REQUIRED` | Не заполнено обязательное поле "ROLE_ID" | В одном из элементов `accesses` не передан `roleId` ||
-|| `400` | `BX_EMPTY_REQUIRED` | Не заполнено обязательное поле "ACCESS_CODE" | В одном из элементов `accesses` не передан `accessCode` ||
+|| `400` | `BX_EMPTY_REQUIRED` | Не заполнено обязательное поле "ROLE_ID" | В одном из элементов `accesses` не передан `roleId`. Прежние привязки к этому моменту уже удалены, остальные элементы `accesses` записываются ||
+|| `400` | `BX_EMPTY_REQUIRED` | Не заполнено обязательное поле "ACCESS_CODE" | В одном из элементов `accesses` не передан `accessCode`. Прежние привязки к этому моменту уже удалены, остальные элементы `accesses` записываются ||
 || `400` | `0` | You do not have permissions to modify settings | Недостаточно прав на изменение настроек генератора документов ||
 || `403` | `DOCGEN_ACCESS_ERROR` | Your plan does not support this operation | На тарифе недоступна функция разграничения прав для генератора документов ||
 |#
@@ -451,6 +490,7 @@ HTTP-статус: **400**, **403**
 
 ## Продолжите изучение
 
+- [{#T}](./index.md)
 - [{#T}](./document-generator-role-add.md)
 - [{#T}](./document-generator-role-update.md)
 - [{#T}](./document-generator-role-get.md)
