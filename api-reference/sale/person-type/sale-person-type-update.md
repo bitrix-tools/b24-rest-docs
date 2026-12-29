@@ -20,27 +20,17 @@
 {% include [Сноска об обязательных параметрах](../../../_includes/required.md) %}
 
 #|
-|| **Параметр**
-`тип`| **Описание** ||
+|| **Название**
+`тип` | **Описание** ||
 || **id***
-[`sale_person_type.id`](../data-types.md) | Номер типа плательщика ||
+[`sale_person_type.id`](../data-types.md#sale_person_type) | Идентификатор типа плательщика, например `9`.
+
+Получить идентификатор можно методом [sale.persontype.list](./sale-person-type-list.md) ||
 || **fields***
-[`object`](../../data-types.md) | Значения полей (подробное описание приведено [ниже](#parametr-fields)) для обновления поля типа плательщика в виде структуры:
-
-```js
-fields: {
-    name: 'значение',
-    code: 'значение',
-    sort: 'значение',
-    active: 'значение',
-    xmlId: 'значение'
-}
-```
-
-||
+[`object`](../../data-types.md) | Значения полей для изменения типа плательщика [(подробное описание)](#fields) ||
 |#
 
-### Параметр fields
+### Параметр fields {#fields}
 
 {% include [Сноска об обязательных параметрах](../../../_includes/required.md) %}
 
@@ -48,19 +38,22 @@ fields: {
 || **Название**
 `тип` | **Описание** ||
 || **name***
-[`string`](../../data-types.md) | Название типа плательщика ||
+[`string`](../../data-types.md) | Название типа плательщика. Передавайте в каждом вызове, даже если название не меняется. Пустая строка или строка из пробелов не принимается ||
 || **code**
-[`string`](../../data-types.md) | Код типа плательщика. Должен быть уникальным ||
+[`string`](../../data-types.md) | Символьный код типа плательщика. Код должен быть уникальным среди всех типов плательщиков, включая системные `CRM_CONTACT` и `CRM_COMPANY` ||
 || **sort**
-[`string`](../../data-types.md) | Сортировка. По умолчанию значение равно `150` ||
+[`string`](../../data-types.md) | Сортировка — число, переданное строкой, например `"120"`. Значение, которое не является числом, сохраняется как `null` ||
 || **active**
-[`string`](../../data-types.md) | Флаг активности. Может принимать значения `Y` / `N`. По умолчанию установлено `Y` ||
+[`string`](../../data-types.md) | Признак активности:
+- `Y` — активен
+- `N` — неактивен ||
 || **xmlId**
-[`string`](../../data-types.md) | Внешний идентификатор.
-
-Можно использовать для синхронизации текущего типа плательщика с аналогичной позицией во внешней системе
-||
+[`string`](../../data-types.md) | Внешний идентификатор для синхронизации типа плательщика с внешней системой ||
 |#
+
+Поля, которые не переданы в `fields`, сохраняют текущие значения. Поле `id` внутри `fields` игнорируется.
+
+Чтобы очистить `code`, `sort` или `xmlId`, передайте пустую строку `""`: поле получит значение `null`. Значение `null` в этих полях игнорируется, и поле сохраняет прежнее значение.
 
 ## Примеры кода
 
@@ -74,7 +67,7 @@ fields: {
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":12,"fields":{"name":"Юр. лицо"}}' \
+    -d '{"id":9,"fields":{"name":"Оптовый клиент"}}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/sale.persontype.update
     ```
 
@@ -84,7 +77,7 @@ fields: {
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":12,"fields":{"name":"Юр. лицо"},"auth":"**put_access_token_here**"}' \
+    -d '{"id":9,"fields":{"name":"Оптовый клиент"},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/sale.persontype.update
     ```
 
@@ -102,11 +95,11 @@ fields: {
     type PersonTypeUpdateResult = {
       personType: {
         active: string
-        code: string
+        code: string | null
         id: number
         name: string
-        sort: string
-        xmlId: string
+        sort: string | null
+        xmlId: string | null
       }
     }
 
@@ -114,9 +107,9 @@ fields: {
       const response = await $b24.actions.v2.call.make<PersonTypeUpdateResult>({
         method: 'sale.persontype.update',
         params: {
-          id: 12,
+          id: 9,
           fields: {
-            name: 'Legal entity',
+            name: 'Оптовый клиент',
           },
         },
         requestId: Text.getUuidRfc4122()
@@ -149,9 +142,9 @@ fields: {
           const response = await $b24.actions.v2.call.make({
             method: 'sale.persontype.update',
             params: {
-              id: 12,
+              id: 9,
               fields: {
-                name: 'Legal entity',
+                name: 'Оптовый клиент',
               },
             },
             requestId: B24Js.Text.getUuidRfc4122()
@@ -181,12 +174,12 @@ fields: {
     from b24pysdk.errors import BitrixAPIError, BitrixSDKException
 
     fields = {
-        "name": "Юр. лицо",
+        "name": "Оптовый клиент",
     }
 
     try:
         bitrix_response = client.sale.persontype.update(
-            bitrix_id=12,
+            bitrix_id=9,
             fields=fields,
         ).response
         result = bitrix_response.result
@@ -214,9 +207,9 @@ fields: {
             ->call(
                 'sale.persontype.update',
                 [
-                    'id' => 12,
+                    'id' => 9,
                     'fields' => [
-                        'name' => 'Юр. лицо'
+                        'name' => 'Оптовый клиент'
                     ]
                 ]
             );
@@ -237,9 +230,9 @@ fields: {
     BX24.callMethod(
         'sale.persontype.update', 
         {
-            id: 12,
+            id: 9,
             fields: {
-                name: 'Юр. лицо'
+                name: 'Оптовый клиент'
             }
         }, 
         function(result)
@@ -260,9 +253,9 @@ fields: {
     $result = CRest::call(
         'sale.persontype.update',
         [
-            'id' => 12,
+            'id' => 9,
             'fields' => [
-                'name' => 'Юр. лицо'
+                'name' => 'Оптовый клиент'
             ]
         ]
     );
@@ -277,9 +270,9 @@ fields: {
     ```go
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "sale.persontype.update", b24.Params{
-    	"id": 12,
+    	"id": 9,
     	"fields": b24.Params{
-    		"name": "Юр. лицо",
+    		"name": "Оптовый клиент",
     	},
     })
     if err != nil {
@@ -298,7 +291,7 @@ fields: {
     	ID     b24.ID `json:"id"`
     	Name   string `json:"name"`
     	Sort   string `json:"sort"`
-    	XmlID  b24.ID `json:"xmlId"`
+    	XmlID  string `json:"xmlId"`
     }
     if err := json.Unmarshal(raw, &item); err != nil {
     	return fmt.Errorf("разбор ответа: %w", err)
@@ -310,7 +303,7 @@ fields: {
 
     ```rust
     // REST v1
-    let params = json!({"id": 12, "fields": {"name": "Юр. лицо"}});
+    let params = json!({"id": 9, "fields": {"name": "Оптовый клиент"}});
     let result: Value = client.call_json("sale.persontype.update", &params).await?;
     ```
 
@@ -324,21 +317,22 @@ HTTP-статус: **200**
 {
     "result": {
         "personType": {
-        "active": "Y",
-        "code": "MY_CRM_COMPANY",
-        "id": 68,
-        "name": "Юр. лицо",
-        "sort": "100",
-        "xmlId": "1234"
+            "active": "Y",
+            "code": "WHOLESALE",
+            "id": 9,
+            "name": "Оптовый клиент",
+            "sort": "200",
+            "xmlId": "wholesale"
         }
     },
     "time": {
-        "start": 1712327086.69665,
-        "finish": 1712327086.95303,
-        "duration": 0.256376028060913,
-        "processing": 0.0112268924713135,
-        "date_start": "2024-04-05T16:24:46+02:00",
-        "date_finish": "2024-04-05T16:24:46+02:00",
+        "start": 1798537390.118737,
+        "finish": 1798537390.1506,
+        "duration": 0.03186297416687012,
+        "processing": 0.00397801399230957,
+        "date_start": "2026-12-29T12:43:10+03:00",
+        "date_finish": "2026-12-29T12:43:10+03:00",
+        "operating_reset_at": 1798537980,
         "operating": 0
     }
 }
@@ -352,9 +346,9 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../data-types.md) | Корневой элемент ответа ||
 || **personType**
-[`sale_person_type`](../data-types.md) | Объект с информацией об обновленном типе плательщика ||
+[`sale_person_type`](../data-types.md#sale_person_type) | Объект с информацией об измененном типе плательщика: все поля после изменения. Вложен в `result` ||
 || **time**
-[`time`](../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
@@ -363,8 +357,8 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error":0,
-    "error_description":"Required fields: name"
+    "error": "0",
+    "error_description": "Required fields: name"
 }
 ```
 
@@ -373,20 +367,20 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `200740400001` | Тип плательщика с заданным полем `id` не существует ||
-|| `200750000007`
-`200750000002` | Ошибка при обнолении типа ||
-|| `200040300020` | Нет доступа к редактированию ||
-|| `100` | Не указан параметр `id` ||
-|| `100` | Не указан или пустой параметр `fields` ||
-|| `0` | Не переданы обязательные поля структуры `fields` ||
-|| `0` | Другие ошибки (например, фатальные ошибки) ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `200740400001` | person type is not exists | Тип плательщика с переданным `id` не найден ||
+|| `400` | `200750000005` | person type code exists | Тип плательщика с таким `code` уже существует, в том числе системный `CRM_CONTACT` или `CRM_COMPANY` ||
+|| `400` | `200750000007` | Не установлено название типа плательщика | В `name` передана пустая строка или строка из пробелов ||
+|| `400` | `200750000002` | update person type error | Не удалось изменить тип плательщика по другой причине ||
+|| `400` | `200040300020` | Access Denied | Нет права на запись в модуль магазина ||
+|| `400` | `100` | Could not find value for parameter {id} | Не передан параметр `id` ||
+|| `400` | `100` | Could not find value for parameter {fields} | Не передан параметр `fields` ||
+|| `400` | `0` | Required fields: name | В `fields` не передано поле `name` ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 
-## Продолжите изучение 
+## Продолжите изучение
 
 - [{#T}](./index.md)
 - [{#T}](./sale-person-type-add.md)

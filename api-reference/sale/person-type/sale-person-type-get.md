@@ -20,10 +20,12 @@
 {% include [Сноска об обязательных параметрах](../../../_includes/required.md) %}
 
 #|
-|| **Параметр**
-`Тип` | **Описание** ||
+|| **Название**
+`тип` | **Описание** ||
 || **id***
-[`sale_person_type.id`](../data-types.md) | Номер типа плательщика ||
+[`sale_person_type.id`](../data-types.md#sale_person_type) | Идентификатор типа плательщика, например `9`.
+
+Получить идентификатор можно методом [sale.persontype.list](./sale-person-type-list.md) ||
 |#
 
 ## Примеры кода
@@ -34,21 +36,21 @@
 
 - cURL (Webhook)
 
-    ```http
+    ```bash
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":37}' \
+    -d '{"id":9}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/sale.persontype.get
     ```
 
 - cURL (OAuth)
 
-    ```http
+    ```bash
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":37,"auth":"**put_access_token_here**"}' \
+    -d '{"id":9,"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/sale.persontype.get
     ```
 
@@ -66,11 +68,11 @@
     type PersonTypeGetResult = {
       personType: {
         active: string
-        code: string
+        code: string | null
         id: number
         name: string
-        sort: string
-        xmlId: string
+        sort: string | null
+        xmlId: string | null
       }
     }
 
@@ -78,7 +80,7 @@
       const response = await $b24.actions.v2.call.make<PersonTypeGetResult>({
         method: 'sale.persontype.get',
         params: {
-          id: 37,
+          id: 9,
         },
         requestId: Text.getUuidRfc4122()
       })
@@ -110,7 +112,7 @@
           const response = await $b24.actions.v2.call.make({
             method: 'sale.persontype.get',
             params: {
-              id: 37,
+              id: 9,
             },
             requestId: B24Js.Text.getUuidRfc4122()
           })
@@ -140,7 +142,7 @@
 
     try:
         bitrix_response = client.sale.persontype.get(
-            bitrix_id='id',
+            bitrix_id=9,
         ).response
         result = bitrix_response.result
         print(result)
@@ -167,7 +169,7 @@
             ->call(
                 'sale.persontype.get',
                 [
-                    'id' => $id,
+                    'id' => 9,
                 ]
             );
     
@@ -186,7 +188,7 @@
     ```js
     BX24.callMethod(
         'sale.persontype.get', 
-        { id: id }, 
+        { id: 9 },
         function(result)
         {
             if(result.error())
@@ -204,7 +206,7 @@
 
     $result = CRest::call(
         'sale.persontype.get',
-        ['id' => $id]
+        ['id' => 9]
     );
 
     echo '<PRE>';
@@ -212,11 +214,42 @@
     echo '</PRE>';
     ```
 
+- Go
+
+    ```go
+    // client и ctx уже созданы — см. раздел «SDK для Go»
+    res, err := client.Core().Call(ctx, "sale.persontype.get", b24.Params{
+    	"id": 9,
+    }, b24.WithIdempotent())
+    if err != nil {
+    	return fmt.Errorf("sale.persontype.get: %w", err)
+    }
+
+    // Метод заворачивает ответ в объект с ключом "personType".
+    raw, ok := b24.Unwrap(res.Result, "personType")
+    if !ok {
+    	return fmt.Errorf("в ответе нет ключа personType")
+    }
+
+    var item struct {
+    	Active string `json:"active"`
+    	Code   string `json:"code"`
+    	ID     b24.ID `json:"id"`
+    	Name   string `json:"name"`
+    	Sort   string `json:"sort"`
+    	XmlID  string `json:"xmlId"`
+    }
+    if err := json.Unmarshal(raw, &item); err != nil {
+    	return fmt.Errorf("разбор ответа: %w", err)
+    }
+    fmt.Println(item.ID, item.Name)
+    ```
+
 - Rust
 
     ```rust
     // REST v1
-    let params = json!({"id": 37});
+    let params = json!({"id": 9});
     let result: Value = client.call_json("sale.persontype.get", &params).await?;
     ```
 
@@ -231,20 +264,21 @@ HTTP-статус: **200**
     "result": {
         "personType": {
             "active": "Y",
-            "code": null,
-            "id": 37,
-            "name": "Физическое лицо",
-            "sort": "1233",
-            "xmlId": null
+            "code": "WHOLESALE",
+            "id": 9,
+            "name": "Оптовый клиент",
+            "sort": "200",
+            "xmlId": "wholesale"
         }
     },
     "time": {
-        "start": 1712325939.41209,
-        "finish": 1712325939.60039,
-        "duration": 0.188301086425781,
-        "processing": 0.00575995445251465,
-        "date_start": "2024-04-05T16:05:39+02:00",
-        "date_finish": "2024-04-05T16:05:39+02:00",
+        "start": 1798537392.131334,
+        "finish": 1798537392.160573,
+        "duration": 0.02923893928527832,
+        "processing": 0.003156900405883789,
+        "date_start": "2026-12-29T12:43:12+03:00",
+        "date_finish": "2026-12-29T12:43:12+03:00",
+        "operating_reset_at": 1798537980,
         "operating": 0
     }
 }
@@ -258,9 +292,9 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../data-types.md) | Корневой элемент ответа ||
 || **personType**
-[`sale_person_type`](../data-types.md) | Объект с информацией об обновленном типе плательщика ||
+[`sale_person_type`](../data-types.md#sale_person_type) | Объект с информацией о типе плательщика. Вложен в `result`. Незаполненные `code` и `xmlId` возвращаются как `null` ||
 || **time**
-[`time`](../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
@@ -269,8 +303,8 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error": 200040300010,
-    "error_description": "Access Denied"
+    "error": "200740400001",
+    "error_description": "person type is not exists"
 }
 ```
 
@@ -279,16 +313,15 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `200740400001` | Тип плательщика с заданным полем `id` не существует ||
-|| `200040300010` | Нет доступа к чтению ||
-|| `100` | Не указан параметр `id` ||
-|| `0` | Другие ошибки (например, фатальные ошибки) ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `200740400001` | person type is not exists | Тип плательщика с переданным `id` не найден ||
+|| `400` | `200040300010` | Access Denied | Нет права на чтение модуля магазина ||
+|| `400` | `100` | Could not find value for parameter {id} | Не передан параметр `id` ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 
-## Продолжите изучение 
+## Продолжите изучение
 
 - [{#T}](./index.md)
 - [{#T}](./sale-person-type-add.md)

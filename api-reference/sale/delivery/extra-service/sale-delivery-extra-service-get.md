@@ -11,9 +11,9 @@
 
 > Scope: [`delivery`](../../../scopes/permissions.md)
 >
-> Кто может выполнять метод: администратор
+> Кто может выполнять метод: администратор CRM
 
-Метод `sale.delivery.extra.service.get` получает информацию обо всех услугах конкретной службы доставки.
+Метод `sale.delivery.extra.service.get` возвращает все услуги службы доставки или ее профиля.
 
 ## Параметры метода
 
@@ -23,8 +23,13 @@
 || **Название**
 `тип` | **Описание** ||
 || **DELIVERY_ID***
-[`sale_delivery_service.ID`](../../data-types.md) | Идентификатор службы доставки ||
+[`sale_delivery_service.ID`](../../data-types.md#sale_delivery_service) | Идентификатор службы доставки или профиля.
+
+Получить идентификатор можно методом [sale.delivery.getlist](../delivery/sale-delivery-get-list.md). Метод принимает идентификатор любой службы доставки, в том числе созданной не через REST
+||
 |#
+
+Для родительской службы метод не возвращает услуги ее профилей. Чтобы получить услуги профиля, передайте в `DELIVERY_ID` идентификатор профиля.
 
 ## Примеры кода
 
@@ -71,11 +76,11 @@
       ACTIVE: string,
       SORT: string,
       TYPE: string,
-      PRICE?: number,
+      PRICE?: number | null,
       ITEMS?: Array<{
         TITLE: string,
-        CODE: string | null,
-        PRICE: string,
+        CODE: string,
+        PRICE: number | null,
       }>,
     }
 
@@ -164,7 +169,6 @@
 
 - PHP
 
-
     ```php
     try {
         $response = $b24Service
@@ -181,8 +185,6 @@
             ->getResult();
     
         echo 'Success: ' . print_r($result, true);
-        // Нужная вам логика обработки данных
-        processData($result);
     
     } catch (Throwable $e) {
         error_log($e->getMessage());
@@ -242,12 +244,19 @@
     	Description string `json:"DESCRIPTION"`
     	Active      string `json:"ACTIVE"`
     	Sort        string `json:"SORT"`
+    	Type        string `json:"TYPE"`
+    	Price       *float64 `json:"PRICE"`
+    	Items       []struct {
+    		Title string   `json:"TITLE"`
+    		Code  string   `json:"CODE"`
+    		Price *float64 `json:"PRICE"`
+    	} `json:"ITEMS"`
     }
     if err := json.Unmarshal(res.Result, &items); err != nil {
     	return fmt.Errorf("разбор ответа: %w", err)
     }
     for _, it := range items {
-    	fmt.Println(it.ID, it.Code)
+    	fmt.Println(it.ID, it.Code, it.Type)
     }
     ```
 
@@ -267,52 +276,47 @@ HTTP-статус: **200**
 
 ```json
 {
-   "result":[
-      {
-         "ID":"136",
-         "CODE":"door_delivery",
-         "NAME":"Door Delivery",
-         "DESCRIPTION":"Door Delivery Description",
-         "ACTIVE":"Y",
-         "SORT":"100",
-         "TYPE":"checkbox",
-         "PRICE":99.99
-      },
-      {
-         "ID":"129",
-         "CODE":"cargo_type",
-         "NAME":"Cargo Type",
-         "DESCRIPTION":"Cargo Type",
-         "ACTIVE":"Y",
-         "SORT":"200",
-         "TYPE":"enum",
-         "ITEMS":[
-            {
-               "TITLE":"Documents",
-               "CODE":null,
-               "PRICE":"69.99"
-            },
-            {
-               "TITLE":"Small Package(s)",
-               "CODE":null,
-               "PRICE":"129.99"
-            },
-            {
-               "TITLE":"Large Package(s)",
-               "CODE":null,
-               "PRICE":"199.99"
-            }
-         ]
-      }
-   ],
-   "time":{
-      "start":1714551728.295288,
-      "finish":1714551728.519896,
-      "duration":0.2246079444885254,
-      "processing":0.01918506622314453,
-      "date_start":"2024-05-01T11:22:08+03:00",
-      "date_finish":"2024-05-01T11:22:08+03:00"
-   }
+    "result": [
+        {
+            "ID": "128",
+            "CODE": "door_delivery",
+            "NAME": "Door Delivery",
+            "DESCRIPTION": "Door Delivery Description",
+            "ACTIVE": "Y",
+            "SORT": "100",
+            "TYPE": "checkbox",
+            "PRICE": 99.99
+        },
+        {
+            "ID": "129",
+            "CODE": "cargo_type",
+            "NAME": "Cargo Type",
+            "DESCRIPTION": "Cargo Type Description",
+            "ACTIVE": "Y",
+            "SORT": "100",
+            "TYPE": "enum",
+            "ITEMS": [
+                {
+                    "TITLE": "Small Package(s)",
+                    "CODE": "small_package",
+                    "PRICE": 129.99
+                },
+                {
+                    "TITLE": "Documents",
+                    "CODE": "documents",
+                    "PRICE": 69.99
+                }
+            ]
+        }
+    ],
+    "time": {
+        "start": 1714551728.295288,
+        "finish": 1714551728.519896,
+        "duration": 0.2246079444885254,
+        "processing": 0.01918506622314453,
+        "date_start": "2024-05-01T11:22:08+03:00",
+        "date_finish": "2024-05-01T11:22:08+03:00"
+    }
 }
 ```
 
@@ -322,19 +326,22 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`sale_delivery_extra_service[]`](../../data-types.md) | Список всех услуг службы доставки ||
+[`sale_delivery_extra_service[]`](../../data-types.md#sale_delivery_extra_service) | Список услуг службы доставки, отсортированный по полю `SORT`. В список попадают и неактивные услуги с `ACTIVE` = `N`. Поля `ID` и `SORT` приходят строками. Поле `PRICE` есть только у услуг типов `checkbox` и `quantity`, поле `ITEMS` — только у услуг типа `enum`.
+
+Если у службы нет услуг, возвращается пустой массив
+||
 || **time**
-[`time`](../../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
 
-HTTP-статус: **400**, **403**
+HTTP-статус: **400**, **403**, **500**
 
 ```json
 {
-    "error":"ERROR_DELIVERY_NOT_FOUND",
-    "error_description":"Delivery not found"
+    "error": "ERROR_DELIVERY_NOT_FOUND",
+    "error_description": "Delivery not found"
 }
 ```
 
@@ -343,10 +350,12 @@ HTTP-статус: **400**, **403**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Статус** ||
-|| `ERROR_DELIVERY_NOT_FOUND` | Служба доставки с указанным идентификатором не найдена | `400` || 
-|| `ERROR_CHECK_FAILURE` | Ошибка валидации входящих параметров (детали в описании ошибки) | `400` || 
-|| `ACCESS_DENIED` | Недостаточно прав для получения списка услуг | `403` ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `ERROR_CHECK_FAILURE` | Parameter DELIVERY_ID is not defined | Не передан параметр `DELIVERY_ID` ||
+|| `400` | `ERROR_DELIVERY_NOT_FOUND` | Delivery not found | Служба доставки с указанным `DELIVERY_ID` не найдена ||
+|| `400` | `ERROR_CORE` | deliveryId | В `DELIVERY_ID` передано нечисловое значение ||
+|| `403` | `ACCESS_DENIED` | Access denied! | У пользователя нет прав администратора CRM ||
+|| `500` | `INTERNAL_SERVER_ERROR` | Internal server error | У службы есть услуга типа `quantity`, созданная без параметра `PRICE` ||
 |#
 
 {% include [системные ошибки](../../../../_includes/system-errors.md) %}
@@ -356,3 +365,4 @@ HTTP-статус: **400**, **403**
 - [{#T}](./sale-delivery-extra-service-add.md)
 - [{#T}](./sale-delivery-extra-service-update.md)
 - [{#T}](./sale-delivery-extra-service-delete.md)
+- [{#T}](../../../../tutorials/sale/delivery-in-crm.md)

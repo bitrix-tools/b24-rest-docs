@@ -1120,21 +1120,21 @@
 || **Значение**
 `тип` | **Описание** ||
 || **id**
-[`integer`](../data-types.md) | Идентификатор типа плательщика ||
+[`integer`](../data-types.md) | Идентификатор типа плательщика. Только для чтения ||
 || **name**
-[`string`](../data-types.md) | Название типа плательщика ||
+[`string`](../data-types.md) | Название типа плательщика, например `Физическое лицо`. Обязательное поле при создании и изменении ||
 || **code**
-[`string`](../data-types.md) | Код типа плательщика ||
+[`string`](../data-types.md) | Символьный код типа плательщика, уникальный среди всех типов. Системные типы имеют коды `CRM_CONTACT` и `CRM_COMPANY`. Если код не задан — `null` ||
 || **sort**
-[`string`](../data-types.md) | Сортировка. Приходит строкой, например `"100"` ||
+[`string`](../data-types.md) | Сортировка. Приходит строкой, например `"100"`. По умолчанию `"150"` ||
 || **active**
 [`string`](../data-types.md) | Признак активности типа плательщика:
 - `Y` — активен
-- `N` — неактивен ||
-|| **xmlId**
-[`string`](../data-types.md) | Внешний идентификатор.
+- `N` — неактивен
 
-Можно использовать для синхронизации текущего типа плательщика с аналогичной позицией во внешней системе ||
+По умолчанию `Y` ||
+|| **xmlId**
+[`string`](../data-types.md) | Внешний идентификатор для синхронизации типа плательщика с внешней системой. Если не задан — `null` ||
 |#
 
 ### sale_business_value_person_domain
@@ -1367,7 +1367,7 @@
 || **Значение**
 `тип` | **Описание** ||
 || **ID**
-[`integer`](../data-types.md) | Идентификатор дополнительной услуги службы доставки.
+[`integer`](../data-types.md) | Идентификатор дополнительной услуги службы доставки. В ответе [sale.delivery.extra.service.get](./delivery/extra-service/sale-delivery-extra-service-get.md) приходит строкой, например `"128"`.
 
 Получить идентификаторы услуг службы доставки можно с помощью метода [sale.delivery.extra.service.get](./delivery/extra-service/sale-delivery-extra-service-get.md) ||
 || **TYPE**
@@ -1389,11 +1389,11 @@
 || **CODE**
 [`string`](../data-types.md) | Символьный код услуги ||
 || **SORT**
-[`integer`](../data-types.md) | Сортировка ||
+[`integer`](../data-types.md) | Сортировка. В ответе приходит строкой, например `"100"` ||
 || **DESCRIPTION**
 [`string`](../data-types.md) | Описание услуги ||
 || **PRICE**
-[`double`](../data-types.md) | Стоимость услуги в валюте службы доставки. Актуально только для услуг типа **единичная услуга** (`checkbox`) и **количественная услуга** (`quantity`) ||
+[`double`](../data-types.md) | Стоимость услуги в валюте службы доставки или `null`. Приходит только у услуг типа **единичная услуга** (`checkbox`) и **количественная услуга** (`quantity`) ||
 || **ITEMS**
 [`sale_delivery_extra_service_enum_item[]`](#sale_delivery_extra_service_enum_item) | Список доступных для выбора опций.
 
@@ -1402,7 +1402,7 @@
 
 ### sale_delivery_extra_service_enum_item
 
-Вариант выбора дополнительной услуги типа **список** (`enum`). Приходит в поле `ITEMS` объекта [sale_delivery_extra_service](#sale_delivery_extra_service) в ответе [sale.delivery.extra.service.get](./delivery/extra-service/sale-delivery-extra-service-get.md), передается в [sale.delivery.extra.service.add](./delivery/extra-service/sale-delivery-extra-service-add.md).
+Вариант выбора дополнительной услуги типа **список** (`enum`). Приходит в поле `ITEMS` объекта [sale_delivery_extra_service](#sale_delivery_extra_service) в ответе [sale.delivery.extra.service.get](./delivery/extra-service/sale-delivery-extra-service-get.md), передается в [sale.delivery.extra.service.add](./delivery/extra-service/sale-delivery-extra-service-add.md) и [sale.delivery.extra.service.update](./delivery/extra-service/sale-delivery-extra-service-update.md).
 
 #|
 || **Значение**
@@ -1412,7 +1412,7 @@
 || **CODE**
 [`string`](../data-types.md) | Символьный код опции списка ||
 || **PRICE**
-[`double`](../data-types.md) | Стоимость услуги при выборе этой опции в валюте службы доставки ||
+[`double`](../data-types.md) | Стоимость услуги при выборе этой опции в валюте службы доставки или `null`, если стоимость не задана ||
 |#
 
 ### sale_paysystem_handler

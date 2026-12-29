@@ -21,24 +21,12 @@
 
 #|
 || **Название**
-`Тип` | **Описание** ||
+`тип` | **Описание** ||
 || **fields***
-[`object`](../../data-types.md) | Значения полей (подробное описание приведено [ниже](#parametr-fields)) для создания нового типа плательщика в виде структуры:
-
-```js
-fields: {
-    name: 'значение',
-    code: 'значение',
-    sort: 'значение',
-    active: 'значение',
-    xmlId: 'значение'
-}
-```
-
-||
+[`object`](../../data-types.md) | Значения полей для создания типа плательщика [(подробное описание)](#fields) ||
 |#
 
-### Параметр fields
+### Параметр fields {#fields}
 
 {% include [Сноска об обязательных параметрах](../../../_includes/required.md) %}
 
@@ -46,19 +34,26 @@ fields: {
 || **Название**
 `тип` | **Описание** ||
 || **name***
-[`string`](../../data-types.md) | Название типа плательщика ||
+[`string`](../../data-types.md) | Название типа плательщика, например `Оптовый покупатель`. Пустая строка или строка из пробелов не принимается ||
 || **code**
-[`string`](../../data-types.md) | Код типа плательщика. Должен быть уникальным ||
-|| **sort**
-[`string`](../../data-types.md) | Сортировка. По умолчанию значение равно `150` ||
-|| **active**
-[`string`](../../data-types.md) | Флаг активности. Может принимать значения `Y` / `N`. По умолчанию установлено `Y` ||
-|| **xmlId**
-[`string`](../../data-types.md) | Внешний идентификатор.
+[`string`](../../data-types.md) | Символьный код типа плательщика, например `WHOLESALE`.
 
-Можно использовать для синхронизации текущего типа плательщика с аналогичной позицией во внешней системе
-||
+Код должен быть уникальным среди всех типов плательщиков, включая системные `CRM_CONTACT` и `CRM_COMPANY`. Если код не передан, сохраняется `null` ||
+|| **sort**
+[`string`](../../data-types.md) | Сортировка — число, переданное строкой, например `"200"`. Значение, которое не является числом, сохраняется как `null`.
+
+По умолчанию `"150"` ||
+|| **active**
+[`string`](../../data-types.md) | Признак активности:
+- `Y` — активен
+- `N` — неактивен
+
+По умолчанию `Y` ||
+|| **xmlId**
+[`string`](../../data-types.md) | Внешний идентификатор для синхронизации типа плательщика с внешней системой, например `wholesale`. Если не передан, сохраняется `null` ||
 |#
+
+Метод не задает, к какому лицу относится тип плательщика: физическому или юридическому. Чтобы задать это, после создания вызовите метод [sale.businessValuePersonDomain.add](../business-value-person-domain/sale-business-value-person-domain-add.md).
 
 ## Примеры кода
 
@@ -68,21 +63,21 @@ fields: {
 
 - cURL (Webhook)
 
-    ```http
+    ```bash
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"fields":{"name":"Физическое лицо","sort":"100","active":"Y","code":"MY_CRM_COMPANY","xmlId":"myXmlId"}}' \
+    -d '{"fields":{"name":"Оптовый покупатель","sort":"200","active":"Y","code":"WHOLESALE","xmlId":"wholesale"}}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/sale.persontype.add
     ```
 
 - cURL (OAuth)
 
-    ```http
+    ```bash
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"fields":{"name":"Физическое лицо","sort":"100","active":"Y","code":"MY_CRM_COMPANY","xmlId":"myXmlId"},"auth":"**put_access_token_here**"}' \
+    -d '{"fields":{"name":"Оптовый покупатель","sort":"200","active":"Y","code":"WHOLESALE","xmlId":"wholesale"},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/sale.persontype.add
     ```
 
@@ -100,11 +95,11 @@ fields: {
     type PersonTypeAddResult = {
       personType: {
         active: string
-        code: string
+        code: string | null
         id: number
         name: string
-        sort: string
-        xmlId: string
+        sort: string | null
+        xmlId: string | null
       }
     }
 
@@ -113,11 +108,11 @@ fields: {
         method: 'sale.persontype.add',
         params: {
           fields: {
-            name: 'Natural person',
-            sort: '100',
+            name: 'Оптовый покупатель',
+            sort: '200',
             active: 'Y',
-            code: 'MY_CRM_COMPANY',
-            xmlId: 'myXmlId',
+            code: 'WHOLESALE',
+            xmlId: 'wholesale',
           },
         },
         requestId: Text.getUuidRfc4122()
@@ -151,11 +146,11 @@ fields: {
             method: 'sale.persontype.add',
             params: {
               fields: {
-                name: 'Natural person',
-                sort: '100',
+                name: 'Оптовый покупатель',
+                sort: '200',
                 active: 'Y',
-                code: 'MY_CRM_COMPANY',
-                xmlId: 'myXmlId',
+                code: 'WHOLESALE',
+                xmlId: 'wholesale',
               },
             },
             requestId: B24Js.Text.getUuidRfc4122()
@@ -185,11 +180,11 @@ fields: {
     from b24pysdk.errors import BitrixAPIError, BitrixSDKException
 
     fields = {
-        "name": "Физическое лицо",
-        "sort": "100",
+        "name": "Оптовый покупатель",
+        "sort": "200",
         "active": "Y",
-        "code": "MY_CRM_COMPANY",
-        "xmlId": "myXmlId",
+        "code": "WHOLESALE",
+        "xmlId": "wholesale",
     }
 
     try:
@@ -222,11 +217,11 @@ fields: {
                 'sale.persontype.add',
                 [
                     'fields' => [
-                        'name'   => 'Физическое лицо',
-                        'sort'   => '100',
+                        'name'   => 'Оптовый покупатель',
+                        'sort'   => '200',
                         'active' => 'Y',
-                        'code'   => 'MY_CRM_COMPANY',
-                        'xmlId'  => 'myXmlId',
+                        'code'   => 'WHOLESALE',
+                        'xmlId'  => 'wholesale',
                     ],
                 ]
             );
@@ -248,11 +243,11 @@ fields: {
         'sale.persontype.add', 
         {
             fields: {
-                name: 'Физическое лицо',
-                sort: '100',
+                name: 'Оптовый покупатель',
+                sort: '200',
                 active: 'Y',
-                code: 'MY_CRM_COMPANY',
-                xmlId: 'myXmlId'
+                code: 'WHOLESALE',
+                xmlId: 'wholesale'
             }
         },
         function(result)
@@ -274,11 +269,11 @@ fields: {
         'sale.persontype.add',
         [
             'fields' => [
-                'name' => 'Физическое лицо',
-                'sort' => '100',
+                'name' => 'Оптовый покупатель',
+                'sort' => '200',
                 'active' => 'Y',
-                'code' => 'MY_CRM_COMPANY',
-                'xmlId' => 'myXmlId'
+                'code' => 'WHOLESALE',
+                'xmlId' => 'wholesale'
             ]
         ]
     );
@@ -294,11 +289,11 @@ fields: {
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "sale.persontype.add", b24.Params{
     	"fields": b24.Params{
-    		"name":   "Физическое лицо",
-    		"sort":   "100",
+    		"name":   "Оптовый покупатель",
+    		"sort":   "200",
     		"active": "Y",
-    		"code":   "MY_CRM_COMPANY",
-    		"xmlId":  "myXmlId",
+    		"code":   "WHOLESALE",
+    		"xmlId":  "wholesale",
     	},
     })
     if err != nil {
@@ -331,11 +326,11 @@ fields: {
     // REST v1
     let params = json!({
         "fields": {
-            "name": "Физическое лицо",
-            "sort": "100",
+            "name": "Оптовый покупатель",
+            "sort": "200",
             "active": "Y",
-            "code": "MY_CRM_COMPANY",
-            "xmlId": "myXmlId"
+            "code": "WHOLESALE",
+            "xmlId": "wholesale"
         }
     });
     let result: Value = client.call_json("sale.persontype.add", &params).await?;
@@ -352,20 +347,21 @@ HTTP-статус: **200**
     "result": {
         "personType": {
             "active": "Y",
-            "code": "MY_CRM_COMPANY",
-            "id": 68,
-            "name": "Физическое лицо",
-            "sort": "100",
-            "xmlId": "myXmlId"
+            "code": "WHOLESALE",
+            "id": 9,
+            "name": "Оптовый покупатель",
+            "sort": "200",
+            "xmlId": "wholesale"
         }
     },
     "time": {
-        "start": 1712325812.35051,
-        "finish": 1712325812.58676,
-        "duration": 0.236255884170532,
-        "processing": 0.011207103729248,
-        "date_start": "2024-04-05T16:03:32+02:00",
-        "date_finish": "2024-04-05T16:03:32+02:00",
+        "start": 1798537270.065141,
+        "finish": 1798537270.0984,
+        "duration": 0.03325915336608887,
+        "processing": 0.006776094436645508,
+        "date_start": "2026-12-29T12:41:10+03:00",
+        "date_finish": "2026-12-29T12:41:10+03:00",
+        "operating_reset_at": 1798537860,
         "operating": 0
     }
 }
@@ -379,9 +375,9 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../data-types.md) | Корневой элемент ответа ||
 || **personType**
-[`sale_person_type`](../data-types.md) | Объект с информацией о добавленном типе плательщика ||
+[`sale_person_type`](../data-types.md#sale_person_type) | Объект с информацией о добавленном типе плательщика. Вложен в `result`. Поля, которые не переданы, возвращаются со значениями по умолчанию ||
 || **time**
-[`time`](../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
@@ -390,7 +386,7 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error": 200750000005,
+    "error": "200750000005",
     "error_description": "person type code exists"
 }
 ```
@@ -400,21 +396,22 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `200750000005` | Тип плательщика с таким символьным кодом уже существует ||
-|| `200750000001`
-`200750000006` | Не удалось создать новый тип плательщика ||
-|| `200040300020` | Нет доступа к редактированию ||
-|| `100` | Не передан обязательный параметр `fields` ||
-|| `0` | Не установлены обязательные поля ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `200750000005` | person type code exists | Тип плательщика с таким `code` уже существует, в том числе системный `CRM_CONTACT` или `CRM_COMPANY` ||
+|| `400` | `200750000006` | Не установлено название типа плательщика | В `name` передана пустая строка или строка из пробелов ||
+|| `400` | `200750000001` | add person type error | Не удалось создать тип плательщика по другой причине ||
+|| `400` | `200040300020` | Access Denied | Нет права на запись в модуль магазина ||
+|| `400` | `100` | Could not find value for parameter {fields} | Не передан параметр `fields` ||
+|| `400` | `0` | Required fields: name | Не передано поле `name` ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 
 ## Продолжите изучение
 
-- [sale.persontype.update](./sale-person-type-update.md)
-- [sale.persontype.get](./sale-person-type-get.md)
-- [sale.persontype.list](./sale-person-type-list.md)
-- [sale.persontype.delete](./sale-person-type-delete.md)
-- [sale.persontype.getFields](./sale-person-type-get-fields.md)
+- [{#T}](./index.md)
+- [{#T}](./sale-person-type-update.md)
+- [{#T}](./sale-person-type-get.md)
+- [{#T}](./sale-person-type-list.md)
+- [{#T}](./sale-person-type-delete.md)
+- [{#T}](./sale-person-type-get-fields.md)

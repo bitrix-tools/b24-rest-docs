@@ -20,11 +20,20 @@
 {% include [Сноска об обязательных параметрах](../../../_includes/required.md) %}
 
 #|
-|| **Параметр**
-`тип`| **Описание** ||
+|| **Название**
+`тип` | **Описание** ||
 || **id***
-[`sale_person_type.id`](../data-types.md) | Идентификатор типа плательщика ||
+[`sale_person_type.id`](../data-types.md#sale_person_type) | Идентификатор типа плательщика, например `9`.
+
+Получить идентификатор можно методом [sale.persontype.list](./sale-person-type-list.md) ||
 |#
+
+Нельзя удалить:
+
+- системные типы плательщиков с кодом `CRM_CONTACT` и `CRM_COMPANY`
+- тип плательщика, который указан в заказе, в том числе архивном
+
+Вместе с типом плательщика удаляются его свойства заказа и группы свойств. Привязка к физическому или юридическому лицу, заданная методом [sale.businessValuePersonDomain.add](../business-value-person-domain/sale-business-value-person-domain-add.md), остается — удалите ее методом [sale.businessValuePersonDomain.deleteByFilter](../business-value-person-domain/sale-business-value-person-domain-delete-by-filter.md).
 
 ## Примеры кода
 
@@ -38,7 +47,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":5}' \
+    -d '{"id":9}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/sale.persontype.delete
     ```
 
@@ -48,7 +57,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":5,"auth":"**put_access_token_here**"}' \
+    -d '{"id":9,"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/sale.persontype.delete
     ```
 
@@ -66,7 +75,7 @@
       const response = await $b24.actions.v2.call.make<boolean>({
         method: 'sale.persontype.delete',
         params: {
-          id: 5,
+          id: 9,
         },
         requestId: Text.getUuidRfc4122()
       })
@@ -98,7 +107,7 @@
           const response = await $b24.actions.v2.call.make({
             method: 'sale.persontype.delete',
             params: {
-              id: 5,
+              id: 9,
             },
             requestId: B24Js.Text.getUuidRfc4122()
           })
@@ -128,7 +137,7 @@
 
     try:
         bitrix_response = client.sale.persontype.delete(
-            bitrix_id=5,
+            bitrix_id=9,
         ).response
         result = bitrix_response.result
         print(result)
@@ -155,7 +164,7 @@
             ->call(
                 'sale.persontype.delete',
                 [
-                    'id' => 5,
+                    'id' => 9,
                 ]
             );
     
@@ -174,7 +183,7 @@
     ```js
     BX24.callMethod(
         'sale.persontype.delete', 
-        { id: 5 }, 
+        { id: 9 },
         function(result)
         {
             if(result.error())
@@ -193,7 +202,7 @@
     $result = CRest::call(
         'sale.persontype.delete',
         [
-            'id' => 5
+            'id' => 9
         ]
     );
 
@@ -207,7 +216,7 @@
     ```go
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "sale.persontype.delete", b24.Params{
-    	"id": 5,
+    	"id": 9,
     })
     if err != nil {
     	return fmt.Errorf("sale.persontype.delete: %w", err)
@@ -224,7 +233,7 @@
 
     ```rust
     // REST v1
-    let params = json!({"id": 5});
+    let params = json!({"id": 9});
     let result: Value = client.call_json("sale.persontype.delete", &params).await?;
     ```
 
@@ -238,12 +247,13 @@ HTTP-статус: **200**
 {
     "result": true,
     "time": {
-        "start": 1712326002.94315,
-        "finish": 1712326003.25198,
-        "duration": 0.308833837509155,
-        "processing": 0.0920200347900391,
-        "date_start": "2024-04-05T16:06:42+02:00",
-        "date_finish": "2024-04-05T16:06:43+02:00",
+        "start": 1798537451.382471,
+        "finish": 1798537451.430515,
+        "duration": 0.04804396629333496,
+        "processing": 0.01518392562866211,
+        "date_start": "2026-12-29T12:44:11+03:00",
+        "date_finish": "2026-12-29T12:44:11+03:00",
+        "operating_reset_at": 1798538040,
         "operating": 0
     }
 }
@@ -255,9 +265,9 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`boolean`](../../data-types.md) | Результат удаления типа плательщика ||
+[`boolean`](../../data-types.md) | Результат удаления: `true` — тип плательщика удален ||
 || **time**
-[`time`](../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
@@ -266,8 +276,8 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error": 200750000008,
-    "error_description": "В заказах используется тип плательщика с ID=8"
+    "error": "200750000008",
+    "error_description": "В заказах используется тип плательщика с ID=9"
 }
 ```
 
@@ -276,24 +286,19 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `200750000003` | Тип плательщика с заданным `id` имеет защищенное поле `code`, такой тип не может быть удален ||
-|| `200040300020` | Нет доступа к редактированию ||
-|| `200740400001` | Тип плательщика с заданным полем `id` не существует ||
-|| `200750000008`
-`200750000004` | Невозможно удалить тип плательщика.
- 
-Возможные причины:
-- существует заказ, в котором используется тип плательщика с заданным `id`
-- существует архивированный заказ, в котором используется тип плательщика с заданным `id`
- ||
-|| `100` | Не указан параметр `id` ||
-|| `0` | Другие ошибки (например, фатальные ошибки) ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `200750000008` | В заказах используется тип плательщика с ID=9 | Тип плательщика указан в заказе. В тексте ошибки подставляется переданный `id` ||
+|| `400` | `200750000008` | В архивированных заказах используется тип плательщика с ID = 9 | Тип плательщика указан в архивном заказе. В тексте ошибки подставляется переданный `id` ||
+|| `400` | `200750000003` | person type code is protected | Попытка удалить системный тип плательщика с кодом `CRM_CONTACT` или `CRM_COMPANY` ||
+|| `400` | `200750000004` | delete person type error | Не удалось удалить тип плательщика по другой причине ||
+|| `400` | `200740400001` | person type is not exists | Тип плательщика с переданным `id` не найден ||
+|| `400` | `200040300020` | Access Denied | Нет права на запись в модуль магазина ||
+|| `400` | `100` | Could not find value for parameter {id} | Не передан параметр `id` ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 
-## Продолжите изучение 
+## Продолжите изучение
 
 - [{#T}](./index.md)
 - [{#T}](./sale-person-type-add.md)

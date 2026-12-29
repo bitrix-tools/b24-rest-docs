@@ -15,59 +15,63 @@
 
 Метод `sale.persontype.list` получает список типов плательщиков.
 
-Используйте метод `sale.persontype.list`, если создаётся платёжная система **для заказов**. В CRM (для старых счетов, сделок) список типов плательщиков получает метод [crm.persontype.list](../../crm/outdated/invoice/crm-person-type-list.md).
+{% note info "" %}
+
+Метод возвращает типы плательщиков для заказов Интернет-магазина. Для старых счетов CRM список типов плательщиков возвращает метод [crm.persontype.list](../../crm/outdated/invoice/crm-person-type-list.md).
+
+{% endnote %}
 
 ## Параметры метода
 
 #|
-|| **Параметр**
-`тип`| **Описание** ||
+|| **Название**
+`тип` | **Описание** ||
 || **select**
-[`array`](../../data-types.md) | Массив содержащий список полей, которые необходимо выбрать (смотрите поля объекта [sale_person_type](../data-types.md#sale_person_type))
+[`array`](../../data-types.md) | Массив полей, которые нужно получить: `id`, `name`, `code`, `sort`, `active`, `xmlId`. Описание полей — в объекте [sale_person_type](../data-types.md#sale_person_type).
 
-Если не передан или передан пустой массив, то будут выбраны все доступные поля типов плательщиков
- ||
+Если параметр не передан или передан пустой массив, возвращаются все поля. Неизвестные поля игнорируются: если в массиве нет ни одного известного поля, возвращаются все поля ||
 || **filter**
-[`object`](../../data-types.md) | Объект для фильтрации выбранных типов плательщиков в формате `{"field_1": "value_1", ... "field_N": "value_N"}`.
+[`object`](../../data-types.md) | Объект для фильтрации типов плательщиков в формате `{"field_1": "value_1", ... "field_N": "value_N"}`, например `{"=active": "Y"}`.
 
-Возможные значения для `field` соответствуют полям объекта [sale_person_type](../data-types.md#sale_person_type).
+Возможные значения для `field`: `id`, `name`, `code`, `sort`, `active`, `xmlId`. Условия по неизвестным полям игнорируются. Без фильтра по `active` возвращаются и активные, и неактивные типы.
 
 Ключу может быть задан дополнительный префикс, уточняющий поведение фильтра. Возможные значения префикса:
 - `=` — равно (работает и с массивами)
-- `%` — LIKE, поиск по подстроке. Символ % в значении фильтра передавать не нужно. Поиск ищет подстроку в любой позиции строки
+- `%` — LIKE, поиск по подстроке в любой позиции строки. Символ % в значении фильтра передавать не нужно
 - `>` — больше
 - `<` — меньше
 - `!=` — не равно
-- `!%` — NOT LIKE, поиск по подстроке. Символ % в значении фильтра передавать не нужно. Поиск идет с обоих сторон.
+- `!%` — NOT LIKE, поиск по подстроке в любой позиции строки. Символ % в значении фильтра передавать не нужно
 - `>=` — больше либо равно
 - `<=` — меньше либо равно
 - `=%` — LIKE, поиск по подстроке. Символ % нужно передавать в значении. Примеры: 
     - `"мол%"` — ищем значения начинающиеся с «мол»
     - `"%мол"` — ищем значения заканчивающиеся на «мол»
     - `"%мол%"` — ищем значения, где «мол» может быть в любой позиции
-- `%=` — LIKE (смотрите описание выше)
+- `%=` — то же, что `=%`
 - `!=%` — NOT LIKE, поиск по подстроке. Символ % нужно передавать в значении. Примеры:
     - `"мол%"` — ищем значения не начинающиеся с «мол»
     - `"%мол"` — ищем значения не заканчивающиеся на «мол»
     - `"%мол%"` — ищем значения, где подстроки «мол» нет в любой позиции
-- `!%=` — NOT LIKE (смотрите описание выше)
+- `!%=` — то же, что `!=%`
  ||
 || **order**
-[`object`](../../data-types.md) | Объект для сортировки выбранных типов плательщиков в формате `{"field_1": "order_1", ... "field_N": "order_N"}`.
+[`object`](../../data-types.md) | Объект для сортировки типов плательщиков в формате `{"field_1": "order_1", ... "field_N": "order_N"}`, например `{"sort": "ASC"}`.
 
-Возможные значения для `field` соответствуют полям объекта [sale_person_type](../data-types.md#sale_person_type)
+Возможные значения для `field`: `id`, `name`, `code`, `sort`, `active`, `xmlId`. Неизвестные поля игнорируются.
 
-Возможные значения для order:
+Возможные значения для `order`:
 
 - `asc` — в порядке возрастания
 - `desc` — в порядке убывания
- ||
+
+Регистр значения не важен. По умолчанию список отсортирован по `id` в порядке возрастания ||
 || **start**
 [`integer`](../../data-types.md) | Параметр используется для управления постраничной навигацией.
  
 Размер страницы результатов всегда статичный: 50 записей.
  
-Чтобы выбрать вторую страницу результатов необходимо передавать значение `50`. Чтобы выбрать третью страницу результатов значение — `100` и так далее.
+Чтобы выбрать вторую страницу результатов, необходимо передавать значение `50`. Чтобы выбрать третью страницу результатов значение — `100` и так далее.
  
 Формула расчета значения параметра `start`:
  
@@ -87,7 +91,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"select":["id", "name", "sort"],"filter":{"<=sort":100},"order":{"sort":"DESC"}}' \
+    -d '{"select":["id", "name", "sort"],"filter":{"=active":"Y"},"order":{"sort":"ASC"}}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/sale.persontype.list
     ```
 
@@ -97,7 +101,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"select":["id", "name", "sort"],"filter":{"<=sort":100},"order":{"sort":"DESC"},"auth":"**put_access_token_here**"}' \
+    -d '{"select":["id", "name", "sort"],"filter":{"=active":"Y"},"order":{"sort":"ASC"},"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/sale.persontype.list
     ```
 
@@ -130,8 +134,8 @@
         method: 'sale.persontype.list',
         params: {
           select: ['id', 'name', 'sort'],
-          filter: { '<=sort': 100 },
-          order: { sort: 'DESC' },
+          filter: { '=active': 'Y' },
+          order: { sort: 'ASC' },
           start: 0,
         },
         requestId: Text.getUuidRfc4122()
@@ -170,8 +174,8 @@
             method: 'sale.persontype.list',
             params: {
               select: ['id', 'name', 'sort'],
-              filter: { '<=sort': 100 },
-              order: { sort: 'DESC' },
+              filter: { '=active': 'Y' },
+              order: { sort: 'ASC' },
               start: 0,
             },
             requestId: B24Js.Text.getUuidRfc4122()
@@ -208,12 +212,12 @@
                 "sort",
             ],
             filter={
-                "<=sort": 100,
+                "=active": "Y",
             },
             order={
-                "sort": "DESC",
+                "sort": "ASC",
             },
-            start='1712326352.63409',
+            start=0,
         ).response
         result = bitrix_response.result
         print(result)
@@ -241,8 +245,8 @@
                 'sale.persontype.list',
                 [
                     'select' => ["id", "name", "sort"],
-                    'filter' => ['<=sort' => 100],
-                    'order'  => ['sort' => 'DESC']
+                    'filter' => ['=active' => 'Y'],
+                    'order'  => ['sort' => 'ASC']
                 ]
             );
     
@@ -263,8 +267,8 @@
         'sale.persontype.list',
         {
             select: ["id", "name", "sort"],
-            filter: {'<=sort': 100},
-            order: {'sort': 'DESC'}
+            filter: {'=active': 'Y'},
+            order: {'sort': 'ASC'}
         },
         function(result)
         {
@@ -285,8 +289,8 @@
         'sale.persontype.list',
         [
             'select' => ["id", "name", "sort"],
-            'filter' => ['<=sort' => 100],
-            'order' => ['sort' => 'DESC']
+            'filter' => ['=active' => 'Y'],
+            'order' => ['sort' => 'ASC']
         ]
     );
 
@@ -302,10 +306,10 @@
     res, err := client.Core().Call(ctx, "sale.persontype.list", b24.Params{
     	"select": []string{"id", "name", "sort"},
     	"filter": b24.Params{
-    		"<=sort": 100,
+    		"=active": "Y",
     	},
     	"order": b24.Params{
-    		"sort": "DESC",
+    		"sort": "ASC",
     	},
     }, b24.WithIdempotent())
     if err != nil {
@@ -323,8 +327,8 @@
     // REST v1
     let params = json!({
         "select": ["id", "name", "sort"],
-        "filter": {"<=sort": 100},
-        "order": {"sort": "DESC"}
+        "filter": {"=active": "Y"},
+        "order": {"sort": "ASC"}
     });
     let page = client.call("sale.persontype.list", &params).await?;
     let result: Value = page.decode()?;
@@ -339,31 +343,34 @@ HTTP-статус: **200**
 
 ```json
 {
-    "personTypes": [
-        {	
-            "id": 4,
-            "name": "Юридическое лицо",
-            "sort": "110"
-        },
-        {
-            "id": 3,
-            "name": "Физическое лицо",
-            "sort": "100"
-        },
-        {
-            "id": 12,
-            "name": "Юр. лицо",
-            "sort": "100"
-        }
-    ],
+    "result": {
+        "personTypes": [
+            {
+                "id": 5,
+                "name": "Физическое лицо",
+                "sort": "100"
+            },
+            {
+                "id": 7,
+                "name": "Юридическое лицо",
+                "sort": "110"
+            },
+            {
+                "id": 9,
+                "name": "Оптовый клиент",
+                "sort": "200"
+            }
+        ]
+    },
     "total": 3,
     "time": {
-        "start": 1712326352.63409,
-        "finish": 1712326352.8319,
-        "duration": 0.197818040847778,
-        "processing": 0.00833678245544434,
-        "date_start": "2024-04-05T16:12:32+02:00",
-        "date_finish": "2024-04-05T16:12:32+02:00",
+        "start": 1798537476.929517,
+        "finish": 1798537476.96239,
+        "duration": 0.032872915267944336,
+        "processing": 0.0034110546112060547,
+        "date_start": "2026-12-29T12:44:36+03:00",
+        "date_finish": "2026-12-29T12:44:36+03:00",
+        "operating_reset_at": 1798538040,
         "operating": 0
     }
 }
@@ -377,11 +384,13 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../data-types.md) | Корневой элемент ответа ||
 || **personTypes**
-[`sale_person_type[]`](../data-types.md) | Массив объектов с информацией о выбранных типах плательщиков ||
+[`sale_person_type[]`](../data-types.md#sale_person_type) | Массив типов плательщиков. Вложен в `result`. Каждый элемент содержит поля из `select` или все поля, если `select` не передан. Если ничего не найдено, возвращается пустой массив ||
 || **total**
 [`integer`](../../data-types.md) | Общее количество найденных записей ||
+|| **next**
+[`integer`](../../data-types.md) | Значение `start` для следующей страницы. Возвращается, если найдено больше записей, чем помещается на текущую страницу ||
 || **time**
-[`time`](../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
@@ -390,8 +399,8 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error": 200040300010,
-    "error_description": "Access Denied"
+    "error": "100",
+    "error_description": "Invalid order \"WRONG\""
 }
 ```
 
@@ -400,14 +409,14 @@ HTTP-статус: **400**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** ||
-|| `200040300010` | Нет доступа к чтению ||
-|| `0` | Другие ошибки (например, фатальные ошибки) ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `100` | Invalid order "WRONG" | В `order` передано направление сортировки, отличное от `asc` и `desc` ||
+|| `400` | `200040300010` | Access Denied | Нет права на чтение модуля магазина ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
 
-## Продолжите изучение 
+## Продолжите изучение
 
 - [{#T}](./index.md)
 - [{#T}](./sale-person-type-add.md)

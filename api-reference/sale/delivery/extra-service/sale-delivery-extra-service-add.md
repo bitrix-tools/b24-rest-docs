@@ -11,9 +11,15 @@
 
 > Scope: [`delivery`](../../../scopes/permissions.md)
 >
-> Кто может выполнять метод: администратор
+> Кто может выполнять метод: администратор CRM
 
-Метод `sale.delivery.extra.service.add` добавляет услугу службы доставки.
+Метод `sale.delivery.extra.service.add` добавляет услугу службе доставки или ее профилю.
+
+{% note info "" %}
+
+Метод работает только со службами и профилями, созданными на основе REST-обработчиков. Для остальных служб метод возвращает ошибку `ACCESS_DENIED`.
+
+{% endnote %}
 
 ## Параметры метода
 
@@ -23,44 +29,51 @@
 || **Название**
 `тип` | **Описание** ||
 || **DELIVERY_ID***
-[`sale_delivery_service.ID`](../../data-types.md) | Идентификатор службы доставки, к которой будет привязана создаваемая услуга.
+[`sale_delivery_service.ID`](../../data-types.md#sale_delivery_service) | Идентификатор службы доставки или профиля, к которому привязывается услуга.
 
-Получить идентификаторы служб доставки можно с помощью метода [sale.delivery.getlist](../delivery/sale-delivery-get-list.md)
+Получить идентификатор можно методом [sale.delivery.getlist](../delivery/sale-delivery-get-list.md) или из ответа [sale.delivery.add](../delivery/sale-delivery-add.md)
 ||
 || **TYPE***
 [`string`](../../../data-types.md) | Тип услуги. Возможные значения:
-- `enum` — список (выбор опции из заранее сформированного списка)
-- `checkbox` — единичная услуга (например, доставка до двери)
-- `quantity` — количественная услуга (например, требуемое количество грузчиков)
+- `enum` — список, покупатель выбирает один вариант из `ITEMS`
+- `checkbox` — единичная услуга, например доставка до двери
+- `quantity` — количественная услуга, например количество грузчиков. Стоимость равна `PRICE`, умноженной на количество
+
+Тип нельзя изменить после создания
 ||
 || **NAME***
 [`string`](../../../data-types.md) | Название услуги ||
 || **ACTIVE**
-[`string`](../../../data-types.md) | Индикатор активности услуги. Возможные значения:
-- `Y` — да
-- `N` — нет
+[`string`](../../../data-types.md) | Признак активности услуги. Возможные значения:
+- `Y` — активна
+- `N` — неактивна
 
-Если значение не передано, то по умолчанию используется `N`
+По умолчанию `N`. Любое значение, кроме `Y`, сохраняется как `N`
 ||
 || **CODE**
-[`string`](../../../data-types.md) | Символьный код услуги ||
+[`string`](../../../data-types.md) | Символьный код услуги. Должен быть уникальным в пределах службы доставки.
+
+По умолчанию пустая строка
+||
 || **SORT**
-[`integer`](../../../data-types.md) | Сортировка ||
+[`integer`](../../../data-types.md) | Сортировка. По умолчанию `100` ||
 || **DESCRIPTION**
-[`string`](../../../data-types.md) | Описание услуги ||
+[`string`](../../../data-types.md) | Описание услуги. По умолчанию пустая строка ||
 || **PRICE**
 [`double`](../../../data-types.md) | Стоимость услуги в валюте службы доставки.
 
-Поле актуально только для услуг типа `единичная услуга (checkbox)` и `количественная услуга (quantity)`
-||
-|| **ITEMS***
-[`object[]`](../../../data-types.md) | Список доступных для выбора опций (подробное описание приведено [ниже](#parametr-items)).
+Используется для типов `checkbox` и `quantity`. Для типа `enum` не применяется.
 
-Поле актуально только для услуг типа `список (enum)`
+Для типа `checkbox` по умолчанию `0`. Для типа `quantity` передавайте `PRICE` обязательно: если услуга создана без стоимости, метод [sale.delivery.extra.service.get](./sale-delivery-extra-service-get.md) для этой службы возвращает ошибку `INTERNAL_SERVER_ERROR`
+||
+|| **ITEMS**
+[`sale_delivery_extra_service_enum_item[]`](../../data-types.md#sale_delivery_extra_service_enum_item) | Список вариантов для выбора [(подробное описание)](#items).
+
+Обязателен для типа `enum`, список не может быть пустым. Для типов `checkbox` и `quantity` не применяется
 ||
 |#
 
-### Параметр ITEMS
+### Параметр ITEMS {#items}
 
 {% include [Сноска об обязательных параметрах](../../../../_includes/required.md) %}
 
@@ -68,18 +81,18 @@
 || **Название**
 `тип` | **Описание** ||
 || **TITLE***
-[`string`](../../../data-types.md) | Название опции списка ||
+[`string`](../../../data-types.md) | Название варианта ||
 || **CODE***
-[`string`](../../../data-types.md) | Символьный код опции списка ||
+[`string`](../../../data-types.md) | Символьный код варианта ||
 || **PRICE**
-[`double`](../../../data-types.md) | Стоимость услуги при выборе данной опции в валюте службы доставки ||
+[`double`](../../../data-types.md) | Стоимость услуги при выборе этого варианта в валюте службы доставки. Если не передана, сохраняется `null` ||
 |#
 
 ## Примеры кода
 
 {% include [Сноска о примерах](../../../../_includes/examples.md) %}
 
-Добавление услуги с типом `Количественная услуга`:
+Добавление единичной услуги `checkbox`:
 
 {% list tabs %}
 
@@ -89,7 +102,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"DELIVERY_ID":197,"ACTIVE":"Y","CODE":"door_delivery","NAME":"Door Delivery","DESCRIPTION":"Door Delivery Description","TYPE":"checkbox","SORT":100,"PRICE":99.99}' \
+    -d '{"DELIVERY_ID":198,"ACTIVE":"Y","CODE":"door_delivery","NAME":"Door Delivery","DESCRIPTION":"Door Delivery Description","TYPE":"checkbox","SORT":100,"PRICE":99.99}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/sale.delivery.extra.service.add
     ```
 
@@ -99,7 +112,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"DELIVERY_ID":197,"ACTIVE":"Y","CODE":"door_delivery","NAME":"Door Delivery","DESCRIPTION":"Door Delivery Description","TYPE":"checkbox","SORT":100,"PRICE":99.99,"auth":"**put_access_token_here**"}' \
+    -d '{"DELIVERY_ID":198,"ACTIVE":"Y","CODE":"door_delivery","NAME":"Door Delivery","DESCRIPTION":"Door Delivery Description","TYPE":"checkbox","SORT":100,"PRICE":99.99,"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/sale.delivery.extra.service.add
     ```
 
@@ -117,7 +130,7 @@
       const response = await $b24.actions.v2.call.make<number>({
         method: 'sale.delivery.extra.service.add',
         params: {
-          DELIVERY_ID: 197,
+          DELIVERY_ID: 198,
           ACTIVE: 'Y',
           CODE: 'door_delivery',
           NAME: 'Door Delivery',
@@ -156,7 +169,7 @@
           const response = await $b24.actions.v2.call.make({
             method: 'sale.delivery.extra.service.add',
             params: {
-              DELIVERY_ID: 197,
+              DELIVERY_ID: 198,
               ACTIVE: 'Y',
               CODE: 'door_delivery',
               NAME: 'Door Delivery',
@@ -193,7 +206,7 @@
 
     try:
         bitrix_response = client.sale.delivery.extra.service.add(
-            delivery_id=197,
+            delivery_id=198,
             type='checkbox',
             name='Door Delivery',
             active=True,
@@ -201,7 +214,6 @@
             sort=100,
             description='Door Delivery Description',
             price=99.99,
-            items='[{',
         ).response
         result = bitrix_response.result
         print(result)
@@ -220,7 +232,6 @@
 
 - PHP
 
-
     ```php
     try {
         $response = $b24Service
@@ -228,7 +239,7 @@
             ->call(
                 'sale.delivery.extra.service.add',
                 [
-                    'DELIVERY_ID'  => 197,
+                    'DELIVERY_ID'  => 198,
                     'ACTIVE'       => "Y",
                     'CODE'         => "door_delivery",
                     'NAME'         => "Door Delivery",
@@ -256,7 +267,7 @@
     ```js
     BX24.callMethod(
         'sale.delivery.extra.service.add', {
-            DELIVERY_ID: 197,
+            DELIVERY_ID: 198,
             ACTIVE: "Y",
             CODE: "door_delivery",
             NAME: "Door Delivery",
@@ -281,7 +292,7 @@
     require_once('crest.php');
 
     $params = [
-        'DELIVERY_ID' => 197,
+        'DELIVERY_ID' => 198,
         'ACTIVE' => 'Y',
         'CODE' => 'door_delivery',
         'NAME' => 'Door Delivery',
@@ -306,7 +317,7 @@
     ```go
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "sale.delivery.extra.service.add", b24.Params{
-    	"DELIVERY_ID": 197,
+    	"DELIVERY_ID": 198,
     	"ACTIVE":      "Y",
     	"CODE":        "door_delivery",
     	"NAME":        "Door Delivery",
@@ -331,7 +342,7 @@
     ```rust
     // REST v1
     let params = json!({
-        "DELIVERY_ID": 197,
+        "DELIVERY_ID": 198,
         "ACTIVE": "Y",
         "CODE": "door_delivery",
         "NAME": "Door Delivery",
@@ -345,7 +356,7 @@
 
 {% endlist %}
 
-Добавление услуги с типом `Список`:
+Добавление услуги-списка `enum`:
 
 {% list tabs %}
 
@@ -484,7 +495,7 @@
             delivery_id=198,
             type="enum",
             name="Cargo Type",
-            active="Y",
+            active=True,
             code="cargo_type",
             sort=100,
             description="Cargo Type Description",
@@ -515,8 +526,8 @@
     except Exception as error:
         print(f"Непредвиденная ошибка: {error}")
     ```
-- PHP
 
+- PHP
 
     ```php
     try {
@@ -628,7 +639,6 @@
     echo '</PRE>';
     ```
 
-
 - Go
 
     ```go
@@ -719,9 +729,9 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`sale_delivery_extra_service.ID`](../../data-types.md) | Идентификатор добавленной услуги ||
+[`sale_delivery_extra_service.ID`](../../data-types.md#sale_delivery_extra_service) | Идентификатор добавленной услуги ||
 || **time**
-[`time`](../../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
@@ -730,8 +740,8 @@ HTTP-статус: **400**, **403**
 
 ```json
 {
-    "error":"ERROR_CHECK_FAILURE",
-    "error_description":"Parameter DELIVERY_ID is not defined"
+    "error": "ERROR_CHECK_FAILURE",
+    "error_description": "Parameter DELIVERY_ID is not defined"
 }
 ```
 
@@ -740,11 +750,19 @@ HTTP-статус: **400**, **403**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Статус** ||
-|| `ERROR_CHECK_FAILURE` | Ошибка валидации входящих параметров (детали в описании ошибки) | `400` || 
-|| `ERROR_EXTRA_SERVICE_ADD` | Ошибка при попытке добавления услуги | `400` || 
-|| `ERROR_DELIVERY_NOT_FOUND` | Служба доставки с указанным идентификатором не найдена | `400` ||
-|| `ACCESS_DENIED` | Недостаточно прав для добавления службы доставки | `403` ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `ERROR_CHECK_FAILURE` | Parameter DELIVERY_ID is not defined | Не передан параметр `DELIVERY_ID` ||
+|| `400` | `ERROR_CHECK_FAILURE` | Parameter NAME is not defined | Не передан параметр `NAME` или передана пустая строка ||
+|| `400` | `ERROR_CHECK_FAILURE` | Parameter TYPE is not defined | Не передан параметр `TYPE` ||
+|| `400` | `ERROR_CHECK_FAILURE` | Parameter TYPE is unknown | В `TYPE` передано значение не из списка `enum`, `checkbox`, `quantity`. Значение чувствительно к регистру ||
+|| `400` | `ERROR_CHECK_FAILURE` | Parameter ITEMS must be defined for enum type | Для типа `enum` не передан `ITEMS` или передан пустой список ||
+|| `400` | `ERROR_CHECK_FAILURE` | Item title must be defined for enum item | У варианта в `ITEMS` не указан `TITLE` ||
+|| `400` | `ERROR_CHECK_FAILURE` | Item code must be defined for enum item | У варианта в `ITEMS` не указан `CODE` ||
+|| `400` | `ERROR_CHECK_FAILURE` | CODE "door_delivery" already exists for this delivery | У службы доставки уже есть услуга с таким `CODE` ||
+|| `400` | `ERROR_DELIVERY_NOT_FOUND` | Delivery not found | Служба доставки с указанным `DELIVERY_ID` не найдена ||
+|| `400` | `ERROR_CORE` | deliveryId | В `DELIVERY_ID` передано нечисловое значение ||
+|| `400` | `ERROR_EXTRA_SERVICE_ADD` | Текст ошибки ядра при сохранении, несколько сообщений разделены переводом строки | Не удалось сохранить услугу в базе данных ||
+|| `403` | `ACCESS_DENIED` | Access denied! | У пользователя нет прав администратора CRM, служба создана не на основе REST-обработчика или обработчик создан другим приложением ||
 |#
 
 {% include [системные ошибки](../../../../_includes/system-errors.md) %}

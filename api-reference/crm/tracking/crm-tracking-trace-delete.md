@@ -12,10 +12,10 @@
 > Scope: [`crm`](../../scopes/permissions.md)
 >
 > Кто может выполнять метод:
-> - любой пользователь может удалить трейс
-> - пользователь с правом на изменение объекта может удалить привязку трейса к объекту
+> - любой пользователь может удалить трейс без привязок к объектам CRM
+> - пользователь с правом на изменение объекта может удалить привязку трейса к этому объекту
 
-Метод `crm.tracking.trace.delete` удаляет трейс сквозной аналитики.
+Метод `crm.tracking.trace.delete` удаляет трейс сквозной аналитики и его привязки к объектам CRM.
 
 ## Параметры метода
 
@@ -27,7 +27,7 @@
 || **id**^*^
 [`integer`](../../data-types.md) | Идентификатор трейса сквозной аналитики.
 
-Для полного удаления трейса нужны права на изменение всех связанных с ним объектов.
+Для полного удаления трейса нужны права на изменение всех связанных с ним объектов. Если права есть не на все объекты, метод удалит доступные привязки, а сам трейс оставит, ошибки при этом не будет.
 
 Идентификатор можно получить в ответе метода [crm.tracking.trace.add](./crm-tracking-trace-add.md) ||
 |#
@@ -47,7 +47,7 @@
     curl -X POST \
       -H "Content-Type: application/json" \
       -d '{
-        "id": 125
+        "id": 1581
       }' \
       "https://**put.your-domain-here**/rest/**user_id**/**webhook_code**/crm.tracking.trace.delete.json"
     ```
@@ -58,7 +58,7 @@
     curl -X POST \
       -H "Content-Type: application/json" \
       -d '{
-        "id": 125,
+        "id": 1581,
         "auth": "**put_access_token_here**"
       }' \
       "https://**put.your-domain-here**/rest/crm.tracking.trace.delete.json"
@@ -78,7 +78,7 @@
       const response = await $b24.actions.v2.call.make<null>({
         method: 'crm.tracking.trace.delete',
         params: {
-          id: 125,
+          id: 1581,
         },
         requestId: Text.getUuidRfc4122()
       })
@@ -110,7 +110,7 @@
           const response = await $b24.actions.v2.call.make({
             method: 'crm.tracking.trace.delete',
             params: {
-              id: 125,
+              id: 1581,
             },
             requestId: B24Js.Text.getUuidRfc4122()
           })
@@ -140,7 +140,7 @@
 
     try:
         bitrix_response = client.crm.tracking.trace.delete(
-            bitrix_id=125,
+            bitrix_id=1581,
         ).response
         result = bitrix_response.result
         print(result)
@@ -166,7 +166,7 @@
             ->call(
                 'crm.tracking.trace.delete',
                 [
-                    'id' => 125,
+                    'id' => 1581,
                 ]
             );
 
@@ -187,7 +187,7 @@
     BX24.callMethod(
         'crm.tracking.trace.delete',
         {
-            id: 125
+            id: 1581
         },
         function(result)
         {
@@ -209,7 +209,7 @@
     $result = CRest::call(
         'crm.tracking.trace.delete',
         [
-            'id' => 125,
+            'id' => 1581,
         ]
     );
 
@@ -223,7 +223,7 @@
     ```go
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "crm.tracking.trace.delete", b24.Params{
-    	"id": 125,
+    	"id": 1581,
     })
     if err != nil {
     	return fmt.Errorf("crm.tracking.trace.delete: %w", err)
@@ -238,7 +238,7 @@
 
     ```rust
     // REST v1
-    let params = json!({"id": 125});
+    let params = json!({"id": 1581});
     let result: Value = client.call_json("crm.tracking.trace.delete", &params).await?;
     ```
 
@@ -272,7 +272,7 @@ HTTP-статус: **200**
 || **result**
 [`null`](../../data-types.md) | Метод не возвращает данные в ответе.
 
-Если при вызове не возникла ошибка REST, в поле `result` возвращается `null`.
+Если при вызове не возникла ошибка REST, в поле `result` возвращается `null`. Для несуществующего или уже удаленного трейса метод тоже вернет `null` без ошибки. По `result` нельзя понять, удален ли трейс полностью: при правах не на все связанные объекты метод удаляет только доступные привязки и тоже возвращает `null`.
 
 При успешном удалении привязки значение очищается и в поле «Сквозная аналитика» элемента, к которому был привязан трейс ||
 || **time**
@@ -296,7 +296,7 @@ HTTP-статус: **400**
 
 #|
 || **Статус** | **Код** | **Описание** | **Значение** ||
-|| `400` | `ERROR_CORE` | Parameter `id` required. | Не передан параметр `id` или передано пустое значение ||
+|| `400` | `ERROR_CORE` | Parameter `id` required. | Не передан параметр `id`, передано пустое значение или не число ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}
@@ -304,6 +304,7 @@ HTTP-статус: **400**
 ## Продолжите изучение
 
 - [{#T}](./crm-tracking-trace-add.md)
+- [{#T}](./index.md)
 - [{#T}](../../../tutorials/crm/how-to-use-analitycs/info-to-analitics.md)
 - [{#T}](../../../tutorials/crm/how-to-use-analitycs/use-analitics-for-add-lead.md)
 - [{#T}](../../../tutorials/crm/how-to-use-analitycs/use-analitics-for-add-contact.md)

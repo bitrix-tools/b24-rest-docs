@@ -25,9 +25,9 @@
 || **Название**
 `тип` | **Описание** ||
 || **TRACE**^*^
-[`string`](../../data-types.md) | JSON-строка с данными трейса.
+[`string`](../../data-types.md) | JSON-строка с данными трейса. Метод проверяет только, что строка — корректный JSON: пустой объект `{}` тоже принимается.
 
-Готовое значение можно получить на сайте через `b24Tracker.guest.getTrace()`. Практический сценарий описан в [туториале](../../../tutorials/crm/how-to-use-analitycs/info-to-analitics.md).
+Готовое значение можно получить на сайте с подключенным кодом сквозной аналитики через JavaScript-функцию `b24Tracker.guest.getTrace()`. Состав строки описан в [обзоре раздела](./index.md). Практический сценарий описан в [туториале](../../../tutorials/crm/how-to-use-analitycs/info-to-analitics.md).
 
 Если формируете `TRACE` вручную, передайте UTM-метки в объекте `tags.list`:
 
@@ -39,7 +39,7 @@
 || **ENTITIES**
 [`object[]`](../../data-types.md) | Массив объектов, которые нужно связать с трейсом [(подробное описание)](#entities)
 
-Если не передать `ENTITIES`, метод создаст трейс без привязки к объектам CRM ||
+Если не передать `ENTITIES`, метод создаст трейс без привязки к объектам CRM. Если хотя бы один элемент массива не прошел проверку, метод вернет ошибку и трейс не создаст ||
 |#
 
 ### Параметр ENTITIES {#entities}
@@ -48,7 +48,7 @@
 || **Название**
 `тип` | **Описание** ||
 || **TYPE**^*^
-[`string`](../../data-types.md) | Тип объекта CRM.
+[`string`](../../data-types.md) | Тип объекта CRM. Значение передается в верхнем регистре: `lead` вызовет ошибку.
 
 Возможные значения:
 
@@ -63,7 +63,7 @@
 
 Идентификатор можно получить методом [crm.item.list](../universal/crm-item-list.md) с `entityTypeId` нужного типа объекта.
 
-Для указанного объекта у пользователя должны быть права на изменение ||
+Для указанного объекта у пользователя должны быть права на изменение. Существование объекта метод отдельно не проверяет: для администратора трейс с несуществующим `ID` создается без ошибки ||
 |#
 
 ## Примеры кода
@@ -428,7 +428,7 @@ HTTP-статус: **400**
 || `400` | `ERROR_CORE` | Parameter `TRACE` required. | Не передан параметр `TRACE` ||
 || `400` | `ERROR_CORE` | Can not parse JSON in parameter `TRACE`. | Значение `TRACE` не является корректной JSON-строкой ||
 || `400` | `ERROR_CORE` | Wrong TYPE in parameter `ENTITIES`. Allowed types: COMPANY,CONTACT,DEAL,LEAD,QUOTE | Передан недопустимый `TYPE` в `ENTITIES` ||
-|| `400` | `ERROR_CORE` | Wrong ID in parameter `ENTITIES`. | Передан некорректный `ID` в `ENTITIES` ||
+|| `400` | `ERROR_CORE` | Wrong ID in parameter `ENTITIES`. | `ID` в `ENTITIES` не передан, не число или меньше либо равен `0` ||
 || `400` | `ERROR_CORE` | You have no access to entity `<TYPE>` with ID `<ID>`. | Нет прав на изменение объекта, указанного в `ENTITIES` ||
 |#
 
@@ -436,6 +436,8 @@ HTTP-статус: **400**
 
 ## Продолжите изучение
 
+- [{#T}](./crm-tracking-trace-delete.md)
+- [{#T}](./index.md)
 - [{#T}](../../../tutorials/crm/how-to-use-analitycs/info-to-analitics.md)
 - [{#T}](../../../tutorials/crm/how-to-use-analitycs/use-analitics-for-add-lead.md)
 - [{#T}](../../../tutorials/crm/how-to-use-analitycs/use-analitics-for-add-contact.md)

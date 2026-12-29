@@ -13,7 +13,7 @@
 >
 > Кто может выполнять метод: администратор
 
-Метод `sale.persontype.getFields` возвращает поля типа плательщика.
+Метод `sale.persontype.getFields` возвращает описание полей типа плательщика: тип, обязательность и доступность для изменения.
 
 ## Параметры метода
 
@@ -226,8 +226,6 @@
 
 ## Обработка ответа
 
-Метод возвращает объект, содержащий ключ `personType` — список полей типа плательщика.
-
 HTTP-статус: **200**
 
 ```json
@@ -273,12 +271,13 @@ HTTP-статус: **200**
         }
     },
     "time": {
-        "start": 1712325642.686926,
-        "finish": 1712325642.949075,
-        "duration": 0.2621490955352783,
-        "processing": 0.004400968551635742,
-        "date_start": "2024-04-05T16:00:42+02:00",
-        "date_finish": "2024-04-05T16:00:42+02:00",
+        "start": 1798537263.959966,
+        "finish": 1798537263.993403,
+        "duration": 0.03343701362609863,
+        "processing": 0.0013039112091064453,
+        "date_start": "2026-12-29T12:41:03+03:00",
+        "date_finish": "2026-12-29T12:41:03+03:00",
+        "operating_reset_at": 1798537860,
         "operating": 0
     }
 }
@@ -292,11 +291,13 @@ HTTP-статус: **200**
 || **result**
 [`object`](../../data-types.md) | Корневой элемент ответа ||
 || **personType**
-[`object`](../../data-types.md) | Объект в формате `{"field_1": "value_1", ... "field_N": "value"}`.
-Где `field` — идентификатор поля объекта [sale_person_type](../data-types.md), а value — объект типа [rest_field_description](../data-types.md#rest_field_description)
-||
+[`object`](../../data-types.md) | Объект в формате `{"field_1": "value_1", ... "field_N": "value_N"}`. Вложен в `result`.
+
+Ключ `field` — поле объекта [sale_person_type](../data-types.md#sale_person_type): `id`, `name`, `code`, `sort`, `active`, `xmlId`. Значение `value` — объект [rest_field_description](../data-types.md#rest_field_description) с типом поля и признаками `isRequired`, `isReadOnly`, `isImmutable`.
+
+Признак `isRequired` действует и для [sale.persontype.add](./sale-person-type-add.md), и для [sale.persontype.update](./sale-person-type-update.md): поле `name` обязательно в обоих методах. Поле `id` доступно только для чтения ||
 || **time**
-[`time`](../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
@@ -305,7 +306,7 @@ HTTP-статус: **400**
 
 ```json
 {
-    "error": 200040300010,
+    "error": "200040300010",
     "error_description": "Access Denied"
 }
 ```
@@ -314,10 +315,11 @@ HTTP-статус: **400**
 
 ### Возможные коды ошибок
 
+У метода нет параметров, поэтому собственная ошибка у него одна — нехватка прав.
+
 #|
-|| **Код** | **Описание** ||
-|| `200040300010` | Нет доступа к чтению ||
-|| `0` | Другие ошибки (например, фатальные ошибки) ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `200040300010` | Access Denied | Нет права на чтение модуля магазина ||
 |#
 
 {% include [системные ошибки](../../../_includes/system-errors.md) %}

@@ -11,9 +11,15 @@
 
 > Scope: [`delivery`](../../../scopes/permissions.md)
 >
-> Кто может выполнять метод: администратор
+> Кто может выполнять метод: администратор CRM
 
 Метод `sale.delivery.extra.service.delete` удаляет услугу службы доставки.
+
+{% note info "" %}
+
+Метод работает только с услугами служб и профилей, созданных на основе REST-обработчиков. Для услуг остальных служб метод возвращает ошибку `ACCESS_DENIED`.
+
+{% endnote %}
 
 ## Параметры метода
 
@@ -23,10 +29,10 @@
 || **Название**
 `тип` | **Описание** ||
 || **ID***
-[`sale_delivery_extra_service.ID`](../../data-types.md) | Идентификатор услуги.
+[`sale_delivery_extra_service.ID`](../../data-types.md#sale_delivery_extra_service) | Идентификатор услуги.
 
-Получить идентификаторы услуг службы доставки можно с помощью метода [sale.delivery.extra.service.get](./sale-delivery-extra-service-get.md)
- ||
+Получить идентификатор можно методом [sale.delivery.extra.service.get](./sale-delivery-extra-service-get.md) или из ответа [sale.delivery.extra.service.add](./sale-delivery-extra-service-add.md)
+||
 |#
 
 ## Примеры кода
@@ -41,7 +47,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"ID":134}' \
+    -d '{"ID":128}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/sale.delivery.extra.service.delete
     ```
 
@@ -51,7 +57,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"ID":134,"auth":"**put_access_token_here**"}' \
+    -d '{"ID":128,"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/sale.delivery.extra.service.delete
     ```
 
@@ -69,7 +75,7 @@
       const response = await $b24.actions.v2.call.make<boolean>({
         method: 'sale.delivery.extra.service.delete',
         params: {
-          ID: 134,
+          ID: 128,
         },
         requestId: Text.getUuidRfc4122()
       })
@@ -101,7 +107,7 @@
           const response = await $b24.actions.v2.call.make({
             method: 'sale.delivery.extra.service.delete',
             params: {
-              ID: 134,
+              ID: 128,
             },
             requestId: B24Js.Text.getUuidRfc4122()
           })
@@ -131,7 +137,7 @@
 
     try:
         bitrix_response = client.sale.delivery.extra.service.delete(
-            bitrix_id=134,
+            bitrix_id=128,
         ).response
         result = bitrix_response.result
         print(result)
@@ -150,7 +156,6 @@
 
 - PHP
 
-
     ```php
     try {
         $response = $b24Service
@@ -158,7 +163,7 @@
             ->call(
                 'sale.delivery.extra.service.delete',
                 [
-                    'ID' => 134,
+                    'ID' => 128,
                 ]
             );
     
@@ -167,8 +172,6 @@
             ->getResult();
     
         echo 'Success: ' . print_r($result, true);
-        // Нужная вам логика обработки данных
-        processData($result);
     
     } catch (Throwable $e) {
         error_log($e->getMessage());
@@ -181,7 +184,7 @@
     ```js
     BX24.callMethod(
         'sale.delivery.extra.service.delete', {
-            ID: 134,
+            ID: 128,
         },
         function(result) {
             if (result.error()) {
@@ -201,7 +204,7 @@
     $result = CRest::call(
         'sale.delivery.extra.service.delete',
         [
-            'ID' => 134,
+            'ID' => 128,
         ]
     );
 
@@ -215,7 +218,7 @@
     ```go
     // client и ctx уже созданы — см. раздел «SDK для Go»
     res, err := client.Core().Call(ctx, "sale.delivery.extra.service.delete", b24.Params{
-    	"ID": 134,
+    	"ID": 128,
     })
     if err != nil {
     	return fmt.Errorf("sale.delivery.extra.service.delete: %w", err)
@@ -232,7 +235,7 @@
 
     ```rust
     // REST v1
-    let params = json!({"ID": 134});
+    let params = json!({"ID": 128});
     let result: Value = client.call_json("sale.delivery.extra.service.delete", &params).await?;
     ```
 
@@ -262,9 +265,9 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`boolean`](../../../data-types.md) | Результат удаления услуги ||
+[`boolean`](../../../data-types.md) | Результат удаления услуги. При успешном удалении `true` ||
 || **time**
-[`time`](../../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
@@ -273,8 +276,8 @@ HTTP-статус: **400**, **403**
 
 ```json
 {
-    "error":"ERROR_EXTRA_SERVICE_NOT_FOUND",
-    "error_description":"Extra service not found"
+    "error": "ERROR_EXTRA_SERVICE_NOT_FOUND",
+    "error_description": "Extra service not found"
 }
 ```
 
@@ -283,11 +286,11 @@ HTTP-статус: **400**, **403**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Статус** ||
-|| `ERROR_EXTRA_SERVICE_NOT_FOUND` | Услуга с указанным идентификатором не найдена | `400` || 
-|| `ERROR_CHECK_FAILURE` | Ошибка валидации входящих параметров (детали в описании ошибки) | `400` || 
-|| `ERROR_EXTRA_SERVICE_DELETE` | Ошибка при попытке удаления услуги | `400` || 
-|| `ACCESS_DENIED` | Недостаточно прав для удаления услуги | `403` ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `ERROR_CHECK_FAILURE` | Parameter ID is not defined | Не передан параметр `ID` ||
+|| `400` | `ERROR_EXTRA_SERVICE_NOT_FOUND` | Extra service not found | Услуга с указанным `ID` не найдена, например уже удалена ||
+|| `400` | `ERROR_EXTRA_SERVICE_DELETE` | Текст ошибки ядра при удалении, несколько сообщений разделены переводом строки | Не удалось удалить услугу из базы данных ||
+|| `403` | `ACCESS_DENIED` | Access denied! | У пользователя нет прав администратора CRM, служба создана не на основе REST-обработчика или обработчик создан другим приложением ||
 |#
 
 {% include [системные ошибки](../../../../_includes/system-errors.md) %}
@@ -297,3 +300,4 @@ HTTP-статус: **400**, **403**
 - [{#T}](./sale-delivery-extra-service-add.md)
 - [{#T}](./sale-delivery-extra-service-update.md)
 - [{#T}](./sale-delivery-extra-service-get.md)
+- [{#T}](../../../../tutorials/sale/delivery-in-crm.md)

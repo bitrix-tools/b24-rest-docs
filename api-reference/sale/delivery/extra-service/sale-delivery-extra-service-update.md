@@ -11,9 +11,15 @@
 
 > Scope: [`delivery`](../../../scopes/permissions.md)
 >
-> Кто может выполнять метод: администратор
+> Кто может выполнять метод: администратор CRM
 
 Метод `sale.delivery.extra.service.update` обновляет услугу службы доставки.
+
+{% note info "" %}
+
+Метод работает только с услугами служб и профилей, созданных на основе REST-обработчиков. Для услуг остальных служб метод возвращает ошибку `ACCESS_DENIED`.
+
+{% endnote %}
 
 ## Параметры метода
 
@@ -23,19 +29,21 @@
 || **Название**
 `тип` | **Описание** ||
 || **ID***
-[`sale_delivery_extra_service.ID`](../../data-types.md) | Идентификатор услуги.
+[`sale_delivery_extra_service.ID`](../../data-types.md#sale_delivery_extra_service) | Идентификатор услуги.
 
-Получить идентификаторы услуг службы доставки можно с помощью метода [sale.delivery.extra.service.get](./sale-delivery-extra-service-get.md)
+Получить идентификатор можно методом [sale.delivery.extra.service.get](./sale-delivery-extra-service-get.md) или из ответа [sale.delivery.extra.service.add](./sale-delivery-extra-service-add.md)
 ||
 || **NAME**
-[`string`](../../../data-types.md) | Название услуги ||
+[`string`](../../../data-types.md) | Название услуги. Не может быть пустым ||
 || **ACTIVE**
-[`string`](../../../data-types.md) | Индикатор активности услуги. Возможные значения:
-- `Y` — да
-- `N` — нет
+[`string`](../../../data-types.md) | Признак активности услуги. Возможные значения:
+- `Y` — активна
+- `N` — неактивна
+
+Любое значение, кроме `Y`, сохраняется как `N`
 ||
 || **CODE**
-[`string`](../../../data-types.md) | Символьный код услуги ||
+[`string`](../../../data-types.md) | Символьный код услуги. Должен быть уникальным в пределах службы доставки ||
 || **SORT**
 [`integer`](../../../data-types.md) | Сортировка ||
 || **DESCRIPTION**
@@ -43,16 +51,18 @@
 || **PRICE**
 [`double`](../../../data-types.md) | Стоимость услуги в валюте службы доставки.
 
-Поле актуально только для услуг типа `единичная услуга (checkbox)` и `количественная услуга (quantity)`
+Используется для типов `checkbox` и `quantity`. Для типа `enum` не применяется. Если передать `null`, стоимость сбрасывается в `null`, пустая строка сохраняется как `0`. Метод [sale.delivery.extra.service.get](./sale-delivery-extra-service-get.md) после сброса работает без ошибки и возвращает `PRICE: null`
 ||
 || **ITEMS**
-[`object[]`](../../../data-types.md) | Список доступных для выбора опций (подробное описание приведено [ниже](#parametr-items)).
+[`sale_delivery_extra_service_enum_item[]`](../../data-types.md#sale_delivery_extra_service_enum_item) | Список вариантов для выбора [(подробное описание)](#items).
 
-Поле актуально только для услуг типа `список (enum)`
+Используется для типа `enum` и заменяет весь список вариантов: варианты, которые не переданы, удаляются. Пустой список удаляет все варианты. Для типов `checkbox` и `quantity` не применяется
 ||
 |#
 
-### Параметр ITEMS
+Метод изменяет только переданные поля. Параметры `TYPE` и `DELIVERY_ID` метод не принимает: тип услуги и службу доставки после создания изменить нельзя.
+
+### Параметр ITEMS {#items}
 
 {% include [Сноска об обязательных параметрах](../../../../_includes/required.md) %}
 
@@ -60,18 +70,18 @@
 || **Название**
 `тип` | **Описание** ||
 || **TITLE***
-[`string`](../../../data-types.md) | Название опции списка ||
+[`string`](../../../data-types.md) | Название варианта ||
 || **CODE***
-[`string`](../../../data-types.md) | Символьный код опции списка ||
+[`string`](../../../data-types.md) | Символьный код варианта ||
 || **PRICE**
-[`double`](../../../data-types.md) | Стоимость услуги при выборе данной опции в валюте службы доставки ||
+[`double`](../../../data-types.md) | Стоимость услуги при выборе этого варианта в валюте службы доставки. Если не передана, сохраняется `null` ||
 |#
 
 ## Примеры кода
 
 {% include [Сноска о примерах](../../../../_includes/examples.md) %}
 
-Обновление услуги с типом `Количественная услуга`:
+Обновление единичной услуги `checkbox`:
 
 {% list tabs %}
 
@@ -190,7 +200,6 @@
             sort=200,
             description='Door Delivery New Description',
             price=399.99,
-            items='[{',
         ).response
         result = bitrix_response.result
         print(result)
@@ -208,7 +217,6 @@
     ```
 
 - PHP
-
 
     ```php
     try {
@@ -232,8 +240,6 @@
             ->getResult();
     
         echo 'Success: ' . print_r($result, true);
-        // Нужная вам логика обработки данных
-        processData($result);
     
     } catch (Throwable $e) {
         error_log($e->getMessage());
@@ -329,7 +335,7 @@
 
 {% endlist %}
 
-Обновление услуги с типом `Список`:
+Обновление услуги-списка `enum`:
 
 {% list tabs %}
 
@@ -339,7 +345,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"ID":129,"ACTIVE":"N","CODE":"cargo_type","NAME":"Cargo Type New Name","DESCRIPTION":"Cargo Type New Description","TYPE":"enum","SORT":500,"ITEMS":[{"TITLE":"Small Package(s)","CODE":"small_package","PRICE":129.99},{"TITLE":"Documents","CODE":"documents","PRICE":69.99},{"TITLE":"Large Package(s)","CODE":"large_package","PRICE":1290.99}]}' \
+    -d '{"ID":129,"ACTIVE":"N","CODE":"cargo_type","NAME":"Cargo Type New Name","DESCRIPTION":"Cargo Type New Description","SORT":500,"ITEMS":[{"TITLE":"Small Package(s)","CODE":"small_package","PRICE":129.99},{"TITLE":"Documents","CODE":"documents","PRICE":69.99},{"TITLE":"Large Package(s)","CODE":"large_package","PRICE":1290.99}]}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/sale.delivery.extra.service.update
     ```
 
@@ -349,7 +355,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"ID":129,"ACTIVE":"N","CODE":"cargo_type","NAME":"Cargo Type New Name","DESCRIPTION":"Cargo Type New Description","TYPE":"enum","SORT":500,"ITEMS":[{"TITLE":"Small Package(s)","CODE":"small_package","PRICE":129.99},{"TITLE":"Documents","CODE":"documents","PRICE":69.99},{"TITLE":"Large Package(s)","CODE":"large_package","PRICE":1290.99}],"auth":"**put_access_token_here**"}' \
+    -d '{"ID":129,"ACTIVE":"N","CODE":"cargo_type","NAME":"Cargo Type New Name","DESCRIPTION":"Cargo Type New Description","SORT":500,"ITEMS":[{"TITLE":"Small Package(s)","CODE":"small_package","PRICE":129.99},{"TITLE":"Documents","CODE":"documents","PRICE":69.99},{"TITLE":"Large Package(s)","CODE":"large_package","PRICE":1290.99}],"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/sale.delivery.extra.service.update
     ```
 
@@ -372,7 +378,6 @@
           CODE: 'cargo_type',
           NAME: 'Cargo Type New Name',
           DESCRIPTION: 'Cargo Type New Description',
-          TYPE: 'enum',
           SORT: 500,
           ITEMS: [
             {
@@ -427,7 +432,6 @@
               CODE: 'cargo_type',
               NAME: 'Cargo Type New Name',
               DESCRIPTION: 'Cargo Type New Description',
-              TYPE: 'enum',
               SORT: 500,
               ITEMS: [
                 {
@@ -477,7 +481,7 @@
         bitrix_response = client.sale.delivery.extra.service.update(
             bitrix_id=129,
             name="Cargo Type New Name",
-            active="N",
+            active=False,
             code="cargo_type",
             sort=500,
             description="Cargo Type New Description",
@@ -516,7 +520,6 @@
 
 - PHP
 
-
     ```php
     try {
         $response = $b24Service
@@ -529,7 +532,6 @@
                     'CODE'        => "cargo_type",
                     'NAME'        => "Cargo Type New Name",
                     'DESCRIPTION' => "Cargo Type New Description",
-                    'TYPE'        => "enum",
                     'SORT'        => 500,
                     'ITEMS'       => [
                         [
@@ -573,7 +575,6 @@
             CODE: "cargo_type",
             NAME: "Cargo Type New Name",
             DESCRIPTION: "Cargo Type New Description",
-            TYPE: "enum",
             SORT: 500,
             ITEMS: [{
                     TITLE: "Small Package(s)",
@@ -615,7 +616,6 @@
             'CODE' => "cargo_type",
             'NAME' => "Cargo Type New Name",
             'DESCRIPTION' => "Cargo Type New Description",
-            'TYPE' => "enum",
             'SORT' => 500,
             'ITEMS' => [
                 [
@@ -642,6 +642,46 @@
     echo '</PRE>';
     ```
 
+- Go
+
+    ```go
+    // client и ctx уже созданы — см. раздел «SDK для Go»
+    res, err := client.Core().Call(ctx, "sale.delivery.extra.service.update", b24.Params{
+    	"ID":          129,
+    	"ACTIVE":      "N",
+    	"CODE":        "cargo_type",
+    	"NAME":        "Cargo Type New Name",
+    	"DESCRIPTION": "Cargo Type New Description",
+    	"SORT":        500,
+    	"ITEMS": []b24.Params{
+    		{
+    			"TITLE": "Small Package(s)",
+    			"CODE":  "small_package",
+    			"PRICE": 129.99,
+    		},
+    		{
+    			"TITLE": "Documents",
+    			"CODE":  "documents",
+    			"PRICE": 69.99,
+    		},
+    		{
+    			"TITLE": "Large Package(s)",
+    			"CODE":  "large_package",
+    			"PRICE": 1290.99,
+    		},
+    	},
+    })
+    if err != nil {
+    	return fmt.Errorf("sale.delivery.extra.service.update: %w", err)
+    }
+
+    var ok bool
+    if err := json.Unmarshal(res.Result, &ok); err != nil {
+    	return fmt.Errorf("разбор ответа: %w", err)
+    }
+    fmt.Println("выполнено:", ok)
+    ```
+
 - Rust
 
     ```rust
@@ -652,7 +692,6 @@
         "CODE": "cargo_type",
         "NAME": "Cargo Type New Name",
         "DESCRIPTION": "Cargo Type New Description",
-        "TYPE": "enum",
         "SORT": 500,
         "ITEMS": [
             {
@@ -701,9 +740,9 @@ HTTP-статус: **200**
 || **Название**
 `тип` | **Описание** ||
 || **result**
-[`boolean`](../../../data-types.md) | Результат обновления услуги ||
+[`boolean`](../../../data-types.md) | Результат обновления услуги. При успешном обновлении `true` ||
 || **time**
-[`time`](../../../data-types.md) | Информация о времени выполнения запроса ||
+[`time`](../../../data-types.md#time) | Информация о времени выполнения запроса ||
 |#
 
 ## Обработка ошибок
@@ -712,8 +751,8 @@ HTTP-статус: **400**, **403**
 
 ```json
 {
-   "error":"ERROR_EXTRA_SERVICE_NOT_FOUND",
-   "error_description":"Extra service not found"
+    "error": "ERROR_EXTRA_SERVICE_NOT_FOUND",
+    "error_description": "Extra service not found"
 }
 ```
 
@@ -722,11 +761,16 @@ HTTP-статус: **400**, **403**
 ### Возможные коды ошибок
 
 #|
-|| **Код** | **Описание** | **Статус** ||
-|| `ERROR_CHECK_FAILURE` | Ошибка валидации входящих параметров (детали в описании ошибки) | `400` || 
-|| `ERROR_EXTRA_SERVICE_UPDATE` | Ошибка при попытке обновления услуги | `400` || 
-|| `ERROR_EXTRA_SERVICE_NOT_FOUND` | Услуга с указанным идентификатором (ID) не найдена | `400` ||
-|| `ACCESS_DENIED` | Недостаточно прав для добавления услуги | `403` ||
+|| **Статус** | **Код** | **Описание** | **Значение** ||
+|| `400` | `ERROR_CHECK_FAILURE` | Parameter ID is not defined | Не передан параметр `ID` ||
+|| `400` | `ERROR_CHECK_FAILURE` | Parameter NAME should not be empty | В `NAME` передана пустая строка ||
+|| `400` | `ERROR_CHECK_FAILURE` | FIELDS[CODE] "door_delivery" already exists for this delivery | У службы доставки уже есть другая услуга с таким `CODE` ||
+|| `400` | `ERROR_CHECK_FAILURE` | Item title must be defined for enum item | У варианта в `ITEMS` не указан `TITLE` ||
+|| `400` | `ERROR_CHECK_FAILURE` | Item code must be defined for enum item | У варианта в `ITEMS` не указан `CODE` ||
+|| `400` | `ERROR_CHECK_FAILURE` | Unknown type | Тип услуги не поддерживается методами REST. Поддерживаются типы `enum`, `checkbox`, `quantity` ||
+|| `400` | `ERROR_EXTRA_SERVICE_NOT_FOUND` | Extra service not found | Услуга с указанным `ID` не найдена ||
+|| `400` | `ERROR_EXTRA_SERVICE_UPDATE` | Текст ошибки ядра при сохранении, несколько сообщений разделены переводом строки | Не удалось сохранить изменения услуги в базе данных ||
+|| `403` | `ACCESS_DENIED` | Access denied! | У пользователя нет прав администратора CRM, служба создана не на основе REST-обработчика или обработчик создан другим приложением ||
 |#
 
 {% include [системные ошибки](../../../../_includes/system-errors.md) %}
@@ -736,3 +780,4 @@ HTTP-статус: **400**, **403**
 - [{#T}](./sale-delivery-extra-service-add.md)
 - [{#T}](./sale-delivery-extra-service-get.md)
 - [{#T}](./sale-delivery-extra-service-delete.md)
+- [{#T}](../../../../tutorials/sale/delivery-in-crm.md)
