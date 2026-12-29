@@ -36,6 +36,7 @@
 - `id` — идентификатор элемента
 - `iblockId` — идентификатор инфоблока
 - `name` — название элемента
+- `active` — признак активности элемента. Поле доступно с версии модуля `iblock 26.300.0`
 - `iblockSectionId` — идентификатор раздела инфоблока
 - `properties` — значения свойств элемента. Ключи объекта — символьные коды свойств ||
 || **select**
@@ -367,7 +368,7 @@ HTTP-статус: **404**
 {
     "error": {
         "code": "BITRIX_REST_V3_REALISATION_EXCEPTION_FIELDNOTFOUNDEXCEPTION",
-        "message": "Поле `active` не найдено"
+        "message": "Поле `code` не найдено"
     }
 }
 ```
@@ -391,7 +392,7 @@ HTTP-статус: **404**
 
 #|
 || **Поле** | **Описание ошибки** | **Как исправить** ||
-|| `name` | Поле `#FIELD#` не найдено | Передайте одно из полей: `id`, `iblockId`, `name`, `iblockSectionId`, `properties` ||
+|| `name` | Поле `#FIELD#` не найдено | Передайте одно из полей: `id`, `iblockId`, `name`, `active`, `iblockSectionId`, `properties` ||
 |#
 
 #### Ошибки доступа

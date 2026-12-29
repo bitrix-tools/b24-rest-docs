@@ -316,6 +316,12 @@ HTTP-статус: **200**
                 "sortable": true
             },
             {
+                "name": "active",
+                "type": "bool",
+                "filterable": true,
+                "sortable": true
+            },
+            {
                 "name": "iblockSectionId",
                 "type": "int",
                 "filterable": true,
@@ -368,10 +374,11 @@ HTTP-статус: **200**
 - `id` — идентификатор элемента
 - `iblockId` — идентификатор инфоблока
 - `name` — название элемента
+- `active` — признак активности элемента. Поле доступно с версии модуля `iblock 26.300.0`
 - `iblockSectionId` — идентификатор раздела инфоблока
 - `properties` — значения свойств элемента. Ключи объекта — символьные коды свойств ||
 || **type**
-[`string`](../data-types.md) | Тип в метаданных: `int`, `string`, `array` ||
+[`string`](../data-types.md) | Тип в метаданных: `int`, `string`, `bool`, `array` ||
 || **title**
 [`string`](../data-types.md) | Заголовок поля. Совпадает с `name` ||
 || **description**

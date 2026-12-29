@@ -39,7 +39,7 @@
 - В облачном Битрикс24 административной панели нет, поэтому методы `iblock.element.get` и `iblock.element.list` в облаке не работают. Элементы универсальных списков получайте методом [lists.element.get](../lists/elements/lists-element-get.md), товары каталога — методами [catalog.product.*](../catalog/product/index.md)
 - Методы [iblock.element.field.list](./iblock-element-field-list.md) и [iblock.element.field.get](./iblock-element-field-get.md) не обращаются к инфоблоку и работают в облаке
 - Методы только читают данные. Создавать, изменять и удалять элементы инфоблока через `iblock.element.*` нельзя
-- Элемент возвращается с полями `id`, `iblockId`, `name`, `iblockSectionId` и `properties`. Для свойства возвращаются только идентификатор значения, значение и описание
+- Элемент возвращается с полями `id`, `iblockId`, `name`, `active`, `iblockSectionId` и `properties`. Для свойства возвращаются только идентификатор значения, значение и описание
 - Методы `iblock.element.get` и `iblock.element.list` возвращают только элементы, на которые у пользователя есть право чтения. Администратор получает все элементы. Элемент без права чтения `iblock.element.get` не находит, а `iblock.element.list` не включает в выборку
 
 ## Связь с другими объектами

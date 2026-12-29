@@ -2,6 +2,10 @@
 
 ## 2026
 
+### 29 декабря, 2026
+
+- Обновили обзор методов [старых счетов](./api-reference/crm/outdated/invoice/index.md) `crm.invoice.*`: с 31 декабря 2026 года старые счета автоматически переходят в режим «только выгрузка», и методы возвращают ошибку `CRM_OLD_INVOICE_DISABLED`. Для новых счетов используйте [универсальные методы](./api-reference/crm/universal/invoice.md)
+
 ### 18 декабря, 2026
 
 - Добавили методы получения схемы полей `field.list` и `field.get` для объектов [онлайн-записи в REST 3.0](./api-reference/booking/index.md#rest-v3) `booking.*` — бронирований, ресурсов и типов ресурсов, графика работы, листа ожидания, их клиентов и связанных объектов, типов клиентов и свободного времени — и для [нумераторов документов CRM](./api-reference/crm/rest-v3/document-template-numerators/index.md): [crm.document.template.numerator.field.list](./api-reference/crm/rest-v3/document-template-numerators/crm-document-template-numerator-field-list-rest-v3.md) и [crm.document.template.numerator.field.get](./api-reference/crm/rest-v3/document-template-numerators/crm-document-template-numerator-field-get-rest-v3.md)
