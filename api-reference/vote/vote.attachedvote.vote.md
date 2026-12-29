@@ -280,7 +280,7 @@
             ->call(
                 'vote.AttachedVote.vote',
                 [
-                    'attachId' => **put_attach_id**,
+                    'attachId' => 1,
                     'ballot' => [
                         '1' => ['2', '3'],
                         '2' => ['5']
@@ -307,7 +307,7 @@
     BX24.callMethod(
         "vote.AttachedVote.vote",
         {
-            "attachId": **put_attach_id**,
+            "attachId": 1,
             "ballot": {
                 "1": ["2", "3"],
                 "2": ["5"]
@@ -335,7 +335,7 @@
     $result = CRest::call(
         'vote.AttachedVote.vote',
         [
-            'attachId' => **put_attach_id**,
+            'attachId' => 1,
             'ballot' => [
                 '1' => ['2', '3'],
                 '2' => ['5']
@@ -352,7 +352,7 @@
 
     ```rust
     // REST v1
-    let params = json!({"attachId": 12, "ballot": {"1": ["2", "3"], "2": ["5"]}});
+    let params = json!({"attachId": 1, "ballot": {"1": ["2", "3"], "2": ["5"]}});
     let result: Value = client.call_json("vote.AttachedVote.vote", &params).await?;
     ```
 
