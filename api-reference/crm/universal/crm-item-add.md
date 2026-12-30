@@ -1186,7 +1186,7 @@
   || **categoryId**
   [`crm_category`](../data-types.md) | Идентификатор воронки элемента смарт-процесса.
 
-  Список доступных воронок можно узнать с помощью [`crm.category.list`](category/crm-category-list.md) применив соответсвующий `entityTypeId` ||
+  Список доступных воронок можно узнать с помощью [`crm.category.list`](category/crm-category-list.md) применив соответствующий `entityTypeId` ||
   || **stageId**
   [`crm_status`](../data-types.md) | Строковый идентификатор стадии элемента. 
   
