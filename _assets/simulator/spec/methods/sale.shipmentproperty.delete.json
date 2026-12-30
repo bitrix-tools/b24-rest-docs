@@ -11,7 +11,7 @@
       "type": "sale_shipment_property.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор свойства отгрузки"
+      "description": "Идентификатор свойства отгрузки. Получить идентификатор можно методом sale.shipmentproperty.list. Идентификатор нового свойства возвращает метод sale.shipmentproperty.add"
     }
   ],
   "defs": {},

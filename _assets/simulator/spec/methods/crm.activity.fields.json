@@ -4,36 +4,16 @@
   "scope": "crm",
   "kind": "read",
   "title": "Получить список полей дела crm.activity.fields",
-  "permissions": "любой пользователь",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": false,
-      "description": "Корневой элемент ответа. Значения для поля result соответствуют полям объекта.",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": false,
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "permissions": "пользователь с правом чтения элементов CRM или цифровых рабочих мест",
+  "params": [],
   "defs": {},
   "requiredConvention": true,
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/timeline/activities/activity-base/crm-activity-fields.md"
+  },
+  "deprecated": {
+    "successor": null
   },
   "resultExample": {
     "result": {
@@ -452,7 +432,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа. Значения для поля result соответствуют полям объекта."
+      "description": "Объект, где ключ — имя поля дела, значение — объект метаданных поля"
     },
     {
       "name": "time",

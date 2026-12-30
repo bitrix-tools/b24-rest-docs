@@ -4,7 +4,7 @@
   "scope": "documentgenerator",
   "kind": "write",
   "title": "Удалить роль documentgenerator.role.delete",
-  "permissions": "пользователь с правом на изменение настроек генератора документов",
+  "permissions": "администратор Битрикс24 или пользователь с правом «Изменение» для настроек генератора документов",
   "params": [
     {
       "name": "id",
@@ -39,7 +39,7 @@
       "type": "null",
       "base": "any",
       "required": false,
-      "description": "Метод удаляет роль и возвращает null"
+      "description": "Метод удаляет роль вместе с ее правами и привязками к кодам доступа и возвращает null"
     },
     {
       "name": "time",

@@ -3,8 +3,8 @@
   "method": "crm.contact.get",
   "scope": "crm",
   "kind": "read",
-  "title": "Получить контакт по Id crm.contact.get",
-  "permissions": "любой пользователь с правом «чтения» контактов",
+  "title": "Получить контакт по идентификатору crm.contact.get",
+  "permissions": "пользователь с правом на чтение контактов",
   "params": [
     {
       "name": "id",
@@ -21,11 +21,11 @@
     "file": "api-reference/crm/contacts/crm-contact-get.md"
   },
   "deprecated": {
-    "successor": "crm.item.get"
+    "successor": "crm.contact.get"
   },
   "resultExample": {
     "result": {
-      "ID": "43",
+      "ID": "23",
       "POST": "Администратор",
       "COMMENTS": "\nПример комментария внутри контакта\n\n[B]Жирный текст[/B]\n[I]Курсив[/I]\n[U]Подчеркнутый[/U]\n[S]Зачеркнутый[/S]\n[B][I][U][S]Микс[/S][/U][/I][/B]\n\n[LIST]\n[*]Элемент списка #1\n[*]Элемент списка #2\n[*]Элемент списка #3\n[/LIST]\n\n[LIST=1]\n[*]Нумерованный элемент списка #1\n[*]Нумерованный элемент списка #2\n[*]Нумерованный элемент списка #3\n[/LIST]\n",
       "HONORIFIC": "HNR_RU_1",
@@ -52,7 +52,6 @@
       "ORIGINATOR_ID": null,
       "ORIGIN_ID": null,
       "ORIGIN_VERSION": null,
-      "FACE_ID": null,
       "LAST_ACTIVITY_TIME": "2024-08-15T10:38:21+02:00",
       "ADDRESS": null,
       "ADDRESS_2": null,
@@ -121,7 +120,7 @@
       "type": "time",
       "base": "object",
       "required": false,
-      "description": "Объект, содержащий в себе информацию о времени выполнения запроса"
+      "description": "Информация о времени выполнения запроса"
     }
   ],
   "page": "/api-reference/crm/contacts/crm-contact-get.html",
@@ -157,6 +156,9 @@
     "UTM_TERM",
     "WEB"
   ],
+  "requestExample": {
+    "id": 23
+  },
   "datasetHint": {
     "entity": "contacts",
     "count": 30,

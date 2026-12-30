@@ -26,7 +26,16 @@ const rewriteBaseline = process.argv.includes('--baseline');
 
 // В примерах адрес портала и токен заменены плейсхолдерами — их фильтр секретов
 // принимать не должен, поэтому проверяем только тело запроса.
-function extractCurlBodies(markdown) {
+// В числовой позиции id проверяем тело с тестовым числом. Никакой
+// подстановки из окружения и исполнения shell-кода из документации.
+function renderNumericId(raw, spec) {
+    if (!spec.deprecated || spec.params.length !== 1 || spec.params[0].name !== 'id' || spec.params[0].base !== 'integer') {
+        return raw;
+    }
+    return raw.replace(/("id"\s*:\s*)'"\$\{([A-Z_]+_ID):\?Укажите числовой \2\}"'(?=\s*[,}])/g, (_, prefix) => prefix + '37');
+}
+
+function extractCurlBodies(markdown, stats, spec) {
     const bodies = [];
     // Тело может содержать вставки оболочки вида '"$id"': одинарная кавычка
     // закрывается, подставляется переменная, кавычка открывается снова.
@@ -37,7 +46,9 @@ function extractCurlBodies(markdown) {
     let match;
 
     while ((match = re.exec(markdown)) !== null) {
-        const raw = match[1].trim();
+        const original = match[1].trim();
+        const raw = renderNumericId(original, spec);
+        if (raw !== original) stats.renderedIds++;
         if (!raw.startsWith('{')) {
             continue;
         }
@@ -103,6 +114,7 @@ function collapseCaseMismatch(errors, spec) {
 function main() {
     const specs = loadSpecs();
     const findings = [];
+    const stats = { renderedIds: 0 };
     let checked = 0;
     let templated = 0;
     let withExamples = 0;
@@ -113,7 +125,7 @@ function main() {
             continue;
         }
 
-        const bodies = extractCurlBodies(fs.readFileSync(page, 'utf8'));
+        const bodies = extractCurlBodies(fs.readFileSync(page, 'utf8'), stats, spec);
         if (!bodies.length) {
             continue;
         }
@@ -168,6 +180,7 @@ function main() {
     console.log('=== Сверка примеров документации со схемами ===');
     console.log('страниц с примерами   : ' + withExamples);
     console.log('примеров проверено    : ' + checked);
+    console.log('  с тестовым ID       : ' + stats.renderedIds);
     console.log('пропущено шаблонных   : ' + templated);
     console.log('расхождений всего     : ' + findings.length);
     console.log('  известных           : ' + (findings.length - fresh.length));
@@ -194,4 +207,5 @@ function main() {
     }
 }
 
-main();
+if (require.main === module) main();
+module.exports = { renderNumericId };

@@ -25,31 +25,14 @@
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Сортировка. Значение по умолчанию: 100"
-    },
-    {
-      "name": "SUPPORTS_FFD105",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Поддерживает ли касса формат фискальных данных версии 1.05. Возможные значения: - Y — да - N — нет Значение по умолчанию: N",
-      "values": [
-        {
-          "value": "Y",
-          "title": "да"
-        },
-        {
-          "value": "N",
-          "title": "нет Значение по умолчанию: N"
-        }
-      ]
+      "description": "Сортировка. Значение по умолчанию — 100"
     },
     {
       "name": "SETTINGS",
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Настройки обработчика (подробное описание приведено ниже)",
+      "description": "Настройки обработчика (подробное описание)",
       "ref": "#/defs/SETTINGSFields"
     }
   ],
@@ -62,43 +45,32 @@
       },
       "fields": [
         {
-          "name": "TYPE",
+          "name": "PRINT_URL",
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Тип настройки. Возможные значения: - STRING — строка - NUMBER — число с плавающей точкой - Y/N — строка, принимающая значения Y или N - ENUM — список строковых значений - DATE — дата",
-          "values": [
-            {
-              "value": "STRING",
-              "title": "строка"
-            },
-            {
-              "value": "NUMBER",
-              "title": "число с плавающей точкой - Y/N — строка, принимающая значения Y или N"
-            },
-            {
-              "value": "ENUM",
-              "title": "список строковых значений"
-            },
-            {
-              "value": "DATE",
-              "title": "дата"
-            }
-          ]
+          "description": "Адрес, на который отправляются данные для печати чека"
         },
         {
-          "name": "LABEL",
+          "name": "CHECK_URL",
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Название настройки"
+          "description": "Адрес, по которому происходит проверка статуса чека"
         },
         {
-          "name": "REQUIRED",
+          "name": "HTTP_VERSION",
           "type": "string",
           "base": "string",
-          "required": true,
-          "description": "Является ли настройка обязательной. Возможные значения: - Y — да - N — нет",
+          "required": false,
+          "description": "Версия протокола HTTP для запросов на PRINT_URL и CHECK_URL. Возможные значения: - 1.0 - 1.1 Другое значение вызывает ошибку. Если параметр не передан, используется HTTP 1.0"
+        },
+        {
+          "name": "SUPPORTS_FFD105",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Поддерживает ли касса формат фискальных данных версии 1.05. Возможные значения: - Y — да - N — нет Значение по умолчанию — N. Передавайте параметр внутри SETTINGS: на верхнем уровне запроса он не сохраняется",
           "values": [
             {
               "value": "Y",
@@ -111,79 +83,11 @@
           ]
         },
         {
-          "name": "DISABLED",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "Отключена ли возможность редактирования настройки. Возможные значения: - Y — да - N — нет Значение по умолчанию: N",
-          "values": [
-            {
-              "value": "Y",
-              "title": "да"
-            },
-            {
-              "value": "N",
-              "title": "нет Значение по умолчанию: N"
-            }
-          ]
-        },
-        {
-          "name": "MULTIPLE",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "Является ли настройка множественной. Возможные значения: - Y — да - N — нет Значение по умолчанию: N",
-          "values": [
-            {
-              "value": "Y",
-              "title": "да"
-            },
-            {
-              "value": "N",
-              "title": "нет Значение по умолчанию: N"
-            }
-          ]
-        },
-        {
-          "name": "MULTILINE",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "Является ли поле многострочным. Используется для типа STRING. Возможные значения: - Y — да - N — нет Значение по умолчанию: N",
-          "values": [
-            {
-              "value": "Y",
-              "title": "да"
-            },
-            {
-              "value": "N",
-              "title": "нет Значение по умолчанию: N"
-            }
-          ]
-        },
-        {
-          "name": "OPTIONS",
+          "name": "CONFIG",
           "type": "object",
           "base": "object",
           "required": true,
-          "description": "Список возможных значений свойства. Используется для типа ENUM. Ключ объекта — значение свойства, значение ключа — название значения, отображаемое в интерфейсе"
-        },
-        {
-          "name": "TIME",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "Есть ли возможность выбрать время. Используется для типа DATE. Возможные значения: - Y — да - N — нет Значение по умолчанию: N",
-          "values": [
-            {
-              "value": "Y",
-              "title": "да"
-            },
-            {
-              "value": "N",
-              "title": "нет Значение по умолчанию: N"
-            }
-          ]
+          "description": "Структура настроек кассы, которые пользователь заполняет в форме кассы или передает в SETTINGS метода sale.cashbox.add (подробное описание). Ключ объекта — код раздела настроек, значение — описание раздела"
         }
       ]
     }
@@ -223,5 +127,50 @@
     }
   ],
   "page": "/api-reference/sale/cashbox/sale-cashbox-handler-add.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "CODE": "restcashbox01",
+    "NAME": "REST-касса 01",
+    "SORT": 100,
+    "SETTINGS": {
+      "SUPPORTS_FFD105": "Y",
+      "PRINT_URL": "http://example.com/rest_print.php",
+      "CHECK_URL": "http://example.com/rest_check.php",
+      "HTTP_VERSION": "1.1",
+      "CONFIG": {
+        "AUTH": {
+          "LABEL": "Авторизация",
+          "ITEMS": {
+            "KEYWORD": {
+              "TYPE": "STRING",
+              "LABEL": "Кодовое слово"
+            },
+            "PREFERENCE": {
+              "TYPE": "ENUM",
+              "LABEL": "Множественный выбор",
+              "REQUIRED": "Y",
+              "OPTIONS": {
+                "FIRST": "Первый",
+                "SECOND": "Второй",
+                "THIRD": "Третий"
+              }
+            }
+          }
+        },
+        "INTERACTION": {
+          "LABEL": "Настройки взаимодействия с кассой",
+          "ITEMS": {
+            "MODE": {
+              "TYPE": "ENUM",
+              "LABEL": "Режим работы с кассой",
+              "OPTIONS": {
+                "ACTIVE": "боевой",
+                "TEST": "тестовый"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
 }

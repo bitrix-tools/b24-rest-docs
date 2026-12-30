@@ -4,14 +4,14 @@
   "scope": "catalog",
   "kind": "write",
   "title": "Добавить товар в документ складского учета catalog.document.element.add",
-  "permissions": "> - пользователь с правом «Создание и редактирование» на тип документа в запросе",
+  "permissions": "пользователь с правом «Создание и редактирование» на документы этого типа и правом «Просмотр и выбор склада» на склады позиции",
   "params": [
     {
       "name": "fields",
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Поля добавляемого товара (подробное описание)",
+      "description": "Поля товарной позиции (подробное описание)",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -28,42 +28,42 @@
           "type": "catalog_document.id",
           "base": "any",
           "required": true,
-          "description": "Идентификатор документа складского учета, можно получить методом catalog.document.list. Документ должен иметь статус N — не проведен"
+          "description": "Идентификатор документа складского учета. Документ должен быть не проведен, то есть иметь статус N. Идентификатор можно получить методом catalog.document.list"
         },
         {
           "name": "elementId",
           "type": "catalog_product.id",
           "base": "any",
-          "required": true,
-          "description": "Идентификатор товара каталога. Значение можно получить методами catalog.product."
+          "required": false,
+          "description": "Идентификатор простого товара или вариации. Идентификатор можно получить методами catalog.product.list и catalog.product.offer.list. Метод не проверяет, что товар существует. Если поле не передано, метод создаст позицию без товара"
         },
         {
           "name": "storeFrom",
           "type": "catalog_store.id",
           "base": "any",
           "required": false,
-          "description": "Идентификатор склада-источника, можно получить методом catalog.store.list. Используется для документов списания"
+          "description": "Идентификатор склада списания. Заполняется в документах перемещения и списания. Идентификатор можно получить методом catalog.store.list"
         },
         {
           "name": "storeTo",
           "type": "catalog_store.id",
           "base": "any",
           "required": false,
-          "description": "Идентификатор склада-получателя, можно получить методом catalog.store.list. Используется для документов поступления и перемещения"
+          "description": "Идентификатор склада поступления. Заполняется в документах прихода, оприходования, перемещения и возврата. Идентификатор можно получить методом catalog.store.list"
         },
         {
           "name": "amount",
           "type": "double",
           "base": "number",
           "required": false,
-          "description": "Количество товара. Значение указывается в единицах учета документа"
+          "description": "Количество товара. Значение, которое не является числом, метод сохраняет как null без ошибки"
         },
         {
           "name": "purchasingPrice",
           "type": "double",
           "base": "number",
           "required": false,
-          "description": "Закупочная цена в валюте документа"
+          "description": "Закупочная цена за единицу в валюте документа. Значение, которое не является числом, метод сохраняет как 0 без ошибки"
         }
       ]
     }
@@ -77,21 +77,22 @@
     "result": {
       "documentElement": {
         "amount": 15,
-        "docId": 64,
-        "elementId": 312,
-        "id": 148,
+        "docId": 371,
+        "elementId": 6595,
+        "id": 101,
         "purchasingPrice": 1250.5,
         "storeFrom": null,
-        "storeTo": 2
+        "storeTo": 43
       }
     },
     "time": {
-      "start": 1759482001.102334,
-      "finish": 1759482001.215487,
-      "duration": 0.11315321922302246,
-      "processing": 0.018451929092407227,
-      "date_start": "2025-11-02T12:20:01+03:00",
-      "date_finish": "2025-11-02T12:20:01+03:00",
+      "start": 1793883862,
+      "finish": 1793883862.684503,
+      "duration": 0.6845030784606934,
+      "processing": 0,
+      "date_start": "2026-11-05T16:04:22+03:00",
+      "date_finish": "2026-11-05T16:04:22+03:00",
+      "operating_reset_at": 1793884440,
       "operating": 0
     }
   },
@@ -104,11 +105,11 @@
       "description": "Корневой элемент ответа"
     },
     {
-      "name": "documentElement",
+      "name": "result.documentElement",
       "type": "catalog_document_element",
       "base": "any",
       "required": false,
-      "description": "Объект с информацией о добавленном товаре"
+      "description": "Объект с полями добавленной позиции. Незаполненные поля приходят со значением null"
     },
     {
       "name": "time",
@@ -122,9 +123,9 @@
   "executable": false,
   "requestExample": {
     "fields": {
-      "docId": 64,
-      "elementId": 312,
-      "storeTo": 2,
+      "docId": 371,
+      "elementId": 6595,
+      "storeTo": 43,
       "amount": 15,
       "purchasingPrice": 1250.5
     }

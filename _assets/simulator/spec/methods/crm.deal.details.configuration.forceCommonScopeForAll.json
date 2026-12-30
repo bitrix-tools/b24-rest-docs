@@ -4,13 +4,13 @@
   "scope": "crm",
   "kind": "write",
   "title": "Установить общую карточку для всех пользователей crm.deal.details.configuration.forceCommonScopeForAll",
-  "permissions": "> - установить общую карточку можно при наличии прав на редактирование общего вида",
+  "permissions": "> - пользователь с правом редактировать общий вид карточки сделки",
   "params": [
     {
       "name": "extras",
       "type": "object",
       "base": "object",
-      "required": false,
+      "required": "unknown",
       "description": "Дополнительные параметры (подробное описание)",
       "ref": "#/defs/extrasFields"
     }
@@ -27,19 +27,19 @@
           "name": "dealCategoryId",
           "type": "integer",
           "base": "integer",
-          "required": false,
-          "description": "Идентификатор воронки сделок. Можно получить с помощью crm.category.list Если не указан, используется воронка по умолчанию для сделок"
+          "required": "unknown",
+          "description": "Идентификатор воронки сделок. Можно получить методом crm.category.list с entityTypeId = 2 или crm.deal.category.list в REST 3.0 — идентификаторы совпадают Если не указан, используется воронка по умолчанию для сделок"
         }
       ]
     }
   },
-  "requiredConvention": true,
+  "requiredConvention": false,
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/deals/custom-form/crm-deal-details-configuration-force-common-scope-for-all.md"
   },
   "deprecated": {
-    "successor": "crm.item.details.configuration.forceCommonScopeForAll"
+    "successor": "crm.deal.detailpagelayout.setcommonforall"
   },
   "resultExample": {
     "result": true,
@@ -59,14 +59,14 @@
       "name": "result",
       "type": "boolean",
       "base": "boolean",
-      "required": false,
+      "required": "unknown",
       "description": "Корневой элемент ответа. Возвращает true в случае успеха"
     },
     {
       "name": "time",
       "type": "time",
       "base": "object",
-      "required": false,
+      "required": "unknown",
       "description": "Информация о времени выполнения запроса"
     }
   ],

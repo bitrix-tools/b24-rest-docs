@@ -4,7 +4,7 @@
   "scope": "catalog",
   "kind": "write",
   "title": "Добавить цену товара catalog.price.add",
-  "permissions": "пользователь с правом «Изменение цены продажи товара»",
+  "permissions": "пользователь с правом «Изменение цены продажи товара» и правом изменять цены товара в инфоблоке каталога",
   "params": [
     {
       "name": "fields",
@@ -35,21 +35,42 @@
           "type": "catalog_price_type.id",
           "base": "any",
           "required": true,
-          "description": "Идентификатор типа цены, можно получить методом catalog.priceType.list"
+          "description": "Идентификатор типа цены, можно получить методом catalog.priceType.list. Без диапазонов количества у товара может быть только одна цена каждого типа. Чтобы изменить существующую цену, используйте метод catalog.price.update"
         },
         {
           "name": "price",
           "type": "double",
           "base": "number",
           "required": true,
-          "description": "Значение цены"
+          "description": "Значение цены. Отрицательное значение вызывает ошибку, строка, которая не является числом, сохраняется как 0"
         },
         {
           "name": "currency",
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Идентификатор валюты, можно получить методом crm.currency.list"
+          "description": "Код валюты, например RUB. Коды валют можно получить методом crm.currency.list"
+        },
+        {
+          "name": "extraId",
+          "type": "catalog_extra.id",
+          "base": "any",
+          "required": false,
+          "description": "Идентификатор наценки. Идентификатор можно получить методом catalog.extra.list. Наценка сохраняется в цене, но цену не пересчитывает: значение price передавайте сами. У цены базового типа наценка не сохраняется. Несуществующий идентификатор метод пропускает без ошибки"
+        },
+        {
+          "name": "quantityFrom",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Нижняя граница диапазона количества товара, для которого действует цена. Диапазоны работают, только если в Битрикс24 включены диапазоны цен. Диапазоны у всех типов цен товара должны совпадать с диапазонами базовой цены"
+        },
+        {
+          "name": "quantityTo",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Верхняя граница диапазона количества товара, для которого действует цена"
         }
       ]
     }
@@ -67,6 +88,7 @@
         "extraId": null,
         "id": 3,
         "price": 100.5,
+        "priceScale": 100.5,
         "productId": 1,
         "quantityFrom": null,
         "quantityTo": null,
@@ -92,7 +114,7 @@
       "description": "Корневой элемент ответа"
     },
     {
-      "name": "price",
+      "name": "result.price",
       "type": "catalog_price",
       "base": "any",
       "required": false,

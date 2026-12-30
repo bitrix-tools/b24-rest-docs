@@ -3,36 +3,36 @@
   "method": "imopenlines.dialog.get",
   "scope": "imopenlines",
   "kind": "read",
-  "title": "Получить информацию о диалоге оператора imopenlines.dialog.get",
-  "permissions": "любой пользователь с правом на доступ к диалогу",
+  "title": "Получить информацию о диалоге imopenlines.dialog.get",
+  "permissions": "участник чата открытой линии или пользователь с правом «Подключение к разговору» на эту линию",
   "params": [
     {
       "name": "CHAT_ID",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Идентификатор чата открытой линии. Идентификатор можно получить методом imopenlines.session.open или imopenlines.session.history.get"
+      "description": "Числовой идентификатор чата открытой линии без префикса chat. Идентификатор можно получить методом imopenlines.session.open или imopenlines.session.history.get"
     },
     {
       "name": "DIALOG_ID",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Идентификатор диалога в формате chat<ID>, где <ID> — идентификатор чата открытой линии"
+      "description": "Идентификатор диалога в формате chat<ID>, где <ID> — идентификатор чата открытой линии. Например, chat1777. Значение в другом формате метод не принимает и возвращает ошибку ACCESS_ERROR"
     },
     {
       "name": "SESSION_ID",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Идентификатор сессии. Идентификатор можно получить методом imopenlines.session.history.get в поле sessionId"
+      "description": "Идентификатор сессии диалога. Идентификатор можно получить методом imopenlines.session.history.get в поле sessionId"
     },
     {
       "name": "USER_CODE",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Строковый код пользователя для канала внешней системы. Формат кода: , где: - <connector> — идентификатор коннектора: livechat, telegram и другие - <LINE_ID> — идентификатор открытой линии - <CONNECTOR_CHAT_ID> — идентификатор чата в канале - <CONNECTOR_USER_ID> — идентификатор пользователя в канале Значение можно получить методом imopenlines.session.history.get из result.chat.<chatId>.entityId"
+      "description": "Код пользователя открытой линии в канале внешней системы. Формат кода: , где: - <connector> — идентификатор коннектора, например livechat или telegrambot - <LINE_ID> — идентификатор открытой линии - <CONNECTOR_CHAT_ID> — идентификатор чата в канале - <CONNECTOR_USER_ID> — идентификатор пользователя в канале Код можно передать с префиксом , метод его отбрасывает.…"
     }
   ],
   "defs": {},

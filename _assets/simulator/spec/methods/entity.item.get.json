@@ -4,21 +4,21 @@
   "scope": "entity",
   "kind": "read",
   "title": "Получить список элементов хранилища entity.item.get",
-  "permissions": "любой пользователь при авторизации приложения",
+  "permissions": "пользователь с уровнем права R (чтение) или выше на хранилище данных",
   "params": [
     {
       "name": "ENTITY",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Идентификатор хранилища данных приложения. Используйте значение, которое указали при создании хранилища. Получить идентификатор можно методом entity.get"
+      "description": "Идентификатор хранилища данных приложения. Допустимые символы и предел длины — в разделе Идентификатор хранилища. Получить идентификатор можно методом entity.get"
     },
     {
       "name": "SORT",
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект формата: где: - field_n — поле сортировки - value_n — направление сортировки: ASC или DESC Список доступных полей для сортировки смотрите в разделе Тип item. По умолчанию используется {\"ID\":\"ASC\"}",
+      "description": "Объект формата: где: - field_n — поле сортировки - value_n — направление сортировки: ASC или DESC Сортировать можно, например, по полям ID, NAME, CODE, SORT, ACTIVE, TIMESTAMP_X, DATE_ACTIVE_FROM, по разделу — IBLOCK_SECTION_ID, по свойству — PROPERTY_<КОД_СВОЙСТВА>. Ключ SECTION в сортировке не работает: для сортировки по разделу передайте IBLOCK_SECTION_ID. По умолчанию используется {\"ID\":\"ASC\"}",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -29,7 +29,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект формата: где: - field_n — поле фильтрации - value_n — значение фильтра Список доступных полей для фильтрации смотрите в разделе Тип item. К ключам field_n можно добавлять префиксы: - >= — больше либо равно - > — больше - <= — меньше либо равно - < — меньше - = — равно (по умолчанию) - != или ! — не равно - >< — диапазон - !>< — не в диапазоне - % — LIKE - !% — NOT LIKE - ? — проверка на nul…",
+      "description": "Объект формата: где: - field_n — поле фильтрации - value_n — значение фильтра Фильтровать можно, например, по полям ID, NAME, CODE, ACTIVE, SORT, DATE_CREATE, CREATED_BY, PREVIEW_TEXT, DETAIL_TEXT. Описание полей — в разделе Тип item.…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -58,7 +58,7 @@
         "DATE_CREATE": "2026-03-25T12:29:06+03:00",
         "CREATED_BY": "577",
         "ACTIVE": "Y",
-        "DATE_ACTIVE_FROM": "",
+        "DATE_ACTIVE_FROM": "2026-03-10T10:00:00+03:00",
         "DATE_ACTIVE_TO": "",
         "SORT": "500",
         "NAME": "Тестовый элемент",
@@ -67,8 +67,13 @@
         "DETAIL_PICTURE": null,
         "DETAIL_TEXT": null,
         "CODE": null,
-        "ENTITY": "dish",
-        "SECTION": null
+        "ENTITY": "dish_v2",
+        "SECTION": "594",
+        "PROPERTY_VALUES": {
+          "color": "red",
+          "price": "100",
+          "photo": ""
+        }
       }
     ],
     "total": 1,
@@ -103,7 +108,7 @@
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Смещение для получения следующей страницы (если есть)"
+      "description": "Значение start для следующей страницы. На последней странице поля нет"
     },
     {
       "name": "time",
@@ -130,6 +135,7 @@
     "NAME",
     "PREVIEW_PICTURE",
     "PREVIEW_TEXT",
+    "PROPERTY_VALUES",
     "SECTION",
     "SORT",
     "TIMESTAMP_X"

@@ -1,0 +1,93 @@
+{
+  "$v": 1,
+  "method": "catalog.vat.getFields",
+  "scope": "catalog",
+  "kind": "read",
+  "title": "Получить поля ставки НДС catalog.vat.getFields",
+  "permissions": "пользователь с правом «Просмотр каталога товаров» или «Управление ставками НДС»",
+  "params": [],
+  "defs": {},
+  "requiredConvention": false,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/catalog/vat/catalog-vat-get-fields.md"
+  },
+  "resultExample": {
+    "result": {
+      "vat": {
+        "active": {
+          "isImmutable": false,
+          "isReadOnly": false,
+          "isRequired": false,
+          "type": "char"
+        },
+        "id": {
+          "isImmutable": false,
+          "isReadOnly": true,
+          "isRequired": false,
+          "type": "integer"
+        },
+        "name": {
+          "isImmutable": false,
+          "isReadOnly": false,
+          "isRequired": true,
+          "type": "string"
+        },
+        "rate": {
+          "isImmutable": false,
+          "isReadOnly": false,
+          "isRequired": true,
+          "type": "double"
+        },
+        "sort": {
+          "isImmutable": false,
+          "isReadOnly": false,
+          "isRequired": false,
+          "type": "integer"
+        },
+        "timestampX": {
+          "isImmutable": false,
+          "isReadOnly": false,
+          "isRequired": false,
+          "type": "datetime"
+        }
+      }
+    },
+    "time": {
+      "start": 1793117803,
+      "finish": 1793117803.940944,
+      "duration": 0.9409439563751221,
+      "processing": 0,
+      "date_start": "2026-10-27T19:16:43+03:00",
+      "date_finish": "2026-10-27T19:16:43+03:00",
+      "operating_reset_at": 1793118360,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": "unknown",
+      "description": "Корневой элемент ответа"
+    },
+    {
+      "name": "result.vat",
+      "type": "object",
+      "base": "object",
+      "required": "unknown",
+      "description": "Объект в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}, где field — идентификатор поля объекта catalogvat, а value — объект типа restfielddescription. Метод возвращает поля active, id, name, rate, sort, timestampX.…"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": "unknown",
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/catalog/vat/catalog-vat-get-fields.html",
+  "executable": false,
+  "requestExample": {}
+}

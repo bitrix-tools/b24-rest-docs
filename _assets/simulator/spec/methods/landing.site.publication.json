@@ -4,14 +4,14 @@
   "scope": "landing",
   "kind": "write",
   "title": "Опубликовать сайт landing.site.publication",
-  "permissions": "пользователь с правом «публикации» сайта",
+  "permissions": "пользователь с правом «публикация» сайта",
   "params": [
     {
       "name": "scope",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Внутренний скоуп лендингов. Он не связан с REST-скоупом landing в названии метода. Значение scope должно соответствовать типу сайта (подробное описание)"
+      "description": "Внутренний скоуп лендингов. Он не связан с REST-скоупом landing в названии метода. Возможные значения: KNOWLEDGE, GROUP, VIBE или прежнее MAINPAGE. Для сайтов типов PAGE, STORE и SMN параметр не передают, для VIBE — не передают или передают VIBE либо MAINPAGE. Для баз знаний KNOWLEDGE и GROUP передайте scope, который совпадает с типом сайта (подробное описание)"
     },
     {
       "name": "id",
@@ -19,6 +19,13 @@
       "base": "integer",
       "required": true,
       "description": "Идентификатор сайта. Идентификатор сайта можно получить методом landing.site.getList или из результата метода landing.site.add"
+    },
+    {
+      "name": "mark",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Направление действия. По умолчанию true — опубликовать сайт. Если передать false, метод снимет сайт с публикации, как landing.site.unpublic"
     }
   ],
   "defs": {},
@@ -28,7 +35,7 @@
     "file": "api-reference/landing/site/landing-site-publication.md"
   },
   "resultExample": {
-    "result": 157,
+    "result": 1688,
     "time": {
       "start": 1773285117,
       "finish": 1773285117.990578,

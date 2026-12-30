@@ -45,6 +45,9 @@
   "source": {
     "file": "api-reference/crm/quote/contacts/crm-quote-contact-delete.md"
   },
+  "deprecated": {
+    "successor": "crm.quote.deletefieldvalue"
+  },
   "resultExample": {
     "result": true,
     "time": {

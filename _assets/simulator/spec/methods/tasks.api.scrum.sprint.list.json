@@ -4,7 +4,7 @@
   "scope": "task",
   "kind": "read",
   "title": "Получить список спринтов tasks.api.scrum.sprint.list",
-  "permissions": "любой пользователь",
+  "permissions": "участник проекта с включенными задачами и правом их просмотра",
   "params": [
     {
       "name": "order",

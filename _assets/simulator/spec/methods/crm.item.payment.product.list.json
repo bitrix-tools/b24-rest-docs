@@ -11,14 +11,14 @@
       "type": "sale_order_payment.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор оплаты. Можно получить с помощью метода sale.payment.list"
+      "description": "Идентификатор оплаты. Получить идентификаторы оплат объекта CRM можно методом crm.item.payment.list"
     },
     {
       "name": "filter",
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект для фильтрации выбранных товарных позиций оплаты в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}. По умолчанию фильтр не применяется. Возможные значения для field: - id - quantity Ключу может быть задан дополнительный префикс, уточняющий поведение фильтра. Возможные значения префикса: - = — равно, точное совпадение (используется по умолчанию) - % — LIKE, поиск по подстроке.…",
+      "description": "Фильтр в формате {\"поле\": \"значение\"}. Доступные поля: - id — идентификатор товарной позиции в оплате - quantity — количество - entityId — идентификатор товара в корзине заказа К ключу можно добавить префикс оператора: - = — равно, используется по умолчанию - != — не равно - >, >=, <, <= — больше, больше или равно, меньше, меньше или равно - @ — входит в массив значений - !@ — не входит в массив з…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -29,17 +29,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект для сортировки выбранных товарных позиций оплаты в формате {\"field_1\": \"order_1\", ... \"field_N\": \"order_N\"}. По умолчанию записи сортируются по id в порядке возрастания. Возможные значения для field: - id - quantity Возможные значения для order: - asc — в порядке возрастания - desc — в порядке убывания",
-      "values": [
-        {
-          "value": "asc",
-          "title": "в порядке возрастания"
-        },
-        {
-          "value": "desc",
-          "title": "в порядке убывания"
-        }
-      ],
+      "description": "Сортировка в формате {\"поле\": \"направление\"}. Поля те же, что в filter. Направление: - ASC — по возрастанию - DESC — по убыванию По умолчанию {\"id\": \"ASC\"}",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -52,13 +42,33 @@
   "source": {
     "file": "api-reference/crm/universal/payment/products-in-payment/crm-item-payment-product-list.md"
   },
+  "resultExample": {
+    "result": [
+      {
+        "id": 433,
+        "paymentId": 553,
+        "quantity": 2,
+        "entityId": 1349
+      }
+    ],
+    "time": {
+      "start": 1790581835,
+      "finish": 1790581835.956596,
+      "duration": 0.9565958976745605,
+      "processing": 0,
+      "date_start": "2026-09-28T10:50:35+03:00",
+      "date_finish": "2026-09-28T10:50:35+03:00",
+      "operating_reset_at": 1790582435,
+      "operating": 0
+    }
+  },
   "returns": [
     {
       "name": "result",
       "type": "crm_item_payment_product[]",
       "base": "array",
       "required": false,
-      "description": "Массив объектов, содержащий информацию о выбранных товарных позициях оплаты"
+      "description": "Массив товарных позиций оплаты (подробное описание). Если позиций нет, возвращается пустой массив"
     },
     {
       "name": "time",
@@ -70,6 +80,12 @@
   ],
   "page": "/api-reference/crm/universal/payment/products-in-payment/crm-item-payment-product-list.html",
   "executable": false,
+  "entityFields": [
+    "entityId",
+    "id",
+    "paymentId",
+    "quantity"
+  ],
   "requestExample": {
     "paymentId": 1039,
     "filter": {

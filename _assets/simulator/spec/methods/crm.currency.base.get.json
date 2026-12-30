@@ -1,0 +1,46 @@
+{
+  "$v": 1,
+  "method": "crm.currency.base.get",
+  "scope": "crm",
+  "kind": "read",
+  "title": "Получить символьный идентификатор базовой валюты crm.currency.base.get",
+  "permissions": "пользователь с доступом на чтение хотя бы одного объекта CRM",
+  "params": [],
+  "defs": {},
+  "requiredConvention": false,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/crm/currency/crm-currency-base-get.md"
+  },
+  "resultExample": {
+    "result": "RUB",
+    "time": {
+      "start": 1718095046.076052,
+      "finish": 1718095046.889631,
+      "duration": 0.8135790824890137,
+      "processing": 0.06328010559082031,
+      "date_start": "2024-06-11T10:37:26+02:00",
+      "date_finish": "2024-06-11T10:37:26+02:00",
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "crm_currency.CURRENCY",
+      "base": "any",
+      "required": "unknown",
+      "description": "Идентификатор базовой валюты"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": "unknown",
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/crm/currency/crm-currency-base-get.html",
+  "executable": false,
+  "requestExample": {}
+}

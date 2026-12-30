@@ -4,14 +4,14 @@
   "scope": "crm",
   "kind": "write",
   "title": "Удалить документ crm.documentgenerator.document.delete",
-  "permissions": "пользователь с правом \"изменения\" документов генератора документов",
+  "permissions": "пользователь с правами на просмотр и изменение документов генератора документов и доступом к документу",
   "params": [
     {
       "name": "id",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Идентификатор документа"
+      "description": "Идентификатор документа. Получить идентификатор можно методом crm.documentgenerator.document.list"
     }
   ],
   "defs": {},

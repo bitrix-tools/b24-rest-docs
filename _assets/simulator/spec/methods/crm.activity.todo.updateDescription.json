@@ -11,28 +11,28 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор обновляемого дела, например 999"
+      "description": "Идентификатор обновляемого дела, например 999. Получить идентификатор можно методом crm.activity.list с фильтром PROVIDER_ID = CRM_TODO. Закрытое дело изменить нельзя"
     },
     {
       "name": "ownerTypeId",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор типа объекта CRM, к которому привязано дело, например 2 для сделки"
+      "description": "Идентификатор типа объекта CRM, в таймлайне которого находится дело, например 2 для сделки"
     },
     {
       "name": "ownerId",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор элемента CRM, к которому привязано дело, например 1"
+      "description": "Идентификатор элемента CRM, в таймлайне которого находится дело, например 1. Значения ownerTypeId и ownerId возвращает метод crm.activity.get в полях OWNER_TYPE_ID и OWNER_ID. Если дело не относится к этому элементу, метод вернет ошибку NOT_FOUND"
     },
     {
       "name": "value",
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Новое описание дела"
+      "description": "Новое описание дела. Поддерживает BB-код, например [b]важно[/b]. Длину описания метод не ограничивает. Пустая строка \"\" очищает описание"
     }
   ],
   "defs": {},
@@ -61,7 +61,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "В случае успеха возвращает объект, содержащий идентификатор обновлённого дела id, в случае ошибки = null"
+      "description": "Объект с идентификатором обновленного дела (подробное описание)"
     },
     {
       "name": "time",

@@ -26,6 +26,7 @@
         "id": 27,
         "type": "rest",
         "name": "sales_orders",
+        "verboseName": "Заказы",
         "description": "Заказы из внешнего сервиса",
         "externalCode": "sales_orders",
         "externalName": "Sales orders",
@@ -119,7 +120,9 @@
     "id",
     "name",
     "sourceId",
+    "tableGroupIds",
     "type",
-    "updatedById"
+    "updatedById",
+    "verboseName"
   ]
 }

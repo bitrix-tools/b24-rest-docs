@@ -28,17 +28,20 @@
           "type": {
             "code": "COMPANY",
             "module": "crm"
-          }
+          },
+          "visitStatus": "notVisited"
         },
         {
           "id": 2,
           "type": {
             "code": "CONTACT",
             "module": "crm"
-          }
+          },
+          "visitStatus": "notVisited"
         }
       ]
     },
+    "total": 0,
     "time": {
       "start": 1724068028.331234,
       "finish": 1724068028.726591,
@@ -55,7 +58,14 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа. Содержит массив объектов с информацией о клиентах. Структура описана ниже"
+      "description": "Корневой элемент ответа (подробное описание)"
+    },
+    {
+      "name": "total",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Служебное поле, всегда 0. Количество клиентов считайте по длине массива bookingClient"
     },
     {
       "name": "time",
@@ -69,7 +79,8 @@
   "executable": false,
   "entityFields": [
     "id",
-    "type"
+    "type",
+    "visitStatus"
   ],
   "requestExample": {
     "bookingId": 123

@@ -11,14 +11,42 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Параметры постраничной навигации: - page — номер страницы - limit — количество записей на страницу, по умолчанию 25, максимум 100 - offset — смещение записей. Если переданы page и limit, смещение вычисляется автоматически",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
+      "description": "Параметры постраничной навигации. Структура описана ниже",
+      "ref": "#/defs/paginationFields"
     }
   ],
-  "defs": {},
+  "defs": {
+    "paginationFields": {
+      "dynamic": {
+        "allowed": false,
+        "ufAllowed": true,
+        "note": "Пользовательские поля UF_* в схеме не описаны"
+      },
+      "fields": [
+        {
+          "name": "page",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Номер страницы, начиная с 1. Если передан, метод вычисляет смещение как (page - 1) * limit и не учитывает offset"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Количество отправителей на странице. Значение больше 100 метод уменьшает до 100. Значение 0 или меньше вызывает ошибку. По умолчанию: 25, если pagination не передан, и 50, если pagination передан без limit"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Сколько отправителей пропустить от начала списка. Неотрицательное число. По умолчанию: 0"
+        }
+      ]
+    }
+  },
   "requiredConvention": true,
   "confidence": "parsed",
   "source": {
@@ -28,25 +56,29 @@
     "result": {
       "items": [
         {
-          "email": "user@example.com",
-          "name": "Иван Петров",
-          "sender": "Иван Петров <user@example.com>"
+          "email": "sales@example.com",
+          "name": "Отдел продаж",
+          "sender": "Отдел продаж <sales@example.com>",
+          "senderId": 19,
+          "mailboxId": 15
         },
         {
-          "email": "user@example.com",
-          "name": "Рабочая почта",
-          "sender": "Рабочая почта <user@example.com>"
+          "email": "irina@example.com",
+          "name": "Ирина Смирнова",
+          "sender": "Ирина Смирнова <irina@example.com>",
+          "senderId": 5,
+          "mailboxId": null
         }
       ]
     },
     "time": {
-      "start": 1779819427,
-      "finish": 1779819427.356922,
-      "duration": 0.356921911239624,
+      "start": 1796745301,
+      "finish": 1796745301.612437,
+      "duration": 0.6124370098114014,
       "processing": 0,
-      "date_start": "2026-05-26T21:17:07+03:00",
-      "date_finish": "2026-05-26T21:17:07+03:00",
-      "operating_reset_at": 1779820027,
+      "date_start": "2026-12-08T18:55:01+03:00",
+      "date_finish": "2026-12-08T18:55:01+03:00",
+      "operating_reset_at": 1796745901,
       "operating": 0
     }
   },
@@ -63,35 +95,42 @@
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Массив объектов отправителей"
-    },
-    {
-      "name": "items[]",
-      "type": "object",
-      "base": "object",
-      "required": false,
-      "description": "Объект отправителя"
+      "description": "Массив отправителей"
     },
     {
       "name": "email",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Адрес электронной почты отправителя"
+      "description": "Адрес отправителя. Передается в параметре from метода mail.message.send"
     },
     {
       "name": "name",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Имя отправителя"
+      "description": "Имя отправителя: - если в настройках отправителя или ящика включено свое имя и оно заполнено — это имя. Обычно оно совпадает с senderName ящика из mail.mailbox.get - иначе — имя и фамилия текущего пользователя, даже если senderName ящика пустой"
     },
     {
       "name": "sender",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Строка отправителя в формате Имя <email>"
+      "description": "Отправитель в формате Имя <адрес>"
+    },
+    {
+      "name": "senderId",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Идентификатор отправителя. Передается в параметре senderId метода mail.message.send, если адрес доступен через несколько отправителей. Если у ящика нет отдельного отправителя, значение совпадает с mailboxId. Если идентификатор отправителя не определен, приходит null"
+    },
+    {
+      "name": "mailboxId",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Идентификатор почтового ящика, через который уходит письмо. Передается в параметре mailboxId метода mail.message.send. Для адресов, которые не привязаны к ящику, приходит null"
     },
     {
       "name": "time",
@@ -106,8 +145,7 @@
   "requestExample": {
     "pagination": {
       "page": 1,
-      "limit": 20,
-      "offset": 0
+      "limit": 20
     }
   }
 }

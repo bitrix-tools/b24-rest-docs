@@ -5,30 +5,7 @@
   "kind": "write",
   "title": "Получить типы хранилищ disk.storage.getTypes",
   "permissions": "любой пользователь",
-  "params": [
-    {
-      "name": "result",
-      "type": "array",
-      "base": "array",
-      "required": "unknown",
-      "description": "Массив с типами хранилищ. - user — хранилище пользователя - common — хранилище общих документов - group — хранилище группы",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",

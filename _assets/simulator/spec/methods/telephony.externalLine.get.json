@@ -5,51 +5,7 @@
   "kind": "read",
   "title": "Получить список внешних линий приложения telephony.externalLine.get",
   "permissions": "любой пользователь",
-  "params": [
-    {
-      "name": "result",
-      "type": "array",
-      "base": "array",
-      "required": "unknown",
-      "description": "Массив внешних линий приложения",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "NUMBER",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Номер внешней линии"
-    },
-    {
-      "name": "NAME",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Название внешней линии"
-    },
-    {
-      "name": "CRM_AUTO_CREATE",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Флаг автосоздания объекта CRM"
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -86,28 +42,7 @@
       "type": "array",
       "base": "array",
       "required": "unknown",
-      "description": "Массив внешних линий приложения"
-    },
-    {
-      "name": "NUMBER",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Номер внешней линии"
-    },
-    {
-      "name": "NAME",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Название внешней линии"
-    },
-    {
-      "name": "CRM_AUTO_CREATE",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Флаг автосоздания объекта CRM"
+      "description": "Массив внешних линий (подробное описание). Приложение получает только свои линии, вебхук — только линии, добавленные через входящий вебхук. В массив попадают и линии, которые автоматически создал метод telephony.externalCall.register по параметру LINE_NUMBER. Если линий нет, возвращается пустой массив"
     },
     {
       "name": "time",
@@ -123,5 +58,6 @@
     "CRM_AUTO_CREATE",
     "NAME",
     "NUMBER"
-  ]
+  ],
+  "requestExample": {}
 }

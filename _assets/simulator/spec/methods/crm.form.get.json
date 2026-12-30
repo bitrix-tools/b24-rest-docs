@@ -1,0 +1,144 @@
+{
+  "$v": 1,
+  "method": "crm.form.get",
+  "scope": "crm",
+  "kind": "read",
+  "title": "Получить CRM-форму crm.form.get",
+  "permissions": "пользователь с правом на просмотр CRM-форм",
+  "params": [
+    {
+      "name": "id",
+      "type": "integer",
+      "base": "integer",
+      "required": true,
+      "description": "Идентификатор формы. Идентификатор можно получить методом crm.form.list"
+    },
+    {
+      "name": "select",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Список полей, которые нужно вернуть. Можно указать раздел целиком, например crm, или поле раздела через точку, например crm.entityScheme. Описание всех полей — в разделе Структура CRM-формы. По умолчанию возвращаются простые поля: id, code, name, active, system, languageId, templateId, createdTime, updatedTime, activeChangedById, activeChangedTime.…",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/crm/form/crm-form-get.md"
+  },
+  "resultExample": {
+    "result": {
+      "item": {
+        "id": 45,
+        "name": "Контактные данные",
+        "active": true,
+        "updatedTime": "2026-03-11T16:47:17+03:00",
+        "crm": {
+          "entityScheme": 1,
+          "duplicateMode": "MERGE",
+          "dealCategoryId": null,
+          "dealDuplicateControlEnabled": true,
+          "smartProcessCategoryId": null,
+          "smartProcessDuplicateControlEnabled": false,
+          "leadCategoryId": null
+        },
+        "fields": [
+          {
+            "name": "LEAD_NAME",
+            "type": "string",
+            "label": "Имя",
+            "sort": 100,
+            "required": false,
+            "multiple": false,
+            "placeholder": "",
+            "valueType": null,
+            "value": null
+          },
+          {
+            "name": "LEAD_PHONE",
+            "type": "phone",
+            "label": "Телефон",
+            "sort": 300,
+            "required": false,
+            "multiple": false,
+            "placeholder": "",
+            "valueType": null,
+            "value": null
+          }
+        ]
+      }
+    },
+    "time": {
+      "start": 1792593811,
+      "finish": 1792593811.215759,
+      "duration": 0.2157590389251709,
+      "processing": 0,
+      "date_start": "2026-10-21T17:43:31+03:00",
+      "date_finish": "2026-10-21T17:43:31+03:00",
+      "operating_reset_at": 1792594380,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с данными ответа"
+    },
+    {
+      "name": "item",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с полями формы. Состав полей зависит от select. Структура CRM-формы"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/crm/form/crm-form-get.html",
+  "executable": false,
+  "entityFields": [
+    "active",
+    "agreements",
+    "analytics",
+    "appearance",
+    "callback",
+    "crm",
+    "dependencies",
+    "fields",
+    "id",
+    "integrations",
+    "languageId",
+    "name",
+    "payment",
+    "presetFields",
+    "responsible",
+    "spamProtection",
+    "submission",
+    "templateId",
+    "updatedTime"
+  ],
+  "requestExample": {
+    "id": 45,
+    "select": [
+      "id",
+      "name",
+      "active",
+      "updatedTime",
+      "crm",
+      "fields"
+    ]
+  }
+}

@@ -4,14 +4,14 @@
   "scope": "crm",
   "kind": "read",
   "title": "Получить информацию о шаблоне документа по Id crm.documentgenerator.template.get",
-  "permissions": "пользователь с правом \"изменения\" шаблонов генератора документов",
+  "permissions": "пользователь с правом на изменение шаблонов генератора документов и правом на изменение указанного шаблона",
   "params": [
     {
       "name": "id",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Идентификатор шаблона"
+      "description": "Идентификатор шаблона. Вместо id можно передать templateId"
     }
   ],
   "defs": {},
@@ -42,7 +42,8 @@
           "2"
         ],
         "createTime": "2026-03-18T15:54:20+03:00",
-        "updateTime": "2026-03-18T17:26:29+03:00"
+        "updateTime": "2026-03-18T17:26:29+03:00",
+        "timezone": null
       }
     },
     "time": {
@@ -89,6 +90,7 @@
     "numeratorId",
     "region",
     "sort",
+    "timezone",
     "updateTime",
     "users",
     "withStamps"

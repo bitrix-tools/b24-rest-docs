@@ -28,28 +28,28 @@
           "type": "sale_order_payment.id",
           "base": "any",
           "required": true,
-          "description": "Идентификатор оплаты"
+          "description": "Идентификатор оплаты. Получить идентификатор можно методом sale.payment.list"
         },
         {
           "name": "basketId",
           "type": "sale_basket_item.id",
           "base": "any",
           "required": true,
-          "description": "Идентификатор элемента корзины"
+          "description": "Идентификатор элемента корзины того же заказа, что и оплата. Получить идентификатор можно методом sale.basketitem.list"
         },
         {
           "name": "quantity",
           "type": "double",
           "base": "number",
-          "required": false,
-          "description": "Количество товара"
+          "required": true,
+          "description": "Количество товара в оплате. Не больше количества элемента в корзине"
         },
         {
           "name": "xmlId",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Внешний идентификатор записи"
+          "description": "Внешний идентификатор привязки. Если не передан, генерируется автоматически в формате bx_6b0805611d92c"
         }
       ]
     }
@@ -85,14 +85,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа"
-    },
-    {
-      "name": "paymentItemBasket",
-      "type": "sale_payment_item_basket",
-      "base": "any",
-      "required": false,
-      "description": "Объект с информацией о добавленной привязке элемента корзины к оплате"
+      "description": "Корневой элемент ответа. Содержит ключ paymentItemBasket — созданную привязку (подробное описание)"
     },
     {
       "name": "time",

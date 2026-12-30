@@ -44,15 +44,15 @@
   "returns": [
     {
       "name": "result",
-      "type": "array",
-      "base": "array",
+      "type": "object",
+      "base": "object",
       "required": false,
-      "description": "Массив с данными о хранилище. Возвращает null, если id не число"
+      "description": "Объект с данными о хранилище. Возвращает null, если id не число"
     },
     {
       "name": "ID",
-      "type": "integer",
-      "base": "integer",
+      "type": "string",
+      "base": "string",
       "required": false,
       "description": "Идентификатор хранилища"
     },
@@ -82,7 +82,7 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Тип объекта, с которым связано хранилище. Возможные значения: - user — хранилище пользователя - common — хранилище общих документов - group — хранилище группы",
+      "description": "Тип объекта, с которым связано хранилище. Возможные значения: - user — хранилище пользователя - common — хранилище общих документов - group — хранилище группы - restapp — хранилище приложения",
       "values": [
         {
           "value": "user",
@@ -95,6 +95,10 @@
         {
           "value": "group",
           "title": "хранилище группы"
+        },
+        {
+          "value": "restapp",
+          "title": "хранилище приложения"
         }
       ]
     },
@@ -107,8 +111,8 @@
     },
     {
       "name": "ROOT_OBJECT_ID",
-      "type": "integer",
-      "base": "integer",
+      "type": "string",
+      "base": "string",
       "required": false,
       "description": "Идентификатор корневой папки хранилища"
     },

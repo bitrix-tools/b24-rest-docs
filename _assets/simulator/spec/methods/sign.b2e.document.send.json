@@ -19,7 +19,7 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Язык локализации статусов в ответе. По умолчанию en"
+      "description": "Язык названий статусов в ответе. Код языка интерфейса Битрикс24, например ru или en. Если язык не поддерживается, названия возвращаются на английском. По умолчанию en"
     }
   ],
   "defs": {
@@ -84,7 +84,7 @@
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Язык документа"
+          "description": "Язык документа. Метод принимает параметр, но сейчас он не влияет на документ. Язык названий статусов в ответе задает параметр language верхнего уровня, а не этот"
         },
         {
           "name": "message",
@@ -153,5 +153,39 @@
     }
   ],
   "page": "/api-reference/sign/sign-b2e-document-send.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "fields": {
+      "company": {
+        "crmId": 12
+      },
+      "members": [
+        {
+          "userId": 25,
+          "role": "signer"
+        },
+        {
+          "userId": 42,
+          "role": "assignee"
+        }
+      ],
+      "responsible": {
+        "userId": 7
+      },
+      "companyProviderUid": "d4f6b8a1-4c6d-4d8c-9c7c-2d1b1f6d0f2b",
+      "files": [
+        {
+          "fileName": "contract.pdf",
+          "fileType": "application/pdf",
+          "fileContent": "JVBERi0xLjQKJ..."
+        }
+      ],
+      "regionDocumentType": "12.999",
+      "externalSettings": {
+        "externalId": "EXT-123",
+        "externalDateCreate": "2025-02-18T09:19:34+03:00"
+      },
+      "message": "Пожалуйста, подпишите документ"
+    }
+  }
 }

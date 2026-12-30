@@ -4,14 +4,14 @@
   "scope": "landing",
   "kind": "write",
   "title": "Получить привязки к меню landing.site.getMenuBindings",
-  "permissions": "пользователь с правом Просмотр в разделе Сайты",
+  "permissions": "пользователь с правом «Просмотр» в разделе «Сайты»",
   "params": [
     {
       "name": "menuCode",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Код меню для фильтрации. Если не передан, возвращаются привязки для всех меню. menuCode можно получить: - в интерфейсе через пункт «Выбрать Базу знаний»: в URL открывшегося фрейма параметр menuId содержит код меню (например, menuId=crm_switcher:deal) - из результата метода landing.site.getMenuBindings в поле BINDING_ID"
+      "description": "Код меню для фильтрации. Если не передан, возвращаются привязки ко всем меню, а коды меню приходят в поле BINDING_ID. menuCode можно получить в интерфейсе через пункт «Выбрать Базу знаний»: в URL открывшегося фрейма параметр menuId содержит код меню, например menuId=crm_switcher:deal"
     }
   ],
   "defs": {},
@@ -23,9 +23,9 @@
   "resultExample": {
     "result": [
       {
-        "ENTITY_ID": "39",
+        "ENTITY_ID": "31",
         "ENTITY_TYPE": "S",
-        "BINDING_ID": "socialnetwork:group_notifications",
+        "BINDING_ID": "crm_switcher:deal",
         "TITLE": "База знаний",
         "PUBLIC_URL": "https://bitrix24.ru/knowledge/baza_znaniy/"
       }
@@ -47,7 +47,7 @@
       "type": "object[]",
       "base": "array",
       "required": false,
-      "description": "Список привязок к меню подробнее"
+      "description": "Список привязок к меню (подробное описание). Новые привязки идут первыми, постраничной навигации нет. Если привязок нет, возвращается пустой массив. В список попадают только Базы знаний с типом KNOWLEDGE: если Базу знаний привязали к группе, ее привязки к меню из списка пропадают. Привязки Баз знаний из корзины не возвращаются"
     },
     {
       "name": "time",

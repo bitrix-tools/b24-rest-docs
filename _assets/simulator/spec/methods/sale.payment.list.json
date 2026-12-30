@@ -4,7 +4,7 @@
   "scope": "sale",
   "kind": "read",
   "title": "Получить список оплат sale.payment.list",
-  "permissions": "администратор",
+  "permissions": "менеджер магазина",
   "params": [
     {
       "name": "select",
@@ -22,7 +22,7 @@
       "type": "object",
       "base": "object",
       "required": "unknown",
-      "description": "Объект для фильтрации выбранных оплат в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}. Возможные значения для field соответствуют полям объекта saleorderpayment. Ключу может быть задан дополнительный префикс, уточняющий поведение фильтра. Возможные значения префикса: - = — равно (работает и с массивами) - % — LIKE, поиск по подстроке. Символ % в значении фильтра передавать не нужно.…",
+      "description": "Объект для фильтрации выбранных оплат в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}. Возможные значения для field соответствуют полям объекта saleorderpayment. Условие с неизвестным полем метод пропускает без ошибки, поэтому опечатка в имени поля расширит выборку. Ключу может быть задан дополнительный префикс, уточняющий поведение фильтра.…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -33,7 +33,7 @@
       "type": "object",
       "base": "object",
       "required": "unknown",
-      "description": "Объект для сортировки выбранных оплат в формате {\"field_1\": \"order_1\", ... \"field_N\": \"order_N\"}. Возможные значения для field соответствуют полям объекта saleorderpayment. Возможные значения для order: - asc — в порядке возрастания - desc — в порядке убывания",
+      "description": "Объект для сортировки выбранных оплат в формате {\"field_1\": \"order_1\", ... \"field_N\": \"order_N\"}. Возможные значения для field соответствуют полям объекта saleorderpayment. Возможные значения для order: - asc — в порядке возрастания - desc — в порядке убывания По умолчанию оплаты сортируются по id по возрастанию",
       "values": [
         {
           "value": "asc",
@@ -54,7 +54,7 @@
       "type": "integer",
       "base": "integer",
       "required": "unknown",
-      "description": "Параметр используется для управления постраничной навигацией. Размер страницы результатов всегда статичный: 50 записей. Чтобы выбрать вторую страницу результатов необходимо передавать значение 50. Чтобы выбрать третью страницу результатов значение — 100 и так далее. Формула расчета значения параметра start: start = (N-1) * 50, где N — номер нужной страницы"
+      "description": "Параметр используется для управления постраничной навигацией. Размер страницы результатов всегда статичный: 50 записей. Чтобы выбрать вторую страницу результатов, передайте значение 50. Для третьей страницы передайте 100 и так далее. Формула расчета значения параметра start: start = (N-1) * 50, где N — номер нужной страницы.…"
     }
   ],
   "defs": {},
@@ -62,6 +62,67 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/sale/payment/sale-payment-list.md"
+  },
+  "resultExample": {
+    "result": {
+      "payments": [
+        {
+          "accountNumber": "163/1",
+          "comments": "",
+          "companyId": null,
+          "currency": "RUB",
+          "dateBill": "2022-10-14T17:10:00+03:00",
+          "dateMarked": null,
+          "datePaid": null,
+          "datePayBefore": null,
+          "dateResponsibleId": "2022-10-14T17:10:00+03:00",
+          "empMarkedId": null,
+          "empPaidId": null,
+          "empResponsibleId": 1,
+          "empReturnId": null,
+          "externalPayment": "N",
+          "id": 9,
+          "id1c": "",
+          "isReturn": "N",
+          "marked": "N",
+          "orderId": 7,
+          "paid": "N",
+          "payReturnComment": "",
+          "payReturnDate": null,
+          "payReturnNum": "",
+          "paySystemId": 6,
+          "paySystemIsCash": "Y",
+          "paySystemName": "Наличные",
+          "paySystemXmlId": "bx_64134ba550ffa",
+          "payVoucherDate": null,
+          "payVoucherNum": "",
+          "priceCod": 0,
+          "psCurrency": "",
+          "psInvoiceId": "",
+          "psResponseDate": null,
+          "psStatus": "",
+          "psStatusCode": "",
+          "psStatusDescription": "",
+          "psStatusMessage": "",
+          "psSum": null,
+          "reasonMarked": "",
+          "responsibleId": 1,
+          "sum": 1176,
+          "updated1c": "N",
+          "version1c": "",
+          "xmlId": "bx_634989d809dc8"
+        }
+      ]
+    },
+    "total": 1,
+    "time": {
+      "start": 1713451909.778956,
+      "finish": 1713451910.23781,
+      "duration": 0.45885396003723145,
+      "processing": 0.09081101417541504,
+      "date_start": "2024-04-18T17:51:49+03:00",
+      "date_finish": "2024-04-18T17:51:50+03:00"
+    }
   },
   "returns": [
     {
@@ -76,14 +137,21 @@
       "type": "sale_order_payment[]",
       "base": "array",
       "required": "unknown",
-      "description": "Массив объектов с информацией о выбранных оплатах"
+      "description": "Массив выбранных оплат внутри result. Состав полей задает select. Если ничего не найдено, массив пустой"
     },
     {
       "name": "total",
       "type": "integer",
       "base": "integer",
       "required": "unknown",
-      "description": "Общее количество найденных записей"
+      "description": "Общее количество найденных записей. Не возвращается при start = -1"
+    },
+    {
+      "name": "next",
+      "type": "integer",
+      "base": "integer",
+      "required": "unknown",
+      "description": "Значение для передачи в start, чтобы получить следующую страницу. Возвращается, если есть следующая страница"
     },
     {
       "name": "time",
@@ -96,16 +164,21 @@
   "page": "/api-reference/sale/payment/sale-payment-list.html",
   "executable": false,
   "entityFields": [
+    "accountNumber",
     "comments",
     "companyId",
+    "currency",
     "dateBill",
+    "dateMarked",
     "datePaid",
     "datePayBefore",
+    "dateResponsibleId",
     "empMarkedId",
     "empPaidId",
     "empResponsibleId",
     "empReturnId",
     "externalPayment",
+    "id",
     "id1c",
     "isReturn",
     "marked",
@@ -115,6 +188,9 @@
     "payReturnDate",
     "payReturnNum",
     "paySystemId",
+    "paySystemIsCash",
+    "paySystemName",
+    "paySystemXmlId",
     "payVoucherDate",
     "payVoucherNum",
     "priceCod",
@@ -182,11 +258,7 @@
     ],
     "filter": {
       "<id": 10,
-      "@personTypeId": [
-        3,
-        4
-      ],
-      "payed": "N"
+      "paid": "N"
     },
     "order": {
       "id": "desc"

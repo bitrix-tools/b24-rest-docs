@@ -4,14 +4,14 @@
   "scope": "landing",
   "kind": "write",
   "title": "Получить папки сайта landing.site.getFolders",
-  "permissions": "любой пользователь с правом «просмотр» сайта",
+  "permissions": "пользователь с правом «просмотр» сайта",
   "params": [
     {
       "name": "scope",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Внутренний скоуп лендингов. Он не связан с REST-скоупом landing в названии метода. Значение scope должно соответствовать типу сайта (подробное описание)"
+      "description": "Внутренний скоуп лендингов. Он не связан с REST-скоупом landing в названии метода. Возможные значения: KNOWLEDGE, GROUP, VIBE или прежнее MAINPAGE. Для сайтов типов PAGE, STORE и SMN параметр не передают, для VIBE — не передают или передают VIBE либо MAINPAGE. Для баз знаний KNOWLEDGE и GROUP передайте scope, который совпадает с типом сайта (подробное описание)"
     },
     {
       "name": "siteId",
@@ -25,7 +25,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Фильтр по полям папки (подробное описание)",
+      "description": "Фильтр по полям папки в формате {\"поле\": \"значение\"} (подробное описание). Перед кодом поля можно указать оператор: = — равно, ! или != — не равно, >, >=, <, <= — больше или меньше, % — содержит подстроку, @ — одно из значений массива, !@ — ни одно из значений массива. Массив без оператора тоже отбирает несколько значений: {\"ID\": [3, 33]}.…",
       "ref": "#/defs/filterFields"
     }
   ],
@@ -49,35 +49,28 @@
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Идентификатор родительской папки. Если передать 0, null, false или пустую строку, значение будет приведено к null, это выборка папок верхнего уровня"
+          "description": "Идентификатор родительской папки. Если передать 0, null, false или пустую строку, метод вернет папки верхнего уровня"
         },
         {
           "name": "INDEX_ID",
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Идентификатор индексной страницы папки"
+          "description": "Идентификатор главной страницы папки"
         },
         {
           "name": "ACTIVE",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Флаг активности Y/N"
+          "description": "Признак публикации папки: - Y — опубликована - N — не опубликована"
         },
         {
           "name": "DELETED",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Флаг удаления Y/N"
-        },
-        {
-          "name": "=DELETED",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "Точное сравнение флага удаления. Если в запросе нет DELETED и =DELETED, метод автоматически добавляет =DELETED: \"N\""
+          "description": "Признак удаления папки: - Y — в корзине - N — не удалена Поле можно передать с оператором точного сравнения: \"=DELETED\": \"Y\". Если в фильтре нет DELETED и =DELETED, метод возвращает только папки с DELETED: \"N\". Чтобы получить все папки, передайте \"DELETED\": [\"Y\", \"N\"]"
         },
         {
           "name": "TITLE",
@@ -109,17 +102,17 @@
         },
         {
           "name": "DATE_CREATE",
-          "type": "datetime",
-          "base": "datetime",
+          "type": "string",
+          "base": "string",
           "required": false,
-          "description": "Дата и время создания папки"
+          "description": "Дата и время создания папки в формате поля DATE_CREATE из ответа, например 12/28/2021 03:04:04 pm"
         },
         {
           "name": "DATE_MODIFY",
-          "type": "datetime",
-          "base": "datetime",
+          "type": "string",
+          "base": "string",
           "required": false,
-          "description": "Дата и время изменения папки"
+          "description": "Дата и время изменения папки в формате поля DATE_MODIFY из ответа"
         }
       ]
     }
@@ -134,44 +127,50 @@
       {
         "ID": "1",
         "PARENT_ID": null,
-        "SITE_ID": "3",
+        "SITE_ID": "1817",
         "INDEX_ID": "9",
         "ACTIVE": "Y",
         "DELETED": "N",
-        "TITLE": "тест переноса страниц",
-        "CODE": "change",
+        "TITLE": "Услуги",
+        "CODE": "services",
         "CREATED_BY_ID": "1",
         "MODIFIED_BY_ID": "29",
         "DATE_CREATE": "11/12/2021 08:39:53 pm",
-        "DATE_MODIFY": "12/28/2021 03:04:04 pm"
+        "DATE_MODIFY": "12/28/2021 03:04:04 pm",
+        "DATE_CREATE_ISO": "2021-11-12T20:39:53+03:00",
+        "DATE_MODIFY_ISO": "2021-12-28T15:04:04+03:00"
       },
       {
         "ID": "33",
         "PARENT_ID": null,
-        "SITE_ID": "3",
+        "SITE_ID": "1817",
         "INDEX_ID": null,
         "ACTIVE": "Y",
         "DELETED": "N",
-        "TITLE": "mobile",
-        "CODE": "mobile",
+        "TITLE": "Акции",
+        "CODE": "promo",
         "CREATED_BY_ID": "29",
         "MODIFIED_BY_ID": "29",
         "DATE_CREATE": "12/08/2021 10:23:37 am",
-        "DATE_MODIFY": "12/08/2021 10:24:48 am"
+        "DATE_MODIFY": "12/08/2021 10:24:48 am",
+        "DATE_CREATE_ISO": "2021-12-08T10:23:37+03:00",
+        "DATE_MODIFY_ISO": "2021-12-08T10:24:48+03:00"
       },
       {
         "ID": "3",
         "PARENT_ID": null,
-        "SITE_ID": "3",
+        "SITE_ID": "1817",
         "INDEX_ID": "45",
         "ACTIVE": "Y",
         "DELETED": "N",
-        "TITLE": "вложение 1",
-        "CODE": "vlozhenie1",
+        "TITLE": "О компании",
+        "CODE": "okompanii",
         "CREATED_BY_ID": "1",
         "MODIFIED_BY_ID": "29",
         "DATE_CREATE": "11/12/2021 08:39:53 pm",
-        "DATE_MODIFY": "12/03/2021 08:10:21 am"
+        "DATE_MODIFY": "12/03/2021 08:10:21 am",
+        "DATE_CREATE_ISO": "2021-11-12T20:39:53+03:00",
+        "DATE_MODIFY_ISO": "2021-12-03T08:10:21+03:00"
       }
     ],
     "time": {
@@ -191,7 +190,7 @@
       "type": "object[]",
       "base": "array",
       "required": false,
-      "description": "Список папок сайта (подробное описание). Метод может вернуть result: [] без ошибки, если в сайте нет папок или у пользователя нет права «просмотр» для указанного сайта"
+      "description": "Список папок сайта (подробное описание). Папки отсортированы по DATE_MODIFY от новых к старым. Постраничной навигации нет: метод возвращает все подходящие папки. Метод возвращает result: [] без ошибки, если подходящих папок нет, сайта с siteId нет или у пользователя нет права «просмотр» этого сайта.…"
     },
     {
       "name": "time",

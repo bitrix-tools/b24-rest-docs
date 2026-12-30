@@ -5,30 +5,7 @@
   "kind": "read",
   "title": "Получить список исходящих линий voximplant.line.get",
   "permissions": "пользователь с правом Управление номерами — изменение",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Объект вида LINE_ID: LINE_NAME, где: - LINE_ID — идентификатор линии - LINE_NAME — название линии",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -60,7 +37,7 @@
       "type": "object",
       "base": "object",
       "required": "unknown",
-      "description": "Объект вида LINE_ID: LINE_NAME, где: - LINE_ID — идентификатор линии - LINE_NAME — название линии"
+      "description": "Объект вида LINE_ID: LINE_NAME, где: - LINE_ID — идентификатор линии: номер телефона для арендованного или подтвержденного номера, regXXX или sipXXX для SIP-подключения - LINE_NAME — название линии, спецсимволы HTML в нем экранированы Линии приложений вида REST_APP:<APP_ID> и LINK_BASE_NUMBER в список не входят"
     },
     {
       "name": "time",

@@ -62,7 +62,7 @@
       "type": "datetime",
       "base": "datetime",
       "required": "unknown",
-      "description": "Дата последнего элемента предыдущей выборки в формате ATOM (ISO-8601)"
+      "description": "Дата последнего элемента предыдущей выборки в формате ATOM (ISO-8601). Метод вернет диалоги с date_last_activity до этой даты включительно. С этим параметром метод не учитывает OFFSET"
     },
     {
       "name": "UNREAD_ONLY",
@@ -70,6 +70,23 @@
       "base": "string",
       "required": "unknown",
       "description": "Возвращать только диалоги с непрочитанными сообщениями. Возможные значения: - Y — да - N — нет",
+      "values": [
+        {
+          "value": "Y",
+          "title": "да"
+        },
+        {
+          "value": "N",
+          "title": "нет"
+        }
+      ]
+    },
+    {
+      "name": "MENTION_ONLY",
+      "type": "string",
+      "base": "string",
+      "required": "unknown",
+      "description": "Возвращать только диалоги, в которых упомянули текущего пользователя. Возможные значения: - Y — да - N — нет",
       "values": [
         {
           "value": "Y",
@@ -103,7 +120,7 @@
       "type": "string",
       "base": "string",
       "required": "unknown",
-      "description": "Вернуть оригинальный текст сообщения без преобразований. Возможные значения: - Y — да - N — нет",
+      "description": "Вернуть текст последнего сообщения с BB-кодами. В теги упоминаний [USER=…] метод подставит имена пользователей. Если передан PARSE_TEXT = Y, параметр не учитывается. Возможные значения: - Y — да - N — нет",
       "values": [
         {
           "value": "Y",
@@ -137,7 +154,7 @@
       "type": "string",
       "base": "string",
       "required": "unknown",
-      "description": "Возвращать только чаты открытых линий. Возможные значения: - Y — да - N — нет",
+      "description": "Возвращать только чаты открытых линий. Возможные значения: - Y — да - N — нет Если передать Y, параметры SKIP_OPENLINES, SKIP_DIALOG, SKIP_CHAT, ONLY_COPILOT и ONLY_CHANNEL не учитываются",
       "values": [
         {
           "value": "Y",
@@ -242,7 +259,8 @@
             "sticker": null,
             "date": "2026-02-25T12:07:10+03:00",
             "status": "received",
-            "uuid": "0c3c5ad6-a1b8-4d4d-9234-f137ef862a77"
+            "uuid": "0c3c5ad6-a1b8-4d4d-9234-f137ef862a77",
+            "block": false
           },
           "counter": 1,
           "last_id": 82363,
@@ -268,6 +286,8 @@
             "bot": false,
             "connector": false,
             "external_auth_id": "socservices",
+            "internal_account": true,
+            "intranet_user": true,
             "status": "online",
             "idle": false,
             "last_activity_date": "2026-02-25T17:42:27+03:00",
@@ -309,7 +329,8 @@
             "sticker": null,
             "date": "2026-02-25T12:07:05+03:00",
             "status": "received",
-            "uuid": "f4721d3d-68c6-473e-a899-3b96b0ee18db"
+            "uuid": "f4721d3d-68c6-473e-a899-3b96b0ee18db",
+            "block": false
           },
           "counter": 1,
           "last_id": 82447,
@@ -387,6 +408,8 @@
             "bot": false,
             "connector": false,
             "external_auth_id": "socservices",
+            "internal_account": true,
+            "intranet_user": true,
             "status": "online",
             "idle": false,
             "last_activity_date": "2026-02-25T17:42:27+03:00",
@@ -483,6 +506,13 @@
       "base": "object",
       "required": "unknown",
       "description": "Корневой объект результата (подробное описание)"
+    },
+    {
+      "name": "next",
+      "type": "integer",
+      "base": "integer",
+      "required": "unknown",
+      "description": "OFFSET плюс количество элементов в items. Приходит, только если hasMore = true. Не передавайте это значение в OFFSET следующего запроса: в items может прийти меньше элементов, чем LIMIT. Следующую страницу запрашивайте по шагам из раздела Как получить все чаты"
     },
     {
       "name": "total",

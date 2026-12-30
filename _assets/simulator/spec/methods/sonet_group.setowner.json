@@ -1,7 +1,7 @@
 {
   "$v": 1,
   "method": "sonet_group.setowner",
-  "scope": "sonet",
+  "scope": "sonet_group",
   "kind": "write",
   "title": "Изменить владельца группы или проекта sonetgroup.setowner",
   "permissions": "владелец группы или проекта",

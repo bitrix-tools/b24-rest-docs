@@ -4,21 +4,21 @@
   "scope": "crm",
   "kind": "write",
   "title": "Изменить поля оплаты crm.item.payment.update",
-  "permissions": "требуется право на изменение заказа оплаты",
+  "permissions": "пользователь с правом на изменение заказа, к которому относится оплата",
   "params": [
     {
       "name": "id",
       "type": "sale_order_payment.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор оплаты"
+      "description": "Идентификатор оплаты. Получить идентификаторы оплат объекта CRM можно методом crm.item.payment.list"
     },
     {
       "name": "fields",
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Значения полей для обновления оплаты",
+      "description": "Поля оплаты, которые нужно изменить (подробное описание). Непереданные поля сохраняют текущие значения",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -35,24 +35,14 @@
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Статус оплаты. Возможные значения: - Y – Оплачена - N – Не оплачена",
-          "values": [
-            {
-              "value": "Y",
-              "title": "Оплачена"
-            },
-            {
-              "value": "N",
-              "title": "Не оплачена"
-            }
-          ]
+          "description": "Статус оплаты: - Y — оплачена - N — не оплачена Работает так же, как методы crm.item.payment.pay и crm.item.payment.unpay"
         },
         {
           "name": "paySystemId",
           "type": "sale_paysystem.id",
           "base": "any",
           "required": false,
-          "description": "Идентификатор платежной системы"
+          "description": "Идентификатор платежной системы. Получить список платежных систем можно методом sale.paysystem.list. Название платежной системы в поле paySystemName оплаты обновляется автоматически"
         }
       ]
     }
@@ -62,13 +52,24 @@
   "source": {
     "file": "api-reference/crm/universal/payment/crm-item-payment-update.md"
   },
+  "resultExample": {
+    "result": true,
+    "time": {
+      "start": 1716212943.651507,
+      "finish": 1716212944.578154,
+      "duration": 0.9266471862792969,
+      "processing": 0.6742370128631592,
+      "date_start": "2024-05-20T16:49:03+03:00",
+      "date_finish": "2024-05-20T16:49:04+03:00"
+    }
+  },
   "returns": [
     {
       "name": "result",
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат проведения операции"
+      "description": "true, если оплата изменена"
     },
     {
       "name": "time",

@@ -11,7 +11,7 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Номер внешней линии. Номер можно получить методом telephony.externalLine.get"
+      "description": "Номер внешней линии. Номер можно получить методом telephony.externalLine.get. Пробелы в начале и конце удаляются. Приложение удаляет только свои линии, вебхук — только линии, добавленные через входящий вебхук. Если линию автоматически создал метод telephony.externalCall.register по параметру LINE_NUMBER, при следующей регистрации звонка с этим номером линия создастся снова"
     }
   ],
   "defs": {},
@@ -50,5 +50,8 @@
     }
   ],
   "page": "/api-reference/telephony/telephony-external-line-delete.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "NUMBER": "74951234567"
+  }
 }

@@ -7,33 +7,46 @@
   "permissions": "пользователь с правом на изменение и контактов, и компаний",
   "params": [
     {
-      "name": "id",
+      "name": "ID",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор настраиваемого поля, которое нужно изменить. Идентификаторы настраиваемых полей шаблона реквизитов можно получить с помощью метода crm.requisite.preset.field.list"
+      "description": "Идентификатор настраиваемого поля, которое нужно изменить. Значение должно быть больше 0. Идентификаторы настраиваемых полей шаблона реквизитов можно получить с помощью метода crm.requisite.preset.field.list"
     },
     {
       "name": "preset",
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Объект, содержащий значение идентификатора шаблона, в который добавляется настраиваемое поле (например, {\"ID\": 27}). Идентификаторы шаблонов можно получить с помощью метода crm.requisite.preset.list",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
+      "description": "Объект, содержащий идентификатор шаблона, в котором изменяется настраиваемое поле (например, {\"ID\": 27}) (подробное описание)",
+      "ref": "#/defs/presetFields"
     },
     {
       "name": "fields",
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Объект с полями и их значениями, которые нужно изменить. Метод crm.requisite.preset.field.fields позволяет получить описание полей, которые можно менять. API требует указать значение в поле FIELDNAME. Если его не нужно менять, то можно указать текущее",
+      "description": "Объект с полями и их значениями, которые нужно изменить. Метод crm.requisite.preset.field.fields позволяет получить описание полей, которые можно менять (подробное описание)",
       "ref": "#/defs/fieldsFields"
     }
   ],
   "defs": {
+    "presetFields": {
+      "dynamic": {
+        "allowed": false,
+        "ufAllowed": true,
+        "note": "Пользовательские поля UF_* в схеме не описаны"
+      },
+      "fields": [
+        {
+          "name": "ID",
+          "type": "integer",
+          "base": "integer",
+          "required": true,
+          "description": "Идентификатор шаблона реквизитов. Значение должно быть больше 0. Идентификаторы шаблонов можно получить с помощью метода crm.requisite.preset.list"
+        }
+      ]
+    },
     "fieldsFields": {
       "dynamic": {
         "allowed": false,
@@ -46,7 +59,7 @@
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Название поля. API требует указать значение в этом поле. Если его не нужно менять, то можно указать текущее"
+          "description": "Код предустановленного (RQ_...) или пользовательского (UF_...) поля. Пустая строка не допускается. API требует указать значение в этом поле. Если его не нужно менять, то можно указать текущее"
         },
         {
           "name": "FIELD_TITLE",
@@ -96,7 +109,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат изменения настраиваемого поля: - true — изменено - false — не изменено"
+      "description": "true — настраиваемое поле изменено. При ошибке метод возвращает ответ с полями error и error_description"
     },
     {
       "name": "time",
@@ -107,5 +120,16 @@
     }
   ],
   "page": "/api-reference/crm/requisites/presets/fields/crm-requisite-preset-field-update.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "ID": 1,
+    "preset": {
+      "ID": 27
+    },
+    "fields": {
+      "FIELD_NAME": "RQ_NAME",
+      "FIELD_TITLE": "Имя",
+      "IN_SHORT_LIST": "Y"
+    }
+  }
 }

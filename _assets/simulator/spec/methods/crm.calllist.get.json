@@ -3,15 +3,15 @@
   "method": "crm.calllist.get",
   "scope": "crm",
   "kind": "read",
-  "title": "Получить информацию о деле обзвона crm.calllist.get",
-  "permissions": "пользователь с правами на чтение элементов CRM",
+  "title": "Получить информацию о списке обзвона crm.calllist.get",
+  "permissions": "администратор, создатель обзвона или ответственный за дело обзвона. Также нужно право на чтение контактов или компаний — по типу участников обзвона",
   "params": [
     {
       "name": "ID",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор дела обзвона"
+      "description": "Идентификатор обзвона. Получить его можно методами crm.calllist.add и crm.calllist.list. Это не идентификатор дела обзвона в таймлайне"
     }
   ],
   "defs": {},
@@ -22,7 +22,7 @@
   },
   "resultExample": {
     "result": {
-      "ID": "13",
+      "ID": "123",
       "DATE_CREATE": "2025-07-14 08:47:19",
       "CREATED_BY_ID": "29",
       "WEBFORM_ID": "1",
@@ -42,46 +42,11 @@
   },
   "returns": [
     {
-      "name": "ID",
-      "type": "integer",
-      "base": "integer",
+      "name": "result",
+      "type": "object",
+      "base": "object",
       "required": false,
-      "description": "Идентификатор обзвона"
-    },
-    {
-      "name": "DATE_CREATE",
-      "type": "datetime",
-      "base": "datetime",
-      "required": false,
-      "description": "Дата и время создания обзвона"
-    },
-    {
-      "name": "CREATED_BY_ID",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор пользователя, который создал обзвон"
-    },
-    {
-      "name": "WEBFORM_ID",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор связанной CRM-формы"
-    },
-    {
-      "name": "ENTITY_TYPE_ID",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор типа объекта"
-    },
-    {
-      "name": "ENTITY_TYPE",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Тип объекта"
+      "description": "Параметры обзвона (подробное описание)"
     },
     {
       "name": "time",

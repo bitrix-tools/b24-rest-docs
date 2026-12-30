@@ -5,41 +5,7 @@
   "kind": "write",
   "title": "Получить типы документов складского учета catalog.enum.getStoreDocumentTypes",
   "permissions": "любой пользователь",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Корневой элемент ответа",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "enum",
-      "type": "catalog_enum[]",
-      "base": "array",
-      "required": "unknown",
-      "description": "Массив элементов перечисления типов документов складского учета",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -91,11 +57,11 @@
       "description": "Корневой элемент ответа"
     },
     {
-      "name": "enum",
+      "name": "result.enum",
       "type": "catalog_enum[]",
       "base": "array",
       "required": "unknown",
-      "description": "Массив элементов перечисления типов документов складского учета"
+      "description": "Массив типов документов складского учета. У каждого элемента id — код типа, name — название на языке Битрикс24. Значения id: - A — приход товара на склад - S — оприходование товара - M — перемещение товара между складами - R — возврат товара - D — списание товара Код передавайте в поле docType метода catalog.document.add"
     },
     {
       "name": "time",

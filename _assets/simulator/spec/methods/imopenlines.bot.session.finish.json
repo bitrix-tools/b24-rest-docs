@@ -45,7 +45,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Содержит true, если диалог успешно завершен"
+      "description": "Содержит true после выполнения метода. Метод возвращает true, даже если чат с указанным CHAT_ID не найден или в чате нет активного диалога"
     },
     {
       "name": "time",

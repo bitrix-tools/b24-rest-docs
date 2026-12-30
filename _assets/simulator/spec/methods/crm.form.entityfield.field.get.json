@@ -1,0 +1,91 @@
+{
+  "$v": 1,
+  "method": "crm.form.entityfield.field.get",
+  "scope": "crm",
+  "kind": "read",
+  "title": "Получить поле справочника полей CRM-формы crm.form.entityfield.field.get",
+  "permissions": "любой пользователь",
+  "params": [
+    {
+      "name": "name",
+      "type": "string",
+      "base": "string",
+      "required": true,
+      "description": "Имя поля, описание которого нужно получить. Доступные поля: - name — код поля - label — название поля - type — тип поля - required — признак обязательного поля - multiple — признак множественного поля - entityName — код объекта CRM - entityLabel — название объекта CRM - items — варианты значений поля-списка"
+    },
+    {
+      "name": "select",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Список полей описания, которые нужно вернуть в ответе. Доступные поля: - name — имя поля - type — тип данных - title — заголовок - description — описание - validationRules — правила валидации - requiredGroups — группы обязательности - filterable — признак доступности в фильтре - sortable — признак доступности в сортировке - editable — признак редактируемости - editableGroups — группы редактируемос…",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/crm/form/setup/crm-form-entityfield-field-get.md"
+  },
+  "resultExample": {
+    "result": {
+      "item": {
+        "name": "entityName",
+        "type": "string",
+        "title": "entityName"
+      }
+    },
+    "time": {
+      "start": 1792594553,
+      "finish": 1792594553.826921,
+      "duration": 0.8269209861755371,
+      "processing": 0,
+      "date_start": "2026-10-21T17:55:53+03:00",
+      "date_finish": "2026-10-21T17:55:53+03:00",
+      "operating_reset_at": 1792595100,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с данными ответа"
+    },
+    {
+      "name": "item",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с описанием поля. Состав описания зависит от select"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/crm/form/setup/crm-form-entityfield-field-get.html",
+  "executable": false,
+  "entityFields": [
+    "name",
+    "title",
+    "type"
+  ],
+  "requestExample": {
+    "name": "entityName",
+    "select": [
+      "name",
+      "type",
+      "title"
+    ]
+  }
+}

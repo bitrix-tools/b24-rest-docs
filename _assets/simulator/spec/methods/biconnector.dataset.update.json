@@ -31,11 +31,25 @@
       },
       "fields": [
         {
+          "name": "verboseName",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Понятное пользователю название датасета, например Заказы. Максимальная длина 255 символов"
+        },
+        {
           "name": "description",
           "type": "string",
           "base": "string",
           "required": false,
           "description": "Описание датасета"
+        },
+        {
+          "name": "tableGroupIds",
+          "type": "array",
+          "base": "array",
+          "required": false,
+          "description": "Массив идентификаторов групп таблиц. Таблица датасета окажется ровно в этих группах. Каждый идентификатор — положительное целое число, группа должна существовать. Если параметр не передан или передан пустой массив, группы не меняются. Получить список групп таблиц через REST API нельзя. Методы biconnector.dataset.get и biconnector.dataset.list группы не возвращают"
         }
       ]
     }

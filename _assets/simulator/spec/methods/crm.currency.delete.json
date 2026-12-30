@@ -4,7 +4,7 @@
   "scope": "crm",
   "kind": "write",
   "title": "Удалить валюту crm.currency.delete",
-  "permissions": "любой пользователь с доступом к изменению настроек CRM",
+  "permissions": "пользователь с правом «Разрешить изменять настройки» в CRM",
   "params": [
     {
       "name": "id",
@@ -35,10 +35,10 @@
   "returns": [
     {
       "name": "result",
-      "type": "object",
-      "base": "object",
+      "type": "boolean",
+      "base": "boolean",
       "required": false,
-      "description": "Результат удаления валюты"
+      "description": "true, если валюта удалена"
     },
     {
       "name": "time",

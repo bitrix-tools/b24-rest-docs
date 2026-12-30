@@ -41,20 +41,20 @@
 - cURL (Webhook)
 
     ```http
-    curl -X POST \
+    [[ "${INVOICE_ID:-}" =~ ^[1-9][0-9]*$ ]] && curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":"your_invoice_id"}' \
+    -d '{"id":'"${INVOICE_ID:?Укажите числовой INVOICE_ID}"'}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/crm.invoice.delete
     ```
 
 - cURL (OAuth)
 
     ```http
-    curl -X POST \
+    [[ "${INVOICE_ID:-}" =~ ^[1-9][0-9]*$ ]] && curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":"your_invoice_id","auth":"**put_access_token_here**"}' \
+    -d '{"id":'"${INVOICE_ID:?Укажите числовой INVOICE_ID}"',"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/crm.invoice.delete
     ```
 

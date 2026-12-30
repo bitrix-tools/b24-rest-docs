@@ -5,19 +5,7 @@
   "kind": "read",
   "title": "Получить поля задачи Скрама tasks.api.scrum.task.getFields",
   "permissions": "любой пользователь",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Корневой элемент ответа (подробное описание)",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",

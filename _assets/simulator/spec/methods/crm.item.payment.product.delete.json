@@ -4,14 +4,14 @@
   "scope": "crm",
   "kind": "write",
   "title": "Удалить товарную позицию из оплаты crm.item.payment.product.delete",
-  "permissions": "пользователь с правом «Изменение» для объекта CRM, к которому относится оплата",
+  "permissions": "пользователь с правом «Изменение» для объекта CRM, к которому относится оплата. Оплата не должна быть оплачена",
   "params": [
     {
       "name": "id",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор товарной позиции в оплате. Можно получить с помощью метода crm.item.payment.product.list"
+      "description": "Идентификатор товарной позиции в оплате. Получить его можно методом crm.item.payment.product.list — поле id в ответе"
     }
   ],
   "defs": {},
@@ -20,13 +20,24 @@
   "source": {
     "file": "api-reference/crm/universal/payment/products-in-payment/crm-item-payment-product-delete.md"
   },
+  "resultExample": {
+    "result": true,
+    "time": {
+      "start": 1716281948.98814,
+      "finish": 1716281949.752528,
+      "duration": 0.764387845993042,
+      "processing": 0.488523006439209,
+      "date_start": "2024-05-21T11:59:08+03:00",
+      "date_finish": "2024-05-21T11:59:09+03:00"
+    }
+  },
   "returns": [
     {
       "name": "result",
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат операции"
+      "description": "true, если позиция удалена"
     },
     {
       "name": "time",

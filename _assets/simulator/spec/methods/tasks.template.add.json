@@ -11,14 +11,213 @@
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Поля нового шаблона задачи (подробное описание). Обязательные поля для создания шаблона: - TITLE — название шаблона задачи - CREATED_BY — идентификатор постановщика - RESPONSIBLE_ID — идентификатор исполнителя",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
+      "description": "Объект с полями нового шаблона задачи. Описание полей",
+      "ref": "#/defs/fieldsFields"
     }
   ],
-  "defs": {},
+  "defs": {
+    "fieldsFields": {
+      "dynamic": {
+        "allowed": false,
+        "ufAllowed": true,
+        "note": "Пользовательские поля UF_* в схеме не описаны"
+      },
+      "fields": [
+        {
+          "name": "TITLE",
+          "type": "string",
+          "base": "string",
+          "required": true,
+          "description": "Название шаблона"
+        },
+        {
+          "name": "RESPONSIBLE_ID",
+          "type": "integer",
+          "base": "integer",
+          "required": true,
+          "description": "Идентификатор исполнителя. Получить идентификатор можно методом user.get"
+        },
+        {
+          "name": "DESCRIPTION",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Описание шаблона"
+        },
+        {
+          "name": "PRIORITY",
+          "type": "enum",
+          "base": "any",
+          "required": false,
+          "description": "Приоритет. Возможные значения: - 2 — высокий - 1 — средний - 0 — низкий По умолчанию 1",
+          "values": [
+            {
+              "value": "2",
+              "title": "высокий"
+            },
+            {
+              "value": "1",
+              "title": "средний"
+            },
+            {
+              "value": "0",
+              "title": "низкий"
+            }
+          ]
+        },
+        {
+          "name": "CREATED_BY",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Идентификатор постановщика. Если метод вызывает пользователь без прав администратора, постановщиком становится этот пользователь, а CREATED_BY игнорируется. Администратор может указать другого постановщика.…"
+        },
+        {
+          "name": "ACCOMPLICES",
+          "type": "integer[]",
+          "base": "array",
+          "required": false,
+          "description": "Идентификаторы соисполнителей"
+        },
+        {
+          "name": "AUDITORS",
+          "type": "integer[]",
+          "base": "array",
+          "required": false,
+          "description": "Идентификаторы наблюдателей"
+        },
+        {
+          "name": "MULTITASK",
+          "type": "enum",
+          "base": "any",
+          "required": false,
+          "description": "Признак множественной задачи: по шаблону создается отдельная задача для каждого исполнителя из RESPONSIBLES. Возможные значения: - Y — да - N — нет По умолчанию N",
+          "values": [
+            {
+              "value": "Y",
+              "title": "да"
+            },
+            {
+              "value": "N",
+              "title": "нет"
+            }
+          ]
+        },
+        {
+          "name": "RESPONSIBLES",
+          "type": "integer[]",
+          "base": "array",
+          "required": false,
+          "description": "Идентификаторы исполнителей множественной задачи. Используется вместе с MULTITASK: \"Y\""
+        },
+        {
+          "name": "GROUP_ID",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Идентификатор проекта. Получить идентификатор можно методом sonetgroup.get. По умолчанию null"
+        },
+        {
+          "name": "PARENT_ID",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Идентификатор родительской задачи для задач, созданных по шаблону. Получить идентификатор можно методом tasks.task.list. Если задачи с таким идентификатором нет, сохраняется 0. По умолчанию null"
+        },
+        {
+          "name": "DEPENDS_ON",
+          "type": "integer[]",
+          "base": "array",
+          "required": false,
+          "description": "Идентификаторы шаблонов, от которых зависит создаваемый шаблон. Получить идентификаторы можно методом tasks.template.list"
+        },
+        {
+          "name": "BASE_TEMPLATE_ID",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Идентификатор родительского шаблона: создаваемый шаблон становится его подшаблоном. По умолчанию 0"
+        },
+        {
+          "name": "SITE_ID",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Идентификатор сайта. По умолчанию s1"
+        },
+        {
+          "name": "DEADLINE_AFTER",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Крайний срок задачи в секундах от момента ее создания по шаблону, например 86400 — через сутки"
+        },
+        {
+          "name": "START_DATE_PLAN_AFTER",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Плановое начало задачи в секундах от момента ее создания по шаблону"
+        },
+        {
+          "name": "END_DATE_PLAN_AFTER",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Плановое завершение задачи в секундах от момента ее создания по шаблону"
+        },
+        {
+          "name": "TASK_CONTROL",
+          "type": "enum",
+          "base": "any",
+          "required": false,
+          "description": "Принять работу после завершения: Y — да, N — нет. По умолчанию N"
+        },
+        {
+          "name": "REPLICATE",
+          "type": "enum",
+          "base": "any",
+          "required": false,
+          "description": "Признак повторяющейся задачи: Y — да, N — нет. По умолчанию N. С Y обязательно расписание в REPLICATE_PARAMS"
+        },
+        {
+          "name": "REPLICATE_PARAMS",
+          "type": "object",
+          "base": "object",
+          "required": false,
+          "description": "Расписание повторения: PERIOD — daily, weekly, monthly или yearly, TIME — время запуска HH:MI, START_DATE — начало повторения ДД.ММ.ГГГГ ЧЧ:ММ:СС, REPEAT_TILL — endless, times или date. Для PERIOD: weekly передайте EVERY_WEEK — интервал в неделях и WEEK_DAYS — массив дней недели от 1 до 7, где 1 — понедельник. Параметры для каждого периода описаны в разделе Параметр REPLICATEPARAMS"
+        },
+        {
+          "name": "TPARAM_TYPE",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Тип шаблона. Возможные значения: - 1 — шаблон для новых сотрудников - не передано — обычный шаблон, сохраняется null"
+        },
+        {
+          "name": "UF_CRM_TASK",
+          "type": "string[]",
+          "base": "array",
+          "required": false,
+          "description": "Привязка к элементам CRM. Идентификаторы передаются с префиксом типа, например L_15 для лида или D_27 для сделки"
+        },
+        {
+          "name": "UF_TASK_WEBDAV_FILES",
+          "type": "array",
+          "base": "array",
+          "required": false,
+          "description": "Файлы Диска"
+        },
+        {
+          "name": "UF_*",
+          "type": "any",
+          "base": "any",
+          "required": false,
+          "description": "Пользовательские поля шаблона. Список полей портала возвращает метод tasks.template.fields"
+        }
+      ]
+    }
+  },
   "requiredConvention": true,
   "confidence": "parsed",
   "source": {
@@ -40,10 +239,10 @@
   "returns": [
     {
       "name": "result",
-      "type": "integer",
-      "base": "integer",
+      "type": "integer | null",
+      "base": "any",
       "required": false,
-      "description": "Идентификатор созданного шаблона задачи. Метод не создаст шаблон и вернет \"result\": 0, если в fields не указаны все обязательные поля: TITLE, CREATED_BY, RESPONSIBLE_ID"
+      "description": "Идентификатор созданного шаблона задачи. Метод возвращает 0, если шаблон не создан: не указаны TITLE или RESPONSIBLE_ID либо исполнитель не существует. При ошибке назначения автора метод возвращает ошибку и null"
     },
     {
       "name": "time",
@@ -61,7 +260,6 @@
       "TITLE": "Подготовка еженедельного статуса по проекту",
       "DESCRIPTION": "Шаблон задачи для подготовки и согласования еженедельного статуса по проекту с командой и руководителем",
       "PRIORITY": 2,
-      "CREATED_BY": 101,
       "RESPONSIBLE_ID": 102,
       "REPLICATE": "Y",
       "START_DATE_PLAN_AFTER": "32400",

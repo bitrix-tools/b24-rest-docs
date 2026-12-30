@@ -5,26 +5,7 @@
   "kind": "write",
   "title": "Отписаться от событий im.v2.Event.unsubscribe",
   "permissions": "авторизованный пользователь",
-  "params": [
-    {
-      "name": "result",
-      "type": "boolean",
-      "base": "boolean",
-      "required": "unknown",
-      "description": "true при успешной отписке"
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -34,8 +15,8 @@
   "resultExample": {
     "result": true,
     "time": {
-      "start": 1728626400.123,
-      "finish": 1728626400.234,
+      "start": 1728630000.123,
+      "finish": 1728630000.234,
       "duration": 0.111,
       "processing": 0.045,
       "date_start": "2024-10-11T10:00:00+03:00",

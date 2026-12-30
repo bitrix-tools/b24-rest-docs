@@ -11,7 +11,7 @@
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Набор параметров создаваемого поля (подробное описание)",
+      "description": "Набор параметров создаваемого поля (подробное описание). Параметры, которых нет в таблице ниже, метод молча отбрасывает",
       "ref": "#/defs/PARAMSFields"
     }
   ],
@@ -28,14 +28,14 @@
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Тип данных пользовательского поля. Поддерживаются значения: - string — строка - double — число - datetime — дата и время - boolean — да/нет"
+          "description": "Тип данных пользовательского поля. Карточка задачи работает с типами: - string — строка - double — число - datetime — дата и время - boolean — да/нет Метод создаст поле и другого типа из ответа task.item.userfield.gettypes, но в карточке задачи оно не отобразится. Тип поля после создания изменить нельзя"
         },
         {
           "name": "FIELD_NAME",
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Код пользовательского поля"
+          "description": "Код пользовательского поля. Метод переводит код в верхний регистр и добавляет префикс UF_, если его нет. Итоговый код с префиксом должен быть длиной от 4 до 50 символов и содержать только латинские буквы, цифры и _, например UF_TASK_CLIENT_REQUEST. Код должен быть уникальным среди полей задач и после создания не меняется"
         },
         {
           "name": "XML_ID",
@@ -45,6 +45,13 @@
           "description": "Внешний идентификатор"
         },
         {
+          "name": "LABEL",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Название поля по умолчанию. Метод подставляет его во все подписи EDIT_FORM_LABEL, LIST_COLUMN_LABEL, LIST_FILTER_LABEL, ERROR_MESSAGE, HELP_MESSAGE для языков, где не задано свое значение. Передавайте строку, на массив метод вернет ошибку INTERNAL_SERVER_ERROR. Если LABEL не передан, вместо него используется код поля FIELD_NAME"
+        },
+        {
           "name": "EDIT_FORM_LABEL",
           "type": "object",
           "base": "object",
@@ -52,25 +59,46 @@
           "description": "Подпись в форме редактирования (подробное описание)"
         },
         {
-          "name": "LABEL",
-          "type": "string",
-          "base": "string",
+          "name": "LIST_COLUMN_LABEL",
+          "type": "object",
+          "base": "object",
           "required": false,
-          "description": "Название пользовательского поля"
+          "description": "Заголовок колонки в списке задач. Формат как у EDIT_FORM_LABEL"
+        },
+        {
+          "name": "LIST_FILTER_LABEL",
+          "type": "object",
+          "base": "object",
+          "required": false,
+          "description": "Подпись поля в фильтре списка. Формат как у EDIT_FORM_LABEL"
+        },
+        {
+          "name": "ERROR_MESSAGE",
+          "type": "object",
+          "base": "object",
+          "required": false,
+          "description": "Текст ошибки при неверном значении поля. Формат как у EDIT_FORM_LABEL"
+        },
+        {
+          "name": "HELP_MESSAGE",
+          "type": "object",
+          "base": "object",
+          "required": false,
+          "description": "Подсказка к полю. Формат как у EDIT_FORM_LABEL"
         },
         {
           "name": "SORT",
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Сортировка"
+          "description": "Порядок сортировки поля. По умолчанию — 100"
         },
         {
           "name": "MULTIPLE",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Множественное значение. Возможные значения: - Y — множественное - N — единственное Применяется для типов string, double, datetime. Для типа boolean всегда используется N",
+          "description": "Множественное значение. Возможные значения: - Y — множественное - N — единственное По умолчанию — N. Применяется для типов string, double, datetime. Для типа boolean всегда используется N. После создания поля изменить нельзя",
           "values": [
             {
               "value": "Y",
@@ -78,7 +106,7 @@
             },
             {
               "value": "N",
-              "title": "единственное Применяется для типов string, double, datetime"
+              "title": "единственное"
             }
           ]
         },
@@ -87,15 +115,83 @@
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Обязательное значение. Возможные значения: - Y — обязательно - N — не обязательное",
+          "description": "Обязательное значение. Возможные значения: - Y — обязательное - N — необязательное По умолчанию — N",
           "values": [
             {
               "value": "Y",
-              "title": "обязательно"
+              "title": "обязательное"
             },
             {
               "value": "N",
-              "title": "не обязательное"
+              "title": "необязательное"
+            }
+          ]
+        },
+        {
+          "name": "SHOW_FILTER",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Показывать поле в фильтре списка задач. Возможные значения: - Y — показывать - N — не показывать По умолчанию — N",
+          "values": [
+            {
+              "value": "Y",
+              "title": "показывать"
+            },
+            {
+              "value": "N",
+              "title": "не показывать"
+            }
+          ]
+        },
+        {
+          "name": "SHOW_IN_LIST",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Показывать поле в списке задач. Возможные значения: - Y — показывать - N — не показывать По умолчанию — Y",
+          "values": [
+            {
+              "value": "Y",
+              "title": "показывать"
+            },
+            {
+              "value": "N",
+              "title": "не показывать"
+            }
+          ]
+        },
+        {
+          "name": "EDIT_IN_LIST",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Разрешить пользователю редактировать значение поля. Возможные значения: - Y — разрешить - N — запретить По умолчанию — Y",
+          "values": [
+            {
+              "value": "Y",
+              "title": "разрешить"
+            },
+            {
+              "value": "N",
+              "title": "запретить"
+            }
+          ]
+        },
+        {
+          "name": "IS_SEARCHABLE",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Учитывать значения поля в поиске. Возможные значения: - Y — учитывать - N — не учитывать По умолчанию — N",
+          "values": [
+            {
+              "value": "Y",
+              "title": "учитывать"
+            },
+            {
+              "value": "N",
+              "title": "не учитывать"
             }
           ]
         },

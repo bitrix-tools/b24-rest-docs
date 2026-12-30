@@ -4,14 +4,14 @@
   "scope": "crm",
   "kind": "write",
   "title": "Удалить триггер crm.automation.trigger.delete",
-  "permissions": "администратор с доступом к CRM в контексте приложения",
+  "permissions": "администратор",
   "params": [
     {
       "name": "CODE",
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Внутренний уникальный (в рамках приложения) идентификатор триггера. Должен соответствовать маске [a-z0-9\\.\\-_]"
+      "description": "Код триггера, который приложение передало при регистрации, например call_done"
     }
   ],
   "defs": {},
@@ -37,7 +37,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Вовзращает true, если удалено успешно"
+      "description": "true, если триггер удален"
     },
     {
       "name": "time",
@@ -48,8 +48,5 @@
     }
   ],
   "page": "/api-reference/crm/automation/triggers/crm-automation-trigger-delete.html",
-  "executable": false,
-  "requestExample": {
-    "CODE": "c5u4m"
-  }
+  "executable": false
 }

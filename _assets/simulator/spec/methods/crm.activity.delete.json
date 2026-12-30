@@ -4,14 +4,14 @@
   "scope": "crm",
   "kind": "write",
   "title": "Удалить дело crm.activity.delete",
-  "permissions": "любой пользователь с правом на удаление дела",
+  "permissions": "любой пользователь с правом на удаление основного связанного элемента CRM",
   "params": [
     {
       "name": "id",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор дела в таймлайне, например 999"
+      "description": "Идентификатор дела в таймлайне — положительное целое число, например 999"
     }
   ],
   "defs": {},
@@ -19,6 +19,9 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/timeline/activities/activity-base/crm-activity-delete.md"
+  },
+  "deprecated": {
+    "successor": "crm.activity.delete"
   },
   "resultExample": {
     "result": true,
@@ -39,7 +42,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат операции. Возвращает true если дело успешно удалено, иначе — false"
+      "description": "Результат операции. При успешном удалении возвращает true. Если удалить дело не удалось, метод возвращает ошибку"
     },
     {
       "name": "time",

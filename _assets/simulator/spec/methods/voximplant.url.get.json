@@ -5,58 +5,7 @@
   "kind": "read",
   "title": "Получить ссылки для навигации по страницам телефонии voximplant.url.get",
   "permissions": "любой пользователь",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Объект со ссылками на страницы телефонии",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "detail_statistics",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Ссылка на страницу детальной статистики"
-    },
-    {
-      "name": "buy_connector",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Ссылка на страницу покупки SIP-коннектора"
-    },
-    {
-      "name": "edit_config",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Ссылка на страницу редактирования подключенной линии. Вместо #CONFIG_ID# нужно подставить идентификатор настройки"
-    },
-    {
-      "name": "lines",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Ссылка на страницу списка линий"
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -87,35 +36,7 @@
       "type": "object",
       "base": "object",
       "required": "unknown",
-      "description": "Объект со ссылками на страницы телефонии"
-    },
-    {
-      "name": "detail_statistics",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Ссылка на страницу детальной статистики"
-    },
-    {
-      "name": "buy_connector",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Ссылка на страницу покупки SIP-коннектора"
-    },
-    {
-      "name": "edit_config",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Ссылка на страницу редактирования подключенной линии. Вместо #CONFIG_ID# нужно подставить идентификатор настройки"
-    },
-    {
-      "name": "lines",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Ссылка на страницу списка линий"
+      "description": "Объект со ссылками на страницы телефонии (подробное описание)"
     },
     {
       "name": "time",

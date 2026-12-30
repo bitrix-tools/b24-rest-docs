@@ -21,7 +21,7 @@
     "file": "api-reference/crm/deals/crm-deal-get.md"
   },
   "deprecated": {
-    "successor": "crm.item.get"
+    "successor": "crm.deal.get"
   },
   "resultExample": {
     "result": {

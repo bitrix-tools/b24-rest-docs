@@ -4,14 +4,14 @@
   "scope": "crm",
   "kind": "read",
   "title": "Получить информацию о деле по идентификатору crm.activity.get",
-  "permissions": "любой пользователь",
+  "permissions": "любой пользователь с правом чтения дела",
   "params": [
     {
       "name": "id",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор дела в таймлайне, например 999"
+      "description": "Идентификатор дела в таймлайне — положительное целое число, например 999"
     }
   ],
   "defs": {},
@@ -19,6 +19,9 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/timeline/activities/activity-base/crm-activity-get.md"
+  },
+  "deprecated": {
+    "successor": "crm.activity.get"
   },
   "resultExample": {
     "result": {
@@ -79,7 +82,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа. Значения для поля result соответствуют полям объекта"
+      "description": "Объект с данными дела. Описание полей — в справочнике полей объекта. Если к делу прикреплены файлы, метод возвращает их в поле FILES для хранилища Битрикс24.Диск или в поле WEBDAV_ELEMENTS для хранилища WebDAV. Поле STORAGE_ELEMENT_IDS из ответа удаляется"
     },
     {
       "name": "time",
@@ -92,20 +95,19 @@
   "page": "/api-reference/crm/timeline/activities/activity-base/crm-activity-get.html",
   "executable": false,
   "entityFields": [
-    "ASSOCIATED_ENTITY_ID",
     "COMMUNICATIONS",
+    "COMPLETED",
     "DEADLINE",
     "DESCRIPTION",
     "DESCRIPTION_TYPE",
     "DIRECTION",
     "END_TIME",
     "FILES",
-    "IS_INCOMING_CHANNEL",
     "LOCATION",
     "NOTIFY_TYPE",
+    "NOTIFY_VALUE",
     "ORIGINATOR_ID",
     "ORIGIN_ID",
-    "ORIGIN_VERSION",
     "OWNER_ID",
     "OWNER_TYPE_ID",
     "PRIORITY",

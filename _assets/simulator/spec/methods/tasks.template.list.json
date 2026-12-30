@@ -1,0 +1,180 @@
+{
+  "$v": 1,
+  "method": "tasks.template.list",
+  "scope": "task",
+  "kind": "read",
+  "title": "Получить список шаблонов задач tasks.template.list",
+  "permissions": "любой пользователь",
+  "params": [
+    {
+      "name": "params",
+      "type": "object",
+      "base": "object",
+      "required": "unknown",
+      "description": "Параметры выборки (подробное описание). Если не передать params, метод вернет все доступные шаблоны со всеми полями",
+      "ref": "#/defs/paramsFields"
+    },
+    {
+      "name": "start",
+      "type": "integer",
+      "base": "integer",
+      "required": "unknown",
+      "description": "Параметр для управления постраничной навигацией. Размер страницы результатов всегда статичный — 50 записей. Чтобы выбрать вторую страницу результатов, передайте значение 50. Чтобы выбрать третью страницу результатов — значение 100 и так далее. Формула расчета значения параметра start: start = (N - 1) * 50, где N — номер нужной страницы"
+    }
+  ],
+  "defs": {
+    "paramsFields": {
+      "dynamic": {
+        "allowed": false,
+        "ufAllowed": true,
+        "note": "Пользовательские поля UF_* в схеме не описаны"
+      },
+      "fields": [
+        {
+          "name": "select",
+          "type": "array",
+          "base": "array",
+          "required": "unknown",
+          "description": "Массив полей, которые нужно вернуть. Пользовательские поля UF_*, поля SE_CHECKLIST, SE_ACCESS, SE_TAG и BASE_TEMPLATE_ID в select указать нельзя. Метод возвращает их, только если select не передан. Значение * не поддерживается: метод вернет ошибку 140. Чтобы получить все поля, не передавайте select"
+        },
+        {
+          "name": "filter",
+          "type": "object",
+          "base": "object",
+          "required": "unknown",
+          "description": "Объект для фильтрации шаблонов в формате {\"поле_1\": \"значение\", \"поле_2\": \"значение\"}. Перед названием поля можно указать оператор: - ! — не равно - > — больше - >= — больше либо равно - < — меньше - <= — меньше либо равно - % — содержит подстроку Например, {\">ID\": 70, \"REPLICATE\": \"N\"} выберет шаблоны с идентификатором больше 70 без повторения"
+        },
+        {
+          "name": "order",
+          "type": "object",
+          "base": "object",
+          "required": "unknown",
+          "description": "Объект для сортировки в формате {\"поле_1\": \"значение\", \"поле_2\": \"значение\"}. Возможные значения: - ASC — по возрастанию - DESC — по убыванию Если указать другое значение, метод вернет пустой список",
+          "values": [
+            {
+              "value": "ASC",
+              "title": "по возрастанию"
+            },
+            {
+              "value": "DESC",
+              "title": "по убыванию"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "requiredConvention": false,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/tasks/template/tasks-template-list.md"
+  },
+  "resultExample": {
+    "result": {
+      "task_templates": {
+        "77": {
+          "ID": 77,
+          "TITLE": "Шаблон для проверки чек-листа",
+          "CREATED_BY": "1",
+          "RESPONSIBLE_ID": "1",
+          "ACCOMPLICES": [],
+          "AUDITORS": [],
+          "REPLICATE": "N",
+          "GROUP_ID": null
+        }
+      }
+    },
+    "total": 1,
+    "time": {
+      "start": 1795003871,
+      "finish": 1795003871.889437,
+      "duration": 0.8894369602203369,
+      "processing": 0,
+      "date_start": "2026-11-18T15:11:11+03:00",
+      "date_finish": "2026-11-18T15:11:11+03:00",
+      "operating_reset_at": 1795004280,
+      "operating": 0.1682889461517334
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": "unknown",
+      "description": "Корневой элемент ответа (подробное описание)"
+    },
+    {
+      "name": "next",
+      "type": "integer",
+      "base": "integer",
+      "required": "unknown",
+      "description": "Значение start для следующей страницы. Возвращается, если в выборке есть еще записи"
+    },
+    {
+      "name": "total",
+      "type": "integer",
+      "base": "integer",
+      "required": "unknown",
+      "description": "Общее количество шаблонов, которые подходят под фильтр и доступны пользователю"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": "unknown",
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/tasks/template/tasks-template-list.html",
+  "executable": false,
+  "entityFields": [
+    "77",
+    "ACCOMPLICES",
+    "AUDITORS",
+    "BASE_TEMPLATE_ID",
+    "CREATED_BY",
+    "DEADLINE_AFTER",
+    "DEPENDS_ON",
+    "DESCRIPTION",
+    "END_DATE_PLAN_AFTER",
+    "GROUP_ID",
+    "MULTITASK",
+    "PARENT_ID",
+    "PRIORITY",
+    "REPLICATE",
+    "REPLICATE_PARAMS",
+    "RESPONSIBLES",
+    "RESPONSIBLE_ID",
+    "SITE_ID",
+    "START_DATE_PLAN_AFTER",
+    "TASK_CONTROL",
+    "TITLE",
+    "TPARAM_TYPE",
+    "UF_*",
+    "UF_CRM_TASK",
+    "UF_TASK_WEBDAV_FILES"
+  ],
+  "requestExample": {
+    "params": {
+      "select": [
+        "ID",
+        "TITLE",
+        "CREATED_BY",
+        "RESPONSIBLE_ID",
+        "ACCOMPLICES",
+        "AUDITORS",
+        "REPLICATE",
+        "GROUP_ID"
+      ],
+      "filter": {
+        "CREATED_BY": 1,
+        "REPLICATE": "N"
+      },
+      "order": {
+        "ID": "DESC"
+      }
+    },
+    "start": 0
+  }
+}

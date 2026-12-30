@@ -32,7 +32,7 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Код поля, который нужно добавить в поиск дубликатов. Например TITLE, RQ.RU.NAME, UF_CRM_1750854801. Получить список доступных полей можно методом crm.duplicate.volatileType.fields"
+      "description": "Код поля, который нужно добавить в поиск дубликатов. Например, TITLE, RQ.RU.NAME, UF_CRM_1750854801. Получить список доступных полей можно методом crm.duplicate.volatileType.fields"
     }
   ],
   "defs": {},
@@ -43,7 +43,7 @@
   },
   "resultExample": {
     "result": {
-      "id": 3355
+      "id": 33554432
     },
     "time": {
       "start": 1750934251.736599,
@@ -58,11 +58,11 @@
   },
   "returns": [
     {
-      "name": "id",
-      "type": "integer",
-      "base": "integer",
+      "name": "result",
+      "type": "object",
+      "base": "object",
       "required": false,
-      "description": "Идентификатор записи для поля, добавленного в поиск дубликатов"
+      "description": "Объект с идентификатором записи. Структура описана ниже"
     },
     {
       "name": "time",

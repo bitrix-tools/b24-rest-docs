@@ -1,0 +1,66 @@
+{
+  "$v": 1,
+  "method": "catalog.catalog.delete",
+  "scope": "catalog",
+  "kind": "write",
+  "title": "Удалить торговый каталог catalog.catalog.delete",
+  "permissions": "администратор",
+  "params": [
+    {
+      "name": "id",
+      "type": "integer",
+      "base": "integer",
+      "required": true,
+      "description": "Идентификатор торгового каталога, который нужно удалить. Каталог вариаций удалить нельзя. Проверить, является ли каталог каталогом вариаций, можно методом catalog.catalog.isoffers. Идентификатор можно получить методом catalog.catalog.list"
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/catalog/catalog/catalog-catalog-delete.md"
+  },
+  "resultExample": {
+    "result": {
+      "result": true
+    },
+    "time": {
+      "start": 1792667024,
+      "finish": 1792667024.923414,
+      "duration": 0.9234139919281006,
+      "processing": 0,
+      "date_start": "2026-10-22T14:03:44+03:00",
+      "date_finish": "2026-10-22T14:03:44+03:00",
+      "operating_reset_at": 1792667580,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с результатом удаления"
+    },
+    {
+      "name": "result.result",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Значение true, если инфоблок больше не является торговым каталогом"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/catalog/catalog/catalog-catalog-delete.html",
+  "executable": false,
+  "requestExample": {
+    "id": 87
+  }
+}

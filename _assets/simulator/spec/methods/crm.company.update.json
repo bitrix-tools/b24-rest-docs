@@ -17,8 +17,8 @@
       "name": "fields",
       "type": "object",
       "base": "object",
-      "required": true,
-      "description": "Объект формата: где: - field_n — название поля - value_n — новое значение поля Список доступных полей описан в методе crm.company.fields. Некорректное поле в fields будет проигнорировано",
+      "required": false,
+      "description": "Объект формата: где: - field_n — название поля - value_n — новое значение поля Список доступных полей описан ниже, полный список можно получить методом crm.company.fields. Некорректное поле в fields будет проигнорировано. Если не передать fields, метод вернет true и не изменит поля компании",
       "ref": "#/defs/fieldsFields"
     },
     {
@@ -26,21 +26,8 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект, содержащий набор дополнительных параметров: - REGISTER_SONET_EVENT — отправить уведомление ответственному - REGISTER_HISTORY_EVENT — регистрировать событие в истории. Возможные значения: - Y — да - N — нет",
-      "values": [
-        {
-          "value": "Y",
-          "title": "да"
-        },
-        {
-          "value": "N",
-          "title": "нет"
-        }
-      ],
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
+      "description": "Объект, содержащий набор дополнительных параметров. Структура и возможные значения описаны ниже",
+      "ref": "#/defs/paramsFields"
     }
   ],
   "defs": {
@@ -134,10 +121,10 @@
         },
         {
           "name": "CONTACT_ID",
-          "type": "crm_contact",
-          "base": "integer",
+          "type": "crm_contact[]",
+          "base": "array",
           "required": false,
-          "description": "Контакт. Множественное"
+          "description": "Массив идентификаторов связанных контактов, например [13, 15]. Переданный массив заменяет текущий набор связей, пустой массив отвязывает все контакты"
         },
         {
           "name": "ORIGINATOR_ID",
@@ -210,7 +197,7 @@
           "type": "unknown",
           "base": "any",
           "required": false,
-          "description": "Поля связей. Если на портале есть смарт-процессы, связанные с компаниями, для каждого такого смарт-процесса существует поле, хранящее связь между этим смарт-процессом и компанией. Само поле хранит идентификатор элемента такого смарт-процесса"
+          "description": "Поля связей. Если в Битрикс24 есть смарт-процессы, связанные с компаниями, для каждого такого смарт-процесса существует поле, хранящее связь между этим смарт-процессом и компанией. Само поле хранит идентификатор элемента такого смарт-процесса"
         },
         {
           "name": "PHONE",
@@ -252,7 +239,50 @@
           "type": "unknown",
           "base": "any",
           "required": false,
-          "description": "Пользовательские поля. Например, UF_CRM_25534736. В зависимости от настроек портала у компаний может быть набор пользовательских полей определенных типов. Добавить пользовательское поле в компанию можно с помощью метода crm.company.userfield.add"
+          "description": "Пользовательские поля. Например, UF_CRM_25534736. В зависимости от настроек Битрикс24 у компаний может быть набор пользовательских полей определенных типов. Добавить пользовательское поле в компанию можно с помощью метода crm.company.userfield.add"
+        }
+      ]
+    },
+    "paramsFields": {
+      "dynamic": {
+        "allowed": false,
+        "ufAllowed": true,
+        "note": "Пользовательские поля UF_* в схеме не описаны"
+      },
+      "fields": [
+        {
+          "name": "REGISTER_SONET_EVENT",
+          "type": "boolean",
+          "base": "boolean",
+          "required": false,
+          "description": "Регистрировать уведомление при изменении ответственного. Возможные значения: - Y — да - N — нет По умолчанию N",
+          "values": [
+            {
+              "value": "Y",
+              "title": "да"
+            },
+            {
+              "value": "N",
+              "title": "нет"
+            }
+          ]
+        },
+        {
+          "name": "REGISTER_HISTORY_EVENT",
+          "type": "boolean",
+          "base": "boolean",
+          "required": false,
+          "description": "Записывать ли обновление компании в историю. Возможные значения: - Y — да - N — нет По умолчанию Y",
+          "values": [
+            {
+              "value": "Y",
+              "title": "да"
+            },
+            {
+              "value": "N",
+              "title": "нет"
+            }
+          ]
         }
       ]
     }
@@ -263,7 +293,7 @@
     "file": "api-reference/crm/companies/crm-company-update.md"
   },
   "deprecated": {
-    "successor": "crm.item.update"
+    "successor": "crm.company.update"
   },
   "resultExample": {
     "result": true,
@@ -295,5 +325,17 @@
     }
   ],
   "page": "/api-reference/crm/companies/crm-company-update.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "id": 43,
+    "fields": {
+      "CURRENCY_ID": "RUB",
+      "REVENUE": 500000,
+      "EMPLOYEES": "EMPLOYEES_3"
+    },
+    "params": {
+      "REGISTER_SONET_EVENT": "Y",
+      "REGISTER_HISTORY_EVENT": "Y"
+    }
+  }
 }

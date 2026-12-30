@@ -83,49 +83,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект с данными ответа"
-    },
-    {
-      "name": "chats[]",
-      "type": "array",
-      "base": "array",
-      "required": false,
-      "description": "Массив чатов, связанных с отделом или командой. Описание полей коммуникации"
-    },
-    {
-      "name": "chatsNoAccess",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Количество связанных чатов, недоступных текущему пользователю"
-    },
-    {
-      "name": "channels[]",
-      "type": "array",
-      "base": "array",
-      "required": false,
-      "description": "Массив каналов, связанных с отделом или командой. Описание полей коммуникации"
-    },
-    {
-      "name": "channelsNoAccess",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Количество связанных каналов, недоступных текущему пользователю"
-    },
-    {
-      "name": "collabs[]",
-      "type": "array",
-      "base": "array",
-      "required": false,
-      "description": "Массив коллабов, связанных с отделом или командой. Описание полей коммуникации"
-    },
-    {
-      "name": "collabsNoAccess",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Количество связанных коллабов, недоступных текущему пользователю"
+      "description": "Корневой элемент ответа (подробное описание)"
     },
     {
       "name": "time",

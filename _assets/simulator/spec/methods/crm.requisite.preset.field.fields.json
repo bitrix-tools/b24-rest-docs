@@ -1,0 +1,92 @@
+{
+  "$v": 1,
+  "method": "crm.requisite.preset.field.fields",
+  "scope": "crm",
+  "kind": "read",
+  "title": "Получить описание настраиваемых полей шаблона реквизитов crm.requisite.preset.field.fields",
+  "permissions": "пользователь с правом чтения хотя бы одного элемента CRM или смарт-процесса в цифровом рабочем месте",
+  "params": [],
+  "defs": {},
+  "requiredConvention": false,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/crm/requisites/presets/fields/crm-requisite-preset-field-fields.md"
+  },
+  "resultExample": {
+    "result": {
+      "ID": {
+        "type": "integer",
+        "isRequired": false,
+        "isReadOnly": true,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "ID"
+      },
+      "FIELD_NAME": {
+        "type": "string",
+        "isRequired": true,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Имя"
+      },
+      "FIELD_TITLE": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Название в шаблоне"
+      },
+      "SORT": {
+        "type": "integer",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Сортировка"
+      },
+      "IN_SHORT_LIST": {
+        "type": "char",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Показывать в кратком списке"
+      }
+    },
+    "time": {
+      "start": 1716823643.597269,
+      "finish": 1716823643.949143,
+      "duration": 0.35187387466430664,
+      "processing": 0.012942075729370117,
+      "date_start": "2024-05-27T17:27:23+02:00",
+      "date_finish": "2024-05-27T17:27:23+02:00",
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": "unknown",
+      "description": "Объект в формате {\"FIELD_NAME\": {\"type\": \"string\", \"title\": \"Имя\"}}. Ключ — идентификатор поля, значение — объект с атрибутами поля"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": "unknown",
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/crm/requisites/presets/fields/crm-requisite-preset-field-fields.html",
+  "executable": false,
+  "requestExample": {}
+}

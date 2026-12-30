@@ -4,14 +4,14 @@
   "scope": "landing",
   "kind": "write",
   "title": "Снять папку сайта с публикации landing.site.unPublicFolder",
-  "permissions": "пользователь с правом «публикации» сайта",
+  "permissions": "пользователь с правом «публикация» сайта, к которому относится папка",
   "params": [
     {
       "name": "scope",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Внутренний скоуп лендингов. Он не связан с REST-скоупом landing в названии метода. Значение scope должно соответствовать типу сайта (подробное описание)"
+      "description": "Внутренний скоуп лендингов. Он не связан с REST-скоупом landing в названии метода. Возможные значения: KNOWLEDGE, GROUP, VIBE или прежнее MAINPAGE. Для сайтов типов PAGE, STORE и SMN параметр не передают, для VIBE — не передают или передают VIBE либо MAINPAGE. Для баз знаний KNOWLEDGE и GROUP передайте scope, который совпадает с типом сайта (подробное описание)"
     },
     {
       "name": "folderId",

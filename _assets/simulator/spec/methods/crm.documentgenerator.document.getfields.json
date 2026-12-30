@@ -4,7 +4,7 @@
   "scope": "crm",
   "kind": "read",
   "title": "Получить поля документа crm.documentgenerator.document.getfields",
-  "permissions": "пользователь с правом \"изменения\" документов генератора документов",
+  "permissions": "пользователь с правами на просмотр и изменение документов генератора документов и доступом к указанному документу",
   "params": [
     {
       "name": "id",
@@ -18,7 +18,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект формата: где: - field_n — код поля документа - value_n — значение поля values — это временные подстановки поверх текущих значений документа. Метод берет данные документа, накладывает values и пересчитывает поля. Это позволяет проверить результат без изменения самого документа.…",
+      "description": "Объект формата (подробное описание): где: - field_n — код поля документа - value_n — значение поля values — это временные подстановки поверх текущих значений документа. Метод берет данные документа, накладывает values и пересчитывает поля. Это позволяет проверить результат без изменения самого документа.…",
       "ref": "#/defs/valuesFields"
     }
   ],
@@ -64,20 +64,6 @@
           "base": "string",
           "required": false,
           "description": "Email клиента"
-        },
-        {
-          "name": "ProductsProductName",
-          "type": "array",
-          "base": "array",
-          "required": false,
-          "description": "Название товара"
-        },
-        {
-          "name": "ProductsProductQuantity",
-          "type": "array",
-          "base": "array",
-          "required": false,
-          "description": "Количество"
         },
         {
           "name": "TotalSum",

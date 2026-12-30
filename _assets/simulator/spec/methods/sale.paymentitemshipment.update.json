@@ -1,0 +1,100 @@
+{
+  "$v": 1,
+  "method": "sale.paymentitemshipment.update",
+  "scope": "sale",
+  "kind": "write",
+  "title": "Изменить привязку оплаты к отгрузке sale.paymentitemshipment.update",
+  "permissions": "пользователь с правом изменять данные Интернет-магазина",
+  "params": [
+    {
+      "name": "id",
+      "type": "sale_payment_item_shipment.id",
+      "base": "any",
+      "required": true,
+      "description": "Идентификатор привязки оплаты к отгрузке. Получить идентификатор можно методом sale.paymentitemshipment.list"
+    },
+    {
+      "name": "fields",
+      "type": "object",
+      "base": "object",
+      "required": true,
+      "description": "Значения полей для изменения привязки (подробное описание)",
+      "ref": "#/defs/fieldsFields"
+    }
+  ],
+  "defs": {
+    "fieldsFields": {
+      "dynamic": {
+        "allowed": false,
+        "ufAllowed": true,
+        "note": "Пользовательские поля UF_* в схеме не описаны"
+      },
+      "fields": [
+        {
+          "name": "xmlId",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Новый внешний идентификатор привязки. Пустая строка очищает значение: в ответе xmlId станет null"
+        }
+      ]
+    }
+  },
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/sale/payment-item-shipment/sale-payment-item-shipment-update.md"
+  },
+  "resultExample": {
+    "result": {
+      "paymentItemShipment": {
+        "dateInsert": "2026-12-10T11:27:56+03:00",
+        "id": 1181,
+        "paymentId": 1025,
+        "shipmentId": 2471,
+        "xmlId": "1c-shipment-2471-v2"
+      }
+    },
+    "time": {
+      "start": 1796891311.205317,
+      "finish": 1796891311.702843,
+      "duration": 0.4975259304046631,
+      "processing": 0,
+      "date_start": "2026-12-10T11:28:31+03:00",
+      "date_finish": "2026-12-10T11:28:31+03:00",
+      "operating_reset_at": 1796891911,
+      "operating": 0.2617049217224121
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Корневой элемент ответа"
+    },
+    {
+      "name": "paymentItemShipment",
+      "type": "sale_payment_item_shipment",
+      "base": "any",
+      "required": false,
+      "description": "Объект с данными привязки оплаты к отгрузке после изменения"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/sale/payment-item-shipment/sale-payment-item-shipment-update.html",
+  "executable": false,
+  "requestExample": {
+    "id": 1181,
+    "fields": {
+      "xmlId": "1c-shipment-2471-v2"
+    }
+  }
+}

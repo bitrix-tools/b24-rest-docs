@@ -4,7 +4,7 @@
   "scope": "imopenlines",
   "kind": "read",
   "title": "Получить список открытых линий imopenlines.config.list.get",
-  "permissions": "любой пользователь",
+  "permissions": "пользователь с правом просмотра открытых линий",
   "params": [
     {
       "name": "PARAMS",
@@ -36,14 +36,14 @@
           "type": "array",
           "base": "array",
           "required": false,
-          "description": "Массив содержит список полей, которые необходимо выбрать. Можно указывать поля из таблицы Элемент массива result. Поля QUEUE, QUEUE_USERS_FIELDS, CONFIG_QUEUE возвращаются только через OPTIONS"
+          "description": "Массив содержит список полей, которые необходимо выбрать. Можно указывать поля из таблицы Элемент массива result. Чтобы вернуть поле под другим именем, передайте объект в формате {\"псевдоним\": \"поле\"}, например {\"NAME\": \"LINE_NAME\"}. Псевдоним не должен совпадать с названием существующего поля. Поля QUEUE, QUEUE_USERS_FIELDS, CONFIG_QUEUE возвращаются только через OPTIONS"
         },
         {
           "name": "order",
           "type": "object",
           "base": "object",
           "required": false,
-          "description": "Объект для сортировки списка открытых линий в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"} Направление сортировки может принимать значения: - asc — по возрастанию - desc — по убыванию Для field_N используйте поля из таблицы Элемент массива result. Поля QUEUE, QUEUE_USERS_FIELDS, CONFIG_QUEUE не поддерживаются в order"
+          "description": "Объект для сортировки списка открытых линий в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"} Направление сортировки может принимать значения: - ASC — по возрастанию - DESC — по убыванию Для field_N используйте поля из таблицы Элемент массива result. Поля QUEUE, QUEUE_USERS_FIELDS, CONFIG_QUEUE не поддерживаются в order"
         },
         {
           "name": "filter",
@@ -57,14 +57,14 @@
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Количество элементов на страницу. По умолчанию: 50. Максимальное значение: 200"
+          "description": "Количество линий в ответе. Неотрицательное целое число. Если параметр не передан, метод возвращает все линии"
         },
         {
           "name": "offset",
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Смещение для постраничной выборки. По умолчанию: 0"
+          "description": "Количество линий, которые нужно пропустить от начала выборки. Неотрицательное целое число"
         }
       ]
     },
@@ -80,7 +80,7 @@
           "type": "char",
           "base": "char",
           "required": false,
-          "description": "Возвращать очередь операторов. Возможные значения: - Y — да - N — нет",
+          "description": "Возвращать очередь операторов. Возможные значения: - Y — да - N — нет По умолчанию N",
           "values": [
             {
               "value": "Y",
@@ -98,7 +98,7 @@
           "type": "char",
           "base": "char",
           "required": false,
-          "description": "Возвращать очередь линии. Каждый элемент очереди содержит ENTITY_TYPE и ENTITY_ID. Возможные значения: - Y — да - N — нет",
+          "description": "Возвращать очередь линии. Каждый элемент очереди содержит ENTITY_TYPE и ENTITY_ID. Возможные значения: - Y — да - N — нет По умолчанию N",
           "values": [
             {
               "value": "Y",
@@ -116,7 +116,7 @@
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Проверять доступ к линиям по указанному действию из карты прав открытых линий"
+          "description": "Действие для проверки прав. Возможные значения: VIEW, PERFORM, MODIFY. Параметр не влияет на результат: метод всегда возвращает линии, которые пользователь может просматривать"
         }
       ]
     }
@@ -133,21 +133,21 @@
         "LINE_NAME": "Линия поддержки VIP",
         "ACTIVE": "Y",
         "QUEUE": [
-          101,
-          205
+          "101",
+          "205"
         ],
         "QUEUE_USERS_FIELDS": {
           "101": {
             "USER_NAME": "Иван Петров",
             "USER_WORK_POSITION": "Оператор",
             "USER_AVATAR": "https://example.bitrix24.ru/upload/main/a1b/avatar.jpg",
-            "USER_AVATAR_ID": 312
+            "USER_AVATAR_ID": "312"
           },
           "205": {
             "USER_NAME": "Анна Смирнова",
             "USER_WORK_POSITION": null,
             "USER_AVATAR": "",
-            "USER_AVATAR_ID": null
+            "USER_AVATAR_ID": "0"
           }
         },
         "CONFIG_QUEUE": [
@@ -162,14 +162,14 @@
         "LINE_NAME": "Линия продаж",
         "ACTIVE": "Y",
         "QUEUE": [
-          101
+          "101"
         ],
         "QUEUE_USERS_FIELDS": {
           "101": {
             "USER_NAME": "Иван Петров",
             "USER_WORK_POSITION": "Оператор",
             "USER_AVATAR": "https://example.bitrix24.ru/upload/main/a1b/avatar.jpg",
-            "USER_AVATAR_ID": 312
+            "USER_AVATAR_ID": "312"
           }
         },
         "CONFIG_QUEUE": []

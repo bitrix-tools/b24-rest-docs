@@ -37,6 +37,91 @@
   "deprecated": {
     "successor": null
   },
+  "resultExample": {
+    "timeline": [
+      {
+        "id": 321,
+        "typeId": 24,
+        "itemId": 10,
+        "createdTime": "2020-03-26T20:28:57+02:00",
+        "userId": 1,
+        "title": "Выполнено задание",
+        "description": "",
+        "action": "task_complete",
+        "isFixed": false,
+        "data": {
+          "item": {
+            "name": "New name"
+          },
+          "scope": "task",
+          "stageFrom": {
+            "id": 30,
+            "name": "Утверждение бухгалтером"
+          },
+          "stageTo": {
+            "id": 31,
+            "name": "Утверждено"
+          },
+          "fields": [
+            {
+              "name": "UF_RPA_24_NAME",
+              "title": "Название"
+            }
+          ],
+          "task": {
+            "ID": "91",
+            "USER_ID": "1",
+            "WORKFLOW_ID": "5e7cf3e91ef413.27314358",
+            "ACTIVITY": "RpaRequestActivity",
+            "ACTIVITY_NAME": "A79985_79846_49104_50661",
+            "NAME": "Task",
+            "DESCRIPTION": "",
+            "PARAMETERS": {
+              "DOCUMENT_ID": [
+                "rpa",
+                "Bitrix\\Rpa\\Integration\\Bizproc\\Document\\Item",
+                "24:10"
+              ],
+              "TASK_EDIT_URL": "/rpa/task/id/#ID#/",
+              "ACTIONS": [
+                {
+                  "color": "3bc8f5",
+                  "stageId": "31",
+                  "label": "Сохранить"
+                }
+              ],
+              "FIELDS_TO_SHOW": [
+                "UF_RPA_24_NAME",
+                "UF_RPA_24_STRING_MANDATORY"
+              ],
+              "RESPONSIBLE_TYPE": null,
+              "APPROVE_TYPE": null,
+              "FIELDS_TO_SET": [
+                "UF_RPA_24_NAME"
+              ]
+            },
+            "USERS": [
+              1
+            ],
+            "INCOMPLETE_USERS": []
+          }
+        },
+        "createdTimestamp": 1585247337000,
+        "users": {
+          "1": {
+            "id": "1",
+            "name": "Иван",
+            "secondName": "",
+            "lastName": "Иванов",
+            "title": null,
+            "workPosition": "",
+            "fullName": "Иван Иванов",
+            "link": "/company/personal/user/1/"
+          }
+        }
+      }
+    ]
+  },
   "returns": [
     {
       "name": "id",

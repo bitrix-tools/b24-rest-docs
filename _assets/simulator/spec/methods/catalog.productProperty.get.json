@@ -24,7 +24,7 @@
     "result": {
       "productProperty": {
         "active": "Y",
-        "code": "s12",
+        "code": "CATEGORY",
         "colCount": 30,
         "defaultValue": null,
         "fileType": null,
@@ -75,7 +75,7 @@
       "description": "Корневой объект ответа"
     },
     {
-      "name": "productProperty",
+      "name": "result.productProperty",
       "type": "catalog_product_property",
       "base": "any",
       "required": false,

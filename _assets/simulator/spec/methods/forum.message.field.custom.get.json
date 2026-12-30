@@ -1,0 +1,123 @@
+{
+  "$v": 1,
+  "method": "forum.message.field.custom.get",
+  "scope": "forum",
+  "kind": "read",
+  "title": "Получить пользовательское поле сообщений форума forum.message.field.custom.get",
+  "permissions": "любой пользователь",
+  "params": [
+    {
+      "name": "id",
+      "type": "integer",
+      "base": "integer",
+      "required": true,
+      "description": "Идентификатор пользовательского поля. Идентификатор можно получить методом forum.message.field.custom.list"
+    },
+    {
+      "name": "select",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Массив полей, которые нужно вернуть в ответе. Доступные поля: - id — идентификатор поля - entityId — идентификатор объекта - name — код поля - userTypeId — тип поля - xmlId — внешний код - sort — порядок сортировки - isMultiple — признак множественного поля - isMandatory — признак обязательного поля - showFilter — показ в фильтре списка - showInList — показ в списке - editInList — возможность реда…",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/forum/userfield/forum-message-field-custom-get.md"
+  },
+  "resultExample": {
+    "result": {
+      "item": {
+        "id": 6008091,
+        "entityId": "FORUM_MESSAGE",
+        "name": "UF_EXTERNAL_ID",
+        "userTypeId": "string",
+        "xmlId": "EXTERNAL_ID",
+        "sort": 150,
+        "isMultiple": false,
+        "isMandatory": true,
+        "showFilter": "N",
+        "showInList": true,
+        "editInList": true,
+        "isSearchable": true,
+        "settings": {
+          "size": 20,
+          "rows": 1,
+          "regexp": "",
+          "minLength": 0,
+          "maxLength": 0,
+          "defaultValue": ""
+        },
+        "editFormLabel": "Код во внешней системе",
+        "listColumnLabel": null,
+        "listFilterLabel": null,
+        "errorMessage": null,
+        "helpMessage": null
+      }
+    },
+    "time": {
+      "start": 1792670694,
+      "finish": 1792670694.618115,
+      "duration": 0.6181149482727051,
+      "processing": 0,
+      "date_start": "2026-10-22T15:04:54+03:00",
+      "date_finish": "2026-10-22T15:04:54+03:00",
+      "operating_reset_at": 1792671240,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с данными ответа"
+    },
+    {
+      "name": "result.item",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Пользовательское поле. Состав полей зависит от select. Описание полей"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/forum/userfield/forum-message-field-custom-get.html",
+  "executable": false,
+  "entityFields": [
+    "editFormLabel",
+    "editInList",
+    "entityId",
+    "errorMessage",
+    "helpMessage",
+    "id",
+    "isMandatory",
+    "isMultiple",
+    "isSearchable",
+    "listColumnLabel",
+    "listFilterLabel",
+    "name",
+    "settings",
+    "showFilter",
+    "showInList",
+    "sort",
+    "userTypeId",
+    "xmlId"
+  ],
+  "requestExample": {
+    "id": 6008091
+  }
+}

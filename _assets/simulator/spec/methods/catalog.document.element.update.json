@@ -4,21 +4,21 @@
   "scope": "catalog",
   "kind": "write",
   "title": "Обновить товар в документе складского учета catalog.document.element.update",
-  "permissions": "> - пользователь с правом «Создание и редактирование» на тип документа в запросе",
+  "permissions": "пользователь с правом «Создание и редактирование» на документы этого типа и правом «Просмотр и выбор склада» на склады позиции",
   "params": [
     {
       "name": "id",
       "type": "catalog_document_element.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор товара документа, можно получить методом catalog.document.element.list"
+      "description": "Идентификатор товарной позиции. Идентификатор можно получить методом catalog.document.element.list"
     },
     {
       "name": "fields",
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Поля, которые нужно изменить (подробное описание ниже)",
+      "description": "Поля позиции, которые нужно изменить (подробное описание)",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -35,28 +35,28 @@
           "type": "catalog_store.id",
           "base": "any",
           "required": false,
-          "description": "Идентификатор склада-источника, можно получить методом catalog.store.list. Используйте для документов списания. Если параметр не передавать, сохранится текущее значение"
+          "description": "Идентификатор склада списания. Заполняется в документах перемещения и списания. Идентификатор можно получить методом catalog.store.list"
         },
         {
           "name": "storeTo",
           "type": "catalog_store.id",
           "base": "any",
           "required": false,
-          "description": "Идентификатор склада-получателя, можно получить методом catalog.store.list. Подходит для документов поступления и перемещения. Если параметр не передавать, сохранится текущее значение"
+          "description": "Идентификатор склада поступления. Заполняется в документах прихода, оприходования, перемещения и возврата. Идентификатор можно получить методом catalog.store.list"
         },
         {
           "name": "amount",
           "type": "double",
           "base": "number",
           "required": false,
-          "description": "Количество товара в единицах учета документа. Если параметр не передавать, сохранится текущее значение"
+          "description": "Количество товара. Значение, которое не является числом, метод сохраняет как null без ошибки — прежнее количество стирается"
         },
         {
           "name": "purchasingPrice",
           "type": "double",
           "base": "number",
           "required": false,
-          "description": "Закупочная цена в валюте документа. Если параметр не передавать, сохранится текущее значение"
+          "description": "Закупочная цена за единицу в валюте документа. Значение, которое не является числом, метод сохраняет как 0 без ошибки"
         }
       ]
     }
@@ -70,21 +70,22 @@
     "result": {
       "documentElement": {
         "amount": 12,
-        "docId": 64,
-        "elementId": 312,
-        "id": 148,
+        "docId": 371,
+        "elementId": 6595,
+        "id": 101,
         "purchasingPrice": 1180,
         "storeFrom": null,
-        "storeTo": 2
+        "storeTo": 43
       }
     },
     "time": {
-      "start": 1759482203.22173,
-      "finish": 1759482203.33928,
-      "duration": 0.11754989624023438,
-      "processing": 0.02244114875793457,
-      "date_start": "2025-11-02T12:23:23+03:00",
-      "date_finish": "2025-11-02T12:23:23+03:00",
+      "start": 1793883948,
+      "finish": 1793883948.402954,
+      "duration": 0.4029541015625,
+      "processing": 0,
+      "date_start": "2026-11-05T16:05:48+03:00",
+      "date_finish": "2026-11-05T16:05:48+03:00",
+      "operating_reset_at": 1793884500,
       "operating": 0
     }
   },
@@ -97,28 +98,28 @@
       "description": "Корневой элемент ответа"
     },
     {
-      "name": "documentElement",
+      "name": "result.documentElement",
       "type": "catalog_document_element",
       "base": "any",
       "required": false,
-      "description": "Обновленные данные товара документа."
+      "description": "Объект со всеми полями позиции после изменения. Незаполненные поля приходят со значением null"
     },
     {
       "name": "time",
       "type": "time",
       "base": "object",
       "required": false,
-      "description": "Служебная информация о времени обработки запроса."
+      "description": "Информация о времени выполнения запроса"
     }
   ],
   "page": "/api-reference/catalog/document/document-element/catalog-document-element-update.html",
   "executable": false,
   "requestExample": {
-    "id": 148,
+    "id": 101,
     "fields": {
       "amount": 12,
       "purchasingPrice": 1180,
-      "storeTo": 2
+      "storeTo": 43
     }
   }
 }

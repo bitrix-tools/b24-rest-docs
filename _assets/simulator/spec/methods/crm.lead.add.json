@@ -352,7 +352,7 @@
     "file": "api-reference/crm/leads/crm-lead-add.md"
   },
   "deprecated": {
-    "successor": "crm.item.add"
+    "successor": "crm.lead.add"
   },
   "resultExample": {
     "result": 3465,

@@ -4,14 +4,14 @@
   "scope": "crm",
   "kind": "read",
   "title": "Получить список пользовательских типов crm.type.list",
-  "permissions": "любой пользователь с административным доступом к разделу CRM",
+  "permissions": "администратор CRM или пользователь с правом «Управление смарт-процессами» в настройках прав CRM. Для смарт-процессов цифрового рабочего места — администратор этого рабочего места или пользователь с таким же правом в нем",
   "params": [
     {
       "name": "order",
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект формата: { field_1: value_1, field_2: value_2, ..., field_n: value_n }, где field_n: название поля по которому будет произведена сортировка выборки смарт-процессов value_n: значение типа string, равное: ASC — сортировка по возрастанию DESC — сортировка по убыванию Возможные значения для field соответствуют полям объекта type",
+      "description": "Объект формата: { field_1: value_1, field_2: value_2, ..., field_n: value_n }, где field_n: название поля, по которому будет произведена сортировка выборки смарт-процессов value_n: значение типа string, равное: ASC — сортировка по возрастанию DESC — сортировка по убыванию Доступные поля можно получить методом crm.type.fields. Описание полей приведено в разделе type",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -22,7 +22,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект формата: { field_1: value_1, field_2: value_2, ..., field_n: value_n }, где field_n: название поля по которому будет отфильтрована выборка смарт-процессов value_n: значение фильтра Возможные значения для field соответствуют полям объекта type Фильтр может иметь неограниченную вложенность и количество условий. По умолчанию все условия соединяются друг с другом как AND (логическое И).…",
+      "description": "Объект формата: { field_1: value_1, field_2: value_2, ..., field_n: value_n }, где field_n: название поля, по которому будет отфильтрована выборка смарт-процессов value_n: значение фильтра Доступные поля можно получить методом crm.type.fields.…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -33,7 +33,7 @@
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Параметр используется для управления постраничной навигацией. Размер страницы результатов всегда статичный — 50 записей. Чтобы выбрать вторую страницу результатов, передайте значение 50. Чтобы выбрать третью страницу результатов — значение 100 и так далее. Формула расчета значения параметра start: start = (N-1) * 50, где N — номер нужной страницы"
+      "description": "Параметр используется для управления постраничной навигацией. Размер страницы результатов всегда статичный — 50 записей. По умолчанию start = 0. Формула расчета значения параметра start: start = (N-1) * 50, где N — номер нужной страницы. Можно передать значение next из предыдущего ответа"
     }
   ],
   "defs": {},
@@ -175,11 +175,11 @@
       "description": "Корневой элемент ответа. Содержит единственный ключ types"
     },
     {
-      "name": "types",
+      "name": "result.types",
       "type": "type[]",
       "base": "array",
       "required": false,
-      "description": "Список смарт-процессов, каждый из которых соответствует структуре объекта type"
+      "description": "Список настроек смарт-процессов без полей relations и linkedUserFields. Чтобы получить настройки отдельного смарт-процесса, используйте crm.type.get"
     },
     {
       "name": "time",
@@ -189,11 +189,18 @@
       "description": "Информация о времени выполнения запроса"
     },
     {
+      "name": "next",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Смещение следующей страницы. Возвращается, если есть следующая страница и start не равен -1; передайте его в start"
+    },
+    {
       "name": "total",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Общее количество найденных записей"
+      "description": "Общее количество найденных записей. Не возвращается при start = -1"
     }
   ],
   "page": "/api-reference/crm/universal/user-defined-object-types/crm-type-list.html",
@@ -204,6 +211,7 @@
     "createdTime",
     "customSectionId",
     "customSections",
+    "daysBeforeClose",
     "entityTypeId",
     "id",
     "isAutomationEnabled",
@@ -215,9 +223,12 @@
     "isDocumentsEnabled",
     "isExternal",
     "isLinkWithProductsEnabled",
+    "isMultifieldsEnabled",
     "isMycompanyEnabled",
     "isObserversEnabled",
     "isPaymentsEnabled",
+    "isPersonEnabled",
+    "isRecurringEnabled",
     "isRecyclebinEnabled",
     "isSetOpenPermissions",
     "isSourceEnabled",
@@ -230,11 +241,19 @@
     "updatedTime"
   ],
   "requestExample": {
-    "filter": {
-      "isAutomationEnabled": "Y",
-      "isBizProcEnabled": "Y",
-      "isCategoriesEnabled": "Y",
-      "isClientEnabled": "Y"
+    "filter": [
+      {
+        "0": {
+          "%title": "5"
+        },
+        "1": {
+          "%title": "0"
+        },
+        "logic": "OR"
+      }
+    ],
+    "order": {
+      "id": "DESC"
     }
   }
 }

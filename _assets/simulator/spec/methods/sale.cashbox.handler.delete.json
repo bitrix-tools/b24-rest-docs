@@ -11,7 +11,7 @@
       "type": "sale_cashbox_handler.ID",
       "base": "any",
       "required": true,
-      "description": "Идентификатор удаляемого обработчика"
+      "description": "Идентификатор обработчика. Получить идентификатор можно методом sale.cashbox.handler.list"
     }
   ],
   "defs": {},
@@ -39,7 +39,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат удаления REST-обработчика кассы"
+      "description": "true, если обработчик удален"
     },
     {
       "name": "time",

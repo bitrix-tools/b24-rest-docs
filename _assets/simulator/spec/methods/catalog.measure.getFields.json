@@ -1,0 +1,91 @@
+{
+  "$v": 1,
+  "method": "catalog.measure.getFields",
+  "scope": "catalog",
+  "kind": "read",
+  "title": "Получить доступные поля единиц измерения catalog.measure.getFields",
+  "permissions": "пользователь с правом «Просмотр каталога товаров» или «Просмотр и выбор склада»",
+  "params": [],
+  "defs": {},
+  "requiredConvention": false,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/catalog/measure/catalog-measure-get-fields.md"
+  },
+  "resultExample": {
+    "result": {
+      "measure": {
+        "code": {
+          "isImmutable": false,
+          "isReadOnly": false,
+          "isRequired": true,
+          "type": "integer"
+        },
+        "id": {
+          "isImmutable": false,
+          "isReadOnly": true,
+          "isRequired": false,
+          "type": "integer"
+        },
+        "isDefault": {
+          "isImmutable": false,
+          "isReadOnly": false,
+          "isRequired": false,
+          "type": "char"
+        },
+        "measureTitle": {
+          "isImmutable": false,
+          "isReadOnly": false,
+          "isRequired": true,
+          "type": "string"
+        },
+        "symbol": {
+          "isImmutable": false,
+          "isReadOnly": false,
+          "isRequired": false,
+          "type": "string"
+        },
+        "symbolIntl": {
+          "isImmutable": false,
+          "isReadOnly": false,
+          "isRequired": false,
+          "type": "string"
+        },
+        "symbolLetterIntl": {
+          "isImmutable": false,
+          "isReadOnly": false,
+          "isRequired": false,
+          "type": "string"
+        }
+      }
+    },
+    "time": {
+      "start": 1716552521.40908,
+      "finish": 1716552521.69852,
+      "duration": 0.289434909820557,
+      "processing": 0.011207103729248,
+      "date_start": "2024-05-24T14:08:41+02:00",
+      "date_finish": "2024-05-24T14:08:41+02:00",
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": "unknown",
+      "description": "Результат запроса (подробное описание)"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": "unknown",
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/catalog/measure/catalog-measure-get-fields.html",
+  "executable": false,
+  "requestExample": {}
+}

@@ -4,7 +4,7 @@
   "scope": "rpa",
   "kind": "write",
   "title": "Удалить элемент rpa.item.delete",
-  "permissions": "любой пользователь",
+  "permissions": "автор элемента, администратор портала или пользователь с правом изменять элементы стадии",
   "params": [
     {
       "name": "typeId",

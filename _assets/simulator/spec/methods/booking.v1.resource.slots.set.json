@@ -87,13 +87,6 @@
               "title": "воскресенье"
             }
           ]
-        },
-        {
-          "name": "slotSize",
-          "type": "integer",
-          "base": "integer",
-          "required": true,
-          "description": "Длительность записи в минутах. Значение не может быть отрицательным"
         }
       ]
     }
@@ -146,8 +139,7 @@
           "Wed",
           "Thu",
           "Fri"
-        ],
-        "slotSize": 30
+        ]
       }
     ]
   }

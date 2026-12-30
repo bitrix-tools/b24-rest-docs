@@ -4,7 +4,7 @@
   "scope": "catalog",
   "kind": "write",
   "title": "Изменить свойство товаров или вариаций catalog.productProperty.update",
-  "permissions": "пользователь с правом на просмотр каталога",
+  "permissions": "пользователь с правом на просмотр каталога и правом на изменение инфоблока свойства",
   "params": [
     {
       "name": "id",
@@ -18,7 +18,7 @@
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Набор полей для обновления свойства (подробное описание)",
+      "description": "Объект с полями свойства, которые нужно изменить (подробное описание). Передавайте iblockId и изменяемые поля. Непереданные поля сохраняют текущие значения",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -49,14 +49,14 @@
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Базовый тип свойства. Изменять нельзя"
+          "description": "Базовый тип свойства. Допустимые значения описаны в методе catalog.productProperty.add. Если передать только propertyType, текущий userType проверяется на совместимость с новым типом. Меняйте тип только у свойства без значений: сохраненные значения метод не преобразует"
         },
         {
           "name": "active",
           "type": "char",
           "base": "char",
           "required": false,
-          "description": "Признак активности. Допустимые значения: - Y — да - N — нет",
+          "description": "Признак активности. Допустимые значения: - Y — да - N — нет Любое другое значение, кроме Y, сохраняется как N",
           "values": [
             {
               "value": "Y",
@@ -95,7 +95,7 @@
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Пользовательский тип свойства. Изменять нельзя"
+          "description": "Пользовательский тип свойства. Значение должно подходить к propertyType, список значений описан в методе catalog.productProperty.add. Меняйте тип только у свойства без значений: сохраненные значения метод не преобразует"
         },
         {
           "name": "rowCount",
@@ -318,7 +318,7 @@
       "description": "Корневой объект ответа"
     },
     {
-      "name": "productProperty",
+      "name": "result.productProperty",
       "type": "catalog_product_property",
       "base": "any",
       "required": false,

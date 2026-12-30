@@ -4,14 +4,14 @@
   "scope": "imopenlines",
   "kind": "write",
   "title": "Создать лид на основании диалога imopenlines.crm.lead.create",
-  "permissions": "любой пользователь с правом на доступ к диалогу",
+  "permissions": "оператор, который ведет диалог",
   "params": [
     {
       "name": "CHAT_ID",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор чата открытой линии. Идентификатор можно получить методом imopenlines.session.open или imopenlines.dialog.get"
+      "description": "Числовой идентификатор чата открытой линии без префикса chat. Идентификатор можно получить методом imopenlines.session.open или imopenlines.dialog.get"
     }
   ],
   "defs": {},
@@ -39,7 +39,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Возвращает true, если лид успешно создан"
+      "description": "Возвращает true, если лид или сделка созданы или диалог уже связан с CRM"
     },
     {
       "name": "time",

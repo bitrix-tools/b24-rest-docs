@@ -42,7 +42,7 @@
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Содержимое файла в кодировке Base64. Максимальный размер — 100 МБ"
+          "description": "Содержимое файла в кодировке Base64. Максимальный размер файла после декодирования — 100 МБ"
         },
         {
           "name": "message",
@@ -66,25 +66,25 @@
         "chatId": 4415,
         "date": "2026-08-11T15:28:50+03:00",
         "type": "file",
-        "name": "report.pdf",
-        "extension": "pdf",
-        "size": 35341,
+        "name": "report.txt",
+        "extension": "txt",
+        "size": 12,
         "image": false,
         "status": "done",
         "progress": 100,
         "authorId": 1,
         "authorName": "Иван Иванов",
         "urlPreview": "",
-        "urlShow": "https://mysite.bitrix24.ru/bitrix/services/main/ajax.php?action=disk.api.file.download&SITE_ID=s1&humanRE=1&fileId=9817&exact=N&fileName=report.pdf",
-        "urlDownload": "https://mysite.bitrix24.ru/bitrix/services/main/ajax.php?action=disk.api.file.download&SITE_ID=s1&humanRE=1&fileId=9817&exact=N&fileName=report.pdf",
+        "urlShow": "https://mysite.bitrix24.ru/bitrix/services/main/ajax.php?action=disk.api.file.download&SITE_ID=s1&humanRE=1&fileId=9817&exact=N&fileName=report.txt",
+        "urlDownload": "https://mysite.bitrix24.ru/bitrix/services/main/ajax.php?action=disk.api.file.download&SITE_ID=s1&humanRE=1&fileId=9817&exact=N&fileName=report.txt",
         "viewerAttrs": {
           "viewer": "",
           "viewerType": "code",
-          "src": "https://mysite.bitrix24.ru/bitrix/services/main/ajax.php?action=disk.api.file.download&SITE_ID=s1&humanRE=1&fileId=9817&exact=N&fileName=report.pdf",
+          "src": "https://mysite.bitrix24.ru/bitrix/services/main/ajax.php?action=disk.api.file.download&SITE_ID=s1&humanRE=1&fileId=9817&exact=N&fileName=report.txt",
           "objectId": "9817",
           "viewerGroupBy": "4415",
           "imChatId": 4415,
-          "title": "report.pdf",
+          "title": "report.txt",
           "unifiedLink": "https://mysite.bitrix24.ru/file/5tqNA6utERA5MIWnKpFX",
           "actions": "[{\"type\":\"download\"}]"
         },
@@ -161,7 +161,7 @@
   "requestExample": {
     "dialogId": "chat5",
     "fields": {
-      "name": "report.pdf",
+      "name": "report.txt",
       "content": "SGVsbG8gV29ybGQh",
       "message": "Here is the report"
     }

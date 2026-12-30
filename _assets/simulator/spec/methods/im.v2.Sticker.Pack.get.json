@@ -1,0 +1,108 @@
+{
+  "$v": 1,
+  "method": "im.v2.Sticker.Pack.get",
+  "scope": "im",
+  "kind": "read",
+  "title": "Получить набор стикеров im.v2.Sticker.Pack.get",
+  "permissions": "любой пользователь, кроме гостя",
+  "params": [
+    {
+      "name": "id",
+      "type": "integer",
+      "base": "integer",
+      "required": true,
+      "description": "Идентификатор набора. Для пользовательского набора его возвращает метод im.v2.Sticker.Pack.add в поле pack.id"
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "base": "string",
+      "required": true,
+      "description": "Тип набора: - custom — пользовательский - vendor — встроенный набор Битрикс24"
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/chat-bots/chat-bots-v2/im.v2/stickers/sticker-pack-get.md"
+  },
+  "resultExample": {
+    "result": {
+      "stickers": [
+        {
+          "id": 3,
+          "uri": "https://mysite.bitrix24.ru/upload/im/ad8/ad89da88308cb8f1d25b19a8e060877b/3fee9d5c08aeb7fb0b0c3c34ee382d1e.png",
+          "previewUri": "https://mysite.bitrix24.ru/upload/im/ad8/ad89da88308cb8f1d25b19a8e060877b/3fee9d5c08aeb7fb0b0c3c34ee382d1e.png",
+          "type": "image",
+          "width": 128,
+          "height": 128,
+          "packId": 7,
+          "packType": "custom",
+          "sort": 3
+        },
+        {
+          "id": 5,
+          "uri": "https://mysite.bitrix24.ru/upload/im/87b/87bb7886b009d76215c9b80fc1d058e2/353c8331a9a1224a53e3d409f1646374.png",
+          "previewUri": "https://mysite.bitrix24.ru/upload/im/87b/87bb7886b009d76215c9b80fc1d058e2/353c8331a9a1224a53e3d409f1646374.png",
+          "type": "image",
+          "width": 96,
+          "height": 96,
+          "packId": 7,
+          "packType": "custom",
+          "sort": 5
+        }
+      ],
+      "pack": {
+        "id": 7,
+        "name": "Команда продаж",
+        "type": "custom",
+        "authorId": 1,
+        "isAdded": true
+      }
+    },
+    "time": {
+      "start": 1797236405,
+      "finish": 1797236405.087,
+      "duration": 0.087,
+      "processing": 0,
+      "date_start": "2026-12-14T11:20:05+03:00",
+      "date_finish": "2026-12-14T11:20:05+03:00",
+      "operating_reset_at": 1797237005,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Корневой объект ответа (подробное описание)"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/chat-bots/chat-bots-v2/im.v2/stickers/sticker-pack-get.html",
+  "executable": false,
+  "entityFields": [
+    "height",
+    "id",
+    "packId",
+    "packType",
+    "previewUri",
+    "sort",
+    "type",
+    "uri",
+    "width"
+  ],
+  "requestExample": {
+    "id": 7,
+    "type": "custom"
+  }
+}

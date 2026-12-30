@@ -4,7 +4,7 @@
   "scope": "crm",
   "kind": "write",
   "title": "Установить параметры карточки сделки crm.deal.details.configuration.set",
-  "permissions": "> - пользователь может устанавливать свои личные настройки",
+  "permissions": "> - пользователь — свои личные настройки",
   "params": [
     {
       "name": "scope",
@@ -19,7 +19,7 @@
         },
         {
           "value": "C",
-          "title": "общие настройки По умолчанию — P"
+          "title": "общие настройки"
         }
       ]
     },
@@ -35,7 +35,7 @@
       "type": "section[]",
       "base": "array",
       "required": true,
-      "description": "Список section, описывающий конфигурацию разделов карточки сделки. Структура section описана ниже",
+      "description": "Список разделов карточки сделки (подробное описание). Разделы и поля, которых нет в data, из карточки пропадут",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -63,7 +63,7 @@
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Идентификатор воронки сделок. Можно получить с помощью crm.category.list Если не указан, используется воронка по умолчанию для сделок"
+          "description": "Идентификатор воронки сделок. Можно получить методом crm.category.list с entityTypeId = 2 или crm.deal.category.list в REST 3.0 — идентификаторы совпадают Если не указан, используется воронка по умолчанию для сделок"
         }
       ]
     }
@@ -74,7 +74,7 @@
     "file": "api-reference/crm/deals/custom-form/crm-deal-details-configuration-set.md"
   },
   "deprecated": {
-    "successor": "crm.item.details.configuration.set"
+    "successor": "crm.deal.detailpagelayout.update"
   },
   "resultExample": {
     "result": true,

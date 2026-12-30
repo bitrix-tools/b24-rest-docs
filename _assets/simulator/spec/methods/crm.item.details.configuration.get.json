@@ -45,6 +45,9 @@
   "source": {
     "file": "api-reference/crm/universal/item-details-configuration/crm-item-details-configuration-get.md"
   },
+  "deprecated": {
+    "successor": null
+  },
   "resultExample": {
     "result": [
       {
@@ -163,7 +166,7 @@
       "type": "section[]",
       "base": "array",
       "required": false,
-      "description": "Корневой элемент ответа. Содержит конфигурацию разделов детальной карточки элемента. Возвращает null в случае отсутствия конфигурации"
+      "description": "Корневой элемент ответа. Содержит конфигурацию разделов детальной карточки элемента (подробное описание). Возвращает null, если для выбранной области scope конфигурация не сохранена, например после вызова crm.item.details.configuration.reset. В этом случае карточка показывается по общей конфигурации или по настройкам по умолчанию"
     },
     {
       "name": "time",

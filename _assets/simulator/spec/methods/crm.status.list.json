@@ -11,7 +11,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект формата: - field_n — название поля, по которому будет произведена сортировка элементов справочника - value_n — значение типа string, равное: - ASC — сортировка по возрастанию - DESC — сортировка по убыванию Список полей для сортировки можно узнать методом crm.status.fields",
+      "description": "Объект формата: - field_n — название поля, по которому будет произведена сортировка элементов справочника: ID, ENTITY_ID, STATUS_ID, NAME, SORT, SYSTEM, CATEGORY_ID или SEMANTICS. Регистр названия не важен - value_n — значение типа string, равное: - ASC — сортировка по возрастанию - DESC — сортировка по убыванию Регистр значения не важен, любое значение, кроме ASC, метод считает DESC.…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -22,7 +22,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект формата: - field_n — название поля, по которому будет отфильтрована выборка элементов - value_n — значение фильтра Для полей ENTITY_ID, STATUS_ID, SORT, SEMANTICS передавайте строку. Массивы в этих полях не поддерживаются. Список полей для фильтрации можно узнать методом crm.status.fields",
+      "description": "Объект формата: - field_n — название поля, по которому будет отфильтрована выборка элементов - value_n — значение фильтра Поддерживаемые поля: - ENTITY_ID, STATUS_ID, SORT, SEMANTICS, ID — точное совпадение.…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -34,6 +34,9 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/status/crm-status-list.md"
+  },
+  "deprecated": {
+    "successor": "crm.quote.stage.list"
   },
   "resultExample": {
     "result": [
@@ -48,6 +51,7 @@
         "CATEGORY_ID": null,
         "COLOR": "#39A8EF",
         "SEMANTICS": null,
+        "DESCRIPTION": "",
         "EXTRA": {
           "SEMANTICS": "process",
           "COLOR": "#39A8EF"
@@ -64,6 +68,7 @@
         "CATEGORY_ID": null,
         "COLOR": "#2FC6F6",
         "SEMANTICS": null,
+        "DESCRIPTION": "",
         "EXTRA": {
           "SEMANTICS": "process",
           "COLOR": "#2FC6F6"
@@ -80,6 +85,7 @@
         "CATEGORY_ID": null,
         "COLOR": "#55D0E0",
         "SEMANTICS": null,
+        "DESCRIPTION": "",
         "EXTRA": {
           "SEMANTICS": "process",
           "COLOR": "#55D0E0"
@@ -96,6 +102,7 @@
         "CATEGORY_ID": null,
         "COLOR": "#47E4C2",
         "SEMANTICS": null,
+        "DESCRIPTION": "",
         "EXTRA": {
           "SEMANTICS": "process",
           "COLOR": "#47E4C2"
@@ -112,6 +119,7 @@
         "CATEGORY_ID": null,
         "COLOR": "#FFA900",
         "SEMANTICS": null,
+        "DESCRIPTION": "",
         "EXTRA": {
           "SEMANTICS": "process",
           "COLOR": "#FFA900"
@@ -128,6 +136,7 @@
         "CATEGORY_ID": null,
         "COLOR": "#7BD500",
         "SEMANTICS": "S",
+        "DESCRIPTION": "",
         "EXTRA": {
           "SEMANTICS": "success",
           "COLOR": "#7BD500"
@@ -144,6 +153,7 @@
         "CATEGORY_ID": null,
         "COLOR": "#FF5752",
         "SEMANTICS": "F",
+        "DESCRIPTION": "",
         "EXTRA": {
           "SEMANTICS": "failure",
           "COLOR": "#FF5752"
@@ -160,6 +170,7 @@
         "CATEGORY_ID": null,
         "COLOR": "#FF5752",
         "SEMANTICS": "F",
+        "DESCRIPTION": "",
         "EXTRA": {
           "SEMANTICS": "apology",
           "COLOR": "#FF5752"
@@ -206,6 +217,7 @@
   "entityFields": [
     "CATEGORY_ID",
     "COLOR",
+    "DESCRIPTION",
     "ENTITY_ID",
     "EXTRA",
     "ID",

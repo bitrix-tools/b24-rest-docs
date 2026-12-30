@@ -4,7 +4,7 @@
   "scope": "im",
   "kind": "read",
   "title": "Получить папку хранения файлов чата im.disk.folder.get",
-  "permissions": "участник чата",
+  "permissions": "пользователь с доступом к чату",
   "params": [
     {
       "name": "CHAT_ID",
@@ -18,7 +18,7 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Идентификатор диалога в формате chatXXX, где XXX — идентификатор. Обязателен, если не передан CHAT_ID"
+      "description": "Идентификатор диалога в формате: - chatXXX — чат - sgXXX — чат группы или проекта - XXX — идентификатор пользователя личного чата Обязателен, если не передан CHAT_ID. Если переданы оба параметра, метод берет DIALOG_ID"
     }
   ],
   "defs": {},

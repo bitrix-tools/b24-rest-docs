@@ -11,7 +11,7 @@
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Значения полей для создания соответствия физическому или юридическому лицу",
+      "description": "Поля нового соответствия (подробное описание)",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -35,7 +35,7 @@
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Значение, которому соответствует тип плательщика: физическое или юридическое лицо. - I — физическое лицо - E — юридическое лицо"
+          "description": "Кто платит по этому типу плательщика: - I — физическое лицо - E — юридическое лицо"
         }
       ]
     }
@@ -46,9 +46,11 @@
     "file": "api-reference/sale/business-value-person-domain/sale-business-value-person-domain-add.md"
   },
   "resultExample": {
-    "businessValuePersonDomain": {
-      "domain": "I",
-      "personTypeId": 3
+    "result": {
+      "businessValuePersonDomain": {
+        "domain": "I",
+        "personTypeId": 3
+      }
     },
     "time": {
       "start": 1712325642.686926,
@@ -66,14 +68,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа"
-    },
-    {
-      "name": "businessValuePersonDomain",
-      "type": "sale_business_value_person_domain",
-      "base": "any",
-      "required": false,
-      "description": "Объект с информацией о добавленном соответствии типа плательщика физическому или юридическому лицу"
+      "description": "Корневой элемент ответа (подробное описание)"
     },
     {
       "name": "time",

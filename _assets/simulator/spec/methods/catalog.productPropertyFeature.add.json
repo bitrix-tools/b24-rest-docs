@@ -42,7 +42,7 @@
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Код параметра свойства. Код параметра можно получить методом catalog.productPropertyFeature.getAvailableFeaturesByProperty"
+          "description": "Код параметра свойства. Код параметра можно получить методом catalog.productPropertyFeature.getAvailableFeaturesByProperty. Метод не проверяет, что пара moduleId и featureId есть в списке доступных параметров: запись с несуществующим кодом сохранится без ошибки"
         },
         {
           "name": "isEnabled",
@@ -100,7 +100,7 @@
       "description": "Корневой объект ответа"
     },
     {
-      "name": "productPropertyFeature",
+      "name": "result.productPropertyFeature",
       "type": "catalog_product_property_features",
       "base": "any",
       "required": false,

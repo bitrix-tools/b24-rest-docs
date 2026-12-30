@@ -4,7 +4,7 @@
   "scope": "crm",
   "kind": "read",
   "title": "Получить пользовательский тип по id crm.type.get",
-  "permissions": "любой пользователь с административным доступом к смарт-процессу, либо пользователь с правом на чтение смарт-процесса",
+  "permissions": "администратор CRM или пользователь с правом «Управление смарт-процессами» в настройках прав CRM. Для смарт-процессов цифрового рабочего места — администратор этого рабочего места или пользователь с таким же правом в нем. Также метод доступен пользователю с правом на чтение элементов этого смарт-процесса",
   "params": [
     {
       "name": "id",
@@ -45,6 +45,15 @@
         "isSetOpenPermissions": "Y",
         "isPaymentsEnabled": "N",
         "isCountersEnabled": "N",
+        "isRecurringEnabled": "N",
+        "isMultifieldsEnabled": "N",
+        "isInitialized": "Y",
+        "daysBeforeClose": null,
+        "isStartCatalogEnabled": "N",
+        "startCatalogFormId": null,
+        "isCreateByFormEnabled": "N",
+        "isPersonEnabled": "N",
+        "additionalCustomSectionIds": [],
         "createdTime": "2024-07-08T14:46:54+02:00",
         "updatedTime": "2024-07-08T14:46:54+02:00",
         "updatedBy": 1,
@@ -77,6 +86,11 @@
             }
           ],
           "child": [
+            {
+              "entityTypeId": 39,
+              "isChildrenListEnabled": "Y",
+              "isPredefined": "Y"
+            },
             {
               "entityTypeId": 3,
               "isChildrenListEnabled": "Y",
@@ -113,7 +127,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа, содержащий объект type с информацией о смарт-процессе"
+      "description": "Объект с информацией о смарт-процессе. Структура описана ниже"
     },
     {
       "name": "time",
@@ -126,11 +140,13 @@
   "page": "/api-reference/crm/universal/user-defined-object-types/crm-type-get.html",
   "executable": false,
   "entityFields": [
+    "additionalCustomSectionIds",
     "code",
     "createdBy",
     "createdTime",
     "customSectionId",
     "customSections",
+    "daysBeforeClose",
     "entityTypeId",
     "id",
     "isAutomationEnabled",
@@ -139,19 +155,26 @@
     "isCategoriesEnabled",
     "isClientEnabled",
     "isCountersEnabled",
+    "isCreateByFormEnabled",
     "isDocumentsEnabled",
     "isExternal",
+    "isInitialized",
     "isLinkWithProductsEnabled",
+    "isMultifieldsEnabled",
     "isMycompanyEnabled",
     "isObserversEnabled",
     "isPaymentsEnabled",
+    "isPersonEnabled",
+    "isRecurringEnabled",
     "isRecyclebinEnabled",
     "isSetOpenPermissions",
     "isSourceEnabled",
     "isStagesEnabled",
+    "isStartCatalogEnabled",
     "isUseInUserfieldEnabled",
     "linkedUserFields",
     "relations",
+    "startCatalogFormId",
     "title",
     "updatedBy",
     "updatedTime"

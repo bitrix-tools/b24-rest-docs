@@ -11,7 +11,7 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Идентификатор звонка из метода telephony.externalCall.register"
+      "description": "Идентификатор звонка из метода telephony.externalCall.register. После успешного вызова звонок перестает быть активным. Повторный вызов с тем же CALL_ID вернет ошибку Call is not found, а методы telephony.externalCall.show и telephony.externalCall.hide вернут false"
     },
     {
       "name": "USER_ID",
@@ -25,14 +25,14 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Внутренний номер пользователя. Внутренний номер можно получить методом user.get Необходимо указать хотя бы один из параметров: USER_ID или USER_PHONE_INNER"
+      "description": "Внутренний номер пользователя или массив внутренних номеров. Если передан массив, пользователь ищется по любому из номеров. Внутренний номер можно получить методом user.get Необходимо указать хотя бы один из параметров: USER_ID или USER_PHONE_INNER"
     },
     {
       "name": "DURATION",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Длительность звонка в секундах. По умолчанию — 0"
+      "description": "Длительность звонка в секундах. Минимальное значение — 0. По умолчанию — 0"
     },
     {
       "name": "COST",
@@ -105,7 +105,7 @@
         },
         {
           "value": "OTHER",
-          "title": "не определено По умолчанию: - 200, если DURATION > 0 - 30…"
+          "title": "не определено"
         }
       ]
     },
@@ -121,7 +121,7 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "URL записи звонка. Параметр устарел и оставлен для обратной совместимости. Рекомендуется использовать telephony.externalCall.attachRecord"
+      "description": "URL записи звонка. Параметр устарел и оставлен для обратной совместимости. Рекомендуется использовать telephony.externalCall.attachRecord. Если параметр передан, Битрикс24 скачивает и прикрепляет запись в этом же запросе, поэтому ответ метода возвращается после загрузки файла. Если скачать файл не удалось, метод все равно завершает звонок и не возвращает ошибку.…"
     },
     {
       "name": "VOTE",
@@ -135,7 +135,7 @@
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Добавлять сообщение о звонке в чат сотрудника. Возможные значения: - 0 — не добавлять - 1 — добавлять По умолчанию — 1",
+      "description": "Добавлять сообщение о звонке в чат сотрудника. Возможные значения: - 0 — не добавлять - 1 — добавлять По умолчанию — 0",
       "values": [
         {
           "value": "0",
@@ -143,7 +143,7 @@
         },
         {
           "value": "1",
-          "title": "добавлять По умолчанию — 1"
+          "title": "добавлять"
         }
       ]
     }
@@ -195,247 +195,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Данные сохраненной записи звонка"
-    },
-    {
-      "name": "ID",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор записи в статистике"
-    },
-    {
-      "name": "CALL_ID",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Идентификатор звонка"
-    },
-    {
-      "name": "EXTERNAL_CALL_ID",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Внешний идентификатор звонка на стороне интеграции"
-    },
-    {
-      "name": "PORTAL_USER_ID",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор пользователя Битрикс24, от имени которого завершен звонок"
-    },
-    {
-      "name": "PHONE_NUMBER",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Номер абонента"
-    },
-    {
-      "name": "PORTAL_NUMBER",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Номер линии, через который проходил звонок"
-    },
-    {
-      "name": "INCOMING",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Тип звонка. Возможные значения: - 1 — исходящий - 2 — входящий - 3 — входящий с перенаправлением - 4 — обратный звонок - 5 — информационный звонок",
-      "values": [
-        {
-          "value": "1",
-          "title": "исходящий"
-        },
-        {
-          "value": "2",
-          "title": "входящий"
-        },
-        {
-          "value": "3",
-          "title": "входящий с перенаправлением"
-        },
-        {
-          "value": "4",
-          "title": "обратный звонок"
-        },
-        {
-          "value": "5",
-          "title": "информационный звонок"
-        }
-      ]
-    },
-    {
-      "name": "CALL_DURATION",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Длительность звонка в секундах"
-    },
-    {
-      "name": "CALL_START_DATE",
-      "type": "datetime",
-      "base": "datetime",
-      "required": false,
-      "description": "Дата и время начала звонка"
-    },
-    {
-      "name": "CALL_STATUS",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Статус завершения. Возможные значения: - 1 — успешный разговор - 0 — неуспешный/пропущенный",
-      "values": [
-        {
-          "value": "1",
-          "title": "успешный разговор"
-        },
-        {
-          "value": "0",
-          "title": "неуспешный/пропущенный"
-        }
-      ]
-    },
-    {
-      "name": "CALL_VOTE",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Оценка звонка"
-    },
-    {
-      "name": "COST",
-      "type": "double",
-      "base": "number",
-      "required": false,
-      "description": "Стоимость звонка"
-    },
-    {
-      "name": "COST_CURRENCY",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Валюта стоимости"
-    },
-    {
-      "name": "CALL_FAILED_CODE",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Код завершения звонка. Возможные значения: - 200 — успешный звонок - 304 — пропущенный звонок - 603 — отклонено - 603-S — вызов отменен - 403 — запрещено - 404 — неверный номер - 486 — занято - 484 — направление недоступно - 503 — направление недоступно - 480 — временно недоступен - 402 — недостаточно средств - 423 — заблокировано - OTHER — не определено",
-      "values": [
-        {
-          "value": "200",
-          "title": "успешный звонок"
-        },
-        {
-          "value": "304",
-          "title": "пропущенный звонок"
-        },
-        {
-          "value": "603",
-          "title": "отклонено - 603"
-        },
-        {
-          "value": "S",
-          "title": "вызов отменен"
-        },
-        {
-          "value": "403",
-          "title": "запрещено"
-        },
-        {
-          "value": "404",
-          "title": "неверный номер"
-        },
-        {
-          "value": "486",
-          "title": "занято"
-        },
-        {
-          "value": "484",
-          "title": "направление недоступно"
-        },
-        {
-          "value": "503",
-          "title": "направление недоступно"
-        },
-        {
-          "value": "480",
-          "title": "временно недоступен"
-        },
-        {
-          "value": "402",
-          "title": "недостаточно средств"
-        },
-        {
-          "value": "423",
-          "title": "заблокировано"
-        },
-        {
-          "value": "OTHER",
-          "title": "не определено"
-        }
-      ]
-    },
-    {
-      "name": "CALL_FAILED_REASON",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Текстовая причина завершения звонка"
-    },
-    {
-      "name": "REST_APP_ID",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор приложения"
-    },
-    {
-      "name": "REST_APP_NAME",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Название приложения"
-    },
-    {
-      "name": "CRM_ACTIVITY_ID",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор CRM-дела звонка"
-    },
-    {
-      "name": "COMMENT",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Комментарий к звонку"
-    },
-    {
-      "name": "CRM_ENTITY_TYPE",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Тип объекта CRM, связанного со звонком"
-    },
-    {
-      "name": "CRM_ENTITY_ID",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор объекта CRM, связанного со звонком"
-    },
-    {
-      "name": "ERRORS",
-      "type": "object",
-      "base": "object",
-      "required": false,
-      "description": "Дополнительные ошибки обработки (если возникли)"
+      "description": "Данные сохраненной записи звонка (подробное описание)"
     },
     {
       "name": "time",
@@ -446,5 +206,13 @@
     }
   ],
   "page": "/api-reference/telephony/telephony-external-call-finish.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "CALL_ID": "externalCall.716f1cb73def9700a23842adf9c4c568.1773130779",
+    "USER_ID": 1269,
+    "DURATION": 95,
+    "STATUS_CODE": "200",
+    "VOTE": 5,
+    "ADD_TO_CHAT": 0
+  }
 }

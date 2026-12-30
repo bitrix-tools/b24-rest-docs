@@ -4,14 +4,14 @@
   "scope": "crm",
   "kind": "write",
   "title": "Удалить пользовательское поле лидов crm.lead.userfield.delete",
-  "permissions": "администратор CRM",
+  "permissions": "пользователь с правом «Разрешить изменять настройки» в CRM",
   "params": [
     {
       "name": "id",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор пользовательского поля, привязанного к лиду. Идентификатор можно получить с помощью методов crm.lead.userfield.add или crm.lead.userfield.list"
+      "description": "Идентификатор пользовательского поля лидов, а не идентификатор лида. Идентификатор можно получить с помощью методов crm.lead.userfield.add или crm.lead.userfield.list"
     }
   ],
   "defs": {},
@@ -19,6 +19,9 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/leads/userfield/crm-lead-userfield-delete.md"
+  },
+  "deprecated": {
+    "successor": "crm.lead.field.custom.delete"
   },
   "resultExample": {
     "result": true,

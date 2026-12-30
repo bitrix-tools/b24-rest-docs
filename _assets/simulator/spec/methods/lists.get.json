@@ -11,35 +11,35 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Идентификатор типа инфоблока. Стандартные типы: - lists — универсальные списки - bitrix_processes — процессы - lists_socnet — списки групп В коробочной версии можно также указать идентификатор произвольного существующего типа инфоблоков. IBLOCK_ID или IBLOCK_CODE должен указывать на инфоблок этого типа.…"
+      "description": "Идентификатор типа инфоблока. Стандартные типы: - lists — универсальные списки - bitrix_processes — процессы - lists_socnet — списки рабочих групп и проектов Без IBLOCK_ID и IBLOCK_CODE метод принимает только типы, которые зарегистрированы в модуле «Универсальные списки».…"
     },
     {
       "name": "IBLOCK_ID",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Идентификатор инфоблока"
+      "description": "Идентификатор списка. Если передан, метод возвращает только этот список. Идентификатор можно получить из результата метода lists.add или из ответа lists.get без IBLOCK_ID"
     },
     {
       "name": "IBLOCK_CODE",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Cимвольный код инфоблока При запросе без IBLOCK_ID или IBLOCK_CODE возвращаются все списки указанного типа, доступные пользователю"
+      "description": "Символьный код списка. Если передан, метод возвращает только списки с этим кодом. Если не переданы ни IBLOCK_ID, ни IBLOCK_CODE, метод возвращает все списки указанного типа, доступные пользователю"
     },
     {
       "name": "SOCNET_GROUP_ID",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Идентификатор группы. Обязателен для списков групп, иначе произойдет ошибка доступа. Идентификатор можно получить с помощью методов socialnetwork.api.workgroup.list, sonetgroup.get и sonetgroup.user.groups"
+      "description": "Идентификатор рабочей группы или проекта. Обязателен для типа lists_socnet. Для других типов не передавайте параметр, иначе метод вернет ошибку доступа. Идентификатор можно получить с помощью методов socialnetwork.api.workgroup.list, sonetgroup.get и sonetgroup.user.groups"
     },
     {
       "name": "IBLOCK_ORDER",
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект для сортировки полей списка в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}. Направление сортировки может принимать значения: - asc — по возрастанию - desc — по убыванию Допустимые поля: - ID - идентификатор списка - IBLOCK_TYPE - тип инфоблока - NAME - название списка - CODE - символьный код списка - SORT - сортировка - TIMESTAMP_X - время последнего изменения Значение по умолча…",
+      "description": "Сортировка списков в формате {\"поле\": \"направление\"}, например {\"SORT\": \"asc\", \"NAME\": \"asc\"}. Допустимые поля: - ID — идентификатор списка - IBLOCK_TYPE — тип инфоблока - NAME — название списка - ACTIVE — активность - CODE — символьный код списка - SORT — индекс сортировки - ELEMENT_CNT — количество элементов - TIMESTAMP_X — дата последнего изменения Направление сортировки: - asc — по возрастанию…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -62,21 +62,21 @@
   "resultExample": {
     "result": [
       {
-        "ID": "89",
-        "TIMESTAMP_X": "05/17/2023 04:09:23 pm",
-        "IBLOCK_TYPE_ID": "lists_socnet",
+        "ID": "253",
+        "TIMESTAMP_X": "12/08/2026 06:56:55 pm",
+        "IBLOCK_TYPE_ID": "lists",
         "LID": "s1",
-        "CODE": null,
+        "CODE": "contracts",
         "API_CODE": null,
-        "NAME": "Список группы",
+        "NAME": "Договоры",
         "ACTIVE": "Y",
-        "SORT": "500",
+        "SORT": "300",
         "LIST_PAGE_URL": null,
         "DETAIL_PAGE_URL": null,
         "SECTION_PAGE_URL": null,
         "CANONICAL_PAGE_URL": null,
         "PICTURE": null,
-        "DESCRIPTION": "",
+        "DESCRIPTION": "Реестр договоров с контрагентами",
         "DESCRIPTION_TYPE": "text",
         "RSS_TTL": "24",
         "RSS_ACTIVE": "Y",
@@ -97,13 +97,13 @@
         "PROPERTY_INDEX": null,
         "VERSION": "1",
         "LAST_CONV_ELEMENT": "0",
-        "SOCNET_GROUP_ID": "33",
+        "SOCNET_GROUP_ID": null,
         "EDIT_FILE_BEFORE": null,
         "EDIT_FILE_AFTER": null,
         "SECTIONS_NAME": "Разделы",
         "SECTION_NAME": "Раздел",
-        "ELEMENTS_NAME": "Элементы",
-        "ELEMENT_NAME": "Элемент",
+        "ELEMENTS_NAME": "Договоры",
+        "ELEMENT_NAME": "Договор",
         "REST_ON": "N",
         "FULLTEXT_INDEX": "N",
         "EXTERNAL_ID": null,
@@ -113,13 +113,13 @@
     ],
     "total": 1,
     "time": {
-      "start": 1764694297,
-      "finish": 1764694298.018582,
-      "duration": 1.0185821056365967,
-      "processing": 1,
-      "date_start": "2025-12-02T15:51:37+03:00",
-      "date_finish": "2025-12-02T15:51:38+03:00",
-      "operating_reset_at": 1764694897,
+      "start": 1796745423,
+      "finish": 1796745423.143397,
+      "duration": 0.14339709281921387,
+      "processing": 0,
+      "date_start": "2026-12-08T18:57:03+03:00",
+      "date_finish": "2026-12-08T18:57:03+03:00",
+      "operating_reset_at": 1796746023,
       "operating": 0
     }
   },
@@ -129,14 +129,21 @@
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Данные списка или массив списков. Пустой массив означает, что списки не найдены"
+      "description": "Массив списков. Каждый элемент — объект с полями списка (подробное описание). При запросе по IBLOCK_ID или IBLOCK_CODE массив содержит найденный список. Пустой массив означает, что списки не найдены, список неактивен или для группы из SOCNET_GROUP_ID списков нет"
+    },
+    {
+      "name": "next",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Значение start для получения следующей страницы. Возвращается, если списков больше 50"
     },
     {
       "name": "total",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Общее количество списков"
+      "description": "Общее количество списков, подходящих под запрос. Если списков нет, поле не возвращается"
     },
     {
       "name": "time",
@@ -198,8 +205,7 @@
     "XML_ID"
   ],
   "requestExample": {
-    "IBLOCK_TYPE_ID": "lists_socnet",
-    "SOCNET_GROUP_ID": 33,
+    "IBLOCK_TYPE_ID": "lists",
     "IBLOCK_ORDER": {
       "SORT": "asc",
       "NAME": "asc"

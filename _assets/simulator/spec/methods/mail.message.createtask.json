@@ -4,7 +4,7 @@
   "scope": "mail",
   "kind": "write",
   "title": "Создать задачу из письма mail.message.createtask",
-  "permissions": "пользователь с доступом к почтовому ящику, где находится письмо",
+  "permissions": "пользователь с доступом к письму",
   "params": [
     {
       "name": "messageId",
@@ -18,14 +18,14 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Название задачи. Если не передано, используется тема письма"
+      "description": "Название задачи. Если не передано, используется тема письма. Если у письма нет темы — Task from email #<ID письма>"
     },
     {
       "name": "responsibleId",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Идентификатор ответственного. Если не передан, используется текущий пользователь"
+      "description": "Идентификатор ответственного. Идентификатор можно получить методом user.get. Если не передан, ответственным становится пользователь, который вызывает метод"
     },
     {
       "name": "description",
@@ -71,7 +71,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Признак успешного выполнения операции"
+      "description": "Признак успешного выполнения. При успешном ответе всегда true"
     },
     {
       "name": "taskId",

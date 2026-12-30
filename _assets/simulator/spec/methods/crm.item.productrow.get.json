@@ -20,6 +20,9 @@
   "source": {
     "file": "api-reference/crm/universal/product-rows/crm-item-productrow-get.md"
   },
+  "deprecated": {
+    "successor": null
+  },
   "returns": [
     {
       "name": "result",

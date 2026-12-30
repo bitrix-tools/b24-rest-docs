@@ -11,7 +11,7 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор шаблона задачи. Идентификатор шаблона задачи можно получить при создании нового шаблона"
+      "description": "Идентификатор шаблона задачи. Идентификатор шаблона задачи можно получить при создании нового шаблона или методом получения списка шаблонов"
     },
     {
       "name": "params",
@@ -120,7 +120,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Данные шаблона задачи (подробное описание). Возвращает false: - если templateId передан пустым - шаблона с указанным templateId не существует - у пользователя нет прав на просмотр шаблона"
+      "description": "Данные шаблона задачи (подробное описание). Возвращает false без текста ошибки: - если templateId передан пустым или не числом - шаблона с указанным templateId не существует - у пользователя нет прав на просмотр шаблона"
     },
     {
       "name": "time",
@@ -132,6 +132,32 @@
   ],
   "page": "/api-reference/tasks/template/tasks-template-get.html",
   "executable": false,
+  "entityFields": [
+    "ACCOMPLICES",
+    "AUDITORS",
+    "BASE_TEMPLATE_ID",
+    "CREATED_BY",
+    "DEADLINE_AFTER",
+    "DEPENDS_ON",
+    "DESCRIPTION",
+    "END_DATE_PLAN_AFTER",
+    "GROUP_ID",
+    "MULTITASK",
+    "PARENT_ID",
+    "PRIORITY",
+    "REPLICATE",
+    "REPLICATE_PARAMS",
+    "RESPONSIBLES",
+    "RESPONSIBLE_ID",
+    "SITE_ID",
+    "START_DATE_PLAN_AFTER",
+    "TASK_CONTROL",
+    "TITLE",
+    "TPARAM_TYPE",
+    "UF_*",
+    "UF_CRM_TASK",
+    "UF_TASK_WEBDAV_FILES"
+  ],
   "requestExample": {
     "templateId": 139
   }

@@ -4,14 +4,14 @@
   "scope": "delivery",
   "kind": "read",
   "title": "Получить информацию обо всех услугах конкретной службы доставки sale.delivery.extra.service.get",
-  "permissions": "администратор",
+  "permissions": "администратор CRM",
   "params": [
     {
       "name": "DELIVERY_ID",
       "type": "sale_delivery_service.ID",
       "base": "any",
       "required": true,
-      "description": "Идентификатор службы доставки"
+      "description": "Идентификатор службы доставки или профиля. Получить идентификатор можно методом sale.delivery.getlist. Метод принимает идентификатор любой службы доставки, в том числе созданной не через REST"
     }
   ],
   "defs": {},
@@ -23,7 +23,7 @@
   "resultExample": {
     "result": [
       {
-        "ID": "136",
+        "ID": "128",
         "CODE": "door_delivery",
         "NAME": "Door Delivery",
         "DESCRIPTION": "Door Delivery Description",
@@ -36,25 +36,20 @@
         "ID": "129",
         "CODE": "cargo_type",
         "NAME": "Cargo Type",
-        "DESCRIPTION": "Cargo Type",
+        "DESCRIPTION": "Cargo Type Description",
         "ACTIVE": "Y",
-        "SORT": "200",
+        "SORT": "100",
         "TYPE": "enum",
         "ITEMS": [
           {
-            "TITLE": "Documents",
-            "CODE": null,
-            "PRICE": "69.99"
-          },
-          {
             "TITLE": "Small Package(s)",
-            "CODE": null,
-            "PRICE": "129.99"
+            "CODE": "small_package",
+            "PRICE": 129.99
           },
           {
-            "TITLE": "Large Package(s)",
-            "CODE": null,
-            "PRICE": "199.99"
+            "TITLE": "Documents",
+            "CODE": "documents",
+            "PRICE": 69.99
           }
         ]
       }
@@ -74,7 +69,7 @@
       "type": "sale_delivery_extra_service[]",
       "base": "array",
       "required": false,
-      "description": "Список всех услуг службы доставки"
+      "description": "Список услуг службы доставки, отсортированный по полю SORT. В список попадают и неактивные услуги с ACTIVE = N. Поля ID и SORT приходят строками. Поле PRICE есть только у услуг типов checkbox и quantity, поле ITEMS — только у услуг типа enum. Если у службы нет услуг, возвращается пустой массив"
     },
     {
       "name": "time",

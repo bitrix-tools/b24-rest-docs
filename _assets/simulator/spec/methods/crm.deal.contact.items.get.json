@@ -4,7 +4,7 @@
   "scope": "crm",
   "kind": "read",
   "title": "Получить набор контактов, связанных с указанной сделкой crm.deal.contact.items.get",
-  "permissions": "пользователь с правом «чтения» сделок",
+  "permissions": "пользователь с правом «чтения» сделки",
   "params": [
     {
       "name": "id",
@@ -19,6 +19,9 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/deals/contacts/crm-deal-contact-items-get.md"
+  },
+  "deprecated": {
+    "successor": "crm.deal.get"
   },
   "resultExample": {
     "result": [
@@ -58,7 +61,7 @@
       "type": "deal_contact_binding[]",
       "base": "array",
       "required": false,
-      "description": "Корневой элемент ответа. Содержит массив с информацией о привязанных к сделке контактах"
+      "description": "Корневой элемент ответа. Содержит массив с информацией о привязанных к сделке контактах, упорядоченный по возрастанию SORT. Если у сделки нет контактов, приходит пустой массив []"
     },
     {
       "name": "time",

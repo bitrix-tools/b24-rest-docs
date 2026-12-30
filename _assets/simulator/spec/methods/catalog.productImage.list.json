@@ -4,7 +4,7 @@
   "scope": "catalog",
   "kind": "read",
   "title": "Получить список изображений товара catalog.productImage.list",
-  "permissions": "администратор",
+  "permissions": "пользователь с правом «Просмотр каталога товаров» или «Просмотр товаров каталога» и правом на чтение товара",
   "params": [
     {
       "name": "productId",
@@ -18,7 +18,7 @@
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Массив со списком полей, которые необходимо выбрать (смотрите поля объекта catalogproductimage)",
+      "description": "Массив полей, которые нужно вернуть: - id — идентификатор изображения - name — название файла - productId — идентификатор товара - type — тип изображения - createTime — дата создания - downloadUrl — ссылка для скачивания - detailUrl — ссылка на изображение Названия полей передавайте в camelCase, как в списке. Неизвестные поля и названия в другом регистре, например ID, метод пропускает без ошибки.…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -31,6 +31,32 @@
   "source": {
     "file": "api-reference/catalog/product-image/catalog-product-image-list.md"
   },
+  "resultExample": {
+    "result": {
+      "productImages": [
+        {
+          "createTime": "2023-08-21T12:12:19+03:00",
+          "detailUrl": "https://cdn-ru.bitrix24.ru/b1234567/iblock/c3e/c3e6943a5f28fb70dc0051fc74352d4f/FTTH.jpg",
+          "downloadUrl": "https://your-domain.bitrix24.ru/rest/1/xxxxxxxxxxxxxxxx/download/?token=catalog%7CaWQ9MjI0MjEmXz1nYXc0RVlHaWo2cHJZTGNCS2VBa21lQTZkdVJwZ0tpNw%3D%3D%7C...",
+          "id": 22421,
+          "name": "FTTH.jpg",
+          "productId": 533,
+          "type": "MORE_PHOTO"
+        }
+      ]
+    },
+    "total": 1,
+    "time": {
+      "start": 1793615807,
+      "finish": 1793615807.756784,
+      "duration": 0.7567839622497559,
+      "processing": 0,
+      "date_start": "2026-11-02T13:36:47+03:00",
+      "date_finish": "2026-11-02T13:36:47+03:00",
+      "operating_reset_at": 1793616360,
+      "operating": 0
+    }
+  },
   "returns": [
     {
       "name": "result",
@@ -40,18 +66,18 @@
       "description": "Корневой элемент ответа"
     },
     {
-      "name": "productImages",
+      "name": "result.productImages",
       "type": "catalog_product_image[]",
       "base": "array",
       "required": false,
-      "description": "Массив объектов с информацией о выбранных изображениях товара"
+      "description": "Массив изображений товара. Если изображений нет, возвращается пустой массив"
     },
     {
       "name": "total",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Общее количество найденных записей"
+      "description": "Количество изображений товара"
     },
     {
       "name": "time",
@@ -64,6 +90,11 @@
   "page": "/api-reference/catalog/product-image/catalog-product-image-list.html",
   "executable": false,
   "entityFields": [
+    "createTime",
+    "detailUrl",
+    "downloadUrl",
+    "id",
+    "name",
     "productId",
     "type"
   ],

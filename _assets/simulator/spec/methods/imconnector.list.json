@@ -5,30 +5,7 @@
   "kind": "read",
   "title": "Получить список коннекторов imconnector.list",
   "permissions": "пользователь с правом изменения коннекторов открытых линий",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Объект вида connector_id: connector_name, где: - ключ — код коннектора. Для пользовательского коннектора это значение параметра ID метода imconnector.register, приведенное к нижнему регистру - значение — название коннектора на языке интерфейса Битрикс24: для пользовательского коннектора это параметр NAME метода imconnector.register Ключ подставляют в параметр CONNECTOR остальных методов раздела.…",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",

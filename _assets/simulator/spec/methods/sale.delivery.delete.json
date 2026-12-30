@@ -11,7 +11,7 @@
       "type": "sale_delivery_service.ID",
       "base": "any",
       "required": true,
-      "description": "Идентификатор службы доставки"
+      "description": "Идентификатор службы доставки или профиля. Получить идентификатор можно методом sale.delivery.getlist или из ответа sale.delivery.add"
     }
   ],
   "defs": {},
@@ -37,7 +37,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат удаления службы доставки"
+      "description": "true, если служба доставки удалена"
     },
     {
       "name": "time",

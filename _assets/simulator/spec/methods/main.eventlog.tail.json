@@ -33,7 +33,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Точка отсчета для получения новых записей: - field — поле сортировки, по умолчанию id - order — направление сортировки ASC или DESC, по умолчанию ASC - value — стартовое значение, по умолчанию 0 - limit — лимит записей, по умолчанию 50",
+      "description": "Точка отсчета для получения новых записей: - field — поле сортировки, по умолчанию id - order — направление сортировки ASC или DESC, по умолчанию ASC - value — стартовое значение, по умолчанию 0 - limit — лимит записей, по умолчанию 50, максимальное значение 1000",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -45,6 +45,42 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/event-log/main-eventlog-tail.md"
+  },
+  "resultExample": {
+    "result": {
+      "items": [
+        {
+          "id": 446315,
+          "timestampX": "2026-01-30T14:05:38+03:00",
+          "severity": "SECURITY",
+          "auditTypeId": "USER_AUTHORIZE",
+          "moduleId": "main",
+          "itemId": "1463",
+          "userId": 1463,
+          "description": "{\"userId\":1463,\"applicationId\":\"mobile\",\"applicationPasswordId\":977,\"requestId\":\"1649cc2c8540e12c1f3aeb1e670c13f8-0\",\"method\":\"appPassword\"}"
+        },
+        {
+          "id": 446325,
+          "timestampX": "2026-01-30T15:03:02+03:00",
+          "severity": "SECURITY",
+          "auditTypeId": "USER_AUTHORIZE",
+          "moduleId": "rest",
+          "itemId": "971",
+          "userId": 971,
+          "description": "{\"userId\":971,\"method\":\"rest\",\"applicationType\":\"apauth\",\"applicationId\":383,\"timePeriod\":\"2026-01-30 15\"}"
+        }
+      ]
+    },
+    "time": {
+      "start": 1769774582,
+      "finish": 1769774583.014603,
+      "duration": 1.0146028995513916,
+      "processing": 0,
+      "date_start": "2026-01-30T15:03:02+03:00",
+      "date_finish": "2026-01-30T15:03:03+03:00",
+      "operating_reset_at": 1769775183,
+      "operating": 0
+    }
   },
   "returns": [
     {

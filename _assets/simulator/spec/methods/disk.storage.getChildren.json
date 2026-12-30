@@ -11,14 +11,14 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор хранилища. Идентификатор можно получить с помощью метода disk.storage.getList"
+      "description": "Идентификатор хранилища. Идентификатор можно получить с помощью метода disk.storage.getList. Если передать нечисловое значение, метод вернет \"result\": null без ошибки"
     },
     {
       "name": "filter",
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Массив формата: где: - field_n — название поля, по которому будет произведена фильтрация - value_n — значение фильтра К ключам field_n можно добавить префикс, уточняющий работу фильтра. Возможные значения префикса: - >= — больше либо равно - > — больше - <= — меньше либо равно - < — меньше - @ — IN, в качестве значения передается массив - !@ — NOT IN, в качестве значения передается массив - % — LI…",
+      "description": "Массив формата: где: - field_n — название поля, по которому будет произведена фильтрация - value_n — значение фильтра К ключам field_n можно добавить префикс, уточняющий работу фильтра. Возможные значения префикса: - >= — больше либо равно - > — больше - <= — меньше либо равно - < — меньше - >< — между, в качестве значения передается массив из двух значений - !>< — не между, в качестве значения пе…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -86,21 +86,25 @@
         "DETAIL_URL": "https://test.bitrix24.ru/company/personal/user/1269/disk/path/Папка"
       },
       {
-        "ID": "9023",
-        "NAME": "Новая папка",
+        "ID": "9035",
+        "NAME": "picture.png",
         "CODE": null,
         "STORAGE_ID": "1357",
-        "TYPE": "folder",
-        "REAL_OBJECT_ID": "9023",
+        "TYPE": "file",
         "PARENT_ID": "8875",
         "DELETED_TYPE": "0",
-        "CREATE_TIME": "2026-01-26T13:30:15+03:00",
-        "UPDATE_TIME": "2026-01-26T13:30:15+03:00",
+        "GLOBAL_CONTENT_VERSION": "1",
+        "FILE_ID": "32895",
+        "SIZE": "1679",
+        "CREATE_TIME": "2026-02-02T16:01:59+03:00",
+        "UPDATE_TIME": "2026-02-02T16:01:59+03:00",
         "DELETE_TIME": null,
         "CREATED_BY": "1269",
         "UPDATED_BY": "1269",
         "DELETED_BY": null,
-        "DETAIL_URL": "https://test.bitrix24.ru/company/personal/user/1269/disk/path/Новая папка"
+        "DOWNLOAD_URL": "https://test.bitrix24.ru/rest/download.json?...",
+        "DETAIL_URL": "https://test.bitrix24.ru/company/personal/user/1269/disk/file/picture.png",
+        "IS_PASSWORD_PROTECTED": false
       }
     ],
     "total": 3,
@@ -156,14 +160,24 @@
       "type": "enum",
       "base": "any",
       "required": false,
-      "description": "Тип объекта"
+      "description": "Тип объекта. Возможные значения: - folder — папка - file — файл",
+      "values": [
+        {
+          "value": "folder",
+          "title": "папка"
+        },
+        {
+          "value": "file",
+          "title": "файл"
+        }
+      ]
     },
     {
       "name": "REAL_OBJECT_ID",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Идентификатор объекта"
+      "description": "Идентификатор объекта. Поле возвращается только для папки, когда TYPE = folder"
     },
     {
       "name": "PARENT_ID",
@@ -198,21 +212,21 @@
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Инкрементальный счетчик версии файла"
+      "description": "Инкрементальный счетчик версии файла. Поле возвращается только для файла, когда TYPE = file"
     },
     {
       "name": "FILE_ID",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Внутреннее значение идентификатора файла"
+      "description": "Внутреннее значение идентификатора файла. Поле возвращается только для файла, когда TYPE = file"
     },
     {
       "name": "SIZE",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Размер файла в байтах"
+      "description": "Размер файла в байтах. Поле возвращается только для файла, когда TYPE = file"
     },
     {
       "name": "CREATE_TIME",
@@ -261,14 +275,21 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Ссылка для скачивания файла"
+      "description": "Ссылка для скачивания файла. Поле возвращается только для файла, когда TYPE = file"
     },
     {
       "name": "DETAIL_URL",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Ссылка для открытия файла/папки в интерфейсе"
+      "description": "Ссылка для открытия файла или папки в интерфейсе. Для объектов из хранилищ приложений и других модулей, например чатов или CRM, приходит null"
+    },
+    {
+      "name": "IS_PASSWORD_PROTECTED",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Признак, что файл защищен паролем. Битрикс24 проверяет только документы Word, Excel и PowerPoint в форматах DOCX, XLSX, PPTX и похожих. Для остальных файлов и для документов, которые еще не проверены, приходит false. Поле возвращается только для файла, когда TYPE = file"
     },
     {
       "name": "total",

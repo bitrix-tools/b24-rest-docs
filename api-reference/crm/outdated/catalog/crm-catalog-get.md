@@ -41,20 +41,20 @@
 - cURL (Webhook)
 
     ```bash
-    curl -X POST \
+    [[ "${CATALOG_ID:-}" =~ ^[1-9][0-9]*$ ]] && curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":"your_id_here"}' \
+    -d '{"id":'"${CATALOG_ID:?Укажите числовой CATALOG_ID}"'}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/crm.catalog.get
     ```
 
 - cURL (OAuth)
 
     ```bash
-    curl -X POST \
+    [[ "${CATALOG_ID:-}" =~ ^[1-9][0-9]*$ ]] && curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":"your_id_here"}' \
+    -d '{"id":'"${CATALOG_ID:?Укажите числовой CATALOG_ID}"'}' \
     https://**put_your_bitrix24_address**/rest/crm.catalog.get?auth=**put_access_token_here**
     ```
 

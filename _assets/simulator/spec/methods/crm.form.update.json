@@ -1,0 +1,89 @@
+{
+  "$v": 1,
+  "method": "crm.form.update",
+  "scope": "crm",
+  "kind": "write",
+  "title": "Изменить CRM-форму crm.form.update",
+  "permissions": "пользователь с правом на изменение CRM-форм",
+  "params": [
+    {
+      "name": "id",
+      "type": "integer",
+      "base": "integer",
+      "required": true,
+      "description": "Идентификатор формы. Идентификатор можно получить методом crm.form.list"
+    },
+    {
+      "name": "updatedTime",
+      "type": "string",
+      "base": "string",
+      "required": true,
+      "description": "Версия формы — значение updatedTime из ответа crm.form.get в формате ISO 8601, например 2026-10-21T17:44:00+03:00"
+    },
+    {
+      "name": "fields",
+      "type": "object",
+      "base": "object",
+      "required": true,
+      "description": "Поля, которые нужно изменить. Формат полей такой же, как в ответе crm.form.get. Описание — в разделе Структура CRM-формы. Правила частичного изменения: - переданное поле раздела меняет только это поле, например appearance.title - коллекции fields, dependencies, presetFields, responsible.userIds, agreements.items и другие заменяются целиком.…",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/crm/form/crm-form-update.md"
+  },
+  "resultExample": {
+    "result": {
+      "result": true
+    },
+    "time": {
+      "start": 1792593882,
+      "finish": 1792593883.117865,
+      "duration": 1.1178650856018066,
+      "processing": 1,
+      "date_start": "2026-10-21T17:44:42+03:00",
+      "date_finish": "2026-10-21T17:44:43+03:00",
+      "operating_reset_at": 1792594440,
+      "operating": 0.9873239994049072
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Корневой элемент ответа. Содержит объект с ключом result и значением true, если форма изменена"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/crm/form/crm-form-update.html",
+  "executable": false,
+  "requestExample": {
+    "id": 47,
+    "updatedTime": "2026-10-21T17:44:00+03:00",
+    "fields": {
+      "appearance": {
+        "title": "Оставьте заявку",
+        "buttonCaption": "Отправить заявку"
+      },
+      "submission": {
+        "success": {
+          "text": "Спасибо! Мы перезвоним в течение часа."
+        }
+      }
+    }
+  }
+}

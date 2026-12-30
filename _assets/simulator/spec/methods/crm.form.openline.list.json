@@ -1,0 +1,155 @@
+{
+  "$v": 1,
+  "method": "crm.form.openline.list",
+  "scope": "crm",
+  "kind": "read",
+  "title": "Получить список открытых линий для CRM-формы crm.form.openline.list",
+  "permissions": "пользователь с правом на просмотр CRM-форм и на изменение открытых линий",
+  "params": [
+    {
+      "name": "filter",
+      "type": "array",
+      "base": "array",
+      "required": true,
+      "description": "Фильтр по CRM-форме. Принимает ровно одно условие по полю formId с оператором =: Другие поля, операторы, логика or и отрицание не поддерживаются. Идентификатор формы можно получить методом crm.form.list",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    },
+    {
+      "name": "order",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Сортировка по идентификатору открытой линии. Принимает только поле id. Возможные значения: - ASC — по возрастанию - DESC — по убыванию Например, {\"id\": \"DESC\"}",
+      "values": [
+        {
+          "value": "ASC",
+          "title": "по возрастанию"
+        },
+        {
+          "value": "DESC",
+          "title": "по убыванию"
+        }
+      ],
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    },
+    {
+      "name": "pagination",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Параметры постраничной навигации: - limit — количество открытых линий на странице, от 1 до 1000. По умолчанию — 50 - offset — сколько открытых линий пропустить от начала выборки. По умолчанию — 0",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/crm/form/placement/crm-form-openline-list.md"
+  },
+  "resultExample": {
+    "result": {
+      "items": [
+        {
+          "formId": 49,
+          "id": 1,
+          "name": "Открытая линия ",
+          "bound": false,
+          "welcomeFormEnabled": false,
+          "welcomeFormId": 25,
+          "welcomeFormDelayed": true,
+          "previewUrl": "https://test.bitrix24.ru/pub/form/49/7vo9z0/?view=preview&preview=ol&preview_id=1"
+        },
+        {
+          "formId": 49,
+          "id": 3,
+          "name": "Wix",
+          "bound": false,
+          "welcomeFormEnabled": true,
+          "welcomeFormId": 25,
+          "welcomeFormDelayed": true,
+          "previewUrl": "https://test.bitrix24.ru/pub/form/49/7vo9z0/?view=preview&preview=ol&preview_id=3"
+        },
+        {
+          "formId": 49,
+          "id": 5,
+          "name": "Открытая линия 4",
+          "bound": false,
+          "welcomeFormEnabled": false,
+          "welcomeFormId": 25,
+          "welcomeFormDelayed": true,
+          "previewUrl": null
+        }
+      ]
+    },
+    "time": {
+      "start": 1792594222,
+      "finish": 1792594222.68616,
+      "duration": 0.6861600875854492,
+      "processing": 0,
+      "date_start": "2026-10-21T17:50:22+03:00",
+      "date_finish": "2026-10-21T17:50:22+03:00",
+      "operating_reset_at": 1792594800,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с данными ответа"
+    },
+    {
+      "name": "items",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Список открытых линий, подробное описание"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/crm/form/placement/crm-form-openline-list.html",
+  "executable": false,
+  "entityFields": [
+    "bound",
+    "formId",
+    "id",
+    "name",
+    "previewUrl",
+    "welcomeFormDelayed",
+    "welcomeFormEnabled",
+    "welcomeFormId"
+  ],
+  "requestExample": {
+    "filter": [
+      [
+        "formId",
+        "=",
+        49
+      ]
+    ],
+    "order": {
+      "id": "ASC"
+    },
+    "pagination": {
+      "limit": 3
+    }
+  }
+}

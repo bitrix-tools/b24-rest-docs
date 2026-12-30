@@ -50,7 +50,7 @@
             },
             {
               "value": "N",
-              "title": "нет Флаг относится к контакту и означает, что эта компания для него основная"
+              "title": "нет"
             }
           ],
           "flag": true
@@ -69,6 +69,9 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/companies/contacts/crm-company-contact-items-set.md"
+  },
+  "deprecated": {
+    "successor": "crm.company.update"
   },
   "resultExample": {
     "result": true,

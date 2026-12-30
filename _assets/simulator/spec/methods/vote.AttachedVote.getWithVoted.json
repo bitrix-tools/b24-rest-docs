@@ -4,28 +4,38 @@
   "scope": "vote",
   "kind": "write",
   "title": "Получить данные голосования с информацией о проголосовавших vote.AttachedVote.getWithVoted",
-  "permissions": "любой пользователь с правами чтения голосования",
+  "permissions": "пользователь, которому доступен чат или пост с опросом. С параметром signedAttachId доступ не нужен",
   "params": [
     {
       "name": "attachId",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор прикрепленного голосования, получить можно методами vote.AttachedVote.get или vote.AttachedVote.getMany"
+      "description": "Идентификатор прикрепленного голосования — attach.ID в ответе метода vote.AttachedVote.get или ID элемента items в ответе метода vote.AttachedVote.getMany"
     },
     {
       "name": "pageSize",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Количество записей на странице для списка проголосовавших. Значение по умолчанию: 10"
+      "description": "Сколько проголосовавших вернуть по каждому варианту ответа, от 1 до 50. Если передать больше 50, метод вернет не больше 50. По умолчанию — 10"
     },
     {
       "name": "userForMobileFormat",
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Формат данных пользователей для мобильных устройств. Значение по умолчанию: false"
+      "description": "Формат данных о проголосовавших, возможные значения: - false — поля ID, NAME, IMAGE, WORK_POSITION - true — поля для мобильного приложения, например id, fullName, email, workPosition, avatarSize100 По умолчанию — false",
+      "values": [
+        {
+          "value": "false",
+          "title": "поля ID, NAME, IMAGE, WORK_POSITION"
+        },
+        {
+          "value": "true",
+          "title": "поля для мобильного приложения, например id, fullName, email, workPosition, avat"
+        }
+      ]
     }
   ],
   "defs": {},
@@ -146,7 +156,7 @@
         "isVoted": true,
         "signedAttachId": "1.d6db75c1a03fe2313547841960f1d4e95906721cf211763be19855fc6aeec45b",
         "resultUrl": "/vote-result/qgp3r31sg4vj5vas",
-        "downloadUrl": "/bitrix/services/main/ajax.php?action=vote.AttachedVote.download&SITE_ID=s1&signedAttachId=1.d6db75c1a03fe2313547841960f106721cf211763be19855fc6aeec45b",
+        "downloadUrl": "/bitrix/services/main/ajax.php?action=vote.AttachedVote.download&SITE_ID=s1&signedAttachId=1.d6db75c1a03fe2313547841960f1d4e95906721cf211763be19855fc6aeec45b",
         "entityId": 32219,
         "isFinished": false
       },
@@ -178,7 +188,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа. Содержит информацию о голосовании и проголосовавших, структура описана ниже"
+      "description": "Корневой элемент ответа. Содержит информацию о голосовании и проголосовавших (подробное описание)"
     },
     {
       "name": "time",
@@ -189,5 +199,9 @@
     }
   ],
   "page": "/api-reference/vote/vote.attachedvote.getWithVoted.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "attachId": 1,
+    "pageSize": 10
+  }
 }

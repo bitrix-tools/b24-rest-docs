@@ -18,7 +18,7 @@
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Набор полей обновляемого значения списка (подробное описание)",
+      "description": "Объект с полями значения списка (подробное описание). Поля propertyId, value и xmlId обязательны при каждом вызове: чтобы не менять поле, передайте его текущее значение из catalog.productPropertyEnum.get. Необязательные def и sort сохраняют текущие значения, если их не передать",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -35,7 +35,7 @@
           "type": "catalog_product_property.id",
           "base": "any",
           "required": true,
-          "description": "Идентификатор свойства товара или вариации. Идентификаторы свойств можно получить методом catalog.productProperty.list"
+          "description": "Идентификатор свойства товара или вариации. Идентификаторы свойств можно получить методом catalog.productProperty.list. Перенести значение в другое свойство нельзя: если передать propertyId другого свойства, метод пропустит его без ошибки и значение останется у прежнего свойства"
         },
         {
           "name": "value",
@@ -56,7 +56,7 @@
           "type": "char",
           "base": "char",
           "required": false,
-          "description": "Признак значения по умолчанию. Допустимые значения: - Y — по умолчанию - N — не по умолчанию",
+          "description": "Признак значения по умолчанию. Допустимые значения: - Y — по умолчанию - N — не по умолчанию Другое значение вызывает ошибку BX_INVALID_VALUE",
           "values": [
             {
               "value": "Y",
@@ -115,7 +115,7 @@
       "description": "Корневой объект ответа"
     },
     {
-      "name": "productPropertyEnum",
+      "name": "result.productPropertyEnum",
       "type": "catalog_product_property_enum",
       "base": "any",
       "required": false,

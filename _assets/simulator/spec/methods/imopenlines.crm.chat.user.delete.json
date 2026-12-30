@@ -3,15 +3,15 @@
   "method": "imopenlines.crm.chat.user.delete",
   "scope": "imopenlines",
   "kind": "write",
-  "title": "Удалить пользователя из чата imopenlines.crm.chat.user.delete",
-  "permissions": "любой пользователь с доступом к объекту CRM",
+  "title": "Удалить пользователя из чата объекта CRM imopenlines.crm.chat.user.delete",
+  "permissions": "пользователь с правом чтения объекта CRM",
   "params": [
     {
       "name": "CRM_ENTITY_TYPE",
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Тип объекта CRM. Возможные значения: - lead — лид - deal — сделка - company — компания - contact — контакт",
+      "description": "Тип объекта CRM. Возможные значения: - lead — лид - deal — сделка - company — компания - contact — контакт Регистр значения не учитывается",
       "values": [
         {
           "value": "lead",
@@ -43,14 +43,14 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор пользователя или бота, которого нужно удалить из чата. Получить идентификатор пользователя позволяют методы user.get и user.search"
+      "description": "Идентификатор пользователя или бота, которого нужно удалить из чата. Пользователь должен быть активным. Получить идентификатор пользователя позволяют методы user.get и user.search"
     },
     {
       "name": "CHAT_ID",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Идентификатор чата. По умолчанию используется последний чат, привязанный к объекту CRM. Получить идентификаторы чатов, привязанных к объекту CRM, можно методом imopenlines.crm.chat.get"
+      "description": "Идентификатор чата. Если параметр не передан, метод берет последний чат объекта CRM — тот же, который возвращает imopenlines.crm.chat.getLastId. Получить идентификаторы активных чатов объекта CRM можно методом imopenlines.crm.chat.get"
     }
   ],
   "defs": {},
@@ -72,6 +72,22 @@
       "operating": 0
     }
   },
+  "returns": [
+    {
+      "name": "result",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Идентификатор чата, из которого удален пользователь. Если CHAT_ID не передан и у объекта CRM нет чатов, метод вернет \"result\":0 и никого не удалит"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
   "page": "/api-reference/imopenlines/openlines/chats/imopenlines-crm-chat-user-delete.html",
   "executable": false,
   "requestExample": {

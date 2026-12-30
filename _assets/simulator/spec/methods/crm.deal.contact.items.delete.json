@@ -4,7 +4,7 @@
   "scope": "crm",
   "kind": "write",
   "title": "Удалить набор контактов, связанных с указанной сделкой crm.deal.contact.items.delete",
-  "permissions": "пользователь с правами «чтение» и «изменение» сделок",
+  "permissions": "пользователь с правом «чтения» и «изменения» сделки",
   "params": [
     {
       "name": "id",
@@ -19,6 +19,9 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/deals/contacts/crm-deal-contact-items-delete.md"
+  },
+  "deprecated": {
+    "successor": "crm.deal.update"
   },
   "resultExample": {
     "result": true,
@@ -39,7 +42,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Корневой элемент ответа. Содержит true в случае успеха"
+      "description": "Корневой элемент ответа. Содержит true в случае успеха. Метод возвращает true и в том случае, когда у сделки не было привязанных контактов"
     },
     {
       "name": "time",

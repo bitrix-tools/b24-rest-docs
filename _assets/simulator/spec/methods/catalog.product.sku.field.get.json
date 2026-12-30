@@ -1,0 +1,107 @@
+{
+  "$v": 1,
+  "method": "catalog.product.sku.field.get",
+  "scope": "catalog",
+  "kind": "read",
+  "title": "Получить поле головного товара catalog.product.sku.field.get",
+  "permissions": "любой пользователь",
+  "params": [
+    {
+      "name": "name",
+      "type": "string",
+      "base": "string",
+      "required": true,
+      "description": "Имя поля, описание которого нужно получить. Доступные поля: - id — идентификатор - iblockId — идентификатор инфоблока - name — название - code — символьный код - xmlId — внешний код - active — активность - sort — сортировка - createdBy — кто создал - modifiedBy — кто изменил - dateCreate — дата создания - timestampX — дата изменения - dateActiveFrom — начало активности - dateActiveTo — окончание а…"
+    },
+    {
+      "name": "select",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Массив свойств описания, которые нужно вернуть в ответе. Доступные поля: - name — имя поля - type — тип данных - title — заголовок - description — описание - validationRules — правила валидации - requiredGroups — группы обязательности - filterable — признак доступности в фильтре - sortable — признак доступности в сортировке - editable — признак редактируемости - editableGroups — группы операций, в…",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/catalog/product/sku/catalog-product-sku-field-get.md"
+  },
+  "resultExample": {
+    "result": {
+      "item": {
+        "name": "iblockSectionId",
+        "type": "int",
+        "title": "iblockSectionId",
+        "description": null,
+        "validationRules": [],
+        "requiredGroups": null,
+        "filterable": true,
+        "sortable": false,
+        "editable": true,
+        "editableGroups": [
+          "add",
+          "update"
+        ],
+        "multiple": false,
+        "elementType": null
+      }
+    },
+    "time": {
+      "start": 1792661182,
+      "finish": 1792661182.418041,
+      "duration": 0.4180409908294678,
+      "processing": 0,
+      "date_start": "2026-10-22T12:26:22+03:00",
+      "date_finish": "2026-10-22T12:26:22+03:00",
+      "operating_reset_at": 1792661760,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с данными ответа"
+    },
+    {
+      "name": "result.item",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Описание поля. Свойства описания зависят от select. Описание объекта"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/catalog/product/sku/catalog-product-sku-field-get.html",
+  "executable": false,
+  "entityFields": [
+    "description",
+    "editable",
+    "editableGroups",
+    "elementType",
+    "filterable",
+    "multiple",
+    "name",
+    "requiredGroups",
+    "sortable",
+    "title",
+    "type",
+    "validationRules"
+  ],
+  "requestExample": {
+    "name": "iblockSectionId"
+  }
+}

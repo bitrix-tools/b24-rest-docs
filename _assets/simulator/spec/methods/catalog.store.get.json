@@ -4,7 +4,7 @@
   "scope": "catalog",
   "kind": "read",
   "title": "Получить значения полей склада catalog.store.get",
-  "permissions": "администратор",
+  "permissions": "пользователь, которому склад доступен по праву «Просмотр и выбор склада», или автор склада с правом «Редактирование складов»",
   "params": [
     {
       "name": "id",
@@ -20,6 +20,41 @@
   "source": {
     "file": "api-reference/catalog/store/catalog-store-get.md"
   },
+  "resultExample": {
+    "result": {
+      "store": {
+        "active": "Y",
+        "address": "Калининград, Московский проспект, 52",
+        "code": "store_kgd",
+        "dateCreate": "2026-11-05T13:19:57+03:00",
+        "dateModify": "2026-11-05T13:20:13+03:00",
+        "description": "Основной склад розничных товаров",
+        "email": "store-kgd@example.com",
+        "gpsN": 54.71411,
+        "gpsS": 20.56675,
+        "id": 37,
+        "imageId": null,
+        "issuingCenter": "N",
+        "modifiedBy": 1269,
+        "phone": "+7 (4012) 21-28-51",
+        "schedule": "Пн-Вс 10:00-22:00",
+        "sort": 200,
+        "title": "Склад на Московском",
+        "userId": 1269,
+        "xmlId": "store-kgd-01"
+      }
+    },
+    "time": {
+      "start": 1793874019,
+      "finish": 1793874019.396691,
+      "duration": 0.39669108390808105,
+      "processing": 0,
+      "date_start": "2026-11-05T13:20:19+03:00",
+      "date_finish": "2026-11-05T13:20:19+03:00",
+      "operating_reset_at": 1793874600,
+      "operating": 0
+    }
+  },
   "returns": [
     {
       "name": "result",
@@ -29,11 +64,11 @@
       "description": "Корневой элемент ответа"
     },
     {
-      "name": "store",
+      "name": "result.store",
       "type": "catalog_store",
       "base": "any",
       "required": false,
-      "description": "Объект с информацией о складе"
+      "description": "Объект со всеми полями склада. Пустые поля приходят со значением null. Если у склада есть изображение, imageId содержит объект с идентификатором файла id и ссылкой на изображение url, например {\"id\": 57, \"url\": \"https://cdn-ru.bitrix24.ru/.../store.png\"}"
     },
     {
       "name": "time",
@@ -55,6 +90,7 @@
     "email",
     "gpsN",
     "gpsS",
+    "id",
     "imageId",
     "issuingCenter",
     "modifiedBy",
@@ -66,6 +102,6 @@
     "xmlId"
   ],
   "requestExample": {
-    "id": 1
+    "id": 37
   }
 }

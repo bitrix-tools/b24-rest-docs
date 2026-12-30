@@ -31,6 +31,9 @@
   "source": {
     "file": "api-reference/crm/universal/item-details-configuration/crm-item-details-configuration-forceCommonScopeForAll.md"
   },
+  "deprecated": {
+    "successor": null
+  },
   "resultExample": {
     "result": true,
     "time": {
@@ -49,7 +52,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Корневой элемент ответа. Возвращает true в случае успеха"
+      "description": "Корневой элемент ответа. Возвращает true, если личные конфигурации удалены. Метод возвращает true и тогда, когда личных конфигураций не было"
     },
     {
       "name": "time",

@@ -3,7 +3,7 @@
   "method": "sale.shipmentitem.delete",
   "scope": "sale",
   "kind": "write",
-  "title": "Удалить элемент коллекции sale.shipmentitem.delete",
+  "title": "Удалить элемент табличной части отгрузки sale.shipmentitem.delete",
   "permissions": "администратор",
   "params": [
     {
@@ -11,7 +11,7 @@
       "type": "sale_order_shipment_item.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор элемента табличной части отгрузки"
+      "description": "Идентификатор элемента табличной части отгрузки. Можно получить методом sale.shipmentitem.list"
     }
   ],
   "defs": {},
@@ -37,7 +37,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат удаления элемента табличной части отгрузки"
+      "description": "true — элемент табличной части отгрузки удален"
     },
     {
       "name": "time",

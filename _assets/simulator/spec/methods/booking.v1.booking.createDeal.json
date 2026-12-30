@@ -1,0 +1,64 @@
+{
+  "$v": 1,
+  "method": "booking.v1.booking.createDeal",
+  "scope": "booking",
+  "kind": "write",
+  "title": "Создать сделку по бронированию booking.v1.booking.createDeal",
+  "permissions": "любой пользователь",
+  "params": [
+    {
+      "name": "bookingId",
+      "type": "integer",
+      "base": "integer",
+      "required": true,
+      "description": "Идентификатор бронирования. Идентификаторы бронирований возвращает метод booking.v1.booking.list"
+    },
+    {
+      "name": "categoryId",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Идентификатор воронки сделок. 0 — общая воронка. Если параметр не передан, метод берет воронку из поля dealCategoryId ресурса бронирования, а если она там не задана — воронку по умолчанию. Список воронок можно получить методом crm.category.list с entityTypeId = 2"
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/booking/booking/booking-v1-booking-createdeal.md"
+  },
+  "resultExample": {
+    "result": 10213,
+    "time": {
+      "start": 1765800000.110214,
+      "finish": 1765800000.204517,
+      "duration": 0.09430289268493652,
+      "processing": 0.05129098892211914,
+      "date_start": "2026-12-15T15:00:00+03:00",
+      "date_finish": "2026-12-15T15:00:00+03:00",
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Идентификатор созданной сделки. Данные сделки можно получить методом crm.item.get с entityTypeId = 2"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/booking/booking/booking-v1-booking-createdeal.html",
+  "executable": false,
+  "requestExample": {
+    "bookingId": 25,
+    "categoryId": 0
+  }
+}

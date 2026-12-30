@@ -63,6 +63,9 @@
   "source": {
     "file": "api-reference/crm/requisites/presets/crm-requisite-preset-list.md"
   },
+  "deprecated": {
+    "successor": null
+  },
   "resultExample": {
     "result": [
       {

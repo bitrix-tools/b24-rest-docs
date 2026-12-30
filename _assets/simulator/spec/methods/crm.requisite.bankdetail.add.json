@@ -4,14 +4,14 @@
   "scope": "crm",
   "kind": "write",
   "title": "Создать новый банковский реквизит crm.requisite.bankdetail.add",
-  "permissions": "пользователь с правом на добавление контакта или компании — владельца реквизита",
+  "permissions": "пользователь с правом на добавление контактов или компаний и правом на изменение контакта или компании — владельца реквизита",
   "params": [
     {
       "name": "fields",
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Набор полей — объект вида {\"поле\": \"значение\"[, ...]} для добавления банковского реквизита",
+      "description": "Набор полей — объект вида {\"поле\": \"значение\"[, ...]} для добавления банковского реквизита (подробное описание)",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -35,7 +35,7 @@
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Идентификатор страны, которой соответствует набор полей банковского реквизита (смотрите метод crm.requisite.preset.countries для получения доступных значений). Код страны банковского реквизита совпадает с кодом страны в привязанном шаблоне реквизитов, идентификатор которого указан в поле ENTITY_ID"
+          "description": "Идентификатор страны, которой соответствует набор полей банковского реквизита. Доступные значения возвращает метод crm.requisite.preset.countries. Если поле не передать при создании, сохранится 0. Метод не сверяет значение со страной шаблона реквизита"
         },
         {
           "name": "NAME",
@@ -63,7 +63,7 @@
           "type": "char",
           "base": "char",
           "required": false,
-          "description": "Признак активности. Используются значения Y или N. Сейчас поле фактически ни на что не влияет",
+          "description": "Признак активности. Используются значения Y или N, по умолчанию Y. Любое другое значение сохраняется как Y. Сейчас поле фактически ни на что не влияет",
           "flag": true
         },
         {
@@ -71,7 +71,7 @@
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Сортировка"
+          "description": "Сортировка, по умолчанию 500"
         },
         {
           "name": "RQ_BANK_NAME",
@@ -92,14 +92,14 @@
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Código do banco (для страны BR)"
+          "description": "Код банка (Código do banco, для страны BR)"
         },
         {
           "name": "RQ_BANK_ROUTE_NUM",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Bank Routing Number"
+          "description": "Маршрутный номер банка (Bank Routing Number)"
         },
         {
           "name": "RQ_BIK",
@@ -141,28 +141,28 @@
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Bank Account Holder Name"
+          "description": "Имя владельца банковского счета (Bank Account Holder Name)"
         },
         {
           "name": "RQ_ACC_NUM",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Bank Account Number"
+          "description": "Номер банковского счета (Bank Account Number)"
         },
         {
           "name": "RQ_ACC_TYPE",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Tipo da conta (для страны BR)"
+          "description": "Тип счета (Tipo da conta, для страны BR)"
         },
         {
           "name": "RQ_AGENCY_NAME",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Agência (для страны BR)"
+          "description": "Название отделения банка (Agência, для страны BR)"
         },
         {
           "name": "RQ_IIK",
@@ -228,6 +228,9 @@
   "source": {
     "file": "api-reference/crm/requisites/bank-detail/crm-requisite-bank-detail-add.md"
   },
+  "deprecated": {
+    "successor": null
+  },
   "resultExample": {
     "result": 357,
     "time": {
@@ -264,11 +267,11 @@
       "COUNTRY_ID": 1,
       "NAME": "Супербанк",
       "RQ_BANK_NAME": "ПАО Супербанк",
-      "RQ_BANK_ADDR": "117312, г. Москва, улица Вавилова, дом 19",
-      "RQ_BIK": "044525225",
+      "RQ_BANK_ADDR": "123456, г. Москва, ул. Примерная, д. 1",
+      "RQ_BIK": "044525999",
       "RQ_ACC_NUM": "40702810938000060473",
       "RQ_ACC_CURRENCY": "RUR",
-      "RQ_COR_ACC_NUM": "30101810400000000225",
+      "RQ_COR_ACC_NUM": "30101810000000000999",
       "XML_ID": "1e4641fd-2dd9-31e6-b2f2-105056c00008",
       "ACTIVE": "Y",
       "SORT": 600

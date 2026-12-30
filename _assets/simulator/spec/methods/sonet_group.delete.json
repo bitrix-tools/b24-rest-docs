@@ -1,7 +1,7 @@
 {
   "$v": 1,
   "method": "sonet_group.delete",
-  "scope": "sonet",
+  "scope": "sonet_group",
   "kind": "write",
   "title": "Удалить группу или проект sonetgroup.delete",
   "permissions": "администратор или владелец группы или проекта",

@@ -10,14 +10,14 @@
       "name": "taskId",
       "type": "integer",
       "base": "integer",
-      "required": "unknown",
+      "required": true,
       "description": "Идентификатор задачи. Идентификатор задачи можно получить при создании новой задачи или методом получения списка задач"
     },
     {
       "name": "select",
       "type": "array",
       "base": "array",
-      "required": "unknown",
+      "required": false,
       "description": "Массив полей записей, которые будут возвращены методом. Можно указать только те поля, которые необходимы. Если в массиве присутствует значение \"*\", то будут возвращены все доступные поля. По умолчанию возвращает все поля, кроме пользовательских. Рекомендуем указывать конкретные поля в выборке, так как поля по умолчанию могут быть изменены.…",
       "dynamic": {
         "allowed": true,
@@ -26,7 +26,7 @@
     }
   ],
   "defs": {},
-  "requiredConvention": false,
+  "requiredConvention": true,
   "confidence": "parsed",
   "source": {
     "file": "api-reference/tasks/tasks-task-get.md"
@@ -116,28 +116,28 @@
       "name": "result",
       "type": "object",
       "base": "object",
-      "required": "unknown",
+      "required": false,
       "description": "Объект с данными ответа. Возвращает пустой массив \"result\":[], если задачи не существует или у пользователя нет прав доступа к задаче"
     },
     {
       "name": "task",
       "type": "object",
       "base": "object",
-      "required": "unknown",
+      "required": false,
       "description": "Объект с описанием задачи после выполнения операции"
     },
     {
       "name": "time",
       "type": "time",
       "base": "object",
-      "required": "unknown",
+      "required": false,
       "description": "Информация о времени выполнения запроса"
     }
   ],
   "page": "/api-reference/tasks/tasks-task-get.html",
   "executable": true,
   "entityFields": [
-    "UF_\\",
+    "UF_*",
     "accomplices",
     "accomplicesData",
     "action",

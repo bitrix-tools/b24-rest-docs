@@ -4,7 +4,7 @@
   "scope": "crm",
   "kind": "write",
   "title": "Обновить пользовательский тип crm.type.update",
-  "permissions": "любой пользователь с административным доступом к разделу CRM",
+  "permissions": "администратор CRM или пользователь с правом «Управление смарт-процессами» в настройках прав CRM. Для смарт-процессов цифрового рабочего места — администратор этого рабочего места или пользователь с таким же правом в нем",
   "params": [
     {
       "name": "id",
@@ -35,14 +35,21 @@
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Название смарт-процесса"
+          "description": "Название смарт-процесса. Пустое название недопустимо"
+        },
+        {
+          "name": "code",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Символьный код смарт-процесса. Максимальная длина — 255 символов"
         },
         {
           "name": "relations",
           "type": "object",
           "base": "object",
           "required": false,
-          "description": "Объект, содержащий в себе связи к другим сущностям CRM. Структура описана объектом type.relations"
+          "description": "Объект, содержащий в себе связи с другими объектами CRM. Структура описана объектом type.relations. Для isChildrenListEnabled передавайте строку \"true\" или \"false\": только \"true\" включает список, любое другое значение выключает. В ответе — Y или N"
         },
         {
           "name": "isUseInUserfieldEnabled",
@@ -56,7 +63,7 @@
           "type": "object",
           "base": "object",
           "required": false,
-          "description": "Набор пользовательских полей в которых должен отображаться данный смарт-процесс. Структура описана объектом type.linkedUserFields"
+          "description": "Набор пользовательских полей, в которых должен отображаться смарт-процесс при включенном isUseInUserfieldEnabled. Структура описана объектом type.linkedUserFields. Передавайте значения строками \"true\" или \"false\": только \"true\" включает отображение, любое другое значение выключает. В ответе — Y или N"
         },
         {
           "name": "isAutomationEnabled",
@@ -77,14 +84,14 @@
           "type": "boolean",
           "base": "boolean",
           "required": false,
-          "description": "Включено ли использование дизайнера бизнес процессов"
+          "description": "Включено ли использование дизайнера бизнес-процессов"
         },
         {
           "name": "isCategoriesEnabled",
           "type": "boolean",
           "base": "boolean",
           "required": false,
-          "description": "Включены ли свои воронки и туннели продаж"
+          "description": "Включены ли свои воронки и туннели продаж. Отключить можно, только если у смарт-процесса меньше двух воронок"
         },
         {
           "name": "isClientEnabled",
@@ -126,7 +133,7 @@
           "type": "boolean",
           "base": "boolean",
           "required": false,
-          "description": "Включено ли использование корзины"
+          "description": "Включено ли использование корзины. Перед отключением удалите из корзины все элементы этого смарт-процесса"
         },
         {
           "name": "isSetOpenPermissions",
@@ -150,25 +157,67 @@
           "description": "Включено ли использование своих стадий и канбана"
         },
         {
+          "name": "daysBeforeClose",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Сколько дней с момента создания отводится элементу до завершения: от 0 до 365. Чтобы убрать срок, передайте null"
+        },
+        {
+          "name": "isRecurringEnabled",
+          "type": "boolean",
+          "base": "boolean",
+          "required": false,
+          "description": "Включено ли поле Регулярность"
+        },
+        {
+          "name": "isMultifieldsEnabled",
+          "type": "boolean",
+          "base": "boolean",
+          "required": false,
+          "description": "Включены ли поля коммуникаций: телефон, email и другие"
+        },
+        {
+          "name": "isPaymentsEnabled",
+          "type": "boolean",
+          "base": "boolean",
+          "required": false,
+          "description": "Включен ли прием платежей"
+        },
+        {
+          "name": "isCountersEnabled",
+          "type": "boolean",
+          "base": "boolean",
+          "required": false,
+          "description": "Включены ли режим просмотра «Дела» и счетчики"
+        },
+        {
+          "name": "isPersonEnabled",
+          "type": "boolean",
+          "base": "boolean",
+          "required": false,
+          "description": "Включен ли учет людей. Включить можно только у смарт-процессов с готовой схемой данных, иначе метод вернет ошибку BX_ERROR"
+        },
+        {
           "name": "isExternal",
           "type": "boolean",
           "base": "boolean",
           "required": false,
-          "description": "Является ли смарт-процесс вынесенным из CRM (привязанным к цифровому рабочему месту) Параметр устарел. Для работы с цифровыми рабочими местами используйте методы crm.automatedsolution.*"
+          "description": "При обновлении игнорируется. Параметр устарел. Для работы с цифровыми рабочими местами используйте методы crm.automatedsolution.*"
         },
         {
           "name": "customSectionId",
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Идентификатор цифрового рабочего места Параметр устарел. Для работы с цифровыми рабочими местами используйте методы crm.automatedsolution.*"
+          "description": "Идентификатор цифрового рабочего места. Параметр устарел. Для работы с цифровыми рабочими местами используйте методы crm.automatedsolution.*"
         },
         {
           "name": "customSections",
           "type": "array",
           "base": "array",
           "required": false,
-          "description": "Массив цифровых рабочих мест Параметр устарел. Для работы с цифровыми рабочими местами используйте методы crm.automatedsolution.*"
+          "description": "Массив цифровых рабочих мест. Параметр устарел. Для работы с цифровыми рабочими местами используйте методы crm.automatedsolution.*"
         }
       ]
     }
@@ -216,7 +265,7 @@
             },
             {
               "entityTypeId": 2,
-              "isChildrenListEnabled": "Y",
+              "isChildrenListEnabled": "N",
               "isPredefined": "N"
             }
           ]
@@ -245,14 +294,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа. Содержит единственный ключ type"
-    },
-    {
-      "name": "type",
-      "type": "type",
-      "base": "any",
-      "required": false,
-      "description": "Информация об обновленном смарт-процессе"
+      "description": "Корневой элемент ответа. Содержит объект type"
     },
     {
       "name": "time",

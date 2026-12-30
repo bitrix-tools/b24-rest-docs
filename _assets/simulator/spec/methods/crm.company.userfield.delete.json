@@ -20,6 +20,9 @@
   "source": {
     "file": "api-reference/crm/companies/userfields/crm-company-userfield-delete.md"
   },
+  "deprecated": {
+    "successor": "crm.company.field.custom.delete"
+  },
   "resultExample": {
     "result": true,
     "time": {

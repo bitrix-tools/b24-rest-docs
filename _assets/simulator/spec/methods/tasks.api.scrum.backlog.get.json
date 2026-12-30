@@ -11,7 +11,7 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор группы. Можно получить при создании новой группы sonetgroup.create или при получении списка существующих групп socialnetwork.api.workgroup.list"
+      "description": "Идентификатор группы (Скрама), а не идентификатор бэклога из поля result.id ответа. Можно получить при создании новой группы sonetgroup.create или при получении списка существующих групп socialnetwork.api.workgroup.list"
     }
   ],
   "defs": {},

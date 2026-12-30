@@ -1,0 +1,99 @@
+{
+  "$v": 1,
+  "method": "catalog.section.field.get",
+  "scope": "catalog",
+  "kind": "read",
+  "title": "Получить поле раздела торгового каталога catalog.section.field.get",
+  "permissions": "любой пользователь",
+  "params": [
+    {
+      "name": "name",
+      "type": "string",
+      "base": "string",
+      "required": true,
+      "description": "Имя поля, описание которого нужно получить. Доступные поля: - id — идентификатор раздела - iblockId — идентификатор инфоблока - name — название - iblockSectionId — идентификатор родительского раздела - active — активность - code — символьный код - xmlId — внешний идентификатор - sort — индекс сортировки - description — описание - descriptionType — формат описания Список полей можно получить методо…"
+    },
+    {
+      "name": "select",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Массив строк с именами свойств описания, которые нужно вернуть в ответе. Доступные свойства: - name — имя поля - type — тип данных - title — заголовок - description — описание - validationRules — правила валидации - requiredGroups — группы обязательности - filterable — признак доступности в фильтре - sortable — признак доступности в сортировке - editable — признак редактируемости - editableGroups…",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/catalog/section/catalog-section-field-get.md"
+  },
+  "resultExample": {
+    "result": {
+      "item": {
+        "name": "name",
+        "type": "string",
+        "requiredGroups": [
+          "add"
+        ],
+        "editableGroups": [
+          "add",
+          "update"
+        ]
+      }
+    },
+    "time": {
+      "start": 1792665697,
+      "finish": 1792665697.215725,
+      "duration": 0.21572494506835938,
+      "processing": 0,
+      "date_start": "2026-10-22T13:41:37+03:00",
+      "date_finish": "2026-10-22T13:41:37+03:00",
+      "operating_reset_at": 1792666260,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с данными ответа"
+    },
+    {
+      "name": "result.item",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Описание поля. Свойства объекта зависят от select"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/catalog/section/catalog-section-field-get.html",
+  "executable": false,
+  "entityFields": [
+    "editableGroups",
+    "name",
+    "requiredGroups",
+    "type"
+  ],
+  "requestExample": {
+    "name": "name",
+    "select": [
+      "name",
+      "type",
+      "requiredGroups",
+      "editableGroups"
+    ]
+  }
+}

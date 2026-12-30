@@ -4,10 +4,10 @@
   "scope": "catalog",
   "kind": "write",
   "title": "Обновить единицу измерения catalog.measure.update",
-  "permissions": "администратор",
+  "permissions": "пользователь с правом «Просмотр каталога товаров» или «Просмотр и выбор склада» и правом «Создание и изменение единиц измерения»",
   "params": [
     {
-      "name": "Id",
+      "name": "id",
       "type": "catalog_measure.id",
       "base": "any",
       "required": true,
@@ -18,7 +18,7 @@
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Значения полей для обновления единицы измерения",
+      "description": "Значения полей для обновления единицы измерения (подробное описание)",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -42,7 +42,7 @@
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Используется ли текущая единица измерения в качестве единицы измерения по умолчанию для новых товаров. Возможные значения: - Y — да - N — нет Только одна единица измерения из всего справочника может принимать значение Y",
+          "description": "Используется ли текущая единица измерения в качестве единицы измерения по умолчанию для новых товаров. Возможные значения: - Y — да - N — нет Только одна единица измерения из всего справочника может принимать значение Y. Чтобы сменить единицу по умолчанию, сначала передайте N текущей единице, затем Y новой.…",
           "values": [
             {
               "value": "Y",
@@ -50,7 +50,7 @@
             },
             {
               "value": "N",
-              "title": "нет Только одна единица измерения из всего справочника может принимать значение"
+              "title": "нет"
             }
           ]
         },
@@ -118,14 +118,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа"
-    },
-    {
-      "name": "measure",
-      "type": "catalog_measure",
-      "base": "any",
-      "required": false,
-      "description": "Объект с информацией об обновленной единице измерения"
+      "description": "Результат запроса (подробное описание)"
     },
     {
       "name": "time",
@@ -136,5 +129,13 @@
     }
   ],
   "page": "/api-reference/catalog/measure/catalog-measure-update.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "id": 8,
+    "fields": {
+      "symbol": "пар",
+      "symbolLetterIntl": "nrp",
+      "symbolIntl": "pr. 2"
+    }
+  }
 }

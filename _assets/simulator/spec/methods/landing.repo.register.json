@@ -29,7 +29,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Манифест блока. Структуру манифеста смотрите в методе landing.block.getManifestFile и в разделе Файл манифеста",
+      "description": "Манифест блока. Структуру манифеста смотрите в методе landing.block.getManifestFile и в разделе Файл манифеста. Метод молча удаляет из манифеста ключи callbacks и assets.class: они не сохраняются, ошибки не будет. Подтипы widget и widgetvue в block.subtype метод не принимает и возвращает ошибку UNSUPPORTED_BLOCK_SUBTYPE",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"

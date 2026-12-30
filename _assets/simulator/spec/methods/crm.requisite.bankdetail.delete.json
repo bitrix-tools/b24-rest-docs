@@ -20,6 +20,9 @@
   "source": {
     "file": "api-reference/crm/requisites/bank-detail/crm-requisite-bank-detail-delete.md"
   },
+  "deprecated": {
+    "successor": null
+  },
   "resultExample": {
     "result": true,
     "time": {
@@ -38,7 +41,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат удаления банковского реквизита: - true — удален - false — не удален"
+      "description": "Результат удаления банковского реквизита. При успехе возвращается true. Если удалить реквизит не удалось, метод возвращает ошибку"
     },
     {
       "name": "time",

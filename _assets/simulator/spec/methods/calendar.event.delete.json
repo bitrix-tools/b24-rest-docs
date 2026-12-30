@@ -38,6 +38,13 @@
       "base": "boolean",
       "required": false,
       "description": "Возвращает true в случае успешного удаления"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
     }
   ],
   "page": "/api-reference/calendar/calendar-event/calendar-event-delete.html",

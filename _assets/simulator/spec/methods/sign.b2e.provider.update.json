@@ -1,0 +1,114 @@
+{
+  "$v": 1,
+  "method": "sign.b2e.provider.update",
+  "scope": "sign.b2e",
+  "kind": "write",
+  "title": "Изменить провайдера подписи sign.b2e.provider.update",
+  "permissions": "администратор",
+  "params": [
+    {
+      "name": "id",
+      "type": "integer",
+      "base": "integer",
+      "required": true,
+      "description": "Идентификатор провайдера. Идентификатор возвращает метод sign.b2e.provider.add, список провайдеров с идентификаторами — метод sign.b2e.provider.tail. Удаленного провайдера изменить нельзя"
+    },
+    {
+      "name": "fields",
+      "type": "object",
+      "base": "object",
+      "required": true,
+      "description": "Объект с полями провайдера, которые нужно изменить. Передавайте только изменяемые поля: поле, которое не передано или передано со значением null, не меняется. Описание полей",
+      "ref": "#/defs/fieldsFields"
+    }
+  ],
+  "defs": {
+    "fieldsFields": {
+      "dynamic": {
+        "allowed": false,
+        "ufAllowed": true,
+        "note": "Пользовательские поля UF_* в схеме не описаны"
+      },
+      "fields": [
+        {
+          "name": "title",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Название провайдера"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Краткое описание провайдера"
+        },
+        {
+          "name": "iconUri",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Адрес иконки провайдера для интерфейса Битрикс24"
+        },
+        {
+          "name": "companyRegUri",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Адрес страницы, на которой компания регистрируется у провайдера"
+        },
+        {
+          "name": "documentSignUri",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Адрес страницы подписания документа у провайдера"
+        },
+        {
+          "name": "publicKeyUri",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Адрес публичного ключа провайдера. Ключом проверяется подпись документов"
+        }
+      ]
+    }
+  },
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/sign/sign-b2e-provider-update.md"
+  },
+  "resultExample": {
+    "result": true,
+    "time": {
+      "start": 1792738606,
+      "finish": 1792738606.449847,
+      "duration": 0.4498469829559326,
+      "processing": 0,
+      "date_start": "2026-10-23T09:56:46+03:00",
+      "date_finish": "2026-10-23T09:56:46+03:00",
+      "operating_reset_at": 1792739160,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Результат изменения. true — данные провайдера изменены"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/sign/sign-b2e-provider-update.html",
+  "executable": false
+}

@@ -4,7 +4,7 @@
   "scope": "catalog",
   "kind": "write",
   "title": "Удалить привязку поставщика к документу catalog.documentcontractor.delete",
-  "permissions": "пользователь с правами:",
+  "permissions": "пользователь с правами «Просмотр» и «Создание и редактирование» на документы типа «Приход», правами «Просмотр раздела Складской учет» и «Просмотр каталога товаров»",
   "params": [
     {
       "name": "id",
@@ -33,9 +33,25 @@
       "operating": 0
     }
   },
+  "returns": [
+    {
+      "name": "result",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Корневой элемент ответа. Содержит true, если привязка удалена"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
   "page": "/api-reference/catalog/documentcontractor/catalog-documentcontractor-delete.html",
   "executable": false,
   "requestExample": {
-    "id": 42
+    "id": 15
   }
 }

@@ -4,14 +4,14 @@
   "scope": "vote",
   "kind": "write",
   "title": "Остановить голосование vote.AttachedVote.stop",
-  "permissions": "пользователь с правами редактирования голосования",
+  "permissions": "для опроса в чате — автор опроса, для опроса в ленте — автор поста или администратор",
   "params": [
     {
       "name": "attachId",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор прикрепленного голосования, получить можно методами vote.AttachedVote.get или vote.AttachedVote.getMany"
+      "description": "Идентификатор прикрепленного голосования — attach.ID в ответе метода vote.AttachedVote.get или ID элемента items в ответе метода vote.AttachedVote.getMany"
     }
   ],
   "defs": {},
@@ -23,12 +23,14 @@
   "resultExample": {
     "result": [],
     "time": {
-      "start": 1712132792.910734,
-      "finish": 1712132793.530359,
-      "duration": 0.6196250915527344,
-      "processing": 0.032338857650756836,
-      "date_start": "2024-04-03T10:26:32+02:00",
-      "date_finish": "2024-04-03T10:26:33+02:00"
+      "start": 1797939209.884966,
+      "finish": 1797939209.963945,
+      "duration": 0.0789790153503418,
+      "processing": 0.07181596755981445,
+      "date_start": "2026-12-22T14:33:29+03:00",
+      "date_finish": "2026-12-22T14:33:29+03:00",
+      "operating_reset_at": 1797939780,
+      "operating": 0
     }
   },
   "returns": [
@@ -37,7 +39,7 @@
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Пустой массив при успешном выполнении операции"
+      "description": "Пустой массив — голосование остановлено. Такой же ответ придет, если его остановили раньше"
     },
     {
       "name": "time",
@@ -48,5 +50,8 @@
     }
   ],
   "page": "/api-reference/vote/vote.attachedvote.stop.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "attachId": 1
+  }
 }

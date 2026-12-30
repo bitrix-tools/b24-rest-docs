@@ -4,14 +4,14 @@
   "scope": "tasks",
   "kind": "write",
   "title": "Удалить результат задачи tasks.task.result.delete",
-  "permissions": "автор результата",
+  "permissions": "автор результата или администратор",
   "params": [
     {
       "name": "id",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор результата"
+      "description": "Идентификатор результата. Его возвращают методы tasks.task.result.add, tasks.task.result.addfromchatmessage и tasks.task.result.list"
     }
   ],
   "defs": {},
@@ -25,13 +25,13 @@
       "result": true
     },
     "time": {
-      "start": 1777530600,
-      "finish": 1777530600.123456,
+      "start": 1777534200,
+      "finish": 1777534200.123456,
       "duration": 0.123456,
       "processing": 0.1,
       "date_start": "2026-04-30T10:30:00+03:00",
       "date_finish": "2026-04-30T10:30:00+03:00",
-      "operating_reset_at": 1777531200,
+      "operating_reset_at": 1777534800,
       "operating": 0
     }
   },

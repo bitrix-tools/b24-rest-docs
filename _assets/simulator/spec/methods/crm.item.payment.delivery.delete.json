@@ -4,14 +4,14 @@
   "scope": "crm",
   "kind": "write",
   "title": "Удалить позицию доставки из оплаты crm.item.payment.delivery.delete",
-  "permissions": "требуется право на изменение заказа, из которого удаляется позиция доставки",
+  "permissions": "пользователь с правом на изменение оплаты. Оплата не должна быть оплачена",
   "params": [
     {
       "name": "id",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор позиции доставки в оплате. Можно получить с помощью метода crm.item.payment.delivery.list"
+      "description": "Идентификатор позиции доставки в оплате. Получить его можно методом crm.item.payment.delivery.list — поле id в ответе"
     }
   ],
   "defs": {},
@@ -20,13 +20,24 @@
   "source": {
     "file": "api-reference/crm/universal/payment/delivery-in-payment/crm-item-payment-delivery-delete.md"
   },
+  "resultExample": {
+    "result": true,
+    "time": {
+      "start": 1716296091.028902,
+      "finish": 1716296092.17101,
+      "duration": 1.1421079635620117,
+      "processing": 0.7571370601654053,
+      "date_start": "2024-05-21T15:54:51+03:00",
+      "date_finish": "2024-05-21T15:54:52+03:00"
+    }
+  },
   "returns": [
     {
       "name": "result",
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат операции"
+      "description": "true, если позиция удалена"
     },
     {
       "name": "time",

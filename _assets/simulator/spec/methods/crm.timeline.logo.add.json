@@ -11,14 +11,14 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Код логотипа (например, info)"
+      "description": "Уникальный код пользовательского логотипа, например info. Код не должен совпадать с кодом существующего пользовательского или системного логотипа"
     },
     {
       "name": "fileContent",
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Закодированное base64 содержимое файла логотипа. Требования к файлу: - Тип — png - Размер — 60x60 пикселей - Фон — прозрачный"
+      "description": "Закодированное base64 содержимое файла логотипа. Требования к файлу: - Тип — PNG - Размер — 60x60 пикселей"
     }
   ],
   "defs": {},
@@ -52,7 +52,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа. Поле result содержит объект logo"
+      "description": "Корневой элемент ответа (подробное описание)"
     },
     {
       "name": "time",
@@ -66,6 +66,6 @@
   "executable": false,
   "requestExample": {
     "code": "info",
-    "fileContent": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAABhWlDQ1BJQ0MgcHJvZmlsZQAAKJF9kT1Iw0AcxV9TRdGqgx1UHDLUgmBBVMRRq1CECqFWaNXB5NIvaNKQpLg4Cq4FBz8Wqw4uzro6uAqC4AeIo5OToouU"
+    "fileContent": "iVBORw0KGgoAAAANSUhEUgAAADwAAAA8CAYAAAA6/NlyAAABHElEQVR42u3bOQ7DMAwEQP+/y+vynAQpA9gwJe9yeQlwbU4hSOJxHLOc1uv9qYna/VogU+EZ0JBwD2gIuAIqg0fAuqEjYanoiFAaPAMWim4FzoR9jM6I3UYHB/0WFh0ciwUnwJrAZnQCLA6cBGsG36KTYDHgRNgl8CW6KhYB3vqpCnsKZp2FEbCnaPZ5qMYiwSg0FYsGPw2KjmWAd4NzwbLAq0G6YZ+CEcG6Yv/Agr3njlWi9VjAtdKKkGHRYAtGimWA71BSLAu8itZlMh0fABIsGxxiz6KfiIo7NzYxHyW1mh3skSEplcjj1pnagauhy5dJKxbUODXiduB2HQAtezymbWma06YFcRpMp4V4GsVnFGCGPWZuaSbTzOsLvDMavWkjDb0AAAAASUVORK5CYII="
   }
 }

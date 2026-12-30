@@ -4,14 +4,14 @@
   "scope": "crm",
   "kind": "write",
   "title": "Удалить пользовательское поле сделок crm.deal.userfield.delete",
-  "permissions": "администратор CRM",
+  "permissions": "пользователь с правом «Разрешить изменять настройки» в CRM",
   "params": [
     {
       "name": "id",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор пользовательского поля, привязанного к сделке. Идентификатор можно получить с помощью методов crm.deal.userfield.add или crm.deal.userfield.list"
+      "description": "Идентификатор пользовательского поля сделок. Идентификатор можно получить с помощью методов crm.deal.userfield.add или crm.deal.userfield.list"
     }
   ],
   "defs": {},
@@ -19,6 +19,9 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/deals/user-defined-fields/crm-deal-userfield-delete.md"
+  },
+  "deprecated": {
+    "successor": "crm.deal.field.custom.delete"
   },
   "resultExample": {
     "result": true,

@@ -1,0 +1,165 @@
+{
+  "$v": 1,
+  "method": "catalog.product.fields.getbyfilter",
+  "scope": "catalog",
+  "kind": "write",
+  "title": "Получить поля товара по фильтру v 3.0 catalog.product.fields.getbyfilter",
+  "permissions": "пользователь с правом «Просмотр каталога товаров», «Просмотр товаров каталога» или «Изменение цены продажи товара»",
+  "params": [
+    {
+      "name": "filter",
+      "type": "object",
+      "base": "object",
+      "required": true,
+      "description": "Объект с идентификатором каталога. Описание параметра. Массив условий в формате REST 3.0 метод не принимает",
+      "ref": "#/defs/filterFields"
+    }
+  ],
+  "defs": {
+    "filterFields": {
+      "dynamic": {
+        "allowed": false,
+        "ufAllowed": true,
+        "note": "Пользовательские поля UF_* в схеме не описаны"
+      },
+      "fields": [
+        {
+          "name": "iblockId",
+          "type": "integer",
+          "base": "integer",
+          "required": true,
+          "description": "Идентификатор торгового каталога товаров. Ключ можно передать и в виде IBLOCK_ID. Идентификатор можно получить методом catalog.catalog.list. Для каталога вариаций метод возвращает ошибку"
+        }
+      ]
+    }
+  },
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/catalog/product/catalog-product-fields-get-by-filter.md"
+  },
+  "resultExample": {
+    "result": {
+      "fields": {
+        "ID": {
+          "TYPE": "integer",
+          "IS_REQUIRED": false,
+          "IS_READ_ONLY": true,
+          "IS_IMMUTABLE": false,
+          "NAME": "Идентификатор"
+        },
+        "NAME": {
+          "TYPE": "string",
+          "IS_REQUIRED": true,
+          "IS_READ_ONLY": false,
+          "IS_IMMUTABLE": false,
+          "NAME": "Наименование"
+        },
+        "IBLOCK_ID": {
+          "TYPE": "integer",
+          "IS_REQUIRED": true,
+          "IS_READ_ONLY": false,
+          "IS_IMMUTABLE": true,
+          "NAME": "Идентификатор инфоблока"
+        },
+        "PREVIEW_PICTURE": {
+          "TYPE": "file",
+          "IS_REQUIRED": false,
+          "IS_READ_ONLY": false,
+          "IS_IMMUTABLE": false,
+          "NAME": "Картинка анонса"
+        },
+        "PROPERTY_301": {
+          "TYPE": "productproperty",
+          "IS_REQUIRED": false,
+          "IS_READ_ONLY": false,
+          "IS_IMMUTABLE": false,
+          "NAME": "Артикул",
+          "IS_DYNAMIC": true,
+          "IS_MULTIPLE": false,
+          "PROPERTY_TYPE": "S",
+          "USER_TYPE": ""
+        },
+        "PROPERTY_305": {
+          "TYPE": "productproperty",
+          "IS_REQUIRED": false,
+          "IS_READ_ONLY": false,
+          "IS_IMMUTABLE": false,
+          "NAME": "Материал",
+          "IS_DYNAMIC": true,
+          "IS_MULTIPLE": true,
+          "PROPERTY_TYPE": "S",
+          "USER_TYPE": null
+        },
+        "TYPE": {
+          "TYPE": "integer",
+          "IS_REQUIRED": false,
+          "IS_READ_ONLY": true,
+          "IS_IMMUTABLE": false,
+          "NAME": "Тип товара"
+        },
+        "QUANTITY": {
+          "TYPE": "double",
+          "IS_REQUIRED": false,
+          "IS_READ_ONLY": false,
+          "IS_IMMUTABLE": false,
+          "NAME": "Доступное количество"
+        },
+        "VAT_ID": {
+          "TYPE": "integer",
+          "IS_REQUIRED": false,
+          "IS_READ_ONLY": false,
+          "IS_IMMUTABLE": false,
+          "NAME": "Идентификатор НДС"
+        },
+        "MEASURE": {
+          "TYPE": "integer",
+          "IS_REQUIRED": false,
+          "IS_READ_ONLY": false,
+          "IS_IMMUTABLE": false,
+          "NAME": "Единица измерения"
+        }
+      }
+    },
+    "time": {
+      "start": 1792660854,
+      "finish": 1792660854.262779,
+      "duration": 0.26277899742126465,
+      "processing": 0,
+      "date_start": "2026-10-22T12:20:54+03:00",
+      "date_finish": "2026-10-22T12:20:54+03:00",
+      "operating_reset_at": 1792661400,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с данными ответа"
+    },
+    {
+      "name": "result.fields",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Описания полей. Ключ — код поля в верхнем регистре, например IBLOCK_ID, для свойства — PROPERTY_{id}. Описание значения"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/catalog/product/catalog-product-fields-get-by-filter.html",
+  "executable": false,
+  "requestExample": {
+    "filter": {
+      "iblockId": 25
+    }
+  }
+}

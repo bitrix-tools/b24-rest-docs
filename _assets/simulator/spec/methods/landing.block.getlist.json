@@ -88,7 +88,7 @@
           "XML_ID": "",
           "DESIGNER_MODE": ""
         },
-        "content": "<div id=\"b2884\" class=\"block-wrapper block-0-menu-02\"><header class=\"landing-block u-header u-header--float u-header--sticky\">...</header></div>",
+        "content": "<div id=\"b28181\" class=\"block-wrapper block-0-menu-02\"><header class=\"landing-block u-header u-header--float u-header--sticky\">...</header></div>",
         "css": [],
         "js": []
       }
@@ -110,7 +110,7 @@
       "type": "object[]",
       "base": "array",
       "required": false,
-      "description": "Список блоков (подробное описание). Метод может вернуть result: [] без ошибки в трех случаях. - На странице нет блоков для выбранного режима чтения. - Страница еще не публиковалась и params.edit_mode не включен. - Фильтр deleted не нашел подходящих блоков"
+      "description": "Список блоков (подробное описание). Метод может вернуть result: [] без ошибки, например, если: - на странице нет блоков для выбранного режима чтения - страница еще не публиковалась и params.edit_mode не включен - фильтр deleted не нашел подходящих блоков"
     },
     {
       "name": "time",
@@ -123,7 +123,7 @@
   "page": "/api-reference/landing/block/methods/landing-block-get-list.html",
   "executable": false,
   "requestExample": {
-    "lid": 4858,
+    "lid": 2215,
     "params": {
       "edit_mode": true,
       "get_content": true

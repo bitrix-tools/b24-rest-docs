@@ -10,7 +10,7 @@
       "name": "select",
       "type": "array",
       "base": "array",
-      "required": "unknown",
+      "required": false,
       "description": "Массив со списком полей catalogpricetypegroup, которые необходимо выбрать. Если массив не передан или же передан пустой массив, то будут выбраны все доступные поля привязки",
       "dynamic": {
         "allowed": true,
@@ -21,7 +21,7 @@
       "name": "filter",
       "type": "object",
       "base": "object",
-      "required": "unknown",
+      "required": false,
       "description": "Объект для фильтрации выбранных привязок в формате {\"field_1\": \"value_1\", ..., \"field_N\": \"value_N\"}. Возможные значения для field соответствуют полям объекта catalogpricetypegroup. Ключу может быть задан дополнительный префикс, уточняющий поведение фильтра. Возможные значения префикса: - >= — больше либо равно - > — больше - <= — меньше либо равно - < — меньше - % — LIKE, поиск по подстроке.…",
       "dynamic": {
         "allowed": true,
@@ -32,7 +32,7 @@
       "name": "order",
       "type": "object",
       "base": "object",
-      "required": "unknown",
+      "required": false,
       "description": "Объект для сортировки выбранных привязок в формате {\"field_1\": \"order_1\", ... \"field_N\": \"order_N\"}. Возможные значения для field соответствуют полям объекта catalogpricetypegroup. Возможные значения для order: - asc — в порядке возрастания - desc — в порядке убывания",
       "values": [
         {
@@ -53,12 +53,12 @@
       "name": "start",
       "type": "integer",
       "base": "integer",
-      "required": "unknown",
+      "required": false,
       "description": "Параметр используется для управления постраничной навигацией. Размер страницы результатов всегда статичный — 50 записей. Чтобы выбрать вторую страницу результатов, передайте значение 50. Чтобы выбрать третью страницу результатов — значение 100 и так далее. Формула расчета значения параметра start: start = (N-1) * 50, где N — номер нужной страницы"
     }
   ],
   "defs": {},
-  "requiredConvention": false,
+  "requiredConvention": true,
   "confidence": "parsed",
   "source": {
     "file": "api-reference/catalog/price-type/price-type-group/catalog-price-type-group-list.md"
@@ -97,35 +97,35 @@
       "name": "result",
       "type": "object",
       "base": "object",
-      "required": "unknown",
+      "required": false,
       "description": "Корневой элемент ответа"
     },
     {
-      "name": "priceTypeGroups",
+      "name": "result.priceTypeGroups",
       "type": "catalog_price_type_group[]",
       "base": "array",
-      "required": "unknown",
+      "required": false,
       "description": "Массив объектов с информацией о выбранных привязках типов цен к группам покупателей, структура зависит от параметра select"
     },
     {
       "name": "total",
       "type": "integer",
       "base": "integer",
-      "required": "unknown",
+      "required": false,
       "description": "Общее количество найденных записей"
     },
     {
       "name": "next",
       "type": "integer",
       "base": "integer",
-      "required": "unknown",
+      "required": false,
       "description": "Значение параметра start для получения следующей страницы. Поле отсутствует, если получена последняя страница"
     },
     {
       "name": "time",
       "type": "time",
       "base": "object",
-      "required": "unknown",
+      "required": false,
       "description": "Информация о времени выполнения запроса"
     }
   ],

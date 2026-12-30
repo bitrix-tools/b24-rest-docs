@@ -4,7 +4,7 @@
   "scope": "crm",
   "kind": "write",
   "title": "Добавить валюту crm.currency.add",
-  "permissions": "любой пользователь с доступом к изменению настроек CRM",
+  "permissions": "пользователь с правом «Разрешить изменять настройки» в CRM",
   "params": [
     {
       "name": "fields",
@@ -35,31 +35,21 @@
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Признак, является ли валюта базовой. Возможные значения: - Y — да - N — нет Значение по умолчанию — N. Не рекомендуется менять базовую валюту через REST. Иначе потребуется изменить курсы всех валют",
-          "values": [
-            {
-              "value": "Y",
-              "title": "да"
-            },
-            {
-              "value": "N",
-              "title": "нет Значение по умолчанию — N"
-            }
-          ]
+          "description": "Признак базовой валюты. Метод не учитывает этот параметр и не возвращает ошибку: сделать валюту базовой этим методом нельзя. Базовую валюту меняет метод crm.currency.base.set"
         },
         {
           "name": "AMOUNT_CNT",
           "type": "integer",
           "base": "integer",
           "required": true,
-          "description": "Номинал. В качестве номинала чаще всего используется 1 или число кратное 10"
+          "description": "Номинал — количество единиц валюты, для которого задан курс AMOUNT. Обычно 1, 10, 100 и так далее"
         },
         {
           "name": "AMOUNT",
           "type": "double",
           "base": "number",
           "required": true,
-          "description": "Курс обмена по отношению к базовой валюте"
+          "description": "Сколько стоит номинал AMOUNT_CNT в базовой валюте, например 12.2251"
         },
         {
           "name": "SORT",
@@ -135,7 +125,7 @@
           "FORMAT_STRING": "# CNY",
           "FULL_NAME": "yuan",
           "HIDE_ZERO": "Y",
-          "THOUSANDS_SEP": "."
+          "THOUSANDS_VARIANT": "D"
         }
       }
     }

@@ -4,31 +4,8 @@
   "scope": "timeman",
   "kind": "read",
   "title": "Получить диапазон сетевых адресов timeman.networkrange.get",
-  "permissions": "администратор",
-  "params": [
-    {
-      "name": "result",
-      "type": "array",
-      "base": "array",
-      "required": "unknown",
-      "description": "Корневой элемент ответа. Содержит список объектов. Каждый объект содержит описание диапазона сетевых адресов",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "permissions": "администратор, в облачном Битрикс24 также интегратор",
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -67,7 +44,7 @@
       "type": "array",
       "base": "array",
       "required": "unknown",
-      "description": "Корневой элемент ответа. Содержит список объектов. Каждый объект содержит описание диапазона сетевых адресов"
+      "description": "Корневой элемент ответа. Список диапазонов сетевых адресов офисной сети. Если диапазоны офисной сети не заданы, метод вернет пустой массив"
     },
     {
       "name": "time",

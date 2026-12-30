@@ -4,21 +4,21 @@
   "scope": "imopenlines",
   "kind": "write",
   "title": "Сохранить сообщение в качестве быстрого ответа imopenlines.message.quick.save",
-  "permissions": "администратор или оператор открытой линии",
+  "permissions": "участник чата открытой линии или пользователь с правом «Подключение к разговору» на эту линию. Пользователю также нужен доступ к списку быстрых ответов линии",
   "params": [
     {
       "name": "CHAT_ID",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор чата открытой линии, из которого нужно сохранить сообщение. Идентификатор чата можно получить с помощью метода imopenlines.dialog.get или imopenlines.session.open"
+      "description": "Идентификатор чата открытой линии, из которого нужно сохранить сообщение. Метод сохраняет ответ в список быстрых ответов линии этого чата. Идентификатор чата можно получить с помощью метода imopenlines.dialog.get или imopenlines.session.open"
     },
     {
       "name": "MESSAGE_ID",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор сообщения, которое нужно добавить в быстрые ответы. Идентификатор сообщения можно получить с помощью метода imopenlines.session.history.get"
+      "description": "Идентификатор сообщения, которое нужно добавить в быстрые ответы. У пользователя должен быть доступ к чату, в котором находится сообщение. Идентификатор сообщения можно получить с помощью метода imopenlines.session.history.get"
     }
   ],
   "defs": {},
@@ -39,6 +39,22 @@
       "operating": 0
     }
   },
+  "returns": [
+    {
+      "name": "result",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Содержит true, если сообщение сохранено в быстрые ответы"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
   "page": "/api-reference/imopenlines/openlines/messages/imopenlines-message-quick-save.html",
   "executable": false,
   "requestExample": {

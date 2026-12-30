@@ -4,7 +4,7 @@
   "scope": "task",
   "kind": "write",
   "title": "Добавить спринт в Скрам tasks.api.scrum.sprint.add",
-  "permissions": "любой пользователь, имеющий доступ к Скраму",
+  "permissions": "пользователь с правом изменять задачи Скрама",
   "params": [
     {
       "name": "fields",
@@ -35,7 +35,7 @@
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Название спринта"
+          "description": "Название спринта. Название только из пробелов метод не принимает и возвращает ошибку Sprint name is required"
         },
         {
           "name": "createdBy",
@@ -89,7 +89,7 @@
             },
             {
               "value": "completed",
-              "title": "завершен Чтобы создать спринт и затем запустить его методом tasks.api.scrum.spri"
+              "title": "завершен"
             }
           ]
         }

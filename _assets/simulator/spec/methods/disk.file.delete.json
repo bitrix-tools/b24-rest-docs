@@ -39,7 +39,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Возвращает true, если файл удален успешно"
+      "description": "Результат удаления. Возвращает true, если файл удален, и false, если при удалении возникла внутренняя ошибка"
     },
     {
       "name": "time",

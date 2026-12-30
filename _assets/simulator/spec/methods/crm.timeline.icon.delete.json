@@ -11,7 +11,7 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Код иконки (например, info). Получить список всех доступных кодов можно методом crm.timeline.icon.list"
+      "description": "Код пользовательской иконки (например, custom-info). Получить список всех доступных кодов можно методом crm.timeline.icon.list"
     }
   ],
   "defs": {},
@@ -39,7 +39,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат операции Возвращает: - true — при успешном удалении - null — при ошибке"
+      "description": "Результат операции: - true — при успешном удалении"
     },
     {
       "name": "time",
@@ -52,6 +52,6 @@
   "page": "/api-reference/crm/timeline/logmessage/icons/crm-timeline-icon-delete.html",
   "executable": false,
   "requestExample": {
-    "code": "info"
+    "code": "custom-info"
   }
 }

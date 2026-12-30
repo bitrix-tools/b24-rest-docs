@@ -1,0 +1,81 @@
+{
+  "$v": 1,
+  "method": "crm.form.activate",
+  "scope": "crm",
+  "kind": "write",
+  "title": "Включить CRM-форму crm.form.activate",
+  "permissions": "пользователь с правом на изменение CRM-форм",
+  "params": [
+    {
+      "name": "id",
+      "type": "integer",
+      "base": "integer",
+      "required": true,
+      "description": "Идентификатор формы. Идентификатор можно получить методом crm.form.list"
+    },
+    {
+      "name": "updatedTime",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Версия формы — значение updatedTime из ответа crm.form.get. Если передать, форма включится, только если ее не меняли после чтения. Если не передать, версия не проверяется"
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/crm/form/crm-form-activate.md"
+  },
+  "resultExample": {
+    "result": {
+      "active": true,
+      "updatedTime": "2026-10-21T17:44:51+03:00"
+    },
+    "time": {
+      "start": 1792593891,
+      "finish": 1792593892.269821,
+      "duration": 1.2698209285736084,
+      "processing": 1,
+      "date_start": "2026-10-21T17:44:51+03:00",
+      "date_finish": "2026-10-21T17:44:52+03:00",
+      "operating_reset_at": 1792594440,
+      "operating": 1.1828057765960693
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Состояние формы после вызова"
+    },
+    {
+      "name": "active",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Активность формы. После успешного вызова — true"
+    },
+    {
+      "name": "updatedTime",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Новая версия формы. Передайте ее в следующий метод изменения"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/crm/form/crm-form-activate.html",
+  "executable": false,
+  "requestExample": {
+    "id": 47
+  }
+}

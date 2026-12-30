@@ -60,34 +60,13 @@
       "base": "object",
       "required": false,
       "description": "Дополнительные параметры URL (подробное описание). Каждая пара ключ-значение добавляется к итоговому URL найденной страницы. По умолчанию — пустой объект",
-      "ref": "#/defs/additionalFields"
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
     }
   ],
-  "defs": {
-    "additionalFields": {
-      "dynamic": {
-        "allowed": false,
-        "ufAllowed": true,
-        "note": "Пользовательские поля UF_* в схеме не описаны"
-      },
-      "fields": [
-        {
-          "name": "result",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "URL специальной страницы. Если передан additional и страница найдена, параметры будут добавлены в строку запроса. Метод не проверяет, активна ли страница и не помечена ли она как удаленная. Возвращает null, если сайт не найден или у пользователя нет права «чтение» сайта siteId.…"
-        },
-        {
-          "name": "time",
-          "type": "time",
-          "base": "object",
-          "required": false,
-          "description": "Информация о времени выполнения запроса"
-        }
-      ]
-    }
-  },
+  "defs": {},
   "requiredConvention": true,
   "confidence": "parsed",
   "source": {
@@ -123,5 +102,12 @@
     }
   ],
   "page": "/api-reference/landing/page/special-pages/landing-syspage-get-special-page.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "siteId": 1390,
+    "type": "personal",
+    "additional": {
+      "SECTION": "private"
+    }
+  }
 }

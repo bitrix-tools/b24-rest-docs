@@ -18,7 +18,7 @@
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Массив формата: где: - field_n — название поля, по которому будет произведена фильтрация - value_n — значение фильтра К ключам field_n можно добавить префикс, уточняющий работу фильтра. Возможные значения префикса: - >= — больше либо равно - > — больше - <= — меньше либо равно - < — меньше - @ — IN, в качестве значения передается массив - !@ — NOT IN, в качестве значения передается массив - % — LI…",
+      "description": "Массив формата: где: - field_n — название поля, по которому будет произведена фильтрация - value_n — значение фильтра К ключам field_n можно добавить префикс, уточняющий работу фильтра. Возможные значения префикса: - >= — больше либо равно - > — больше - <= — меньше либо равно - < — меньше - >< — между, в качестве значения передается массив из двух значений - !>< — не между, в качестве значения пе…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -48,7 +48,8 @@
         "GLOBAL_CONTENT_VERSION": "5",
         "CREATE_TIME": "2026-02-17T12:21:22+03:00",
         "CREATED_BY": "1271",
-        "DOWNLOAD_URL": "https://test.bitrix24.ru/rest/download.json?auth=343794690000071b006e2cf2000004f500000746484b1f82771b3434ff80eb15edc8f8&token=disk%7CaWQ9NzIwMSZzZXJ2aWNlPXZlcnNpb24mXz0zdHFiVHY5bkNPWm5hVk1rRm92TXlzZUdUSDNTanlVZQ%3D%3D%7CImRvd25sb2FkfGRpc2t8YVdROU56SXdNU1p6WlhKMmFXTmxQWFpsY25OcGIyNG1YejB6ZEhGaVZIWTVia05QV201aFZrMXJSbTkyVFhselpVZFVTRE5UYW5sVlpRPT18MzQzNzk0NjkwMDAwMDcxYjAwNmUyY2YyMDAwMDA0ZjUwMDAwMDc0NjQ4NGIxZjgyNzcxYjM0MzRmZjgwZWIxNWVkYzhmOCI%3D.dy270nYUZXvxmyBAR1vYnUtn%2Bkn%2FSClb2cIWT8FkOn0%3D"
+        "IS_PASSWORD_PROTECTED": false,
+        "DOWNLOAD_URL": "https://test.bitrix24.ru/rest/download.json?..."
       },
       {
         "ID": "7199",
@@ -58,7 +59,8 @@
         "GLOBAL_CONTENT_VERSION": "3",
         "CREATE_TIME": "2026-02-17T12:15:06+03:00",
         "CREATED_BY": "1269",
-        "DOWNLOAD_URL": "https://test.bitrix24.ru/rest/download.json?auth=343794690000071b006e2cf2000004f500000746484b1f82771b3434ff80eb15edc8f8&token=disk%7CaWQ9NzE5OSZzZXJ2aWNlPXZlcnNpb24mXz1Uall3RkZRa0NPMTBncklPM2tYYmxNajRmSWQ2ekVLNg%3D%3D%7CImRvd25sb2FkfGRpc2t8YVdROU56RTVPU1p6WlhKMmFXTmxQWFpsY25OcGIyNG1YejFVYWxsM1JrWlJhME5QTVRCbmNrbFBNMnRZWW14TmFqUm1TV1EyZWtWTE5nPT18MzQzNzk0NjkwMDAwMDcxYjAwNmUyY2YyMDAwMDA0ZjUwMDAwMDc0NjQ4NGIxZjgyNzcxYjM0MzRmZjgwZWIxNWVkYzhmOCI%3D.mtFVuU%2F1h4eGP1VROTj7n4PDUDOSc4suh90NuNPQyyQ%3D"
+        "IS_PASSWORD_PROTECTED": false,
+        "DOWNLOAD_URL": "https://test.bitrix24.ru/rest/download.json?..."
       }
     ],
     "total": 2,
@@ -118,10 +120,10 @@
     },
     {
       "name": "CREATE_TIME",
-      "type": "string",
-      "base": "string",
+      "type": "datetime",
+      "base": "datetime",
       "required": false,
-      "description": "Время создания версии"
+      "description": "Дата и время создания версии"
     },
     {
       "name": "CREATED_BY",
@@ -129,6 +131,13 @@
       "base": "integer",
       "required": false,
       "description": "Идентификатор пользователя, который создал версию"
+    },
+    {
+      "name": "IS_PASSWORD_PROTECTED",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Признак, что версия файла защищена паролем. Битрикс24 проверяет только документы Word, Excel и PowerPoint в форматах DOCX, XLSX, PPTX и похожих. Для остальных файлов и для документов, которые еще не проверены, приходит false"
     },
     {
       "name": "DOWNLOAD_URL",

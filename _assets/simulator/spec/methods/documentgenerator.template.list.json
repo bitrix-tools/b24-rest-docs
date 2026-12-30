@@ -11,7 +11,7 @@
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Массив полей, которые нужно вернуть. По умолчанию — [\"*\"]. Для field_N используйте поля из таблицы полей. Чтобы получить коды доступа и провайдеры, добавьте в select поля users и providers",
+      "description": "Массив полей, которые нужно вернуть. Используйте поля из таблицы полей. По умолчанию — [\"*\"]: возвращаются все поля шаблона, кроме users и providers. Чтобы получить коды доступа и провайдеры, добавьте в select поля users и providers, например [\"*\", \"users\", \"providers\"]. Поля id, download и downloadMachine возвращаются всегда, даже если их нет в select",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -22,7 +22,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект для сортировки шаблонов в формате {\"field_1\":\"value_1\", ... \"field_N\":\"value_N\"}. Направление сортировки может принимать значения: - asc — по возрастанию - desc — по убыванию Для field_N используйте поля из таблицы полей.",
+      "description": "Объект для сортировки шаблонов в формате {\"field_1\":\"value_1\", ... \"field_N\":\"value_N\"}. Можно передать несколько полей, сортировка применяется в порядке их перечисления. Для field_N используйте поля из таблицы полей, кроме users и providers. Направление сортировки может принимать значения: - asc — по возрастанию - desc — по убыванию По умолчанию сортировка не задана",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -33,7 +33,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект для фильтрации шаблонов в формате {\"field_1\":\"value_1\", ... \"field_N\":\"value_N\"}. Для field_N используйте поля из таблицы полей. К ключам field_n можно добавить префикс, уточняющий работу фильтра.…",
+      "description": "Объект для фильтрации шаблонов в формате {\"field_1\":\"value_1\", ... \"field_N\":\"value_N\"}. Для field_N используйте поля из таблицы полей, кроме users и providers. Значения полей createTime и updateTime передавайте в формате datetime, например 2026-03-18T00:00:00+03:00. К ключам field_n можно добавить префикс, уточняющий работу фильтра.…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -44,7 +44,7 @@
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Параметр используется для управления постраничной навигацией. Размер страницы результатов всегда статичный — 50 записей. Чтобы выбрать вторую страницу результатов, необходимо передавать значение 50. Чтобы выбрать третью страницу результатов — значение 100 и так далее. Формула расчета значения параметра start: start = (N — 1) * 50, где N — номер нужной страницы"
+      "description": "Параметр используется для управления постраничной навигацией. Размер страницы результатов всегда статичный — 50 записей. Чтобы выбрать вторую страницу результатов, необходимо передавать значение 50. Чтобы выбрать третью страницу результатов — значение 100 и так далее. Формула расчета значения параметра start: start = (N — 1) * 50, где N — номер нужной страницы.…"
     }
   ],
   "defs": {},
@@ -52,6 +52,52 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/document-generator/templates/document-generator-template-list.md"
+  },
+  "resultExample": {
+    "result": {
+      "templates": {
+        "387": {
+          "id": "387",
+          "active": "Y",
+          "name": "Supply contract",
+          "code": "SUPPLY_CONTRACT",
+          "region": "ru",
+          "timezone": "Europe/Moscow",
+          "sort": "700",
+          "createTime": "2026-11-11T13:42:08+03:00",
+          "updateTime": "2026-11-11T13:42:08+03:00",
+          "createdBy": "1269",
+          "updatedBy": null,
+          "moduleId": "rest",
+          "fileId": "6629",
+          "bodyType": "Bitrix\\DocumentGenerator\\Body\\Docx",
+          "numeratorId": "3",
+          "withStamps": "N",
+          "productsTableVariant": "",
+          "isDeleted": "N",
+          "isDefault": "N",
+          "download": "/bitrix/services/main/ajax.php?action=documentgenerator.api.template.download&SITE_ID=s1&id=387",
+          "providers": [
+            "bitrix\\documentgenerator\\dataprovider\\rest"
+          ],
+          "users": [
+            "U1269"
+          ],
+          "downloadMachine": "https://mysite.bitrix24.ru/rest/1269/webhook_code/documentgenerator.api.template.download/?token=documentgenerator%7CYWN0aW9uPWRvY3VtZW50Z2VuZXJhdG9yLmFwaS50ZW1wbGF0ZS5kb3dubG9hZCZTSVRFX0lEPXMxJmlkPTM4NyZfPXYyRWc2U0cyYXBrVHZTZXloazNMSnB2VVd4UEZpdnlJ%7C..."
+        }
+      }
+    },
+    "total": 1,
+    "time": {
+      "start": 1794393731,
+      "finish": 1794393731.550351,
+      "duration": 0.5503509044647217,
+      "processing": 0,
+      "date_start": "2026-11-11T13:42:11+03:00",
+      "date_finish": "2026-11-11T13:42:11+03:00",
+      "operating_reset_at": 1794394320,
+      "operating": 0
+    }
   },
   "returns": [
     {
@@ -62,11 +108,18 @@
       "description": "Корневой элемент ответа (подробное описание)"
     },
     {
+      "name": "next",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Значение start для получения следующей страницы. Возвращается, если после текущей страницы есть еще шаблоны"
+    },
+    {
       "name": "total",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Общее количество шаблонов в списке"
+      "description": "Общее количество шаблонов, которые подходят под фильтр"
     },
     {
       "name": "time",
@@ -79,14 +132,15 @@
   "page": "/api-reference/document-generator/templates/document-generator-template-list.html",
   "executable": false,
   "entityFields": [
+    "387",
     "active",
     "code",
     "file",
-    "fileId",
     "name",
     "numeratorId",
     "region",
     "sort",
+    "timezone",
     "users",
     "withStamps"
   ],

@@ -4,21 +4,21 @@
   "scope": "crm",
   "kind": "read",
   "title": "Получить список позиций доставки по конкретной оплате crm.item.payment.delivery.list",
-  "permissions": "требуется право на чтение заказа оплаты",
+  "permissions": "пользователь с правом на чтение оплаты",
   "params": [
     {
       "name": "paymentId",
       "type": "sale_order_payment.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор оплаты. Можно получить с помощью метода sale.payment.list"
+      "description": "Идентификатор оплаты. Получить идентификаторы оплат объекта CRM можно методом crm.item.payment.list"
     },
     {
       "name": "filter",
       "type": "object",
       "base": "object",
-      "required": true,
-      "description": "Объект для фильтрации выбранных позиций доставки в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}. Возможные значения для field: - id - quantity Ключу может быть задан дополнительный префикс, уточняющий поведение фильтра. Возможные значения префикса: - = — равно, точное совпадение (используется по умолчанию) - % — LIKE, поиск по подстроке.…",
+      "required": false,
+      "description": "Фильтр в формате {\"поле\": \"значение\"}. Доступные поля: - id — идентификатор позиции доставки в оплате - quantity — количество - entityId — идентификатор документа доставки. В ответе это поле называется deliveryId, но в фильтре нужно использовать entityId К ключу можно добавить префикс оператора: - = — равно, используется по умолчанию - != — не равно - >, >=, <, <= — больше, больше или равно, меньш…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -29,17 +29,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект для сортировки выбранных позиций доставки оплаты в формате {\"field_1\": \"order_1\", ... \"field_N\": \"order_N\"}. Возможные значения для field: - id - quantity Возможные значения для order: - asc — в порядке возрастания - desc — в порядке убывания",
-      "values": [
-        {
-          "value": "asc",
-          "title": "в порядке возрастания"
-        },
-        {
-          "value": "desc",
-          "title": "в порядке убывания"
-        }
-      ],
+      "description": "Сортировка в формате {\"поле\": \"направление\"}. Поля те же, что в filter. Направление: - ASC — по возрастанию - DESC — по убыванию По умолчанию {\"id\": \"ASC\"}",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -52,13 +42,31 @@
   "source": {
     "file": "api-reference/crm/universal/payment/delivery-in-payment/crm-item-payment-delivery-list.md"
   },
+  "resultExample": {
+    "result": [
+      {
+        "id": 1201,
+        "paymentId": 1040,
+        "quantity": 1,
+        "deliveryId": 4073
+      }
+    ],
+    "time": {
+      "start": 1716301848.792584,
+      "finish": 1716301849.095721,
+      "duration": 0.30313706398010254,
+      "processing": 0.05563783645629883,
+      "date_start": "2024-05-21T17:30:48+03:00",
+      "date_finish": "2024-05-21T17:30:49+03:00"
+    }
+  },
   "returns": [
     {
       "name": "result",
       "type": "crm_item_payment_delivery[]",
       "base": "array",
       "required": false,
-      "description": "Массив объектов, содержащий информацию о выбранных позициях доставки оплаты"
+      "description": "Массив позиций доставки оплаты (подробное описание). Если позиций нет, возвращается пустой массив"
     },
     {
       "name": "time",
@@ -70,6 +78,12 @@
   ],
   "page": "/api-reference/crm/universal/payment/delivery-in-payment/crm-item-payment-delivery-list.html",
   "executable": false,
+  "entityFields": [
+    "deliveryId",
+    "id",
+    "paymentId",
+    "quantity"
+  ],
   "requestExample": {
     "paymentId": 1040,
     "filter": {

@@ -4,14 +4,14 @@
   "scope": "crm",
   "kind": "read",
   "title": "Получить список документов crm.documentgenerator.document.list",
-  "permissions": "пользователь с правом \"просмотра\" документов генератора документов",
+  "permissions": "пользователь с правом просмотра документов генератора документов и правом чтения CRM-объектов. При фильтре по entityTypeId требуется право чтения объектов этого типа; без него — право чтения хотя бы одного типа CRM-объектов",
   "params": [
     {
       "name": "select",
       "type": "string[]",
       "base": "array",
       "required": false,
-      "description": "Список полей, которые должны быть заполнены у документов в выборке. При выборке можно использовать: - '*' — для выборки всех стандартных полей документа - явный список полей, например ['id','title','number','entityId','createTime'] Список полей смотрите в разделе Тип document. По умолчанию используется ['*']",
+      "description": "Список полей, которые должны быть заполнены у документов в выборке. При выборке можно использовать: - '*' — для выборки всех стандартных полей документа - явный список полей, например ['id','title','number','entityId','createTime'] Список полей смотрите в разделе Тип document. Ссылки на файлы и stampsEnabled нельзя выбрать явно. Поля provider и value также можно указать в select.…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -22,7 +22,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект формата: где: - field_n — название поля для фильтрации - value_n — значение фильтра К ключам field_n можно добавлять префиксы: - >= — больше либо равно - > — больше - <= — меньше либо равно - < — меньше - @ — IN, в значении передается массив - !@ — NOT IN, в значении передается массив - = — равно (по умолчанию) - != или ! — не равно Список доступных полей для фильтрации смотрите в разделе Т…",
+      "description": "Объект формата: где: - field_n — название поля для фильтрации - value_n — значение фильтра К ключам field_n можно добавлять префиксы: - >= — больше либо равно - > — больше - <= — меньше либо равно - < — меньше - @ — IN, в значении передается массив - !@ — NOT IN, в значении передается массив - = — равно (по умолчанию) - != или ! — не равно Для filter доступны id, title, number, templateId, provide…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -33,7 +33,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект формата: где: - field_n — название поля сортировки - value_n — направление сортировки: ASC или DESC Список полей для сортировки смотрите в разделе Тип document. Пример: {\"id\":\"DESC\",\"createTime\":\"ASC\"}",
+      "description": "Объект формата: где: - field_n — название поля сортировки - value_n — направление сортировки: ASC или DESC Для order доступны те же поля, что для filter, кроме entityTypeId и entityId. Пример: {\"id\":\"DESC\",\"createTime\":\"ASC\"}",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -60,24 +60,13 @@
           "id": "61",
           "title": "Демонстрационная реализация товара 2026-001",
           "number": "2026-002",
-          "templateId": "39",
-          "fileId": "283",
-          "imageId": "285",
-          "pdfId": "287",
           "createTime": "2026-03-20T13:51:45+03:00",
-          "updateTime": "2026-03-20T14:42:38+03:00",
-          "values": {
-            "_creationMethod": "rest",
-            "stampsEnabled": true
-          },
-          "createdBy": "577",
-          "updatedBy": "577",
+          "values": null,
           "downloadUrl": "https://bitrix.bitrix24.ru/bitrix/services/main/ajax.php?action=crm.documentgenerator.document.download&SITE_ID=s1&id=61",
           "pdfUrl": "https://bitrix.bitrix24.ru/bitrix/services/main/ajax.php?action=crm.documentgenerator.document.getPdf&SITE_ID=s1&id=61",
           "imageUrl": "https://bitrix.bitrix24.ru/bitrix/services/main/ajax.php?action=crm.documentgenerator.document.getImage&SITE_ID=s1&id=61",
-          "stampsEnabled": true,
+          "stampsEnabled": false,
           "entityId": "101",
-          "entityTypeId": "2",
           "downloadUrlMachine": "https://bitrix.bitrix24.ru/rest/crm.documentgenerator.document.download.json?auth=***&token=***",
           "pdfUrlMachine": "https://bitrix.bitrix24.ru/rest/crm.documentgenerator.document.getPdf.json?auth=***&token=***",
           "imageUrlMachine": "https://bitrix.bitrix24.ru/rest/crm.documentgenerator.document.getImage.json?auth=***&token=***"
@@ -86,31 +75,20 @@
           "id": "59",
           "title": "Демонстрационная реализация товара 2026-001",
           "number": "2026-001",
-          "templateId": "39",
-          "fileId": "271",
-          "imageId": "273",
-          "pdfId": "275",
           "createTime": "2026-03-20T13:28:26+03:00",
-          "updateTime": "2026-03-20T13:28:26+03:00",
-          "values": {
-            "_creationMethod": "rest",
-            "stampsEnabled": true
-          },
-          "createdBy": "577",
-          "updatedBy": null,
+          "values": null,
           "downloadUrl": "https://bitrix.bitrix24.ru/bitrix/services/main/ajax.php?action=crm.documentgenerator.document.download&SITE_ID=s1&id=59",
           "pdfUrl": "https://bitrix.bitrix24.ru/bitrix/services/main/ajax.php?action=crm.documentgenerator.document.getPdf&SITE_ID=s1&id=59",
           "imageUrl": "https://bitrix.bitrix24.ru/bitrix/services/main/ajax.php?action=crm.documentgenerator.document.getImage&SITE_ID=s1&id=59",
-          "stampsEnabled": true,
+          "stampsEnabled": false,
           "entityId": "101",
-          "entityTypeId": "2",
           "downloadUrlMachine": "https://bitrix.bitrix24.ru/rest/crm.documentgenerator.document.download.json?auth=***&token=***",
           "pdfUrlMachine": "https://bitrix.bitrix24.ru/rest/crm.documentgenerator.document.getPdf.json?auth=***&token=***",
           "imageUrlMachine": "https://bitrix.bitrix24.ru/rest/crm.documentgenerator.document.getImage.json?auth=***&token=***"
         }
       ]
     },
-    "total": 4,
+    "total": 2,
     "time": {
       "start": 1774009414,
       "finish": 1774009414.09833,
@@ -156,25 +134,17 @@
   "executable": false,
   "entityFields": [
     "createTime",
-    "createdBy",
     "downloadUrl",
     "downloadUrlMachine",
     "entityId",
-    "entityTypeId",
-    "fileId",
     "id",
-    "imageId",
     "imageUrl",
     "imageUrlMachine",
     "number",
-    "pdfId",
     "pdfUrl",
     "pdfUrlMachine",
     "stampsEnabled",
-    "templateId",
     "title",
-    "updateTime",
-    "updatedBy",
     "values"
   ],
   "requestExample": {
@@ -186,7 +156,7 @@
       "createTime"
     ],
     "order": {
-      "id": "desc"
+      "id": "DESC"
     },
     "filter": {
       "entityTypeId": 2,

@@ -3,7 +3,7 @@
   "method": "crm.deal.userfield.get",
   "scope": "crm",
   "kind": "read",
-  "title": "Получить пользовательское поле сделок по id crm.deal.userfield.get",
+  "title": "Получить пользовательское поле сделок по ID crm.deal.userfield.get",
   "permissions": "любой пользователь с правом «чтения» сделок",
   "params": [
     {
@@ -11,7 +11,7 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор пользовательского поля, привязанного к сделке. Идентификатор можно получить с помощью методов crm.deal.userfield.add или crm.deal.userfield.list"
+      "description": "Идентификатор пользовательского поля сделок. Идентификатор можно получить с помощью методов crm.deal.userfield.add или crm.deal.userfield.list"
     }
   ],
   "defs": {},
@@ -19,6 +19,9 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/deals/user-defined-fields/crm-deal-userfield-get.md"
+  },
+  "deprecated": {
+    "successor": "crm.deal.field.custom.get"
   },
   "resultExample": {
     "result": {
@@ -175,7 +178,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа, содержит информацию о полях пользовательского поля. Итоговый перечень полей зависит от типа поля, подробное описание полей можно найти в методе crm.deal.userfield.add"
+      "description": "Описание пользовательского поля (подробное описание)"
     },
     {
       "name": "time",
@@ -208,6 +211,6 @@
     "XML_ID"
   ],
   "requestExample": {
-    "id": 399
+    "id": 6997
   }
 }

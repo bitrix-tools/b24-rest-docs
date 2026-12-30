@@ -18,21 +18,21 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор бота. Идентификатор можно получить с помощью метода imbot.bot.list."
+      "description": "Идентификатор бота. Совпадает с идентификатором пользователя-бота, например с author_id сообщения бота в ответе метода im.dialog.messages.get. Владелец бота может получить идентификатор методом imbot.v2.Bot.list"
     },
     {
       "name": "COMMAND",
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Команда бота. Текст указывается при регистрации команды чат-ботом через метод imbot.command.register"
+      "description": "Команда бота. Код команды без символа /, например task. Бот задает команду при регистрации методом imbot.v2.Command.register. Бот получает команду в событии ONIMBOTV2COMMANDADD со значением command.context: \"keyboard\""
     },
     {
       "name": "COMMAND_PARAMS",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Параметр команды"
+      "description": "Параметры команды — текст, который передается боту после команды"
     }
   ],
   "defs": {},
@@ -60,7 +60,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "true, если команда выполнена"
+      "description": "true, если команда передана на обработку. Существование бота и команды не проверяется"
     },
     {
       "name": "time",

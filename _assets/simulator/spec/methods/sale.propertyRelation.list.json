@@ -11,7 +11,7 @@
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Массив содержит список полей, которые необходимо выбрать (смотрите поля объекта saleorderpropertyrelation). Если не передан или передан пустой массив, то будут выбраны все доступные поля привязок свойств.",
+      "description": "Массив полей, которые нужно вернуть. Доступные поля: - entityId — идентификатор объекта привязки - entityType — тип объекта привязки - propertyId — идентификатор свойства Неизвестные поля молча пропускаются. Если параметр не передан или передан пустой массив, возвращаются все поля",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -22,7 +22,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект для фильтрации выбранных привязок свойств в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}. Возможные значения для field соответствуют полям объекта saleorderpropertyrelation. Ключу может быть задан дополнительный префикс, уточняющий поведение фильтра.…",
+      "description": "Объект для фильтрации выбранных привязок свойств в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}. Доступные поля те же, что в select. Имена полей передавайте в camelCase: неизвестные поля и поля в верхнем регистре, например PROPERTY_ID, молча пропускаются, и метод возвращает привязки без этого условия. Ключу может быть задан дополнительный префикс, уточняющий поведение фильтра.…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -33,7 +33,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект для сортировки выбранных привязок свойств в формате {\"field_1\": \"order_1\", ... \"field_N\": \"order_N\"}. Возможные значения для field соответствуют полям объекта saleorderpropertyrelation. Возможные значения для order: - asc — в порядке возрастания - desc — в порядке убывания",
+      "description": "Объект для сортировки выбранных привязок свойств в формате {\"field_1\": \"order_1\", ... \"field_N\": \"order_N\"}. Доступные поля те же, что в select. По умолчанию сортировка по propertyId по возрастанию. Возможные значения для order: - asc — в порядке возрастания - desc — в порядке убывания",
       "values": [
         {
           "value": "asc",
@@ -63,20 +63,43 @@
   "source": {
     "file": "api-reference/sale/property-relation/sale-property-relation-list.md"
   },
+  "resultExample": {
+    "result": {
+      "propertyRelations": [
+        {
+          "entityId": 6,
+          "entityType": "L",
+          "propertyId": 39
+        },
+        {
+          "entityId": 6,
+          "entityType": "D",
+          "propertyId": 40
+        },
+        {
+          "entityId": 6,
+          "entityType": "L",
+          "propertyId": 40
+        }
+      ]
+    },
+    "total": 3,
+    "time": {
+      "start": 1712308456.66363,
+      "finish": 1712308457.096419,
+      "duration": 0.4327890872955322,
+      "processing": 0.023340940475463867,
+      "date_start": "2024-04-05T12:14:16+03:00",
+      "date_finish": "2024-04-05T12:14:17+03:00"
+    }
+  },
   "returns": [
     {
       "name": "result",
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа"
-    },
-    {
-      "name": "propertyRelations",
-      "type": "sale_order_property_relation",
-      "base": "any",
-      "required": false,
-      "description": "Массив объектов с информацией о выбранных привязках свойств"
+      "description": "Корневой элемент ответа. Содержит ключ propertyRelations — массив привязок (подробное описание)"
     },
     {
       "name": "total",

@@ -42,7 +42,7 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Адрес IMAP-сервера. В базе сохраняется в нижнем регистре"
+      "description": "Адрес IMAP-сервера, например imap.my-mail.ru. Сохраняется в нижнем регистре"
     },
     {
       "name": "PORT",
@@ -77,10 +77,14 @@
     },
     {
       "name": "ICON",
-      "type": "file",
-      "base": "any",
+      "type": "array",
+      "base": "array",
       "required": false,
-      "description": "Логотип сервиса. Можно передать файл или существующий идентификатор файла"
+      "description": "Логотип сервиса. Передайте массив из имени файла и содержимого в Base64, например [\"logo.png\", \"iVBORw0KGgo...\"], или идентификатор уже загруженного файла",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
     },
     {
       "name": "SORT",

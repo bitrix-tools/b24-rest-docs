@@ -4,14 +4,14 @@
   "scope": "sale",
   "kind": "read",
   "title": "Получить значения всех полей группы свойств по id sale.propertygroup.get",
-  "permissions": "администратор",
+  "permissions": "пользователь с доступом к Интернет-магазину",
   "params": [
     {
       "name": "id",
       "type": "sale_order_property_group.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор группы свойств"
+      "description": "Идентификатор группы свойств. Получить его можно методом sale.propertygroup.list"
     }
   ],
   "defs": {},
@@ -24,18 +24,20 @@
     "result": {
       "propertyGroup": {
         "id": 10,
-        "name": "Служба доставки",
-        "personTypeId": 4,
-        "sort": 100
+        "name": "Данные для доставки",
+        "personTypeId": 5,
+        "sort": 200
       }
     },
     "time": {
-      "start": 1711455022.718165,
-      "finish": 1711455022.90226,
-      "duration": 0.18409514427185059,
-      "processing": 0.018402099609375,
-      "date_start": "2024-03-26T15:10:22+03:00",
-      "date_finish": "2024-03-26T15:10:22+03:00"
+      "start": 1796891295,
+      "finish": 1796891295.294916,
+      "duration": 0.29491591453552246,
+      "processing": 0,
+      "date_start": "2026-12-10T11:28:15+03:00",
+      "date_finish": "2026-12-10T11:28:15+03:00",
+      "operating_reset_at": 1796891880,
+      "operating": 0
     }
   },
   "returns": [
@@ -51,7 +53,7 @@
       "type": "sale_order_property_group",
       "base": "any",
       "required": false,
-      "description": "Информация о группе свойств"
+      "description": "Объект с данными группы свойств"
     },
     {
       "name": "time",

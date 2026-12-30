@@ -31,7 +31,8 @@
           77,
           157,
           225
-        ]
+        ],
+        "additionalTypeIds": []
       }
     },
     "time": {
@@ -71,6 +72,7 @@
   "page": "/api-reference/crm/automated-solution/crm-automated-solution-get.html",
   "executable": false,
   "entityFields": [
+    "additionalTypeIds",
     "id",
     "title",
     "typeIds"

@@ -31,5 +31,9 @@
     "successor": "tasks.task.chat.message.send"
   },
   "page": "/api-reference/tasks/deprecated/task-comment-add.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "TASKID": 1,
+    "COMMENTTEXT": "текст комментария"
+  }
 }

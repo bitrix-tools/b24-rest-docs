@@ -4,7 +4,7 @@
   "scope": "crm",
   "kind": "write",
   "title": "Получить расшифровку звонка crm.activity.call.getTranscript",
-  "permissions": "пользователь с доступом на чтение объекта CRM",
+  "permissions": "пользователь с правом на чтение хотя бы одного привязанного объекта CRM",
   "params": [
     {
       "name": "activityId",

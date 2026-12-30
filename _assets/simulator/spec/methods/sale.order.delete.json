@@ -4,7 +4,7 @@
   "scope": "sale",
   "kind": "write",
   "title": "Удалить заказ sale.order.delete",
-  "permissions": "администратор",
+  "permissions": "> - администратор",
   "params": [
     {
       "name": "id",

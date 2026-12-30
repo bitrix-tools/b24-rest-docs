@@ -1,0 +1,57 @@
+{
+  "$v": 1,
+  "method": "crm.automation.trigger.list",
+  "scope": "crm",
+  "kind": "read",
+  "title": "Получить список триггеров crm.automation.trigger.list",
+  "permissions": "администратор",
+  "params": [],
+  "defs": {},
+  "requiredConvention": false,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/crm/automation/triggers/crm-automation-trigger-list.md"
+  },
+  "resultExample": {
+    "result": [
+      {
+        "NAME": "Оплата получена",
+        "CODE": "payment_received"
+      },
+      {
+        "NAME": "Звонок завершен",
+        "CODE": "call_done"
+      }
+    ],
+    "time": {
+      "start": 1790705980,
+      "finish": 1790705980.904287,
+      "duration": 0.9042870998382568,
+      "processing": 0,
+      "date_start": "2026-09-29T18:19:40+00:00",
+      "date_finish": "2026-09-29T18:19:40+00:00"
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object[]",
+      "base": "array",
+      "required": "unknown",
+      "description": "Массив триггеров текущего приложения (подробное описание). Если приложение не зарегистрировало ни одного триггера, метод вернет пустой массив []"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": "unknown",
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/crm/automation/triggers/crm-automation-trigger-list.html",
+  "executable": false,
+  "entityFields": [
+    "CODE",
+    "NAME"
+  ]
+}

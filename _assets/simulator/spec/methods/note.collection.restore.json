@@ -1,0 +1,66 @@
+{
+  "$v": 1,
+  "method": "note.collection.restore",
+  "scope": "note",
+  "kind": "write",
+  "title": "Восстановить базу знаний из корзины note.collection.restore",
+  "permissions": "пользователь с доступом к модулю База знаний и правом «Администрирование» для нужной базы знаний",
+  "params": [
+    {
+      "name": "id",
+      "type": "integer",
+      "base": "integer",
+      "required": true,
+      "description": "Идентификатор базы знаний в корзине. Идентификатор можно получить методом note.collection.list с фильтром [[\"state\",\"=\",\"trashed\"]]. Если база знаний была в архиве до удаления, после восстановления она остается в архиве. Верните ее методом note.collection.unarchive"
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/note/collection/note-collection-restore.md"
+  },
+  "resultExample": {
+    "result": {
+      "result": true
+    },
+    "time": {
+      "start": 1792586277,
+      "finish": 1792586277.28804,
+      "duration": 0.2880399227142334,
+      "processing": 0,
+      "date_start": "2026-10-21T15:37:57+03:00",
+      "date_finish": "2026-10-21T15:37:57+03:00",
+      "operating_reset_at": 1792586820,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с результатом операции"
+    },
+    {
+      "name": "result.result",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Значение true, если база знаний восстановлена. Повторный вызов для уже восстановленной базы знаний тоже возвращает true"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/note/collection/note-collection-restore.html",
+  "executable": false,
+  "requestExample": {
+    "id": 49
+  }
+}

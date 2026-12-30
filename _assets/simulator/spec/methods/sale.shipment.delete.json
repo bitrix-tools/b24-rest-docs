@@ -4,14 +4,14 @@
   "scope": "sale",
   "kind": "write",
   "title": "Удалить отгрузку sale.shipment.delete",
-  "permissions": "администратор",
+  "permissions": "пользователь с правом изменять данные Интернет-магазина",
   "params": [
     {
       "name": "id",
       "type": "sale_order_shipment.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор отгрузки"
+      "description": "Идентификатор отгрузки. Получить идентификаторы отгрузок можно методом sale.shipment.list"
     }
   ],
   "defs": {},
@@ -37,7 +37,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат удаления отгрузки"
+      "description": "Результат удаления: true — отгрузка удалена"
     },
     {
       "name": "time",

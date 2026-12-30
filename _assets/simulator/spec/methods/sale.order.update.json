@@ -4,7 +4,7 @@
   "scope": "sale",
   "kind": "write",
   "title": "Изменить заказ sale.order.update",
-  "permissions": "администратор",
+  "permissions": "> - администратор",
   "params": [
     {
       "name": "id",

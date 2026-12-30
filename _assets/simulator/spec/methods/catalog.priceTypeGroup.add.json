@@ -92,7 +92,7 @@
       "description": "Корневой элемент ответа"
     },
     {
-      "name": "priceTypeGroup",
+      "name": "result.priceTypeGroup",
       "type": "catalog_price_type_group",
       "base": "any",
       "required": false,

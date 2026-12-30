@@ -4,14 +4,14 @@
   "scope": "crm",
   "kind": "read",
   "title": "Получить набор компаний, связанных с указанным контактом crm.contact.company.items.get",
-  "permissions": "любой пользователь с правом «чтения» контактов",
+  "permissions": "пользователь с правом «Чтение» контакта",
   "params": [
     {
       "name": "id",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор контакта. Идентификатор можно получить с помощью методов crm.contact.list или crm.contact.add"
+      "description": "Идентификатор контакта. Должен быть больше 0. Идентификатор можно получить с помощью метода crm.item.list по entityTypeId = 3"
     }
   ],
   "defs": {},
@@ -19,6 +19,9 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/contacts/company/crm-contact-company-items-get.md"
+  },
+  "deprecated": {
+    "successor": "crm.contact.get"
   },
   "resultExample": {
     "result": [
@@ -56,7 +59,7 @@
       "type": "contact_company_binding[]",
       "base": "array",
       "required": false,
-      "description": "Корневой элемент ответа. Содержит массив с информацией о привязанных к контакту компаниях"
+      "description": "Корневой элемент ответа. Содержит массив с информацией о привязанных к контакту компаниях, отсортированный по возрастанию SORT. Метод отдельно не проверяет, существует ли контакт: если проверка прав пройдена, для несуществующего id он вернет пустой массив, а не ошибку"
     },
     {
       "name": "time",

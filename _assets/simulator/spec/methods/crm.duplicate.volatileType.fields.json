@@ -11,7 +11,7 @@
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Идентификатор типа объекта. Возможные значения: - 1 — лид - 3 — контакт - 4 — компания Если не указан, возвращаются поля для всех типов",
+      "description": "Идентификатор типа объекта. Возможные значения: - 1 — лид - 3 — контакт - 4 — компания Если параметр не указан или равен 0, возвращаются поля для всех типов",
       "values": [
         {
           "value": "1",
@@ -23,7 +23,7 @@
         },
         {
           "value": "4",
-          "title": "компания Если не указан, возвращаются поля для всех типов"
+          "title": "компания"
         }
       ]
     }
@@ -34,27 +34,40 @@
   "source": {
     "file": "api-reference/crm/duplicates/volatile-type/crm-duplicate-volatile-type-fields.md"
   },
+  "resultExample": {
+    "result": [
+      {
+        "entityTypeId": 1,
+        "fieldCode": "TITLE",
+        "fieldTitle": "Название лида"
+      },
+      {
+        "entityTypeId": 1,
+        "fieldCode": "ADDRESS",
+        "fieldTitle": "Адрес"
+      },
+      {
+        "entityTypeId": 1,
+        "fieldCode": "UF_CRM_1750854801",
+        "fieldTitle": "Строка"
+      }
+    ],
+    "time": {
+      "start": 1750854837.219779,
+      "finish": 1750854837.296077,
+      "duration": 0.07629799842834473,
+      "processing": 0.028430938720703125,
+      "date_start": "2025-06-25T12:33:57+00:00",
+      "date_finish": "2025-06-25T12:33:57+00:00"
+    }
+  },
   "returns": [
     {
-      "name": "entityTypeId",
-      "type": "integer",
-      "base": "integer",
+      "name": "result",
+      "type": "array",
+      "base": "array",
       "required": false,
-      "description": "Тип объекта"
-    },
-    {
-      "name": "fieldCode",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Код поля"
-    },
-    {
-      "name": "fieldTitle",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Название поля"
+      "description": "Список доступных полей целиком, без постраничной навигации. Структура элемента описана ниже"
     },
     {
       "name": "time",

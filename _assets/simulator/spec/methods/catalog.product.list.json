@@ -4,14 +4,14 @@
   "scope": "catalog",
   "kind": "read",
   "title": "Получить список товаров по фильтру catalog.product.list",
-  "permissions": "пользователь с правом на просмотр каталога товаров и правом на чтение инфоблока торгового каталога",
+  "permissions": "пользователь с правом «Просмотр каталога товаров», «Просмотр товаров каталога» или «Изменение цены продажи товара» и правом на чтение инфоблока торгового каталога",
   "params": [
     {
       "name": "select",
       "type": "array",
       "base": "array",
-      "required": "unknown",
-      "description": "Массив содержащий список полей, которые необходимо выбрать (смотрите поля объекта catalogproduct). Обязательные поля: id, iblockId",
+      "required": true,
+      "description": "Поля объекта catalogproduct, которые нужно вернуть. Обязательно включите id и iblockId, например [\"id\", \"iblockId\", \"name\"]. Чтобы получить значения свойств, укажите ключи propertyN, где N — идентификатор свойства. Чтобы получить все разделы товара, укажите iblockSection. Неизвестные поля метод пропускает без ошибки",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -21,8 +21,8 @@
       "name": "filter",
       "type": "object",
       "base": "object",
-      "required": "unknown",
-      "description": "Объект для фильтрации выбранных товаров в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}. Возможные значения для field соответствуют полям объекта catalogproduct. Обязательные поля:iblockId. Ключу может быть задан дополнительный префикс, уточняющий поведение фильтра.…",
+      "required": true,
+      "description": "Объект для фильтрации товаров в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}. Возможные значения для field соответствуют полям объекта catalogproduct и ключам свойств propertyN. Неизвестные поля метод пропускает без ошибки. Обязательное поле: iblockId — идентификатор инфоблока торгового каталога, одно число. Получить его можно методом catalog.catalog.list.…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -32,18 +32,8 @@
       "name": "order",
       "type": "object",
       "base": "object",
-      "required": "unknown",
-      "description": "Объект для сортировки выбранных товаров в формате {\"field_1\": \"order_1\", ... \"field_N\": \"order_N\"}. Возможные значения для field соответствуют полям объекта catalogproduct. Возможные значения для order: - asc — в порядке возрастания - desc — в порядке убывания",
-      "values": [
-        {
-          "value": "asc",
-          "title": "в порядке возрастания"
-        },
-        {
-          "value": "desc",
-          "title": "в порядке убывания"
-        }
-      ],
+      "required": false,
+      "description": "Объект для сортировки товаров в формате {\"field_1\": \"order_1\", ... \"field_N\": \"order_N\"}. Например, {\"id\": \"desc\"} вернет товары по убыванию идентификатора. Если параметр не передан, товары сортируются по id по возрастанию. Возможные значения для field соответствуют полям объекта catalogproduct.…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -51,14 +41,14 @@
     },
     {
       "name": "start",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Параметр используется для управления постраничной навигацией. Размер страницы результатов всегда статичный — 50 записей. Чтобы выбрать вторую страницу результатов необходимо передавать значение — 50. Чтобы выбрать третью страницу результатов значение — 100 и так далее. Формула расчета значения параметра start: start = (N-1) * 50, где N — номер нужной страницы"
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Смещение для постраничной навигации. По умолчанию — 0. Размер страницы результатов всегда статичный — 50 записей. Чтобы выбрать вторую страницу, передайте 50, третью — 100 и так далее. Формула расчета значения параметра start: start = (N-1) * 50, где N — номер нужной страницы. Значение, не кратное 50, метод округляет вниз до кратного 50.…"
     }
   ],
   "defs": {},
-  "requiredConvention": false,
+  "requiredConvention": true,
   "confidence": "parsed",
   "source": {
     "file": "api-reference/catalog/product/catalog-product-list.md"
@@ -136,12 +126,14 @@
     },
     "total": 1,
     "time": {
-      "start": 1717661048.302644,
-      "finish": 1717661049.079089,
-      "duration": 0.7764449119567871,
-      "processing": 0.3525362014770508,
-      "date_start": "2024-06-06T11:04:08+03:00",
-      "date_finish": "2024-06-06T11:04:09+03:00"
+      "start": 1793892163,
+      "finish": 1793892163.471609,
+      "duration": 0.47160911560058594,
+      "processing": 0,
+      "date_start": "2026-11-05T18:22:43+03:00",
+      "date_finish": "2026-11-05T18:22:43+03:00",
+      "operating_reset_at": 1793892720,
+      "operating": 0
     }
   },
   "returns": [
@@ -149,35 +141,34 @@
       "name": "result",
       "type": "object",
       "base": "object",
-      "required": "unknown",
+      "required": false,
       "description": "Корневой элемент ответа"
     },
     {
-      "name": "products",
+      "name": "result.products",
       "type": "catalog_product[]",
       "base": "array",
-      "required": "unknown",
-      "description": "Массив объектов с информацией о выбранных товарах"
+      "required": false,
+      "description": "Массив товаров с полями из select. Значение одиночного свойства propertyN — объект {\"value\": ..., \"valueId\": ...}, множественного — массив таких объектов. Поля purchasingPrice и purchasingCurrency приходят, только если у пользователя есть право на просмотр закупочной цены"
     },
     {
       "name": "total",
       "type": "integer",
       "base": "integer",
-      "required": "unknown",
-      "description": "Общее количество найденных записей"
+      "required": false,
+      "description": "Общее количество найденных товаров"
     },
     {
       "name": "time",
       "type": "time",
       "base": "object",
-      "required": "unknown",
+      "required": false,
       "description": "Информация о времени выполнения запроса"
     }
   ],
   "page": "/api-reference/catalog/product/catalog-product-list.html",
   "executable": false,
   "entityFields": [
-    "IblockSection",
     "active",
     "available",
     "barcodeMulti",
@@ -193,6 +184,7 @@
     "detailTextType",
     "height",
     "iblockId",
+    "iblockSection",
     "iblockSectionId",
     "id",
     "length",

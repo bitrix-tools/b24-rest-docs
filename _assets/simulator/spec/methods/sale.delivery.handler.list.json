@@ -5,30 +5,7 @@
   "kind": "read",
   "title": "Получить список обработчиков служб доставки sale.delivery.handler.list",
   "permissions": "администратор CRM",
-  "params": [
-    {
-      "name": "result",
-      "type": "sale_delivery_handler[]",
-      "base": "array",
-      "required": "unknown",
-      "description": "Массив объектов с информацией об обработчиках служб доставки. Если обработчики не зарегистрированы, метод возвращает пустой массив",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",

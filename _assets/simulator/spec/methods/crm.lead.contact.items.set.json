@@ -4,32 +4,74 @@
   "scope": "crm",
   "kind": "write",
   "title": "Прикрепить список контактов к лиду crm.lead.contact.items.set",
-  "permissions": "любой пользователь",
+  "permissions": "пользователь с правом «Изменение» лида и правом «Чтение» контактов",
   "params": [
     {
       "name": "id",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор лида. Идентификатор лида можно получить методом получения списка лидов"
+      "description": "Идентификатор лида. Должен быть больше 0. Идентификатор можно получить с помощью метода crm.item.list по entityTypeId = 1"
     },
     {
       "name": "items",
-      "type": "object",
-      "base": "object",
+      "type": "object[]",
+      "base": "array",
       "required": true,
-      "description": "Набор контактов в виде массива объектов со следующими полями: - CONTACTID^^ — идентификатор контакта - SORT — индекс сортировки - ISPRIMARY — флаг первичного контакта",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
+      "description": "Набор объектов, которые описывают контакты лида. Структуру объекта привязки смотрите ниже. Пустой массив отвязывает от лида все контакты. Элементы без CONTACT_ID или со значением меньше либо равным 0 метод пропускает без ошибки",
+      "ref": "#/defs/itemsFields"
     }
   ],
-  "defs": {},
+  "defs": {
+    "itemsFields": {
+      "dynamic": {
+        "allowed": false,
+        "ufAllowed": true,
+        "note": "Пользовательские поля UF_* в схеме не описаны"
+      },
+      "fields": [
+        {
+          "name": "CONTACT_ID",
+          "type": "crm_entity",
+          "base": "integer",
+          "required": true,
+          "description": "Идентификатор контакта, который нужно привязать к лиду. Идентификатор можно получить с помощью метода crm.item.list по entityTypeId = 3. Метод отдельно не проверяет, существует ли контакт, поэтому может создать привязку к несуществующему контакту"
+        },
+        {
+          "name": "IS_PRIMARY",
+          "type": "char",
+          "base": "char",
+          "required": false,
+          "description": "Сделать ли контакт основным для лида. Возможные значения: - Y — да - N — нет Основным станет первый контакт в items с IS_PRIMARY = Y, а если такого нет — первый контакт в items. У остальных флаг сбрасывается в N. Основной контакт попадает в поле лида CONTACT_ID",
+          "values": [
+            {
+              "value": "Y",
+              "title": "да"
+            },
+            {
+              "value": "N",
+              "title": "нет"
+            }
+          ],
+          "flag": true
+        },
+        {
+          "name": "SORT",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Индекс сортировки. Если SORT не передан или меньше либо равен 0, метод вычисляет его по позиции контакта в items как (n + 1) * 10, где n — порядковый номер контакта в items, отсчет начинается с нуля. Первый контакт получает 10, второй — 20 и так далее"
+        }
+      ]
+    }
+  },
   "requiredConvention": true,
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/leads/management-communication/crm-lead-contact-items-set.md"
+  },
+  "deprecated": {
+    "successor": "crm.lead.update"
   },
   "resultExample": {
     "result": true,
@@ -37,8 +79,8 @@
       "start": 1715091541.642592,
       "finish": 1715091541.730599,
       "duration": 0.08800697326660156,
-      "date_start": "2024-05-03T17:19:01+03:00",
-      "date_finish": "2024-05-03T17:19:01+03:00",
+      "date_start": "2024-05-07T17:19:01+03:00",
+      "date_finish": "2024-05-07T17:19:01+03:00",
       "operating": 0
     }
   },
@@ -48,7 +90,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат операции"
+      "description": "Корневой элемент ответа. Содержит true в случае успеха. Метод возвращает true и в том случае, когда переданный набор совпадает с текущим"
     },
     {
       "name": "time",

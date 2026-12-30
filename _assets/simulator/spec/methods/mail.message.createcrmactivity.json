@@ -4,7 +4,7 @@
   "scope": "mail",
   "kind": "write",
   "title": "Создать дело CRM из письма mail.message.createcrmactivity",
-  "permissions": "пользователь с доступом к почтовому ящику, где находится письмо, и доступом к CRM",
+  "permissions": "пользователь с правом «Настройка связи с CRM» и полным доступом к письму",
   "params": [
     {
       "name": "messageId",
@@ -41,14 +41,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект с результатом создания дела CRM"
-    },
-    {
-      "name": "result.result",
-      "type": "boolean",
-      "base": "boolean",
-      "required": false,
-      "description": "true, если дело CRM создано успешно"
+      "description": "Корневой элемент ответа. Содержит объект с ключом result и значением true, если письмо добавлено в CRM"
     },
     {
       "name": "time",

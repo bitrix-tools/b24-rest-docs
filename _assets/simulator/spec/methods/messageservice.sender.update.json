@@ -18,7 +18,7 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Новый URL обработчика приложения"
+      "description": "Новый URL обработчика приложения. Адрес должен начинаться с http:// или https://, а домен — содержать точку"
     },
     {
       "name": "NAME",

@@ -1,0 +1,159 @@
+{
+  "$v": 1,
+  "method": "sale.paymentitemshipment.list",
+  "scope": "sale",
+  "kind": "read",
+  "title": "Получить список привязок оплат к отгрузкам sale.paymentitemshipment.list",
+  "permissions": "пользователь с доступом к Интернет-магазину",
+  "params": [
+    {
+      "name": "select",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Массив полей, которые нужно вернуть. Доступные поля: - id — идентификатор привязки - paymentId — идентификатор оплаты - shipmentId — идентификатор отгрузки - xmlId — внешний идентификатор привязки - dateInsert — дата создания привязки Если параметр не передан или передан пустой массив, возвращаются все поля. Неизвестные поля молча пропускаются.…",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    },
+    {
+      "name": "filter",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект для фильтрации привязок в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}. Доступные поля те же, что в select. Имена полей передавайте в camelCase: неизвестные поля и поля в верхнем регистре, например PAYMENT_ID, молча пропускаются, и метод возвращает привязки без этого условия. Чтобы отобрать привязки по нескольким значениям, передайте массив: {\"paymentId\": [1025, 1027]}.…",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    },
+    {
+      "name": "order",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект для сортировки привязок в формате {\"field_1\": \"order_1\", ... \"field_N\": \"order_N\"}. Доступные поля те же, что в select. Неизвестные поля молча пропускаются. По умолчанию сортировка по id по возрастанию. Возможные значения для order: - asc — в порядке возрастания - desc — в порядке убывания Регистр значения не важен. Другое значение вернет ошибку 100",
+      "values": [
+        {
+          "value": "asc",
+          "title": "в порядке возрастания"
+        },
+        {
+          "value": "desc",
+          "title": "в порядке убывания"
+        }
+      ],
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    },
+    {
+      "name": "start",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Параметр используется для управления постраничной навигацией. Размер страницы результатов всегда статичный — 50 записей. Чтобы выбрать вторую страницу результатов, передайте значение 50. Чтобы выбрать третью страницу результатов — значение 100 и так далее. Формула расчета значения параметра start: start = (N-1) * 50, где N — номер нужной страницы.…"
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/sale/payment-item-shipment/sale-payment-item-shipment-list.md"
+  },
+  "resultExample": {
+    "result": {
+      "paymentItemsShipment": [
+        {
+          "dateInsert": "2026-12-10T11:28:20+03:00",
+          "id": 1183,
+          "paymentId": 1025,
+          "shipmentId": 2472,
+          "xmlId": "bx_6b1a62a4c0417"
+        },
+        {
+          "dateInsert": "2026-12-10T11:27:56+03:00",
+          "id": 1181,
+          "paymentId": 1025,
+          "shipmentId": 2471,
+          "xmlId": "1c-shipment-2471-v2"
+        }
+      ]
+    },
+    "total": 2,
+    "time": {
+      "start": 1796891340.112145,
+      "finish": 1796891340.364073,
+      "duration": 0.2519280910491943,
+      "processing": 0,
+      "date_start": "2026-12-10T11:29:00+03:00",
+      "date_finish": "2026-12-10T11:29:00+03:00",
+      "operating_reset_at": 1796891940,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Корневой элемент ответа"
+    },
+    {
+      "name": "paymentItemsShipment",
+      "type": "sale_payment_item_shipment[]",
+      "base": "array",
+      "required": false,
+      "description": "Массив объектов с данными привязок оплат к отгрузкам: - каждый объект содержит поля из select - если подходящих привязок нет, массив пустой"
+    },
+    {
+      "name": "total",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Общее количество найденных привязок"
+    },
+    {
+      "name": "next",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Значение start для следующей страницы. Возвращается, если найдено больше записей, чем вошло в текущую страницу"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/sale/payment-item-shipment/sale-payment-item-shipment-list.html",
+  "executable": false,
+  "entityFields": [
+    "dateInsert",
+    "id",
+    "paymentId",
+    "shipmentId",
+    "xmlId"
+  ],
+  "requestExample": {
+    "select": [
+      "id",
+      "shipmentId",
+      "paymentId",
+      "xmlId",
+      "dateInsert"
+    ],
+    "filter": {
+      "paymentId": 1025
+    },
+    "order": {
+      "shipmentId": "desc"
+    },
+    "start": 0
+  }
+}

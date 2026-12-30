@@ -1,0 +1,175 @@
+{
+  "$v": 1,
+  "method": "crm.address.fields",
+  "scope": "crm",
+  "kind": "read",
+  "title": "Получить описание полей адреса crm.address.fields",
+  "permissions": "любой пользователь",
+  "params": [],
+  "defs": {},
+  "requiredConvention": false,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/crm/requisites/addresses/crm-address-fields.md"
+  },
+  "deprecated": {
+    "successor": null
+  },
+  "resultExample": {
+    "result": {
+      "TYPE_ID": {
+        "type": "integer",
+        "isRequired": true,
+        "isReadOnly": false,
+        "isImmutable": true,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "TYPE_ID"
+      },
+      "ENTITY_TYPE_ID": {
+        "type": "integer",
+        "isRequired": true,
+        "isReadOnly": false,
+        "isImmutable": true,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "ENTITY_TYPE_ID"
+      },
+      "ENTITY_ID": {
+        "type": "integer",
+        "isRequired": true,
+        "isReadOnly": false,
+        "isImmutable": true,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "ENTITY_ID"
+      },
+      "ADDRESS_1": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Улица, дом, корпус, строение"
+      },
+      "ADDRESS_2": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Квартира / офис"
+      },
+      "CITY": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Город"
+      },
+      "POSTAL_CODE": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Почтовый индекс"
+      },
+      "REGION": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Район"
+      },
+      "PROVINCE": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Область"
+      },
+      "COUNTRY": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Страна"
+      },
+      "COUNTRY_CODE": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "COUNTRY_CODE"
+      },
+      "LOC_ADDR_ID": {
+        "type": "integer",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Идентификатор адреса местоположения"
+      },
+      "ANCHOR_TYPE_ID": {
+        "type": "integer",
+        "isRequired": false,
+        "isReadOnly": true,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "ANCHOR_TYPE_ID"
+      },
+      "ANCHOR_ID": {
+        "type": "integer",
+        "isRequired": false,
+        "isReadOnly": true,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "ANCHOR_ID"
+      }
+    },
+    "time": {
+      "start": 1712938174.436428,
+      "finish": 1712938175.432068,
+      "duration": 0.9956400394439697,
+      "processing": 0.5710320472717285,
+      "date_start": "2024-04-12T19:09:34+03:00",
+      "date_finish": "2024-04-12T19:09:35+03:00"
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": "unknown",
+      "description": "Объект, в котором ключ — идентификатор поля, а значение — объект с атрибутами поля"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": "unknown",
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/crm/requisites/addresses/crm-address-fields.html",
+  "executable": false,
+  "requestExample": {}
+}

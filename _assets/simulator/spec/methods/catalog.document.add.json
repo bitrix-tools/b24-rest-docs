@@ -4,14 +4,14 @@
   "scope": "catalog",
   "kind": "write",
   "title": "Создать документ складского учета catalog.document.add",
-  "permissions": "пользователь с правом «Создание и редактирование» на нужный тип документа",
+  "permissions": "пользователь с правом «Просмотр и выбор склада» и правом «Создание и редактирование» на документы нужного типа",
   "params": [
     {
       "name": "fields",
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Поля документа (подробное описание)",
+      "description": "Значения полей для создания документа (подробное описание)",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -25,98 +25,95 @@
       "fields": [
         {
           "name": "docType",
-          "type": "char",
-          "base": "char",
+          "type": "string",
+          "base": "string",
           "required": true,
-          "description": "Тип документа. Возможные значения: - A — поступление, - S — оприходование, - M — перемещение между складами, - R — возврат, - D — списание. Актуальные типы документов можно получить методом catalog.enum.getStoreDocumentTypes",
+          "description": "Тип документа. Возможные значения: - A — приход товара на склад - S — оприходование товара - M — перемещение товара между складами - R — возврат товара - D — списание товара Значение чувствительно к регистру: a и другие значения метод отклоняет с ошибкой DOC_TYPE isn't available. Названия типов можно получить методом catalog.enum.getStoreDocumentTypes",
           "values": [
             {
               "value": "A",
-              "title": "поступление"
+              "title": "приход товара на склад"
             },
             {
               "value": "S",
-              "title": "оприходование"
+              "title": "оприходование товара"
             },
             {
               "value": "M",
-              "title": "перемещение между складами"
+              "title": "перемещение товара между складами"
             },
             {
               "value": "R",
-              "title": "возврат"
+              "title": "возврат товара"
             },
             {
               "value": "D",
-              "title": "списание"
+              "title": "списание товара"
             }
-          ],
-          "flag": false
+          ]
         },
         {
           "name": "currency",
-          "type": "crm_currency.CURRENCY",
-          "base": "any",
+          "type": "string",
+          "base": "string",
           "required": true,
-          "description": "Валюта документа в формате ISO 4217, например RUB. Значение нельзя изменить после создания. Чтобы получить список валют с кодами используйте метод crm.currency.list"
+          "description": "Код валюты документа, например RUB. Метод не проверяет, что валюта существует. После создания валюту изменить нельзя. Список валют можно получить методом crm.currency.list"
         },
         {
           "name": "responsibleId",
           "type": "user.id",
           "base": "any",
           "required": true,
-          "description": "Идентификатор ответственного"
-        },
-        {
-          "name": "siteId",
-          "type": "char",
-          "base": "char",
-          "required": false,
-          "description": "Код сайта, к которому относится документ. По умолчанию — s1. Параметр актуален для коробочных Битрикс, для облачных Битрикс значение стандартное — s1",
-          "flag": false
-        },
-        {
-          "name": "dateDocument",
-          "type": "datetime",
-          "base": "datetime",
-          "required": false,
-          "description": "Дата проведения документа в формате ISO 8601"
+          "description": "Идентификатор ответственного. Метод не проверяет, что пользователь существует. Значение, которое не является числом, метод сохраняет как null. Идентификаторы пользователей можно получить методом user.get"
         },
         {
           "name": "title",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Название документа"
-        },
-        {
-          "name": "commentary",
-          "type": "char",
-          "base": "char",
-          "required": false,
-          "description": "Комментарий к документу",
-          "flag": false
-        },
-        {
-          "name": "total",
-          "type": "double",
-          "base": "number",
-          "required": false,
-          "description": "Общая сумма по товарам документа. Значение рассчитывается автоматически после проведения, но может быть задано вручную"
+          "description": "Название документа. Если не передано, в ответе title равно null"
         },
         {
           "name": "docNumber",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Внутренний номер документа. Если не передать, генерируется автоматически"
+          "description": "Номер документа. Если не передан, в ответе docNumber равно null: номер автоматически не создается"
         },
         {
-          "name": "createdBy",
+          "name": "dateDocument",
+          "type": "datetime",
+          "base": "datetime",
+          "required": false,
+          "description": "Дата документа, например 2026-11-05T10:00:00+03:00. Можно передать дату без времени, например 2026-11-05. Строку, которую нельзя разобрать как дату, метод пропускает без ошибки"
+        },
+        {
+          "name": "commentary",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Комментарий к документу"
+        },
+        {
+          "name": "total",
+          "type": "double",
+          "base": "number",
+          "required": false,
+          "description": "Сумма документа. Метод не пересчитывает ее по товарам, в том числе при проведении. Значение, которое не является числом, метод сохраняет как null"
+        },
+        {
+          "name": "siteId",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Код сайта. По умолчанию s1. Метод не проверяет, что сайт существует"
+        },
+        {
+          "name": "statusBy",
           "type": "user.id",
           "base": "any",
           "required": false,
-          "description": "Идентификатор пользователя, создавшего документ. Администратор может указать любое значение, по умолчанию заполняется текущим пользователем"
+          "description": "Идентификатор пользователя, который изменил статус документа. При проведении и отмене проведения в поле записывается идентификатор текущего пользователя"
         }
       ]
     }
@@ -129,34 +126,34 @@
   "resultExample": {
     "result": {
       "document": {
-        "commentary": "Плановое пополнение склада",
-        "createdBy": 29,
+        "commentary": "Излишки по итогам инвентаризации",
+        "createdBy": 1269,
         "currency": "RUB",
-        "dateCreate": "2025-10-30T11:19:38+03:00",
-        "dateDocument": null,
-        "dateModify": "2025-10-30T11:19:38+03:00",
-        "dateStatus": "2025-10-30T11:19:38+03:00",
-        "docNumber": "IN-00042",
-        "docType": "A",
-        "id": 11,
-        "modifiedBy": 29,
-        "responsibleId": 29,
+        "dateCreate": "2026-11-05T15:58:42+03:00",
+        "dateDocument": "2026-11-05T10:00:00+03:00",
+        "dateModify": "2026-11-05T15:58:42+03:00",
+        "dateStatus": "2026-11-05T15:58:42+03:00",
+        "docNumber": "OP-00042",
+        "docType": "S",
+        "id": 381,
+        "modifiedBy": 1269,
+        "responsibleId": 1269,
         "siteId": "s1",
         "status": "N",
         "statusBy": null,
-        "title": "Поступление от Поставщик-1",
+        "title": "Оприходование излишков",
         "total": null
       }
     },
     "time": {
-      "start": 1761805178,
-      "finish": 1761805178.991429,
-      "duration": 0.9914290904998779,
+      "start": 1793883522,
+      "finish": 1793883522.271001,
+      "duration": 0.27100110054016113,
       "processing": 0,
-      "date_start": "2025-10-30T09:19:38+03:00",
-      "date_finish": "2025-10-30T09:19:38+03:00",
-      "operating_reset_at": 1761805778,
-      "operating": 0.2595658302307129
+      "date_start": "2026-11-05T15:58:42+03:00",
+      "date_finish": "2026-11-05T15:58:42+03:00",
+      "operating_reset_at": 1793884080,
+      "operating": 0
     }
   },
   "returns": [
@@ -168,11 +165,11 @@
       "description": "Корневой элемент ответа"
     },
     {
-      "name": "document",
+      "name": "result.document",
       "type": "catalog_document",
       "base": "any",
       "required": false,
-      "description": "Объект с данными созданного документа"
+      "description": "Объект с полями созданного документа. Метод возвращает все поля документа, включая пустые со значением null. Документ создается в статусе N — черновик. Провести документ можно методом catalog.document.conduct"
     },
     {
       "name": "time",
@@ -186,12 +183,13 @@
   "executable": false,
   "requestExample": {
     "fields": {
-      "docType": "A",
+      "docType": "S",
       "currency": "RUB",
-      "responsibleId": 29,
-      "docNumber": "IN-00042",
-      "title": "Поступление от Поставщик-1",
-      "commentary": "Плановое пополнение склада"
+      "responsibleId": 1269,
+      "docNumber": "OP-00042",
+      "title": "Оприходование излишков",
+      "commentary": "Излишки по итогам инвентаризации",
+      "dateDocument": "2026-11-05T10:00:00+03:00"
     }
   }
 }

@@ -11,7 +11,7 @@
       "type": "sale_status.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор статуса"
+      "description": "Идентификатор статуса. Получить идентификаторы можно методом sale.status.list. Системные статусы N, F, DN и DF удалить нельзя"
     }
   ],
   "defs": {},
@@ -37,7 +37,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат удаления статуса"
+      "description": "Результат удаления статуса. При успехе возвращается true. Значение false метод не возвращает: при ошибке приходит error"
     },
     {
       "name": "time",

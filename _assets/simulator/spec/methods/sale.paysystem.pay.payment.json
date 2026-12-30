@@ -4,21 +4,77 @@
   "scope": "pay_system",
   "kind": "write",
   "title": "Оплатить заказ через конкретную платежную систему sale.paysystem.pay.payment",
-  "permissions": "пользователь с правами на создание и редактирование заказов в CRM",
+  "permissions": "пользователь с правом на создание или изменение заказов в CRM",
   "params": [
     {
       "name": "PAYMENT_ID",
       "type": "sale_order_payment.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор оплаты"
+      "description": "Идентификатор оплаты, которую нужно отметить оплаченной. Получить идентификатор можно методом sale.payment.list. Оплата должна быть привязана к платежной системе из PAY_SYSTEM_ID: в поле paySystemId оплаты должен стоять этот идентификатор. Заказ оплаты не должен быть отменен"
     },
     {
       "name": "PAY_SYSTEM_ID",
       "type": "sale_paysystem.ID",
       "base": "any",
       "required": true,
-      "description": "Идентификатор платежной системы"
+      "description": "Идентификатор платежной системы, через которую прошла оплата. Получить идентификатор можно методом sale.paysystem.list"
+    },
+    {
+      "name": "PS_INVOICE_ID",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Идентификатор платежа в платежном сервисе. Сохраняется в поле psInvoiceId оплаты"
+    },
+    {
+      "name": "PS_STATUS_CODE",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Код статуса платежа в платежном сервисе, например succeeded. Сохраняется в поле psStatusCode оплаты. По умолчанию Y"
+    },
+    {
+      "name": "PS_STATUS_DESCRIPTION",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Описание статуса платежа. Сохраняется в поле psStatusDescription оплаты"
+    },
+    {
+      "name": "PS_STATUS_MESSAGE",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Сообщение платежного сервиса о платеже. Сохраняется в поле psStatusMessage оплаты"
+    },
+    {
+      "name": "PS_SUM",
+      "type": "double",
+      "base": "number",
+      "required": false,
+      "description": "Сумма, которую подтвердил платежный сервис. Сохраняется в поле psSum оплаты. Сумму оплаты sum параметр не меняет"
+    },
+    {
+      "name": "PS_CURRENCY",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Валюта суммы PS_SUM, например RUB. Сохраняется в поле psCurrency оплаты"
+    },
+    {
+      "name": "PS_CARD_NUMBER",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Маскированный номер карты, которой оплатил покупатель, например 220220******4242"
+    },
+    {
+      "name": "PS_RECURRING_TOKEN",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Токен платежного сервиса для повторных списаний без участия покупателя"
     }
   ],
   "defs": {},
@@ -46,7 +102,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат оплаты заказа"
+      "description": "true — оплата отмечена оплаченной: поле paid оплаты принимает значение Y, в datePaid записывается время вызова. Повторный вызов для уже оплаченной оплаты тоже возвращает true. Снять отметку об оплате можно методом sale.payment.update"
     },
     {
       "name": "time",
@@ -59,7 +115,11 @@
   "page": "/api-reference/pay-system/sale-pay-system-pay-payment.html",
   "executable": false,
   "requestExample": {
-    "PAYMENT_ID": 1,
-    "PAY_SYSTEM_ID": 1
+    "PAYMENT_ID": 673,
+    "PAY_SYSTEM_ID": 45,
+    "PS_INVOICE_ID": "txn_20261224_0042",
+    "PS_STATUS_CODE": "succeeded",
+    "PS_SUM": 100,
+    "PS_CURRENCY": "RUB"
   }
 }

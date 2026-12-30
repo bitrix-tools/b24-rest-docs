@@ -4,14 +4,14 @@
   "scope": "sale",
   "kind": "write",
   "title": "Удалить группу свойств sale.propertygroup.delete",
-  "permissions": "администратор",
+  "permissions": "пользователь с правом изменять данные Интернет-магазина",
   "params": [
     {
       "name": "id",
       "type": "sale_order_property_group.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор группы свойств"
+      "description": "Идентификатор группы свойств. Получить его можно методом sale.propertygroup.list"
     }
   ],
   "defs": {},
@@ -23,12 +23,14 @@
   "resultExample": {
     "result": true,
     "time": {
-      "start": 1711454254.569172,
-      "finish": 1711454254.795907,
-      "duration": 0.22673511505126953,
-      "processing": 0.03125,
-      "date_start": "2024-03-26T14:57:34+03:00",
-      "date_finish": "2024-03-26T14:57:34+03:00"
+      "start": 1796891368,
+      "finish": 1796891368.633057,
+      "duration": 0.6330571174621582,
+      "processing": 0,
+      "date_start": "2026-12-10T11:29:28+03:00",
+      "date_finish": "2026-12-10T11:29:28+03:00",
+      "operating_reset_at": 1796891940,
+      "operating": 0
     }
   },
   "returns": [
@@ -37,7 +39,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат удаления группы свойств"
+      "description": "true, если группа удалена"
     },
     {
       "name": "time",

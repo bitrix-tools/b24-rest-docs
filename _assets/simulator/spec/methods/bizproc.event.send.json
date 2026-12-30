@@ -18,7 +18,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Возвращаемые значения робота или действия. Ключи — коды параметров из RETURN_PROPERTIES, которые задали методами: - bizproc.robot.add, bizproc.robot.update - bizproc.activity.add, bizproc.activity.update Регистр ключей не важен. Значение Битрикс24 приводит к типу Type этого параметра. Ключи, которых нет в RETURN_PROPERTIES, Битрикс24 не сохранит",
+      "description": "Возвращаемые значения робота или действия. Ключи — коды параметров из RETURN_PROPERTIES, которые задали методами: - bizproc.robot.add, bizproc.robot.update - bizproc.activity.add, bizproc.activity.update Регистр ключей не важен. Значение Битрикс24 приводит к типу Type этого параметра. Ключи, которых нет в RETURN_PROPERTIES, Битрикс24 не сохранит.…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -68,5 +68,12 @@
     }
   ],
   "page": "/api-reference/bizproc/bizproc-robot/bizproc-event-send.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "EVENT_TOKEN": "**put_your_event_token_here**",
+    "RETURN_VALUES": {
+      "outputString": "846c55d14f552180874a628d2615e285",
+      "errorText": ""
+    }
+  }
 }

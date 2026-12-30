@@ -11,28 +11,28 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "ID бота"
+      "description": "ID бота. Его возвращает метод imbot.v2.Bot.register"
     },
     {
       "name": "botToken",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Уникальный токен авторизации бота. Обязателен при авторизации через вебхук, не нужен для OAuth. Передавайте тот же botToken, который был указан при регистрации чат-бота"
+      "description": "Уникальный токен авторизации бота. Обязателен при авторизации через вебхук, не нужен для OAuth. Передавайте актуальный токен: указанный при регистрации бота или новый, если токен сменили методом imbot.v2.Bot.update"
     },
     {
       "name": "commandId",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "ID команды"
+      "description": "ID команды. Его возвращает метод imbot.v2.Command.register в поле result.command.id"
     },
     {
       "name": "fields",
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Обновляемые поля команды. Структура объекта описана ниже",
+      "description": "Обновляемые поля команды (подробное описание). Поля, которых нет в запросе, не изменятся",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -49,42 +49,42 @@
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Новая команда (без /)"
+          "description": "Новое имя команды без символа /. Имя с пробелом или длиннее 255 символов метод не сохранит, хотя ошибки не вернет: проверьте поле command в ответе. Вместе с таким именем не сохранятся common, hidden и extranetSupport. Кнопки, которые вызывают команду по прежнему имени, перестанут работать"
         },
         {
           "name": "title",
           "type": "object",
           "base": "object",
           "required": false,
-          "description": "Заголовок команды на разных языках: - строковое значение обновляет перевод - значение null удаляет перевод - отсутствие ключа оставляет перевод без изменений Пример: {\"ru\": \"Новый\", \"en\": null} обновит ru и удалит en"
+          "description": "Заголовок команды на разных языках, до 255 символов. Объект {langCode: text}, где langCode — двухбуквенный код языка в нижнем регистре. Результат зависит от значения text: - строка — метод добавит или обновит перевод - null — удалит перевод - пустая строка — сохранит пустой заголовок - строка длиннее 255 символов — удалит прежний перевод, новый не сохранит и не вернет ошибку Переводы на языки, кот…"
         },
         {
           "name": "params",
           "type": "object",
           "base": "object",
           "required": false,
-          "description": "Описание параметров на разных языках. Аналогично title, применяется только к тем языкам, которые переданы в title"
+          "description": "Описание параметров на разных языках. Меняется только вместе с заголовком: укажите те же языки в title. Пустая строка удаляет описание. До 255 символов: если описание длиннее, метод без ошибки удалит на этом языке и описание, и заголовок"
         },
         {
           "name": "common",
           "type": "boolean",
           "base": "boolean",
           "required": false,
-          "description": "Общая команда. Допустимые значения: true, false"
+          "description": "Общая команда. Допустимые значения: true, false. Подробнее — Общие и локальные команды"
         },
         {
           "name": "hidden",
           "type": "boolean",
           "base": "boolean",
           "required": false,
-          "description": "Скрытая команда. Допустимые значения: true, false"
+          "description": "Скрытая команда. Допустимые значения: true, false. Команда без заголовка title останется скрытой и при false"
         },
         {
           "name": "extranetSupport",
           "type": "boolean",
           "base": "boolean",
           "required": false,
-          "description": "Поддержка экстранет. Допустимые значения: true, false"
+          "description": "Команда доступна экстранет-пользователям. Допустимые значения: true, false"
         }
       ]
     }
@@ -110,15 +110,15 @@
       "finish": 1728626400.234,
       "duration": 0.111,
       "processing": 0.045,
-      "date_start": "2024-10-11T10:00:00+03:00",
-      "date_finish": "2024-10-11T10:00:00+03:00"
+      "date_start": "2024-10-11T09:00:00+03:00",
+      "date_finish": "2024-10-11T09:00:00+03:00"
     }
   },
   "page": "/api-reference/chat-bots/chat-bots-v2/imbot.v2/commands/command-update.html",
   "executable": false,
   "requestExample": {
     "botId": 456,
-    "botToken": "b15f6e80ef345c97e23db31e727281f4",
+    "botToken": "my_bot_token",
     "commandId": 42,
     "fields": {
       "title": {

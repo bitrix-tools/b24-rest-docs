@@ -1,0 +1,226 @@
+{
+  "$v": 1,
+  "method": "crm.form.add",
+  "scope": "crm",
+  "kind": "write",
+  "title": "Создать CRM-форму crm.form.add",
+  "permissions": "пользователь с правом на изменение CRM-форм",
+  "params": [
+    {
+      "name": "fields",
+      "type": "object",
+      "base": "object",
+      "required": true,
+      "description": "Настройки формы, подробное описание",
+      "ref": "#/defs/fieldsFields"
+    }
+  ],
+  "defs": {
+    "fieldsFields": {
+      "dynamic": {
+        "allowed": false,
+        "ufAllowed": true,
+        "note": "Пользовательские поля UF_* в схеме не описаны"
+      },
+      "fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "base": "string",
+          "required": true,
+          "description": "Название формы, до 50 символов"
+        },
+        {
+          "name": "crm",
+          "type": "object",
+          "base": "object",
+          "required": true,
+          "description": "Настройки CRM. Обязательно поле entityScheme — схема CRM, то есть какие объекты создаст заполнение формы. Идентификаторы схем возвращает метод crm.form.configuration.get в ключе entitySchemes. Необязательные поля раздела — duplicateMode, dealCategoryId, leadCategoryId, smartProcessCategoryId, dealDuplicateControlEnabled, smartProcessDuplicateControlEnabled — описаны в структуре раздела crm"
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "base": "boolean",
+          "required": false,
+          "description": "Активность формы. Возможные значения: - true — форма работает сразу после создания - false — форма создается выключенной По умолчанию: true. Активная форма учитывается в лимите активных форм тарифа",
+          "values": [
+            {
+              "value": "true",
+              "title": "форма работает сразу после создания"
+            },
+            {
+              "value": "false",
+              "title": "форма создается выключенной"
+            }
+          ]
+        },
+        {
+          "name": "fields",
+          "type": "array",
+          "base": "array",
+          "required": false,
+          "description": "Поля, которые заполняет клиент, например имя и телефон, в порядке отображения. Это ключ fields внутри параметра fields метода — названия совпадают. Коды полей должны относиться к объектам схемы crm.entityScheme и не повторяться, подробное описание"
+        },
+        {
+          "name": "languageId",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Язык формы. Список языков возвращает метод crm.form.configuration.get"
+        },
+        {
+          "name": "templateId",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Сценарий формы. Список сценариев возвращает метод crm.form.scenario.list"
+        },
+        {
+          "name": "appearance",
+          "type": "object",
+          "base": "object",
+          "required": false,
+          "description": "Заголовок, описание и кнопка. Поля title, description, buttonCaption, buttonTextColor, buttonBackgroundColor, copyrightRemoved описаны в структуре раздела appearance"
+        },
+        {
+          "name": "responsible",
+          "type": "object",
+          "base": "object",
+          "required": false,
+          "description": "Очередь ответственных. Поля userIds, checkWorkTime описаны в структуре раздела responsible"
+        },
+        {
+          "name": "agreements",
+          "type": "object",
+          "base": "object",
+          "required": false,
+          "description": "Соглашения. Поля enabled, items описаны в структуре раздела agreements"
+        },
+        {
+          "name": "submission",
+          "type": "object",
+          "base": "object",
+          "required": false,
+          "description": "Сообщения и перенаправление после отправки. Поля success, failure, redirectDelay, refill описаны в структуре раздела submission"
+        },
+        {
+          "name": "dependencies",
+          "type": "array",
+          "base": "array",
+          "required": false,
+          "description": "Правила зависимых полей. Элемент — группа правил с полями logic и rules, у каждого правила есть condition и action. Описание — в структуре элемента dependencies"
+        },
+        {
+          "name": "presetFields",
+          "type": "array",
+          "base": "array",
+          "required": false,
+          "description": "Значения полей CRM, которые форма заполнит автоматически. Элемент с полями entityName, fieldName, value описан в структуре элемента presetFields"
+        },
+        {
+          "name": "payment",
+          "type": "object",
+          "base": "object",
+          "required": false,
+          "description": "Оплата после заполнения формы. Поля enabled, disabledPaySystemsId описаны в структуре раздела payment"
+        },
+        {
+          "name": "callback",
+          "type": "object",
+          "base": "object",
+          "required": false,
+          "description": "Обратный звонок после заполнения формы. Поля enabled, from, text описаны в структуре раздела callback"
+        },
+        {
+          "name": "analytics",
+          "type": "object",
+          "base": "object",
+          "required": false,
+          "description": "Счетчики веб-аналитики. Поля googleAnalyticsId, googleAnalyticsPageViewEnabled, yandexMetricaId описаны в структуре раздела analytics"
+        },
+        {
+          "name": "spamProtection",
+          "type": "object",
+          "base": "object",
+          "required": false,
+          "description": "Защита от спама: поле enabled типа boolean"
+        },
+        {
+          "name": "integrations",
+          "type": "object",
+          "base": "object",
+          "required": false,
+          "description": "Форма в мессенджере и связи с рекламными сервисами. Поля whatsAppEnabled, ads описаны в структуре раздела integrations"
+        }
+      ]
+    }
+  },
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/crm/form/crm-form-add.md"
+  },
+  "resultExample": {
+    "result": {
+      "id": 47
+    },
+    "time": {
+      "start": 1792593840,
+      "finish": 1792593842.660519,
+      "duration": 2.6605188846588135,
+      "processing": 2,
+      "date_start": "2026-10-21T17:44:00+03:00",
+      "date_finish": "2026-10-21T17:44:02+03:00",
+      "operating_reset_at": 1792594440,
+      "operating": 2.563063859939575
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с данными ответа"
+    },
+    {
+      "name": "id",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Идентификатор созданной формы"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/crm/form/crm-form-add.html",
+  "executable": false,
+  "requestExample": {
+    "fields": {
+      "name": "Заявка на консультацию",
+      "active": false,
+      "crm": {
+        "entityScheme": 1
+      },
+      "fields": [
+        {
+          "name": "LEAD_NAME",
+          "type": "string",
+          "label": "Имя",
+          "required": true
+        },
+        {
+          "name": "LEAD_PHONE",
+          "type": "phone",
+          "label": "Телефон",
+          "required": true
+        }
+      ]
+    }
+  }
+}

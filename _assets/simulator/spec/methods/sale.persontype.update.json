@@ -11,14 +11,14 @@
       "type": "sale_person_type.id",
       "base": "any",
       "required": true,
-      "description": "Номер типа плательщика"
+      "description": "Идентификатор типа плательщика, например 9. Получить идентификатор можно методом sale.persontype.list"
     },
     {
       "name": "fields",
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Значения полей (подробное описание приведено ниже) для обновления поля типа плательщика в виде структуры:",
+      "description": "Значения полей для изменения типа плательщика (подробное описание)",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -35,35 +35,35 @@
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Название типа плательщика"
+          "description": "Название типа плательщика. Передавайте в каждом вызове, даже если название не меняется. Пустая строка или строка из пробелов не принимается"
         },
         {
           "name": "code",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Код типа плательщика. Должен быть уникальным"
+          "description": "Символьный код типа плательщика. Код должен быть уникальным среди всех типов плательщиков, включая системные CRM_CONTACT и CRM_COMPANY"
         },
         {
           "name": "sort",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Сортировка. По умолчанию значение равно 150"
+          "description": "Сортировка — число, переданное строкой, например \"120\". Значение, которое не является числом, сохраняется как null"
         },
         {
           "name": "active",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Флаг активности. Может принимать значения Y / N. По умолчанию установлено Y"
+          "description": "Признак активности: - Y — активен - N — неактивен"
         },
         {
           "name": "xmlId",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Внешний идентификатор. Можно использовать для синхронизации текущего типа плательщика с аналогичной позицией во внешней системе"
+          "description": "Внешний идентификатор для синхронизации типа плательщика с внешней системой"
         }
       ]
     }
@@ -77,20 +77,21 @@
     "result": {
       "personType": {
         "active": "Y",
-        "code": "MY_CRM_COMPANY",
-        "id": 68,
-        "name": "Юр. лицо",
-        "sort": "100",
-        "xmlId": "1234"
+        "code": "WHOLESALE",
+        "id": 9,
+        "name": "Оптовый клиент",
+        "sort": "200",
+        "xmlId": "wholesale"
       }
     },
     "time": {
-      "start": 1712327086.69665,
-      "finish": 1712327086.95303,
-      "duration": 0.256376028060913,
-      "processing": 0.0112268924713135,
-      "date_start": "2024-04-05T16:24:46+02:00",
-      "date_finish": "2024-04-05T16:24:46+02:00",
+      "start": 1798537390.118737,
+      "finish": 1798537390.1506,
+      "duration": 0.03186297416687012,
+      "processing": 0.00397801399230957,
+      "date_start": "2026-12-29T12:43:10+03:00",
+      "date_finish": "2026-12-29T12:43:10+03:00",
+      "operating_reset_at": 1798537980,
       "operating": 0
     }
   },
@@ -107,7 +108,7 @@
       "type": "sale_person_type",
       "base": "any",
       "required": false,
-      "description": "Объект с информацией об обновленном типе плательщика"
+      "description": "Объект с информацией об измененном типе плательщика: все поля после изменения. Вложен в result"
     },
     {
       "name": "time",
@@ -120,9 +121,9 @@
   "page": "/api-reference/sale/person-type/sale-person-type-update.html",
   "executable": false,
   "requestExample": {
-    "id": 12,
+    "id": 9,
     "fields": {
-      "name": "Юр. лицо"
+      "name": "Оптовый клиент"
     }
   }
 }

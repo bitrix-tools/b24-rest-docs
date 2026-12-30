@@ -18,7 +18,7 @@
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Набор полей банковского реквизита — объект вида {\"поле\": \"значение\"[, ...]}, значения которых нужно изменить",
+      "description": "Набор полей банковского реквизита — объект вида {\"поле\": \"значение\"[, ...]}, значения которых нужно изменить (подробное описание)",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -31,11 +31,18 @@
       },
       "fields": [
         {
+          "name": "COUNTRY_ID",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Идентификатор страны, которой соответствует набор полей банковского реквизита. Доступные значения возвращает метод crm.requisite.preset.countries"
+        },
+        {
           "name": "NAME",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Название банковского реквизита"
+          "description": "Название банковского реквизита. Пустую строку передать нельзя"
         },
         {
           "name": "CODE",
@@ -56,7 +63,7 @@
           "type": "char",
           "base": "char",
           "required": false,
-          "description": "Признак активности. Используются значения Y или N. Сейчас поле фактически ни на что не влияет",
+          "description": "Признак активности. Используются значения Y или N, по умолчанию Y. Любое другое значение сохраняется как Y. Сейчас поле фактически ни на что не влияет",
           "flag": true
         },
         {
@@ -64,7 +71,7 @@
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Сортировка"
+          "description": "Сортировка, по умолчанию 500"
         },
         {
           "name": "RQ_BANK_NAME",
@@ -85,14 +92,14 @@
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Código do banco (для страны BR)"
+          "description": "Код банка (Código do banco, для страны BR)"
         },
         {
           "name": "RQ_BANK_ROUTE_NUM",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Bank Routing Number"
+          "description": "Маршрутный номер банка (Bank Routing Number)"
         },
         {
           "name": "RQ_BIK",
@@ -134,28 +141,28 @@
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Bank Account Holder Name"
+          "description": "Имя владельца банковского счета (Bank Account Holder Name)"
         },
         {
           "name": "RQ_ACC_NUM",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Bank Account Number"
+          "description": "Номер банковского счета (Bank Account Number)"
         },
         {
           "name": "RQ_ACC_TYPE",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Tipo da conta (для страны BR)"
+          "description": "Тип счета (Tipo da conta, для страны BR)"
         },
         {
           "name": "RQ_AGENCY_NAME",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Agência (для страны BR)"
+          "description": "Название отделения банка (Agência, для страны BR)"
         },
         {
           "name": "RQ_IIK",
@@ -221,6 +228,9 @@
   "source": {
     "file": "api-reference/crm/requisites/bank-detail/crm-requisite-bank-detail-update.md"
   },
+  "deprecated": {
+    "successor": null
+  },
   "resultExample": {
     "result": true,
     "time": {
@@ -239,7 +249,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат изменения банковского реквизита: - true — изменен - false — не изменен"
+      "description": "Результат изменения банковского реквизита. При успехе возвращается true. Если изменить реквизит не удалось, метод возвращает ошибку"
     },
     {
       "name": "time",

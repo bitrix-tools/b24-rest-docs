@@ -101,7 +101,7 @@
           "type": "double",
           "base": "number",
           "required": false,
-          "description": "Ставка налога в процентах"
+          "description": "Ставка налога в процентах. Значение должно совпадать со ставкой НДС из каталога, список ставок вернет метод catalog.vat.list. Можно передать 0, null или пустое значение: 0 означает нулевую ставку, null и пустое значение — отсутствие налога"
         },
         {
           "name": "taxIncluded",
@@ -125,7 +125,7 @@
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Название налоговой ставки. Например, НДС 20. Это только подпись: в расчете участвует значение taxRate, а taxName метод сохраняет как есть. Если не передать taxName, позиция без налога получит значение Без НДС"
+          "description": "Название налоговой ставки. Например, НДС 20. Это только подпись: в расчете участвует значение taxRate, а taxName метод сохраняет как есть. Если не передать taxName, при taxRate: 0 название будет пустым, а при taxRate: null — Без НДС"
         },
         {
           "name": "measureCode",
@@ -148,6 +148,9 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/universal/product-rows/crm-item-productrow-add.md"
+  },
+  "deprecated": {
+    "successor": null
   },
   "returns": [
     {

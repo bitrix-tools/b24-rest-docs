@@ -51,7 +51,7 @@
       "description": "Корневой объект ответа"
     },
     {
-      "name": "productPropertyEnum",
+      "name": "result.productPropertyEnum",
       "type": "catalog_product_property_enum",
       "base": "any",
       "required": false,

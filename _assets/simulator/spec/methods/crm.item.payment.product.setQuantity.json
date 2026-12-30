@@ -4,21 +4,21 @@
   "scope": "crm",
   "kind": "write",
   "title": "Изменить количество товара crm.item.payment.product.setQuantity",
-  "permissions": "пользователь с правом «Изменение» для объекта CRM, к которому относится оплата",
+  "permissions": "пользователь с правом «Изменение» для объекта CRM, к которому относится оплата. Оплата не должна быть оплачена",
   "params": [
     {
       "name": "id",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор товарной позиции в оплате. Можно получить методом crm.item.payment.product.list"
+      "description": "Идентификатор товарной позиции в оплате. Получить его можно методом crm.item.payment.product.list — поле id в ответе"
     },
     {
       "name": "quantity",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Новое количество товара. Значение должно быть больше нуля, а общее количество этой товарной позиции во всех оплатах не должно превышать количество в исходной товарной строке"
+      "description": "Новое количество товара — целое число больше 0. Сумма количеств этого товара во всех оплатах заказа не должна превышать количество в товарной строке сделки или счета"
     }
   ],
   "defs": {},
@@ -27,13 +27,24 @@
   "source": {
     "file": "api-reference/crm/universal/payment/products-in-payment/crm-item-payment-product-set-quantity.md"
   },
+  "resultExample": {
+    "result": true,
+    "time": {
+      "start": 1716282831.283905,
+      "finish": 1716282832.02954,
+      "duration": 0.7456350326538086,
+      "processing": 0.4978060722351074,
+      "date_start": "2024-05-21T12:13:51+03:00",
+      "date_finish": "2024-05-21T12:13:52+03:00"
+    }
+  },
   "returns": [
     {
       "name": "result",
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат операции"
+      "description": "true, если количество изменено"
     },
     {
       "name": "time",

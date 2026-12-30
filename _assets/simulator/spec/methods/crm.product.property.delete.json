@@ -11,7 +11,7 @@
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Идентификатор товара"
+      "description": "Идентификатор свойства товара"
     }
   ],
   "defs": {},

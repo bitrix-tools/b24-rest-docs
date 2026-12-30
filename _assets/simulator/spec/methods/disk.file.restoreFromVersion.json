@@ -4,7 +4,7 @@
   "scope": "disk",
   "kind": "write",
   "title": "Восстановить файл из конкретной версии disk.file.restoreFromVersion",
-  "permissions": "пользователь с правом «Полный доступ» для нужного файла",
+  "permissions": "пользователь с правом «Редактирование» для нужного файла",
   "params": [
     {
       "name": "id",
@@ -45,8 +45,9 @@
       "CREATED_BY": "1269",
       "UPDATED_BY": "1269",
       "DELETED_BY": "0",
-      "DOWNLOAD_URL": "https://test.bitrix24.ru/rest/download.json?auth=343794690000071b006e2cf2000004f500000746484b1f82771b3434ff80eb15edc8f8&token=disk%7CaWQ9OTA0MyZfPVM4bEhYNjhjOWN2cmd0QlFnUHo1U3BVUzBaRTBXM3ZP%7CImRvd25sb2FkfGRpc2t8YVdROU9UQTBNeVpmUFZNNGJFaFlOamhqT1dOMmNtZDBRbEZuVUhvMVUzQlZVekJhUlRCWE0zWlB8MzQzNzk0NjkwMDAwMDcxYjAwNmUyY2YyMDAwMDA0ZjUwMDAwMDc0NjQ4NGIxZjgyNzcxYjM0MzRmZjgwZWIxNWVkYzhmOCI%3D.oJ%2BsjpEomvXjuciM5ixZPUhh037HG8qHi%2BdU49CNyFo%3D",
-      "DETAIL_URL": "https://test.bitrix24.ru/company/personal/user/1269/disk/file/Папка/Папка/Тест №2.docx"
+      "DOWNLOAD_URL": "https://test.bitrix24.ru/rest/download.json?...",
+      "DETAIL_URL": "https://test.bitrix24.ru/company/personal/user/1269/disk/file/Папка/Папка/Тест №2.docx",
+      "IS_PASSWORD_PROTECTED": false
     },
     "time": {
       "start": 1771320794,
@@ -135,7 +136,7 @@
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Инкрементальный счетчик версии файла"
+      "description": "Номер изменения содержимого файла. Увеличивается при загрузке или восстановлении версии"
     },
     {
       "name": "FILE_ID",
@@ -205,7 +206,14 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Ссылка для открытия файла в интерфейсе"
+      "description": "Ссылка для открытия файла в интерфейсе. Для файлов из хранилищ приложений и других модулей, например чатов или CRM, приходит null"
+    },
+    {
+      "name": "IS_PASSWORD_PROTECTED",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Признак, что файл защищен паролем. Битрикс24 проверяет только документы Word, Excel и PowerPoint в форматах DOCX, XLSX, PPTX и похожих. Для остальных файлов и для документов, которые еще не проверены, приходит false"
     },
     {
       "name": "time",

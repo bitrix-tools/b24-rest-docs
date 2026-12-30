@@ -4,31 +4,8 @@
   "scope": "crm",
   "kind": "read",
   "title": "Получить список полей шаблона регулярной сделки crm.deal.recurring.fields",
-  "permissions": "пользователь с правом «чтения» сделок",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Корневой элемент ответа. Содержит описание полей шаблона",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "permissions": "любой пользователь с доступом к CRM",
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -44,7 +21,7 @@
         "isImmutable": false,
         "isMultiple": false,
         "isDynamic": false,
-        "title": "id"
+        "title": "ID"
       },
       "DEAL_ID": {
         "type": "integer",
@@ -53,7 +30,7 @@
         "isImmutable": true,
         "isMultiple": false,
         "isDynamic": false,
-        "title": "id регулярной сделки"
+        "title": "ID регулярной сделки"
       },
       "BASED_ID": {
         "type": "integer",
@@ -255,7 +232,7 @@
       "type": "object",
       "base": "object",
       "required": "unknown",
-      "description": "Корневой элемент ответа. Содержит описание полей шаблона"
+      "description": "Корневой элемент ответа. Ключ — код поля, значение — описание поля (подробное описание)"
     },
     {
       "name": "time",

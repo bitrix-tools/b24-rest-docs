@@ -1,0 +1,92 @@
+{
+  "$v": 1,
+  "method": "calendar.user.settings.get",
+  "scope": "calendar",
+  "kind": "read",
+  "title": "Получить пользовательские настройки календаря calendar.user.settings.get",
+  "permissions": "любой пользователь",
+  "params": [],
+  "defs": {},
+  "requiredConvention": false,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/calendar/calendar-user-settings-get.md"
+  },
+  "resultExample": {
+    "result": {
+      "view": "month",
+      "meetSection": "4",
+      "crmSection": "4",
+      "showDeclined": true,
+      "denyBusyInvitation": false,
+      "CalendarSelCont": "false",
+      "SPCalendarSelCont": "false",
+      "collapseOffHours": "N",
+      "showWeekNumbers": "N",
+      "showTasks": "Y",
+      "syncTasks": "N",
+      "showCompletedTasks": "N",
+      "lastUsedSection": "false",
+      "sendFromEmail": "",
+      "defaultSections": {
+        "user1": "4",
+        "group6": "49"
+      },
+      "syncPeriodPast": "3",
+      "syncPeriodFuture": "12",
+      "defaultReminders": {
+        "fullDay": [
+          {
+            "type": "min",
+            "count": "15"
+          }
+        ],
+        "withTime": [
+          {
+            "type": "min",
+            "count": 50
+          }
+        ]
+      },
+      "tabId": "month",
+      "view_crm": "month",
+      "view_tasks": "month",
+      "timezoneName": "Europe/Riga",
+      "timezoneOffsetUTC": 7200,
+      "timezoneDefaultName": "",
+      "work_time_start": "9.00",
+      "work_time_end": "19.00"
+    },
+    "time": {
+      "start": 1734434829.455204,
+      "finish": 1734434829.797482,
+      "duration": 0.34227800369262695,
+      "processing": 0.0038161277770996094,
+      "date_start": "2024-12-17T11:27:09+00:00",
+      "date_finish": "2024-12-17T11:27:09+00:00"
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": "unknown",
+      "description": "Корневой элемент ответа (подробное описание)"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": "unknown",
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/calendar/calendar-user-settings-get.html",
+  "executable": false,
+  "entityFields": [
+    "group6",
+    "user1"
+  ],
+  "requestExample": {}
+}

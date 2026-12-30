@@ -11,7 +11,7 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Название REST-обработчика"
+      "description": "Название REST-обработчика, от 1 до 255 символов"
     },
     {
       "name": "SORT",
@@ -25,7 +25,7 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Код REST-обработчика. Должен быть уникальным среди всех обработчиков"
+      "description": "Код REST-обработчика, до 50 символов. Должен быть уникальным среди всех обработчиков Битрикс24. Код не может быть пустым и не должен содержать символы . По этому коду обработчик указывают в параметре BX_REST_HANDLER при создании платежной системы методом sale.paysystem.add"
     },
     {
       "name": "SETTINGS",
@@ -49,7 +49,7 @@
           "type": "object",
           "base": "object",
           "required": true,
-          "description": "Список параметров обработчика. Ключами являются коды параметров (string), значениями — описания параметров (подробное описание приведено ниже). Значения параметров будут доступны администратору для заполнения в настройках созданной платежной системы.…"
+          "description": "Список параметров обработчика. Ключами являются коды параметров (string), значениями — описания параметров (подробное описание приведено ниже). Ключ обязателен, но может быть пустым объектом {}. Пустой объект метод sale.paysystem.handler.list возвращает пустым массивом []. Значения параметров будут доступны администратору для заполнения в настройках созданной платежной системы.…"
         },
         {
           "name": "FORM_DATA",
@@ -77,7 +77,7 @@
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Тип покупателей, с которыми может работать обработчик. Доступные значения: - b2c — физические лица - b2b — юридические лица Значение по умолчанию b2c",
+          "description": "Тип покупателей, с которыми может работать обработчик. Доступные значения: - b2c — физические лица - b2b — юридические лица Значения чувствительны к регистру: B2B вернет ошибку Parameter value SETTINGS[CLIENT_TYPE] is invalid. Значение по умолчанию b2c",
           "values": [
             {
               "value": "b2c",
@@ -85,7 +85,7 @@
             },
             {
               "value": "b2b",
-              "title": "юридические лица Значение по умолчанию b2c"
+              "title": "юридические лица"
             }
           ]
         },
@@ -123,7 +123,7 @@
       "type": "sale_paysystem_handler.ID",
       "base": "any",
       "required": false,
-      "description": "Идентификатор созданного обработчика, используемый в дальнейшем для его обновления и удаления"
+      "description": "Идентификатор созданного обработчика. Передайте его в ID методов sale.paysystem.handler.update и sale.paysystem.handler.delete. Приходит числом, а в ответе sale.paysystem.handler.list — строкой"
     },
     {
       "name": "time",
@@ -134,5 +134,104 @@
     }
   ],
   "page": "/api-reference/pay-system/sale-pay-system-handler-add.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "NAME": "Обработчик.Rest FORM",
+    "CODE": "resthandlerform",
+    "SORT": 100,
+    "SETTINGS": {
+      "CURRENCY": [
+        "RUB"
+      ],
+      "CLIENT_TYPE": "b2c",
+      "FORM_DATA": {
+        "ACTION_URI": "http://example.com/payment_form.php",
+        "METHOD": "POST",
+        "FIELDS": {
+          "phone": {
+            "VISIBLE": "Y",
+            "CODE": {
+              "NAME": "Номер телефона",
+              "INPUT": {
+                "TYPE": "STRING"
+              }
+            }
+          },
+          "selection": {
+            "VISIBLE": "Y",
+            "CODE": {
+              "NAME": "Иллюзия выбора",
+              "INPUT": {
+                "TYPE": "Y/N"
+              }
+            }
+          },
+          "paymentId": {
+            "CODE": "PAYMENT_ID",
+            "VISIBLE": "Y"
+          },
+          "serviceid": {
+            "CODE": "REST_SERVICE_ID"
+          }
+        }
+      },
+      "CODES": {
+        "REST_SERVICE_ID": {
+          "NAME": "Номер магазина",
+          "DESCRIPTION": "Номер магазина",
+          "SORT": "100"
+        },
+        "REST_SERVICE_KEY": {
+          "NAME": "Секретный ключ",
+          "DESCRIPTION": "Секретный ключ",
+          "SORT": "300"
+        },
+        "PAYMENT_ID": {
+          "NAME": "Номер оплаты",
+          "SORT": "400",
+          "GROUP": "PAYMENT",
+          "DEFAULT": {
+            "PROVIDER_KEY": "PAYMENT",
+            "PROVIDER_VALUE": "ACCOUNT_NUMBER"
+          }
+        },
+        "PAYMENT_SHOULD_PAY": {
+          "NAME": "Сумма оплаты",
+          "SORT": "600",
+          "GROUP": "PAYMENT",
+          "DEFAULT": {
+            "PROVIDER_KEY": "PAYMENT",
+            "PROVIDER_VALUE": "SUM"
+          }
+        },
+        "PS_CHANGE_STATUS_PAY": {
+          "NAME": "Автоматическая смена статуса оплаты",
+          "SORT": "700",
+          "INPUT": {
+            "TYPE": "Y/N"
+          }
+        },
+        "PAYMENT_BUYER_ID": {
+          "NAME": "Код покупателя",
+          "SORT": "1000",
+          "GROUP": "PAYMENT",
+          "DEFAULT": {
+            "PROVIDER_KEY": "ORDER",
+            "PROVIDER_VALUE": "USER_ID"
+          }
+        },
+        "PS_WORK_MODE": {
+          "NAME": "Режим работы платежной системы",
+          "SORT": "1100",
+          "INPUT": {
+            "TYPE": "ENUM",
+            "OPTIONS": {
+              "TEST": "Тестовый",
+              "REGULAR": "Рабочий"
+            }
+          }
+        }
+      }
+    }
+  }
 }

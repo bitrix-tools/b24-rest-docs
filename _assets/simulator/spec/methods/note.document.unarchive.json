@@ -1,0 +1,66 @@
+{
+  "$v": 1,
+  "method": "note.document.unarchive",
+  "scope": "note",
+  "kind": "write",
+  "title": "Вернуть документ из архива note.document.unarchive",
+  "permissions": "пользователь с доступом к модулю База знаний и правом «Редактирование» для базы знаний документа",
+  "params": [
+    {
+      "name": "id",
+      "type": "integer",
+      "base": "integer",
+      "required": true,
+      "description": "Идентификатор документа в архиве. Идентификатор можно получить методом note.document.list с фильтром [[\"state\",\"=\",\"archived\"]]. Документ в корзине восстанавливается методом note.document.restore"
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/note/document/note-document-unarchive.md"
+  },
+  "resultExample": {
+    "result": {
+      "result": true
+    },
+    "time": {
+      "start": 1792585950,
+      "finish": 1792585950.952445,
+      "duration": 0.9524450302124023,
+      "processing": 0,
+      "date_start": "2026-10-21T15:32:30+03:00",
+      "date_finish": "2026-10-21T15:32:30+03:00",
+      "operating_reset_at": 1792586520,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с результатом операции"
+    },
+    {
+      "name": "result.result",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Значение true, если документ возвращен из архива"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/note/document/note-document-unarchive.html",
+  "executable": false,
+  "requestExample": {
+    "id": 125
+  }
+}

@@ -7,32 +7,12 @@
   "permissions": "любой пользователь",
   "params": [
     {
-      "name": "sort",
-      "type": "string",
-      "base": "string",
+      "name": "filter",
+      "type": "object",
+      "base": "object",
       "required": false,
-      "description": "Поле, по которому сортируются результаты. Сортировка работает по всем полям из user.add. По умолчанию метод сортирует пользователей по возрастанию ID. Если sort или order переданы не строкой, метод также применяет сортировку по умолчанию"
-    },
-    {
-      "name": "order",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Направление сортировки: - ASC — по возрастанию - DESC — по убыванию"
-    },
-    {
-      "name": "FILTER",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Дополнительно можно указывать любые параметры из user.add для фильтрации по их значениям. Кроме основных полей, доступны дополнительные: - UF_DEPARTMENT — принадлежность к структуре компании; - UF_PHONE_INNER — внутренний телефонный номер; - IS_ONLINE — [Y\\|N] позволяет показать только авторизованных или нет пользователей. - NAME_SEARCH — быстрый поиск по персональным данным.…"
-    },
-    {
-      "name": "ADMIN_MODE",
-      "type": "boolean",
-      "base": "boolean",
-      "required": false,
-      "description": "Ключ для работы в режиме администратора. Служит для получения данных о любых пользователях"
+      "description": "Объект с условиями отбора пользователей (подробное описание). Без этого параметра метод возвращает всех пользователей, доступных текущему пользователю",
+      "ref": "#/defs/filterFields"
     },
     {
       "name": "select",
@@ -46,21 +26,115 @@
       }
     },
     {
+      "name": "sort",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Поле, по которому сортируется список, например LAST_NAME. Доступны поля из user.add и пользовательские поля UF_*. Сортировка применяется, только если переданы оба параметра sort и order строками. Иначе метод сортирует список по возрастанию ID. Неизвестное поле вызовет ошибку 100"
+    },
+    {
+      "name": "order",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Направление сортировки: - ASC — по возрастанию - DESC — по убыванию Регистр значения не важен. Другое значение вызовет ошибку ERROR_ARGUMENT"
+    },
+    {
+      "name": "ADMIN_MODE",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Режим администратора: - true — метод возвращает всех пользователей, включая пользователей экстранета из любых групп - false — метод возвращает сотрудников компании и пользователей экстранета из групп, в которых состоит текущий пользователь. Пользователь экстранета получает только участников своих групп и себя Режим включается, только если запрос выполняет администратор.…"
+    },
+    {
       "name": "IMAGE_RESIZE",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Размер копии фотографии в поле PERSONAL_PHOTO: - small — 150 × 150 пикселей - medium — 300 × 300 пикселей - large — 1000 × 1000 пикселей Без этого параметра метод возвращает ссылку на исходное изображение"
+      "description": "Размер копии фотографии в поле PERSONAL_PHOTO: - small — 150 × 150 пикселей - medium — 300 × 300 пикселей - large — 1000 × 1000 пикселей Без этого параметра или с другим значением метод возвращает ссылку на исходное изображение"
     },
     {
       "name": "start",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Параметр используется для управления постраничной навигацией. Размер страницы результатов всегда статичный: 50 записей. Чтобы выбрать вторую страницу результатов, необходимо передавать значение 50. Чтобы выбрать третью страницу результатов — значение 100 и так далее. Формула расчета значения параметра start: start = (N-1) * 50, где N — номер нужной страницы"
+      "description": "Параметр используется для управления постраничной навигацией. Размер страницы результатов всегда статичный: 50 записей. Чтобы выбрать вторую страницу результатов, необходимо передавать значение 50. Чтобы выбрать третью страницу результатов — значение 100 и так далее. Формула расчета значения параметра start: start = (N-1) * 50, где N — номер нужной страницы.…"
     }
   ],
-  "defs": {},
+  "defs": {
+    "filterFields": {
+      "dynamic": {
+        "allowed": false,
+        "ufAllowed": true,
+        "note": "Пользовательские поля UF_* в схеме не описаны"
+      },
+      "fields": [
+        {
+          "name": "ID",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Идентификатор пользователя или массив идентификаторов"
+        },
+        {
+          "name": "ACTIVE",
+          "type": "boolean",
+          "base": "boolean",
+          "required": false,
+          "description": "Статус сотрудника: - true — работающие сотрудники - false — уволенные сотрудники Без этого поля метод возвращает и тех, и других"
+        },
+        {
+          "name": "UF_DEPARTMENT",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Идентификатор подразделения или массив идентификаторов. Метод отбирает пользователей, которые напрямую входят в подразделение, без учета дочерних подразделений. Идентификаторы подразделений можно получить методом department.get"
+        },
+        {
+          "name": "HAS_DEPARTAMENT",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Отбор пользователей с подразделением: - Y — только пользователи, у которых указано подразделение - N — условие не применяется"
+        },
+        {
+          "name": "USER_TYPE",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Тип пользователя: - employee — сотрудник - extranet — пользователь экстранета Значения email и bot метод принимает, но возвращает пустой список: таких пользователей метод не выдает"
+        },
+        {
+          "name": "IS_ONLINE",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Пользователь в сети: - Y — в сети - N — не в сети"
+        },
+        {
+          "name": "NAME_SEARCH",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Быстрый поиск по персональным данным: имени, фамилии и другим полям поискового индекса пользователя. Префиксы к этому полю не применяются"
+        },
+        {
+          "name": "UF_PHONE_INNER",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Внутренний телефонный номер"
+        },
+        {
+          "name": "UF_*",
+          "type": "any",
+          "base": "any",
+          "required": false,
+          "description": "Пользовательские поля, например UF_USR_1705409592930. Если по нестроковому пользовательскому полю передать пустой массив с префиксом @, метод вернет пустой результат, с префиксом !@ — не учтет условие"
+        }
+      ]
+    }
+  },
   "requiredConvention": true,
   "confidence": "parsed",
   "source": {
@@ -70,45 +144,22 @@
     "result": [
       {
         "ID": "1",
-        "ACTIVE": true,
-        "NAME": "Вадим",
-        "LAST_NAME": "Валеев",
-        "SECOND_NAME": "",
-        "EMAIL": "v.r.valeev@bitrix.com",
-        "LAST_LOGIN": "2024-07-25T13:06:54+00:00",
-        "DATE_REGISTER": "2024-07-15T00:00:00+00:00",
-        "TIME_ZONE": "",
-        "IS_ONLINE": "Y",
-        "TIMESTAMP_X": {},
-        "LAST_ACTIVITY_DATE": {},
-        "PERSONAL_GENDER": "",
-        "PERSONAL_WWW": "",
-        "PERSONAL_BIRTHDAY": "2018-07-14T00:00:00+00:00",
-        "PERSONAL_MOBILE": "",
-        "PERSONAL_CITY": "",
-        "WORK_PHONE": "",
-        "WORK_POSITION": "",
-        "UF_EMPLOYMENT_DATE": "",
+        "NAME": "Елена",
+        "LAST_NAME": "Андреева",
+        "EMAIL": "e.andreeva@example.com",
+        "WORK_POSITION": "Руководитель отдела продаж",
         "UF_DEPARTMENT": [
-          1
+          1,
+          47
         ],
         "USER_TYPE": "employee"
       },
       {
-        "ID": "3",
-        "ACTIVE": true,
+        "ID": "1271",
         "NAME": "Иван",
         "LAST_NAME": "Иванов",
-        "EMAIL": "test@gmail.com",
-        "LAST_LOGIN": "2024-07-24T09:01:55+00:00",
-        "DATE_REGISTER": "2024-07-22T00:00:00+00:00",
-        "IS_ONLINE": "N",
-        "TIMESTAMP_X": {},
-        "LAST_ACTIVITY_DATE": {},
-        "PERSONAL_GENDER": "",
-        "PERSONAL_BIRTHDAY": "",
-        "WORK_POSITION": "",
-        "UF_EMPLOYMENT_DATE": "",
+        "EMAIL": "i.ivanov@example.com",
+        "WORK_POSITION": "Менеджер по продажам",
         "UF_DEPARTMENT": [
           1
         ],
@@ -117,29 +168,37 @@
     ],
     "total": 2,
     "time": {
-      "start": 1721913235.39648,
-      "finish": 1721913235.45078,
-      "duration": 0.05430006980896,
-      "processing": 0.0187909603118897,
-      "date_start": "2024-07-25T13:13:55+00:00",
-      "date_finish": "2024-07-25T13:13:55+00:00",
+      "start": 1794316750,
+      "finish": 1794316750.180457,
+      "duration": 0.18045711517333984,
+      "processing": 0,
+      "date_start": "2026-11-10T16:19:10+03:00",
+      "date_finish": "2026-11-10T16:19:10+03:00",
+      "operating_reset_at": 1794317340,
       "operating": 0
     }
   },
   "returns": [
     {
       "name": "result",
-      "type": "object",
-      "base": "object",
+      "type": "array",
+      "base": "array",
       "required": false,
-      "description": "Корневой элемент ответа, который содержит отфильтрованный список пользователей"
+      "description": "Массив пользователей, до 50 записей на страницу (подробное описание). Если пользователей нет, возвращается пустой массив"
     },
     {
       "name": "total",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Общее количество найденных записей"
+      "description": "Общее количество найденных пользователей. Не возвращается, если result пустой. При start = -1 равно 0"
+    },
+    {
+      "name": "next",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Значение start для следующей страницы. Возвращается, если записей больше, чем на текущей странице"
     },
     {
       "name": "time",
@@ -153,28 +212,84 @@
   "executable": true,
   "entityFields": [
     "ACTIVE",
-    "DATE_REGISTER",
     "EMAIL",
+    "EXTRANET",
+    "HAS_DEPARTAMENT",
     "ID",
     "IS_ONLINE",
-    "LAST_ACTIVITY_DATE",
-    "LAST_LOGIN",
     "LAST_NAME",
+    "MESSAGE_TEXT",
     "NAME",
+    "NAME_SEARCH",
     "PERSONAL_BIRTHDAY",
     "PERSONAL_CITY",
+    "PERSONAL_COUNTRY",
+    "PERSONAL_FAX",
     "PERSONAL_GENDER",
+    "PERSONAL_ICQ",
+    "PERSONAL_MAILBOX",
     "PERSONAL_MOBILE",
+    "PERSONAL_NOTES",
+    "PERSONAL_PAGER",
+    "PERSONAL_PHONE",
+    "PERSONAL_PHOTO",
+    "PERSONAL_PROFESSION",
+    "PERSONAL_STATE",
+    "PERSONAL_STREET",
     "PERSONAL_WWW",
+    "PERSONAL_ZIP",
     "SECOND_NAME",
-    "TIMESTAMP_X",
-    "TIME_ZONE",
+    "SONET_GROUP_ID",
+    "UF_*",
     "UF_DEPARTMENT",
-    "UF_EMPLOYMENT_DATE",
+    "UF_DISTRICT",
+    "UF_FACEBOOK",
+    "UF_INTERESTS",
+    "UF_LINKEDIN",
+    "UF_PHONE_INNER",
+    "UF_SKILLS",
+    "UF_SKYPE",
+    "UF_SKYPE_LINK",
+    "UF_TWITTER",
+    "UF_WEB_SITES",
+    "UF_XING",
+    "UF_ZOOM",
     "USER_TYPE",
+    "WORK_CITY",
+    "WORK_COMPANY",
+    "WORK_COUNTRY",
+    "WORK_DEPARTMENT",
+    "WORK_FAX",
+    "WORK_LOGO",
+    "WORK_MAILBOX",
+    "WORK_NOTES",
+    "WORK_PAGER",
     "WORK_PHONE",
-    "WORK_POSITION"
+    "WORK_POSITION",
+    "WORK_PROFILE",
+    "WORK_STATE",
+    "WORK_STREET",
+    "WORK_WWW",
+    "WORK_ZIP"
   ],
+  "requestExample": {
+    "filter": {
+      "UF_DEPARTMENT": 1,
+      "ACTIVE": true
+    },
+    "select": [
+      "ID",
+      "NAME",
+      "LAST_NAME",
+      "EMAIL",
+      "WORK_POSITION",
+      "UF_DEPARTMENT",
+      "USER_TYPE"
+    ],
+    "sort": "LAST_NAME",
+    "order": "ASC",
+    "start": 0
+  },
   "datasetHint": {
     "entity": "users",
     "count": 6,
@@ -186,6 +301,23 @@
       "15",
       "21"
     ],
-    "runnableExample": {}
+    "runnableExample": {
+      "filter": {
+        "UF_DEPARTMENT": 1,
+        "ACTIVE": true
+      },
+      "select": [
+        "ID",
+        "NAME",
+        "LAST_NAME",
+        "EMAIL",
+        "WORK_POSITION",
+        "UF_DEPARTMENT",
+        "USER_TYPE"
+      ],
+      "sort": "LAST_NAME",
+      "order": "ASC",
+      "start": 0
+    }
   }
 }

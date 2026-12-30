@@ -4,7 +4,7 @@
   "scope": "crm",
   "kind": "write",
   "title": "Загрузить документ crm.documentgenerator.document.upload",
-  "permissions": "пользователь с правом \"изменения\" документов генератора документов",
+  "permissions": "пользователь с правом изменения документов генератора документов и доступом к CRM-объекту",
   "params": [
     {
       "name": "fields",
@@ -28,7 +28,7 @@
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Идентификатор типа CRM-объекта. Типичные значения: - 1 — лид - 2 — сделка - 3 — контакт - 4 — компания - 7 — коммерческое предложение Для смарт-процессов передается их entityTypeId, например 177"
+          "description": "Идентификатор типа CRM-объекта"
         },
         {
           "name": "entityId",
@@ -49,7 +49,7 @@
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Код региона шаблона, например ru"
+          "description": "Код региона шаблона, например ru. Список регионов можно получить методом documentgenerator.region.list"
         },
         {
           "name": "title",
@@ -159,9 +159,7 @@
       "fileContent": "**base64_docx_content**",
       "region": "ru",
       "title": "Демонстрационная реализация товара",
-      "number": "2026-001",
-      "pdfContent": "**base64_pdf_content**",
-      "imageContent": "**base64_image_content**"
+      "number": "2026-001"
     }
   }
 }

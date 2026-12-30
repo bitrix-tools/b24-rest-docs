@@ -4,14 +4,14 @@
   "scope": "timeman",
   "kind": "read",
   "title": "Получить список пользователей подразделения timeman.timecontrol.reports.users.get",
-  "permissions": "любой пользователь",
+  "permissions": "любой пользователь. Что вернет метод, зависит от роли:",
   "params": [
     {
       "name": "DEPARTMENT_ID",
       "type": "integer",
       "base": "integer",
       "required": "unknown",
-      "description": "Идентификатор подразделения. Параметр нужно указывать только руководителю или администратору. Получить идентификатор департамента можно методом получения списка подразделений"
+      "description": "Идентификатор подразделения. Метод вернет только активных сотрудников этого подразделения, без вложенных. Подразделения, доступные текущему пользователю, возвращает метод timeman.timecontrol.reports.settings.get в поле departments. Идентификаторы всех подразделений возвращает метод department.get. Если параметр не передать, администратор получит только себя"
     }
   ],
   "defs": {},
@@ -28,9 +28,19 @@
         "first_name": "Мария",
         "last_name": "Ившина",
         "work_position": "IT-специалист",
-        "avatar": "http://test.bitrix24.com/upload/resize_cache/45749/7acf4ca766af5d8/main/c89/c89c6b73470635c/4R5A1256.png",
+        "avatar": "https://example.bitrix24.ru/upload/resize_cache/45749/7acf4ca766af5d8/main/c89/c89c6b73470635c/photo.png",
         "personal_gender": "F",
         "last_activity_date": "2025-05-29T16:41:00+03:00"
+      },
+      {
+        "id": 17,
+        "name": "Олег Петров",
+        "first_name": "Олег",
+        "last_name": "Петров",
+        "work_position": null,
+        "avatar": null,
+        "personal_gender": "M",
+        "last_activity_date": null
       }
     ],
     "time": {
@@ -50,63 +60,7 @@
       "type": "array",
       "base": "array",
       "required": "unknown",
-      "description": "Массив пользователей"
-    },
-    {
-      "name": "id",
-      "type": "integer",
-      "base": "integer",
-      "required": "unknown",
-      "description": "Идентификатор пользователя"
-    },
-    {
-      "name": "name",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Полное имя пользователя"
-    },
-    {
-      "name": "first_name",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Имя"
-    },
-    {
-      "name": "last_name",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Фамилия"
-    },
-    {
-      "name": "work_position",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Должность"
-    },
-    {
-      "name": "avatar",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "URL аватара пользователя. Если значение пустое, у пользователя нет аватара"
-    },
-    {
-      "name": "personal_gender",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Пол"
-    },
-    {
-      "name": "last_activity_date",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Дата последнего действия пользователя в формате ATOM"
+      "description": "Список сотрудников (подробное описание). Если активных сотрудников нет, придет пустой массив []"
     },
     {
       "name": "time",

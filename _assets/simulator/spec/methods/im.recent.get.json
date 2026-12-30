@@ -28,7 +28,7 @@
       "type": "string",
       "base": "string",
       "required": "unknown",
-      "description": "Пропустить групповые чаты. Возможные значения: - Y — да - N — нет",
+      "description": "Пропустить групповые чаты. Возможные значения: - Y — да - N — нет Параметр убирает только обычные групповые чаты. Чаты коллаб, задач и открытых линий остаются в списке",
       "values": [
         {
           "value": "Y",
@@ -62,14 +62,14 @@
       "type": "datetime",
       "base": "datetime",
       "required": "unknown",
-      "description": "Сделать выборку с указанной даты в формате ATOM (ISO-8601)"
+      "description": "Устаревший синоним LAST_SYNC_DATE. Если переданы оба параметра, метод учитывает LAST_UPDATE"
     },
     {
       "name": "ONLY_OPENLINES",
       "type": "string",
       "base": "string",
       "required": "unknown",
-      "description": "Выбрать только чаты открытых линий. Возможные значения: - Y — да - N — нет",
+      "description": "Выбрать только чаты открытых линий. Возможные значения: - Y — да - N — нет Если передать Y, метод не учитывает SKIP_OPENLINES, SKIP_CHAT, SKIP_DIALOG и LAST_SYNC_DATE и не ограничивает список 30 днями",
       "values": [
         {
           "value": "Y",
@@ -115,7 +115,8 @@
           "sticker": null,
           "date": "2026-02-26T00:01:26+03:00",
           "status": "received",
-          "uuid": null
+          "uuid": null,
+          "block": false
         },
         "counter": 0,
         "last_id": 84501,
@@ -199,7 +200,8 @@
           "sticker": null,
           "date": "2026-02-26T00:01:25+03:00",
           "status": "received",
-          "uuid": null
+          "uuid": null,
+          "block": false
         },
         "counter": 0,
         "last_id": 84499,

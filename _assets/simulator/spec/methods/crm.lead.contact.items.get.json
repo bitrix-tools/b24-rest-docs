@@ -4,14 +4,14 @@
   "scope": "crm",
   "kind": "read",
   "title": "Получить список связанных контактов crm.lead.contact.items.get",
-  "permissions": "любой пользователь",
+  "permissions": "пользователь с правом «Чтение» лида",
   "params": [
     {
       "name": "id",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор лида. Идентификатор лида можно получить методом получения списка лидов"
+      "description": "Идентификатор лида. Должен быть больше 0. Идентификатор можно получить с помощью метода crm.item.list по entityTypeId = 1"
     }
   ],
   "defs": {},
@@ -20,13 +20,40 @@
   "source": {
     "file": "api-reference/crm/leads/management-communication/crm-lead-contact-items-get.md"
   },
+  "deprecated": {
+    "successor": "crm.lead.get"
+  },
+  "resultExample": {
+    "result": [
+      {
+        "CONTACT_ID": 1010,
+        "SORT": 10,
+        "ROLE_ID": 0,
+        "IS_PRIMARY": "Y"
+      },
+      {
+        "CONTACT_ID": 1011,
+        "SORT": 20,
+        "ROLE_ID": 0,
+        "IS_PRIMARY": "N"
+      }
+    ],
+    "time": {
+      "start": 1715091541.642592,
+      "finish": 1715091541.730599,
+      "duration": 0.08800697326660156,
+      "date_start": "2024-05-07T17:19:01+03:00",
+      "date_finish": "2024-05-07T17:19:01+03:00",
+      "operating": 0
+    }
+  },
   "returns": [
     {
       "name": "result",
-      "type": "array",
+      "type": "lead_contact_binding[]",
       "base": "array",
       "required": false,
-      "description": "Результат в виде массива объектов"
+      "description": "Корневой элемент ответа. Содержит массив с информацией о привязанных к лиду контактах, отсортированный по возрастанию SORT. Метод отдельно не проверяет, существует ли лид: если проверка прав пройдена, для несуществующего id он вернет пустой массив, а не ошибку"
     },
     {
       "name": "time",
@@ -38,6 +65,12 @@
   ],
   "page": "/api-reference/crm/leads/management-communication/crm-lead-contact-items-get.html",
   "executable": false,
+  "entityFields": [
+    "CONTACT_ID",
+    "IS_PRIMARY",
+    "ROLE_ID",
+    "SORT"
+  ],
   "requestExample": {
     "id": 1
   }

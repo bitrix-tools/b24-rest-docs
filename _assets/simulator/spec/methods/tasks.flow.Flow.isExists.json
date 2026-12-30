@@ -3,7 +3,7 @@
   "method": "tasks.flow.Flow.isExists",
   "scope": "task",
   "kind": "write",
-  "title": "Проверить существование потока tasks.flow.Flow.isExists",
+  "title": "Проверить название потока на уникальность tasks.flow.Flow.isExists",
   "permissions": "любой пользователь",
   "params": [
     {
@@ -11,28 +11,35 @@
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Объект с данными для проверки существования потока",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "name",
-      "type": "string",
-      "base": "string",
-      "required": true,
-      "description": "Название потока, которое нужно проверить"
-    },
-    {
-      "name": "id",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор потока для исключения из проверки (необязательный). Получить идентификатор можно методом создания нового потока tasks.flow.Flow.create или методом получения задачи tasks.task.get для задачи из потока"
+      "description": "Объект с названием потока для проверки (подробное описание)",
+      "ref": "#/defs/flowDataFields"
     }
   ],
-  "defs": {},
+  "defs": {
+    "flowDataFields": {
+      "dynamic": {
+        "allowed": false,
+        "ufAllowed": true,
+        "note": "Пользовательские поля UF_* в схеме не описаны"
+      },
+      "fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "base": "string",
+          "required": true,
+          "description": "Название потока, которое нужно проверить. Для пустой строки метод вернет \"exists\": false"
+        },
+        {
+          "name": "id",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Идентификатор потока, который метод пропустит при проверке. Передайте его, если проверяете новое название существующего потока: тогда метод не найдет сам этот поток. Идентификатор вернет метод tasks.flow.Flow.create при создании потока, а для задачи из потока — метод tasks.task.get"
+        }
+      ]
+    }
+  },
   "requiredConvention": true,
   "confidence": "parsed",
   "source": {
@@ -41,6 +48,14 @@
   "resultExample": {
     "result": {
       "exists": true
+    },
+    "time": {
+      "start": 1793956087,
+      "finish": 1793956087.677343,
+      "duration": 0.6773428916931152,
+      "processing": 0,
+      "date_start": "2026-11-06T12:08:07+03:00",
+      "date_finish": "2026-11-06T12:08:07+03:00"
     }
   },
   "returns": [
@@ -49,16 +64,21 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект с результатом операции"
+      "description": "Объект с результатом операции (подробное описание)"
     },
     {
-      "name": "exists",
-      "type": "boolean",
-      "base": "boolean",
+      "name": "time",
+      "type": "time",
+      "base": "object",
       "required": false,
-      "description": "Существует ли поток с указанным именем"
+      "description": "Информация о времени выполнения запроса"
     }
   ],
   "page": "/api-reference/tasks/flow/tasks-flow-flow-is-exists.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "flowData": {
+      "name": "Flow Name"
+    }
+  }
 }

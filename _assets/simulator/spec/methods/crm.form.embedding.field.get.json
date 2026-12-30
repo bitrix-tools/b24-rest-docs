@@ -1,0 +1,105 @@
+{
+  "$v": 1,
+  "method": "crm.form.embedding.field.get",
+  "scope": "crm",
+  "kind": "read",
+  "title": "Получить поле вариантов размещения CRM-формы crm.form.embedding.field.get",
+  "permissions": "любой пользователь",
+  "params": [
+    {
+      "name": "name",
+      "type": "string",
+      "base": "string",
+      "required": true,
+      "description": "Имя поля, описание которого нужно получить. Доступные поля: - formActive — признак активности формы - resourcesReady — признак готовности файлов формы - publicUrl — публичная ссылка на форму - inline — вариант встраивания в страницу - click — вариант показа по клику - auto — вариант автопоказа"
+    },
+    {
+      "name": "select",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Список полей описания, которые нужно вернуть в ответе. Если параметр не передан, метод возвращает все поля описания. Доступные поля: - name — имя поля - type — тип данных - title — заголовок - description — описание - validationRules — правила валидации - requiredGroups — группы обязательности - filterable — признак доступности в фильтре - sortable — признак доступности в сортировке - editable — п…",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/crm/form/placement/crm-form-embedding-field-get.md"
+  },
+  "resultExample": {
+    "result": {
+      "item": {
+        "name": "click",
+        "type": "object",
+        "title": "click",
+        "editable": true,
+        "editableGroups": [
+          "update"
+        ],
+        "multiple": false,
+        "elementType": null
+      }
+    },
+    "time": {
+      "start": 1792594244,
+      "finish": 1792594244.81444,
+      "duration": 0.8144400119781494,
+      "processing": 0,
+      "date_start": "2026-10-21T17:50:44+03:00",
+      "date_finish": "2026-10-21T17:50:44+03:00",
+      "operating_reset_at": 1792594800,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с данными ответа"
+    },
+    {
+      "name": "item",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с описанием поля. Состав зависит от select"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/crm/form/placement/crm-form-embedding-field-get.html",
+  "executable": false,
+  "entityFields": [
+    "editable",
+    "editableGroups",
+    "elementType",
+    "multiple",
+    "name",
+    "title",
+    "type"
+  ],
+  "requestExample": {
+    "name": "click",
+    "select": [
+      "name",
+      "type",
+      "title",
+      "editable",
+      "editableGroups",
+      "multiple",
+      "elementType"
+    ]
+  }
+}

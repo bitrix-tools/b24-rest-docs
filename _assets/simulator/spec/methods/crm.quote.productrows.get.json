@@ -21,7 +21,7 @@
     "file": "api-reference/crm/quote/crm-quote-product-rows-get.md"
   },
   "deprecated": {
-    "successor": null
+    "successor": "crm.quote.productrow.list"
   },
   "resultExample": {
     "result": [

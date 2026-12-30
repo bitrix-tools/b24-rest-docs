@@ -1,7 +1,7 @@
 {
   "$v": 1,
   "generator": "simulator/generate-spec.js",
-  "count": 1592,
+  "count": 1820,
   "methods": [
     {
       "method": "access.name",
@@ -182,6 +182,42 @@
       "executable": false,
       "deprecated": true,
       "title": "Обновить датасет biconnector.dataset.update"
+    },
+    {
+      "method": "biconnector.key.add",
+      "scope": "biconnector",
+      "kind": "write",
+      "page": "/api-reference/biconnector/key/biconnector-key-add.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Создать ключ доступа biconnector.key.add"
+    },
+    {
+      "method": "biconnector.key.delete",
+      "scope": "biconnector",
+      "kind": "write",
+      "page": "/api-reference/biconnector/key/biconnector-key-delete.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Удалить ключ доступа biconnector.key.delete"
+    },
+    {
+      "method": "biconnector.key.list",
+      "scope": "biconnector",
+      "kind": "read",
+      "page": "/api-reference/biconnector/key/biconnector-key-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список ключей доступа biconnector.key.list"
+    },
+    {
+      "method": "biconnector.key.update",
+      "scope": "biconnector",
+      "kind": "write",
+      "page": "/api-reference/biconnector/key/biconnector-key-update.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Изменить ключ доступа biconnector.key.update"
     },
     {
       "method": "biconnector.source.add",
@@ -490,6 +526,24 @@
       "title": "Остановить активный бизнес-процесс bizproc.workflow.terminate"
     },
     {
+      "method": "booking.v1.availability.dates",
+      "scope": "booking",
+      "kind": "write",
+      "page": "/api-reference/booking/booking-v1-availability-dates.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Найти даты со свободным временем booking.v1.availability.dates"
+    },
+    {
+      "method": "booking.v1.availability.slots",
+      "scope": "booking",
+      "kind": "write",
+      "page": "/api-reference/booking/booking-v1-availability-slots.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Найти свободное время для записи booking.v1.availability.slots"
+    },
+    {
       "method": "booking.v1.booking.add",
       "scope": "booking",
       "kind": "write",
@@ -524,6 +578,15 @@
       "executable": false,
       "deprecated": false,
       "title": "Удалить клиентов из бронирования booking.v1.booking.client.unset"
+    },
+    {
+      "method": "booking.v1.booking.createDeal",
+      "scope": "booking",
+      "kind": "write",
+      "page": "/api-reference/booking/booking/booking-v1-booking-createdeal.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Создать сделку по бронированию booking.v1.booking.createDeal"
     },
     {
       "method": "booking.v1.booking.createfromwaitlist",
@@ -614,6 +677,33 @@
       "executable": false,
       "deprecated": false,
       "title": "Добавить новый ресурс booking.v1.resource.add"
+    },
+    {
+      "method": "booking.v1.resource.dateslots.list",
+      "scope": "booking",
+      "kind": "read",
+      "page": "/api-reference/booking/resource/slots/booking-v1-resource-dateslots-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить расписание ресурса на даты booking.v1.resource.dateslots.list"
+    },
+    {
+      "method": "booking.v1.resource.dateslots.set",
+      "scope": "booking",
+      "kind": "write",
+      "page": "/api-reference/booking/resource/slots/booking-v1-resource-dateslots-set.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Установить расписание ресурса на даты booking.v1.resource.dateslots.set"
+    },
+    {
+      "method": "booking.v1.resource.dateslots.unset",
+      "scope": "booking",
+      "kind": "write",
+      "page": "/api-reference/booking/resource/slots/booking-v1-resource-dateslots-unset.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Удалить расписание ресурса на даты booking.v1.resource.dateslots.unset"
     },
     {
       "method": "booking.v1.resource.delete",
@@ -919,7 +1009,7 @@
       "page": "/api-reference/calendar/resource/calendar-resource-add.html",
       "executable": false,
       "deprecated": false,
-      "title": "Добавить новый ресурс calendar.resource.add"
+      "title": "Добавить ресурс calendar.resource.add"
     },
     {
       "method": "calendar.resource.booking.list",
@@ -938,6 +1028,15 @@
       "executable": false,
       "deprecated": false,
       "title": "Удалить ресурс calendar.resource.delete"
+    },
+    {
+      "method": "calendar.resource.list",
+      "scope": "calendar",
+      "kind": "read",
+      "page": "/api-reference/calendar/resource/calendar-resource-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список ресурсов calendar.resource.list"
     },
     {
       "method": "calendar.resource.update",
@@ -985,6 +1084,24 @@
       "title": "Обновить календарь calendar.section.update"
     },
     {
+      "method": "calendar.settings.get",
+      "scope": "calendar",
+      "kind": "read",
+      "page": "/api-reference/calendar/calendar-settings-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить основные настройки календаря calendar.settings.get"
+    },
+    {
+      "method": "calendar.user.settings.get",
+      "scope": "calendar",
+      "kind": "read",
+      "page": "/api-reference/calendar/calendar-user-settings-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить пользовательские настройки календаря calendar.user.settings.get"
+    },
+    {
       "method": "calendar.user.settings.set",
       "scope": "calendar",
       "kind": "write",
@@ -1030,6 +1147,42 @@
       "title": "Получить список Follow-up звонков call.followup.list"
     },
     {
+      "method": "catalog.catalog.add",
+      "scope": "catalog",
+      "kind": "write",
+      "page": "/api-reference/catalog/catalog/catalog-catalog-add.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Добавить торговый каталог catalog.catalog.add"
+    },
+    {
+      "method": "catalog.catalog.delete",
+      "scope": "catalog",
+      "kind": "write",
+      "page": "/api-reference/catalog/catalog/catalog-catalog-delete.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Удалить торговый каталог catalog.catalog.delete"
+    },
+    {
+      "method": "catalog.catalog.field.get",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/catalog/catalog-catalog-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле торгового каталога catalog.catalog.field.get"
+    },
+    {
+      "method": "catalog.catalog.field.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/catalog/catalog-catalog-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей торгового каталога v 3.0 catalog.catalog.field.list"
+    },
+    {
       "method": "catalog.catalog.get",
       "scope": "catalog",
       "kind": "read",
@@ -1037,6 +1190,15 @@
       "executable": false,
       "deprecated": false,
       "title": "Получить значения всех полей торгового каталога catalog.catalog.get"
+    },
+    {
+      "method": "catalog.catalog.getFields",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/catalog/catalog-catalog-get-fields.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить доступные поля торгового каталога catalog.catalog.getFields"
     },
     {
       "method": "catalog.catalog.isOffers",
@@ -1055,6 +1217,51 @@
       "executable": false,
       "deprecated": false,
       "title": "Получить список торговых каталогов catalog.catalog.list"
+    },
+    {
+      "method": "catalog.catalog.update",
+      "scope": "catalog",
+      "kind": "write",
+      "page": "/api-reference/catalog/catalog/catalog-catalog-update.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Изменить торговый каталог catalog.catalog.update"
+    },
+    {
+      "method": "catalog.contract.agent.delete",
+      "scope": "catalog",
+      "kind": "write",
+      "page": "/api-reference/catalog/agent-contract/catalog-contract-agent-delete.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Удалить агентский договор catalog.contract.agent.delete"
+    },
+    {
+      "method": "catalog.contractor.add",
+      "scope": "catalog",
+      "kind": "write",
+      "page": "/api-reference/catalog/contractor/catalog-contractor-add.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Добавить поставщика catalog.contractor.add"
+    },
+    {
+      "method": "catalog.contractor.field.get",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/contractor/catalog-contractor-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле поставщика catalog.contractor.field.get"
+    },
+    {
+      "method": "catalog.contractor.field.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/contractor/catalog-contractor-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей поставщика catalog.contractor.field.list"
     },
     {
       "method": "catalog.document.add",
@@ -1111,6 +1318,24 @@
       "title": "Провести документ складского учета catalog.document.confirm"
     },
     {
+      "method": "catalog.document.contractor.field.get",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/documentcontractor/catalog-documentcontractor-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле привязки поставщика к документу catalog.document.contractor.field.get"
+    },
+    {
+      "method": "catalog.document.contractor.field.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/documentcontractor/catalog-documentcontractor-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей привязки поставщика к документу v 3.0 catalog.document.contractor.field.list"
+    },
+    {
       "method": "catalog.document.delete",
       "scope": "catalog",
       "kind": "write",
@@ -1145,6 +1370,24 @@
       "executable": false,
       "deprecated": false,
       "title": "Удалить товар из документа складского учета catalog.document.element.delete"
+    },
+    {
+      "method": "catalog.document.element.field.get",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/document/document-element/catalog-document-element-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле товара в документе складского учета catalog.document.element.field.get"
+    },
+    {
+      "method": "catalog.document.element.field.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/document/document-element/catalog-document-element-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей товаров для документа складского учета v 3.0 catalog.document.element.field.list"
     },
     {
       "method": "catalog.document.element.fields",
@@ -1183,6 +1426,24 @@
       "title": "Обновить товар в документе складского учета catalog.document.element.update"
     },
     {
+      "method": "catalog.document.field.get",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/document/catalog-document-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле документа складского учета catalog.document.field.get"
+    },
+    {
+      "method": "catalog.document.field.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/document/catalog-document-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей документа складского учета v 3.0 catalog.document.field.list"
+    },
+    {
       "method": "catalog.document.fields",
       "scope": "catalog",
       "kind": "read",
@@ -1190,6 +1451,15 @@
       "executable": false,
       "deprecated": true,
       "title": "Получить список полей документа catalog.document.fields"
+    },
+    {
+      "method": "catalog.document.get",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/document/catalog-document-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить документ складского учета по идентификатору catalog.document.get"
     },
     {
       "method": "catalog.document.getFields",
@@ -1210,6 +1480,24 @@
       "title": "Получить список документов складского учета catalog.document.list"
     },
     {
+      "method": "catalog.document.mode.field.get",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/document/catalog-document-mode-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле состояния складского учета catalog.document.mode.field.get"
+    },
+    {
+      "method": "catalog.document.mode.field.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/document/catalog-document-mode-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей состояния складского учета v 3.0 catalog.document.mode.field.list"
+    },
+    {
       "method": "catalog.document.mode.status",
       "scope": "catalog",
       "kind": "write",
@@ -1217,6 +1505,42 @@
       "executable": false,
       "deprecated": false,
       "title": "Проверить состояние складского учета catalog.document.mode.status"
+    },
+    {
+      "method": "catalog.document.mode.statusdetails",
+      "scope": "catalog",
+      "kind": "write",
+      "page": "/api-reference/catalog/document/catalog-document-mode-status-details.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить состояние и режим складского учета catalog.document.mode.statusdetails"
+    },
+    {
+      "method": "catalog.document.type.field.get",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/document/catalog-document-type-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле типа документа catalog.document.type.field.get"
+    },
+    {
+      "method": "catalog.document.type.field.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/document/catalog-document-type-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей типа документа v 3.0 catalog.document.type.field.list"
+    },
+    {
+      "method": "catalog.document.type.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/document/catalog-document-type-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить типы документов складского учета catalog.document.type.list"
     },
     {
       "method": "catalog.document.unconfirm",
@@ -1235,6 +1559,24 @@
       "executable": false,
       "deprecated": false,
       "title": "Изменить документ складского учета catalog.document.update"
+    },
+    {
+      "method": "catalog.document.userfield.field.get",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/userfield-document/catalog-userfield-document-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле для пользовательских полей документов catalog.document.userfield.field.get"
+    },
+    {
+      "method": "catalog.document.userfield.field.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/userfield-document/catalog-userfield-document-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей для пользовательских полей документов v 3.0 catalog.document.userfield.field.list"
     },
     {
       "method": "catalog.documentcontractor.add",
@@ -1291,6 +1633,24 @@
       "title": "Получить типы документов складского учета catalog.enum.getStoreDocumentTypes"
     },
     {
+      "method": "catalog.extra.field.get",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/extra/catalog-extra-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле наценки catalog.extra.field.get"
+    },
+    {
+      "method": "catalog.extra.field.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/extra/catalog-extra-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей наценки v 3.0 catalog.extra.field.list"
+    },
+    {
       "method": "catalog.extra.get",
       "scope": "catalog",
       "kind": "read",
@@ -1298,6 +1658,15 @@
       "executable": false,
       "deprecated": false,
       "title": "Получить значения полей наценки по идентификатору catalog.extra.get"
+    },
+    {
+      "method": "catalog.extra.getFields",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/extra/catalog-extra-get-fields.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поля наценки catalog.extra.getFields"
     },
     {
       "method": "catalog.extra.list",
@@ -1327,6 +1696,24 @@
       "title": "Удалить единицу измерения catalog.measure.delete"
     },
     {
+      "method": "catalog.measure.field.get",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/measure/catalog-measure-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле единицы измерения catalog.measure.field.get"
+    },
+    {
+      "method": "catalog.measure.field.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/measure/catalog-measure-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей единицы измерения v 3.0 catalog.measure.field.list"
+    },
+    {
       "method": "catalog.measure.get",
       "scope": "catalog",
       "kind": "read",
@@ -1334,6 +1721,15 @@
       "executable": false,
       "deprecated": false,
       "title": "Получить информацию о единице измерения по идентификатору catalog.measure.get"
+    },
+    {
+      "method": "catalog.measure.getFields",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/measure/catalog-measure-get-fields.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить доступные поля единиц измерения catalog.measure.getFields"
     },
     {
       "method": "catalog.measure.list",
@@ -1370,6 +1766,24 @@
       "executable": false,
       "deprecated": false,
       "title": "Удалить цену товара catalog.price.delete"
+    },
+    {
+      "method": "catalog.price.field.get",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/price/catalog-price-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле цены catalog.price.field.get"
+    },
+    {
+      "method": "catalog.price.field.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/price/catalog-price-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей цены v 3.0 catalog.price.field.list"
     },
     {
       "method": "catalog.price.get",
@@ -1435,6 +1849,24 @@
       "title": "Удалить тип цены catalog.priceType.delete"
     },
     {
+      "method": "catalog.pricetype.field.get",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/price-type/catalog-price-type-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле типа цены catalog.pricetype.field.get"
+    },
+    {
+      "method": "catalog.pricetype.field.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/price-type/catalog-price-type-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей типа цены v 3.0 catalog.pricetype.field.list"
+    },
+    {
       "method": "catalog.priceType.get",
       "scope": "catalog",
       "kind": "read",
@@ -1442,6 +1874,51 @@
       "executable": false,
       "deprecated": false,
       "title": "Получить значения полей типа цены catalog.priceType.get"
+    },
+    {
+      "method": "catalog.priceType.getFields",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/price-type/catalog-price-type-get-fields.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поля типа цены catalog.priceType.getFields"
+    },
+    {
+      "method": "catalog.pricetype.group.field.get",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/price-type/price-type-group/catalog-price-type-group-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле привязки типа цены к группе покупателей catalog.pricetype.group.field.get"
+    },
+    {
+      "method": "catalog.pricetype.group.field.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/price-type/price-type-group/catalog-price-type-group-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей привязки типа цены к группе покупателей v 3.0 catalog.pricetype.group.field.list"
+    },
+    {
+      "method": "catalog.pricetype.lang.field.get",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/price-type/price-type-lang/catalog-price-type-lang-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле перевода названия типа цены catalog.pricetype.lang.field.get"
+    },
+    {
+      "method": "catalog.pricetype.lang.field.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/price-type/price-type-lang/catalog-price-type-lang-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей перевода названия типа цены v 3.0 catalog.pricetype.lang.field.list"
     },
     {
       "method": "catalog.priceType.list",
@@ -1525,6 +2002,15 @@
       "title": "Получить значения полей перевода названия типа цены catalog.priceTypeLang.get"
     },
     {
+      "method": "catalog.priceTypeLang.getFields",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/price-type/price-type-lang/catalog-price-type-lang-get-fields.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поля перевода названия типа цены catalog.priceTypeLang.getFields"
+    },
+    {
       "method": "catalog.priceTypeLang.getLanguages",
       "scope": "catalog",
       "kind": "write",
@@ -1561,6 +2047,42 @@
       "title": "Добавить товар catalog.product.add"
     },
     {
+      "method": "catalog.product.barcode.field.get",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/product-barcode/catalog-product-barcode-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле штрихкода товара catalog.product.barcode.field.get"
+    },
+    {
+      "method": "catalog.product.barcode.field.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/product-barcode/catalog-product-barcode-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей штрихкода товара catalog.product.barcode.field.list"
+    },
+    {
+      "method": "catalog.product.barcode.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/product-barcode/catalog-product-barcode-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список штрихкодов товара catalog.product.barcode.list"
+    },
+    {
+      "method": "catalog.product.barcode.set",
+      "scope": "catalog",
+      "kind": "write",
+      "page": "/api-reference/catalog/product-barcode/catalog-product-barcode-set.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Задать штрихкоды товара catalog.product.barcode.set"
+    },
+    {
       "method": "catalog.product.delete",
       "scope": "catalog",
       "kind": "write",
@@ -1579,6 +2101,33 @@
       "title": "Скачать файлы товара catalog.product.download"
     },
     {
+      "method": "catalog.product.field.get",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/product/catalog-product-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле товара catalog.product.field.get"
+    },
+    {
+      "method": "catalog.product.field.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/product/catalog-product-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей товара v 3.0 catalog.product.field.list"
+    },
+    {
+      "method": "catalog.product.fields.getbyfilter",
+      "scope": "catalog",
+      "kind": "write",
+      "page": "/api-reference/catalog/product/catalog-product-fields-get-by-filter.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поля товара по фильтру v 3.0 catalog.product.fields.getbyfilter"
+    },
+    {
       "method": "catalog.product.get",
       "scope": "catalog",
       "kind": "read",
@@ -1595,6 +2144,24 @@
       "executable": false,
       "deprecated": false,
       "title": "Получить поля товара по фильтру catalog.product.getFieldsByFilter"
+    },
+    {
+      "method": "catalog.product.image.field.get",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/product-image/catalog-product-image-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле изображения товара catalog.product.image.field.get"
+    },
+    {
+      "method": "catalog.product.image.field.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/product-image/catalog-product-image-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей изображения товара v 3.0 catalog.product.image.field.list"
     },
     {
       "method": "catalog.product.list",
@@ -1633,6 +2200,24 @@
       "title": "Скачать файлы вариации товара catalog.product.offer.download"
     },
     {
+      "method": "catalog.product.offer.field.get",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/product/offer/catalog-product-offer-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле вариации товара catalog.product.offer.field.get"
+    },
+    {
+      "method": "catalog.product.offer.field.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/product/offer/catalog-product-offer-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей вариации товара v 3.0 catalog.product.offer.field.list"
+    },
+    {
       "method": "catalog.product.offer.get",
       "scope": "catalog",
       "kind": "read",
@@ -1669,6 +2254,132 @@
       "title": "Обновить поля вариации товара catalog.product.offer.update"
     },
     {
+      "method": "catalog.product.property.enum.field.get",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/product-property-enum/catalog-product-property-enum-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле значения списочного свойства catalog.product.property.enum.field.get"
+    },
+    {
+      "method": "catalog.product.property.enum.field.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/product-property-enum/catalog-product-property-enum-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей значения списочного свойства v 3.0 catalog.product.property.enum.field.list"
+    },
+    {
+      "method": "catalog.product.property.feature.available.field.get",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/product-property-feature/catalog-product-property-feature-available-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле доступного параметра свойства catalog.product.property.feature.available.field.get"
+    },
+    {
+      "method": "catalog.product.property.feature.available.field.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/product-property-feature/catalog-product-property-feature-available-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей доступного параметра свойства catalog.product.property.feature.available.field.list"
+    },
+    {
+      "method": "catalog.product.property.feature.available.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/product-property-feature/catalog-product-property-feature-available-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить доступные параметры свойства v 3.0 catalog.product.property.feature.available.list"
+    },
+    {
+      "method": "catalog.product.property.feature.field.get",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/product-property-feature/catalog-product-property-feature-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле параметра свойства catalog.product.property.feature.field.get"
+    },
+    {
+      "method": "catalog.product.property.feature.field.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/product-property-feature/catalog-product-property-feature-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей параметра свойства v 3.0 catalog.product.property.feature.field.list"
+    },
+    {
+      "method": "catalog.product.property.field.get",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/product-property/catalog-product-property-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле свойства товара catalog.product.property.field.get"
+    },
+    {
+      "method": "catalog.product.property.field.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/product-property/catalog-product-property-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей свойства товара v 3.0 catalog.product.property.field.list"
+    },
+    {
+      "method": "catalog.product.property.section.field.get",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/product-property-section/catalog-product-property-section-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле секционных настроек свойства catalog.product.property.section.field.get"
+    },
+    {
+      "method": "catalog.product.property.section.field.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/product-property-section/catalog-product-property-section-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей секционных настроек свойства catalog.product.property.section.field.list"
+    },
+    {
+      "method": "catalog.product.property.type.field.get",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/product-property/catalog-product-property-type-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле типа свойства товара catalog.product.property.type.field.get"
+    },
+    {
+      "method": "catalog.product.property.type.field.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/product-property/catalog-product-property-type-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей типа свойства товара catalog.product.property.type.field.list"
+    },
+    {
+      "method": "catalog.product.property.type.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/product-property/catalog-product-property-type-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список типов свойств товаров catalog.product.property.type.list"
+    },
+    {
       "method": "catalog.product.service.add",
       "scope": "catalog",
       "kind": "write",
@@ -1694,6 +2405,24 @@
       "executable": false,
       "deprecated": false,
       "title": "Скачать файлы услуги catalog.product.service.download"
+    },
+    {
+      "method": "catalog.product.service.field.get",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/product/service/catalog-product-service-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле услуги catalog.product.service.field.get"
+    },
+    {
+      "method": "catalog.product.service.field.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/product/service/catalog-product-service-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей услуги v 3.0 catalog.product.service.field.list"
     },
     {
       "method": "catalog.product.service.get",
@@ -1759,6 +2488,24 @@
       "title": "Скачать файлы головного товара catalog.product.sku.download"
     },
     {
+      "method": "catalog.product.sku.field.get",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/product/sku/catalog-product-sku-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле головного товара catalog.product.sku.field.get"
+    },
+    {
+      "method": "catalog.product.sku.field.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/product/sku/catalog-product-sku-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей головного товара v 3.0 catalog.product.sku.field.list"
+    },
+    {
       "method": "catalog.product.sku.get",
       "scope": "catalog",
       "kind": "read",
@@ -1795,6 +2542,33 @@
       "title": "Обновить поля головного товара catalog.product.sku.update"
     },
     {
+      "method": "catalog.product.type.field.get",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/product/catalog-product-type-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле типа товара catalog.product.type.field.get"
+    },
+    {
+      "method": "catalog.product.type.field.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/product/catalog-product-type-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей типа товара catalog.product.type.field.list"
+    },
+    {
+      "method": "catalog.product.type.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/product/catalog-product-type-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список типов товаров catalog.product.type.list"
+    },
+    {
       "method": "catalog.product.update",
       "scope": "catalog",
       "kind": "write",
@@ -1829,6 +2603,15 @@
       "executable": false,
       "deprecated": false,
       "title": "Получить информацию об изображении товара catalog.productImage.get"
+    },
+    {
+      "method": "catalog.productImage.getFields",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/product-image/catalog-product-image-get-fields.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поля изображения товара catalog.productImage.getFields"
     },
     {
       "method": "catalog.productImage.list",
@@ -2029,6 +2812,24 @@
       "title": "Установить секционные настройки свойства catalog.productPropertySection.set"
     },
     {
+      "method": "catalog.ratio.field.get",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/ratio/catalog-ratio-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле коэффициента единицы измерения catalog.ratio.field.get"
+    },
+    {
+      "method": "catalog.ratio.field.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/ratio/catalog-ratio-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей коэффициента единицы измерения v 3.0 catalog.ratio.field.list"
+    },
+    {
       "method": "catalog.ratio.get",
       "scope": "catalog",
       "kind": "read",
@@ -2036,6 +2837,15 @@
       "executable": false,
       "deprecated": false,
       "title": "Получить значения полей коэффициента единицы измерения catalog.ratio.get"
+    },
+    {
+      "method": "catalog.ratio.getFields",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/ratio/catalog-ratio-get-fields.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поля коэффициента единицы измерения catalog.ratio.getFields"
     },
     {
       "method": "catalog.ratio.list",
@@ -2065,6 +2875,24 @@
       "title": "Удалить правило округления цен catalog.roundingRule.delete"
     },
     {
+      "method": "catalog.roundingrule.field.get",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/rounding-rule/catalog-rounding-rule-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле правила округления цен catalog.roundingrule.field.get"
+    },
+    {
+      "method": "catalog.roundingrule.field.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/rounding-rule/catalog-rounding-rule-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей правила округления цен v 3.0 catalog.roundingrule.field.list"
+    },
+    {
       "method": "catalog.roundingRule.get",
       "scope": "catalog",
       "kind": "read",
@@ -2072,6 +2900,15 @@
       "executable": false,
       "deprecated": false,
       "title": "Получить значения полей правила округления цен catalog.roundingRule.get"
+    },
+    {
+      "method": "catalog.roundingRule.getFields",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/rounding-rule/catalog-rounding-rule-get-fields.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поля правила округления цен catalog.roundingRule.getFields"
     },
     {
       "method": "catalog.roundingRule.list",
@@ -2110,6 +2947,24 @@
       "title": "Удалить раздел торгового каталога catalog.section.delete"
     },
     {
+      "method": "catalog.section.field.get",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/section/catalog-section-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле раздела торгового каталога catalog.section.field.get"
+    },
+    {
+      "method": "catalog.section.field.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/section/catalog-section-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей раздела торгового каталога v 3.0 catalog.section.field.list"
+    },
+    {
       "method": "catalog.section.get",
       "scope": "catalog",
       "kind": "read",
@@ -2117,6 +2972,15 @@
       "executable": false,
       "deprecated": false,
       "title": "Получить значения полей раздела торгового каталога catalog.section.get"
+    },
+    {
+      "method": "catalog.section.getFields",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/section/catalog-section-get-fields.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поля раздела торгового каталога catalog.section.getFields"
     },
     {
       "method": "catalog.section.list",
@@ -2155,6 +3019,24 @@
       "title": "Удалить склад catalog.store.delete"
     },
     {
+      "method": "catalog.store.field.get",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/store/catalog-store-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле склада catalog.store.field.get"
+    },
+    {
+      "method": "catalog.store.field.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/store/catalog-store-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей склада v 3.0 catalog.store.field.list"
+    },
+    {
       "method": "catalog.store.get",
       "scope": "catalog",
       "kind": "read",
@@ -2164,13 +3046,40 @@
       "title": "Получить значения полей склада catalog.store.get"
     },
     {
+      "method": "catalog.store.getFields",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/store/catalog-store-get-fields.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить доступные поля склада catalog.store.getFields"
+    },
+    {
       "method": "catalog.store.list",
       "scope": "catalog",
       "kind": "read",
       "page": "/api-reference/catalog/store/catalog-store-list.html",
       "executable": false,
       "deprecated": false,
-      "title": "Получить список складов по фильтру catalog.store.list"
+      "title": "Получить список складов catalog.store.list"
+    },
+    {
+      "method": "catalog.store.product.field.get",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/store-product/catalog-store-product-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле остатков по складам catalog.store.product.field.get"
+    },
+    {
+      "method": "catalog.store.product.field.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/store-product/catalog-store-product-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей остатков по складам v 3.0 catalog.store.product.field.list"
     },
     {
       "method": "catalog.store.update",
@@ -2245,6 +3154,24 @@
       "title": "Удалить ставку НДС catalog.vat.delete"
     },
     {
+      "method": "catalog.vat.field.get",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/vat/catalog-vat-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле ставки НДС catalog.vat.field.get"
+    },
+    {
+      "method": "catalog.vat.field.list",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/vat/catalog-vat-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей ставки НДС v 3.0 catalog.vat.field.list"
+    },
+    {
       "method": "catalog.vat.get",
       "scope": "catalog",
       "kind": "read",
@@ -2252,6 +3179,15 @@
       "executable": false,
       "deprecated": false,
       "title": "Получить значения полей ставки НДС catalog.vat.get"
+    },
+    {
+      "method": "catalog.vat.getFields",
+      "scope": "catalog",
+      "kind": "read",
+      "page": "/api-reference/catalog/vat/catalog-vat-get-fields.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поля ставки НДС catalog.vat.getFields"
     },
     {
       "method": "catalog.vat.list",
@@ -2322,7 +3258,7 @@
       "kind": "write",
       "page": "/api-reference/crm/timeline/activities/binding/crm-activity-binding-add.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Добавить связь дела с элементом CRM crm.activity.binding.add"
     },
     {
@@ -2331,7 +3267,7 @@
       "kind": "write",
       "page": "/api-reference/crm/timeline/activities/binding/crm-activity-binding-delete.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Удалить связь дела с элементом CRM crm.activity.binding.delete"
     },
     {
@@ -2340,7 +3276,7 @@
       "kind": "read",
       "page": "/api-reference/crm/timeline/activities/binding/crm-activity-binding-list.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить список всех связей дела crm.activity.binding.list"
     },
     {
@@ -2349,7 +3285,7 @@
       "kind": "write",
       "page": "/api-reference/crm/timeline/activities/binding/crm-activity-binding-move.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Обновить связь дела с элементом CRM crm.activity.binding.move"
     },
     {
@@ -2367,7 +3303,7 @@
       "kind": "read",
       "page": "/api-reference/crm/timeline/activities/activity-base/crm-activity-communication-fields.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить описание коммуникации crm.activity.communication.fields"
     },
     {
@@ -2403,7 +3339,7 @@
       "kind": "write",
       "page": "/api-reference/crm/timeline/activities/activity-base/crm-activity-delete.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Удалить дело crm.activity.delete"
     },
     {
@@ -2412,7 +3348,7 @@
       "kind": "read",
       "page": "/api-reference/crm/timeline/activities/activity-base/crm-activity-fields.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить список полей дела crm.activity.fields"
     },
     {
@@ -2421,7 +3357,7 @@
       "kind": "read",
       "page": "/api-reference/crm/timeline/activities/activity-base/crm-activity-get.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить информацию о деле по идентификатору crm.activity.get"
     },
     {
@@ -2457,7 +3393,7 @@
       "kind": "read",
       "page": "/api-reference/crm/timeline/activities/activity-base/crm-activity-list.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить список дел crm.activity.list"
     },
     {
@@ -2556,7 +3492,7 @@
       "kind": "write",
       "page": "/api-reference/crm/requisites/addresses/crm-address-add.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Добавить адрес crm.address.add"
     },
     {
@@ -2565,8 +3501,17 @@
       "kind": "write",
       "page": "/api-reference/crm/requisites/addresses/crm-address-delete.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Удалить адрес crm.address.delete"
+    },
+    {
+      "method": "crm.address.fields",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/requisites/addresses/crm-address-fields.html",
+      "executable": false,
+      "deprecated": true,
+      "title": "Получить описание полей адреса crm.address.fields"
     },
     {
       "method": "crm.address.list",
@@ -2574,7 +3519,7 @@
       "kind": "read",
       "page": "/api-reference/crm/requisites/addresses/crm-address-list.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить список адресов по фильтру crm.address.list"
     },
     {
@@ -2583,7 +3528,7 @@
       "kind": "write",
       "page": "/api-reference/crm/requisites/addresses/crm-address-update.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Изменить адрес реквизита crm.address.update"
     },
     {
@@ -2677,6 +3622,15 @@
       "title": "Запустить выполнение триггера crm.automation.trigger.execute"
     },
     {
+      "method": "crm.automation.trigger.list",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/automation/triggers/crm-automation-trigger-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список триггеров crm.automation.trigger.list"
+    },
+    {
       "method": "crm.calllist.add",
       "scope": "crm",
       "kind": "write",
@@ -2692,7 +3646,7 @@
       "page": "/api-reference/crm/call-list/crm-calllist-get.html",
       "executable": false,
       "deprecated": false,
-      "title": "Получить информацию о деле обзвона crm.calllist.get"
+      "title": "Получить информацию о списке обзвона crm.calllist.get"
     },
     {
       "method": "crm.calllist.items.get",
@@ -2745,7 +3699,7 @@
       "kind": "write",
       "page": "/api-reference/crm/universal/category/crm-category-add.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Добавить новую воронку crm.category.add"
     },
     {
@@ -2754,7 +3708,7 @@
       "kind": "write",
       "page": "/api-reference/crm/universal/category/crm-category-delete.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Удалить воронку crm.category.delete"
     },
     {
@@ -2763,7 +3717,7 @@
       "kind": "read",
       "page": "/api-reference/crm/universal/category/crm-category-fields.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить поля воронки crm.category.fields"
     },
     {
@@ -2772,7 +3726,7 @@
       "kind": "read",
       "page": "/api-reference/crm/universal/category/crm-category-get.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить воронку по Id crm.category.get"
     },
     {
@@ -2781,7 +3735,7 @@
       "kind": "read",
       "page": "/api-reference/crm/universal/category/crm-category-list.html",
       "executable": true,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить список воронок crm.category.list"
     },
     {
@@ -2790,7 +3744,7 @@
       "kind": "write",
       "page": "/api-reference/crm/universal/category/crm-category-update.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Обновить воронку crm.category.update"
     },
     {
@@ -2808,7 +3762,7 @@
       "kind": "write",
       "page": "/api-reference/crm/companies/contacts/crm-company-contact-add.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Добавить контакт к указанной компании crm.company.contact.add"
     },
     {
@@ -2817,7 +3771,7 @@
       "kind": "write",
       "page": "/api-reference/crm/companies/contacts/crm-company-contact-delete.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Удалить контакт из указанной компании crm.company.contact.delete"
     },
     {
@@ -2835,7 +3789,7 @@
       "kind": "write",
       "page": "/api-reference/crm/companies/contacts/crm-company-contact-items-delete.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Очистить набор контактов, связанных с указанной компанией crm.company.contact.items.delete"
     },
     {
@@ -2844,7 +3798,7 @@
       "kind": "read",
       "page": "/api-reference/crm/companies/contacts/crm-company-contact-items-get.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить набор контактов, связанных с указанной компанией crm.company.contact.items.get"
     },
     {
@@ -2853,7 +3807,7 @@
       "kind": "write",
       "page": "/api-reference/crm/companies/contacts/crm-company-contact-items-set.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Установить набор контактов, связанных с указанной компанией crm.company.contact.items.set"
     },
     {
@@ -2943,7 +3897,7 @@
       "kind": "write",
       "page": "/api-reference/crm/companies/userfields/crm-company-userfield-add.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Создать пользовательское поле для компаний crm.company.userfield.add"
     },
     {
@@ -2952,7 +3906,7 @@
       "kind": "write",
       "page": "/api-reference/crm/companies/userfields/crm-company-userfield-delete.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Удалить пользовательское поле компаний crm.company.userfield.delete"
     },
     {
@@ -2961,7 +3915,7 @@
       "kind": "read",
       "page": "/api-reference/crm/companies/userfields/crm-company-userfield-get.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить пользовательское поле компаний по идентификатору crm.company.userfield.get"
     },
     {
@@ -2970,7 +3924,7 @@
       "kind": "read",
       "page": "/api-reference/crm/companies/userfields/crm-company-userfield-list.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить список пользовательских полей компаний crm.company.userfield.list"
     },
     {
@@ -2979,7 +3933,7 @@
       "kind": "write",
       "page": "/api-reference/crm/companies/userfields/crm-company-userfield-update.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Обновить пользовательское поле компаний crm.company.userfield.update"
     },
     {
@@ -2997,7 +3951,7 @@
       "kind": "write",
       "page": "/api-reference/crm/contacts/company/crm-contact-company-add.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Добавить компанию к указанному контакту crm.contact.company.add"
     },
     {
@@ -3006,8 +3960,17 @@
       "kind": "write",
       "page": "/api-reference/crm/contacts/company/crm-contact-company-delete.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Удалить компанию из указанного контакта crm.contact.company.delete"
+    },
+    {
+      "method": "crm.contact.company.fields",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/contacts/company/crm-contact-company-fields.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поля для связи контакт-компания crm.contact.company.fields"
     },
     {
       "method": "crm.contact.company.items.delete",
@@ -3015,7 +3978,7 @@
       "kind": "write",
       "page": "/api-reference/crm/contacts/company/crm-contact-company-items-delete.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Очистить набор компаний, связанных с указанным контактом crm.contact.company.items.delete"
     },
     {
@@ -3024,7 +3987,7 @@
       "kind": "read",
       "page": "/api-reference/crm/contacts/company/crm-contact-company-items-get.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить набор компаний, связанных с указанным контактом crm.contact.company.items.get"
     },
     {
@@ -3033,7 +3996,7 @@
       "kind": "write",
       "page": "/api-reference/crm/contacts/company/crm-contact-company-items-set.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Установить набор компаний, связанных с указанным контактом crm.contact.company.items.set"
     },
     {
@@ -3044,6 +4007,15 @@
       "executable": false,
       "deprecated": true,
       "title": "Удалить контакт crm.contact.delete"
+    },
+    {
+      "method": "crm.contact.details.configuration.forceCommonScopeForAll",
+      "scope": "crm",
+      "kind": "write",
+      "page": "/api-reference/crm/contacts/custom-form/crm-contact-details-configuration-force-common-scope-for-all.html",
+      "executable": false,
+      "deprecated": true,
+      "title": "Установить общую карточку для всех пользователей crm.contact.details.configuration.forceCommonScopeForAll"
     },
     {
       "method": "crm.contact.details.configuration.get",
@@ -3070,7 +4042,16 @@
       "page": "/api-reference/crm/contacts/custom-form/crm-contact-details-configuration-set.html",
       "executable": false,
       "deprecated": true,
-      "title": "Установить параметры индивидуальной карточки crm.contact.details.configuration.set"
+      "title": "Установить параметры карточки crm.contact.details.configuration.set"
+    },
+    {
+      "method": "crm.contact.fields",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/contacts/crm-contact-fields.html",
+      "executable": false,
+      "deprecated": true,
+      "title": "Получить поля контакта crm.contact.fields"
     },
     {
       "method": "crm.contact.get",
@@ -3079,7 +4060,7 @@
       "page": "/api-reference/crm/contacts/crm-contact-get.html",
       "executable": true,
       "deprecated": true,
-      "title": "Получить контакт по Id crm.contact.get"
+      "title": "Получить контакт по идентификатору crm.contact.get"
     },
     {
       "method": "crm.contact.list",
@@ -3105,7 +4086,7 @@
       "kind": "write",
       "page": "/api-reference/crm/contacts/userfield/crm-contact-userfield-add.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Создать пользовательское поле для контактов crm.contact.userfield.add"
     },
     {
@@ -3114,7 +4095,7 @@
       "kind": "write",
       "page": "/api-reference/crm/contacts/userfield/crm-contact-userfield-delete.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Удалить пользовательское поле контактов crm.contact.userfield.delete"
     },
     {
@@ -3123,8 +4104,8 @@
       "kind": "read",
       "page": "/api-reference/crm/contacts/userfield/crm-contact-userfield-get.html",
       "executable": false,
-      "deprecated": false,
-      "title": "Получить пользовательское поле контактов по Id crm.contact.userfield.get"
+      "deprecated": true,
+      "title": "Получить пользовательское поле контактов по ID crm.contact.userfield.get"
     },
     {
       "method": "crm.contact.userfield.list",
@@ -3132,7 +4113,7 @@
       "kind": "read",
       "page": "/api-reference/crm/contacts/userfield/crm-contact-userfield-list.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить список пользовательских полей контактов crm.contact.userfield.list"
     },
     {
@@ -3141,7 +4122,7 @@
       "kind": "write",
       "page": "/api-reference/crm/contacts/userfield/crm-contact-userfield-update.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Изменить существующее пользовательское поле контактов crm.contact.userfield.update"
     },
     {
@@ -3152,6 +4133,15 @@
       "executable": false,
       "deprecated": false,
       "title": "Добавить валюту crm.currency.add"
+    },
+    {
+      "method": "crm.currency.base.get",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/currency/crm-currency-base-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить символьный идентификатор базовой валюты crm.currency.base.get"
     },
     {
       "method": "crm.currency.base.set",
@@ -3172,13 +4162,22 @@
       "title": "Удалить валюту crm.currency.delete"
     },
     {
+      "method": "crm.currency.fields",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/currency/crm-currency-fields.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поля валюты crm.currency.fields"
+    },
+    {
       "method": "crm.currency.get",
       "scope": "crm",
       "kind": "read",
       "page": "/api-reference/crm/currency/crm-currency-get.html",
       "executable": false,
       "deprecated": false,
-      "title": "Получить валюту по id crm.currency.get"
+      "title": "Получить валюту по коду crm.currency.get"
     },
     {
       "method": "crm.currency.list",
@@ -3197,6 +4196,15 @@
       "executable": false,
       "deprecated": false,
       "title": "Удалить локализации валюты crm.currency.localizations.delete"
+    },
+    {
+      "method": "crm.currency.localizations.fields",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/currency/localizations/crm-currency-localizations-fields.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поля локализации валюты crm.currency.localizations.fields"
     },
     {
       "method": "crm.currency.localizations.get",
@@ -3240,7 +4248,7 @@
       "kind": "write",
       "page": "/api-reference/crm/deals/contacts/crm-deal-contact-add.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Добавить контакт к сделке crm.deal.contact.add"
     },
     {
@@ -3249,7 +4257,7 @@
       "kind": "write",
       "page": "/api-reference/crm/deals/contacts/crm-deal-contact-delete.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Удалить контакт из указанной сделки crm.deal.contact.delete"
     },
     {
@@ -3267,7 +4275,7 @@
       "kind": "write",
       "page": "/api-reference/crm/deals/contacts/crm-deal-contact-items-delete.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Удалить набор контактов, связанных с указанной сделкой crm.deal.contact.items.delete"
     },
     {
@@ -3276,7 +4284,7 @@
       "kind": "read",
       "page": "/api-reference/crm/deals/contacts/crm-deal-contact-items-get.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить набор контактов, связанных с указанной сделкой crm.deal.contact.items.get"
     },
     {
@@ -3285,7 +4293,7 @@
       "kind": "write",
       "page": "/api-reference/crm/deals/contacts/crm-deal-contact-items-set.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Установить набор контактов, связанных с указанной сделкой crm.deal.contact.items.set"
     },
     {
@@ -3438,7 +4446,7 @@
       "kind": "write",
       "page": "/api-reference/crm/deals/user-defined-fields/crm-deal-userfield-add.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Создать пользовательское поле для сделок crm.deal.userfield.add"
     },
     {
@@ -3447,7 +4455,7 @@
       "kind": "write",
       "page": "/api-reference/crm/deals/user-defined-fields/crm-deal-userfield-delete.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Удалить пользовательское поле сделок crm.deal.userfield.delete"
     },
     {
@@ -3456,8 +4464,8 @@
       "kind": "read",
       "page": "/api-reference/crm/deals/user-defined-fields/crm-deal-userfield-get.html",
       "executable": false,
-      "deprecated": false,
-      "title": "Получить пользовательское поле сделок по id crm.deal.userfield.get"
+      "deprecated": true,
+      "title": "Получить пользовательское поле сделок по ID crm.deal.userfield.get"
     },
     {
       "method": "crm.deal.userfield.list",
@@ -3465,7 +4473,7 @@
       "kind": "read",
       "page": "/api-reference/crm/deals/user-defined-fields/crm-deal-userfield-list.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить список пользовательских полей сделок crm.deal.userfield.list"
     },
     {
@@ -3474,7 +4482,7 @@
       "kind": "write",
       "page": "/api-reference/crm/deals/user-defined-fields/crm-deal-userfield-update.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Изменить существующее пользовательское поле сделок crm.deal.userfield.update"
     },
     {
@@ -3727,7 +4735,7 @@
       "page": "/api-reference/crm/duplicates/volatile-type/crm-duplicate-volatile-type-list.html",
       "executable": false,
       "deprecated": false,
-      "title": "Получить список нестандартных полей, участвующих в поиске дубликатов crm.duplicate.volatileType.list"
+      "title": "Получить список полей, подключенных к поиску дубликатов crm.duplicate.volatileType.list"
     },
     {
       "method": "crm.duplicate.volatileType.register",
@@ -3807,7 +4815,7 @@
       "kind": "write",
       "page": "/api-reference/crm/auxiliary/enum/crm-enum-address-type.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить типы адресов crm.enum.addresstype"
     },
     {
@@ -3825,7 +4833,7 @@
       "kind": "read",
       "page": "/api-reference/crm/auxiliary/enum/crm-enum-fields.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить поля элементов перечислений crm.enum.fields"
     },
     {
@@ -3843,7 +4851,7 @@
       "kind": "write",
       "page": "/api-reference/crm/auxiliary/enum/crm-enum-owner-type.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить типы объектов CRM crm.enum.ownertype"
     },
     {
@@ -3854,6 +4862,294 @@
       "executable": false,
       "deprecated": false,
       "title": "Получить описание режимов работы CRM crm.enum.settings.mode"
+    },
+    {
+      "method": "crm.form.activate",
+      "scope": "crm",
+      "kind": "write",
+      "page": "/api-reference/crm/form/crm-form-activate.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Включить CRM-форму crm.form.activate"
+    },
+    {
+      "method": "crm.form.add",
+      "scope": "crm",
+      "kind": "write",
+      "page": "/api-reference/crm/form/crm-form-add.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Создать CRM-форму crm.form.add"
+    },
+    {
+      "method": "crm.form.configuration.field.get",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/form/setup/crm-form-configuration-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле конфигурации конструктора CRM-форм crm.form.configuration.field.get"
+    },
+    {
+      "method": "crm.form.configuration.field.list",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/form/setup/crm-form-configuration-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей конфигурации конструктора CRM-форм crm.form.configuration.field.list"
+    },
+    {
+      "method": "crm.form.configuration.get",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/form/setup/crm-form-configuration-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить конфигурацию конструктора CRM-форм crm.form.configuration.get"
+    },
+    {
+      "method": "crm.form.deactivate",
+      "scope": "crm",
+      "kind": "write",
+      "page": "/api-reference/crm/form/crm-form-deactivate.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Выключить CRM-форму crm.form.deactivate"
+    },
+    {
+      "method": "crm.form.delete",
+      "scope": "crm",
+      "kind": "write",
+      "page": "/api-reference/crm/form/crm-form-delete.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Удалить CRM-форму crm.form.delete"
+    },
+    {
+      "method": "crm.form.embedding.field.get",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/form/placement/crm-form-embedding-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле вариантов размещения CRM-формы crm.form.embedding.field.get"
+    },
+    {
+      "method": "crm.form.embedding.field.list",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/form/placement/crm-form-embedding-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей вариантов размещения CRM-формы crm.form.embedding.field.list"
+    },
+    {
+      "method": "crm.form.embedding.get",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/form/placement/crm-form-embedding-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить варианты размещения CRM-формы crm.form.embedding.get"
+    },
+    {
+      "method": "crm.form.embedding.update",
+      "scope": "crm",
+      "kind": "write",
+      "page": "/api-reference/crm/form/placement/crm-form-embedding-update.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Изменить настройки размещения CRM-формы crm.form.embedding.update"
+    },
+    {
+      "method": "crm.form.entityfield.field.get",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/form/setup/crm-form-entityfield-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле справочника полей CRM-формы crm.form.entityfield.field.get"
+    },
+    {
+      "method": "crm.form.entityfield.field.list",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/form/setup/crm-form-entityfield-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей справочника полей CRM-формы crm.form.entityfield.field.list"
+    },
+    {
+      "method": "crm.form.entityfield.list",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/form/setup/crm-form-entityfield-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поля объектов CRM для CRM-формы crm.form.entityfield.list"
+    },
+    {
+      "method": "crm.form.field.get",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/form/crm-form-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле CRM-формы crm.form.field.get"
+    },
+    {
+      "method": "crm.form.field.list",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/form/crm-form-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей CRM-формы crm.form.field.list"
+    },
+    {
+      "method": "crm.form.get",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/form/crm-form-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить CRM-форму crm.form.get"
+    },
+    {
+      "method": "crm.form.list",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/form/crm-form-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список CRM-форм crm.form.list"
+    },
+    {
+      "method": "crm.form.openline.field.get",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/form/placement/crm-form-openline-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле открытой линии для CRM-формы crm.form.openline.field.get"
+    },
+    {
+      "method": "crm.form.openline.field.list",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/form/placement/crm-form-openline-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей открытой линии для CRM-формы crm.form.openline.field.list"
+    },
+    {
+      "method": "crm.form.openline.list",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/form/placement/crm-form-openline-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список открытых линий для CRM-формы crm.form.openline.list"
+    },
+    {
+      "method": "crm.form.scenario.field.get",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/form/setup/crm-form-scenario-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле сценария CRM-формы crm.form.scenario.field.get"
+    },
+    {
+      "method": "crm.form.scenario.field.list",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/form/setup/crm-form-scenario-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей сценария CRM-формы crm.form.scenario.field.list"
+    },
+    {
+      "method": "crm.form.scenario.list",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/form/setup/crm-form-scenario-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список сценариев CRM-форм crm.form.scenario.list"
+    },
+    {
+      "method": "crm.form.scenariocategory.field.get",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/form/setup/crm-form-scenariocategory-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле категории сценариев CRM-форм crm.form.scenariocategory.field.get"
+    },
+    {
+      "method": "crm.form.scenariocategory.field.list",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/form/setup/crm-form-scenariocategory-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей категории сценариев CRM-форм crm.form.scenariocategory.field.list"
+    },
+    {
+      "method": "crm.form.scenariocategory.list",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/form/setup/crm-form-scenariocategory-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список категорий сценариев CRM-форм crm.form.scenariocategory.list"
+    },
+    {
+      "method": "crm.form.sitebutton.field.get",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/form/placement/crm-form-sitebutton-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле виджета на сайт для CRM-формы crm.form.sitebutton.field.get"
+    },
+    {
+      "method": "crm.form.sitebutton.field.list",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/form/placement/crm-form-sitebutton-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей виджета на сайт для CRM-формы crm.form.sitebutton.field.list"
+    },
+    {
+      "method": "crm.form.sitebutton.list",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/form/placement/crm-form-sitebutton-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список виджетов на сайт для CRM-формы crm.form.sitebutton.list"
+    },
+    {
+      "method": "crm.form.update",
+      "scope": "crm",
+      "kind": "write",
+      "page": "/api-reference/crm/form/crm-form-update.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Изменить CRM-форму crm.form.update"
+    },
+    {
+      "method": "crm.form.validate",
+      "scope": "crm",
+      "kind": "write",
+      "page": "/api-reference/crm/form/crm-form-validate.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Проверить конфигурацию CRM-формы crm.form.validate"
     },
     {
       "method": "crm.invoice.add",
@@ -4041,7 +5337,7 @@
       "kind": "write",
       "page": "/api-reference/crm/universal/crm-item-add.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Создать новый элемент CRM crm.item.add"
     },
     {
@@ -4059,7 +5355,7 @@
       "kind": "write",
       "page": "/api-reference/crm/universal/crm-item-delete.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Удалить элемент crm.item.delete"
     },
     {
@@ -4086,7 +5382,7 @@
       "kind": "write",
       "page": "/api-reference/crm/universal/item-details-configuration/crm-item-details-configuration-forceCommonScopeForAll.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Установить общую карточку для всех пользователей crm.item.details.configuration.forceCommonScopeForAll"
     },
     {
@@ -4095,7 +5391,7 @@
       "kind": "read",
       "page": "/api-reference/crm/universal/item-details-configuration/crm-item-details-configuration-get.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить параметры карточки элементов crm.item.details.configuration.get"
     },
     {
@@ -4113,7 +5409,7 @@
       "kind": "write",
       "page": "/api-reference/crm/universal/item-details-configuration/crm-item-details-configuration-set.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Установить параметры карточки элементов crm.item.details.configuration.set"
     },
     {
@@ -4122,7 +5418,7 @@
       "kind": "read",
       "page": "/api-reference/crm/universal/crm-item-fields.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить поля элемента crm.item.fields"
     },
     {
@@ -4131,7 +5427,7 @@
       "kind": "read",
       "page": "/api-reference/crm/universal/crm-item-get.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить элемент по Id crm.item.get"
     },
     {
@@ -4149,7 +5445,7 @@
       "kind": "read",
       "page": "/api-reference/crm/universal/crm-item-list.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить список элементов crm.item.list"
     },
     {
@@ -4293,7 +5589,7 @@
       "kind": "write",
       "page": "/api-reference/crm/universal/product-rows/crm-item-productrow-add.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Добавить товарную позицию в объект CRM crm.item.productrow.add"
     },
     {
@@ -4302,7 +5598,7 @@
       "kind": "write",
       "page": "/api-reference/crm/universal/product-rows/crm-item-productrow-delete.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Удалить товарную позицию из объекта CRM crm.item.productrow.delete"
     },
     {
@@ -4311,7 +5607,7 @@
       "kind": "read",
       "page": "/api-reference/crm/universal/product-rows/crm-item-productrow-fields.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить список полей товарных позиций crm.item.productrow.fields"
     },
     {
@@ -4320,7 +5616,7 @@
       "kind": "read",
       "page": "/api-reference/crm/universal/product-rows/crm-item-productrow-get.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить информацию о товарной позиции по id crm.item.productrow.get"
     },
     {
@@ -4329,7 +5625,7 @@
       "kind": "write",
       "page": "/api-reference/crm/universal/product-rows/crm-item-productrow-get-available-for-payment.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить неоплаченные товарные позиции объекта CRM crm.item.productrow.getAvailableForPayment"
     },
     {
@@ -4338,7 +5634,7 @@
       "kind": "read",
       "page": "/api-reference/crm/universal/product-rows/crm-item-productrow-list.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить товарные позиции объекта CRM crm.item.productrow.list"
     },
     {
@@ -4347,7 +5643,7 @@
       "kind": "write",
       "page": "/api-reference/crm/universal/product-rows/crm-item-productrow-set.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Сохранить товарные позиции объекта CRM crm.item.productrow.set"
     },
     {
@@ -4356,7 +5652,7 @@
       "kind": "write",
       "page": "/api-reference/crm/universal/product-rows/crm-item-productrow-update.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Изменить товарную позицию объекта CRM crm.item.productrow.update"
     },
     {
@@ -4365,7 +5661,7 @@
       "kind": "write",
       "page": "/api-reference/crm/universal/crm-item-update.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Обновить элемент crm.item.update"
     },
     {
@@ -4383,7 +5679,7 @@
       "kind": "write",
       "page": "/api-reference/crm/leads/management-communication/crm-lead-contact-add.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Добавить привязку контакта к лиду crm.lead.contact.add"
     },
     {
@@ -4392,8 +5688,17 @@
       "kind": "write",
       "page": "/api-reference/crm/leads/management-communication/crm-lead-contact-delete.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Удалить привязку контакта к лиду crm.lead.contact.delete"
+    },
+    {
+      "method": "crm.lead.contact.fields",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/leads/management-communication/crm-lead-contact-fields.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поля связи лид-контакт crm.lead.contact.fields"
     },
     {
       "method": "crm.lead.contact.items.delete",
@@ -4401,7 +5706,7 @@
       "kind": "write",
       "page": "/api-reference/crm/leads/management-communication/crm-lead-contact-items-delete.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Удалить список контактов у лида crm.lead.contact.items.delete"
     },
     {
@@ -4410,7 +5715,7 @@
       "kind": "read",
       "page": "/api-reference/crm/leads/management-communication/crm-lead-contact-items-get.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить список связанных контактов crm.lead.contact.items.get"
     },
     {
@@ -4419,7 +5724,7 @@
       "kind": "write",
       "page": "/api-reference/crm/leads/management-communication/crm-lead-contact-items-set.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Прикрепить список контактов к лиду crm.lead.contact.items.set"
     },
     {
@@ -4527,7 +5832,7 @@
       "kind": "write",
       "page": "/api-reference/crm/leads/userfield/crm-lead-userfield-add.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Создать пользовательское поле для лидов crm.lead.userfield.add"
     },
     {
@@ -4536,7 +5841,7 @@
       "kind": "write",
       "page": "/api-reference/crm/leads/userfield/crm-lead-userfield-delete.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Удалить пользовательское поле лидов crm.lead.userfield.delete"
     },
     {
@@ -4545,8 +5850,8 @@
       "kind": "read",
       "page": "/api-reference/crm/leads/userfield/crm-lead-userfield-get.html",
       "executable": false,
-      "deprecated": false,
-      "title": "Получить пользовательское поле лидов по id crm.lead.userfield.get"
+      "deprecated": true,
+      "title": "Получить пользовательское поле лидов по ID crm.lead.userfield.get"
     },
     {
       "method": "crm.lead.userfield.list",
@@ -4554,7 +5859,7 @@
       "kind": "read",
       "page": "/api-reference/crm/leads/userfield/crm-lead-userfield-list.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить список пользовательских полей лидов crm.lead.userfield.list"
     },
     {
@@ -4563,7 +5868,7 @@
       "kind": "write",
       "page": "/api-reference/crm/leads/userfield/crm-lead-userfield-update.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Изменить существующее пользовательское поле лидов crm.lead.userfield.update"
     },
     {
@@ -4628,6 +5933,15 @@
       "executable": false,
       "deprecated": false,
       "title": "Удалить привязку заказа к объекту CRM crm.orderentity.deleteByFilter"
+    },
+    {
+      "method": "crm.orderentity.getFields",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/universal/order-entity/crm-order-entity-get-fields.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поля привязки заказа crm.orderentity.getFields"
     },
     {
       "method": "crm.orderentity.list",
@@ -4788,7 +6102,7 @@
       "kind": "write",
       "page": "/api-reference/crm/quote/contacts/crm-quote-contact-add.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Добавить контакт к предложению crm.quote.contact.add"
     },
     {
@@ -4797,7 +6111,7 @@
       "kind": "write",
       "page": "/api-reference/crm/quote/contacts/crm-quote-contact-delete.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Удалить контакт из указанного предложения crm.quote.contact.delete"
     },
     {
@@ -4806,7 +6120,7 @@
       "kind": "read",
       "page": "/api-reference/crm/quote/contacts/crm-quote-contact-fields.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить поля для связи предложение-контакт crm.quote.contact.fields"
     },
     {
@@ -4815,7 +6129,7 @@
       "kind": "write",
       "page": "/api-reference/crm/quote/contacts/crm-quote-contact-items-delete.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Удалить набор контактов, связанных с указанным предложением crm.quote.contact.items.delete"
     },
     {
@@ -4824,7 +6138,7 @@
       "kind": "read",
       "page": "/api-reference/crm/quote/contacts/crm-quote-contact-items-get.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить набор контактов, связанных с указанным предложением crm.quote.contact.items.get"
     },
     {
@@ -4833,7 +6147,7 @@
       "kind": "write",
       "page": "/api-reference/crm/quote/contacts/crm-quote-contact-items-set.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Установить набор контактов, связанных с указанным предложением crm.quote.contact.items.set"
     },
     {
@@ -4905,7 +6219,7 @@
       "kind": "write",
       "page": "/api-reference/crm/quote/user-field/crm-quote-user-field-add.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Создать пользовательское поле для предложений crm.quote.userfield.add"
     },
     {
@@ -4914,7 +6228,7 @@
       "kind": "write",
       "page": "/api-reference/crm/quote/user-field/crm-quote-user-field-delete.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Удалить пользовательское поле предложений crm.quote.userfield.delete"
     },
     {
@@ -4923,8 +6237,8 @@
       "kind": "read",
       "page": "/api-reference/crm/quote/user-field/crm-quote-user-field-get.html",
       "executable": false,
-      "deprecated": false,
-      "title": "Получить пользовательское поле предложений по id crm.quote.userfield.get"
+      "deprecated": true,
+      "title": "Получить пользовательское поле предложений по ID crm.quote.userfield.get"
     },
     {
       "method": "crm.quote.userfield.list",
@@ -4932,7 +6246,7 @@
       "kind": "read",
       "page": "/api-reference/crm/quote/user-field/crm-quote-user-field-list.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить список пользовательских полей предложений crm.quote.userfield.list"
     },
     {
@@ -4941,7 +6255,7 @@
       "kind": "write",
       "page": "/api-reference/crm/quote/user-field/crm-quote-user-field-update.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Изменить существующее пользовательское поле предложений crm.quote.userfield.update"
     },
     {
@@ -4950,7 +6264,7 @@
       "kind": "write",
       "page": "/api-reference/crm/requisites/universal/crm-requisite-add.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Добавить реквизит crm.requisite.add"
     },
     {
@@ -4959,7 +6273,7 @@
       "kind": "write",
       "page": "/api-reference/crm/requisites/bank-detail/crm-requisite-bank-detail-add.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Создать новый банковский реквизит crm.requisite.bankdetail.add"
     },
     {
@@ -4968,8 +6282,17 @@
       "kind": "write",
       "page": "/api-reference/crm/requisites/bank-detail/crm-requisite-bank-detail-delete.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Удалить банковский реквизит crm.requisite.bankdetail.delete"
+    },
+    {
+      "method": "crm.requisite.bankdetail.fields",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/requisites/bank-detail/crm-requisite-bank-detail-fields.html",
+      "executable": false,
+      "deprecated": true,
+      "title": "Получить описание полей банковских реквизитов crm.requisite.bankdetail.fields"
     },
     {
       "method": "crm.requisite.bankdetail.get",
@@ -4977,7 +6300,7 @@
       "kind": "read",
       "page": "/api-reference/crm/requisites/bank-detail/crm-requisite-bank-detail-get.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить банковский реквизит по id crm.requisite.bankdetail.get"
     },
     {
@@ -4986,7 +6309,7 @@
       "kind": "read",
       "page": "/api-reference/crm/requisites/bank-detail/crm-requisite-bank-detail-list.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить список банковских реквизитов по фильтру crm.requisite.bankdetail.list"
     },
     {
@@ -4995,7 +6318,7 @@
       "kind": "write",
       "page": "/api-reference/crm/requisites/bank-detail/crm-requisite-bank-detail-update.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Изменить банковский реквизит crm.requisite.bankdetail.update"
     },
     {
@@ -5004,8 +6327,17 @@
       "kind": "write",
       "page": "/api-reference/crm/requisites/universal/crm-requisite-delete.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Удалить реквизит и связанные объекты crm.requisite.delete"
+    },
+    {
+      "method": "crm.requisite.fields",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/requisites/universal/crm-requisite-fields.html",
+      "executable": false,
+      "deprecated": true,
+      "title": "Получить поля реквизита crm.requisite.fields"
     },
     {
       "method": "crm.requisite.get",
@@ -5013,8 +6345,17 @@
       "kind": "read",
       "page": "/api-reference/crm/requisites/universal/crm-requisite-get.html",
       "executable": false,
-      "deprecated": false,
-      "title": "Получить реквизит по id crm.requisite.get"
+      "deprecated": true,
+      "title": "Получить реквизит по идентификатору crm.requisite.get"
+    },
+    {
+      "method": "crm.requisite.link.fields",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/requisites/links/crm-requisite-link-fields.html",
+      "executable": false,
+      "deprecated": true,
+      "title": "Получить описание полей связи реквизитов crm.requisite.link.fields"
     },
     {
       "method": "crm.requisite.link.get",
@@ -5022,7 +6363,7 @@
       "kind": "read",
       "page": "/api-reference/crm/requisites/links/crm-requisite-link-get.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить связь реквизита с объектом crm.requisite.link.get"
     },
     {
@@ -5040,7 +6381,7 @@
       "kind": "write",
       "page": "/api-reference/crm/requisites/links/crm-requisite-link-register.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Зарегистрировать связь реквизитов с объектом crm.requisite.link.register"
     },
     {
@@ -5049,7 +6390,7 @@
       "kind": "write",
       "page": "/api-reference/crm/requisites/links/crm-requisite-link-unregister.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Удалить связь реквизита с объектом crm.requisite.link.unregister"
     },
     {
@@ -5058,7 +6399,7 @@
       "kind": "read",
       "page": "/api-reference/crm/requisites/universal/crm-requisite-list.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить список реквизитов по фильтру crm.requisite.list"
     },
     {
@@ -5069,6 +6410,15 @@
       "executable": false,
       "deprecated": false,
       "title": "Создать шаблон crm.requisite.preset.add"
+    },
+    {
+      "method": "crm.requisite.preset.countries",
+      "scope": "crm",
+      "kind": "write",
+      "page": "/api-reference/crm/requisites/presets/crm-requisite-preset-countries.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список стран для шаблона crm.requisite.preset.countries"
     },
     {
       "method": "crm.requisite.preset.delete",
@@ -5107,12 +6457,21 @@
       "title": "Удалить настраиваемое поле из шаблона реквизитов crm.requisite.preset.field.delete"
     },
     {
+      "method": "crm.requisite.preset.field.fields",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/requisites/presets/fields/crm-requisite-preset-field-fields.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить описание настраиваемых полей шаблона реквизитов crm.requisite.preset.field.fields"
+    },
+    {
       "method": "crm.requisite.preset.field.get",
       "scope": "crm",
       "kind": "read",
       "page": "/api-reference/crm/requisites/presets/fields/crm-requisite-preset-field-get.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить настраиваемое поле шаблона реквизитов по id crm.requisite.preset.field.get"
     },
     {
@@ -5121,7 +6480,7 @@
       "kind": "read",
       "page": "/api-reference/crm/requisites/presets/fields/crm-requisite-preset-field-list.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить список всех настраиваемых полей заданного шаблона реквизитов crm.requisite.preset.field.list"
     },
     {
@@ -5134,12 +6493,21 @@
       "title": "Изменить настраиваемое поле заданного шаблона реквизитов crm.requisite.preset.field.update"
     },
     {
+      "method": "crm.requisite.preset.fields",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/requisites/presets/crm-requisite-preset-fields.html",
+      "executable": false,
+      "deprecated": true,
+      "title": "Получить описание полей шаблона реквизитов crm.requisite.preset.fields"
+    },
+    {
       "method": "crm.requisite.preset.get",
       "scope": "crm",
       "kind": "read",
       "page": "/api-reference/crm/requisites/presets/crm-requisite-preset-get.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить поля шаблона реквизитов по id crm.requisite.preset.get"
     },
     {
@@ -5148,7 +6516,7 @@
       "kind": "read",
       "page": "/api-reference/crm/requisites/presets/crm-requisite-preset-list.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить список шаблонов реквизитов по фильтру crm.requisite.preset.list"
     },
     {
@@ -5166,7 +6534,7 @@
       "kind": "write",
       "page": "/api-reference/crm/requisites/universal/crm-requisite-update.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Обновить реквизит crm.requisite.update"
     },
     {
@@ -5220,7 +6588,7 @@
       "kind": "read",
       "page": "/api-reference/crm/crm-settings-mode-get.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Определить текущий режим работы CRM crm.settings.mode.get"
     },
     {
@@ -5238,7 +6606,7 @@
       "kind": "write",
       "page": "/api-reference/crm/status/crm-status-add.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Создать элемент справочника crm.status.add"
     },
     {
@@ -5247,7 +6615,7 @@
       "kind": "write",
       "page": "/api-reference/crm/status/crm-status-delete.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Удалить элемент справочника crm.status.delete"
     },
     {
@@ -5256,7 +6624,7 @@
       "kind": "write",
       "page": "/api-reference/crm/status/crm-status-entity-items.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить элементы справочника по типу crm.status.entity.items"
     },
     {
@@ -5274,7 +6642,7 @@
       "kind": "read",
       "page": "/api-reference/crm/status/crm-status-fields.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить описание полей справочника crm.status.fields"
     },
     {
@@ -5283,7 +6651,7 @@
       "kind": "read",
       "page": "/api-reference/crm/status/crm-status-get.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить элемент справочника по идентификатору crm.status.get"
     },
     {
@@ -5292,7 +6660,7 @@
       "kind": "read",
       "page": "/api-reference/crm/status/crm-status-list.html",
       "executable": true,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить список элементов справочника по фильтру crm.status.list"
     },
     {
@@ -5301,7 +6669,7 @@
       "kind": "write",
       "page": "/api-reference/crm/status/crm-status-update.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Обновить элемент справочника crm.status.update"
     },
     {
@@ -5359,6 +6727,15 @@
       "title": "Удалить комментарий crm.timeline.comment.delete"
     },
     {
+      "method": "crm.timeline.comment.fields",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/timeline/comments/crm-timeline-comment-fields.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поля комментария crm.timeline.comment.fields"
+    },
+    {
       "method": "crm.timeline.comment.get",
       "scope": "crm",
       "kind": "read",
@@ -5411,6 +6788,15 @@
       "executable": false,
       "deprecated": false,
       "title": "Получить информацию об иконке crm.timeline.icon.get"
+    },
+    {
+      "method": "crm.timeline.icon.list",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/timeline/logmessage/icons/crm-timeline-icon-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список доступных иконок crm.timeline.icon.list"
     },
     {
       "method": "crm.timeline.item.pin",
@@ -5521,6 +6907,15 @@
       "title": "Получить информацию о логотипе crm.timeline.logo.get"
     },
     {
+      "method": "crm.timeline.logo.list",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/timeline/logmessage/logo/crm-timeline-logo-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список доступных логотипов crm.timeline.logo.list"
+    },
+    {
       "method": "crm.timeline.note.delete",
       "scope": "crm",
       "kind": "write",
@@ -5584,6 +6979,15 @@
       "title": "Удалить пользовательский тип crm.type.delete"
     },
     {
+      "method": "crm.type.fields",
+      "scope": "crm",
+      "kind": "read",
+      "page": "/api-reference/crm/universal/user-defined-object-types/crm-type-fields.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поля пользовательского типа crm.type.fields"
+    },
+    {
       "method": "crm.type.get",
       "scope": "crm",
       "kind": "read",
@@ -5626,7 +7030,7 @@
       "page": "/api-reference/crm/universal/user-defined-fields/crm-userfield-enumeration-fields.html",
       "executable": false,
       "deprecated": false,
-      "title": "Получить описание полей для пользовательского поля типа «enumeration» (список) crm.userfield.enumeration.fields"
+      "title": "Получить описание полей для пользовательского поля типа enumeration (список) crm.userfield.enumeration.fields"
     },
     {
       "method": "crm.userfield.fields",
@@ -5726,6 +7130,15 @@
       "executable": false,
       "deprecated": false,
       "title": "Удалить подразделение department.delete"
+    },
+    {
+      "method": "department.fields",
+      "scope": "department",
+      "kind": "read",
+      "page": "/api-reference/departments/department-fields.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список названий полей подразделения department.fields"
     },
     {
       "method": "department.get",
@@ -6220,7 +7633,7 @@
       "page": "/api-reference/document-generator/region/document-generator-region-get.html",
       "executable": false,
       "deprecated": false,
-      "title": "Получить регион по идентификатору documentgenerator.region.get"
+      "title": "Получить регион по идентификатору или коду documentgenerator.region.get"
     },
     {
       "method": "documentgenerator.region.list",
@@ -6503,7 +7916,7 @@
     },
     {
       "method": "event.bind",
-      "scope": null,
+      "scope": "базовый",
       "kind": "write",
       "page": "/api-reference/events/event-bind.html",
       "executable": false,
@@ -6511,8 +7924,17 @@
       "title": "Зарегистрировать новый обработчик события event.bind"
     },
     {
+      "method": "event.get",
+      "scope": "базовый",
+      "kind": "read",
+      "page": "/api-reference/events/event-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список зарегистрированных обработчиков событий event.get"
+    },
+    {
       "method": "event.offline.clear",
-      "scope": null,
+      "scope": "базовый",
       "kind": "write",
       "page": "/api-reference/events/event-offline-clear.html",
       "executable": false,
@@ -6521,7 +7943,7 @@
     },
     {
       "method": "event.offline.error",
-      "scope": null,
+      "scope": "базовый",
       "kind": "write",
       "page": "/api-reference/events/event-offline-error.html",
       "executable": false,
@@ -6530,7 +7952,7 @@
     },
     {
       "method": "event.offline.get",
-      "scope": null,
+      "scope": "базовый",
       "kind": "read",
       "page": "/api-reference/events/event-offline-get.html",
       "executable": false,
@@ -6539,7 +7961,7 @@
     },
     {
       "method": "event.offline.list",
-      "scope": null,
+      "scope": "базовый",
       "kind": "read",
       "page": "/api-reference/events/event-offline-list.html",
       "executable": false,
@@ -6548,7 +7970,7 @@
     },
     {
       "method": "event.unbind",
-      "scope": null,
+      "scope": "базовый",
       "kind": "write",
       "page": "/api-reference/events/event-unbind.html",
       "executable": false,
@@ -6563,6 +7985,105 @@
       "executable": false,
       "deprecated": false,
       "title": "Получить информацию о доступности возможности в Битрикс24 feature.get"
+    },
+    {
+      "method": "forum.message.delete",
+      "scope": "forum",
+      "kind": "write",
+      "page": "/api-reference/forum/message/forum-message-delete.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Удалить сообщение форума forum.message.delete"
+    },
+    {
+      "method": "forum.message.field.custom.add",
+      "scope": "forum",
+      "kind": "write",
+      "page": "/api-reference/forum/userfield/forum-message-field-custom-add.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Добавить пользовательское поле сообщений форума forum.message.field.custom.add"
+    },
+    {
+      "method": "forum.message.field.custom.delete",
+      "scope": "forum",
+      "kind": "write",
+      "page": "/api-reference/forum/userfield/forum-message-field-custom-delete.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Удалить пользовательское поле сообщений форума forum.message.field.custom.delete"
+    },
+    {
+      "method": "forum.message.field.custom.enum.add",
+      "scope": "forum",
+      "kind": "write",
+      "page": "/api-reference/forum/userfield/forum-message-field-custom-enum-add.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Добавить значение списка в пользовательское поле forum.message.field.custom.enum.add"
+    },
+    {
+      "method": "forum.message.field.custom.enum.delete",
+      "scope": "forum",
+      "kind": "write",
+      "page": "/api-reference/forum/userfield/forum-message-field-custom-enum-delete.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Удалить значение списка пользовательского поля forum.message.field.custom.enum.delete"
+    },
+    {
+      "method": "forum.message.field.custom.enum.get",
+      "scope": "forum",
+      "kind": "read",
+      "page": "/api-reference/forum/userfield/forum-message-field-custom-enum-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить значение списка пользовательского поля forum.message.field.custom.enum.get"
+    },
+    {
+      "method": "forum.message.field.custom.enum.list",
+      "scope": "forum",
+      "kind": "read",
+      "page": "/api-reference/forum/userfield/forum-message-field-custom-enum-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить значения списка пользовательского поля forum.message.field.custom.enum.list"
+    },
+    {
+      "method": "forum.message.field.custom.enum.update",
+      "scope": "forum",
+      "kind": "write",
+      "page": "/api-reference/forum/userfield/forum-message-field-custom-enum-update.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Изменить значение списка пользовательского поля forum.message.field.custom.enum.update"
+    },
+    {
+      "method": "forum.message.field.custom.get",
+      "scope": "forum",
+      "kind": "read",
+      "page": "/api-reference/forum/userfield/forum-message-field-custom-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить пользовательское поле сообщений форума forum.message.field.custom.get"
+    },
+    {
+      "method": "forum.message.field.custom.list",
+      "scope": "forum",
+      "kind": "read",
+      "page": "/api-reference/forum/userfield/forum-message-field-custom-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список пользовательских полей сообщений форума forum.message.field.custom.list"
+    },
+    {
+      "method": "forum.message.field.custom.update",
+      "scope": "forum",
+      "kind": "write",
+      "page": "/api-reference/forum/userfield/forum-message-field-custom-update.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Изменить пользовательское поле сообщений форума forum.message.field.custom.update"
     },
     {
       "method": "humanresources.employee.count",
@@ -6616,7 +8137,7 @@
       "page": "/api-reference/departments/employee/humanresources-employee-subordinates.html",
       "executable": false,
       "deprecated": false,
-      "title": "Получить подчиненных сотрудника humanresources.employee.subordinates"
+      "title": "Получить количество подчиненных сотрудника по отделам humanresources.employee.subordinates"
     },
     {
       "method": "humanresources.hcmlink.company.add",
@@ -6718,6 +8239,15 @@
       "title": "Создать отдел humanresources.node.add"
     },
     {
+      "method": "humanresources.node.changeorder",
+      "scope": "humanresources",
+      "kind": "write",
+      "page": "/api-reference/departments/node/humanresources-node-changeorder.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Изменить порядок отдела humanresources.node.changeorder"
+    },
+    {
       "method": "humanresources.node.children",
       "scope": "humanresources",
       "kind": "write",
@@ -6752,6 +8282,15 @@
       "executable": false,
       "deprecated": false,
       "title": "Получить количество отделов humanresources.node.count"
+    },
+    {
+      "method": "humanresources.node.delete",
+      "scope": "humanresources",
+      "kind": "write",
+      "page": "/api-reference/departments/node/humanresources-node-delete.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Удалить отдел humanresources.node.delete"
     },
     {
       "method": "humanresources.node.edit",
@@ -6826,6 +8365,15 @@
       "title": "Получить список полей участника отдела humanresources.node.member.field.list"
     },
     {
+      "method": "humanresources.node.member.list",
+      "scope": "humanresources",
+      "kind": "read",
+      "page": "/api-reference/departments/node-member/humanresources-node-member-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить участников отдела humanresources.node.member.list"
+    },
+    {
       "method": "humanresources.node.member.move",
       "scope": "humanresources",
       "kind": "write",
@@ -6869,6 +8417,60 @@
       "executable": false,
       "deprecated": false,
       "title": "Найти отделы humanresources.node.search"
+    },
+    {
+      "method": "humanresources.node.settings.get",
+      "scope": "humanresources",
+      "kind": "read",
+      "page": "/api-reference/departments/node/humanresources-node-settings-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить настройки отдела humanresources.node.settings.get"
+    },
+    {
+      "method": "humanresources.node.settings.update",
+      "scope": "humanresources",
+      "kind": "write",
+      "page": "/api-reference/departments/node/humanresources-node-settings-update.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Изменить настройки отдела humanresources.node.settings.update"
+    },
+    {
+      "method": "iblock.element.field.get",
+      "scope": "iblock",
+      "kind": "read",
+      "page": "/api-reference/iblock/iblock-element-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле элемента инфоблока iblock.element.field.get"
+    },
+    {
+      "method": "iblock.element.field.list",
+      "scope": "iblock",
+      "kind": "read",
+      "page": "/api-reference/iblock/iblock-element-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей элемента инфоблока iblock.element.field.list"
+    },
+    {
+      "method": "iblock.element.get",
+      "scope": "iblock",
+      "kind": "read",
+      "page": "/api-reference/iblock/iblock-element-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить элемент инфоблока iblock.element.get"
+    },
+    {
+      "method": "iblock.element.list",
+      "scope": "iblock",
+      "kind": "read",
+      "page": "/api-reference/iblock/iblock-element-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список элементов инфоблока iblock.element.list"
     },
     {
       "method": "im.chat.add",
@@ -6958,7 +8560,7 @@
       "page": "/api-reference/chats/chat-users/im-chat-user-delete.html",
       "executable": false,
       "deprecated": false,
-      "title": "Исключить участников из чата im.chat.user.delete"
+      "title": "Исключить участника из чата im.chat.user.delete"
     },
     {
       "method": "im.chat.user.list",
@@ -7030,7 +8632,7 @@
       "page": "/api-reference/chats/messages/im-dialog-messages-get.html",
       "executable": false,
       "deprecated": false,
-      "title": "Получить список последних сообщений im.dialog.messages.get"
+      "title": "Получить сообщения чата im.dialog.messages.get"
     },
     {
       "method": "im.dialog.messages.search",
@@ -7039,7 +8641,7 @@
       "page": "/api-reference/chats/messages/im-dialog-messages-search.html",
       "executable": false,
       "deprecated": false,
-      "title": "Найти сообщение в чате im.dialog.messages.search"
+      "title": "Найти сообщения в чате im.dialog.messages.search"
     },
     {
       "method": "im.dialog.read",
@@ -7048,7 +8650,7 @@
       "page": "/api-reference/chats/messages/im-dialog-read.html",
       "executable": false,
       "deprecated": false,
-      "title": "Установить признак «прочитано» у сообщений im.dialog.read"
+      "title": "Отметить сообщения прочитанными im.dialog.read"
     },
     {
       "method": "im.dialog.read.all",
@@ -7066,7 +8668,7 @@
       "page": "/api-reference/chats/messages/im-dialog-unread.html",
       "executable": false,
       "deprecated": false,
-      "title": "Установить признак «не прочитано» у сообщений im.dialog.unread"
+      "title": "Отметить сообщения непрочитанными im.dialog.unread"
     },
     {
       "method": "im.dialog.users.list",
@@ -7084,7 +8686,7 @@
       "page": "/api-reference/chats/messages/im-dialog-writing.html",
       "executable": false,
       "deprecated": false,
-      "title": "Отправить признак «Пользователь пишет» im.dialog.writing"
+      "title": "Отправить индикатор «Пользователь пишет» im.dialog.writing"
     },
     {
       "method": "im.disk.file.commit",
@@ -7156,7 +8758,7 @@
       "page": "/api-reference/chats/messages/im-message-like.html",
       "executable": false,
       "deprecated": false,
-      "title": "Изменить статус «Мне нравится» im.message.like"
+      "title": "Поставить или снять «Мне нравится» im.message.like"
     },
     {
       "method": "im.message.share",
@@ -7165,7 +8767,7 @@
       "page": "/api-reference/chats/messages/im-message-share.html",
       "executable": false,
       "deprecated": false,
-      "title": "Создать объект на основании сообщения im.message.share"
+      "title": "Создать чат, задачу, пост или событие из сообщения im.message.share"
     },
     {
       "method": "im.message.update",
@@ -7327,7 +8929,7 @@
       "page": "/api-reference/chats/special-operations/im-recent-unread.html",
       "executable": false,
       "deprecated": false,
-      "title": "Установить или снять признак «прочитано» у чата im.recent.unread"
+      "title": "Поставить или снять метку «не прочитано» у чата im.recent.unread"
     },
     {
       "method": "im.revision.get",
@@ -7492,12 +9094,57 @@
       "title": "Загрузить файл в чат im.v2.File.upload"
     },
     {
+      "method": "im.v2.Sticker.add",
+      "scope": "im",
+      "kind": "write",
+      "page": "/api-reference/chat-bots/chat-bots-v2/im.v2/stickers/sticker-add.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Добавить стикеры в набор im.v2.Sticker.add"
+    },
+    {
+      "method": "im.v2.Sticker.Pack.add",
+      "scope": "im",
+      "kind": "write",
+      "page": "/api-reference/chat-bots/chat-bots-v2/im.v2/stickers/sticker-pack-add.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Создать набор стикеров im.v2.Sticker.Pack.add"
+    },
+    {
+      "method": "im.v2.Sticker.Pack.delete",
+      "scope": "im",
+      "kind": "write",
+      "page": "/api-reference/chat-bots/chat-bots-v2/im.v2/stickers/sticker-pack-delete.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Удалить набор стикеров im.v2.Sticker.Pack.delete"
+    },
+    {
+      "method": "im.v2.Sticker.Pack.get",
+      "scope": "im",
+      "kind": "read",
+      "page": "/api-reference/chat-bots/chat-bots-v2/im.v2/stickers/sticker-pack-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить набор стикеров im.v2.Sticker.Pack.get"
+    },
+    {
+      "method": "im.v2.Sticker.upload",
+      "scope": "im",
+      "kind": "write",
+      "page": "/api-reference/chat-bots/chat-bots-v2/im.v2/stickers/sticker-upload.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Загрузить файл стикера im.v2.Sticker.upload"
+    },
+    {
       "method": "imbot.app.unregister",
       "scope": "imbot",
       "kind": "write",
       "page": "/api-reference/chats/outdated/create-app/imbot-app-unregister.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Удалить приложение для чата imbot.app.unregister"
     },
     {
@@ -7506,7 +9153,7 @@
       "kind": "write",
       "page": "/api-reference/chats/outdated/create-app/imbot-app-update.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Изменить данные о приложении в чате imbot.app.update"
     },
     {
@@ -7912,7 +9559,7 @@
       "page": "/api-reference/chat-bots/chat-bots-v2/imbot.v2/ui/chat-text-field-enabled.html",
       "executable": false,
       "deprecated": false,
-      "title": "Управление полем ввода текста imbot.v2.Chat.TextField.enabled"
+      "title": "Включить или отключить поле ввода текста imbot.v2.Chat.TextField.enabled"
     },
     {
       "method": "imbot.v2.Chat.update",
@@ -8245,7 +9892,7 @@
       "page": "/api-reference/imopenlines/openlines/chats/imopenlines-crm-chat-get-last-id.html",
       "executable": false,
       "deprecated": false,
-      "title": "Получить идентификатор последнего чата imopenlines.crm.chat.getLastId"
+      "title": "Получить идентификатор последнего чата объекта CRM imopenlines.crm.chat.getLastId"
     },
     {
       "method": "imopenlines.crm.chat.user.add",
@@ -8254,7 +9901,7 @@
       "page": "/api-reference/imopenlines/openlines/chats/imopenlines-crm-chat-user-add.html",
       "executable": false,
       "deprecated": false,
-      "title": "Добавить пользователя к существующему чату imopenlines.crm.chat.user.add"
+      "title": "Добавить пользователя в чат объекта CRM imopenlines.crm.chat.user.add"
     },
     {
       "method": "imopenlines.crm.chat.user.delete",
@@ -8263,7 +9910,7 @@
       "page": "/api-reference/imopenlines/openlines/chats/imopenlines-crm-chat-user-delete.html",
       "executable": false,
       "deprecated": false,
-      "title": "Удалить пользователя из чата imopenlines.crm.chat.user.delete"
+      "title": "Удалить пользователя из чата объекта CRM imopenlines.crm.chat.user.delete"
     },
     {
       "method": "imopenlines.crm.lead.create",
@@ -8281,7 +9928,7 @@
       "page": "/api-reference/imopenlines/openlines/messages/imopenlines-crm-message-add.html",
       "executable": false,
       "deprecated": false,
-      "title": "Отправить сообщение в открытую линию imopenlines.crm.message.add"
+      "title": "Отправить сообщение в чат элемента CRM imopenlines.crm.message.add"
     },
     {
       "method": "imopenlines.dialog.get",
@@ -8290,7 +9937,7 @@
       "page": "/api-reference/imopenlines/openlines/sessions/imopenlines-dialog-get.html",
       "executable": false,
       "deprecated": false,
-      "title": "Получить информацию о диалоге оператора imopenlines.dialog.get"
+      "title": "Получить информацию о диалоге imopenlines.dialog.get"
     },
     {
       "method": "imopenlines.message.quick.save",
@@ -8317,7 +9964,7 @@
       "page": "/api-reference/imopenlines/openlines/imopenlines-network-join.html",
       "executable": false,
       "deprecated": false,
-      "title": "Подключить внешнюю открытую линию к порталу imopenlines.network.join"
+      "title": "Подключить внешнюю открытую линию к Битрикс24 imopenlines.network.join"
     },
     {
       "method": "imopenlines.network.message.add",
@@ -8371,7 +10018,7 @@
       "page": "/api-reference/imopenlines/openlines/operators/imopenlines-operator-spam.html",
       "executable": false,
       "deprecated": false,
-      "title": "Отметить диалог в качестве «спама» imopenlines.operator.spam"
+      "title": "Отметить диалог как спам imopenlines.operator.spam"
     },
     {
       "method": "imopenlines.operator.transfer",
@@ -8797,6 +10444,15 @@
       "title": "Копировать блок на страницу landing.landing.copyblock"
     },
     {
+      "method": "landing.landing.cutblock",
+      "scope": "landing",
+      "kind": "write",
+      "page": "/api-reference/landing/page/block-methods/landing-landing-cut-block.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Вырезать блок на странице landing.landing.cutblock"
+    },
+    {
       "method": "landing.landing.delete",
       "scope": "landing",
       "kind": "write",
@@ -9172,7 +10828,7 @@
       "page": "/api-reference/landing/embedding/knowledge-base/landing-site-binding-to-group.html",
       "executable": false,
       "deprecated": false,
-      "title": "Привязать к группе Социальной сети landing.site.bindingToGroup"
+      "title": "Привязать Базу знаний к группе Социальной сети landing.site.bindingToGroup"
     },
     {
       "method": "landing.site.bindingToMenu",
@@ -9670,6 +11326,15 @@
       "title": "Удалить комментарий к сообщению log.blogcomment.delete"
     },
     {
+      "method": "log.blogcomment.get",
+      "scope": "log",
+      "kind": "read",
+      "page": "/api-reference/log/blogcomment/log-blogcomment-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить комментарии к сообщению log.blogcomment.get"
+    },
+    {
       "method": "log.blogcomment.user.get",
       "scope": "log",
       "kind": "read",
@@ -9883,7 +11548,7 @@
       "page": "/api-reference/mail/message/mail-message-removecrmactivity.html",
       "executable": false,
       "deprecated": false,
-      "title": "Удалить связь письма с делом CRM mail.message.removecrmactivity"
+      "title": "Удалить из CRM дела письма mail.message.removecrmactivity"
     },
     {
       "method": "mail.message.reply",
@@ -10165,6 +11830,33 @@
       "title": "Получить список баз знаний note.collection.list"
     },
     {
+      "method": "note.collection.move",
+      "scope": "note",
+      "kind": "write",
+      "page": "/api-reference/note/collection/note-collection-move.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Изменить позицию базы знаний note.collection.move"
+    },
+    {
+      "method": "note.collection.restore",
+      "scope": "note",
+      "kind": "write",
+      "page": "/api-reference/note/collection/note-collection-restore.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Восстановить базу знаний из корзины note.collection.restore"
+    },
+    {
+      "method": "note.collection.unarchive",
+      "scope": "note",
+      "kind": "write",
+      "page": "/api-reference/note/collection/note-collection-unarchive.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Вернуть базу знаний из архива note.collection.unarchive"
+    },
+    {
       "method": "note.collection.update",
       "scope": "note",
       "kind": "write",
@@ -10190,6 +11882,24 @@
       "executable": false,
       "deprecated": false,
       "title": "Архивировать документ note.document.archive"
+    },
+    {
+      "method": "note.document.content.edit",
+      "scope": "note",
+      "kind": "write",
+      "page": "/api-reference/note/document/note-document-content-edit.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Изменить текст документа note.document.content.edit"
+    },
+    {
+      "method": "note.document.content.get",
+      "scope": "note",
+      "kind": "read",
+      "page": "/api-reference/note/document/note-document-content-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить актуальный текст документа note.document.content.get"
     },
     {
       "method": "note.document.delete",
@@ -10226,6 +11936,33 @@
       "executable": false,
       "deprecated": false,
       "title": "Получить документ note.document.get"
+    },
+    {
+      "method": "note.document.list",
+      "scope": "note",
+      "kind": "read",
+      "page": "/api-reference/note/document/note-document-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список документов note.document.list"
+    },
+    {
+      "method": "note.document.move",
+      "scope": "note",
+      "kind": "write",
+      "page": "/api-reference/note/document/note-document-move.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Переместить документ note.document.move"
+    },
+    {
+      "method": "note.document.restore",
+      "scope": "note",
+      "kind": "write",
+      "page": "/api-reference/note/document/note-document-restore.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Восстановить документ из корзины note.document.restore"
     },
     {
       "method": "note.document.search.field.get",
@@ -10282,6 +12019,15 @@
       "title": "Получить дерево документов note.document.tree.list"
     },
     {
+      "method": "note.document.unarchive",
+      "scope": "note",
+      "kind": "write",
+      "page": "/api-reference/note/document/note-document-unarchive.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Вернуть документ из архива note.document.unarchive"
+    },
+    {
       "method": "note.document.update",
       "scope": "note",
       "kind": "write",
@@ -10325,6 +12071,24 @@
       "executable": false,
       "deprecated": false,
       "title": "Получить данные файла документа note.file.get"
+    },
+    {
+      "method": "note.file.list",
+      "scope": "note",
+      "kind": "read",
+      "page": "/api-reference/note/file/note-file-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список файлов документа note.file.list"
+    },
+    {
+      "method": "placement.bind",
+      "scope": null,
+      "kind": "write",
+      "page": "/api-reference/widgets/placement-bind.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Зарегистрировать обработчик виджета placement.bind"
     },
     {
       "method": "placement.get",
@@ -10675,7 +12439,7 @@
       "page": "/api-reference/sale/basket-properties/sale-basket-properties-add.html",
       "executable": false,
       "deprecated": false,
-      "title": "Создать свойство элемента корзины sale.basketproperties.add"
+      "title": "Добавить свойство позиции корзины sale.basketproperties.add"
     },
     {
       "method": "sale.basketproperties.delete",
@@ -10684,7 +12448,7 @@
       "page": "/api-reference/sale/basket-properties/sale-basket-properties-delete.html",
       "executable": false,
       "deprecated": false,
-      "title": "Удалить свойство корзины sale.basketproperties.delete"
+      "title": "Удалить свойство позиции корзины sale.basketproperties.delete"
     },
     {
       "method": "sale.basketproperties.get",
@@ -10693,7 +12457,7 @@
       "page": "/api-reference/sale/basket-properties/sale-basket-properties-get.html",
       "executable": false,
       "deprecated": false,
-      "title": "Получить значение свойства корзины sale.basketproperties.get"
+      "title": "Получить свойство позиции корзины sale.basketproperties.get"
     },
     {
       "method": "sale.basketproperties.getFields",
@@ -10702,7 +12466,7 @@
       "page": "/api-reference/sale/basket-properties/sale-basket-properties-get-fields.html",
       "executable": false,
       "deprecated": false,
-      "title": "Получить поля элементов свойств корзины sale.basketproperties.getFields"
+      "title": "Получить описание полей свойства позиции корзины sale.basketproperties.getFields"
     },
     {
       "method": "sale.basketproperties.list",
@@ -10711,7 +12475,7 @@
       "page": "/api-reference/sale/basket-properties/sale-basket-properties-list.html",
       "executable": false,
       "deprecated": false,
-      "title": "Получить список свойств корзины sale.basketproperties.list"
+      "title": "Получить список свойств позиции корзины sale.basketproperties.list"
     },
     {
       "method": "sale.basketproperties.update",
@@ -10720,7 +12484,7 @@
       "page": "/api-reference/sale/basket-properties/sale-basket-properties-update.html",
       "executable": false,
       "deprecated": false,
-      "title": "Изменить свойство элемента корзины sale.basketproperties.update"
+      "title": "Обновить свойство позиции корзины sale.basketproperties.update"
     },
     {
       "method": "sale.businessValuePersonDomain.add",
@@ -11071,7 +12835,7 @@
       "page": "/api-reference/sale/payment/sale-payment-get.html",
       "executable": false,
       "deprecated": false,
-      "title": "Получить оплату по Id sale.payment.get"
+      "title": "Получить оплату по идентификатору sale.payment.get"
     },
     {
       "method": "sale.payment.getFields",
@@ -11155,58 +12919,58 @@
       "title": "Обновить привязку элемента корзины к оплате sale.paymentitembasket.update"
     },
     {
-      "method": "sale.paymentItemShipment.add",
+      "method": "sale.paymentitemshipment.add",
       "scope": "sale",
       "kind": "write",
       "page": "/api-reference/sale/payment-item-shipment/sale-payment-item-shipment-add.html",
       "executable": false,
       "deprecated": false,
-      "title": "Добавить привязку оплаты к отгрузке sale.paymentItemShipment.add"
+      "title": "Добавить привязку оплаты к отгрузке sale.paymentitemshipment.add"
     },
     {
-      "method": "sale.paymentItemShipment.delete",
+      "method": "sale.paymentitemshipment.delete",
       "scope": "sale",
       "kind": "write",
       "page": "/api-reference/sale/payment-item-shipment/sale-payment-item-shipment-delete.html",
       "executable": false,
       "deprecated": false,
-      "title": "Удалить привязку sale.paymentItemShipment.delete"
+      "title": "Удалить привязку оплаты к отгрузке sale.paymentitemshipment.delete"
     },
     {
-      "method": "sale.paymentItemShipment.get",
+      "method": "sale.paymentitemshipment.get",
       "scope": "sale",
       "kind": "read",
       "page": "/api-reference/sale/payment-item-shipment/sale-payment-item-shipment-get.html",
       "executable": false,
       "deprecated": false,
-      "title": "Получить привязку по Id sale.paymentItemShipment.get"
+      "title": "Получить привязку оплаты к отгрузке по id sale.paymentitemshipment.get"
     },
     {
-      "method": "sale.paymentItemShipment.getFields",
+      "method": "sale.paymentitemshipment.getfields",
       "scope": "sale",
       "kind": "read",
       "page": "/api-reference/sale/payment-item-shipment/sale-payment-item-shipment-get-fields.html",
       "executable": false,
       "deprecated": false,
-      "title": "Получить поля привязки sale.paymentItemShipment.getFields"
+      "title": "Получить поля привязки оплаты к отгрузке sale.paymentitemshipment.getfields"
     },
     {
-      "method": "sale.paymentItemShipment.list",
+      "method": "sale.paymentitemshipment.list",
       "scope": "sale",
       "kind": "read",
       "page": "/api-reference/sale/payment-item-shipment/sale-payment-item-shipment-list.html",
       "executable": false,
       "deprecated": false,
-      "title": "Получить список привязок sale.paymentItemShipment.list"
+      "title": "Получить список привязок оплат к отгрузкам sale.paymentitemshipment.list"
     },
     {
-      "method": "sale.paymentItemShipment.update",
+      "method": "sale.paymentitemshipment.update",
       "scope": "sale",
       "kind": "write",
       "page": "/api-reference/sale/payment-item-shipment/sale-payment-item-shipment-update.html",
       "executable": false,
       "deprecated": false,
-      "title": "Изменить привязку оплаты к отгрузке sale.paymentItemShipment.update"
+      "title": "Изменить привязку оплаты к отгрузке sale.paymentitemshipment.update"
     },
     {
       "method": "sale.paysystem.add",
@@ -11245,6 +13009,15 @@
       "title": "Удалить REST-обработчик платежной системы sale.paysystem.handler.delete"
     },
     {
+      "method": "sale.paysystem.handler.list",
+      "scope": "pay_system",
+      "kind": "read",
+      "page": "/api-reference/pay-system/sale-pay-system-handler-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список REST-обработчиков платежной системы sale.paysystem.handler.list"
+    },
+    {
       "method": "sale.paysystem.handler.update",
       "scope": "pay_system",
       "kind": "write",
@@ -11268,7 +13041,7 @@
       "kind": "write",
       "page": "/api-reference/pay-system/outdated/sale-pay-system-pay-invoice.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Оплатить счет через конкретную платежную систему sale.paysystem.pay.invoice"
     },
     {
@@ -11295,7 +13068,7 @@
       "kind": "read",
       "page": "/api-reference/pay-system/outdated/sale-pay-system-settings-invoice-get.html",
       "executable": false,
-      "deprecated": false,
+      "deprecated": true,
       "title": "Получить настройки платежной системы для конкретного счета sale.paysystem.settings.invoice.get"
     },
     {
@@ -11647,7 +13420,7 @@
       "page": "/api-reference/sale/shipment/sale-shipment-get.html",
       "executable": false,
       "deprecated": false,
-      "title": "Получить поля отгрузки sale.shipment.get"
+      "title": "Получить отгрузку по id sale.shipment.get"
     },
     {
       "method": "sale.shipment.getFields",
@@ -11692,7 +13465,7 @@
       "page": "/api-reference/sale/shipment-item/sale-shipment-item-delete.html",
       "executable": false,
       "deprecated": false,
-      "title": "Удалить элемент коллекции sale.shipmentitem.delete"
+      "title": "Удалить элемент табличной части отгрузки sale.shipmentitem.delete"
     },
     {
       "method": "sale.shipmentitem.get",
@@ -11701,7 +13474,7 @@
       "page": "/api-reference/sale/shipment-item/sale-shipment-item-get.html",
       "executable": false,
       "deprecated": false,
-      "title": "Получить доступ к полям элемента sale.shipmentitem.get"
+      "title": "Получить элемент табличной части отгрузки sale.shipmentitem.get"
     },
     {
       "method": "sale.shipmentitem.getFields",
@@ -11710,7 +13483,7 @@
       "page": "/api-reference/sale/shipment-item/sale-shipment-item-get-fields.html",
       "executable": false,
       "deprecated": false,
-      "title": "Получить поля табличной части отгрузки sale.shipmentitem.getFields"
+      "title": "Получить поля элемента табличной части отгрузки sale.shipmentitem.getFields"
     },
     {
       "method": "sale.shipmentitem.list",
@@ -11791,7 +13564,7 @@
       "page": "/api-reference/sale/shipment-property-value/sale-shipment-propertyvalue-delete.html",
       "executable": false,
       "deprecated": false,
-      "title": "Удалить значения свойства отгрузки sale.shipmentpropertyvalue.delete"
+      "title": "Удалить значение свойства отгрузки sale.shipmentpropertyvalue.delete"
     },
     {
       "method": "sale.shipmentpropertyvalue.get",
@@ -11800,7 +13573,7 @@
       "page": "/api-reference/sale/shipment-property-value/sale-shipment-property-value-get.html",
       "executable": false,
       "deprecated": false,
-      "title": "Получить значения свойства отгрузки по id sale.shipmentpropertyvalue.get"
+      "title": "Получить значение свойства отгрузки по id sale.shipmentpropertyvalue.get"
     },
     {
       "method": "sale.shipmentpropertyvalue.getFields",
@@ -11935,7 +13708,7 @@
       "page": "/api-reference/sale/trade-binding/sale-trade-binding-get-fields.html",
       "executable": false,
       "deprecated": false,
-      "title": "Получить доступные поля заказов из источников sale.tradeBinding.getFields"
+      "title": "Получить поля привязки заказа к источнику sale.tradeBinding.getFields"
     },
     {
       "method": "sale.tradeBinding.list",
@@ -11944,7 +13717,7 @@
       "page": "/api-reference/sale/trade-binding/sale-trade-binding-list.html",
       "executable": false,
       "deprecated": false,
-      "title": "Получить список заказов из источников sale.tradeBinding.list"
+      "title": "Получить список привязок заказов к источникам sale.tradeBinding.list"
     },
     {
       "method": "sale.tradePlatform.getFields",
@@ -12037,6 +13810,42 @@
       "title": "Получить список подписанных документов пользователя sign.b2e.personal.tail"
     },
     {
+      "method": "sign.b2e.provider.add",
+      "scope": "sign.b2e",
+      "kind": "write",
+      "page": "/api-reference/sign/sign-b2e-provider-add.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Добавить провайдера подписи sign.b2e.provider.add"
+    },
+    {
+      "method": "sign.b2e.provider.delete",
+      "scope": "sign.b2e",
+      "kind": "write",
+      "page": "/api-reference/sign/sign-b2e-provider-delete.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Удалить провайдера подписи sign.b2e.provider.delete"
+    },
+    {
+      "method": "sign.b2e.provider.tail",
+      "scope": "sign.b2e",
+      "kind": "write",
+      "page": "/api-reference/sign/sign-b2e-provider-tail.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список провайдеров подписи sign.b2e.provider.tail"
+    },
+    {
+      "method": "sign.b2e.provider.update",
+      "scope": "sign.b2e",
+      "kind": "write",
+      "page": "/api-reference/sign/sign-b2e-provider-update.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Изменить провайдера подписи sign.b2e.provider.update"
+    },
+    {
       "method": "socialnetwork.api.workgroup.get",
       "scope": "socialnetwork",
       "kind": "read",
@@ -12056,7 +13865,7 @@
     },
     {
       "method": "sonet_group.create",
-      "scope": "sonet",
+      "scope": "sonet_group",
       "kind": "write",
       "page": "/api-reference/sonet-group/sonet-group-create.html",
       "executable": false,
@@ -12065,7 +13874,7 @@
     },
     {
       "method": "sonet_group.delete",
-      "scope": "sonet",
+      "scope": "sonet_group",
       "kind": "write",
       "page": "/api-reference/sonet-group/sonet-group-delete.html",
       "executable": false,
@@ -12074,7 +13883,7 @@
     },
     {
       "method": "sonet_group.feature.access",
-      "scope": "sonet",
+      "scope": "sonet_group",
       "kind": "write",
       "page": "/api-reference/sonet-group/sonet-group-feature-access.html",
       "executable": false,
@@ -12083,7 +13892,7 @@
     },
     {
       "method": "sonet_group.get",
-      "scope": "sonet",
+      "scope": "sonet_group",
       "kind": "read",
       "page": "/api-reference/sonet-group/sonet-group-get.html",
       "executable": false,
@@ -12092,7 +13901,7 @@
     },
     {
       "method": "sonet_group.setowner",
-      "scope": "sonet",
+      "scope": "sonet_group",
       "kind": "write",
       "page": "/api-reference/sonet-group/sonet-group-setowner.html",
       "executable": false,
@@ -12101,7 +13910,7 @@
     },
     {
       "method": "sonet_group.update",
-      "scope": "sonet",
+      "scope": "sonet_group",
       "kind": "write",
       "page": "/api-reference/sonet-group/sonet-group-update.html",
       "executable": false,
@@ -12110,7 +13919,7 @@
     },
     {
       "method": "sonet_group.user.add",
-      "scope": "sonet",
+      "scope": "sonet_group",
       "kind": "write",
       "page": "/api-reference/sonet-group/members/sonet-group-user-add.html",
       "executable": false,
@@ -12119,7 +13928,7 @@
     },
     {
       "method": "sonet_group.user.delete",
-      "scope": "sonet",
+      "scope": "sonet_group",
       "kind": "write",
       "page": "/api-reference/sonet-group/members/sonet-group-user-delete.html",
       "executable": false,
@@ -12128,7 +13937,7 @@
     },
     {
       "method": "sonet_group.user.get",
-      "scope": "sonet",
+      "scope": "sonet_group",
       "kind": "read",
       "page": "/api-reference/sonet-group/members/sonet-group-user-get.html",
       "executable": false,
@@ -12137,7 +13946,7 @@
     },
     {
       "method": "sonet_group.user.groups",
-      "scope": "sonet",
+      "scope": "sonet_group",
       "kind": "write",
       "page": "/api-reference/sonet-group/sonet-group-user-groups.html",
       "executable": false,
@@ -12146,7 +13955,7 @@
     },
     {
       "method": "sonet_group.user.invite",
-      "scope": "sonet",
+      "scope": "sonet_group",
       "kind": "write",
       "page": "/api-reference/sonet-group/members/sonet-group-user-invite.html",
       "executable": false,
@@ -12155,7 +13964,7 @@
     },
     {
       "method": "sonet_group.user.request",
-      "scope": "sonet",
+      "scope": "sonet_group",
       "kind": "write",
       "page": "/api-reference/sonet-group/members/sonet-group-user-request.html",
       "executable": false,
@@ -12164,12 +13973,111 @@
     },
     {
       "method": "sonet_group.user.update",
-      "scope": "sonet",
+      "scope": "sonet_group",
       "kind": "write",
       "page": "/api-reference/sonet-group/members/sonet-group-user-update.html",
       "executable": false,
       "deprecated": false,
       "title": "Изменить роль участников группы sonetgroup.user.update"
+    },
+    {
+      "method": "stafftrack.checkin.distance.field.get",
+      "scope": "stafftrack",
+      "kind": "read",
+      "page": "/api-reference/stafftrack/stafftrack-checkin-distance-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле расстояния сотрудника stafftrack.checkin.distance.field.get"
+    },
+    {
+      "method": "stafftrack.checkin.distance.field.list",
+      "scope": "stafftrack",
+      "kind": "read",
+      "page": "/api-reference/stafftrack/stafftrack-checkin-distance-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей расстояния сотрудника stafftrack.checkin.distance.field.list"
+    },
+    {
+      "method": "stafftrack.checkin.distance.get",
+      "scope": "stafftrack",
+      "kind": "read",
+      "page": "/api-reference/stafftrack/stafftrack-checkin-distance-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить расстояние сотрудника по дням stafftrack.checkin.distance.get"
+    },
+    {
+      "method": "stafftrack.checkin.distance.list",
+      "scope": "stafftrack",
+      "kind": "read",
+      "page": "/api-reference/stafftrack/stafftrack-checkin-distance-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить расстояние всех сотрудников по дням stafftrack.checkin.distance.list"
+    },
+    {
+      "method": "stafftrack.checkin.field.get",
+      "scope": "stafftrack",
+      "kind": "read",
+      "page": "/api-reference/stafftrack/stafftrack-checkin-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле отметки чекина stafftrack.checkin.field.get"
+    },
+    {
+      "method": "stafftrack.checkin.field.list",
+      "scope": "stafftrack",
+      "kind": "read",
+      "page": "/api-reference/stafftrack/stafftrack-checkin-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей отметки чекина stafftrack.checkin.field.list"
+    },
+    {
+      "method": "stafftrack.checkin.list",
+      "scope": "stafftrack",
+      "kind": "read",
+      "page": "/api-reference/stafftrack/stafftrack-checkin-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить отметки чекина сотрудников stafftrack.checkin.list"
+    },
+    {
+      "method": "syncconnector.followup.field.get",
+      "scope": "syncconnector",
+      "kind": "read",
+      "page": "/api-reference/telephony/follow-up/syncconnector-followup-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить описание поля Follow-up звонков Битрикс24 Синк syncconnector.followup.field.get"
+    },
+    {
+      "method": "syncconnector.followup.field.list",
+      "scope": "syncconnector",
+      "kind": "read",
+      "page": "/api-reference/telephony/follow-up/syncconnector-followup-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей Follow-up звонков Битрикс24 Синк syncconnector.followup.field.list"
+    },
+    {
+      "method": "syncconnector.followup.get",
+      "scope": "syncconnector",
+      "kind": "read",
+      "page": "/api-reference/telephony/follow-up/syncconnector-followup-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить Follow-up звонка Битрикс24 Синк syncconnector.followup.get"
+    },
+    {
+      "method": "syncconnector.followup.list",
+      "scope": "syncconnector",
+      "kind": "read",
+      "page": "/api-reference/telephony/follow-up/syncconnector-followup-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список Follow-up звонков Битрикс24 Синк syncconnector.followup.list"
     },
     {
       "method": "task.checklistitem.add",
@@ -12197,6 +14105,15 @@
       "executable": false,
       "deprecated": false,
       "title": "Удалить пункт чек-листа task.checklistitem.delete"
+    },
+    {
+      "method": "task.checklistitem.deleteall",
+      "scope": "task",
+      "kind": "write",
+      "page": "/api-reference/tasks/checklist-item/task-checklist-item-delete-all.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Удалить все чек-листы задачи task.checklistitem.deleteall"
     },
     {
       "method": "task.checklistitem.get",
@@ -12628,7 +14545,7 @@
       "page": "/api-reference/tasks/user-field/task-item-user-field-get-fields.html",
       "executable": false,
       "deprecated": false,
-      "title": "Получить поля пользовательского поля task.item.userfield.getfields"
+      "title": "Получить описание параметров пользовательского поля task.item.userfield.getfields"
     },
     {
       "method": "task.item.userfield.getlist",
@@ -13006,7 +14923,7 @@
       "page": "/api-reference/tasks/flow/tasks-flow-flow-activate.html",
       "executable": false,
       "deprecated": false,
-      "title": "Активировать/деактивировать поток tasks.flow.Flow.activate"
+      "title": "Включить или выключить поток tasks.flow.Flow.activate"
     },
     {
       "method": "tasks.flow.Flow.create",
@@ -13015,7 +14932,7 @@
       "page": "/api-reference/tasks/flow/tasks-flow-flow-create.html",
       "executable": false,
       "deprecated": false,
-      "title": "Создать новый поток tasks.flow.Flow.create"
+      "title": "Создать поток tasks.flow.Flow.create"
     },
     {
       "method": "tasks.flow.Flow.delete",
@@ -13042,7 +14959,7 @@
       "page": "/api-reference/tasks/flow/tasks-flow-flow-is-exists.html",
       "executable": false,
       "deprecated": false,
-      "title": "Проверить существование потока tasks.flow.Flow.isExists"
+      "title": "Проверить название потока на уникальность tasks.flow.Flow.isExists"
     },
     {
       "method": "tasks.flow.Flow.pin",
@@ -13061,6 +14978,15 @@
       "executable": false,
       "deprecated": false,
       "title": "Изменить поток tasks.flow.Flow.update"
+    },
+    {
+      "method": "tasks.flow.Team.list",
+      "scope": "task",
+      "kind": "read",
+      "page": "/api-reference/tasks/flow/tasks-flow-team-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить команду потока tasks.flow.Team.list"
     },
     {
       "method": "tasks.task.access.get",
@@ -13576,6 +15502,15 @@
       "title": "Получить шаблон задачи по идентификатору tasks.template.get"
     },
     {
+      "method": "tasks.template.list",
+      "scope": "task",
+      "kind": "read",
+      "page": "/api-reference/tasks/template/tasks-template-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список шаблонов задач tasks.template.list"
+    },
+    {
       "method": "tasks.template.update",
       "scope": "task",
       "kind": "write",
@@ -13693,6 +15628,60 @@
       "title": "Завершить текущий день timeman.close"
     },
     {
+      "method": "timeman.fullreport.comment.field.get",
+      "scope": "timeman",
+      "kind": "read",
+      "page": "/api-reference/timeman/fullreport/timeman-fullreport-comment-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле комментария к рабочему отчету timeman.fullreport.comment.field.get"
+    },
+    {
+      "method": "timeman.fullreport.comment.field.list",
+      "scope": "timeman",
+      "kind": "read",
+      "page": "/api-reference/timeman/fullreport/timeman-fullreport-comment-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей комментария к рабочему отчету timeman.fullreport.comment.field.list"
+    },
+    {
+      "method": "timeman.fullreport.comment.list",
+      "scope": "timeman",
+      "kind": "read",
+      "page": "/api-reference/timeman/fullreport/timeman-fullreport-comment-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список комментариев к рабочим отчетам timeman.fullreport.comment.list"
+    },
+    {
+      "method": "timeman.fullreport.field.get",
+      "scope": "timeman",
+      "kind": "read",
+      "page": "/api-reference/timeman/fullreport/timeman-fullreport-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле рабочего отчета timeman.fullreport.field.get"
+    },
+    {
+      "method": "timeman.fullreport.field.list",
+      "scope": "timeman",
+      "kind": "read",
+      "page": "/api-reference/timeman/fullreport/timeman-fullreport-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей рабочего отчета timeman.fullreport.field.list"
+    },
+    {
+      "method": "timeman.fullreport.list",
+      "scope": "timeman",
+      "kind": "read",
+      "page": "/api-reference/timeman/fullreport/timeman-fullreport-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список рабочих отчетов timeman.fullreport.list"
+    },
+    {
       "method": "timeman.networkrange.check",
       "scope": "timeman",
       "kind": "write",
@@ -13738,13 +15727,40 @@
       "title": "Приостановить текущий рабочий день timeman.pause"
     },
     {
+      "method": "timeman.record.comment.field.get",
+      "scope": "timeman",
+      "kind": "read",
+      "page": "/api-reference/timeman/record/timeman-record-comment-field-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поле комментария к рабочему дню v 3.0 timeman.record.comment.field.get"
+    },
+    {
+      "method": "timeman.record.comment.field.list",
+      "scope": "timeman",
+      "kind": "read",
+      "page": "/api-reference/timeman/record/timeman-record-comment-field-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список полей комментария к рабочему дню v 3.0 timeman.record.comment.field.list"
+    },
+    {
+      "method": "timeman.record.comment.list",
+      "scope": "timeman",
+      "kind": "read",
+      "page": "/api-reference/timeman/record/timeman-record-comment-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список комментариев к рабочим дням v 3.0 timeman.record.comment.list"
+    },
+    {
       "method": "timeman.record.field.get",
       "scope": "timeman",
       "kind": "read",
       "page": "/api-reference/timeman/record/timeman-record-field-get.html",
       "executable": false,
       "deprecated": false,
-      "title": "Получить поле записи о рабочем времени timeman.record.field.get"
+      "title": "Получить поле записи о рабочем времени v 3.0 timeman.record.field.get"
     },
     {
       "method": "timeman.record.field.list",
@@ -13753,7 +15769,7 @@
       "page": "/api-reference/timeman/record/timeman-record-field-list.html",
       "executable": false,
       "deprecated": false,
-      "title": "Получить список полей записи о рабочем времени timeman.record.field.list"
+      "title": "Получить список полей записи о рабочем времени v 3.0 timeman.record.field.list"
     },
     {
       "method": "timeman.record.list",
@@ -13762,7 +15778,7 @@
       "page": "/api-reference/timeman/record/timeman-record-list.html",
       "executable": false,
       "deprecated": false,
-      "title": "Получить список записей о рабочем времени timeman.record.list"
+      "title": "Получить список записей о рабочем времени v 3.0 timeman.record.list"
     },
     {
       "method": "timeman.schedule.get",
@@ -13846,6 +15862,24 @@
       "title": "Установить настройки контроля времени timeman.timecontrol.settings.set"
     },
     {
+      "method": "timeman.worktimerecord.get",
+      "scope": "timeman",
+      "kind": "read",
+      "page": "/api-reference/timeman/record/timeman-worktimerecord-get.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить запись о рабочем времени timeman.worktimerecord.get"
+    },
+    {
+      "method": "timeman.worktimerecord.list",
+      "scope": "timeman",
+      "kind": "read",
+      "page": "/api-reference/timeman/record/timeman-worktimerecord-list.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить список записей о рабочем времени timeman.worktimerecord.list"
+    },
+    {
       "method": "user.access",
       "scope": "базовый",
       "kind": "write",
@@ -13871,6 +15905,24 @@
       "executable": false,
       "deprecated": false,
       "title": "Проверить права администратора user.admin"
+    },
+    {
+      "method": "user.current",
+      "scope": "user",
+      "kind": "write",
+      "page": "/api-reference/user/user-current.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить информацию о текущем пользователе user.current"
+    },
+    {
+      "method": "user.fields",
+      "scope": "user",
+      "kind": "read",
+      "page": "/api-reference/user/user-fields.html",
+      "executable": false,
+      "deprecated": false,
+      "title": "Получить поля пользователя user.fields"
     },
     {
       "method": "user.get",
@@ -14162,7 +16214,7 @@
     },
     {
       "method": "voximplant.callback.start",
-      "scope": "telephony",
+      "scope": "call",
       "kind": "write",
       "page": "/api-reference/telephony/voximplant/voximplant-callback-start.html",
       "executable": false,
@@ -14171,7 +16223,7 @@
     },
     {
       "method": "voximplant.infocall.startwithsound",
-      "scope": "telephony",
+      "scope": "call",
       "kind": "write",
       "page": "/api-reference/telephony/voximplant/voximplant-infocall-start-with-sound.html",
       "executable": false,
@@ -14180,7 +16232,7 @@
     },
     {
       "method": "voximplant.infocall.startwithtext",
-      "scope": "telephony",
+      "scope": "call",
       "kind": "write",
       "page": "/api-reference/telephony/voximplant/voximplant-infocall-start-with-text.html",
       "executable": false,

@@ -11,7 +11,7 @@
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Массив, содержащий список полей, которые необходимо выбрать (смотрите поля объекта catalogproductproperty). Если параметр не передан, будут выбраны все поля",
+      "description": "Массив, содержащий список полей, которые необходимо выбрать (смотрите поля объекта catalogproductproperty). Если параметр не передан, будут выбраны все поля. Неизвестные поля метод пропускает без ошибки, а если в select нет ни одного поля объекта, возвращает все поля",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -33,7 +33,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект для сортировки выбранных свойств в формате {\"field_1\": \"order_1\", ... \"field_N\": \"order_N\"}. Возможные значения для field соответствуют полям объекта catalogproductproperty. Возможные значения для order: - ASC — в порядке возрастания - DESC — в порядке убывания Если параметр не передан, применяется сортировка id ASC",
+      "description": "Объект для сортировки выбранных свойств в формате {\"field_1\": \"order_1\", ... \"field_N\": \"order_N\"}. Возможные значения для field соответствуют полям объекта catalogproductproperty. Возможные значения для order: - ASC — в порядке возрастания - DESC — в порядке убывания Если параметр не передан, применяется сортировка id ASC. Неизвестные поля метод пропускает без ошибки",
       "values": [
         {
           "value": "ASC",
@@ -41,7 +41,7 @@
         },
         {
           "value": "DESC",
-          "title": "в порядке убывания Если параметр не передан, применяется сортировка id ASC"
+          "title": "в порядке убывания"
         }
       ],
       "dynamic": {
@@ -63,6 +63,53 @@
   "source": {
     "file": "api-reference/catalog/product-property/catalog-product-property-list.md"
   },
+  "resultExample": {
+    "result": {
+      "productProperties": [
+        {
+          "iblockId": 25,
+          "id": 295,
+          "name": "Новинка",
+          "propertyType": "L"
+        },
+        {
+          "iblockId": 25,
+          "id": 297,
+          "name": "Лидер продаж",
+          "propertyType": "L"
+        },
+        {
+          "iblockId": 25,
+          "id": 299,
+          "name": "Спецпредложение",
+          "propertyType": "L"
+        },
+        {
+          "iblockId": 25,
+          "id": 431,
+          "name": "Размер",
+          "propertyType": "L"
+        },
+        {
+          "iblockId": 25,
+          "id": 893,
+          "name": "Тип упаковки",
+          "propertyType": "L"
+        }
+      ]
+    },
+    "total": 5,
+    "time": {
+      "start": 1793618255,
+      "finish": 1793618255.448881,
+      "duration": 0.4488809108734131,
+      "processing": 0,
+      "date_start": "2026-11-02T14:17:35+03:00",
+      "date_finish": "2026-11-02T14:17:35+03:00",
+      "operating_reset_at": 1793618820,
+      "operating": 0
+    }
+  },
   "returns": [
     {
       "name": "result",
@@ -72,7 +119,7 @@
       "description": "Корневой объект ответа"
     },
     {
-      "name": "productProperties",
+      "name": "result.productProperties",
       "type": "catalog_product_property[]",
       "base": "array",
       "required": false,
@@ -111,6 +158,7 @@
     "filtrable",
     "hint",
     "iblockId",
+    "id",
     "isRequired",
     "linkIblockId",
     "listType",
@@ -134,7 +182,8 @@
       "propertyType"
     ],
     "filter": {
-      "iblockId": 19
+      "iblockId": 25,
+      "propertyType": "L"
     },
     "order": {
       "id": "ASC"

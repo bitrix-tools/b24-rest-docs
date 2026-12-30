@@ -34,12 +34,15 @@
           }
         },
         "description": null,
+        "groupId": null,
         "id": 15,
+        "isConfirmed": "Y",
         "name": "бронирование 1",
         "resourceIds": [
           1,
           2
-        ]
+        ],
+        "visitStatus": "unknown"
       }
     },
     "time": {
@@ -73,9 +76,12 @@
   "entityFields": [
     "datePeriod",
     "description",
+    "groupId",
     "id",
+    "isConfirmed",
     "name",
-    "resourceIds"
+    "resourceIds",
+    "visitStatus"
   ],
   "requestExample": {
     "id": 15

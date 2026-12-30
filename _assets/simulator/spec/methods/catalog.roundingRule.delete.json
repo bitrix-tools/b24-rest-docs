@@ -4,7 +4,7 @@
   "scope": "catalog",
   "kind": "write",
   "title": "Удалить правило округления цен catalog.roundingRule.delete",
-  "permissions": "администратор",
+  "permissions": "пользователь с правом «Управление типами цен»",
   "params": [
     {
       "name": "id",

@@ -5,30 +5,7 @@
   "kind": "read",
   "title": "Получить поля сделки crm.deal.fields",
   "permissions": "любой пользователь",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Объект в формате: где: - field_n — поле сделки - value_n — информация о поле в формате crmrestfielddescription",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -36,7 +13,7 @@
     "file": "api-reference/crm/deals/crm-deal-fields.md"
   },
   "deprecated": {
-    "successor": "crm.item.fields"
+    "successor": "crm.deal.field.list"
   },
   "resultExample": {
     "result": {

@@ -11,21 +11,21 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор объекта CRM"
+      "description": "Идентификатор сделки или счета. Получить идентификатор можно методом crm.item.list"
     },
     {
       "name": "entityTypeId",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор типа объекта CRM"
+      "description": "Идентификатор типа объекта CRM. Оплаты есть только у двух типов: - 2 — сделка - 31 — счет Для других типов метод возвращает пустой массив"
     },
     {
       "name": "filter",
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Дополнительный фильтр для случаев, когда нужно получить не все оплаты сущности, а по какому-то более специфичному фильтру. Описание формата приведено в параметре filter метода sale.payment.list",
+      "description": "Фильтр по полям оплаты в формате {\"поле\": \"значение\"}. Можно отбирать по полям из ответа метода: id, accountNumber, paid, datePaid, empPaidId, paySystemId, sum, currency, paySystemName. К ключу можно добавить префикс оператора: - = — равно, используется по умолчанию - != — не равно - >, >=, <, <= — больше, больше или равно, меньше, меньше или равно - @ — входит в массив значений Например, {\"paid\":…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -36,7 +36,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Описание формата приведено в параметре order метода sale.payment.list",
+      "description": "Сортировка в формате {\"поле\": \"направление\"}. Поля те же, что в filter. Направление: - ASC — по возрастанию - DESC — по убыванию По умолчанию {\"id\": \"ASC\"}",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -49,13 +49,49 @@
   "source": {
     "file": "api-reference/crm/universal/payment/crm-item-payment-list.md"
   },
+  "resultExample": {
+    "result": [
+      {
+        "id": 1036,
+        "accountNumber": "1049/1",
+        "paid": "Y",
+        "datePaid": "2026-10-28T18:59:33+03:00",
+        "empPaidId": 1,
+        "paySystemId": 11,
+        "sum": 3000,
+        "currency": "RUB",
+        "paySystemName": "Наличные"
+      },
+      {
+        "id": 1037,
+        "accountNumber": "1049/2",
+        "paid": "N",
+        "datePaid": null,
+        "empPaidId": null,
+        "paySystemId": 19,
+        "sum": 3000,
+        "currency": "RUB",
+        "paySystemName": "ЮKassa"
+      }
+    ],
+    "time": {
+      "start": 1793203179,
+      "finish": 1793203179.129769,
+      "duration": 0.12976908683776855,
+      "processing": 0,
+      "date_start": "2026-10-28T18:59:39+03:00",
+      "date_finish": "2026-10-28T18:59:39+03:00",
+      "operating_reset_at": 1793203740,
+      "operating": 0
+    }
+  },
   "returns": [
     {
       "name": "result",
       "type": "sale_order_payment_crm_simple[]",
       "base": "array",
       "required": false,
-      "description": "Массив объектов, содержащий краткую информацию о выбранных оплатах"
+      "description": "Массив оплат объекта CRM (подробное описание). Если оплат нет, возвращается пустой массив"
     },
     {
       "name": "time",
@@ -67,6 +103,17 @@
   ],
   "page": "/api-reference/crm/universal/payment/crm-item-payment-list.html",
   "executable": false,
+  "entityFields": [
+    "accountNumber",
+    "currency",
+    "datePaid",
+    "empPaidId",
+    "id",
+    "paid",
+    "paySystemId",
+    "paySystemName",
+    "sum"
+  ],
   "requestExample": {
     "entityId": 13123,
     "entityTypeId": 2,

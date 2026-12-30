@@ -1,0 +1,106 @@
+{
+  "$v": 1,
+  "method": "catalog.product.type.list",
+  "scope": "catalog",
+  "kind": "read",
+  "title": "Получить список типов товаров catalog.product.type.list",
+  "permissions": "любой пользователь",
+  "params": [
+    {
+      "name": "select",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Массив полей типа, которые нужно вернуть в ответе. Доступные поля: - id — идентификатор типа - name — название типа По умолчанию: все поля. Метод возвращает справочник целиком. Параметры filter, order и pagination не поддерживаются: метод вернет ошибку",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/catalog/product/catalog-product-type-list.md"
+  },
+  "resultExample": {
+    "result": {
+      "items": [
+        {
+          "id": 1,
+          "name": "простой"
+        },
+        {
+          "id": 2,
+          "name": "комплект"
+        },
+        {
+          "id": 3,
+          "name": "товар с предложениями"
+        },
+        {
+          "id": 6,
+          "name": "невалидный товар с предложениями"
+        },
+        {
+          "id": 4,
+          "name": "предложение"
+        },
+        {
+          "id": 5,
+          "name": "предложение без товара"
+        },
+        {
+          "id": 7,
+          "name": "услуга"
+        }
+      ]
+    },
+    "time": {
+      "start": 1792661049,
+      "finish": 1792661049.592025,
+      "duration": 0.5920250415802002,
+      "processing": 0,
+      "date_start": "2026-10-22T12:24:09+03:00",
+      "date_finish": "2026-10-22T12:24:09+03:00",
+      "operating_reset_at": 1792661640,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с данными ответа"
+    },
+    {
+      "name": "result.items",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Массив типов товаров. Описание полей"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/catalog/product/catalog-product-type-list.html",
+  "executable": false,
+  "entityFields": [
+    "id",
+    "name"
+  ],
+  "requestExample": {
+    "select": [
+      "id",
+      "name"
+    ]
+  }
+}

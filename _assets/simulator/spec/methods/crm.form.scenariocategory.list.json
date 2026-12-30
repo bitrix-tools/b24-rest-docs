@@ -1,0 +1,101 @@
+{
+  "$v": 1,
+  "method": "crm.form.scenariocategory.list",
+  "scope": "crm",
+  "kind": "read",
+  "title": "Получить список категорий сценариев CRM-форм crm.form.scenariocategory.list",
+  "permissions": "пользователь с правом на просмотр CRM-форм",
+  "params": [],
+  "defs": {},
+  "requiredConvention": false,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/crm/form/setup/crm-form-scenariocategory-list.md"
+  },
+  "resultExample": {
+    "result": {
+      "items": [
+        {
+          "id": "crm",
+          "title": "Коммуникации с клиентами"
+        },
+        {
+          "id": "booking",
+          "title": "Онлайн-запись"
+        },
+        {
+          "id": "products",
+          "title": "Продажа"
+        },
+        {
+          "id": "social",
+          "title": "Заявки из социальных сетей"
+        },
+        {
+          "id": "crm_automation",
+          "title": "Автозаполнение полей"
+        },
+        {
+          "id": "delivery",
+          "title": "Доставка заказа"
+        },
+        {
+          "id": "events",
+          "title": "Регистрация на мероприятие"
+        },
+        {
+          "id": "crm_filling",
+          "title": "Заполнение CRM"
+        },
+        {
+          "id": "dependency_field",
+          "title": "Формы с зависимыми полями"
+        },
+        {
+          "id": "other",
+          "title": "Прочее"
+        }
+      ]
+    },
+    "time": {
+      "start": 1792593643,
+      "finish": 1792593643.703442,
+      "duration": 0.7034420967102051,
+      "processing": 0,
+      "date_start": "2026-10-21T17:40:43+03:00",
+      "date_finish": "2026-10-21T17:40:43+03:00",
+      "operating_reset_at": 1792594200,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": "unknown",
+      "description": "Объект с данными ответа"
+    },
+    {
+      "name": "items",
+      "type": "object[]",
+      "base": "array",
+      "required": "unknown",
+      "description": "Массив категорий сценариев (подробное описание)"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": "unknown",
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/crm/form/setup/crm-form-scenariocategory-list.html",
+  "executable": false,
+  "entityFields": [
+    "id",
+    "title"
+  ],
+  "requestExample": {}
+}

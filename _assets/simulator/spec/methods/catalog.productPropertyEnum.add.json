@@ -42,14 +42,14 @@
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Внешний идентификатор значения списка. Должен быть уникальным в рамках свойства"
+          "description": "Внешний идентификатор значения списка. Должен быть уникальным в рамках свойства, иначе метод вернет ошибку BX_INVALID_VALUE"
         },
         {
           "name": "def",
           "type": "char",
           "base": "char",
           "required": false,
-          "description": "Признак значения по умолчанию. Допустимые значения: - Y — по умолчанию - N — не по умолчанию",
+          "description": "Признак значения по умолчанию. Допустимые значения: - Y — по умолчанию - N — не по умолчанию По умолчанию — N. Другое значение вызывает ошибку BX_INVALID_VALUE",
           "values": [
             {
               "value": "Y",
@@ -67,7 +67,7 @@
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Индекс сортировки"
+          "description": "Индекс сортировки. По умолчанию — 500. Значение, которое не является числом, метод сохраняет как null без ошибки"
         }
       ]
     }
@@ -108,7 +108,7 @@
       "description": "Корневой объект ответа"
     },
     {
-      "name": "productPropertyEnum",
+      "name": "result.productPropertyEnum",
       "type": "catalog_product_property_enum",
       "base": "any",
       "required": false,

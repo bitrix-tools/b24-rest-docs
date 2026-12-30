@@ -1,0 +1,117 @@
+{
+  "$v": 1,
+  "method": "tasks.flow.Team.list",
+  "scope": "task",
+  "kind": "read",
+  "title": "Получить команду потока tasks.flow.Team.list",
+  "permissions": "пользователь, который видит поток, — администратор Битрикс24, участник потока или сотрудник отдела, указанного в потоке. Если ставить задачи в поток могут все пользователи, поток видят все сотрудники",
+  "params": [
+    {
+      "name": "flowData",
+      "type": "object",
+      "base": "object",
+      "required": true,
+      "description": "Объект с идентификатором потока в поле id, например {\"id\": 517}. Идентификатор вернет метод tasks.flow.Flow.create при создании потока, а для задачи из потока — метод tasks.task.get",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    },
+    {
+      "name": "withNavigation",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Вернуть ли вместе со списком данные постраничной навигации. Возможные значения: - true — метод возвращает объект с полями members и navigation - false — метод возвращает массив сотрудников Значение true можно передать как true, 1, \"1\", \"true\" или \"Y\", остальные значения считаются false. По умолчанию: false",
+      "values": [
+        {
+          "value": "true",
+          "title": "метод возвращает объект с полями members и navigation"
+        },
+        {
+          "value": "false",
+          "title": "метод возвращает массив сотрудников"
+        }
+      ]
+    },
+    {
+      "name": "start",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Смещение от начала списка. Метод возвращает по 50 сотрудников за запрос. Чтобы получить следующую страницу, передайте start = (nextPage − 1) × 50, где nextPage — номер следующей страницы из ответа с withNavigation. По умолчанию: 0"
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/tasks/flow/tasks-flow-team-list.md"
+  },
+  "resultExample": {
+    "result": {
+      "members": [
+        {
+          "id": "1",
+          "name": "Мария Иванова",
+          "avatar": "https://example.bitrix24.ru/upload/resize_cache/main/avatar.jpg",
+          "workPosition": "Руководитель отдела продаж",
+          "pathToProfile": "/company/personal/user/1/"
+        },
+        {
+          "id": "3",
+          "name": "Иван Петров",
+          "avatar": "",
+          "workPosition": "Менеджер по продажам",
+          "pathToProfile": "/company/personal/user/3/"
+        }
+      ],
+      "navigation": {
+        "page": 1,
+        "pageSize": 50,
+        "hasMore": false,
+        "nextPage": null
+      }
+    },
+    "time": {
+      "start": 1795439790,
+      "finish": 1795439790.241665,
+      "duration": 0.24166488647460938,
+      "processing": 0,
+      "date_start": "2026-11-23T16:16:30+03:00",
+      "date_finish": "2026-11-23T16:16:30+03:00"
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Без withNavigation — массив сотрудников команды (подробное описание). С withNavigation: true — объект с полями members и navigation (подробное описание)"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/tasks/flow/tasks-flow-team-list.html",
+  "executable": false,
+  "entityFields": [
+    "avatar",
+    "id",
+    "name",
+    "pathToProfile",
+    "workPosition"
+  ],
+  "requestExample": {
+    "flowData": {
+      "id": 517
+    },
+    "withNavigation": true,
+    "start": 0
+  }
+}

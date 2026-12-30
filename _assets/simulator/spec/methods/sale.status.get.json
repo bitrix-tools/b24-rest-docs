@@ -11,7 +11,7 @@
       "type": "sale_status.id",
       "base": "any",
       "required": true,
-      "description": "Символьный идентификатор статуса"
+      "description": "Символьный идентификатор статуса. Получить идентификаторы можно методом sale.status.list"
     }
   ],
   "defs": {},
@@ -53,7 +53,7 @@
       "type": "sale_status",
       "base": "any",
       "required": false,
-      "description": "Информация о статусе"
+      "description": "Объект с информацией о статусе. Вложен в result. У статусов по умолчанию, например N и F, поле xmlId приходит со значением null"
     },
     {
       "name": "time",

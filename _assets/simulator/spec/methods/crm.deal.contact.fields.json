@@ -5,30 +5,7 @@
   "kind": "read",
   "title": "Получить поля для связи сделка-контакт crm.deal.contact.fields",
   "permissions": "любой пользователь",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Объект в формате: где: - field_n — поле объекта - value_n — информация о поле в формате crmrestfielddescription",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -82,7 +59,7 @@
       "type": "object",
       "base": "object",
       "required": "unknown",
-      "description": "Объект в формате: где: - field_n — поле объекта - value_n — информация о поле в формате crmrestfielddescription"
+      "description": "Объект в формате: где: - field_n — поле объекта - value_n — информация о поле в формате crmrestfielddescription Метод возвращает три поля: - CONTACT_ID (integer) — идентификатор контакта, единственное обязательное поле - IS_PRIMARY (char) — признак основного контакта сделки, Y или N. Основной контакт у сделки один - SORT (integer) — индекс сортировки, задает порядок контакта в карточке сделки"
     },
     {
       "name": "time",

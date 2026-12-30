@@ -4,7 +4,7 @@
   "scope": "catalog",
   "kind": "write",
   "title": "Обновить коллекцию цен товара catalog.price.modify",
-  "permissions": "пользователь с правом «Изменение цены продажи товара»",
+  "permissions": "пользователь с правом «Изменение цены продажи товара» и правом изменять цены товара в инфоблоке каталога",
   "params": [
     {
       "name": "fields",
@@ -98,7 +98,7 @@
       "description": "Корневой элемент ответа"
     },
     {
-      "name": "prices",
+      "name": "result.prices",
       "type": "catalog_price[]",
       "base": "array",
       "required": false,
@@ -132,8 +132,7 @@
           {
             "catalogGroupId": 5,
             "currency": "RUB",
-            "price": 2001,
-            "id": 122
+            "price": 2001
           }
         ]
       }

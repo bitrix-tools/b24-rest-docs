@@ -11,7 +11,7 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Внутренний скоуп лендингов. Он не связан с REST-скоупом landing в названии метода. Значение scope должно соответствовать типу сайта (подробное описание)"
+      "description": "Внутренний скоуп лендингов. Он не связан с REST-скоупом landing в названии метода. Возможные значения: KNOWLEDGE, GROUP, VIBE или прежнее MAINPAGE. Для сайтов типов PAGE, STORE и SMN параметр не передают, для VIBE — не передают или передают VIBE либо MAINPAGE. Для баз знаний KNOWLEDGE и GROUP передайте scope, который совпадает с типом сайта (подробное описание)"
     },
     {
       "name": "id",
@@ -35,7 +35,7 @@
       "COOKIES_COLOR_TEXT": "#fff",
       "COOKIES_POSITION": "bottom_left",
       "COOKIES_MODE": "I",
-      "B24BUTTON_CODE": "https://cdn-ru.bitrix24.ru/b13743910/crm/site_button/loader_1_68znkz.js",
+      "B24BUTTON_CODE": "https://cdn-ru.bitrix24.ru/b1234567/crm/site_button/loader_1_abc123.js",
       "B24BUTTON_COLOR": "site",
       "B24BUTTON_COLOR_VALUE": "#03c1fe",
       "COPYRIGHT_SHOW": "Y",
@@ -49,7 +49,7 @@
       "THEME_CODE": "1construction",
       "THEME_COLOR": "#f7b70b",
       "YACOUNTER_USE": "Y",
-      "YACOUNTER_COUNTER": "73521121",
+      "YACOUNTER_COUNTER": "12345678",
       "ROBOTS_USE": "Y",
       "ROBOTS_CONTENT": "Disallow: /preview/*",
       "CSSBLOCK_USE": "N",
@@ -72,7 +72,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Набор дополнительных полей сайта в формате {\"<КОД_ПОЛЯ>\": \"<ЗНАЧЕНИЕ>\"}. Если доступных полей нет, метод может вернуть null или пустой массив [] (подробное описание)"
+      "description": "Набор дополнительных полей сайта в формате {\"<КОД_ПОЛЯ>\": \"<ЗНАЧЕНИЕ>\"}. Метод возвращает только поля с непустым значением. Если сайт с переданным id не найден или недоступен пользователю, метод возвращает null без ошибки. Для существующего сайта метод возвращает объект: поля SETTINGS_* возвращаются со значениями по умолчанию, даже если их не заполняли.…"
     },
     {
       "name": "time",

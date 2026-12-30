@@ -4,7 +4,7 @@
   "scope": "documentgenerator",
   "kind": "write",
   "title": "Добавить роль documentgenerator.role.add",
-  "permissions": "пользователь с правом на изменение настроек генератора документов",
+  "permissions": "администратор Битрикс24 или пользователь с правом «Изменение» для настроек генератора документов",
   "params": [
     {
       "name": "fields",
@@ -35,14 +35,14 @@
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Символьный код роли"
+          "description": "Символьный код роли. Если не передан, сохраняется пустая строка"
         },
         {
           "name": "permissions",
           "type": "object",
           "base": "object",
           "required": false,
-          "description": "Права роли (подробное описание). Ключи внутри permissions чувствительны к регистру. Передавайте только в верхнем регистре: - SETTINGS, TEMPLATES, DOCUMENTS - MODIFY, VIEW Если передать ключи в нижнем регистре, роль сохранится, но права будут пустыми."
+          "description": "Права роли (подробное описание). Если permissions не передать, все действия получат уровень доступа \"\". Действие, которое не передано внутри permissions, тоже получает уровень \"\""
         }
       ]
     }

@@ -3,7 +3,7 @@
   "method": "timeman.record.field.list",
   "scope": "timeman",
   "kind": "read",
-  "title": "Получить список полей записи о рабочем времени timeman.record.field.list",
+  "title": "Получить список полей записи о рабочем времени v 3.0 timeman.record.field.list",
   "permissions": "любой пользователь",
   "params": [
     {

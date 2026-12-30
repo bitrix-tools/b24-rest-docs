@@ -11,7 +11,7 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор шаблона. Получить идентификатор шаблона можно после создания шаблона или методом получения списка шаблонов"
+      "description": "Идентификатор шаблона. Получить идентификатор шаблона можно после создания шаблона или методом получения списка шаблонов. Метод возвращает и шаблоны, помеченные как удаленные: у них поле isDeleted равно Y"
     }
   ],
   "defs": {},
@@ -23,36 +23,37 @@
   "resultExample": {
     "result": {
       "template": {
-        "id": "57",
-        "name": "SUPPLY_CONTRACT_NEW Template",
+        "id": "325",
+        "name": "Supply contract",
         "region": "ru",
-        "code": "REST_TEMPLATE",
-        "download": "https://mysite.ru/bitrix/services/main/ajax.php?action=documentgenerator.api.template.download&SITE_ID=s1&id=57&ts=0",
+        "code": "TEST_DG_GET",
+        "download": "https://mysite.ru/bitrix/services/main/ajax.php?action=documentgenerator.api.template.download&SITE_ID=s1&id=325&ts=1794393617",
         "active": "Y",
         "moduleId": "rest",
-        "numeratorId": "3",
+        "numeratorId": "1",
         "withStamps": "N",
         "providers": {
           "bitrix\\documentgenerator\\dataprovider\\rest": "bitrix\\documentgenerator\\dataprovider\\rest"
         },
         "users": {
-          "U503": "U503"
+          "UA": "UA"
         },
         "isDeleted": "N",
-        "sort": "700",
-        "createTime": "2026-03-23T16:51:25+03:00",
-        "updateTime": "2026-03-23T17:26:39+03:00",
-        "downloadMachine": "https://mysite.ru/rest/documentgenerator.api.template.download.json?auth=6d53c1690000071b00000844000001f7f0f1075612a492ef6fe0b4127e521b543e4376&token=documentgenerator%7CYWN0aW9uPWRvY3VtZW50Z2VuZXJhdG9yLmFwaS50ZW1wbGF0ZS5kb3dubG9hZCZTSVRFX0lEPXMxJmlkPTU3JnRzPTAmXz00a1NkZTRVdWtNZk1XODVrVlczS2dTc2x5c1lyMmRGag%3D%3D%7CImRvY3VtZW50Z2VuZXJhdG9yLmFwaS50ZW1wbGF0ZS5kb3dubG9hZHxkb2N1bWVudGdlbmVyYXRvcnxZV04wYVc5dVBXUnZZM1Z0Wlc1MFoyVnVaWEpoZEc5eUxtRndhUzUwWlcxd2JHRjBaUzVrYjNkdWJHOWhaQ1pUU1ZSRlgwbEVQWE14Sm1sa1BUVTNKblJ6UFRBbVh6MDBhMU5rWlRSVmRXdE5aazFYT0RWclZsY3pTMmRUYzJ4NWMxbHlNbVJHYWc9PXw2ZDUzYzE2OTAwMDAwNzFiMDAwMDA4NDQwMDAwMDFmN2YwZjEwNzU2MTJhNDkyZWY2ZmUwYjQxMjdlNTIxYjU0M2U0Mzc2Ig%3D%3D.9JnHSEVzH2jcCA1zZA%2BlsYJCTGs6V3dGLNsnjfbnuNs%3D"
+        "sort": "500",
+        "createTime": "2026-11-11T13:38:10+03:00",
+        "updateTime": "2026-11-11T13:40:17+03:00",
+        "timezone": null,
+        "downloadMachine": "https://mysite.ru/rest/1/xxxxxxxxxxxxxxxx/documentgenerator.api.template.download/?token=documentgenerator%7CYWN0aW9uPWRvY3VtZW50Z2VuZXJhdG9yLmFwaS50ZW1wbGF0ZS5kb3dubG9hZCZTSVRFX0lEPXMxJmlkPTMyNSZ0cz0xNzk0MzkzNjE3Jl89S01PNnhjOHFVakZ1QmpjUlI3dXFvS1B4ZmNrME1nZHA%3D%7C..."
       }
     },
     "time": {
-      "start": 1774276994,
-      "finish": 1774276994.504076,
-      "duration": 0.5040760040283203,
+      "start": 1794393619,
+      "finish": 1794393619.555549,
+      "duration": 0.555548906326294,
       "processing": 0,
-      "date_start": "2026-03-23T17:43:14+03:00",
-      "date_finish": "2026-03-23T17:43:14+03:00",
-      "operating_reset_at": 1774277594,
+      "date_start": "2026-11-11T13:40:19+03:00",
+      "date_finish": "2026-11-11T13:40:19+03:00",
+      "operating_reset_at": 1794394200,
       "operating": 0
     }
   },
@@ -81,7 +82,6 @@
     "download",
     "downloadMachine",
     "file",
-    "fileId",
     "id",
     "isDeleted",
     "moduleId",
@@ -90,11 +90,12 @@
     "providers",
     "region",
     "sort",
+    "timezone",
     "updateTime",
     "users",
     "withStamps"
   ],
   "requestExample": {
-    "id": 57
+    "id": 325
   }
 }

@@ -1,0 +1,71 @@
+{
+  "$v": 1,
+  "method": "booking.v1.resource.dateslots.unset",
+  "scope": "booking",
+  "kind": "write",
+  "title": "Удалить расписание ресурса на даты booking.v1.resource.dateslots.unset",
+  "permissions": "любой пользователь",
+  "params": [
+    {
+      "name": "resourceId",
+      "type": "integer",
+      "base": "integer",
+      "required": true,
+      "description": "Идентификатор ресурса. Можно получить методами booking.v1.resource.add и booking.v1.resource.list"
+    },
+    {
+      "name": "dates",
+      "type": "array",
+      "base": "array",
+      "required": true,
+      "description": "Массив дат в формате YYYY-MM-DD, от 1 до 62 элементов. Каждая дата — один раз. Если у даты нет своего расписания, метод ее пропускает без ошибки. Даты с расписанием возвращает метод booking.v1.resource.dateslots.list",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/booking/resource/slots/booking-v1-resource-dateslots-unset.md"
+  },
+  "resultExample": {
+    "result": true,
+    "time": {
+      "start": 1765800000.110214,
+      "finish": 1765800000.204517,
+      "duration": 0.09430289268493652,
+      "processing": 0.05129098892211914,
+      "date_start": "2026-12-15T15:00:00+03:00",
+      "date_finish": "2026-12-15T15:00:00+03:00",
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Корневой элемент ответа, содержит true в случае успеха"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/booking/resource/slots/booking-v1-resource-dateslots-unset.html",
+  "executable": false,
+  "requestExample": {
+    "resourceId": 15,
+    "dates": [
+      "2026-12-31",
+      "2027-01-01"
+    ]
+  }
+}

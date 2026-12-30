@@ -5,76 +5,7 @@
   "kind": "read",
   "title": "Получить список доступных полей стадии канбана tasks.api.scrum.kanban.getFields",
   "permissions": "любой пользователь",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Корневой элемент ответа",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "result.fields",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Описание доступных полей стадии канбана",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "result.fields.name.type",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Тип поля name: string"
-    },
-    {
-      "name": "result.fields.sort.type",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Тип поля sort: integer"
-    },
-    {
-      "name": "result.fields.type.type",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Тип поля type: string"
-    },
-    {
-      "name": "result.fields.sprintId.type",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Тип поля sprintId: integer"
-    },
-    {
-      "name": "result.fields.color.type",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Тип поля color: string"
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",

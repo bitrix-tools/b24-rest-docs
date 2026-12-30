@@ -7,15 +7,64 @@
   "permissions": "пользователь с доступом к модулю База знаний",
   "params": [
     {
+      "name": "filter",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Фильтр списка в формате REST 3.0: массив условий вида [\"поле\", \"оператор\", \"значение\"]. Фильтровать можно только по полю state. Описание поля. Синтаксис фильтра описан в обзоре REST 3.0. По умолчанию возвращаются только активные базы знаний",
+      "ref": "#/defs/filterFields"
+    },
+    {
       "name": "pagination",
       "type": "object",
       "base": "object",
       "required": false,
       "description": "Объект постраничной навигации. Описание структуры объекта",
       "ref": "#/defs/paginationFields"
+    },
+    {
+      "name": "select",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Список полей базы знаний, которые нужно вернуть в ответе, например [\"id\",\"name\",\"state\"]. Имена полей совпадают с полями ответа. По умолчанию возвращаются все поля",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
     }
   ],
   "defs": {
+    "filterFields": {
+      "dynamic": {
+        "allowed": false,
+        "ufAllowed": true,
+        "note": "Пользовательские поля UF_* в схеме не описаны"
+      },
+      "fields": [
+        {
+          "name": "state",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Состояние базы знаний. Поддерживаются операторы = и in. Возможные значения: - live — активная база знаний - archived — база знаний в архиве - trashed — база знаний в корзине. Возвращаются только базы знаний, для которых у пользователя есть право «Администрирование» По умолчанию: live. Условие по state можно указывать только на верхнем уровне фильтра, не внутри логики or и не в отрицании",
+          "values": [
+            {
+              "value": "live",
+              "title": "активная база знаний"
+            },
+            {
+              "value": "archived",
+              "title": "база знаний в архиве"
+            },
+            {
+              "value": "trashed",
+              "title": "база знаний в корзине"
+            }
+          ]
+        }
+      ]
+    },
     "paginationFields": {
       "dynamic": {
         "allowed": false,
@@ -28,14 +77,14 @@
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Размер страницы. Допустимые значения: от 1 до 200 По умолчанию: 50"
+          "description": "Размер страницы. Допустимые значения: от 1 до 200 По умолчанию: 50. Значение приводится к целому числу. Значения больше 200 уменьшаются до 200; нулевое, отрицательное или нечисловое значение заменяется на 50 без ошибки валидации"
         },
         {
           "name": "afterCursor",
           "type": "object",
           "base": "object",
           "required": false,
-          "description": "Курсор следующей страницы. Передавайте значение nextCursor из предыдущего ответа. Описание структуры объекта"
+          "description": "Курсор следующей страницы. Передавайте значение result.nextCursor из предыдущего ответа. Описание структуры объекта. По умолчанию: первая страница. Если курсор не содержит оба поля position и id или передан не объектом, он игнорируется без ошибки валидации"
         }
       ]
     }
@@ -47,31 +96,46 @@
   },
   "resultExample": {
     "result": {
+      "nextCursor": null,
       "items": [
         {
-          "id": 1,
-          "name": "Продуктовая документация",
+          "id": 9,
+          "name": "База знаний 1",
           "position": 100,
-          "policyLevel": "view",
+          "policyLevel": "private",
+          "accessLevel": "full",
+          "state": "live",
+          "isArchived": false,
           "createdBy": 1,
+          "createdAt": "2026-06-23T22:01:03+03:00",
           "updatedBy": 1,
-          "createdAt": "2026-04-20T12:00:00Z",
-          "updatedAt": "2026-04-21T09:15:30Z"
+          "updatedAt": "2026-06-23T22:05:39+03:00",
+          "markdownDescription": null
+        },
+        {
+          "id": 7,
+          "name": "База знаний 2",
+          "position": 100,
+          "policyLevel": "private",
+          "accessLevel": "full",
+          "state": "live",
+          "isArchived": false,
+          "createdBy": 1,
+          "createdAt": "2026-06-22T12:16:33+03:00",
+          "updatedBy": 1,
+          "updatedAt": "2026-06-22T12:16:33+03:00",
+          "markdownDescription": null
         }
-      ],
-      "nextCursor": {
-        "position": 100,
-        "id": 1
-      }
+      ]
     },
     "time": {
-      "start": 1780639200,
-      "finish": 1780639200.224321,
-      "duration": 0.2243211269378662,
-      "processing": 0.18721413612365723,
-      "date_start": "2026-06-19T10:00:00+03:00",
-      "date_finish": "2026-06-19T10:00:00+03:00",
-      "operating_reset_at": 1780639800,
+      "start": 1791206039,
+      "finish": 1791206039.885758,
+      "duration": 0.8857579231262207,
+      "processing": 0,
+      "date_start": "2026-10-05T16:13:59+03:00",
+      "date_finish": "2026-10-05T16:13:59+03:00",
+      "operating_reset_at": 1791206639,
       "operating": 0
     }
   },
@@ -81,102 +145,119 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект со списком баз знаний"
+      "description": "Объект со списком баз знаний и курсором"
     },
     {
-      "name": "items",
+      "name": "result.items",
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Список баз знаний, доступных пользователю"
+      "description": "Массив объектов баз знаний, доступных пользователю"
     },
     {
-      "name": "items[]",
-      "type": "object",
-      "base": "object",
-      "required": false,
-      "description": "Объект базы знаний"
-    },
-    {
-      "name": "id",
+      "name": "result.items[].id",
       "type": "integer",
       "base": "integer",
       "required": false,
       "description": "Идентификатор базы знаний"
     },
     {
-      "name": "name",
+      "name": "result.items[].name",
       "type": "string",
       "base": "string",
       "required": false,
       "description": "Название базы знаний"
     },
     {
-      "name": "position",
+      "name": "result.items[].position",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Позиция базы знаний в общем списке"
+      "description": "Позиция базы знаний в списке"
     },
     {
-      "name": "policyLevel",
+      "name": "result.items[].policyLevel",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Базовая политика доступа базы знаний. Возможные значения: - none — нет доступа - view — просмотр - manage — редактирование - moderate — администрирование",
-      "values": [
-        {
-          "value": "none",
-          "title": "нет доступа"
-        },
-        {
-          "value": "view",
-          "title": "просмотр"
-        },
-        {
-          "value": "manage",
-          "title": "редактирование"
-        },
-        {
-          "value": "moderate",
-          "title": "администрирование"
-        }
-      ]
+      "description": "Код политики доступа базы знаний, например private или portal. Уровень доступа текущего пользователя возвращается отдельно в accessLevel"
     },
     {
-      "name": "createdBy",
+      "name": "result.items[].accessLevel",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Код уровня доступа текущего пользователя к базе знаний. В примере — full"
+    },
+    {
+      "name": "result.items[].state",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Состояние базы знаний: live — активная, archived — в архиве, trashed — в корзине"
+    },
+    {
+      "name": "result.items[].isArchived",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "true — база знаний архивирована, false — не архивирована"
+    },
+    {
+      "name": "result.items[].createdBy",
       "type": "integer",
       "base": "integer",
       "required": false,
       "description": "Идентификатор автора базы знаний"
     },
     {
-      "name": "updatedBy",
+      "name": "result.items[].updatedBy",
       "type": "integer",
       "base": "integer",
       "required": false,
       "description": "Идентификатор последнего редактора базы знаний"
     },
     {
-      "name": "createdAt",
+      "name": "result.items[].createdAt",
       "type": "datetime",
       "base": "datetime",
       "required": false,
-      "description": "Дата и время создания базы знаний в UTC"
+      "description": "Дата и время создания в формате ISO 8601 с часовым поясом"
     },
     {
-      "name": "updatedAt",
+      "name": "result.items[].updatedAt",
       "type": "datetime",
       "base": "datetime",
       "required": false,
-      "description": "Дата и время последнего изменения базы знаний в UTC"
+      "description": "Дата и время последнего изменения в формате ISO 8601 с часовым поясом"
     },
     {
-      "name": "nextCursor",
+      "name": "result.items[].markdownDescription",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Дополнительное описание Markdown. В приведенном ответе — null"
+    },
+    {
+      "name": "result.nextCursor",
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Курсор следующей страницы или null, если страниц больше нет"
+      "description": "Курсор следующей страницы. null означает, что страниц больше нет"
+    },
+    {
+      "name": "result.nextCursor.position",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Позиция последней базы знаний на странице. Присутствует, если nextCursor не равен null"
+    },
+    {
+      "name": "result.nextCursor.id",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Идентификатор последней базы знаний на странице. Присутствует, если nextCursor не равен null"
     },
     {
       "name": "time",
@@ -189,14 +270,8 @@
   "page": "/api-reference/note/collection/note-collection-list.html",
   "executable": false,
   "entityFields": [
-    "createdAt",
-    "createdBy",
-    "id",
     "name",
-    "policyLevel",
-    "position",
-    "updatedAt",
-    "updatedBy"
+    "position"
   ],
   "requestExample": {
     "pagination": {

@@ -4,14 +4,14 @@
   "scope": "crm",
   "kind": "write",
   "title": "Удалить воронку crm.category.delete",
-  "permissions": "любой пользователь с административным доступом к разделу CRM",
+  "permissions": "пользователь с правом на управление воронками. Для смарт-процесса цифрового рабочего места право проверяется в рамках этого рабочего места",
   "params": [
     {
       "name": "entityTypeId",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор системного или пользовательского типа сущности CRM у которой будет удалена воронка"
+      "description": "Идентификатор системного или пользовательского типа объекта CRM, для которого будет удалена воронка. Тип объекта должен поддерживать воронки: список поддерживаемых объектов"
     },
     {
       "name": "id",
@@ -26,6 +26,9 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/universal/category/crm-category-delete.md"
+  },
+  "deprecated": {
+    "successor": null
   },
   "resultExample": {
     "result": null,

@@ -11,14 +11,14 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Имя поля, описание которого нужно получить. Доступные поля: - id — идентификатор письма - mailboxId — идентификатор почтового ящика - mailboxEmail — электронная почта почтового ящика - subject — тема письма - from — отправитель - to — получатели - cc — получатели копии - date — дата письма - isSeen — признак прочтения - hasAttachments — признак вложений - url — ссылка на письмо - bindings — связи…"
+      "description": "Имя поля, описание которого нужно получить. Имя чувствительно к регистру: subject, а не SUBJECT. Доступные поля: - id — идентификатор письма - mailboxId — идентификатор почтового ящика - mailboxEmail — электронная почта почтового ящика - subject — тема письма - from — отправитель - to — получатели - cc — получатели копии - date — дата письма - isSeen — признак прочтения - hasAttachments — признак…"
     },
     {
       "name": "select",
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Список полей описания, которые нужно вернуть в ответе. Доступные поля: - name — имя поля - type — тип данных - title — заголовок - description — описание - validationRules — правила валидации - requiredGroups — группы обязательности - filterable — признак доступности в фильтре - sortable — признак доступности в сортировке - editable — признак редактируемости - multiple — признак множественного зна…",
+      "description": "Список полей описания, которые нужно вернуть в ответе. Доступные поля: - name — имя поля - type — тип данных - title — заголовок - description — описание - validationRules — правила валидации - requiredGroups — группы обязательности - filterable — признак доступности в фильтре - sortable — признак доступности в сортировке - editable — признак редактируемости - editableGroups — группы редактируемос…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -63,7 +63,91 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект с описанием поля. Структура ответа зависит от select"
+      "description": "Объект с описанием поля. Состав ключей зависит от select"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Имя поля"
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Тип данных: int, string, bool или array"
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Заголовок поля. Совпадает с именем поля"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Описание поля. У полей письма приходит null"
+    },
+    {
+      "name": "validationRules",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Правила валидации. У полей письма пустой массив []"
+    },
+    {
+      "name": "requiredGroups",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Группы обязательности. У полей письма приходит null"
+    },
+    {
+      "name": "filterable",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Можно ли использовать поле в фильтре. У полей письма false"
+    },
+    {
+      "name": "sortable",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Можно ли сортировать по полю. У полей письма false"
+    },
+    {
+      "name": "editable",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Можно ли изменять поле. У полей письма false"
+    },
+    {
+      "name": "editableGroups",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Группы редактируемости. У полей письма приходит null"
+    },
+    {
+      "name": "multiple",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Множественное ли поле. У полей письма false"
+    },
+    {
+      "name": "elementType",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Тип элемента для составных полей. У полей письма приходит null"
     },
     {
       "name": "time",

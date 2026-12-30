@@ -1,7 +1,7 @@
 {
   "$v": 1,
   "method": "sonet_group.get",
-  "scope": "sonet",
+  "scope": "sonet_group",
   "kind": "read",
   "title": "Получить список групп и проектов sonetgroup.get",
   "permissions": "любой пользователь",
@@ -19,7 +19,7 @@
         },
         {
           "value": "DESC",
-          "title": "сортировка по убыванию По умолчанию — ID:'DESC'"
+          "title": "сортировка по убыванию"
         }
       ],
       "dynamic": {

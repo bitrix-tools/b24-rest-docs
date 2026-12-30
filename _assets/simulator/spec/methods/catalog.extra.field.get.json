@@ -1,0 +1,91 @@
+{
+  "$v": 1,
+  "method": "catalog.extra.field.get",
+  "scope": "catalog",
+  "kind": "read",
+  "title": "Получить поле наценки catalog.extra.field.get",
+  "permissions": "любой пользователь",
+  "params": [
+    {
+      "name": "name",
+      "type": "string",
+      "base": "string",
+      "required": true,
+      "description": "Имя поля, описание которого нужно получить. Доступные поля: - id — идентификатор наценки - name — название наценки - percentage — величина наценки в процентах"
+    },
+    {
+      "name": "select",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Массив строк с именами свойств описания, которые нужно вернуть в ответе. По умолчанию: все свойства описания. Значение [\"*\"] не поддерживается. Доступные поля: - name — имя поля - type — тип данных - title — заголовок - description — описание - validationRules — правила валидации - requiredGroups — группы обязательности - filterable — признак доступности в фильтре - sortable — признак доступности…",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/catalog/extra/catalog-extra-field-get.md"
+  },
+  "resultExample": {
+    "result": {
+      "item": {
+        "name": "percentage",
+        "type": "float",
+        "title": "percentage"
+      }
+    },
+    "time": {
+      "start": 1792668087,
+      "finish": 1792668087.710391,
+      "duration": 0.7103910446166992,
+      "processing": 0,
+      "date_start": "2026-10-22T14:21:27+03:00",
+      "date_finish": "2026-10-22T14:21:27+03:00",
+      "operating_reset_at": 1792668660,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с данными ответа"
+    },
+    {
+      "name": "result.item",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Описание поля. Свойства объекта зависят от select"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/catalog/extra/catalog-extra-field-get.html",
+  "executable": false,
+  "entityFields": [
+    "name",
+    "title",
+    "type"
+  ],
+  "requestExample": {
+    "name": "percentage",
+    "select": [
+      "name",
+      "type",
+      "title"
+    ]
+  }
+}

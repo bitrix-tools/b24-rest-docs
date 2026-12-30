@@ -3,7 +3,7 @@
   "method": "crm.lead.userfield.get",
   "scope": "crm",
   "kind": "read",
-  "title": "Получить пользовательское поле лидов по id crm.lead.userfield.get",
+  "title": "Получить пользовательское поле лидов по ID crm.lead.userfield.get",
   "permissions": "пользователь с правом чтения лидов",
   "params": [
     {
@@ -11,7 +11,7 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор пользовательского поля, привязанного к лиду. Идентификатор можно получить с помощью методов crm.lead.userfield.add или crm.lead.userfield.list"
+      "description": "Положительный идентификатор пользовательского поля лидов. Идентификатор можно получить с помощью методов crm.lead.userfield.add или crm.lead.userfield.list"
     }
   ],
   "defs": {},
@@ -20,9 +20,12 @@
   "source": {
     "file": "api-reference/crm/leads/userfield/crm-lead-userfield-get.md"
   },
+  "deprecated": {
+    "successor": "crm.lead.field.custom.get"
+  },
   "resultExample": {
     "result": {
-      "ID": "6997",
+      "ID": "399",
       "ENTITY_ID": "CRM_LEAD",
       "FIELD_NAME": "UF_CRM_HELLO_WORLD",
       "USER_TYPE_ID": "string",
@@ -43,119 +46,24 @@
         "DEFAULT_VALUE": "Привет, мир! Значение по умолчанию (изменено)"
       },
       "EDIT_FORM_LABEL": {
-        "ar": "",
-        "br": "",
-        "de": "Hallo, Welt! Bearbeiten (geändert)",
         "en": "Hello, World! Edit (changed)",
-        "fr": "",
-        "hi": "",
-        "id": "",
-        "in": "",
-        "it": "",
-        "ja": "",
-        "kz": "",
-        "la": "",
-        "ms": "",
-        "pl": "",
-        "ru": "Привет, мир! Редактировать (изменено)",
-        "sc": "",
-        "tc": "",
-        "th": "",
-        "tr": "",
-        "ua": "",
-        "vn": ""
+        "ru": "Привет, мир! Редактировать (изменено)"
       },
       "LIST_COLUMN_LABEL": {
-        "ar": "",
-        "br": "",
-        "de": "Hallo, Welt! Spalte (geändert)",
         "en": "Hello, World! Column (changed)",
-        "fr": "",
-        "hi": "",
-        "id": "",
-        "in": "",
-        "it": "",
-        "ja": "",
-        "kz": "",
-        "la": "",
-        "ms": "",
-        "pl": "",
-        "ru": "Привет, мир! Колонка (изменено)",
-        "sc": "",
-        "tc": "",
-        "th": "",
-        "tr": "",
-        "ua": "",
-        "vn": ""
+        "ru": "Привет, мир! Колонка (изменено)"
       },
       "LIST_FILTER_LABEL": {
-        "ar": "Привет, мир! Фильтр (изменено)",
-        "br": "Привет, мир! Фильтр (изменено)",
-        "de": "Привет, мир! Фильтр (изменено)",
         "en": "Привет, мир! Фильтр (изменено)",
-        "fr": "Привет, мир! Фильтр (изменено)",
-        "hi": "Привет, мир! Фильтр (изменено)",
-        "id": "Привет, мир! Фильтр (изменено)",
-        "in": "Привет, мир! Фильтр (изменено)",
-        "it": "Привет, мир! Фильтр (изменено)",
-        "ja": "Привет, мир! Фильтр (изменено)",
-        "kz": "Привет, мир! Фильтр (изменено)",
-        "la": "Привет, мир! Фильтр (изменено)",
-        "ms": "Привет, мир! Фильтр (изменено)",
-        "pl": "Привет, мир! Фильтр (изменено)",
-        "ru": "Привет, мир! Фильтр (изменено)",
-        "sc": "Привет, мир! Фильтр (изменено)",
-        "tc": "Привет, мир! Фильтр (изменено)",
-        "th": "Привет, мир! Фильтр (изменено)",
-        "tr": "Привет, мир! Фильтр (изменено)",
-        "ua": "Привет, мир! Фильтр (изменено)",
-        "vn": "Привет, мир! Фильтр (изменено)"
+        "ru": "Привет, мир! Фильтр (изменено)"
       },
       "ERROR_MESSAGE": {
-        "ar": "",
-        "br": "",
-        "de": "Hallo, Welt! Fehler (geändert)",
         "en": "Hello, World! Error (changed)",
-        "fr": "",
-        "hi": "",
-        "id": "",
-        "in": "",
-        "it": "",
-        "ja": "",
-        "kz": "",
-        "la": "",
-        "ms": "",
-        "pl": "",
-        "ru": "Привет, мир! Ошибка (изменено)",
-        "sc": "",
-        "tc": "",
-        "th": "",
-        "tr": "",
-        "ua": "",
-        "vn": ""
+        "ru": "Привет, мир! Ошибка (изменено)"
       },
       "HELP_MESSAGE": {
-        "ar": "",
-        "br": "",
-        "de": "Hallo, Welt! Hilfe (geändert)",
         "en": "Hello, World! Help (changed)",
-        "fr": "",
-        "hi": "",
-        "id": "",
-        "in": "",
-        "it": "",
-        "ja": "",
-        "kz": "",
-        "la": "",
-        "ms": "",
-        "pl": "",
-        "ru": "Привет, мир! Помощь (изменено)",
-        "sc": "",
-        "tc": "",
-        "th": "",
-        "tr": "",
-        "ua": "",
-        "vn": ""
+        "ru": "Привет, мир! Помощь (изменено)"
       }
     },
     "time": {
@@ -175,7 +83,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа, содержит информацию о полях пользовательского поля. Итоговый перечень полей зависит от типа поля, подробное описание полей можно найти в методе crm.lead.userfield.add"
+      "description": "Описание пользовательского поля (подробное описание)"
     },
     {
       "name": "time",
@@ -187,26 +95,6 @@
   ],
   "page": "/api-reference/crm/leads/userfield/crm-lead-userfield-get.html",
   "executable": false,
-  "entityFields": [
-    "EDIT_FORM_LABEL",
-    "EDIT_IN_LIST",
-    "ERROR_MESSAGE",
-    "FIELD_NAME",
-    "HELP_MESSAGE",
-    "IS_SEARCHABLE",
-    "LABEL",
-    "LIST",
-    "LIST_COLUMN_LABEL",
-    "LIST_FILTER_LABEL",
-    "MANDATORY",
-    "MULTIPLE",
-    "SETTINGS",
-    "SHOW_FILTER",
-    "SHOW_IN_LIST",
-    "SORT",
-    "USER_TYPE_ID",
-    "XML_ID"
-  ],
   "requestExample": {
     "id": 399
   }

@@ -3,7 +3,7 @@
   "method": "imopenlines.crm.message.add",
   "scope": "imopenlines",
   "kind": "write",
-  "title": "Отправить сообщение в открытую линию imopenlines.crm.message.add",
+  "title": "Отправить сообщение в чат элемента CRM imopenlines.crm.message.add",
   "permissions": "пользователь с правом чтения элемента CRM, к которому привязан чат",
   "params": [
     {
@@ -11,7 +11,7 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Тип объекта CRM: - lead — лид - deal — сделка - company — компания - contact — контакт"
+      "description": "Тип объекта CRM: - lead — лид - deal — сделка - company — компания - contact — контакт Регистр не учитывается"
     },
     {
       "name": "CRM_ENTITY",
@@ -32,7 +32,7 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор чата открытой линии, который связан с элементом CRM. Идентификатор чата можно получить с помощью метода imopenlines.crm.chat.get или imopenlines.dialog.get"
+      "description": "Идентификатор чата открытой линии, который связан с элементом CRM. В чате должен идти диалог: оператор взял его в работу, диалог не закрыт и не ожидает ответа клиента. Идентификатор чата можно получить с помощью метода imopenlines.crm.chat.get или imopenlines.dialog.get"
     },
     {
       "name": "MESSAGE",
@@ -61,6 +61,22 @@
       "operating": 0
     }
   },
+  "returns": [
+    {
+      "name": "result",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Идентификатор созданного сообщения в чате"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
   "page": "/api-reference/imopenlines/openlines/messages/imopenlines-crm-message-add.html",
   "executable": false,
   "requestExample": {

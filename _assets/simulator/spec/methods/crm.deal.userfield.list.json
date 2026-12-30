@@ -10,8 +10,8 @@
       "name": "filter",
       "type": "object",
       "base": "object",
-      "required": "unknown",
-      "description": "Объект формата: - field_n — название поля, по которому будет отфильтрована выборка пользовательских полей - value_n — значение фильтра Все условия по отдельным полям соединяются с помощью AND. Смотрите ниже список доступных полей для фильтрации",
+      "required": false,
+      "description": "Объект формата: - field_n — поле для фильтрации - value_n — значение фильтра Если filter не передан, метод вернет все пользовательские поля сделок. Все условия по отдельным полям соединяются с помощью AND. Поддерживается только точное совпадение: условия с префиксами >, <, !, % и условия с массивом значений метод игнорирует без ошибки. Смотрите ниже список доступных полей для фильтрации",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -21,8 +21,8 @@
       "name": "order",
       "type": "object",
       "base": "object",
-      "required": "unknown",
-      "description": "Объект формата: - field_n — название поля, по которому будет произведена сортировка выборки элементов - value_n — значение типа string, равное: - ASC — сортировка по возрастанию - DESC — сортировка по убыванию Список доступных полей для сортировки: - ID — идентификатор пользовательского поля - FIELD_NAME — код пользовательского поля - USER_TYPE_ID — тип пользовательского поля - XML_ID — внешний ко…",
+      "required": false,
+      "description": "Объект формата: - field_n — поле для сортировки - value_n — значение типа string, равное: - ASC — сортировка по возрастанию - DESC — сортировка по убыванию Список доступных полей для сортировки: - ID — идентификатор пользовательского поля - FIELD_NAME — имя поля с префиксом UF_CRM_ - USER_TYPE_ID — тип пользовательского поля - XML_ID — внешний код - SORT — индекс сортировки По умолчанию:",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -30,10 +30,13 @@
     }
   ],
   "defs": {},
-  "requiredConvention": false,
+  "requiredConvention": true,
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/deals/user-defined-fields/crm-deal-userfield-list.md"
+  },
+  "deprecated": {
+    "successor": "crm.deal.field.custom.list"
   },
   "resultExample": {
     "result": [
@@ -45,7 +48,7 @@
         "XML_ID": null,
         "SORT": "100",
         "MULTIPLE": "Y",
-        "MANDATORY": "N",
+        "MANDATORY": "Y",
         "SHOW_FILTER": "I",
         "SHOW_IN_LIST": "Y",
         "EDIT_IN_LIST": "Y",
@@ -67,7 +70,7 @@
         "XML_ID": null,
         "SORT": "150",
         "MULTIPLE": "Y",
-        "MANDATORY": "N",
+        "MANDATORY": "Y",
         "SHOW_FILTER": "E",
         "SHOW_IN_LIST": "Y",
         "EDIT_IN_LIST": "Y",
@@ -129,7 +132,7 @@
         "XML_ID": null,
         "SORT": "150",
         "MULTIPLE": "Y",
-        "MANDATORY": "N",
+        "MANDATORY": "Y",
         "SHOW_FILTER": "E",
         "SHOW_IN_LIST": "Y",
         "EDIT_IN_LIST": "Y",
@@ -157,7 +160,7 @@
         "XML_ID": null,
         "SORT": "1",
         "MULTIPLE": "Y",
-        "MANDATORY": "N",
+        "MANDATORY": "Y",
         "SHOW_FILTER": "N",
         "SHOW_IN_LIST": "Y",
         "EDIT_IN_LIST": "Y",
@@ -229,36 +232,9 @@
         "LIST_FILTER_LABEL": "БРОНИРОВАНИЕ ПЕРЕГОВОРОК",
         "ERROR_MESSAGE": null,
         "HELP_MESSAGE": null
-      },
-      {
-        "ID": "6997",
-        "ENTITY_ID": "CRM_DEAL",
-        "FIELD_NAME": "UF_CRM_HELLO_WORLD",
-        "USER_TYPE_ID": "string",
-        "XML_ID": null,
-        "SORT": "2000",
-        "MULTIPLE": "Y",
-        "MANDATORY": "N",
-        "SHOW_FILTER": "N",
-        "SHOW_IN_LIST": "Y",
-        "EDIT_IN_LIST": "N",
-        "IS_SEARCHABLE": "N",
-        "SETTINGS": {
-          "SIZE": 20,
-          "ROWS": 10,
-          "REGEXP": "",
-          "MIN_LENGTH": 0,
-          "MAX_LENGTH": 0,
-          "DEFAULT_VALUE": "Привет, мир! Значение по умолчанию (изменено)"
-        },
-        "EDIT_FORM_LABEL": "Привет, мир! Редактировать (изменено)",
-        "LIST_COLUMN_LABEL": "Привет, мир! Колонка (изменено)",
-        "LIST_FILTER_LABEL": "Привет, мир! Фильтр (изменено)",
-        "ERROR_MESSAGE": "Привет, мир! Ошибка (изменено)",
-        "HELP_MESSAGE": "Привет, мир! Помощь (изменено)"
       }
     ],
-    "total": 5,
+    "total": 4,
     "time": {
       "start": 1753793143.219832,
       "finish": 1753793143.529472,
@@ -273,23 +249,23 @@
   "returns": [
     {
       "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Корневой элемент ответа, содержит список пользовательских полей. Структура отдельно взятого пользовательского поля зависит от его типа. Поля EDIT_FORM_LABEL, LIST_COLUMN_LABEL, LIST_FILTER_LABEL, ERROR_MESSAGE, HELP_MESSAGE отдаются либо в виде string при передаче filter.LANG, либо не отдаются вовсе"
+      "type": "object[]",
+      "base": "array",
+      "required": false,
+      "description": "Массив пользовательских полей сделок (подробное описание). Если подходящих полей нет — пустой массив []. Постраничной навигации у метода нет: все подходящие поля приходят одним ответом, параметр start не учитывается"
     },
     {
       "name": "total",
       "type": "integer",
       "base": "integer",
-      "required": "unknown",
-      "description": "Количество найденных пользовательских полей"
+      "required": false,
+      "description": "Количество найденных пользовательских полей. Совпадает с длиной массива result"
     },
     {
       "name": "time",
       "type": "time",
       "base": "object",
-      "required": "unknown",
+      "required": false,
       "description": "Информация о времени выполнения запроса"
     }
   ],

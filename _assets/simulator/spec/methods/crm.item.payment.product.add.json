@@ -4,28 +4,28 @@
   "scope": "crm",
   "kind": "write",
   "title": "Добавить товарную позицию в оплату crm.item.payment.product.add",
-  "permissions": "пользователь с правом «Изменение» для объекта CRM, к которому относится оплата",
+  "permissions": "пользователь с правом «Изменение» для объекта CRM, к которому относится оплата. Оплата не должна быть оплачена",
   "params": [
     {
       "name": "paymentId",
       "type": "sale_order_payment.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор оплаты. Можно получить с помощью метода sale.payment.list"
+      "description": "Идентификатор оплаты. Получить идентификаторы оплат объекта CRM можно методом crm.item.payment.list"
     },
     {
       "name": "rowId",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор товарной позиции в объекте CRM, к которому относится оплата. Можно получить с помощью метода crm.item.productrow.list"
+      "description": "Идентификатор товарной строки сделки или счета, к которым относится оплата. Получить его можно методом crm.item.productrow.list — поле id в ответе"
     },
     {
       "name": "quantity",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Количество товара. Значение должно быть больше нуля и не превышать остаток, который еще не распределен по оплатам заказа"
+      "description": "Количество товара — целое число от 1 до нераспределенного остатка товарной строки. Остаток — это количество в товарной строке минус количество этого товара во всех оплатах заказа. Если товар уже полностью распределен по другим оплатам, метод вернет ошибку Товар не найден"
     }
   ],
   "defs": {},
@@ -34,13 +34,24 @@
   "source": {
     "file": "api-reference/crm/universal/payment/products-in-payment/crm-item-payment-product-add.md"
   },
+  "resultExample": {
+    "result": 1193,
+    "time": {
+      "start": 1716276648.349503,
+      "finish": 1716276649.261574,
+      "duration": 0.9120709896087646,
+      "processing": 0.6422691345214844,
+      "date_start": "2024-05-21T10:30:48+03:00",
+      "date_finish": "2024-05-21T10:30:49+03:00"
+    }
+  },
   "returns": [
     {
       "name": "result",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Идентификатор товарной позиции в оплате"
+      "description": "Идентификатор созданной товарной позиции в оплате. Используйте его в методах crm.item.payment.product.setQuantity и crm.item.payment.product.delete"
     },
     {
       "name": "time",

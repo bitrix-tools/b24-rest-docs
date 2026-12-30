@@ -41,7 +41,7 @@
         },
         {
           "value": "desc",
-          "title": "в порядке убывания По умолчанию результаты сортируются по возрастанию значения п"
+          "title": "в порядке убывания"
         }
       ],
       "dynamic": {
@@ -62,6 +62,9 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/timeline/activities/activity-base/crm-activity-list.md"
+  },
+  "deprecated": {
+    "successor": "crm.activity.list"
   },
   "resultExample": {
     "result": [
@@ -167,14 +170,12 @@
     "END_TIME",
     "FILES",
     "ID",
-    "IS_INCOMING_CHANNEL",
     "LAST_UPDATED",
     "LOCATION",
     "NOTIFY_TYPE",
     "NOTIFY_VALUE",
     "ORIGINATOR_ID",
     "ORIGIN_ID",
-    "ORIGIN_VERSION",
     "OWNER_ID",
     "OWNER_TYPE_ID",
     "PRIORITY",

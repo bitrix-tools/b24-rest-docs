@@ -3,15 +3,15 @@
   "method": "crm.currency.get",
   "scope": "crm",
   "kind": "read",
-  "title": "Получить валюту по id crm.currency.get",
-  "permissions": "любой пользователь с доступом к настройкам CRM",
+  "title": "Получить валюту по коду crm.currency.get",
+  "permissions": "пользователь с доступом на чтение хотя бы одного объекта CRM",
   "params": [
     {
       "name": "id",
       "type": "crm_currency.CURRENCY",
       "base": "any",
-      "required": false,
-      "description": "Символьный идентификатор валюты. Соответствует стандарту ISO 4217. Можно получить методом crm.currency.list"
+      "required": true,
+      "description": "Символьный идентификатор валюты. Соответствует стандарту ISO 4217. Регистр не важен: usd метод примет как USD. Код можно получить методом crm.currency.list"
     }
   ],
   "defs": {},
@@ -71,7 +71,7 @@
       "type": "crm_currency",
       "base": "string",
       "required": false,
-      "description": "Объект с данными валюты"
+      "description": "Данные валюты (подробное описание)"
     },
     {
       "name": "time",

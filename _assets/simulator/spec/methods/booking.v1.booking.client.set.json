@@ -18,7 +18,7 @@
       "type": "array",
       "base": "array",
       "required": true,
-      "description": "Массив объектов, содержащий информацию о клиентах (подробное описание)",
+      "description": "Массив клиентов бронирования (подробное описание). В массиве может быть несколько контактов и компаний. Метод заменяет весь текущий список: клиенты, которых нет в массиве, отвязываются от бронирования. Чтобы добавить клиента к уже привязанным, получите текущий список методом booking.v1.booking.client.list и передайте его вместе с новым клиентом.…",
       "ref": "#/defs/clientsFields"
     }
   ],
@@ -35,24 +35,14 @@
           "type": "integer",
           "base": "integer",
           "required": true,
-          "description": "Идентификатор клиента, можно получить методом crm.item.list для контактов и компаний"
+          "description": "Идентификатор существующего контакта или компании CRM. Получить идентификатор можно методом crm.item.list: для контактов с entityTypeId = 3, для компаний с entityTypeId = 4"
         },
         {
           "name": "type",
           "type": "object",
           "base": "object",
           "required": true,
-          "description": "Тип клиента в формате {\"module\": \"crm\", \"code\": \"CONTACT\"}. Возможные значения code: - CONTACT — контакт CRM - COMPANY — компания CRM Cтруктуру объекта возвращает метод booking.v1.clienttype.list",
-          "values": [
-            {
-              "value": "CONTACT",
-              "title": "контакт CRM"
-            },
-            {
-              "value": "COMPANY",
-              "title": "компания CRM Cтруктуру объекта возвращает метод booking.v1.clienttype.list"
-            }
-          ]
+          "description": "Тип клиента (подробное описание)"
         }
       ]
     }

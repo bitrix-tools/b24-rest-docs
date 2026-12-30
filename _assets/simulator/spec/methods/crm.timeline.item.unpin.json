@@ -4,14 +4,14 @@
   "scope": "crm",
   "kind": "write",
   "title": "Открепить запись в таймлайне crm.timeline.item.unpin",
-  "permissions": "пользователь с правом на изменение CRM-элемента",
+  "permissions": "пользователь с правом на изменение элемента CRM",
   "params": [
     {
       "name": "id",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор записи таймлайна, например 999. Получить id можно методом crm.timeline.comment.list"
+      "description": "Идентификатор записи таймлайна, например 999. Это не идентификатор дела. Получить id можно методами crm.timeline.comment.list и crm.timeline.logmessage.list или из ответа crm.timeline.comment.add и crm.timeline.logmessage.add"
     },
     {
       "name": "ownerTypeId",
@@ -25,7 +25,7 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор элемента CRM, к которому привязана запись, например 10"
+      "description": "Идентификатор элемента CRM, к которому привязана запись, например 10. Если запись привязана к нескольким элементам, она открепляется только в этом элементе"
     }
   ],
   "defs": {},
@@ -43,7 +43,7 @@
       "processing": 0.032338857650756836,
       "date_start": "2024-04-03T10:26:32+02:00",
       "date_finish": "2024-04-03T10:26:33+02:00",
-      "operating_reset_at": 1705765533,
+      "operating_reset_at": 1712133392,
       "operating": 3.307624101638794
     }
   },
@@ -53,7 +53,7 @@
       "type": "null",
       "base": "any",
       "required": false,
-      "description": "Результат операции. Всегда возвращает null"
+      "description": "Результат операции. Всегда возвращает null, в том числе если запись не была закреплена"
     },
     {
       "name": "time",

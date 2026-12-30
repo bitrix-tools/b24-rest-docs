@@ -11,14 +11,14 @@
       "type": "sale_status.id",
       "base": "any",
       "required": true,
-      "description": "Символьный идентификатор статуса"
+      "description": "Символьный идентификатор статуса. Получить идентификаторы можно методом sale.status.list"
     },
     {
       "name": "fields",
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Значения полей для обновления статуса",
+      "description": "Значения полей для обновления статуса (подробное описание)",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -35,7 +35,7 @@
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Тип статуса: - O — статус заказа - D — статус доставки"
+          "description": "Тип статуса: - O — статус заказа - D — статус доставки Параметр обязателен, даже если тип не меняется. В этом случае передайте текущий тип статуса"
         },
         {
           "name": "notify",
@@ -116,7 +116,7 @@
       "type": "sale_status",
       "base": "any",
       "required": false,
-      "description": "Объект с информацией об обновленном статусе"
+      "description": "Объект с информацией об обновленном статусе. Вложен в result"
     },
     {
       "name": "time",

@@ -18,7 +18,7 @@
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Список полей письма, которые нужно вернуть. Доступные поля: - id — идентификатор письма - mailboxId — идентификатор почтового ящика - mailboxEmail — электронная почта почтового ящика - subject — тема письма - from — отправитель - to — получатель - cc — копия - date — дата письма - isSeen — признак прочтения - hasAttachments — признак наличия вложений - url — ссылка на письмо - bindings — привязки…",
+      "description": "Список полей письма. Метод проверяет имена полей и возвращает ошибку на неизвестное поле, но сейчас в ответе всегда приходят все поля письма. Доступные поля: - id — идентификатор письма - mailboxId — идентификатор почтового ящика - mailboxEmail — электронная почта почтового ящика - subject — тема письма - from — отправитель - to — получатель - cc — копия - date — дата письма - isSeen — признак про…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -40,13 +40,13 @@
         "subject": "Тема письма",
         "from": "client@example.com",
         "to": "user@example.com",
-        "cc": null,
-        "date": "2026-05-25T10:00:00+03:00",
+        "cc": "",
+        "date": "2026-05-25 10:00:00",
         "isSeen": true,
         "hasAttachments": false,
-        "url": "/mail/message/15",
+        "url": "https://example.bitrix24.ru/mail/message/15",
         "bindings": [],
-        "body": "Текст письма"
+        "body": "Добрый день! Направляю проект договора."
       }
     },
     "time": {
@@ -73,7 +73,98 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект письма. Структура ответа зависит от select"
+      "description": "Объект письма. Приходят все поля независимо от select"
+    },
+    {
+      "name": "id",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Идентификатор письма"
+    },
+    {
+      "name": "mailboxId",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Идентификатор почтового ящика"
+    },
+    {
+      "name": "mailboxEmail",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Адрес почтового ящика"
+    },
+    {
+      "name": "subject",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Тема письма"
+    },
+    {
+      "name": "from",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Отправитель письма"
+    },
+    {
+      "name": "to",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Получатели письма"
+    },
+    {
+      "name": "cc",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Получатели копии. Если копии нет, приходит пустая строка"
+    },
+    {
+      "name": "date",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Дата и время получения письма в формате YYYY-MM-DD HH:MM:SS, без часового пояса"
+    },
+    {
+      "name": "isSeen",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Признак прочтения письма: true — прочитано, false — не прочитано"
+    },
+    {
+      "name": "hasAttachments",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Признак наличия вложений"
+    },
+    {
+      "name": "url",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Полная ссылка на письмо в Битрикс24"
+    },
+    {
+      "name": "bindings",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Связи письма с объектами Битрикс24. Если связей нет, приходит пустой массив []. Формат элементов описан на странице метода mail.message.list"
+    },
+    {
+      "name": "body",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Текст письма без HTML-разметки. Строки разделены \\r\\n. Служебные символы приходят HTML-кодами, например &lt; вместо <. В ответах и пересылках, отправленных из Битрикс24, текст включает цитату исходного письма"
     },
     {
       "name": "time",

@@ -4,14 +4,14 @@
   "scope": "calendar",
   "kind": "write",
   "title": "Удалить ресурс calendar.resource.delete",
-  "permissions": "любой пользователь",
+  "permissions": "администратор или пользователь с правом редактировать календари ресурсов",
   "params": [
     {
       "name": "resourceId",
-      "type": "unknown",
-      "base": "any",
+      "type": "integer",
+      "base": "integer",
       "required": true,
-      "description": "Идентификатор ресурса. Получить идентификатор можно методом создания ресурса calendar.resource.add или методом получения списка ресурсов calendar.resource.list"
+      "description": "Идентификатор ресурса. Значение должно быть больше 0. Получить идентификатор можно методом создания ресурса calendar.resource.add или методом получения списка ресурсов calendar.resource.list"
     }
   ],
   "defs": {},
@@ -37,7 +37,14 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "В случае успешного удаления возвращает true"
+      "description": "Результат удаления. Возвращает true, если ресурс удален"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
     }
   ],
   "page": "/api-reference/calendar/resource/calendar-resource-delete.html",

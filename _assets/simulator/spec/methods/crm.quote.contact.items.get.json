@@ -20,6 +20,9 @@
   "source": {
     "file": "api-reference/crm/quote/contacts/crm-quote-contact-items-get.md"
   },
+  "deprecated": {
+    "successor": "crm.quote.get"
+  },
   "resultExample": {
     "result": [
       {

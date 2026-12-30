@@ -4,31 +4,8 @@
   "scope": "placement",
   "kind": "read",
   "title": "Получить обработчики, зарегистрированные приложением placement.get",
-  "permissions": "администратор",
-  "params": [
-    {
-      "name": "result",
-      "type": "array",
-      "base": "array",
-      "required": "unknown",
-      "description": "Список зарегистрированных обработчиков виджетов (подробное описание). Если приложение не зарегистрировало ни одного обработчика, список пустой",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "permissions": "пользователь с доступом к приложению",
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",

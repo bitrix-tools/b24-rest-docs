@@ -11,7 +11,7 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор отдела"
+      "description": "Идентификатор подразделения. Идентификатор можно получить методом department.get"
     }
   ],
   "defs": {},
@@ -38,7 +38,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат удаления отдела в структуре компании"
+      "description": "true, если подразделение удалено. При неудаче метод возвращает ошибку"
     },
     {
       "name": "time",

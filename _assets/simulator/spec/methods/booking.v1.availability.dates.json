@@ -1,0 +1,106 @@
+{
+  "$v": 1,
+  "method": "booking.v1.availability.dates",
+  "scope": "booking",
+  "kind": "write",
+  "title": "Найти даты со свободным временем booking.v1.availability.dates",
+  "permissions": "любой пользователь",
+  "params": [
+    {
+      "name": "dateFrom",
+      "type": "string",
+      "base": "string",
+      "required": true,
+      "description": "Первая дата периода в формате YYYY-MM-DD, например 2026-12-21"
+    },
+    {
+      "name": "dateTo",
+      "type": "string",
+      "base": "string",
+      "required": true,
+      "description": "Последняя дата периода включительно в формате YYYY-MM-DD. Не раньше dateFrom. Период — от 1 до 62 календарных дней. Для поиска на один день передайте одну и ту же дату в dateFrom и dateTo"
+    },
+    {
+      "name": "timezone",
+      "type": "string",
+      "base": "string",
+      "required": true,
+      "description": "Часовой пояс в формате IANA, например Europe/Moscow или UTC. В этом поясе метод считает границы дней и возвращает даты. Устаревшие названия поясов, например Europe/Kiev, и смещения вида +03:00 метод не принимает"
+    },
+    {
+      "name": "resourceIds",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Массив идентификаторов ресурсов, от 1 до 50. Метод ищет время, когда свободны одновременно все переданные ресурсы. Идентификаторы ресурсов возвращает метод booking.v1.resource.list",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    },
+    {
+      "name": "skuIds",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Массив идентификаторов услуг каталога, от 1 до 50. Метод подбирает ресурсы, которые оказывают все переданные услуги, и ищет время, когда свободен хотя бы один из них. Идентификаторы услуг возвращает метод catalog.product.service.list. Услуги привязывают к ресурсу полем skuIds метода booking.v1.resource.update",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/booking/booking-v1-availability-dates.md"
+  },
+  "resultExample": {
+    "result": {
+      "dates": [
+        "2026-12-21",
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-28"
+      ]
+    },
+    "time": {
+      "start": 1765800000.110214,
+      "finish": 1765800000.204517,
+      "duration": 0.09430289268493652,
+      "processing": 0.05129098892211914,
+      "date_start": "2026-12-15T15:00:00+03:00",
+      "date_finish": "2026-12-15T15:00:00+03:00",
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Корневой элемент ответа. Содержит поле dates — массив дат в формате YYYY-MM-DD, в которые есть хотя бы один свободный слот. Даты указаны в часовом поясе из запроса. Если свободных дат нет, массив пустой"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/booking/booking-v1-availability-dates.html",
+  "executable": false,
+  "requestExample": {
+    "dateFrom": "2026-12-21",
+    "dateTo": "2027-01-31",
+    "timezone": "Europe/Moscow",
+    "resourceIds": [
+      15
+    ]
+  }
+}

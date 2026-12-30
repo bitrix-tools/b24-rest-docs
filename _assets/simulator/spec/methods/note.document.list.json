@@ -1,0 +1,179 @@
+{
+  "$v": 1,
+  "method": "note.document.list",
+  "scope": "note",
+  "kind": "read",
+  "title": "Получить список документов note.document.list",
+  "permissions": "пользователь с доступом к модулю База знаний",
+  "params": [
+    {
+      "name": "filter",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Фильтр списка в формате REST 3.0: массив условий вида [\"поле\", \"оператор\", \"значение\"]. Описание полей фильтра. Синтаксис фильтра описан в обзоре REST 3.0. По умолчанию возвращаются только активные документы всех доступных баз знаний",
+      "ref": "#/defs/filterFields"
+    },
+    {
+      "name": "pagination",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект постраничной навигации. Описание структуры объекта. Для первой страницы не передавайте параметр",
+      "ref": "#/defs/paginationFields"
+    },
+    {
+      "name": "select",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Список полей документа, которые нужно вернуть в ответе. Имена полей совпадают с полями ответа, например [\"id\",\"title\",\"state\"]. Поле markdown передавать нельзя: метод вернет ошибку валидации. По умолчанию возвращаются все поля из раздела Возвращаемые данные",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    }
+  ],
+  "defs": {
+    "filterFields": {
+      "dynamic": {
+        "allowed": false,
+        "ufAllowed": true,
+        "note": "Пользовательские поля UF_* в схеме не описаны"
+      },
+      "fields": [
+        {
+          "name": "collectionId",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Идентификатор базы знаний. Значение 0 возвращает документы без базы знаний — документы в корзине, база знаний которых удалена окончательно. Идентификатор можно получить методом note.collection.list"
+        },
+        {
+          "name": "state",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Состояние документа. Поддерживаются операторы = и in. Возможные значения: - live — активный документ - archived — документ в архиве - trashed — документ в корзине По умолчанию: live. Условие по state можно указывать только на верхнем уровне фильтра. Внутри логики or и в отрицании условие вызывает ошибку валидации.…",
+          "values": [
+            {
+              "value": "live",
+              "title": "активный документ"
+            },
+            {
+              "value": "archived",
+              "title": "документ в архиве"
+            },
+            {
+              "value": "trashed",
+              "title": "документ в корзине"
+            }
+          ]
+        }
+      ]
+    },
+    "paginationFields": {
+      "dynamic": {
+        "allowed": false,
+        "ufAllowed": true,
+        "note": "Пользовательские поля UF_* в схеме не описаны"
+      },
+      "fields": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Количество документов на странице. Допустимые значения: от 1 до 200. Значения больше 200 уменьшаются до 200, нулевое и отрицательное значение заменяется на 50. Нечисловое значение вызывает ошибку валидации. По умолчанию: 50"
+        },
+        {
+          "name": "afterCursor",
+          "type": "object",
+          "base": "object",
+          "required": false,
+          "description": "Курсор следующей страницы. Передавайте значение result.nextCursor из предыдущего ответа без изменений. Структура курсора служебная и может измениться. Не собирайте курсор вручную. Порядок документов в выдаче не гарантирован, но полный обход по курсорам возвращает каждый документ один раз"
+        }
+      ]
+    }
+  },
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/note/document/note-document-list.md"
+  },
+  "resultExample": {
+    "result": {
+      "nextCursor": {
+        "stream": "collections",
+        "collectionId": 47,
+        "id": 127
+      },
+      "items": [
+        {
+          "id": 129,
+          "collectionId": 47,
+          "parentId": 125,
+          "title": "Заявление на отпуск",
+          "position": 1000,
+          "createdBy": 1,
+          "updatedBy": 1,
+          "createdAt": "2026-10-21T15:30:10+03:00",
+          "updatedAt": "2026-10-21T15:30:10+03:00",
+          "contentUpdatedAt": "2026-10-21T15:30:10+03:00",
+          "state": "live",
+          "isArchived": false,
+          "isTrashed": false,
+          "isOrphan": false
+        },
+        {
+          "id": 127,
+          "collectionId": 47,
+          "parentId": null,
+          "title": "Инструкция по VPN",
+          "position": 2000,
+          "createdBy": 1,
+          "updatedBy": 1,
+          "createdAt": "2026-10-21T15:30:05+03:00",
+          "updatedAt": "2026-10-21T15:30:05+03:00",
+          "contentUpdatedAt": "2026-10-21T15:30:05+03:00",
+          "state": "live",
+          "isArchived": false,
+          "isTrashed": false,
+          "isOrphan": false
+        }
+      ]
+    },
+    "time": {
+      "start": 1792585819,
+      "finish": 1792585819.986398,
+      "duration": 0.9863979816436768,
+      "processing": 0,
+      "date_start": "2026-10-21T15:30:19+03:00",
+      "date_finish": "2026-10-21T15:30:19+03:00",
+      "operating_reset_at": 1792586400,
+      "operating": 0
+    }
+  },
+  "page": "/api-reference/note/document/note-document-list.html",
+  "executable": false,
+  "entityFields": [
+    "collectionId",
+    "id",
+    "markdown",
+    "parentId",
+    "stream",
+    "title"
+  ],
+  "requestExample": {
+    "filter": [
+      [
+        "collectionId",
+        "=",
+        47
+      ]
+    ],
+    "pagination": {
+      "limit": 2
+    }
+  }
+}

@@ -4,7 +4,7 @@
   "scope": "catalog",
   "kind": "read",
   "title": "Получить цену товара по идентификатору catalog.price.get",
-  "permissions": "пользователь с правом «Просмотр каталога товаров»",
+  "permissions": "пользователь с правом «Просмотр каталога товаров» или «Изменение цены продажи товара»",
   "params": [
     {
       "name": "id",
@@ -28,6 +28,7 @@
         "extraId": null,
         "id": 1,
         "price": 100,
+        "priceScale": 100,
         "productId": 1,
         "quantityFrom": null,
         "quantityTo": null,
@@ -53,7 +54,7 @@
       "description": "Корневой элемент ответа"
     },
     {
-      "name": "price",
+      "name": "result.price",
       "type": "catalog_price",
       "base": "any",
       "required": false,
@@ -75,6 +76,7 @@
     "extraId",
     "id",
     "price",
+    "priceScale",
     "productId",
     "quantityFrom",
     "quantityTo",

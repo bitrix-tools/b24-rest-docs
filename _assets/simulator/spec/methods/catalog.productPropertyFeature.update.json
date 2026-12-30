@@ -18,7 +18,7 @@
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Набор полей обновляемого параметра свойства (подробное описание)",
+      "description": "Объект с полями параметра свойства (подробное описание). Все четыре поля обязательны при каждом вызове",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -107,7 +107,7 @@
       "description": "Корневой объект ответа"
     },
     {
-      "name": "productPropertyFeature",
+      "name": "result.productPropertyFeature",
       "type": "catalog_product_property_features",
       "base": "any",
       "required": false,

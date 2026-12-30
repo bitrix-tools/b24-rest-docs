@@ -1,0 +1,115 @@
+{
+  "$v": 1,
+  "method": "catalog.product.property.type.list",
+  "scope": "catalog",
+  "kind": "read",
+  "title": "Получить список типов свойств товаров catalog.product.property.type.list",
+  "permissions": "любой пользователь",
+  "params": [
+    {
+      "name": "select",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Список полей типа свойства, которые нужно вернуть в ответе. Доступные поля: - id — код типа свойства - propertyType — базовый тип свойства - userType — пользовательский тип свойства По умолчанию: все поля. Пустой массив [] также возвращает все поля",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/catalog/product-property/catalog-product-property-type-list.md"
+  },
+  "resultExample": {
+    "result": {
+      "items": [
+        {
+          "id": "NUMBER",
+          "propertyType": "N",
+          "userType": null
+        },
+        {
+          "id": "STRING",
+          "propertyType": "S",
+          "userType": null
+        },
+        {
+          "id": "LIST",
+          "propertyType": "L",
+          "userType": null
+        },
+        {
+          "id": "BOOL_ENUM",
+          "propertyType": "L",
+          "userType": "BoolEnum"
+        },
+        {
+          "id": "DATETIME",
+          "propertyType": "S",
+          "userType": "DateTime"
+        },
+        {
+          "id": "MONEY",
+          "propertyType": "S",
+          "userType": "Money"
+        },
+        {
+          "id": "SKU",
+          "propertyType": "E",
+          "userType": "SKU"
+        }
+      ]
+    },
+    "time": {
+      "start": 1792660566,
+      "finish": 1792660566.778289,
+      "duration": 0.7782890796661377,
+      "processing": 0,
+      "date_start": "2026-10-22T12:16:06+03:00",
+      "date_finish": "2026-10-22T12:16:06+03:00",
+      "operating_reset_at": 1792661160,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с данными ответа"
+    },
+    {
+      "name": "result.items",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Массив типов свойств. Состав полей зависит от select. Описание полей"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/catalog/product-property/catalog-product-property-type-list.html",
+  "executable": false,
+  "entityFields": [
+    "id",
+    "propertyType",
+    "userType"
+  ],
+  "requestExample": {
+    "select": [
+      "id",
+      "propertyType",
+      "userType"
+    ]
+  }
+}

@@ -25,7 +25,7 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Cимвольный код инфоблока. Код можно получить с помощью метода lists.get Необходимо указать хотя бы один из параметров: IBLOCK_ID или IBLOCK_CODE"
+      "description": "Символьный код инфоблока. Код можно получить с помощью метода lists.get Необходимо указать хотя бы один из параметров: IBLOCK_ID или IBLOCK_CODE"
     },
     {
       "name": "FIELD_ID",
@@ -49,7 +49,7 @@
         "NAME": "Статус задачи",
         "IS_REQUIRED": "N",
         "MULTIPLE": "N",
-        "DEFAULT_VALUE": "1685",
+        "DEFAULT_VALUE": "1671",
         "TYPE": "L",
         "PROPERTY_TYPE": "L",
         "PROPERTY_USER_TYPE": false,
@@ -90,10 +90,10 @@
   "returns": [
     {
       "name": "result",
-      "type": "array",
-      "base": "array",
+      "type": "object",
+      "base": "object",
       "required": false,
-      "description": "Данные поля или массив полей. Пустой массив означает, что в списке нет полей с указанным FIELD_ID"
+      "description": "Данные поля или полей списка. Если передан FIELD_ID, ключ объекта — тип поля, например L. Если FIELD_ID не передан, ключи — идентификаторы полей, например NAME, PROPERTY_1151. Значение по ключу — объект поля: - FIELD_ID — идентификатор поля - SORT — сортировка - NAME — название - IS_REQUIRED — обязательность, Y или N - MULTIPLE — множественность, Y или N.…"
     },
     {
       "name": "time",

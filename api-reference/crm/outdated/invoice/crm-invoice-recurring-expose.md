@@ -41,20 +41,20 @@
 - cURL (Webhook)
 
     ```http
-    curl -X POST \
+    [[ "${RECURRING_INVOICE_ID:-}" =~ ^[1-9][0-9]*$ ]] && curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":"your_recurring_invoice_id"}' \
+    -d '{"id":'"${RECURRING_INVOICE_ID:?Укажите числовой RECURRING_INVOICE_ID}"'}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/crm.invoice.recurring.expose
     ```
 
 - cURL (OAuth)
 
     ```http
-    curl -X POST \
+    [[ "${RECURRING_INVOICE_ID:-}" =~ ^[1-9][0-9]*$ ]] && curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":"your_recurring_invoice_id","auth":"**put_access_token_here**"}' \
+    -d '{"id":'"${RECURRING_INVOICE_ID:?Укажите числовой RECURRING_INVOICE_ID}"',"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/crm.invoice.recurring.expose
     ```
 

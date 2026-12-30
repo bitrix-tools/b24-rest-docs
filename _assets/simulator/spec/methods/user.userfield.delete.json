@@ -23,13 +23,14 @@
   "resultExample": {
     "result": true,
     "time": {
-      "start": 1747310916.827703,
-      "finish": 1747310918.05313,
-      "duration": 1.2254269123077393,
-      "processing": 0.2228090763092041,
-      "date_start": "2025-05-15T14:08:36+02:00",
-      "date_finish": "2025-05-15T14:08:38+02:00",
-      "operating": 0
+      "start": 1793288731,
+      "finish": 1793288731.158602,
+      "duration": 0.15860199928283691,
+      "processing": 0,
+      "date_start": "2026-10-29T18:45:31+03:00",
+      "date_finish": "2026-10-29T18:45:31+03:00",
+      "operating_reset_at": 1793289240,
+      "operating": 0.1366438865661621
     }
   },
   "returns": [
@@ -38,7 +39,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат удаления пользовательского поля"
+      "description": "true, если поле удалено"
     },
     {
       "name": "time",

@@ -11,7 +11,7 @@
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Значения полей для создания элемента табличной части отгрузки",
+      "description": "Значения полей для создания элемента табличной части отгрузки (подробное описание)",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -28,28 +28,28 @@
           "type": "sale_order_shipment.id",
           "base": "any",
           "required": true,
-          "description": "Идентификатор отгрузки"
+          "description": "Идентификатор отгрузки. Можно получить методом sale.shipment.list"
         },
         {
           "name": "basketId",
           "type": "sale_basket_item.id",
           "base": "any",
           "required": true,
-          "description": "Идентификатор корзины"
+          "description": "Идентификатор позиции корзины. Можно получить методом sale.basketitem.list"
         },
         {
           "name": "quantity",
           "type": "double",
           "base": "number",
           "required": true,
-          "description": "Количество товара"
+          "description": "Количество товара в отгрузке. Должно быть больше 0. Сумма количества по всем отгрузкам заказа не может превышать количество в позиции корзины"
         },
         {
           "name": "xmlId",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Внешний идентификатор. Можно использовать для синхронизации текущей товарной позиции доставки с аналогичной позицией во внешней системе"
+          "description": "Внешний идентификатор. Если не передан, Битрикс24 генерирует значение вида bx_6abcd8337a3d4. Можно использовать для синхронизации элемента табличной части отгрузки с аналогичной позицией во внешней системе"
         }
       ]
     }
@@ -62,13 +62,13 @@
   "resultExample": {
     "result": {
       "shipmentItem": {
-        "basketId": 2716,
-        "dateInsert": "2024-04-11T09:10:34+03:00",
+        "basketId": 18,
+        "dateInsert": "2024-04-11T10:10:35+03:00",
         "id": 7,
-        "orderDeliveryId": 2431,
-        "quantity": 3,
+        "orderDeliveryId": 33,
+        "quantity": 1,
         "reservedQuantity": 0,
-        "xmlId": "myXmlId"
+        "xmlId": "bx_6617a2e1b3c5d"
       }
     },
     "time": {
@@ -86,14 +86,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа"
-    },
-    {
-      "name": "shipmentItem",
-      "type": "sale_order_shipment_item",
-      "base": "any",
-      "required": false,
-      "description": "Объект с информацией о добавленном элементе табличной части отгрузки"
+      "description": "Корневой элемент ответа (подробное описание)"
     },
     {
       "name": "time",

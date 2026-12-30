@@ -34,6 +34,9 @@
   "source": {
     "file": "api-reference/pay-system/outdated/sale-pay-system-pay-invoice.md"
   },
+  "deprecated": {
+    "successor": "sale.paysystem.pay.payment"
+  },
   "resultExample": {
     "result": true,
     "time": {

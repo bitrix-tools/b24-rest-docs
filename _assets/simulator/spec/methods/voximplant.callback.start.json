@@ -1,7 +1,7 @@
 {
   "$v": 1,
   "method": "voximplant.callback.start",
-  "scope": "telephony",
+  "scope": "call",
   "kind": "write",
   "title": "Запустить обратный звонок voximplant.callback.start",
   "permissions": "пользователь с правом Исходящий звонок — Выполнение",
@@ -11,14 +11,14 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Идентификатор исходящей линии, с которой запускается обратный звонок. Список доступных линий можно получить методом voximplant.line.get"
+      "description": "Идентификатор исходящей линии, с которой запускается обратный звонок. Список доступных линий можно получить методом voximplant.line.get. Можно также передать линию приложения вида REST_APP:<APP_ID> или номер внешней линии приложения. В этом случае звонок не запускается в Битрикс24: приложению отправляется событие OnExternalCallBackStart"
     },
     {
       "name": "TO_NUMBER",
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Номер клиента, на который нужно позвонить"
+      "description": "Номер клиента, на который нужно позвонить. Из номера удаляются все символы, кроме цифр и символов +, #, *, ,, ;. Если после этого номер пустой, метод вернет ошибку Phone number is not correct"
     },
     {
       "name": "TEXT_TO_PRONOUNCE",
@@ -32,7 +32,7 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Идентификатор голоса для синтеза речи. Если не передан, используется голос по умолчанию для языка портала. Список доступных голосов можно получить методом voximplant.tts.voices.get"
+      "description": "Идентификатор голоса для синтеза речи. Если не передан, используется голос по умолчанию для языка запроса: для ru — ruinternalfemale, для en — usenglishmale, для de — eurgermanfemale. Для языков без своего голоса — usenglishmale. Список доступных голосов можно получить методом voximplant.tts.voices.get"
     }
   ],
   "defs": {},
@@ -63,21 +63,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект с результатом запуска обратного звонка"
-    },
-    {
-      "name": "RESULT",
-      "type": "boolean",
-      "base": "boolean",
-      "required": false,
-      "description": "Признак успешного запуска. true — обратный звонок успешно запущен"
-    },
-    {
-      "name": "CALL_ID",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Идентификатор звонка"
+      "description": "Объект с результатом запуска обратного звонка (подробное описание)"
     },
     {
       "name": "time",

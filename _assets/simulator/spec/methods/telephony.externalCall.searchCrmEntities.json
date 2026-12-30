@@ -68,56 +68,7 @@
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Массив найденных объектов CRM"
-    },
-    {
-      "name": "CRM_ENTITY_TYPE",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Тип объекта CRM. Возможные значения: - CONTACT — контакт - LEAD — доступный текущему пользователю активный лид - COMPANY — компания",
-      "values": [
-        {
-          "value": "CONTACT",
-          "title": "контакт"
-        },
-        {
-          "value": "LEAD",
-          "title": "доступный текущему пользователю активный лид"
-        },
-        {
-          "value": "COMPANY",
-          "title": "компания"
-        }
-      ]
-    },
-    {
-      "name": "CRM_ENTITY_ID",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор объекта CRM"
-    },
-    {
-      "name": "ASSIGNED_BY_ID",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор ответственного сотрудника"
-    },
-    {
-      "name": "NAME",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Название или ФИО найденного объекта CRM"
-    },
-    {
-      "name": "ASSIGNED_BY",
-      "type": "object",
-      "base": "object",
-      "required": false,
-      "description": "Данные ответственного сотрудника"
+      "description": "Массив найденных объектов CRM (подробное описание). Порядок элементов: контакты, лид, компании. Если объекты не найдены, возвращается пустой массив"
     },
     {
       "name": "time",

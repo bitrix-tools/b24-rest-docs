@@ -5,30 +5,7 @@
   "kind": "read",
   "title": "Получить поля коммерческого предложения crm.quote.fields",
   "permissions": "любой пользователь",
-  "params": [
-    {
-      "name": "result",
-      "type": "array",
-      "base": "array",
-      "required": "unknown",
-      "description": "Объект с описанием полей коммерческого предложения в формате crmrestfielddescription",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -36,7 +13,7 @@
     "file": "api-reference/crm/quote/crm-quote-fields.md"
   },
   "deprecated": {
-    "successor": "crm.item.fields"
+    "successor": "crm.quote.field.list"
   },
   "resultExample": {
     "result": {

@@ -1,0 +1,97 @@
+{
+  "$v": 1,
+  "method": "crm.requisite.preset.countries",
+  "scope": "crm",
+  "kind": "write",
+  "title": "Получить список стран для шаблона crm.requisite.preset.countries",
+  "permissions": "любой пользователь",
+  "params": [],
+  "defs": {},
+  "requiredConvention": false,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/crm/requisites/presets/crm-requisite-preset-countries.md"
+  },
+  "resultExample": {
+    "result": [
+      {
+        "ID": 1,
+        "CODE": "RU",
+        "TITLE": "Россия"
+      },
+      {
+        "ID": 4,
+        "CODE": "BY",
+        "TITLE": "Беларусь"
+      },
+      {
+        "ID": 6,
+        "CODE": "KZ",
+        "TITLE": "Казахстан"
+      },
+      {
+        "ID": 14,
+        "CODE": "UA",
+        "TITLE": "Украина"
+      },
+      {
+        "ID": 34,
+        "CODE": "BR",
+        "TITLE": "Бразилия"
+      },
+      {
+        "ID": 46,
+        "CODE": "DE",
+        "TITLE": "Германия"
+      },
+      {
+        "ID": 77,
+        "CODE": "CO",
+        "TITLE": "Колумбия"
+      },
+      {
+        "ID": 110,
+        "CODE": "PL",
+        "TITLE": "Польша"
+      },
+      {
+        "ID": 122,
+        "CODE": "US",
+        "TITLE": "США"
+      },
+      {
+        "ID": 132,
+        "CODE": "FR",
+        "TITLE": "Франция"
+      }
+    ],
+    "time": {
+      "start": 1716549490.84839,
+      "finish": 1716549491.239788,
+      "duration": 0.39139795303344727,
+      "processing": 0.017835140228271484,
+      "date_start": "2024-05-24T13:18:10+02:00",
+      "date_finish": "2024-05-24T13:18:11+02:00",
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "array",
+      "base": "array",
+      "required": "unknown",
+      "description": "Массив объектов, описывающих страны"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": "unknown",
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/crm/requisites/presets/crm-requisite-preset-countries.html",
+  "executable": false,
+  "requestExample": {}
+}

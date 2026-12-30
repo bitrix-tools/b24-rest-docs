@@ -11,7 +11,7 @@
       "type": "sale_paysystem.ID",
       "base": "any",
       "required": true,
-      "description": "Идентификатор платежной системы"
+      "description": "Идентификатор платежной системы. Его возвращает метод sale.paysystem.add, получить идентификаторы существующих платежных систем можно методом sale.paysystem.list. Метод удаляет только платежные системы с REST-обработчиком. Для системных платежных систем, например с обработчиком bill или inner, метод вернет ошибку ACCESS_DENIED"
     }
   ],
   "defs": {},
@@ -23,14 +23,14 @@
   "resultExample": {
     "result": true,
     "time": {
-      "start": 1712135335.026931,
-      "finish": 1712135335.407762,
-      "duration": 0.3808310031890869,
-      "processing": 0.0336611270904541,
-      "date_start": "2024-04-03T11:08:55+02:00",
-      "date_finish": "2024-04-03T11:08:55+02:00",
-      "operating_reset_at": 1705765533,
-      "operating": 3.307624101638794
+      "start": 1798120389.521289,
+      "finish": 1798120389.577775,
+      "duration": 0.056485891342163086,
+      "processing": 0.03143191337585449,
+      "date_start": "2026-12-24T16:53:09+03:00",
+      "date_finish": "2026-12-24T16:53:09+03:00",
+      "operating_reset_at": 1798120980,
+      "operating": 0
     }
   },
   "returns": [
@@ -39,7 +39,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат удаления платежной системы"
+      "description": "Результат удаления: - true — платежная система удалена - false — внутренняя ошибка при удалении записи из базы данных. Текст ошибки метод не возвращает"
     },
     {
       "name": "time",
@@ -52,6 +52,6 @@
   "page": "/api-reference/pay-system/sale-pay-system-delete.html",
   "executable": false,
   "requestExample": {
-    "ID": 1
+    "ID": 45
   }
 }

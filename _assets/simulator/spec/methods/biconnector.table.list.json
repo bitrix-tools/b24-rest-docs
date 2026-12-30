@@ -105,6 +105,8 @@
     "fields",
     "id",
     "name",
-    "sourceId"
+    "sourceId",
+    "tableGroupIds",
+    "verboseName"
   ]
 }

@@ -11,14 +11,14 @@
       "type": "sale_order_property_variant.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор варианта значения свойства"
+      "description": "Идентификатор варианта. Получить его можно методом sale.propertyvariant.list"
     },
     {
       "name": "fields",
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Значения полей для обновления варианта значения свойств",
+      "description": "Поля варианта (подробное описание). Поля name и value передавайте в каждом вызове, даже если меняете только sort или description. Непереданные sort и description сохраняют текущие значения",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -35,28 +35,28 @@
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Название варианта значения свойства"
+          "description": "Название варианта. Передайте текущее название, если не меняете его"
         },
         {
           "name": "value",
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Значение (код) варианта значения свойства"
+          "description": "Символьный код варианта. Передайте текущий код, если не меняете его. Получить текущие значения можно методом sale.propertyvariant.get"
         },
         {
           "name": "sort",
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Сортировка"
+          "description": "Порядок вывода варианта в списке"
         },
         {
           "name": "description",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Описание варианта значения свойства"
+          "description": "Описание варианта. Чтобы очистить описание, передайте пустую строку"
         }
       ]
     }
@@ -99,7 +99,7 @@
       "type": "sale_order_property_variant",
       "base": "any",
       "required": false,
-      "description": "Объект с информацией об обновленном варианте значения свойства"
+      "description": "Данные варианта (подробное описание)"
     },
     {
       "name": "time",

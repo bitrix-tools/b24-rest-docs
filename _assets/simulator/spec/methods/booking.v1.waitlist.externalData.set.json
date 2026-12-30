@@ -11,14 +11,14 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор записи в лист ожидания. Можно получить методами booking.v1.waitlist.add и booking.v1.waitlist.list"
+      "description": "Идентификатор записи в листе ожидания. Можно получить методами booking.v1.waitlist.add и booking.v1.waitlist.list"
     },
     {
       "name": "externalData",
       "type": "array",
       "base": "array",
       "required": true,
-      "description": "Массив объектов, содержащий объекты для привязки (подробное описание)",
+      "description": "Полный набор связей записи (подробное описание). Новое значение заменяет все существующие связи. Пустой массив удаляет все связи",
       "ref": "#/defs/externalDataFields"
     }
   ],
@@ -35,21 +35,21 @@
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Идентификатор модуля, например crm"
+          "description": "Идентификатор модуля. Для сделки — crm"
         },
         {
           "name": "entityTypeId",
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "ID типа объекта, например DEAL"
+          "description": "Тип объекта. Для сделки — DEAL"
         },
         {
           "name": "value",
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "ID элемента, например 1"
+          "description": "Идентификатор сделки, например 1. Можно получить методами crm.deal.add и crm.deal.list"
         }
       ]
     }
@@ -62,13 +62,14 @@
   "resultExample": {
     "result": true,
     "time": {
-      "start": 1724068028.331234,
-      "finish": 1724068028.726591,
-      "duration": 0.3953571319580078,
-      "processing": 0.13033390045166016,
-      "date_start": "2025-01-21T13:47:08+02:00",
-      "date_finish": "2025-01-21T13:47:08+02:00",
-      "operating": 0
+      "start": 1798019600.773563,
+      "finish": 1798019600.893085,
+      "duration": 0.1195220947265625,
+      "processing": 0.08533096313476562,
+      "date_start": "2026-12-23T12:53:20+03:00",
+      "date_finish": "2026-12-23T12:53:20+03:00",
+      "operating_reset_at": 1798019700,
+      "operating": 0.4275989532470703
     }
   },
   "returns": [

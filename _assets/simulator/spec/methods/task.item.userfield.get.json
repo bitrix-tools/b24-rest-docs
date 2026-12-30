@@ -20,6 +20,64 @@
   "source": {
     "file": "api-reference/tasks/user-field/task-item-user-field-get.md"
   },
+  "resultExample": {
+    "result": {
+      "ID": "1325",
+      "ENTITY_ID": "TASKS_TASK",
+      "FIELD_NAME": "UF_TASK_CLIENT_REQUEST",
+      "USER_TYPE_ID": "string",
+      "XML_ID": "UF_TASK_CLIENT_REQUEST",
+      "SORT": "220",
+      "MULTIPLE": "N",
+      "MANDATORY": "N",
+      "SHOW_FILTER": "N",
+      "SHOW_IN_LIST": "Y",
+      "EDIT_IN_LIST": "Y",
+      "IS_SEARCHABLE": "N",
+      "SETTINGS": {
+        "SIZE": 20,
+        "ROWS": 10,
+        "REGEXP": "",
+        "MIN_LENGTH": 0,
+        "MAX_LENGTH": 0,
+        "DEFAULT_VALUE": "Уточнить цель и ожидаемый результат"
+      },
+      "EDIT_FORM_LABEL": {
+        "ar": "",
+        "br": "",
+        "de": "",
+        "en": "Description of client request",
+        "ru": "Описание запроса клиента"
+      },
+      "LIST_COLUMN_LABEL": {
+        "ar": "Запрос клиента",
+        "br": "Запрос клиента"
+      },
+      "LIST_FILTER_LABEL": {
+        "ar": "Запрос клиента",
+        "br": "Запрос клиента"
+      },
+      "ERROR_MESSAGE": {
+        "ar": "Запрос клиента",
+        "br": "Запрос клиента"
+      },
+      "HELP_MESSAGE": {
+        "ar": "Запрос клиента",
+        "br": "Запрос клиента"
+      }
+    },
+    "total": 0,
+    "time": {
+      "start": 1772718119,
+      "finish": 1772718119.677154,
+      "duration": 0.6771540641784668,
+      "processing": 0,
+      "date_start": "2026-03-05T16:41:59+03:00",
+      "date_finish": "2026-03-05T16:41:59+03:00",
+      "operating_reset_at": 1772718719,
+      "operating": 0
+    }
+  },
   "returns": [
     {
       "name": "result",
@@ -45,6 +103,14 @@
   ],
   "page": "/api-reference/tasks/user-field/task-item-user-field-get.html",
   "executable": false,
+  "entityFields": [
+    "DEFAULT_VALUE",
+    "MAX_LENGTH",
+    "MIN_LENGTH",
+    "REGEXP",
+    "ROWS",
+    "SIZE"
+  ],
   "requestExample": {
     "ID": 1325
   }

@@ -7,15 +7,29 @@
   "permissions": "любой пользователь",
   "params": [
     {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": false,
-      "description": "Результат содержит объект. Ключ объекта — это идентификатор пользователя из запроса. Значение — массив объектов, каждый из которых описывает событие, в котором занят пользователь в указанный период",
+      "name": "users",
+      "type": "array",
+      "base": "array",
+      "required": true,
+      "description": "Массив идентификаторов пользователей",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
       }
+    },
+    {
+      "name": "from",
+      "type": "date",
+      "base": "date",
+      "required": true,
+      "description": "Дата начала периода для определения занятости в формате ГГГГ-ММ-ДД. Например, 2024-06-20"
+    },
+    {
+      "name": "to",
+      "type": "date",
+      "base": "date",
+      "required": true,
+      "description": "Дата окончания периода для определения занятости в формате ГГГГ-ММ-ДД. Например, 2024-12-20"
     }
   ],
   "defs": {},
@@ -24,15 +38,82 @@
   "source": {
     "file": "api-reference/calendar/calendar-event/calendar-accessibility-get.md"
   },
+  "resultExample": {
+    "result": {
+      "1": [],
+      "1269": [
+        {
+          "ID": "8373",
+          "NAME": "Планерка отдела продаж",
+          "DATE_FROM": "11/20/2026 10:00:00 am",
+          "DATE_TO": "11/20/2026 11:00:00 am",
+          "DATE_FROM_TS_UTC": "1795147200",
+          "DATE_TO_TS_UTC": "1795150800",
+          "~USER_OFFSET_FROM": 0,
+          "~USER_OFFSET_TO": 0,
+          "DT_SKIP_TIME": "N",
+          "TZ_FROM": "Europe/Moscow",
+          "TZ_TO": "Europe/Moscow",
+          "ACCESSIBILITY": "busy",
+          "IMPORTANCE": "normal",
+          "EVENT_TYPE": null
+        }
+      ],
+      "1271": [
+        {
+          "ID": "8375",
+          "NAME": "Планерка отдела продаж",
+          "DATE_FROM": "11/20/2026 10:00:00 am",
+          "DATE_TO": "11/20/2026 11:00:00 am",
+          "DATE_FROM_TS_UTC": "1795147200",
+          "DATE_TO_TS_UTC": "1795150800",
+          "~USER_OFFSET_FROM": 0,
+          "~USER_OFFSET_TO": 0,
+          "DT_SKIP_TIME": "N",
+          "TZ_FROM": "Europe/Moscow",
+          "TZ_TO": "Europe/Moscow",
+          "ACCESSIBILITY": "busy",
+          "IMPORTANCE": "normal",
+          "EVENT_TYPE": null
+        }
+      ]
+    },
+    "time": {
+      "start": 1793117690,
+      "finish": 1793117690.055119,
+      "duration": 0.05511903762817383,
+      "processing": 0,
+      "date_start": "2026-10-27T19:14:50+03:00",
+      "date_finish": "2026-10-27T19:14:50+03:00",
+      "operating_reset_at": 1793118240,
+      "operating": 0
+    }
+  },
   "returns": [
     {
       "name": "result",
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Результат содержит объект. Ключ объекта — это идентификатор пользователя из запроса. Значение — массив объектов, каждый из которых описывает событие, в котором занят пользователь в указанный период"
+      "description": "Результат содержит объект. Ключ объекта — это идентификатор пользователя из запроса. Значение — массив объектов, каждый из которых описывает событие, в котором занят пользователь в указанный период. Если у пользователя нет событий в периоде или пользователь не найден, массив пустой"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
     }
   ],
   "page": "/api-reference/calendar/calendar-event/calendar-accessibility-get.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "from": "2024-06-20",
+    "to": "2024-12-20",
+    "users": [
+      1,
+      2,
+      34
+    ]
+  }
 }

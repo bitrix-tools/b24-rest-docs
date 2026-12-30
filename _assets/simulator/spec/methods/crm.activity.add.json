@@ -4,14 +4,14 @@
   "scope": "crm",
   "kind": "write",
   "title": "Добавить системное дело crm.activity.add",
-  "permissions": "пользователь с правом на добавление дела",
+  "permissions": "пользователь с правом на изменение каждого связанного элемента CRM",
   "params": [
     {
       "name": "fields",
-      "type": "array",
-      "base": "array",
+      "type": "object",
+      "base": "object",
       "required": true,
-      "description": "Массив значений полей дела в виде структуры: Имеется дополнительное поле DISABLE_SENDING_MESSAGE_COPY. Оно предназначено для принудительного отключения отправки копии сообщения адресату из MESSAGEFROM. Если параметр не заполнен или указано любое значение отличное от Y - копия отправлена будет. Пример:",
+      "description": "Объект значений полей дела (подробное описание). Пример структуры: Поле SETTINGS.DISABLE_SENDING_MESSAGE_COPY отключает отправку копии письма адресату из MESSAGE_FROM, если указано значение Y. Пример:",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -27,43 +27,44 @@
           "name": "OWNER_ID",
           "type": "integer",
           "base": "integer",
-          "required": true,
+          "required": false,
           "description": "Идентификатор элемента CRM"
         },
         {
           "name": "OWNER_TYPE_ID",
           "type": "integer",
           "base": "integer",
-          "required": true,
+          "required": false,
           "description": "Идентификатор типа объекта CRM"
         },
         {
           "name": "TYPE_ID",
           "type": "crm_enum_activitytype",
           "base": "integer",
-          "required": true,
-          "description": "Тип дела. Чтобы получить доступные типы дел, используйте метод crm.enum.activitytype. Чтобы создать дело с типом «задача», используйте метод создания или изменения задачи и укажите элемент CRM в поле UF_CRM_TASK"
-        },
-        {
-          "name": "ASSOCIATED_ENTITY_ID",
-          "type": "integer",
-          "base": "integer",
           "required": false,
-          "description": "Идентификатор связанного с делом элемента"
+          "description": "Тип дела. Обязателен, если не указан PROVIDER_ID. Если указан PROVIDER_ID, а TYPE_ID не задан, метод использует тип «дело провайдера». Доступные значения описаны в справочнике типов дел. Чтобы создать дело с типом «задача», используйте метод создания или изменения задачи и укажите элемент CRM в поле UF_CRM_TASK"
         },
         {
           "name": "COMMUNICATIONS",
           "type": "crm_activity_communication",
           "base": "object",
-          "required": true,
-          "description": "Описание коммуникации"
+          "required": false,
+          "description": "Массив коммуникаций. Обязателен для звонка, встречи и письма; для дела провайдера может отсутствовать. Для звонка и встречи допускается не более одной коммуникации"
+        },
+        {
+          "name": "COMPLETED",
+          "type": "char",
+          "base": "char",
+          "required": false,
+          "description": "Признак завершения дела: Y — завершено, N — не завершено",
+          "flag": true
         },
         {
           "name": "DEADLINE",
           "type": "datetime",
           "base": "datetime",
           "required": false,
-          "description": "Дата и время срока исполнения дела. Поле напрямую не устанавливается, значение берётся из STARTTIME для звонка и встречи и из ENDTIME для задачи"
+          "description": "Дата и время срока исполнения дела. Переданное значение игнорируется: срок рассчитывает провайдер дела, а если он срок не установил, используется START_TIME"
         },
         {
           "name": "DESCRIPTION",
@@ -112,7 +113,14 @@
           "type": "crm_enum_activitynotifytype",
           "base": "any",
           "required": false,
-          "description": "Тип уведомления"
+          "description": "Единица времени напоминания: 1 — минуты, 2 — часы, 3 — дни, 0 — напоминание не задано"
+        },
+        {
+          "name": "NOTIFY_VALUE",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Количество единиц NOTIFY_TYPE для напоминания. Обязательно, если NOTIFY_TYPE больше 0"
         },
         {
           "name": "ORIGINATOR_ID",
@@ -127,13 +135,6 @@
           "base": "string",
           "required": false,
           "description": "Идентификатор элемента в источнике данных, используется только для привязки к внешнему источнику"
-        },
-        {
-          "name": "ORIGIN_VERSION",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "Оригинальная версия, используется для защиты данных от случайного перетирания внешней системой. Если данные были импортированы и не изменялись во внешней системе, то такие данные могут быть редактированы в CRM без опасения, что следующая выгрузка приведет к перетиранию данных"
         },
         {
           "name": "PRIORITY",
@@ -181,8 +182,8 @@
           "name": "RESPONSIBLE_ID",
           "type": "user",
           "base": "integer",
-          "required": true,
-          "description": "Идентификатор пользователя, ответственного за дело"
+          "required": false,
+          "description": "Идентификатор пользователя, ответственного за дело. Если не указан, метод пытается использовать ответственного элемента CRM, затем текущего пользователя"
         },
         {
           "name": "SETTINGS",
@@ -209,23 +210,15 @@
           "name": "SUBJECT",
           "type": "string",
           "base": "string",
-          "required": false,
-          "description": "Дополнительное описание дела"
+          "required": true,
+          "description": "Тема дела. Поле обязательно и не может быть пустым"
         },
         {
           "name": "WEBDAV_ELEMENTS",
           "type": "diskfile",
           "base": "any",
           "required": false,
-          "description": "Добавленные файлы. Устарел, сохраняется для совместимости"
-        },
-        {
-          "name": "IS_INCOMING_CHANNEL",
-          "type": "char",
-          "base": "char",
-          "required": false,
-          "description": "Флаг, говорящий дело создано из входящего канала или нет (Y/N)",
-          "flag": true
+          "description": "Добавленные файлы. Для хранилища Диск поле устарело и сохраняется для совместимости, передавайте файлы в FILES. Для хранилища WebDAV передайте объекты с ELEMENT_ID"
         }
       ]
     }
@@ -268,5 +261,36 @@
     }
   ],
   "page": "/api-reference/crm/timeline/activities/activity-base/crm-activity-add.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "fields": {
+      "OWNER_TYPE_ID": 2,
+      "OWNER_ID": 102,
+      "TYPE_ID": 2,
+      "COMMUNICATIONS": [
+        {
+          "VALUE": "+79832322323",
+          "ENTITY_ID": 134,
+          "ENTITY_TYPE_ID": 3
+        }
+      ],
+      "SUBJECT": "Новый звонок",
+      "START_TIME": "2023-12-31T12:00:00+00:00",
+      "END_TIME": "2023-12-31T12:30:00+00:00",
+      "COMPLETED": "N",
+      "PRIORITY": 3,
+      "RESPONSIBLE_ID": 1,
+      "DESCRIPTION": "Важный звонок",
+      "DESCRIPTION_TYPE": 3,
+      "DIRECTION": 2,
+      "FILES": [
+        {
+          "fileData": [
+            "example.jpg",
+            "base64_encoded_content_here"
+          ]
+        }
+      ]
+    }
+  }
 }

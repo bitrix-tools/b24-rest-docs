@@ -197,7 +197,7 @@
             },
             {
               "value": "N",
-              "title": "нет По умолчанию — Y"
+              "title": "нет"
             }
           ]
         }
@@ -210,7 +210,7 @@
     "file": "api-reference/crm/quote/crm-quote-update.md"
   },
   "deprecated": {
-    "successor": "crm.item.update"
+    "successor": "crm.quote.update"
   },
   "resultExample": {
     "result": true,

@@ -3,43 +3,9 @@
   "method": "sale.basketproperties.getFields",
   "scope": "sale",
   "kind": "read",
-  "title": "Получить поля элементов свойств корзины sale.basketproperties.getFields",
+  "title": "Получить описание полей свойства позиции корзины sale.basketproperties.getFields",
   "permissions": "любой пользователь",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Корневой элемент ответа",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "basketProperties",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Объект в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}. Где field — идентификатор поля объекта sale_basket_item_property, а value — объект типа restfielddescription",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -94,12 +60,13 @@
       }
     },
     "time": {
-      "start": 1714036549.130012,
-      "finish": 1714036550.38785,
-      "duration": 1.2578380107879639,
-      "processing": 0.042649030685424805,
-      "date_start": "2024-04-25T11:15:49+02:00",
-      "date_finish": "2024-04-25T11:15:50+02:00",
+      "start": 1796891217,
+      "finish": 1796891217.971281,
+      "duration": 0.9712810516357422,
+      "processing": 0,
+      "date_start": "2026-12-10T11:26:57+03:00",
+      "date_finish": "2026-12-10T11:26:57+03:00",
+      "operating_reset_at": 1796891760,
       "operating": 0
     }
   },
@@ -109,14 +76,7 @@
       "type": "object",
       "base": "object",
       "required": "unknown",
-      "description": "Корневой элемент ответа"
-    },
-    {
-      "name": "basketProperties",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Объект в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}. Где field — идентификатор поля объекта sale_basket_item_property, а value — объект типа restfielddescription"
+      "description": "Корневой элемент ответа. Содержит ключ basketProperties — описание полей свойства позиции корзины (подробное описание)"
     },
     {
       "name": "time",

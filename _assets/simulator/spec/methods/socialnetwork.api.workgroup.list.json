@@ -135,7 +135,7 @@
             },
             {
               "value": "N",
-              "title": "не добавлять dialogId По умолчанию — N"
+              "title": "не добавлять dialogId"
             }
           ]
         }

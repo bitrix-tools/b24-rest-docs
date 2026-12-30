@@ -4,14 +4,14 @@
   "scope": "catalog",
   "kind": "read",
   "title": "Получить список привязок поставщиков к документам catalog.documentcontractor.list",
-  "permissions": "пользователь с правами:",
+  "permissions": "пользователь с правом «Просмотр» на документы типа «Приход», правами «Просмотр раздела Складской учет» и «Просмотр каталога товаров»",
   "params": [
     {
       "name": "select",
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Массив со списком полей catalogdocumentcontractor, которые необходимо выбрать. Если массив не передан или передан пустой массив, то будут выбраны все доступные поля документа",
+      "description": "Массив со списком полей catalogdocumentcontractor, которые необходимо выбрать. Если массив не передан или пустой, метод вернет все поля привязки. Неизвестные поля метод пропускает без ошибки, а если в select нет ни одного поля объекта, возвращает все поля",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -33,7 +33,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект для сортировки выбранных документов в формате {\"field_1\": \"order_1\", ... \"field_N\": \"order_N\"}. Возможные значения для field соответствуют полям объекта catalogdocumentcontractor. Возможные значения для order: - asc — в порядке возрастания - desc — в порядке убывания По умолчанию результаты упорядочены по возрастанию id",
+      "description": "Объект для сортировки выбранных документов в формате {\"field_1\": \"order_1\", ... \"field_N\": \"order_N\"}. Возможные значения для field соответствуют полям объекта catalogdocumentcontractor. Возможные значения для order: - asc — в порядке возрастания - desc — в порядке убывания По умолчанию результаты упорядочены по возрастанию id. Неизвестные поля метод пропускает без ошибки",
       "values": [
         {
           "value": "asc",
@@ -41,7 +41,7 @@
         },
         {
           "value": "desc",
-          "title": "в порядке убывания По умолчанию результаты упорядочены по возрастанию id"
+          "title": "в порядке убывания"
         }
       ],
       "dynamic": {
@@ -93,8 +93,8 @@
       "description": "Корневой элемент ответа"
     },
     {
-      "name": "documentContractor",
-      "type": "catalog_documentContractor[]",
+      "name": "result.documentContractor",
+      "type": "catalog_documentcontractor[]",
       "base": "array",
       "required": false,
       "description": "Список привязок контрагентов, структура ответа зависит от параметра select"
@@ -111,7 +111,7 @@
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Общее количество документов"
+      "description": "Общее количество найденных привязок"
     },
     {
       "name": "time",
@@ -125,6 +125,8 @@
   "executable": false,
   "entityFields": [
     "documentId",
+    "entityId",
+    "entityTypeId",
     "id"
   ],
   "requestExample": {

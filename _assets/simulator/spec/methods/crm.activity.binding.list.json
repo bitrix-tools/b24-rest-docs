@@ -11,7 +11,7 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Целочисленный идентификатор дела в таймлайне, например 999"
+      "description": "Целочисленный идентификатор дела в таймлайне, например 999. Получить идентификатор можно методом crm.activity.list"
     }
   ],
   "defs": {},
@@ -19,6 +19,9 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/timeline/activities/binding/crm-activity-binding-list.md"
+  },
+  "deprecated": {
+    "successor": "crm.activity.binding.list"
   },
   "resultExample": {
     "result": [
@@ -42,7 +45,7 @@
       "processing": 0.032338857650756836,
       "date_start": "2024-04-03T10:26:32+02:00",
       "date_finish": "2024-04-03T10:26:33+02:00",
-      "operating_reset_at": 1705765533,
+      "operating_reset_at": 1712133392,
       "operating": 3.307624101638794
     }
   },
@@ -52,7 +55,7 @@
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Массив объектов с привязками дела (подробное описание)"
+      "description": "Массив объектов со связями дела (подробное описание)"
     },
     {
       "name": "time",

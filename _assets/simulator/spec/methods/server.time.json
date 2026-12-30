@@ -5,26 +5,7 @@
   "kind": "write",
   "title": "Получить текущее время сервера server.time",
   "permissions": "любой пользователь",
-  "params": [
-    {
-      "name": "result",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Время сервера в формате YYYY-MM-DDThh:mm:ss±hh:mm, например 2024-08-05T09:02:13+00:00"
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",

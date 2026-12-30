@@ -1,0 +1,97 @@
+{
+  "$v": 1,
+  "method": "timeman.fullreport.comment.field.get",
+  "scope": "timeman",
+  "kind": "read",
+  "title": "Получить поле комментария к рабочему отчету timeman.fullreport.comment.field.get",
+  "permissions": "любой пользователь",
+  "params": [
+    {
+      "name": "name",
+      "type": "string",
+      "base": "string",
+      "required": true,
+      "description": "Имя поля, описание которого нужно получить. Доступные поля: - id — идентификатор комментария - reportId — идентификатор отчета, к которому относится комментарий - authorId — идентификатор автора комментария - text — текст комментария с BB-кодами - textPlain — текст комментария без форматирования - createdAt — дата и время публикации комментария"
+    },
+    {
+      "name": "select",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Список полей описания, которые нужно вернуть в ответе. Доступные поля: - name — имя поля - type — тип данных - title — заголовок - description — описание - validationRules — правила валидации - requiredGroups — группы обязательности - filterable — признак доступности в фильтре - sortable — признак доступности в сортировке - editable — признак редактируемости - editableGroups — группы операций, в к…",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/timeman/fullreport/timeman-fullreport-comment-field-get.md"
+  },
+  "resultExample": {
+    "result": {
+      "item": {
+        "name": "reportId",
+        "type": "int",
+        "title": "ID отчета",
+        "filterable": true,
+        "sortable": false
+      }
+    },
+    "time": {
+      "start": 1796219186,
+      "finish": 1796219186.56932,
+      "duration": 0.5693199634552002,
+      "processing": 0,
+      "date_start": "2026-12-02T16:46:26+03:00",
+      "date_finish": "2026-12-02T16:46:26+03:00",
+      "operating_reset_at": 1796219760,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с данными ответа"
+    },
+    {
+      "name": "item",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с описанием поля. Структура ответа зависит от select"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/timeman/fullreport/timeman-fullreport-comment-field-get.html",
+  "executable": false,
+  "entityFields": [
+    "filterable",
+    "name",
+    "sortable",
+    "title",
+    "type"
+  ],
+  "requestExample": {
+    "name": "reportId",
+    "select": [
+      "name",
+      "type",
+      "title",
+      "filterable",
+      "sortable"
+    ]
+  }
+}

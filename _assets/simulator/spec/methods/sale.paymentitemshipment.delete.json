@@ -1,0 +1,57 @@
+{
+  "$v": 1,
+  "method": "sale.paymentitemshipment.delete",
+  "scope": "sale",
+  "kind": "write",
+  "title": "Удалить привязку оплаты к отгрузке sale.paymentitemshipment.delete",
+  "permissions": "пользователь с правом изменять данные Интернет-магазина",
+  "params": [
+    {
+      "name": "id",
+      "type": "sale_payment_item_shipment.id",
+      "base": "any",
+      "required": true,
+      "description": "Идентификатор привязки оплаты к отгрузке. Получить идентификатор можно методом sale.paymentitemshipment.list"
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/sale/payment-item-shipment/sale-payment-item-shipment-delete.md"
+  },
+  "resultExample": {
+    "result": true,
+    "time": {
+      "start": 1796891325.093225,
+      "finish": 1796891325.884511,
+      "duration": 0.7912859916687012,
+      "processing": 0,
+      "date_start": "2026-12-10T11:28:45+03:00",
+      "date_finish": "2026-12-10T11:28:45+03:00",
+      "operating_reset_at": 1796891925,
+      "operating": 0.5421040058135986
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "true, если привязка удалена"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/sale/payment-item-shipment/sale-payment-item-shipment-delete.html",
+  "executable": false,
+  "requestExample": {
+    "id": 1182
+  }
+}

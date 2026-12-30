@@ -31,6 +31,9 @@
   "source": {
     "file": "api-reference/crm/quote/contacts/crm-quote-contact-items-set.md"
   },
+  "deprecated": {
+    "successor": "crm.quote.update"
+  },
   "resultExample": {
     "result": true,
     "time": {

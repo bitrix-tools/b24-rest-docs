@@ -11,21 +11,21 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "ID бота"
+      "description": "ID бота. Его возвращает метод imbot.v2.Bot.register"
     },
     {
       "name": "botToken",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Уникальный токен авторизации бота. Обязателен при авторизации через вебхук, не нужен для OAuth. Передавайте тот же botToken, который был указан при регистрации чат-бота"
+      "description": "Уникальный токен авторизации бота. Обязателен при авторизации через вебхук, не нужен для OAuth. Передавайте актуальный токен: указанный при регистрации бота или новый, если токен сменили методом imbot.v2.Bot.update"
     },
     {
       "name": "fileId",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "ID файла на Диске. Можно получить из ответа метода imbot.v2.File.upload"
+      "description": "ID файла на Диске. Если файлы прислал пользователь, их ID придут в массиве message.params.FILEID события ONIMBOTV2MESSAGEADD. Для каждого файла вызывайте метод отдельно. Если файл загрузил бот, возьмите result.file.id из ответа метода imbot.v2.File.upload"
     }
   ],
   "defs": {},
@@ -36,15 +36,15 @@
   },
   "resultExample": {
     "result": {
-      "downloadUrl": "https://**put_your_bitrix24_address**/rest/download.json?token=imbot%7CaW..."
+      "downloadUrl": "https://**put_your_bitrix24_address**/rest/download.json?auth=66ab...&token=imbot%7CaW..."
     },
     "time": {
       "start": 1728626400.123,
       "finish": 1728626400.234,
       "duration": 0.111,
       "processing": 0.045,
-      "date_start": "2024-10-11T10:00:00+03:00",
-      "date_finish": "2024-10-11T10:00:00+03:00"
+      "date_start": "2024-10-11T09:00:00+03:00",
+      "date_finish": "2024-10-11T09:00:00+03:00"
     }
   },
   "page": "/api-reference/chat-bots/chat-bots-v2/imbot.v2/files/file-download.html",

@@ -11,21 +11,21 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "UUID компании в HCM Link. Обязателен, если не передан параметр companyCrmId. Требует дополнительный scope humanresources.hcmlink"
+      "description": "UUID компании в HCM Link. Обязателен, если не передан параметр companyCrmId. Получить UUID можно методом humanresources.hcmlink.company.list. Требует дополнительный scope humanresources.hcmlink"
     },
     {
       "name": "companyCrmId",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор компании в CRM, подключенный в интеграции как «моя компания». Обязателен, если не передан параметр companyUuid"
+      "description": "Идентификатор компании в CRM, подключенный в интеграции как «моя компания». Обязателен, если не передан параметр companyUuid. Получить идентификатор можно методом crm.item.list с параметром entityTypeId = 4 и фильтром isMyCompany = Y"
     },
     {
       "name": "language",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Язык локализации названий провайдеров. По умолчанию en"
+      "description": "Язык названий провайдеров. Код языка интерфейса Битрикс24, например ru или en. Если язык не поддерживается, названия возвращаются на английском. По умолчанию en"
     },
     {
       "name": "limit",
@@ -39,7 +39,7 @@
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Параметр для управления постраничной навигацией. По умолчанию 0"
+      "description": "Сколько провайдеров пропустить от начала списка. Чтобы получить следующую страницу, увеличьте offset на значение limit. По умолчанию 0"
     }
   ],
   "defs": {},
@@ -93,5 +93,10 @@
     "expires",
     "name",
     "uid"
-  ]
+  ],
+  "requestExample": {
+    "companyCrmId": 12,
+    "limit": 2,
+    "offset": 0
+  }
 }

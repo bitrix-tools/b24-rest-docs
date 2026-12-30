@@ -35,6 +35,9 @@
   "source": {
     "file": "api-reference/crm/companies/userfields/crm-company-userfield-list.md"
   },
+  "deprecated": {
+    "successor": "crm.company.field.custom.list"
+  },
   "resultExample": {
     "result": [
       {
@@ -273,10 +276,10 @@
   "returns": [
     {
       "name": "result",
-      "type": "object",
-      "base": "object",
+      "type": "object[]",
+      "base": "array",
       "required": "unknown",
-      "description": "Корневой элемент ответа, содержит список пользовательских полей. Структура отдельно взятого пользовательского поля зависит от его типа. Поля EDIT_FORM_LABEL, LIST_COLUMN_LABEL, LIST_FILTER_LABEL, ERROR_MESSAGE, HELP_MESSAGE возвращаются в виде string при передаче filter.LANG"
+      "description": "Список пользовательских полей. Основные поля каждого объекта описаны в ответе метода crm.company.userfield.get. Структура отдельно взятого пользовательского поля зависит от его типа. Поля EDIT_FORM_LABEL, LIST_COLUMN_LABEL, LIST_FILTER_LABEL, ERROR_MESSAGE, HELP_MESSAGE возвращаются в виде string при передаче filter.LANG"
     },
     {
       "name": "total",

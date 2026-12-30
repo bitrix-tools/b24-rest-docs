@@ -4,14 +4,14 @@
   "scope": "crm",
   "kind": "read",
   "title": "Получить документ crm.documentgenerator.document.get",
-  "permissions": "пользователь с правом \"просмотра\" документов генератора документов",
+  "permissions": "пользователь с правом просмотра документов генератора документов и доступом к указанному документу",
   "params": [
     {
       "name": "id",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Идентификатор документа"
+      "description": "Идентификатор документа. Можно получить методом crm.documentgenerator.document.list"
     }
   ],
   "defs": {},

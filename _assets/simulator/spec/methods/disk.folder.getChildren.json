@@ -18,7 +18,7 @@
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Массив формата: где: - field_n — название поля, по которому будет произведена фильтрация - value_n — значение фильтра К ключам field_n можно добавить префикс, уточняющий работу фильтра. Возможные значения префикса: - >= — больше либо равно - > — больше - <= — меньше либо равно - < — меньше - @ — IN, в качестве значения передается массив - !@ — NOT IN, в качестве значения передается массив - % — LI…",
+      "description": "Массив формата: где: - field_n — название поля, по которому будет произведена фильтрация - value_n — значение фильтра К ключам field_n можно добавить префикс, уточняющий работу фильтра. Возможные значения префикса: - >= — больше либо равно - > — больше - <= — меньше либо равно - < — меньше - >< — между, в качестве значения передается массив из двух значений - !>< — не между, в качестве значения пе…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -85,8 +85,9 @@
         "CREATED_BY": "1269",
         "UPDATED_BY": "1269",
         "DELETED_BY": "0",
-        "DOWNLOAD_URL": "https://test.bitrix24.ru/rest/download.json?auth=d9c467690000071b006e2cf2000004f5000007248f2adc44d050ace99adb3cb9d0f1aa&token=disk%7CaWQ9ODk2NCZfPU9zTE4wUFNMRVBacFJiZXF6Q203dkY4d3V6ZUQyd0Rt%7CImRvd25sb2FkfGRpc2t8YVdROU9EazJOQ1pmUFU5elRFNHdVRk5NUlZCYWNGSmlaWEY2UTIwM2RrWTRkM1Y2WlVReWQwUnR8ZDljNDY3NjkwMDAwMDcxYjAwNmUyY2YyMDAwMDA0ZjUwMDAwMDcyNDhmMmFkYzQ0ZDA1MGFjZTk5YWRiM2NiOWQwZjFhYSI%3D.oSqXbtR%2FjZL8%2BfY%2BUvgqYQdxoHVh7PCvocXUvtS9n4s%3D",
-        "DETAIL_URL": "https://test.bitrix24.ru/company/personal/user/1269/disk/file/Папка/Картинка.png"
+        "DOWNLOAD_URL": "https://test.bitrix24.ru/rest/download.json?auth=a1b2c3d4e5f6a7b8c9d0...&token=disk%7Ca1b2c3...",
+        "DETAIL_URL": "https://test.bitrix24.ru/company/personal/user/1269/disk/file/Папка/Картинка.png",
+        "IS_PASSWORD_PROTECTED": false
       },
       {
         "ID": "8936",
@@ -159,14 +160,24 @@
       "type": "enum",
       "base": "any",
       "required": false,
-      "description": "Тип объекта"
+      "description": "Тип объекта. Возможные значения: - folder — папка - file — файл",
+      "values": [
+        {
+          "value": "folder",
+          "title": "папка"
+        },
+        {
+          "value": "file",
+          "title": "файл"
+        }
+      ]
     },
     {
       "name": "REAL_OBJECT_ID",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Идентификатор объекта"
+      "description": "Идентификатор объекта. Поле возвращается только для папки, когда TYPE = folder"
     },
     {
       "name": "PARENT_ID",
@@ -201,21 +212,21 @@
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Инкрементальный счетчик версии файла"
+      "description": "Инкрементальный счетчик версии файла. Поле возвращается только для файла, когда TYPE = file"
     },
     {
       "name": "FILE_ID",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Внутреннее значение идентификатора файла"
+      "description": "Внутреннее значение идентификатора файла. Поле возвращается только для файла, когда TYPE = file"
     },
     {
       "name": "SIZE",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Размер файла в байтах"
+      "description": "Размер файла в байтах. Поле возвращается только для файла, когда TYPE = file"
     },
     {
       "name": "CREATE_TIME",
@@ -264,14 +275,21 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Ссылка для скачивания файла"
+      "description": "Ссылка для скачивания файла. Поле возвращается только для файла, когда TYPE = file"
     },
     {
       "name": "DETAIL_URL",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Ссылка для открытия файла/папки в интерфейсе"
+      "description": "Ссылка для открытия файла или папки в интерфейсе. Для объектов из хранилищ приложений и других модулей, например чатов или CRM, приходит null"
+    },
+    {
+      "name": "IS_PASSWORD_PROTECTED",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Признак, что файл защищен паролем. Битрикс24 проверяет только документы Word, Excel и PowerPoint в форматах DOCX, XLSX, PPTX и похожих. Для остальных файлов и для документов, которые еще не проверены, приходит false. Поле возвращается только для файла, когда TYPE = file"
     },
     {
       "name": "total",

@@ -18,7 +18,7 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Новое имя хранилища"
+      "description": "Новое имя хранилища. Максимальная длина — 100 символов"
     }
   ],
   "defs": {},
@@ -51,15 +51,15 @@
   "returns": [
     {
       "name": "result",
-      "type": "array",
-      "base": "array",
+      "type": "object",
+      "base": "object",
       "required": false,
-      "description": "Массив с описанием полей хранилища"
+      "description": "Объект с данными хранилища приложения"
     },
     {
       "name": "ID",
-      "type": "integer",
-      "base": "integer",
+      "type": "string",
+      "base": "string",
       "required": false,
       "description": "Идентификатор хранилища"
     },
@@ -89,7 +89,7 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Тип объекта, с которым связано хранилище"
+      "description": "Тип объекта, с которым связано хранилище. Значение — restapp"
     },
     {
       "name": "ENTITY_ID",
@@ -100,8 +100,8 @@
     },
     {
       "name": "ROOT_OBJECT_ID",
-      "type": "integer",
-      "base": "integer",
+      "type": "string",
+      "base": "string",
       "required": false,
       "description": "Идентификатор корневой папки хранилища"
     },

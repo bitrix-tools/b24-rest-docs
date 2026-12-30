@@ -4,47 +4,83 @@
   "scope": "sale",
   "kind": "read",
   "title": "Получить доступные поля источников заказов sale.tradePlatform.getFields",
-  "permissions": "любой пользователь с правом «Просмотр каталога товаров»",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Корневой элемент ответа",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "tradePlatform",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Объект в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}. Где field — идентификатор поля объекта saleordertradeplatform, а value — объект типа restfielddescription",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "permissions": "любой пользователь",
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
   "source": {
     "file": "api-reference/sale/trade-platform/sale-trade-platform-get-fields.md"
+  },
+  "resultExample": {
+    "result": {
+      "tradePlatform": {
+        "active": {
+          "isImmutable": false,
+          "isReadOnly": false,
+          "isRequired": true,
+          "type": "char"
+        },
+        "catalogSectionTabClassName": {
+          "isImmutable": false,
+          "isReadOnly": false,
+          "isRequired": false,
+          "type": "string"
+        },
+        "class": {
+          "isImmutable": false,
+          "isReadOnly": false,
+          "isRequired": false,
+          "type": "string"
+        },
+        "code": {
+          "isImmutable": false,
+          "isReadOnly": false,
+          "isRequired": true,
+          "type": "string"
+        },
+        "description": {
+          "isImmutable": false,
+          "isReadOnly": false,
+          "isRequired": false,
+          "type": "string"
+        },
+        "id": {
+          "isImmutable": false,
+          "isReadOnly": true,
+          "isRequired": false,
+          "type": "integer"
+        },
+        "name": {
+          "isImmutable": false,
+          "isReadOnly": false,
+          "isRequired": true,
+          "type": "string"
+        },
+        "settings": {
+          "isImmutable": false,
+          "isReadOnly": false,
+          "isRequired": false,
+          "type": "string"
+        },
+        "xmlId": {
+          "isImmutable": false,
+          "isReadOnly": false,
+          "isRequired": false,
+          "type": "string"
+        }
+      }
+    },
+    "time": {
+      "start": 1712135957.057659,
+      "finish": 1712135957.407821,
+      "duration": 0.3501620292663574,
+      "processing": 0.011919021606445312,
+      "date_start": "2024-04-03T11:19:17+03:00",
+      "date_finish": "2024-04-03T11:19:17+03:00",
+      "operating_reset_at": 1705765533,
+      "operating": 3.307624101638794
+    }
   },
   "returns": [
     {
@@ -52,14 +88,7 @@
       "type": "object",
       "base": "object",
       "required": "unknown",
-      "description": "Корневой элемент ответа"
-    },
-    {
-      "name": "tradePlatform",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Объект в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}. Где field — идентификатор поля объекта saleordertradeplatform, а value — объект типа restfielddescription"
+      "description": "Корневой элемент ответа (подробное описание)"
     },
     {
       "name": "time",

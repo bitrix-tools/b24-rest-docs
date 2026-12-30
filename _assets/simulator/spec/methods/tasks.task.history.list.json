@@ -18,7 +18,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Фильтр по типу события в формате {FIELD: 'EVENT'}. Список возможных значений для FIELD описан ниже",
+      "description": "Фильтр записей истории в формате {\"ключ\": \"значение\"}. Доступные ключи: - FIELD — тип события, например \"COMMENT\". Возможные значения описаны ниже. С префиксом % ищет по части кода: {\"%FIELD\": \"CHECKLIST\"} вернет все события чек-листа - USER_ID — идентификатор пользователя, который выполнил действие.…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -29,7 +29,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект для сортировки результата вида {\"поле\": \"значение сортировки\", ... }. Направление сортировки может принимать значения: - asc — по возрастанию - desc — по убыванию По умолчанию записи сортируются по убыванию по времени создания, то есть от новых к старым",
+      "description": "Сортировка в формате {\"поле\": \"направление\"}. Поля для сортировки: CREATED_DATE, USER_ID, FIELD, TASK_ID. Имена полей передавайте с подчеркиванием, как в списке: ключ createdDate метод игнорирует. Направление сортировки: - ASC — по возрастанию - DESC — по убыванию.…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -42,13 +42,173 @@
   "source": {
     "file": "api-reference/tasks/tasks-task-history-list.md"
   },
+  "resultExample": {
+    "result": {
+      "list": [
+        {
+          "id": 16359,
+          "createdDate": "2025-09-25T14:09:45+03:00",
+          "field": "NEW",
+          "value": {
+            "from": null,
+            "to": null
+          },
+          "user": {
+            "id": 503,
+            "name": "Мария",
+            "lastName": "Иванова",
+            "secondName": "",
+            "login": "maria@mysite.ru"
+          }
+        },
+        {
+          "id": 16361,
+          "createdDate": "2025-09-25T14:09:45+03:00",
+          "field": "COMMENT",
+          "value": {
+            "from": null,
+            "to": "3409"
+          },
+          "user": {
+            "id": 503,
+            "name": "Мария",
+            "lastName": "Иванова",
+            "secondName": "",
+            "login": "maria@mysite.ru"
+          }
+        },
+        {
+          "id": 16363,
+          "createdDate": "2025-09-25T14:09:45+03:00",
+          "field": "CHECKLIST_ITEM_CREATE",
+          "value": {
+            "from": "",
+            "to": "Что сделать"
+          },
+          "user": {
+            "id": 503,
+            "name": "Мария",
+            "lastName": "Иванова",
+            "secondName": "",
+            "login": "maria@mysite.ru"
+          }
+        },
+        {
+          "id": 16365,
+          "createdDate": "2025-09-25T14:09:45+03:00",
+          "field": "CHECKLIST_ITEM_CREATE",
+          "value": {
+            "from": "",
+            "to": "Связаться с клиентом"
+          },
+          "user": {
+            "id": 503,
+            "name": "Мария",
+            "lastName": "Иванова",
+            "secondName": "",
+            "login": "maria@mysite.ru"
+          }
+        },
+        {
+          "id": 16367,
+          "createdDate": "2025-09-25T14:09:45+03:00",
+          "field": "CHECKLIST_ITEM_CREATE",
+          "value": {
+            "from": "",
+            "to": "Подготовить договор"
+          },
+          "user": {
+            "id": 503,
+            "name": "Мария",
+            "lastName": "Иванова",
+            "secondName": "",
+            "login": "maria@mysite.ru"
+          }
+        },
+        {
+          "id": 16369,
+          "createdDate": "2025-09-25T14:09:45+03:00",
+          "field": "CHECKLIST_ITEM_CREATE",
+          "value": {
+            "from": "",
+            "to": "Подписать договор"
+          },
+          "user": {
+            "id": 503,
+            "name": "Мария",
+            "lastName": "Иванова",
+            "secondName": "",
+            "login": "maria@mysite.ru"
+          }
+        },
+        {
+          "id": 16371,
+          "createdDate": "2025-09-25T14:09:57+03:00",
+          "field": "AUDITORS",
+          "value": {
+            "from": "",
+            "to": "547"
+          },
+          "user": {
+            "id": 503,
+            "name": "Мария",
+            "lastName": "Иванова",
+            "secondName": "",
+            "login": "maria@mysite.ru"
+          }
+        },
+        {
+          "id": 16375,
+          "createdDate": "2025-09-25T14:09:57+03:00",
+          "field": "COMMENT",
+          "value": {
+            "from": null,
+            "to": "3411"
+          },
+          "user": {
+            "id": 503,
+            "name": "Мария",
+            "lastName": "Иванова",
+            "secondName": "",
+            "login": "maria@mysite.ru"
+          }
+        },
+        {
+          "id": 16373,
+          "createdDate": "2025-09-25T14:09:58+03:00",
+          "field": "COMMENT",
+          "value": {
+            "from": null,
+            "to": "3413"
+          },
+          "user": {
+            "id": 503,
+            "name": "Мария",
+            "lastName": "Иванова",
+            "secondName": "",
+            "login": "maria@mysite.ru"
+          }
+        }
+      ]
+    },
+    "time": {
+      "start": 1758798620,
+      "finish": 1758798620.969019,
+      "duration": 0.9690189361572266,
+      "processing": 0,
+      "date_start": "2025-09-25T14:10:20+03:00",
+      "date_finish": "2025-09-25T14:10:20+03:00",
+      "operating_reset_at": 1758799220,
+      "operating": 0
+    }
+  },
   "returns": [
     {
       "name": "result",
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа. Содержит массив list, который содержит объекты с описанием событий в задаче. Возвращает пустой массив \"list\":[], если задача не существует"
+      "description": "Корневой элемент ответа. Содержит массив list, который содержит объекты с описанием событий в задаче. Метод не проверяет, существует ли задача. Для несуществующего taskId обычно приходит пустой массив \"list\":[] без ошибки"
     },
     {
       "name": "time",
@@ -60,13 +220,20 @@
   ],
   "page": "/api-reference/tasks/tasks-task-history-list.html",
   "executable": false,
+  "entityFields": [
+    "createdDate",
+    "field",
+    "id",
+    "user",
+    "value"
+  ],
   "requestExample": {
     "taskId": 8137,
     "filter": {
       "FIELD": "COMMENT"
     },
     "order": {
-      "createdDate": "ASC"
+      "CREATED_DATE": "ASC"
     }
   }
 }

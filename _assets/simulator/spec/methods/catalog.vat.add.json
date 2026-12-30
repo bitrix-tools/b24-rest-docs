@@ -4,7 +4,7 @@
   "scope": "catalog",
   "kind": "write",
   "title": "Добавить ставку НДС catalog.vat.add",
-  "permissions": "администратор",
+  "permissions": "пользователь с правом «Управление ставками НДС»",
   "params": [
     {
       "name": "fields",
@@ -28,7 +28,7 @@
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Название ставки НДС"
+          "description": "Название ставки НДС, например НДС 5%"
         },
         {
           "name": "active",
@@ -43,7 +43,7 @@
             },
             {
               "value": "N",
-              "title": "неактивен По умолчанию Y"
+              "title": "неактивен"
             }
           ]
         },
@@ -52,14 +52,14 @@
           "type": "double",
           "base": "number",
           "required": true,
-          "description": "Величина ставки НДС"
+          "description": "Величина ставки в процентах, например 5, 10.5 или 22. Значение null не принимается, ставку без НДС этим методом создать нельзя. Отрицательное значение метод отклоняет. Верхнюю границу метод не проверяет: ставка 150 сохранится. Строку, которая не является числом, метод сохраняет как 0 без ошибки"
         },
         {
           "name": "sort",
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Сортировка. По умолчанию 100"
+          "description": "Порядок сортировки ставки в списках. Чем меньше значение, тем выше ставка в списке. По умолчанию 100"
         }
       ]
     }
@@ -73,20 +73,21 @@
     "result": {
       "vat": {
         "active": "Y",
-        "id": 5,
-        "name": "Налог 13%",
-        "rate": 13,
-        "sort": 10,
-        "timestampX": "2024-09-16T11:20:38+02:00"
+        "id": 37,
+        "name": "НДС 5%",
+        "rate": 5,
+        "sort": 500,
+        "timestampX": "2026-10-27T19:17:29+03:00"
       }
     },
     "time": {
-      "start": 1716552521.40908,
-      "finish": 1716552521.69852,
-      "duration": 0.289434909820557,
-      "processing": 0.011207103729248,
-      "date_start": "2024-09-16T11:20:38+02:00",
-      "date_finish": "2024-09-16T11:20:38+02:00",
+      "start": 1793117849,
+      "finish": 1793117849.807201,
+      "duration": 0.8072009086608887,
+      "processing": 0,
+      "date_start": "2026-10-27T19:17:29+03:00",
+      "date_finish": "2026-10-27T19:17:29+03:00",
+      "operating_reset_at": 1793118420,
       "operating": 0
     }
   },
@@ -99,11 +100,11 @@
       "description": "Корневой элемент ответа"
     },
     {
-      "name": "vat",
+      "name": "result.vat",
       "type": "catalog_vat",
       "base": "any",
       "required": false,
-      "description": "Объект с информацией о созданной ставке НДС"
+      "description": "Созданная ставка НДС со всеми полями: active, id, name, rate, sort, timestampX. Значение id используйте в поле vatId торгового каталога или товара"
     },
     {
       "name": "time",
@@ -117,9 +118,9 @@
   "executable": false,
   "requestExample": {
     "fields": {
-      "name": "Налог 13%",
-      "rate": 13,
-      "sort": 10,
+      "name": "НДС 5%",
+      "rate": 5,
+      "sort": 500,
       "active": "Y"
     }
   }

@@ -44,7 +44,7 @@
       "description": "Объект с результатом архивации базы знаний"
     },
     {
-      "name": "result",
+      "name": "result.result",
       "type": "boolean",
       "base": "boolean",
       "required": false,

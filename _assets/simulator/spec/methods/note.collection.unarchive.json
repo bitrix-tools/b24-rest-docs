@@ -1,0 +1,66 @@
+{
+  "$v": 1,
+  "method": "note.collection.unarchive",
+  "scope": "note",
+  "kind": "write",
+  "title": "Вернуть базу знаний из архива note.collection.unarchive",
+  "permissions": "пользователь с доступом к модулю База знаний и правом «Администрирование» для нужной базы знаний",
+  "params": [
+    {
+      "name": "id",
+      "type": "integer",
+      "base": "integer",
+      "required": true,
+      "description": "Идентификатор базы знаний в архиве. Идентификатор можно получить методом note.collection.list с фильтром [[\"state\",\"=\",\"archived\"]]. Если база знаний одновременно в архиве и в корзине, сначала восстановите ее методом note.collection.restore"
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/note/collection/note-collection-unarchive.md"
+  },
+  "resultExample": {
+    "result": {
+      "result": true
+    },
+    "time": {
+      "start": 1792585932,
+      "finish": 1792585932.684625,
+      "duration": 0.6846249103546143,
+      "processing": 0,
+      "date_start": "2026-10-21T15:32:12+03:00",
+      "date_finish": "2026-10-21T15:32:12+03:00",
+      "operating_reset_at": 1792586520,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с результатом операции"
+    },
+    {
+      "name": "result.result",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Значение true, если база знаний возвращена из архива"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/note/collection/note-collection-unarchive.html",
+  "executable": false,
+  "requestExample": {
+    "id": 49
+  }
+}

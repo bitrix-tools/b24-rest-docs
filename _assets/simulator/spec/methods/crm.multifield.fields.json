@@ -4,31 +4,8 @@
   "scope": "crm",
   "kind": "read",
   "title": "Получить описание множественных полей crm.multifield.fields",
-  "permissions": "любой пользователь",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Объект с описанием полей (подробное описание)",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "permissions": "пользователь с правом на чтение лидов, сделок или других объектов CRM, в том числе в цифровых рабочих местах",
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",

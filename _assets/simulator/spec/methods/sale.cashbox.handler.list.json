@@ -5,43 +5,88 @@
   "kind": "read",
   "title": "Получить список доступных обработчиков касс sale.cashbox.handler.list",
   "permissions": "администратор CRM (право «Разрешить изменять настройки»)",
-  "params": [
-    {
-      "name": "result",
-      "type": "sale_cashbox_handler[]",
-      "base": "array",
-      "required": "unknown",
-      "description": "Cписок обработчиков, зарегистрированных в системе",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
   "source": {
     "file": "api-reference/sale/cashbox/sale-cashbox-handler-list.md"
   },
+  "resultExample": {
+    "result": [
+      {
+        "ID": "1",
+        "NAME": "Моя REST-касса",
+        "CODE": "my_rest_cashbox",
+        "SORT": "200",
+        "SETTINGS": {
+          "PRINT_URL": "http://example.com/receipt_print.php",
+          "CHECK_URL": "http://example.com/receipt_check.php",
+          "CONFIG": {
+            "AUTH": {
+              "LABEL": "Авторизация",
+              "ITEMS": {
+                "LOGIN": {
+                  "TYPE": "STRING",
+                  "REQUIRED": "Y",
+                  "LABEL": "Логин"
+                },
+                "PASSWORD": {
+                  "TYPE": "STRING",
+                  "REQUIRED": "Y",
+                  "LABEL": "Пароль"
+                }
+              }
+            },
+            "COMPANY": {
+              "LABEL": "Данные об организации",
+              "ITEMS": {
+                "INN": {
+                  "TYPE": "STRING",
+                  "REQUIRED": "Y",
+                  "LABEL": "ИНН организации",
+                  "DISABLED": "N",
+                  "MULTIPLE": "N",
+                  "MULTILINE": "Y"
+                }
+              }
+            },
+            "INTERACTION": {
+              "LABEL": "Настройки взаимодействия с кассой",
+              "ITEMS": {
+                "MODE": {
+                  "TYPE": "ENUM",
+                  "LABEL": "Режим работы с кассой",
+                  "OPTIONS": {
+                    "ACTIVE": "боевой",
+                    "TEST": "тестовый"
+                  }
+                }
+              }
+            }
+          },
+          "SUPPORTS_FFD105": "N"
+        }
+      }
+    ],
+    "time": {
+      "start": 1712135957.057659,
+      "finish": 1712135957.407821,
+      "duration": 0.3501620292663574,
+      "processing": 0.011919021606445312,
+      "date_start": "2024-04-03T11:19:17+02:00",
+      "date_finish": "2024-04-03T11:19:17+02:00",
+      "operating_reset_at": 1705765533,
+      "operating": 3.307624101638794
+    }
+  },
   "returns": [
     {
       "name": "result",
-      "type": "sale_cashbox_handler[]",
+      "type": "object[]",
       "base": "array",
       "required": "unknown",
-      "description": "Cписок обработчиков, зарегистрированных в системе"
+      "description": "Список REST-обработчиков касс, в том числе созданных другими приложениями (подробное описание)"
     },
     {
       "name": "time",
@@ -53,5 +98,12 @@
   ],
   "page": "/api-reference/sale/cashbox/sale-cashbox-handler-list.html",
   "executable": false,
+  "entityFields": [
+    "CODE",
+    "ID",
+    "NAME",
+    "SETTINGS",
+    "SORT"
+  ],
   "requestExample": {}
 }

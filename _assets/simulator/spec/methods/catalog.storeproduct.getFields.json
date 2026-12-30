@@ -4,42 +4,8 @@
   "scope": "catalog",
   "kind": "read",
   "title": "Получить поля остатков по складам catalog.storeproduct.getFields",
-  "permissions": "пользователь с правом «Просмотр каталога товаров»",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Корневой элемент ответа",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "storeProduct",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Объект в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}, где field — идентификатор поля объекта catalogstoreproduct, а value — объект типа restfielddescription",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "permissions": "пользователь с правом «Просмотр каталога товаров» или «Просмотр и выбор склада»",
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -82,12 +48,13 @@
       }
     },
     "time": {
-      "start": 1758088849.185919,
-      "finish": 1758088849.224685,
-      "duration": 0.038765907287597656,
-      "processing": 0.0013179779052734375,
-      "date_start": "2025-09-17T09:00:49+03:00",
-      "date_finish": "2025-09-17T09:00:49+03:00",
+      "start": 1793874872,
+      "finish": 1793874872.626021,
+      "duration": 0.6260209083557129,
+      "processing": 0,
+      "date_start": "2026-11-05T13:34:32+03:00",
+      "date_finish": "2026-11-05T13:34:32+03:00",
+      "operating_reset_at": 1793875440,
       "operating": 0
     }
   },
@@ -100,7 +67,7 @@
       "description": "Корневой элемент ответа"
     },
     {
-      "name": "storeProduct",
+      "name": "result.storeProduct",
       "type": "object",
       "base": "object",
       "required": "unknown",

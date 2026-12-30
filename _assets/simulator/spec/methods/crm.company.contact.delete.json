@@ -45,6 +45,9 @@
   "source": {
     "file": "api-reference/crm/companies/contacts/crm-company-contact-delete.md"
   },
+  "deprecated": {
+    "successor": "crm.company.deletefieldvalue"
+  },
   "resultExample": {
     "result": true,
     "time": {

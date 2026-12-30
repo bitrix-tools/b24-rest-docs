@@ -1,0 +1,108 @@
+{
+  "$v": 1,
+  "method": "catalog.document.get",
+  "scope": "catalog",
+  "kind": "read",
+  "title": "Получить документ складского учета по идентификатору catalog.document.get",
+  "permissions": "пользователь с правом «Просмотр и выбор склада» или «Просмотр каталога товаров»",
+  "params": [
+    {
+      "name": "id",
+      "type": "integer",
+      "base": "integer",
+      "required": true,
+      "description": "Идентификатор документа. Идентификатор можно получить методом catalog.document.list или из ответа catalog.document.add. Метод возвращает документ, только если у пользователя есть право «Просмотр» на его тип. Иначе метод вернет ошибку доступа"
+    },
+    {
+      "name": "select",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Массив полей документа, которые нужно вернуть в ответе. Доступные поля: - id — идентификатор документа - docType — тип документа - siteId — идентификатор сайта - responsibleId — идентификатор ответственного - dateModify — дата изменения - dateCreate — дата создания - createdBy — кто создал - modifiedBy — кто изменил - currency — валюта - status — статус проведения - dateStatus — дата изменения ста…",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/catalog/document/catalog-document-get.md"
+  },
+  "resultExample": {
+    "result": {
+      "item": {
+        "id": 343,
+        "docType": "A",
+        "currency": "RUB",
+        "status": "",
+        "dateDocument": "2026-10-22T10:00:00+03:00",
+        "total": 15000,
+        "title": "Приход от поставщика ООО Альфа"
+      }
+    },
+    "time": {
+      "start": 1792665249,
+      "finish": 1792665249.695711,
+      "duration": 0.6957108974456787,
+      "processing": 0,
+      "date_start": "2026-10-22T13:34:09+03:00",
+      "date_finish": "2026-10-22T13:34:09+03:00",
+      "operating_reset_at": 1792665840,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с данными ответа"
+    },
+    {
+      "name": "result.item",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Поля документа. Состав зависит от select. Описание полей"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/catalog/document/catalog-document-get.html",
+  "executable": false,
+  "entityFields": [
+    "commentary",
+    "currency",
+    "dateDocument",
+    "docNumber",
+    "docType",
+    "id",
+    "responsibleId",
+    "siteId",
+    "status",
+    "statusBy",
+    "title",
+    "total"
+  ],
+  "requestExample": {
+    "id": 343,
+    "select": [
+      "id",
+      "docType",
+      "title",
+      "status",
+      "total",
+      "currency",
+      "dateDocument"
+    ]
+  }
+}

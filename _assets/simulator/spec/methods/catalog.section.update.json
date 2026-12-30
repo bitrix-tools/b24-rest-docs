@@ -4,7 +4,7 @@
   "scope": "catalog",
   "kind": "write",
   "title": "Изменить раздел торгового каталога catalog.section.update",
-  "permissions": "администратор",
+  "permissions": "пользователь с правом «Просмотр каталога товаров» или «Просмотр товаров каталога», правом «Редактирование товара» и правом на изменение раздела в инфоблоке",
   "params": [
     {
       "name": "id",
@@ -135,7 +135,7 @@
       "description": "Корневой элемент ответа"
     },
     {
-      "name": "section",
+      "name": "result.section",
       "type": "catalog_section",
       "base": "any",
       "required": false,

@@ -7,26 +7,106 @@
   "permissions": "любой пользователь",
   "params": [
     {
+      "name": "filter",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Фильтр бронирований. Поддерживает ключи resourceId, groupId, within, createdWithin и client (подробное описание). Условия из разных ключей объединяются по логике И. Неизвестные ключи метод пропускает без ошибки",
+      "ref": "#/defs/filterFields"
+    },
+    {
       "name": "order",
       "type": "object",
       "base": "object",
-      "required": "unknown",
-      "description": "Объект для сортировки списка бронирований. Направление сортировки может принимать значения: - asc — по возрастанию - desc — по убыванию Значение по умолчанию — {id: 'ASC'}. Описание доступных полей ниже",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
+      "required": false,
+      "description": "Сортировка в формате {\"поле\": \"направление\"}. Поддерживает поля id, dateFrom и dateTo (подробное описание). Направление — ASC по возрастанию или DESC по убыванию, регистр не важен. Неизвестные поля метод пропускает без ошибки. Если order не передан, порядок бронирований не гарантирован",
+      "ref": "#/defs/orderFields"
     },
     {
       "name": "start",
       "type": "integer",
       "base": "integer",
-      "required": "unknown",
-      "description": "Смещение для постраничной выборки. Размер страницы — 50 записей. Передавайте 0 для первой страницы, 50 для второй, 100 для третьей и так далее. Значение по умолчанию — 0"
+      "required": false,
+      "description": "Смещение для постраничной навигации. Метод возвращает до 50 бронирований за вызов, следующую страницу запрашивайте с start = 50, 100 и так далее. По умолчанию 0"
     }
   ],
-  "defs": {},
-  "requiredConvention": false,
+  "defs": {
+    "filterFields": {
+      "dynamic": {
+        "allowed": false,
+        "ufAllowed": true,
+        "note": "Пользовательские поля UF_* в схеме не описаны"
+      },
+      "fields": [
+        {
+          "name": "resourceId",
+          "type": "array",
+          "base": "array",
+          "required": false,
+          "description": "Массив идентификаторов ресурсов. Метод вернет бронирования, в которых участвует хотя бы один из указанных ресурсов. Пустой массив или значение не в виде массива метод пропускает без ошибки. Идентификаторы ресурсов возвращает метод booking.v1.resource.list"
+        },
+        {
+          "name": "groupId",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Идентификатор группового занятия. Метод вернет бронирования этого занятия. Идентификатор возвращает поле groupId методов booking.v1.booking.get и booking.v1.booking.list"
+        },
+        {
+          "name": "within",
+          "type": "object",
+          "base": "object",
+          "required": false,
+          "description": "Период времени бронирования (подробное описание)"
+        },
+        {
+          "name": "createdWithin",
+          "type": "object",
+          "base": "object",
+          "required": false,
+          "description": "Период создания бронирования (подробное описание)"
+        },
+        {
+          "name": "client",
+          "type": "object",
+          "base": "object",
+          "required": false,
+          "description": "Клиент бронирования (подробное описание)"
+        }
+      ]
+    },
+    "orderFields": {
+      "dynamic": {
+        "allowed": false,
+        "ufAllowed": true,
+        "note": "Пользовательские поля UF_* в схеме не описаны"
+      },
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Сортировка по идентификатору бронирования: ASC или DESC"
+        },
+        {
+          "name": "dateFrom",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Сортировка по времени начала бронирования: ASC или DESC"
+        },
+        {
+          "name": "dateTo",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Сортировка по времени окончания бронирования: ASC или DESC"
+        }
+      ]
+    }
+  },
+  "requiredConvention": true,
   "confidence": "parsed",
   "source": {
     "file": "api-reference/booking/booking/booking-v1-booking-list.md"
@@ -46,15 +126,19 @@
             }
           },
           "description": null,
+          "groupId": null,
           "id": 15,
+          "isConfirmed": "Y",
           "name": "бронирование 15",
           "resourceIds": [
             1,
             2
-          ]
+          ],
+          "visitStatus": "unknown"
         }
       ]
     },
+    "total": 0,
     "time": {
       "start": 1724068028.331234,
       "finish": 1724068028.726591,
@@ -62,6 +146,7 @@
       "processing": 0.13033390045166016,
       "date_start": "2025-01-21T13:47:08+02:00",
       "date_finish": "2025-01-21T13:47:08+02:00",
+      "operating_reset_at": 1724068628,
       "operating": 0
     }
   },
@@ -70,14 +155,21 @@
       "name": "result",
       "type": "object",
       "base": "object",
-      "required": "unknown",
-      "description": "Корневой элемент ответа. Содержит массив объектов с информацией о бронированиях. Структура описана ниже"
+      "required": false,
+      "description": "Корневой элемент ответа (подробное описание)"
+    },
+    {
+      "name": "total",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Служебное поле, всегда 0. Чтобы узнать, есть ли следующая страница, проверьте количество бронирований: если их 50, запросите следующую страницу с start"
     },
     {
       "name": "time",
       "type": "time",
       "base": "object",
-      "required": "unknown",
+      "required": false,
       "description": "Информация о времени выполнения запроса"
     }
   ],
@@ -86,8 +178,35 @@
   "entityFields": [
     "datePeriod",
     "description",
+    "groupId",
     "id",
+    "isConfirmed",
     "name",
-    "resourceIds"
-  ]
+    "resourceIds",
+    "visitStatus"
+  ],
+  "requestExample": {
+    "filter": {
+      "resourceId": [
+        1
+      ],
+      "within": {
+        "dateFrom": 1767225600,
+        "dateTo": 1769904000
+      },
+      "client": {
+        "entities": [
+          {
+            "code": "CONTACT",
+            "module": "crm",
+            "id": 1
+          }
+        ]
+      }
+    },
+    "order": {
+      "dateFrom": "ASC"
+    },
+    "start": 0
+  }
 }

@@ -1,0 +1,120 @@
+{
+  "$v": 1,
+  "method": "iblock.element.get",
+  "scope": "iblock",
+  "kind": "read",
+  "title": "Получить элемент инфоблока iblock.element.get",
+  "permissions": "пользователь с правом чтения элемента инфоблока",
+  "params": [
+    {
+      "name": "iblockId",
+      "type": "integer",
+      "base": "integer",
+      "required": true,
+      "description": "Идентификатор инфоблока, в котором находится элемент. Значение должно быть больше 0. Метод также принимает идентификатор в параметре iblock — это прежнее имя параметра. Если переданы оба параметра, используется iblockId"
+    },
+    {
+      "name": "id",
+      "type": "integer",
+      "base": "integer",
+      "required": true,
+      "description": "Идентификатор элемента. Идентификатор можно получить методом iblock.element.list"
+    },
+    {
+      "name": "select",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Массив полей элемента, которые нужно вернуть в ответе. Доступные поля: - id — идентификатор элемента - iblockId — идентификатор инфоблока - name — название элемента - active — признак активности элемента.…",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/iblock/iblock-element-get.md"
+  },
+  "resultExample": {
+    "result": {
+      "item": {
+        "id": 215,
+        "name": "Кресло офисное",
+        "iblockSectionId": 8,
+        "properties": {
+          "COLOR": {
+            "id": 1043,
+            "value": "Черный",
+            "description": null
+          },
+          "SIZE": [
+            {
+              "id": 1044,
+              "value": "M",
+              "description": null
+            },
+            {
+              "id": 1045,
+              "value": "L",
+              "description": null
+            }
+          ]
+        }
+      }
+    },
+    "time": {
+      "start": 1792670785,
+      "finish": 1792670785.424705,
+      "duration": 0.42470502853393555,
+      "processing": 0,
+      "date_start": "2026-10-22T15:06:25+03:00",
+      "date_finish": "2026-10-22T15:06:25+03:00",
+      "operating_reset_at": 1792671360,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с данными ответа"
+    },
+    {
+      "name": "result.item",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Элемент инфоблока. Состав полей зависит от select. Описание полей"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/iblock/iblock-element-get.html",
+  "executable": false,
+  "entityFields": [
+    "iblockSectionId",
+    "id",
+    "name",
+    "properties"
+  ],
+  "requestExample": {
+    "iblockId": 14,
+    "id": 215,
+    "select": [
+      "id",
+      "name",
+      "iblockSectionId",
+      "properties"
+    ]
+  }
+}

@@ -11,7 +11,7 @@
       "type": "sale_payment_item_basket.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор привязки элемента корзины к оплате"
+      "description": "Идентификатор привязки. Получить идентификатор можно методом sale.paymentitembasket.list"
     },
     {
       "name": "fields",
@@ -35,14 +35,14 @@
           "type": "double",
           "base": "number",
           "required": true,
-          "description": "Количество товара"
+          "description": "Количество товара в оплате. Обязательно в каждом вызове, даже если меняется только xmlId. Не больше количества элемента в корзине. Метод не проверяет знак и тип: отрицательное значение сохраняется, строка сохраняется как 0"
         },
         {
           "name": "xmlId",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Внешний идентификатор записи"
+          "description": "Внешний идентификатор привязки"
         }
       ]
     }
@@ -78,14 +78,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа"
-    },
-    {
-      "name": "paymentItemBasket",
-      "type": "sale_payment_item_basket",
-      "base": "any",
-      "required": false,
-      "description": "Объект с информацией об обновленной привязке элемента корзины к оплате"
+      "description": "Корневой элемент ответа. Содержит ключ paymentItemBasket — обновленную привязку (подробное описание)"
     },
     {
       "name": "time",

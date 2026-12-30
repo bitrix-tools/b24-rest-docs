@@ -5,94 +5,7 @@
   "kind": "write",
   "title": "Получить сотрудников в нескольких отделах humanresources.employee.multidepartment",
   "permissions": "авторизованный пользователь, привязанный к отделу в структуре компании",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Объект с данными ответа",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "employees",
-      "type": "array",
-      "base": "array",
-      "required": "unknown",
-      "description": "Массив сотрудников, которые состоят в нескольких отделах",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "employees[].userId",
-      "type": "integer",
-      "base": "integer",
-      "required": "unknown",
-      "description": "Идентификатор пользователя"
-    },
-    {
-      "name": "employees[].name",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Имя сотрудника"
-    },
-    {
-      "name": "employees[].workPosition",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Должность сотрудника"
-    },
-    {
-      "name": "employees[].departments[]",
-      "type": "array",
-      "base": "array",
-      "required": "unknown",
-      "description": "Массив отделов сотрудника",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "employees[].departments[].id",
-      "type": "integer",
-      "base": "integer",
-      "required": "unknown",
-      "description": "Идентификатор отдела"
-    },
-    {
-      "name": "employees[].departments[].name",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Название отдела"
-    },
-    {
-      "name": "total",
-      "type": "integer",
-      "base": "integer",
-      "required": "unknown",
-      "description": "Количество найденных сотрудников"
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -105,7 +18,7 @@
         {
           "userId": 7,
           "name": "Иван Петров",
-          "workPosition": "",
+          "workPosition": null,
           "departments": [
             {
               "id": 15,
@@ -155,60 +68,18 @@
       "description": "Объект с данными ответа"
     },
     {
-      "name": "employees",
-      "type": "array",
+      "name": "result.employees",
+      "type": "object[]",
       "base": "array",
       "required": "unknown",
-      "description": "Массив сотрудников, которые состоят в нескольких отделах"
+      "description": "Сотрудники, которые состоят в нескольких отделах. Поля элемента. Если таких сотрудников нет, массив пустой"
     },
     {
-      "name": "employees[].userId",
+      "name": "result.total",
       "type": "integer",
       "base": "integer",
       "required": "unknown",
-      "description": "Идентификатор пользователя"
-    },
-    {
-      "name": "employees[].name",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Имя сотрудника"
-    },
-    {
-      "name": "employees[].workPosition",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Должность сотрудника"
-    },
-    {
-      "name": "employees[].departments[]",
-      "type": "array",
-      "base": "array",
-      "required": "unknown",
-      "description": "Массив отделов сотрудника"
-    },
-    {
-      "name": "employees[].departments[].id",
-      "type": "integer",
-      "base": "integer",
-      "required": "unknown",
-      "description": "Идентификатор отдела"
-    },
-    {
-      "name": "employees[].departments[].name",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Название отдела"
-    },
-    {
-      "name": "total",
-      "type": "integer",
-      "base": "integer",
-      "required": "unknown",
-      "description": "Количество найденных сотрудников"
+      "description": "Количество сотрудников в employees"
     },
     {
       "name": "time",

@@ -15,21 +15,18 @@
     },
     {
       "name": "data",
-      "type": "array",
-      "base": "array",
-      "required": true,
-      "description": "Массив с полем NAME, где NAME — имя файла. Необязателен, если файл загружается не напрямую, а через URL. Пример загрузки файла через URL ниже",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Параметры нового файла (подробное описание) Необязателен, если файл загружается не напрямую, а через URL. Пример загрузки файла через URL ниже",
+      "ref": "#/defs/dataFields"
     },
     {
       "name": "fileContent",
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Массив из имени файла и строки с Base64. Если параметр не передан, метод не загружает файл, а возвращает URL для загрузки UploadUrl и имя поля формы field",
+      "description": "Массив из имени файла и строки с Base64. Если параметр не передан, метод не загружает файл, а возвращает URL для загрузки uploadUrl и имя поля формы field",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -59,12 +56,29 @@
         },
         {
           "value": "false",
-          "title": "не генерировать По умолчанию — false"
+          "title": "не генерировать"
         }
       ]
     }
   ],
-  "defs": {},
+  "defs": {
+    "dataFields": {
+      "dynamic": {
+        "allowed": false,
+        "ufAllowed": true,
+        "note": "Пользовательские поля UF_* в схеме не описаны"
+      },
+      "fields": [
+        {
+          "name": "NAME",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Имя файла. Обязательно для прямой загрузки. Максимальная длина — 255 символов. Имя не должно содержать символы, запрещенные в именах файлов"
+        }
+      ]
+    }
+  },
   "requiredConvention": true,
   "confidence": "parsed",
   "source": {
@@ -88,8 +102,9 @@
       "CREATED_BY": "1269",
       "UPDATED_BY": "1269",
       "DELETED_BY": null,
-      "DOWNLOAD_URL": "https://test.bitrix24.ru/rest/download.json?auth=929b78690000071b006e2cf2000004f5000007dde54ef79d3b6e5c447d8f8a714563bd&token=disk%7CaWQ9OTAxMSZfPUFKQTNyWWVLZkxVdEw0VDRjY1QyOGpyN1NqYXZneFRI%7CImRvd25sb2FkfGRpc2t8YVdROU9UQXhNU1pmUFVGS1FUTnlXV1ZMWmt4VmRFdzBWRFJqWTFReU9HcHlOMU5xWVhabmVGUkl8OTI5Yjc4NjkwMDAwMDcxYjAwNmUyY2YyMDAwMDA0ZjUwMDAwMDdkZGU1NGVmNzlkM2I2ZTVjNDQ3ZDhmOGE3MTQ1NjNiZCI%3D.XX%2BUFpxsl2eoLuCwolEaMKsrAJ5IIpIPmzg1j6QOuE0%3D",
-      "DETAIL_URL": "https://test.bitrix24.ru/company/personal/user/1269/disk/file/Папка/Папка в папке/test.png"
+      "DOWNLOAD_URL": "https://test.bitrix24.ru/rest/download.json?...",
+      "DETAIL_URL": "https://test.bitrix24.ru/company/personal/user/1269/disk/file/Папка/Папка в папке/test.png",
+      "IS_PASSWORD_PROTECTED": false
     },
     "time": {
       "start": 1769508415,
@@ -102,162 +117,6 @@
       "operating": 0.7169051170349121
     }
   },
-  "returns": [
-    {
-      "name": "result",
-      "type": "array",
-      "base": "array",
-      "required": false,
-      "description": "Массив с полями файла"
-    },
-    {
-      "name": "ID",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор файла"
-    },
-    {
-      "name": "NAME",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Имя файла"
-    },
-    {
-      "name": "CODE",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Символьный код файла"
-    },
-    {
-      "name": "STORAGE_ID",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор хранилища, в котором находится файл"
-    },
-    {
-      "name": "TYPE",
-      "type": "enum",
-      "base": "any",
-      "required": false,
-      "description": "Тип объекта"
-    },
-    {
-      "name": "PARENT_ID",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор родительской папки"
-    },
-    {
-      "name": "DELETED_TYPE",
-      "type": "enum",
-      "base": "any",
-      "required": false,
-      "description": "Статус удаления объекта. Возможные значения: - 0 — не удален - 3 — в корзине - 4 — удален вместе с родительской папкой",
-      "values": [
-        {
-          "value": "0",
-          "title": "не удален"
-        },
-        {
-          "value": "3",
-          "title": "в корзине"
-        },
-        {
-          "value": "4",
-          "title": "удален вместе с родительской папкой"
-        }
-      ]
-    },
-    {
-      "name": "GLOBAL_CONTENT_VERSION",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Инкрементальный счетчик версии файла"
-    },
-    {
-      "name": "FILE_ID",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Внутреннее значение идентификатора файла"
-    },
-    {
-      "name": "SIZE",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Размер файла в байтах"
-    },
-    {
-      "name": "CREATE_TIME",
-      "type": "datetime",
-      "base": "datetime",
-      "required": false,
-      "description": "Дата и время создания файла"
-    },
-    {
-      "name": "UPDATE_TIME",
-      "type": "datetime",
-      "base": "datetime",
-      "required": false,
-      "description": "Дата и время последнего обновления файла"
-    },
-    {
-      "name": "DELETE_TIME",
-      "type": "datetime",
-      "base": "datetime",
-      "required": false,
-      "description": "Дата и время переноса файла в корзину"
-    },
-    {
-      "name": "CREATED_BY",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор пользователя, создавшего файл"
-    },
-    {
-      "name": "UPDATED_BY",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор пользователя, внесшего последнее изменение"
-    },
-    {
-      "name": "DELETED_BY",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор пользователя, удалившего файл"
-    },
-    {
-      "name": "DOWNLOAD_URL",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Ссылка для скачивания файла"
-    },
-    {
-      "name": "DETAIL_URL",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Ссылка для открытия файла в интерфейсе"
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": false,
-      "description": "Информация о времени выполнения запроса"
-    }
-  ],
   "page": "/api-reference/disk/folder/disk-folder-upload-file.html",
   "executable": false,
   "requestExample": {

@@ -4,7 +4,7 @@
   "scope": "crm",
   "kind": "read",
   "title": "Получить поля шаблона документа crm.documentgenerator.template.getfields",
-  "permissions": "пользователь с правом \"изменения\" шаблонов генератора документов",
+  "permissions": "пользователь с правом на изменение шаблонов генератора документов, правом на изменение указанного шаблона и доступом к данным указанного CRM-элемента",
   "params": [
     {
       "name": "id",
@@ -25,238 +25,21 @@
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Идентификатор CRM-элемента, данные которого будут использованы для вычисления значений полей"
+      "description": "Идентификатор CRM-элемента, данные которого будут использованы для вычисления значений полей. Если параметр не передан, используется null"
     },
     {
       "name": "values",
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект формата: где: - field_n — название поля - value_n — значение поля values — это временные подстановки поверх данных CRM. Метод берет данные по entityTypeId и entityId, затем накладывает значения из values и пересчитывает поля шаблона. Это позволяет проверить результат без изменения данных в CRM.…",
-      "ref": "#/defs/valuesFields"
+      "description": "Дополнительные значения для вычисления полей без изменения данных CRM (подробное описание). Влияние значения зависит от поля и логики провайдера. По умолчанию — пустой объект",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
     }
   ],
-  "defs": {
-    "valuesFields": {
-      "dynamic": {
-        "allowed": false,
-        "ufAllowed": true,
-        "note": "Пользовательские поля UF_* в схеме не описаны"
-      },
-      "fields": [
-        {
-          "name": "MyCompanyRequisiteRqCompanyName",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "Сокращенное наименование организации"
-        },
-        {
-          "name": "MyCompanyRequisiteRegisteredAddressText",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "Полный адрес"
-        },
-        {
-          "name": "MyCompanyPhone",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "Телефон"
-        },
-        {
-          "name": "MyCompanyEmail",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "E-mail"
-        },
-        {
-          "name": "MyCompanyWeb",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "Сайт"
-        },
-        {
-          "name": "MyCompanyUfLogo",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "Логотип"
-        },
-        {
-          "name": "RequisiteRqCompanyName",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "Сокращенное наименование организации"
-        },
-        {
-          "name": "RequisiteRegisteredAddressText",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "Полный адрес"
-        },
-        {
-          "name": "ClientPhone",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "Телефон"
-        },
-        {
-          "name": "ClientEmail",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "Email"
-        },
-        {
-          "name": "ClientWeb",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "Сайт"
-        },
-        {
-          "name": "DocumentNumber",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "Номер"
-        },
-        {
-          "name": "DocumentCreateTime",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "Дата генерации"
-        },
-        {
-          "name": "ProductsIndex",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "Текущий номер"
-        },
-        {
-          "name": "ProductsProductName",
-          "type": "array",
-          "base": "array",
-          "required": false,
-          "description": "Название"
-        },
-        {
-          "name": "ProductsProductQuantity",
-          "type": "array",
-          "base": "array",
-          "required": false,
-          "description": "Количество"
-        },
-        {
-          "name": "ProductsProductMeasureName",
-          "type": "array",
-          "base": "array",
-          "required": false,
-          "description": "Единицы измерения"
-        },
-        {
-          "name": "ProductsProductPriceRaw",
-          "type": "array",
-          "base": "array",
-          "required": false,
-          "description": "Исходная цена"
-        },
-        {
-          "name": "ProductsProductPriceRawSum",
-          "type": "array",
-          "base": "array",
-          "required": false,
-          "description": "Сумма исходной цены"
-        },
-        {
-          "name": "TotalRaw",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "Сумма исходных цен"
-        },
-        {
-          "name": "TaxesTaxTitle",
-          "type": "array",
-          "base": "array",
-          "required": false,
-          "description": "Заголовок"
-        },
-        {
-          "name": "TaxesTaxRate",
-          "type": "array",
-          "base": "array",
-          "required": false,
-          "description": "Ставка"
-        },
-        {
-          "name": "TaxesTaxValue",
-          "type": "array",
-          "base": "array",
-          "required": false,
-          "description": "Сумма"
-        },
-        {
-          "name": "TotalSum",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "Общая сумма"
-        },
-        {
-          "name": "MyCompanyAssignedName",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "Имя"
-        },
-        {
-          "name": "MyCompanyAssignedLastName",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "Фамилия"
-        },
-        {
-          "name": "MyCompanyAssignedPersonalPhone",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "Телефон"
-        },
-        {
-          "name": "MyCompanyAssignedEmail",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "E-Mail"
-        },
-        {
-          "name": "DocumentTitle",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "Название документа"
-        },
-        {
-          "name": "MY_COMPANY",
-          "type": "array",
-          "base": "array",
-          "required": false,
-          "description": "Моя компания"
-        }
-      ]
-    }
-  },
+  "defs": {},
   "requiredConvention": true,
   "confidence": "parsed",
   "source": {

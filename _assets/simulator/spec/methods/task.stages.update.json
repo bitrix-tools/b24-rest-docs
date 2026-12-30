@@ -4,7 +4,7 @@
   "scope": "task",
   "kind": "write",
   "title": "Обновить стадию канбана или «Моего плана» task.stages.update",
-  "permissions": "> - любой пользователь для стадий «Моего плана»",
+  "permissions": "> - любой пользователь для стадий своего «Моего плана»",
   "params": [
     {
       "name": "id",
@@ -15,10 +15,10 @@
     },
     {
       "name": "fields",
-      "type": "array",
-      "base": "array",
+      "type": "object",
+      "base": "object",
       "required": true,
-      "description": "Значения полей (подробное описание приведено ниже) для обновления стадии канбана или «Моего плана»",
+      "description": "Значения полей для обновления стадии канбана или «Моего плана» (подробное описание)",
       "ref": "#/defs/fieldsFields"
     },
     {
@@ -26,7 +26,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Если установлено true, то проверки прав происходить не будет. При условии, что запрашивающий является администратором портала"
+      "description": "Если передать true, метод не проверяет права в группе. Параметр действует только для администратора Битрикс24, у других пользователей права проверяются как обычно. По умолчанию — false"
     }
   ],
   "defs": {
@@ -42,21 +42,21 @@
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Заголовок стадии"
+          "description": "Название стадии. Если не передать, название останется прежним"
         },
         {
           "name": "COLOR",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Цвет стадии в формате RGB"
+          "description": "Цвет стадии — шестнадцатеричный код RGB из 6 символов без #, например FF5733"
         },
         {
           "name": "AFTER_ID",
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Идентификатор стадии, после которой надо добавить новую стадию. Если не указано или равно 0, то добавится в начало"
+          "description": "Идентификатор стадии, после которой нужно поставить эту стадию. Если передать 0, стадия встанет первой. Если не передать, стадия останется на месте"
         }
       ]
     }
@@ -67,7 +67,15 @@
     "file": "api-reference/tasks/stages/task-stages-update.md"
   },
   "resultExample": {
-    "result": true
+    "result": true,
+    "time": {
+      "start": 1793956087,
+      "finish": 1793956087.677343,
+      "duration": 0.6773428916931152,
+      "processing": 0,
+      "date_start": "2026-11-06T12:08:07+03:00",
+      "date_finish": "2026-11-06T12:08:07+03:00"
+    }
   },
   "returns": [
     {
@@ -76,8 +84,22 @@
       "base": "boolean",
       "required": false,
       "description": "Возвращает true в случае успешного обновления стадии"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
     }
   ],
   "page": "/api-reference/tasks/stages/task-stages-update.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "id": 5,
+    "fields": {
+      "TITLE": "Новая стадия",
+      "COLOR": "FF5733"
+    }
+  }
 }

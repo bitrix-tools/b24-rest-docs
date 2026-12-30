@@ -29,7 +29,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Данные для обновления задания синхронизации (подробное описание). Передавайте параметр, если метод выполняется в ответ на событие OnHumanResourcesHcmLinkFieldValueRequested, OnHumanResourcesHcmLinkPinRequested или OnHumanResourcesHcmLinkSalaryVacationRequested. Идентификатор задания приходит в событии в поле jobId",
+      "description": "Данные для обновления задания синхронизации (подробное описание). Передавайте параметр, если метод выполняется в ответ на событие OnHumanResourcesHcmLinkFieldValueRequested, OnHumanResourcesHcmLinkPinRequested или OnHumanResourcesHcmLinkSalaryVacationRequested. Идентификатор задания приходит в событии в поле jobId.…",
       "ref": "#/defs/jobFields"
     }
   ],
@@ -42,46 +42,18 @@
       },
       "fields": [
         {
-          "name": "status",
-          "type": "string",
-          "base": "string",
+          "name": "id",
+          "type": "integer",
+          "base": "integer",
           "required": true,
-          "description": "Новый статус задания. Возможные значения: - IN_PROGRESS — выполняется - DONE — выполнено - CANCELED — отменено",
-          "values": [
-            {
-              "value": "IN_PROGRESS",
-              "title": "выполняется"
-            },
-            {
-              "value": "DONE",
-              "title": "выполнено"
-            },
-            {
-              "value": "CANCELED",
-              "title": "отменено"
-            }
-          ]
+          "description": "Идентификатор задания синхронизации. Приходит в событиях OnHumanResourcesHcmLinkFieldValueRequested, OnHumanResourcesHcmLinkPinRequested или OnHumanResourcesHcmLinkSalaryVacationRequested в поле jobId"
         },
         {
-          "name": "total",
-          "type": "integer",
-          "base": "integer",
-          "required": false,
-          "description": "Общее количество элементов в задании"
-        },
-        {
-          "name": "sent",
-          "type": "integer",
-          "base": "integer",
-          "required": false,
-          "description": "Количество обработанных элементов"
-        },
-        {
-          "name": "data",
+          "name": "fields",
           "type": "object",
           "base": "object",
-          "required": false,
-          "description": "Дополнительные данные задания"
+          "required": true,
+          "description": "Новые данные задания синхронизации (подробное описание)"
         }
       ]
     }
@@ -111,7 +83,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Результат обработки значений полей"
+      "description": "Результат обработки значений полей (подробное описание)"
     },
     {
       "name": "time",

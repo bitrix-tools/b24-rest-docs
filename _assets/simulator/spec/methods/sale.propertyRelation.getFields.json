@@ -5,41 +5,7 @@
   "kind": "read",
   "title": "Получить поля привязки свойства sale.propertyRelation.getFields",
   "permissions": "администратор",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Корневой элемент ответа",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "propertyRelation",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Объект в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}, где field — идентификатор поля объекта sale_order_property_relation , а value — объект типа rest_field_description",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -91,7 +57,7 @@
       "type": "object",
       "base": "object",
       "required": "unknown",
-      "description": "Объект в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}, где field — идентификатор поля объекта sale_order_property_relation , а value — объект типа rest_field_description"
+      "description": "Описание полей привязки в формате {\"поле\": описание}. Поля: entityId, entityType, propertyId. Описание поля — объект restfielddescription с ключами type, isRequired, isReadOnly, isImmutable"
     },
     {
       "name": "time",

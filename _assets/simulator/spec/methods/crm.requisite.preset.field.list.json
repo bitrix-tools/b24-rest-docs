@@ -11,18 +11,35 @@
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Объект, содержащий значение идентификатора шаблона, из которого извлекается список настраиваемых полей (например, {\"ID\": 27}). Идентификаторы шаблонов можно получить с помощью метода crm.requisite.preset.list",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
+      "description": "Объект с идентификатором шаблона реквизитов (например, {\"ID\": 27}) (подробное описание)",
+      "ref": "#/defs/presetFields"
     }
   ],
-  "defs": {},
+  "defs": {
+    "presetFields": {
+      "dynamic": {
+        "allowed": false,
+        "ufAllowed": true,
+        "note": "Пользовательские поля UF_* в схеме не описаны"
+      },
+      "fields": [
+        {
+          "name": "ID",
+          "type": "integer",
+          "base": "integer",
+          "required": true,
+          "description": "Идентификатор шаблона реквизитов. Значение должно быть больше 0. Идентификаторы можно получить методом crm.requisite.preset.list"
+        }
+      ]
+    }
+  },
   "requiredConvention": true,
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/requisites/presets/fields/crm-requisite-preset-field-list.md"
+  },
+  "deprecated": {
+    "successor": null
   },
   "resultExample": {
     "result": [
@@ -148,14 +165,7 @@
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Массив объектов, описывающих настраиваемые поля шаблона реквизитов. Каждый элемент содержит поля настраиваемого поля шаблона"
-    },
-    {
-      "name": "total",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Общее количество найденных записей"
+      "description": "Коллекция объектов, описывающих настраиваемые поля шаблона реквизитов. Если из шаблона удаляли поля, приходит объект с числовыми ключами — перебирайте значения, а не индексы"
     },
     {
       "name": "time",

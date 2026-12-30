@@ -4,7 +4,7 @@
   "scope": "task",
   "kind": "write",
   "title": "Удалить пункт чек-листа task.checklistitem.delete",
-  "permissions": "> - любой пользователь с доступом к редактированию задачи",
+  "permissions": "пользователь с доступом к задаче на чтение, если он:",
   "params": [
     {
       "name": "TASKID",
@@ -46,7 +46,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Возвращает true, если пункт чек-листа успешно удален"
+      "description": "Возвращает true, если пункт чек-листа удален. Метод вернет true и в том случае, если пункта с идентификатором ITEMID нет в задаче TASKID. Чтобы убедиться, что пункт существовал, получите его методом task.checklistitem.get перед удалением"
     },
     {
       "name": "time",

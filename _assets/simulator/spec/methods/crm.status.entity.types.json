@@ -5,35 +5,154 @@
   "kind": "write",
   "title": "Получить типы справочников crm.status.entity.types",
   "permissions": "любой пользователь",
-  "params": [
-    {
-      "name": "result",
-      "type": "array",
-      "base": "array",
-      "required": "unknown",
-      "description": "Массив объектов с описанием типов справочников (подробное описание полей)",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/status/crm-status-entity-types.md"
+  },
+  "resultExample": {
+    "result": [
+      {
+        "ID": "STATUS",
+        "NAME": "Стадии лида",
+        "SEMANTIC_INFO": {
+          "START_FIELD": "NEW",
+          "FINAL_SUCCESS_FIELD": "CONVERTED",
+          "FINAL_UNSUCCESS_FIELD": "JUNK",
+          "FINAL_SORT": 0
+        },
+        "ENTITY_TYPE_ID": 1
+      },
+      {
+        "ID": "SOURCE",
+        "NAME": "Источники"
+      },
+      {
+        "ID": "CONTACT_TYPE",
+        "NAME": "Тип контакта"
+      },
+      {
+        "ID": "COMPANY_TYPE",
+        "NAME": "Тип компании"
+      },
+      {
+        "ID": "EMPLOYEES",
+        "NAME": "Кол-во сотрудников"
+      },
+      {
+        "ID": "INDUSTRY",
+        "NAME": "Сфера деятельности"
+      },
+      {
+        "ID": "DEAL_TYPE",
+        "NAME": "Тип сделки"
+      },
+      {
+        "ID": "SMART_INVOICE_STAGE_5",
+        "NAME": "Стадии счёта",
+        "SEMANTIC_INFO": [],
+        "PREFIX": "DT31_5",
+        "FIELD_ATTRIBUTE_SCOPE": "category_5",
+        "ENTITY_TYPE_ID": 31,
+        "IS_ENABLED": true,
+        "CATEGORY_ID": 5
+      },
+      {
+        "ID": "DEAL_STAGE_1",
+        "NAME": "Стадии сделки Newest",
+        "PARENT_ID": "DEAL_STAGE",
+        "SEMANTIC_INFO": {
+          "START_FIELD": "C1:NEW",
+          "FINAL_SUCCESS_FIELD": "C1:WON",
+          "FINAL_UNSUCCESS_FIELD": "C1:LOSE",
+          "FINAL_SORT": 0
+        },
+        "PREFIX": "C1",
+        "FIELD_ATTRIBUTE_SCOPE": "category_1",
+        "ENTITY_TYPE_ID": 2,
+        "CATEGORY_ID": "1"
+      },
+      {
+        "ID": "DEAL_STAGE",
+        "NAME": "Стадии сделки Общая",
+        "SEMANTIC_INFO": {
+          "START_FIELD": "NEW",
+          "FINAL_SUCCESS_FIELD": "WON",
+          "FINAL_UNSUCCESS_FIELD": "LOSE",
+          "FINAL_SORT": 0
+        },
+        "FIELD_ATTRIBUTE_SCOPE": "",
+        "ENTITY_TYPE_ID": 2,
+        "CATEGORY_ID": 0
+      },
+      {
+        "ID": "QUOTE_STATUS",
+        "NAME": "Стадии предложения",
+        "SEMANTIC_INFO": {
+          "START_FIELD": "DRAFT",
+          "FINAL_SUCCESS_FIELD": "APPROVED",
+          "FINAL_UNSUCCESS_FIELD": "DECLAINED",
+          "FINAL_SORT": 0
+        },
+        "ENTITY_TYPE_ID": 7
+      },
+      {
+        "ID": "HONORIFIC",
+        "NAME": "Обращения"
+      },
+      {
+        "ID": "CALL_LIST",
+        "NAME": "Статусы обзвона"
+      },
+      {
+        "ID": "SMART_DOCUMENT_STAGE_13",
+        "NAME": "Стадии документа",
+        "SEMANTIC_INFO": [],
+        "PREFIX": "DT36_13",
+        "FIELD_ATTRIBUTE_SCOPE": "category_13",
+        "ENTITY_TYPE_ID": 36,
+        "IS_ENABLED": true,
+        "CATEGORY_ID": 13
+      },
+      {
+        "ID": "DYNAMIC_177_STAGE_7",
+        "NAME": "Закупка оборудования (Общее)",
+        "SEMANTIC_INFO": [],
+        "PREFIX": "DT177_7",
+        "FIELD_ATTRIBUTE_SCOPE": "category_7",
+        "ENTITY_TYPE_ID": 177,
+        "IS_ENABLED": true,
+        "CATEGORY_ID": 7,
+        "CATEGORY_NAME": "Общее",
+        "CATEGORY_SORT": 500,
+        "IS_DEFAULT_CATEGORY": true
+      },
+      {
+        "ID": "DYNAMIC_177_STAGE_9",
+        "NAME": "Закупка оборудования (Вторая воронка)",
+        "SEMANTIC_INFO": [],
+        "PREFIX": "DT177_9",
+        "FIELD_ATTRIBUTE_SCOPE": "category_9",
+        "ENTITY_TYPE_ID": 177,
+        "IS_ENABLED": true,
+        "CATEGORY_ID": 9,
+        "CATEGORY_NAME": "Вторая воронка",
+        "CATEGORY_SORT": 500,
+        "IS_DEFAULT_CATEGORY": false
+      }
+    ],
+    "time": {
+      "start": 1752142616.128453,
+      "finish": 1752142616.215683,
+      "duration": 0.08722996711730957,
+      "processing": 0.018637895584106445,
+      "date_start": "2025-07-10T13:16:56+03:00",
+      "date_finish": "2025-07-10T13:16:56+03:00",
+      "operating_reset_at": 1752143216,
+      "operating": 0
+    }
   },
   "returns": [
     {

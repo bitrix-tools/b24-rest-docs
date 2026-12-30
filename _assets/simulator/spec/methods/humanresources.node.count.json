@@ -4,45 +4,8 @@
   "scope": "humanresources",
   "kind": "write",
   "title": "Получить количество отделов humanresources.node.count",
-  "permissions": "пользователь с правом «Просмотр отделов» или «Просмотр команд»",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Объект с итоговыми счетчиками",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "departments",
-      "type": "integer",
-      "base": "integer",
-      "required": "unknown",
-      "description": "Количество отделов"
-    },
-    {
-      "name": "teams",
-      "type": "integer",
-      "base": "integer",
-      "required": "unknown",
-      "description": "Количество команд"
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "permissions": "пользователь с правами «Просмотр отделов» и «Просмотр команд»",
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -78,14 +41,14 @@
       "type": "integer",
       "base": "integer",
       "required": "unknown",
-      "description": "Количество отделов"
+      "description": "Количество отделов, включая корневой"
     },
     {
       "name": "teams",
       "type": "integer",
       "base": "integer",
       "required": "unknown",
-      "description": "Количество команд"
+      "description": "Количество команд. Если команд нет — 0"
     },
     {
       "name": "time",

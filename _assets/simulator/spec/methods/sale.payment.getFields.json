@@ -4,42 +4,8 @@
   "scope": "sale",
   "kind": "read",
   "title": "Получить поля оплаты sale.payment.getFields",
-  "permissions": "администратор",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Корневой элемент ответа",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "payment",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Объект в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}. Где field — идентификатор поля объекта saleorderpayment, а value — объект типа restfielddescription",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "permissions": "любой пользователь",
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -179,7 +145,7 @@
           "isImmutable": false,
           "isReadOnly": false,
           "isRequired": false,
-          "type": "datetime"
+          "type": "date"
         },
         "payReturnNum": {
           "isImmutable": false,
@@ -337,7 +303,7 @@
       "type": "object",
       "base": "object",
       "required": "unknown",
-      "description": "Объект в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}. Где field — идентификатор поля объекта saleorderpayment, а value — объект типа restfielddescription"
+      "description": "Объект, ключи которого — идентификаторы полей объекта sale_order_payment, а значения — объекты типа rest_field_description"
     },
     {
       "name": "time",

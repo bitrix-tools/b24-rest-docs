@@ -38,25 +38,39 @@
       },
       "fields": [
         {
-          "name": "LANGUAGE_ID",
-          "type": "string",
-          "base": "string",
-          "required": true,
-          "description": "Идентификатор языка, например ru или en"
-        },
-        {
-          "name": "TITLE",
-          "type": "string",
-          "base": "string",
-          "required": true,
-          "description": "Название команды на выбранном языке"
-        },
-        {
-          "name": "PARAMS",
+          "name": "COMMAND",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Подсказка по параметрам команды на выбранном языке"
+          "description": "Текст команды"
+        },
+        {
+          "name": "EVENT_COMMAND_ADD",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "URL обработчика события ONIMCOMMANDADD"
+        },
+        {
+          "name": "HIDDEN",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Видимость команды: - Y - скрытая - N - видимая"
+        },
+        {
+          "name": "EXTRANET_SUPPORT",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Доступность для пользователей экстранета: - Y - доступна - N - недоступна"
+        },
+        {
+          "name": "LANG",
+          "type": "array",
+          "base": "array",
+          "required": false,
+          "description": "Массив локализаций команды. Структура описана ниже"
         }
       ]
     }

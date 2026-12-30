@@ -39,7 +39,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Информация о состоянии задания"
+      "description": "Информация о состоянии задания (подробное описание)"
     },
     {
       "name": "time",

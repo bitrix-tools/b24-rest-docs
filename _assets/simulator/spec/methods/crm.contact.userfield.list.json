@@ -11,7 +11,7 @@
       "type": "object",
       "base": "object",
       "required": "unknown",
-      "description": "Объект формата: где: - field_n — название поля, по которому будет отфильтрована выборка пользовательских полей - value_n — значение фильтра (доступно лишь точное соответствие) Все условия по отдельным полям соединяются с помощью AND. Смотрите ниже список доступных полей для фильтрации",
+      "description": "Объект формата: где: - field_n — название поля, по которому будет отфильтрована выборка пользовательских полей - value_n — значение фильтра (доступно лишь точное соответствие) Все условия по отдельным полям соединяются с помощью AND.…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -22,7 +22,7 @@
       "type": "object",
       "base": "object",
       "required": "unknown",
-      "description": "Объект формата: где: - field_n — название поля, по которому будет произведена сортировка выборки элементов - value_n — значение типа string, равное: - ASC — сортировка по возрастанию - DESC — сортировка по убыванию Список доступных полей для сортировки: - ID — идентификатор пользовательского поля - FIELD_NAME — код пользовательского поля - USER_TYPE_ID — тип пользовательского поля - XML_ID — внешн…",
+      "description": "Объект формата: где: - field_n — название поля, по которому сортируются поля - value_n — значение типа string, равное: - ASC — сортировка по возрастанию - DESC — сортировка по убыванию Список доступных полей для сортировки: - ID — идентификатор пользовательского поля - FIELD_NAME — код пользовательского поля - USER_TYPE_ID — тип пользовательского поля - XML_ID — внешний код - SORT — индекс сортиро…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -34,6 +34,9 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/contacts/userfield/crm-contact-userfield-list.md"
+  },
+  "deprecated": {
+    "successor": "crm.contact.field.custom.list"
   },
   "resultExample": {
     "result": [
@@ -81,9 +84,9 @@
           "DYNAMIC_1278": "Y",
           "LEAD": null
         },
-        "EDIT_FORM_LABEL": "Пользовательское поле (Привязка к элементам CRM))",
-        "LIST_COLUMN_LABEL": "Пользовательское поле (Привязка к элементам CRM))",
-        "LIST_FILTER_LABEL": "Пользовательское поле (Привязка к элементам CRM))",
+        "EDIT_FORM_LABEL": "Пользовательское поле (Привязка к элементам CRM)",
+        "LIST_COLUMN_LABEL": "Пользовательское поле (Привязка к элементам CRM)",
+        "LIST_FILTER_LABEL": "Пользовательское поле (Привязка к элементам CRM)",
         "ERROR_MESSAGE": null,
         "HELP_MESSAGE": null
       },
@@ -204,7 +207,7 @@
       "type": "userfield[]",
       "base": "array",
       "required": "unknown",
-      "description": "Корневой элемент ответа, содержит список пользовательских полей. Структура отдельно взятого пользовательского поля идентична userfield за исключением того, что поля: EDIT_FORM_LABEL, LIST_COLUMN_LABEL, LIST_FILTER_LABEL, ERROR_MESSAGE, HELP_MESSAGE отдаются либо в виде string при передаче filter.LANG, либо не отдаются вовсе"
+      "description": "Корневой элемент ответа, содержит список пользовательских полей. Подписи EDIT_FORM_LABEL, LIST_COLUMN_LABEL, LIST_FILTER_LABEL, ERROR_MESSAGE и HELP_MESSAGE приходят только при непустом filter.LANG — строкой на этом языке или null. Без filter.LANG их в ответе нет. Для поля типа enumeration элементы LIST дополнительно содержат XML_ID"
     },
     {
       "name": "total",
@@ -232,8 +235,6 @@
     "HELP_MESSAGE",
     "ID",
     "IS_SEARCHABLE",
-    "LABEL",
-    "LIST",
     "LIST_COLUMN_LABEL",
     "LIST_FILTER_LABEL",
     "MANDATORY",

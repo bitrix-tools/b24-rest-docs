@@ -72,7 +72,7 @@
             },
             {
               "value": "N",
-              "title": "нет По умолчанию N"
+              "title": "нет"
             }
           ],
           "flag": true
@@ -90,7 +90,7 @@
             },
             {
               "value": "N",
-              "title": "нет По умолчанию N"
+              "title": "нет"
             }
           ],
           "flag": true
@@ -108,7 +108,7 @@
             },
             {
               "value": "N",
-              "title": "нет По умолчанию N"
+              "title": "нет"
             }
           ],
           "flag": true
@@ -147,7 +147,7 @@
             },
             {
               "value": "N",
-              "title": "нет По умолчанию N"
+              "title": "нет"
             }
           ],
           "flag": true
@@ -207,7 +207,7 @@
             },
             {
               "value": "N",
-              "title": "нет По умолчанию Y"
+              "title": "нет"
             }
           ],
           "flag": true
@@ -225,7 +225,7 @@
             },
             {
               "value": "N",
-              "title": "нет По умолчанию N"
+              "title": "нет"
             }
           ],
           "flag": true
@@ -374,7 +374,7 @@
             },
             {
               "value": "N",
-              "title": "нет По умолчанию Y"
+              "title": "нет"
             }
           ]
         }
@@ -387,7 +387,7 @@
     "file": "api-reference/crm/deals/crm-deal-add.md"
   },
   "deprecated": {
-    "successor": "crm.item.add"
+    "successor": "crm.deal.add"
   },
   "resultExample": {
     "result": 394,

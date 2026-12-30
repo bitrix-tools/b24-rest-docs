@@ -11,35 +11,35 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "ID бота"
+      "description": "ID бота. Его возвращает метод imbot.v2.Bot.register"
     },
     {
       "name": "botToken",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Уникальный токен авторизации бота. Обязателен при авторизации через вебхук, не нужен для OAuth. Передавайте тот же botToken, который был указан при регистрации чат-бота"
+      "description": "Уникальный токен авторизации бота. Обязателен при авторизации через вебхук, не нужен для OAuth. Передавайте актуальный токен: указанный при регистрации бота или новый, если токен сменили методом imbot.v2.Bot.update"
     },
     {
       "name": "dialogId",
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "ID диалога. Для групповых чатов — chat{chatId}, для личных — {userId}"
+      "description": "ID диалога. Для групповых чатов — chat{chatId}, для личных — ID пользователя строкой, например \"27\". Подробнее: Формат dialogId"
     },
     {
       "name": "statusMessageCode",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Код статуса действия. Список доступных кодов описан ниже. Если не указан, отображается стандартный индикатор «печатает»"
+      "description": "Код статуса действия (доступные коды). Если код не указан или его нет в списке, индикатор показывает имя бота и слово «пишет»"
     },
     {
       "name": "duration",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Длительность отображения индикатора в секундах (1–600). По умолчанию определяется сервером"
+      "description": "Сколько секунд показывать индикатор, от 1 до 600. Если не указан — около 25 секунд. Число вне диапазона метод без ошибки заменит на 1 или 600"
     }
   ],
   "defs": {},
@@ -57,8 +57,8 @@
       "finish": 1728626400.234,
       "duration": 0.111,
       "processing": 0.045,
-      "date_start": "2024-10-11T10:00:00+03:00",
-      "date_finish": "2024-10-11T10:00:00+03:00"
+      "date_start": "2024-10-11T09:00:00+03:00",
+      "date_finish": "2024-10-11T09:00:00+03:00"
     }
   },
   "page": "/api-reference/chat-bots/chat-bots-v2/imbot.v2/ui/chat-input-action-notify.html",

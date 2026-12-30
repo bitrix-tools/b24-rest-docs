@@ -4,7 +4,7 @@
   "scope": "sale",
   "kind": "write",
   "title": "Добавить заказ sale.order.add",
-  "permissions": "администратор",
+  "permissions": "> - администратор",
   "params": [
     {
       "name": "fields",

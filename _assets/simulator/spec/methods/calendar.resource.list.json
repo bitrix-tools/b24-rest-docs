@@ -1,0 +1,61 @@
+{
+  "$v": 1,
+  "method": "calendar.resource.list",
+  "scope": "calendar",
+  "kind": "read",
+  "title": "Получить список ресурсов calendar.resource.list",
+  "permissions": "любой пользователь, кроме экстранет-пользователей",
+  "params": [],
+  "defs": {},
+  "requiredConvention": false,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/calendar/resource/calendar-resource-list.md"
+  },
+  "resultExample": {
+    "result": [
+      {
+        "ID": "198",
+        "NAME": "Car",
+        "CREATED_BY": "1"
+      },
+      {
+        "ID": "199",
+        "NAME": "Bowling lane 1",
+        "CREATED_BY": "1"
+      }
+    ],
+    "time": {
+      "start": 1733318565.183275,
+      "finish": 1733318565.695058,
+      "duration": 0.5117831230163574,
+      "processing": 0.29406094551086426,
+      "date_start": "2024-12-04T13:22:45+00:00",
+      "date_finish": "2024-12-04T13:22:45+00:00"
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "array",
+      "base": "array",
+      "required": "unknown",
+      "description": "Массив объектов. Каждый объект описывает ресурс. Если ресурсов нет, возвращается пустой массив"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": "unknown",
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/calendar/resource/calendar-resource-list.html",
+  "executable": false,
+  "entityFields": [
+    "CREATED_BY",
+    "ID",
+    "NAME"
+  ],
+  "requestExample": {}
+}

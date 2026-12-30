@@ -10,7 +10,7 @@
       "name": "id",
       "type": "sale_order_payment.id",
       "base": "any",
-      "required": false,
+      "required": true,
       "description": "Идентификатор оплаты"
     }
   ],
@@ -37,7 +37,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат удаления оплаты"
+      "description": "true при успешном удалении оплаты"
     },
     {
       "name": "time",

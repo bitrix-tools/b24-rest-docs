@@ -1,0 +1,223 @@
+{
+  "$v": 1,
+  "method": "catalog.catalog.add",
+  "scope": "catalog",
+  "kind": "write",
+  "title": "Добавить торговый каталог catalog.catalog.add",
+  "permissions": "администратор",
+  "params": [
+    {
+      "name": "fields",
+      "type": "object",
+      "base": "object",
+      "required": true,
+      "description": "Объект с полями нового торгового каталога. Описание полей",
+      "ref": "#/defs/fieldsFields"
+    }
+  ],
+  "defs": {
+    "fieldsFields": {
+      "dynamic": {
+        "allowed": false,
+        "ufAllowed": true,
+        "note": "Пользовательские поля UF_* в схеме не описаны"
+      },
+      "fields": [
+        {
+          "name": "iblockId",
+          "type": "integer",
+          "base": "integer",
+          "required": true,
+          "description": "Идентификатор инфоблока, который нужно сделать торговым каталогом. Инфоблок должен существовать и не должен быть торговым каталогом. Идентификатор торгового каталога совпадает с идентификатором инфоблока. Изменить iblockId после создания нельзя"
+        },
+        {
+          "name": "vatId",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Идентификатор ставки НДС каталога. Идентификатор можно получить методом catalog.vat.list. По умолчанию: 0 — ставка не задана"
+        },
+        {
+          "name": "yandexExport",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Признак выгрузки товаров каталога в Яндекс Маркет. Возможные значения: - Y — выгружать - N — не выгружать Любое значение, кроме Y, сохраняется как N. По умолчанию: N",
+          "values": [
+            {
+              "value": "Y",
+              "title": "выгружать"
+            },
+            {
+              "value": "N",
+              "title": "не выгружать"
+            }
+          ]
+        },
+        {
+          "name": "subscription",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Признак продажи контента. Используется только в коробочной версии. Возможные значения: - Y — да - N — нет Любое значение, кроме Y, сохраняется как N. По умолчанию: N",
+          "values": [
+            {
+              "value": "Y",
+              "title": "да"
+            },
+            {
+              "value": "N",
+              "title": "нет"
+            }
+          ]
+        },
+        {
+          "name": "productIblockId",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Идентификатор инфоблока товаров. Передайте, если создаете каталог вариаций для этого инфоблока. Значение не может совпадать с iblockId. Передавайте вместе с skuPropertyId. Идентификатор можно получить методом catalog.catalog.list. По умолчанию: 0 — каталог товаров"
+        },
+        {
+          "name": "skuPropertyId",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Идентификатор активного свойства инфоблока iblockId типа «Привязка к элементам», которое ссылается на инфоблок productIblockId. В этом свойстве вариация хранит идентификатор головного товара. Передавайте вместе с productIblockId. Идентификатор можно получить методом catalog.product.property.list. По умолчанию: 0"
+        }
+      ]
+    }
+  },
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/catalog/catalog/catalog-catalog-add.md"
+  },
+  "resultExample": {
+    "result": {
+      "item": {
+        "id": 87,
+        "iblockId": 87,
+        "yandexExport": "N",
+        "subscription": "N",
+        "vatId": 3,
+        "productIblockId": 0,
+        "skuPropertyId": 0,
+        "iblockTypeId": "lists",
+        "lid": "s1",
+        "name": "Аксессуары"
+      }
+    },
+    "time": {
+      "start": 1792667012,
+      "finish": 1792667012.061191,
+      "duration": 0.06119108200073242,
+      "processing": 0,
+      "date_start": "2026-10-22T14:03:32+03:00",
+      "date_finish": "2026-10-22T14:03:32+03:00",
+      "operating_reset_at": 1792667580,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с данными ответа"
+    },
+    {
+      "name": "result.item",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с полями созданного торгового каталога"
+    },
+    {
+      "name": "result.item.id",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Идентификатор торгового каталога. Совпадает с iblockId"
+    },
+    {
+      "name": "result.item.iblockId",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Идентификатор инфоблока, который зарегистрирован как торговый каталог"
+    },
+    {
+      "name": "result.item.yandexExport",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Признак выгрузки товаров каталога в Яндекс Маркет: Y — да, N — нет"
+    },
+    {
+      "name": "result.item.subscription",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Признак продажи контента: Y — да, N — нет. Используется только в коробочной версии"
+    },
+    {
+      "name": "result.item.vatId",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Идентификатор ставки НДС каталога. 0 — ставка не задана"
+    },
+    {
+      "name": "result.item.productIblockId",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Идентификатор инфоблока товаров, к которому привязан каталог вариаций. 0 — каталог не является каталогом вариаций"
+    },
+    {
+      "name": "result.item.skuPropertyId",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Идентификатор свойства, в котором вариация хранит идентификатор головного товара. 0 — каталог не является каталогом вариаций"
+    },
+    {
+      "name": "result.item.iblockTypeId",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Тип инфоблока. Для торговых каталогов CRM — CRM_PRODUCT_CATALOG, для каталога на основе универсального списка — lists"
+    },
+    {
+      "name": "result.item.lid",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Идентификатор сайта, к которому привязан инфоблок, например s1"
+    },
+    {
+      "name": "result.item.name",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Название инфоблока торгового каталога"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/catalog/catalog/catalog-catalog-add.html",
+  "executable": false,
+  "requestExample": {
+    "fields": {
+      "iblockId": 87,
+      "vatId": 3
+    }
+  }
+}

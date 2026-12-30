@@ -31,11 +31,25 @@
       },
       "fields": [
         {
+          "name": "verboseName",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Понятное пользователю название таблицы, например Заказы. Максимальная длина 255 символов"
+        },
+        {
           "name": "description",
           "type": "string",
           "base": "string",
           "required": false,
           "description": "Описание таблицы"
+        },
+        {
+          "name": "tableGroupIds",
+          "type": "array",
+          "base": "array",
+          "required": false,
+          "description": "Массив идентификаторов групп таблиц. Таблица окажется ровно в этих группах. Каждый идентификатор — положительное целое число, группа должна существовать. Если параметр не передан или передан пустой массив, группы таблицы не меняются. Получить список групп таблиц через REST API нельзя. Методы biconnector.table.get и biconnector.table.list группы таблицы не возвращают"
         }
       ]
     }

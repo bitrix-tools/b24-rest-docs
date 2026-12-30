@@ -1,7 +1,7 @@
 {
   "$v": 1,
   "method": "voximplant.infocall.startwithsound",
-  "scope": "telephony",
+  "scope": "call",
   "kind": "write",
   "title": "Осуществить автозвонок с проигрыванием MP3-файла voximplant.infocall.startwithsound",
   "permissions": "пользователь с правом Исходящий звонок — Выполнение",
@@ -11,14 +11,14 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Идентификатор исходящей линии, с которой запускается звонок. Список доступных линий можно получить методом voximplant.line.get"
+      "description": "Идентификатор исходящей линии, с которой запускается звонок. Список доступных линий можно получить методом voximplant.line.get. Линии приложений вида REST_APP:<APP_ID> и внешние линии приложений не поддерживаются, метод вернет ошибку Could not find config for number. Линию LINK_BASE_NUMBER использовать нельзя"
     },
     {
       "name": "TO_NUMBER",
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Номер, на который нужно выполнить звонок"
+      "description": "Номер, на который нужно выполнить звонок. Для SIP-линии номер передается без изменений. Для остальных линий из номера удаляются все символы, кроме цифр и символов +, #, *, ,, ;. Если после этого номер пустой, метод вернет ошибку Phone number is not correct"
     },
     {
       "name": "URL",
@@ -56,21 +56,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект с результатом запуска автозвонка"
-    },
-    {
-      "name": "RESULT",
-      "type": "boolean",
-      "base": "boolean",
-      "required": false,
-      "description": "Признак успешного запуска. true — автозвонок успешно запущен"
-    },
-    {
-      "name": "CALL_ID",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Идентификатор звонка"
+      "description": "Объект с результатом запуска автозвонка (подробное описание)"
     },
     {
       "name": "time",

@@ -11,7 +11,7 @@
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Значения полей для удаления привязки",
+      "description": "Значения полей для удаления привязки (подробное описание)",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -35,14 +35,24 @@
           "type": "integer",
           "base": "integer",
           "required": true,
-          "description": "Идентификатор типа объекта CRM. Привязка возможна только к сделке или счету"
+          "description": "Идентификатор типа объекта CRM. Возможные значения: - 2 — сделка - 31 — счет",
+          "values": [
+            {
+              "value": "2",
+              "title": "сделка"
+            },
+            {
+              "value": "31",
+              "title": "счет"
+            }
+          ]
         },
         {
           "name": "ownerId",
           "type": "integer",
           "base": "integer",
           "required": true,
-          "description": "Идентификатор объекта CRM. Для сделок может быть получен методом crm.deal.list. Для счетов может быть получен методом crm.invoice.list"
+          "description": "Идентификатор объекта CRM. Для сделок может быть получен методом crm.deal.list. Для счетов может быть получен методом crm.item.list с entityTypeId = 31"
         }
       ]
     }
