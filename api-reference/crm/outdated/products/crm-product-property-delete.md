@@ -29,7 +29,7 @@
 || **Название**
 `тип` | **Описание** ||
 || **id**
-[`integer`](../../../data-types.md) | Идентификатор товара ||
+[`integer`](../../../data-types.md) | Идентификатор свойства товара ||
 |#
 
 ## Примеры кода
@@ -44,7 +44,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":"your_property_id"}' \ # Replace 'your_property_id' with the actual property ID
+    -d '{"id":"your_property_id"}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/crm.product.property.delete
     ```
 
@@ -54,7 +54,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":"your_property_id","auth":"**put_access_token_here**"}' \ # Replace 'your_property_id' with the actual property ID
+    -d '{"id":"your_property_id","auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/crm.product.property.delete
     ```
 
@@ -158,7 +158,9 @@
 
     ```go
     // client и ctx уже созданы — см. раздел «SDK для Go»
-    res, err := client.Core().Call(ctx, "crm.product.property.delete", nil)
+    res, err := client.Core().Call(ctx, "crm.product.property.delete", b24.Params{
+    	"id": "your_property_id",
+    })
     if err != nil {
     	return fmt.Errorf("crm.product.property.delete: %w", err)
     }

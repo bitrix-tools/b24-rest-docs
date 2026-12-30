@@ -44,8 +44,8 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":"your_product_id"}' \ # Replace 'your_product_id' with the actual product ID
-    https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/crm.product.get
+    -d '{"id":"your_property_id"}' \
+    https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/crm.product.property.get
     ```
 
 - cURL (OAuth)
@@ -54,8 +54,8 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":"your_property_id"}' \ # Replace 'your_property_id' with the actual property ID
-    https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/crm.product.property.get
+    -d '{"id":"your_property_id","auth":"**put_access_token_here**"}' \
+    https://**put_your_bitrix24_address**/rest/crm.product.property.get
     ```
 
 - JS
@@ -156,7 +156,9 @@
 
     ```go
     // client и ctx уже созданы — см. раздел «SDK для Go»
-    res, err := client.Core().Call(ctx, "crm.product.property.get", nil, b24.WithIdempotent())
+    res, err := client.Core().Call(ctx, "crm.product.property.get", b24.Params{
+    	"id": "your_property_id",
+    }, b24.WithIdempotent())
     if err != nil {
     	return fmt.Errorf("crm.product.property.get: %w", err)
     }
@@ -170,8 +172,8 @@
 
     ```rust
     // REST v1
-    let params = json!({"id": "your_product_id"});
-    let result: Value = client.call_json("crm.product.get", &params).await?;
+    let params = json!({"id": "your_property_id"});
+    let result: Value = client.call_json("crm.product.property.get", &params).await?;
     ```
 
 {% endlist %}

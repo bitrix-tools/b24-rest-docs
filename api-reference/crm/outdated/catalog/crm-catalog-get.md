@@ -44,7 +44,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":"your_id_here"}' \ # Replace 'your_id_here' with the actual ID
+    -d '{"id":"your_id_here"}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/crm.catalog.get
     ```
 
@@ -54,7 +54,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":"your_id_here"}' \ # Replace 'your_id_here' with the actual ID
+    -d '{"id":"your_id_here"}' \
     https://**put_your_bitrix24_address**/rest/crm.catalog.get?auth=**put_access_token_here**
     ```
 
@@ -149,7 +149,9 @@
 
     ```go
     // client и ctx уже созданы — см. раздел «SDK для Go»
-    res, err := client.Core().Call(ctx, "crm.catalog.get", nil, b24.WithIdempotent())
+    res, err := client.Core().Call(ctx, "crm.catalog.get", b24.Params{
+    	"id": "your_id_here",
+    }, b24.WithIdempotent())
     if err != nil {
     	return fmt.Errorf("crm.catalog.get: %w", err)
     }
