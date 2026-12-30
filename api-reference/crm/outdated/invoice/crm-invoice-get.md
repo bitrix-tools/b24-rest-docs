@@ -44,7 +44,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":"your_invoice_id"}' \ # Replace 'your_invoice_id' with the actual invoice ID
+    -d '{"id":"your_invoice_id"}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/crm.invoice.get    
     ```
 
@@ -54,7 +54,7 @@
     curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":"your_invoice_id","auth":"**put_access_token_here**"}' \ # Replace 'your_invoice_id' with the actual invoice ID
+    -d '{"id":"your_invoice_id","auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/crm.invoice.get
     ```
 
