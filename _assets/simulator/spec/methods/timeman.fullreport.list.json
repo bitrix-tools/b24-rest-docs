@@ -1,0 +1,190 @@
+{
+  "$v": 1,
+  "method": "timeman.fullreport.list",
+  "scope": "timeman",
+  "kind": "read",
+  "title": "Получить список рабочих отчетов timeman.fullreport.list",
+  "permissions": "сотрудник компании с правом «Чтение в соответствии с настройками субординации» или «Чтение всех записей», подробнее о доступе",
+  "params": [
+    {
+      "name": "filter",
+      "type": "array",
+      "base": "array",
+      "required": true,
+      "description": "Условия фильтрации отчетов в формате: - [\"field\", \"operator\", value] - [\"field\", value], оператор по умолчанию = Условие по userId обязательно, например [\"userId\", 1]. Для userId подходит только оператор = и один идентификатор сотрудника. Идентификатор можно получить методом user.get.…",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    },
+    {
+      "name": "select",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Список полей, которые нужно вернуть в ответе. Если параметр не передан, метод возвращает все поля, кроме comments. Доступные поля: - id — идентификатор отчета - userId — идентификатор сотрудника, автора отчета - periodType — тип периода отчета - dateFrom — начало периода отчета - dateTo — конец периода отчета - text — текст отчета с BB-кодами - textPlain — текст отчета без форматирования - generat…",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    },
+    {
+      "name": "order",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Сортировка результатов в формате { \"field\": \"value\" }. Без параметра метод возвращает отчеты от новых к старым: по dateFrom по убыванию, затем по id по убыванию. Доступные значения: - ASC — по возрастанию - DESC — по убыванию Доступные поля для сортировки: - id — идентификатор отчета - dateFrom — начало периода отчета - dateTo — конец периода отчета",
+      "values": [
+        {
+          "value": "ASC",
+          "title": "по возрастанию"
+        },
+        {
+          "value": "DESC",
+          "title": "по убыванию Доступные поля для сортировки:"
+        },
+        {
+          "value": "id",
+          "title": "идентификатор отчета"
+        },
+        {
+          "value": "dateFrom",
+          "title": "начало периода отчета"
+        },
+        {
+          "value": "dateTo",
+          "title": "конец периода отчета"
+        }
+      ],
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    },
+    {
+      "name": "pagination",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Параметры постраничной навигации: - page — номер страницы - limit — количество отчетов на страницу, по умолчанию 50, максимум 1000 - offset — смещение записей. Если переданы page и limit, смещение вычисляется автоматически",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/timeman/fullreport/timeman-fullreport-list.md"
+  },
+  "resultExample": {
+    "result": {
+      "items": [
+        {
+          "id": 145,
+          "periodType": "day",
+          "dateFrom": "2026-11-27T00:00:00+03:00",
+          "dateTo": "2026-11-27T00:00:00+03:00",
+          "textPlain": "Подготовил коммерческое предложение для ООО «Вектор»\nПровел две встречи с клиентами по продлению договоров",
+          "plans": "Согласовать с юристом договор с ООО «Вектор»",
+          "assessment": "approved",
+          "assessedBy": 5,
+          "assessedAt": "2026-11-27T19:12:40+03:00"
+        },
+        {
+          "id": 143,
+          "periodType": "day",
+          "dateFrom": "2026-11-26T00:00:00+03:00",
+          "dateTo": "2026-11-26T00:00:00+03:00",
+          "textPlain": "Обработал входящие заявки с сайта\nОбновил прайс-лист для партнеров",
+          "plans": "",
+          "assessment": "pending",
+          "assessedBy": null,
+          "assessedAt": null
+        }
+      ]
+    },
+    "time": {
+      "start": 1796216736,
+      "finish": 1796216736.861749,
+      "duration": 0.8617489337921143,
+      "processing": 0,
+      "date_start": "2026-12-02T16:05:36+03:00",
+      "date_finish": "2026-12-02T16:05:36+03:00",
+      "operating_reset_at": 1796217300,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с данными ответа"
+    },
+    {
+      "name": "items",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Массив рабочих отчетов. Набор полей зависит от select"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/timeman/fullreport/timeman-fullreport-list.html",
+  "executable": false,
+  "entityFields": [
+    "assessedAt",
+    "assessedBy",
+    "assessment",
+    "dateFrom",
+    "dateTo",
+    "id",
+    "periodType",
+    "plans",
+    "textPlain"
+  ],
+  "requestExample": {
+    "filter": [
+      [
+        "userId",
+        1
+      ],
+      [
+        "dateFrom",
+        "between",
+        [
+          "2026-11-01T00:00:00+03:00",
+          "2026-11-30T23:59:59+03:00"
+        ]
+      ]
+    ],
+    "select": [
+      "id",
+      "periodType",
+      "dateFrom",
+      "dateTo",
+      "textPlain",
+      "plans",
+      "assessment",
+      "assessedBy",
+      "assessedAt"
+    ],
+    "order": {
+      "dateFrom": "DESC"
+    },
+    "pagination": {
+      "page": 1,
+      "limit": 20
+    }
+  }
+}

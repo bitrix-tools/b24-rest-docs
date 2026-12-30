@@ -4,14 +4,14 @@
   "scope": "im",
   "kind": "write",
   "title": "Сохранить файл на свой диск im.disk.file.save",
-  "permissions": "участник чата",
+  "permissions": "пользователь с доступом к файлу, например участник чата, в который отправили файл",
   "params": [
     {
       "name": "FILE_ID",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор файла"
+      "description": "Идентификатор файла на Диске из сообщения чата. Его возвращает метод im.dialog.messages.get в поле result.files[].id"
     }
   ],
   "defs": {},

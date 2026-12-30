@@ -4,7 +4,7 @@
   "scope": "task",
   "kind": "write",
   "title": "Удалить стадию канбана или «Моего плана» task.stages.delete",
-  "permissions": "> - любой пользователь для стадий «Моего плана»",
+  "permissions": "> - любой пользователь для стадий своего «Моего плана»",
   "params": [
     {
       "name": "id",
@@ -18,7 +18,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Если установлено true, то проверки прав происходить не будет, при условии, что запрашивающий является администратором портала"
+      "description": "Если передать true, метод не проверяет права. Параметр действует только для администратора Битрикс24, у других пользователей права проверяются как обычно. По умолчанию — false"
     }
   ],
   "defs": {},
@@ -28,7 +28,15 @@
     "file": "api-reference/tasks/stages/task-stages-delete.md"
   },
   "resultExample": {
-    "result": true
+    "result": true,
+    "time": {
+      "start": 1793956087,
+      "finish": 1793956087.677343,
+      "duration": 0.6773428916931152,
+      "processing": 0,
+      "date_start": "2026-11-06T12:08:07+03:00",
+      "date_finish": "2026-11-06T12:08:07+03:00"
+    }
   },
   "returns": [
     {
@@ -37,6 +45,13 @@
       "base": "boolean",
       "required": false,
       "description": "Возвращает true в случае успешного удаления стадии"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
     }
   ],
   "page": "/api-reference/tasks/stages/task-stages-delete.html",

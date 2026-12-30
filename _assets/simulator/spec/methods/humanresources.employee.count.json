@@ -5,37 +5,7 @@
   "kind": "write",
   "title": "Получить количество сотрудников humanresources.employee.count",
   "permissions": "авторизованный пользователь, привязанный к отделу в структуре компании",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Объект с данными ответа",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "total",
-      "type": "integer",
-      "base": "integer",
-      "required": "unknown",
-      "description": "Количество уникальных сотрудников в структуре компании"
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -66,7 +36,7 @@
       "description": "Объект с данными ответа"
     },
     {
-      "name": "total",
+      "name": "result.total",
       "type": "integer",
       "base": "integer",
       "required": "unknown",

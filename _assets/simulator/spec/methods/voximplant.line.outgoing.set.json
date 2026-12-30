@@ -11,7 +11,7 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Идентификатор линии. Получить доступные идентификаторы можно методом voximplant.line.get"
+      "description": "Идентификатор линии. Получить доступные идентификаторы можно методом voximplant.line.get. Для SIP-линии из этого списка также передавайте ее LINE_ID, например sip7. Можно также передать LINK_BASE_NUMBER или идентификатор доступной линии приложения вида REST_APP:<APP_ID>"
     }
   ],
   "defs": {},

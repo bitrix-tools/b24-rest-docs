@@ -1,0 +1,108 @@
+{
+  "$v": 1,
+  "method": "sale.paymentitemshipment.add",
+  "scope": "sale",
+  "kind": "write",
+  "title": "Добавить привязку оплаты к отгрузке sale.paymentitemshipment.add",
+  "permissions": "пользователь с правом изменять данные Интернет-магазина",
+  "params": [
+    {
+      "name": "fields",
+      "type": "object",
+      "base": "object",
+      "required": true,
+      "description": "Значения полей для создания привязки оплаты к отгрузке (подробное описание)",
+      "ref": "#/defs/fieldsFields"
+    }
+  ],
+  "defs": {
+    "fieldsFields": {
+      "dynamic": {
+        "allowed": false,
+        "ufAllowed": true,
+        "note": "Пользовательские поля UF_* в схеме не описаны"
+      },
+      "fields": [
+        {
+          "name": "shipmentId",
+          "type": "sale_order_shipment.id",
+          "base": "any",
+          "required": true,
+          "description": "Идентификатор отгрузки. Получить идентификатор можно методом sale.shipment.list"
+        },
+        {
+          "name": "paymentId",
+          "type": "sale_order_payment.id",
+          "base": "any",
+          "required": true,
+          "description": "Идентификатор оплаты того же заказа, что и отгрузка. Получить идентификатор можно методом sale.payment.list"
+        },
+        {
+          "name": "xmlId",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Внешний идентификатор привязки, например код записи во внешней учетной системе. Если не передан, генерируется автоматически в формате bx_6b1a62a4c0417"
+        }
+      ]
+    }
+  },
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/sale/payment-item-shipment/sale-payment-item-shipment-add.md"
+  },
+  "resultExample": {
+    "result": {
+      "paymentItemShipment": {
+        "dateInsert": "2026-12-10T11:27:56+03:00",
+        "id": 1181,
+        "paymentId": 1025,
+        "shipmentId": 2471,
+        "xmlId": "1c-shipment-2471"
+      }
+    },
+    "time": {
+      "start": 1796891276.418251,
+      "finish": 1796891276.987504,
+      "duration": 0.5692529678344727,
+      "processing": 0,
+      "date_start": "2026-12-10T11:27:56+03:00",
+      "date_finish": "2026-12-10T11:27:56+03:00",
+      "operating_reset_at": 1796891876,
+      "operating": 0.3105630874633789
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Корневой элемент ответа"
+    },
+    {
+      "name": "paymentItemShipment",
+      "type": "sale_payment_item_shipment",
+      "base": "any",
+      "required": false,
+      "description": "Объект с данными созданной привязки оплаты к отгрузке. Идентификатор id передавайте в методы sale.paymentitemshipment.get, sale.paymentitemshipment.update и sale.paymentitemshipment.delete"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/sale/payment-item-shipment/sale-payment-item-shipment-add.html",
+  "executable": false,
+  "requestExample": {
+    "fields": {
+      "shipmentId": 2471,
+      "paymentId": 1025,
+      "xmlId": "1c-shipment-2471"
+    }
+  }
+}

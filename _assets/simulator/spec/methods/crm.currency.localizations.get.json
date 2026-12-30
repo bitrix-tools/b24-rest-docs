@@ -4,18 +4,18 @@
   "scope": "crm",
   "kind": "read",
   "title": "Получить локализации валюты crm.currency.localizations.get",
-  "permissions": "любой пользователь с доступом к настройкам CRM",
+  "permissions": "пользователь с доступом на чтение хотя бы одного объекта CRM",
   "params": [
     {
       "name": "id",
       "type": "string",
       "base": "string",
-      "required": "unknown",
-      "description": "Идентификатор валюты. Соответствует стандарту ISO 4217. Идентификатор можно получить методом crm.currency.list"
+      "required": true,
+      "description": "Идентификатор валюты. Соответствует стандарту ISO 4217. Регистр не важен: usd и USD обозначают одну валюту. Идентификатор можно получить методом crm.currency.list"
     }
   ],
   "defs": {},
-  "requiredConvention": false,
+  "requiredConvention": true,
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/currency/localizations/crm-currency-localizations-get.md"
@@ -56,14 +56,14 @@
       "name": "result",
       "type": "object",
       "base": "object",
-      "required": "unknown",
-      "description": "Объект в формате {\"lang_1\": \"value_1\", ... \"lang_N\": \"value_N\"}, где lang_N — идентификатор языка, а value — объект типа crmcurrencylocalization."
+      "required": false,
+      "description": "Объект в формате {\"lang_1\": \"value_1\", ... \"lang_N\": \"value_N\"}, где lang_N — код языка, а value — объект типа crmcurrencylocalization. Все значения приходят строками, например \"DECIMALS\": \"2\". FORMAT_STRING и THOUSANDS_SEP могут содержать HTML-коды символов, например &#8381; или &nbsp;. Если разделитель триад не задан, THOUSANDS_SEP равен null. Существование валюты метод не проверяет.…"
     },
     {
       "name": "time",
       "type": "time",
       "base": "object",
-      "required": "unknown",
+      "required": false,
       "description": "Информация о времени выполнения запроса"
     }
   ],

@@ -1,0 +1,109 @@
+{
+  "$v": 1,
+  "method": "catalog.store.field.get",
+  "scope": "catalog",
+  "kind": "read",
+  "title": "Получить поле склада catalog.store.field.get",
+  "permissions": "любой пользователь",
+  "params": [
+    {
+      "name": "name",
+      "type": "string",
+      "base": "string",
+      "required": true,
+      "description": "Имя поля, описание которого нужно получить. Доступные поля: - id — идентификатор склада - title — название - active — активность - address — адрес - description — описание - gpsN — широта - gpsS — долгота - imageId — идентификатор файла изображения - imageUrl — ссылка на изображение - image — изображение для загрузки - dateModify — дата последнего изменения - dateCreate — дата создания - userId —…"
+    },
+    {
+      "name": "select",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Массив строк с именами свойств описания, которые нужно вернуть в ответе. По умолчанию: все свойства описания. Значение [\"*\"] не поддерживается. Доступные поля: - name — имя поля - type — тип данных - title — заголовок - description — описание - validationRules — правила валидации - requiredGroups — группы обязательности - filterable — признак доступности в фильтре - sortable — признак доступности…",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/catalog/store/catalog-store-field-get.md"
+  },
+  "resultExample": {
+    "result": {
+      "item": {
+        "name": "address",
+        "type": "string",
+        "title": "address",
+        "description": null,
+        "validationRules": [],
+        "requiredGroups": [
+          "add"
+        ],
+        "filterable": true,
+        "sortable": true,
+        "editable": true,
+        "editableGroups": [
+          "add",
+          "update"
+        ],
+        "multiple": false,
+        "elementType": null
+      }
+    },
+    "time": {
+      "start": 1794922634,
+      "finish": 1794922634.290631,
+      "duration": 0.2906310558319092,
+      "processing": 0,
+      "date_start": "2026-11-17T16:37:14+03:00",
+      "date_finish": "2026-11-17T16:37:14+03:00",
+      "operating_reset_at": 1794923220,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с данными ответа"
+    },
+    {
+      "name": "result.item",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Описание поля. Свойства объекта зависят от select"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/catalog/store/catalog-store-field-get.html",
+  "executable": false,
+  "entityFields": [
+    "description",
+    "editable",
+    "editableGroups",
+    "elementType",
+    "filterable",
+    "multiple",
+    "name",
+    "requiredGroups",
+    "sortable",
+    "title",
+    "type",
+    "validationRules"
+  ],
+  "requestExample": {
+    "name": "address"
+  }
+}

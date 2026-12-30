@@ -11,7 +11,7 @@
       "type": "sale_person_type.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор типа плательщика"
+      "description": "Идентификатор типа плательщика, например 9. Получить идентификатор можно методом sale.persontype.list"
     }
   ],
   "defs": {},
@@ -23,12 +23,13 @@
   "resultExample": {
     "result": true,
     "time": {
-      "start": 1712326002.94315,
-      "finish": 1712326003.25198,
-      "duration": 0.308833837509155,
-      "processing": 0.0920200347900391,
-      "date_start": "2024-04-05T16:06:42+02:00",
-      "date_finish": "2024-04-05T16:06:43+02:00",
+      "start": 1798537451.382471,
+      "finish": 1798537451.430515,
+      "duration": 0.04804396629333496,
+      "processing": 0.01518392562866211,
+      "date_start": "2026-12-29T12:44:11+03:00",
+      "date_finish": "2026-12-29T12:44:11+03:00",
+      "operating_reset_at": 1798538040,
       "operating": 0
     }
   },
@@ -38,7 +39,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат удаления типа плательщика"
+      "description": "Результат удаления: true — тип плательщика удален"
     },
     {
       "name": "time",
@@ -51,6 +52,6 @@
   "page": "/api-reference/sale/person-type/sale-person-type-delete.html",
   "executable": false,
   "requestExample": {
-    "id": 5
+    "id": 9
   }
 }

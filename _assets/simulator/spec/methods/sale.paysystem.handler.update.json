@@ -11,14 +11,14 @@
       "type": "sale_paysystem_handler.ID",
       "base": "any",
       "required": true,
-      "description": "Идентификатор REST-обработчика"
+      "description": "Идентификатор REST-обработчика. Идентификатор возвращает метод sale.paysystem.handler.add, список обработчиков — метод sale.paysystem.handler.list"
     },
     {
       "name": "FIELDS",
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Набор значений для обновления (подробное описание приведено ниже)",
+      "description": "Набор значений для обновления (подробное описание приведено ниже). Обновляются только переданные поля",
       "ref": "#/defs/FIELDSFields"
     }
   ],
@@ -35,28 +35,28 @@
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Название обработчика"
+          "description": "Название обработчика, от 1 до 255 символов"
         },
         {
           "name": "CODE",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Уникальный код обработчика в системе"
+          "description": "Код обработчика, до 50 символов. Должен быть уникальным среди всех обработчиков Битрикс24. Ограничения на символы такие же, как в sale.paysystem.handler.add"
         },
         {
           "name": "SETTINGS",
           "type": "object",
           "base": "object",
           "required": false,
-          "description": "Настройки обработчика. Формат аналогичен формату в sale.paysystem.handler.add"
+          "description": "Настройки обработчика. Формат аналогичен параметру SETTINGS в sale.paysystem.handler.add. Объект заменяет сохраненные настройки целиком: передавайте CODES, режим работы FORM_DATA, CHECKOUT_DATA или IFRAME_DATA и остальные ключи, даже если они не меняются. Текущие настройки возвращает метод sale.paysystem.handler.list: возьмите из него SETTINGS, измените нужные ключи и передайте объект целиком"
         },
         {
           "name": "SORT",
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Сортировка"
+          "description": "Сортировка. Если не передать, текущее значение не меняется"
         }
       ]
     }
@@ -85,7 +85,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат обновления REST-обработчика"
+      "description": "true, если обработчик обновлен. Метод возвращает true и при пустом объекте FIELDS. Проверить сохраненные значения можно методом sale.paysystem.handler.list"
     },
     {
       "name": "time",
@@ -96,5 +96,84 @@
     }
   ],
   "page": "/api-reference/pay-system/sale-pay-system-handler-update.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "ID": 3,
+    "FIELDS": {
+      "CODE": "newresthandlercode",
+      "NAME": "Новое название обработчика",
+      "SORT": 200,
+      "SETTINGS": {
+        "CURRENCY": [
+          "RUB",
+          "BYN"
+        ],
+        "FORM_DATA": {
+          "ACTION_URI": "http://example.com/payment_form.php",
+          "METHOD": "POST",
+          "FIELDS": {
+            "serviceid": {
+              "CODE": "REST_SERVICE_ID_2"
+            },
+            "invoiceNumber": {
+              "CODE": "PAYMENT_ID_2",
+              "VISIBLE": "Y"
+            },
+            "Sum": {
+              "CODE": "PAYMENT_SHOULD_PAY_2"
+            },
+            "customer": {
+              "CODE": "PAYMENT_BUYER_ID_2"
+            }
+          }
+        },
+        "CODES": {
+          "REST_SERVICE_ID_2": {
+            "NAME": "Номер магазина",
+            "DESCRIPTION": "Номер магазина",
+            "SORT": "100"
+          },
+          "REST_SERVICE_KEY_2": {
+            "NAME": "Секретный ключ",
+            "DESCRIPTION": "Секретный ключ",
+            "SORT": "300"
+          },
+          "PAYMENT_ID_2": {
+            "NAME": "Номер оплаты",
+            "SORT": "400",
+            "GROUP": "PAYMENT",
+            "DEFAULT": {
+              "PROVIDER_KEY": "PAYMENT",
+              "PROVIDER_VALUE": "ACCOUNT_NUMBER"
+            }
+          },
+          "PAYMENT_SHOULD_PAY_2": {
+            "NAME": "Сумма оплаты",
+            "SORT": "600",
+            "GROUP": "PAYMENT",
+            "DEFAULT": {
+              "PROVIDER_KEY": "PAYMENT",
+              "PROVIDER_VALUE": "SUM"
+            }
+          },
+          "PS_CHANGE_STATUS_PAY_2": {
+            "NAME": "Автоматическая смена статуса оплаты",
+            "SORT": "700",
+            "INPUT": {
+              "TYPE": "Y/N"
+            }
+          },
+          "PAYMENT_BUYER_ID_2": {
+            "NAME": "Код покупателя",
+            "SORT": "1000",
+            "GROUP": "PAYMENT",
+            "DEFAULT": {
+              "PROVIDER_KEY": "ORDER",
+              "PROVIDER_VALUE": "USER_ID"
+            }
+          }
+        }
+      }
+    }
+  }
 }

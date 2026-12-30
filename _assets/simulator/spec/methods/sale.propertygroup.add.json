@@ -4,14 +4,14 @@
   "scope": "sale",
   "kind": "write",
   "title": "Создать группу свойств sale.propertygroup.add",
-  "permissions": "администратор",
+  "permissions": "пользователь с правом изменять данные Интернет-магазина",
   "params": [
     {
       "name": "fields",
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Значения полей для создания группы свойств",
+      "description": "Поля новой группы свойств (подробное описание)",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -28,21 +28,21 @@
           "type": "sale_person_type.id",
           "base": "any",
           "required": true,
-          "description": "Идентификатор типа плательщика"
+          "description": "Идентификатор типа плательщика, для которого создается группа. Получить идентификатор можно методом sale.persontype.list. Изменить тип плательщика после создания группы нельзя"
         },
         {
           "name": "name",
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Название группы свойств"
+          "description": "Название группы, которое видит покупатель при оформлении заказа, например Данные для доставки. Пустая строка и строка из одних пробелов не принимаются"
         },
         {
           "name": "sort",
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Сортировка"
+          "description": "Порядок вывода группы среди групп типа плательщика. По умолчанию 100. Значение 0 и нечисловое значение сохраняются как 0, а в ответах методов приходит null"
         }
       ]
     }
@@ -57,17 +57,19 @@
       "propertyGroup": {
         "id": 16,
         "name": "Новая группа свойств",
-        "personTypeId": 3,
+        "personTypeId": 5,
         "sort": 100
       }
     },
     "time": {
-      "start": 1711451989.729911,
-      "finish": 1711451989.907491,
-      "duration": 0.1775798797607422,
-      "processing": 0.008534908294677734,
-      "date_start": "2024-03-26T14:19:49+03:00",
-      "date_finish": "2024-03-26T14:19:49+03:00"
+      "start": 1796891233,
+      "finish": 1796891235.104967,
+      "duration": 2.1049671173095703,
+      "processing": 2,
+      "date_start": "2026-12-10T11:27:13+03:00",
+      "date_finish": "2026-12-10T11:27:15+03:00",
+      "operating_reset_at": 1796891820,
+      "operating": 1.281113862991333
     }
   },
   "returns": [
@@ -83,7 +85,7 @@
       "type": "sale_order_property_group",
       "base": "any",
       "required": false,
-      "description": "Объект с информацией о добавленной группе свойств"
+      "description": "Объект с данными созданной группы свойств: - id — идентификатор созданной группы. Передавайте его в поле propsGroupId при создании свойств заказа"
     },
     {
       "name": "time",
@@ -97,7 +99,7 @@
   "executable": false,
   "requestExample": {
     "fields": {
-      "personTypeId": 3,
+      "personTypeId": 5,
       "name": "Новая группа свойств",
       "sort": 100
     }

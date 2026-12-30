@@ -4,28 +4,32 @@
   "scope": "vote",
   "kind": "write",
   "title": "Получить несколько голосований vote.AttachedVote.getMany",
-  "permissions": "пользователь с правами чтения голосований",
+  "permissions": "пользователь, которому доступны все чаты или посты с запрошенными опросами",
   "params": [
     {
       "name": "moduleId",
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Идентификатор модуля, возможные значения: - im для опроса в чате, - blog для опроса в ленте"
+      "description": "Идентификатор модуля, возможные значения: - Im для опросов в чате - blog для опросов в ленте"
     },
     {
       "name": "entityType",
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Тип объекта, возможные значения: - Bitrix\\\\Vote\\\\Attachment\\\\ImMessageConnector для опроса в чате, - Bitrix\\\\Vote\\\\Attachment\\\\BlogPostConnector для опроса в ленте"
+      "description": "Тип объекта, возможные значения в записи для JSON: - Bitrix\\\\Vote\\\\Attachment\\\\ImMessageConnector для опросов в чате - Bitrix\\\\Vote\\\\Attachment\\\\BlogPostConnector для опросов в ленте"
     },
     {
-      "name": "entityId",
-      "type": "integer",
-      "base": "integer",
+      "name": "entityIds",
+      "type": "integer[]",
+      "base": "array",
       "required": true,
-      "description": "Массив идентификаторов элементов, возможные значения: - id сообщения чата с опросом, получить можно методом vote.Integration.Im.send, - id поста с опросом в ленте, получить можно методом log.blogpost.get Максимум 50 элементов"
+      "description": "Массив идентификаторов элементов, не больше 50. Возможные значения: - идентификаторы сообщений чата с опросами. Для нового опроса это messageId из ответа метода vote.Integration.Im.send. Если опросы уже есть в чате, найдите сообщения методом im.dialog.messages.get: у сообщений с опросами COMPONENT_ID в params равен VoteMessage - идентификаторы постов с опросами в ленте — ID из ответа метода log.bl…",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
     }
   ],
   "defs": {},
@@ -170,7 +174,14 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа. Содержит информацию о запрашиваемых голосованиях, структура описана ниже"
+      "description": "Корневой элемент ответа. Если метод не вернул голосования — пустой массив"
+    },
+    {
+      "name": "items",
+      "type": "object[]",
+      "base": "array",
+      "required": false,
+      "description": "Массив голосований (подробное описание). Содержится в result"
     },
     {
       "name": "time",
@@ -181,5 +192,14 @@
     }
   ],
   "page": "/api-reference/vote/vote.attachedvote.getMany.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "moduleId": "Im",
+    "entityType": "Bitrix\\Vote\\Attachment\\ImMessageConnector",
+    "entityIds": [
+      13,
+      15,
+      17
+    ]
+  }
 }

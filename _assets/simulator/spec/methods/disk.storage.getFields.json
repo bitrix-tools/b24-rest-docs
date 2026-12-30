@@ -5,93 +5,7 @@
   "kind": "read",
   "title": "Получить описание полей хранилища disk.storage.getFields",
   "permissions": "любой пользователь",
-  "params": [
-    {
-      "name": "result",
-      "type": "array",
-      "base": "array",
-      "required": "unknown",
-      "description": "Массив с описанием полей хранилища. Структура описания каждого поля: - TYPE — тип данных поля - USE_IN_FILTER — возможность использовать поле при фильтрации - USE_IN_SHOW — доступность поля при получении ответа",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "ID",
-      "type": "integer",
-      "base": "integer",
-      "required": "unknown",
-      "description": "Идентификатор хранилища"
-    },
-    {
-      "name": "NAME",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Имя хранилища"
-    },
-    {
-      "name": "CODE",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Символьный код хранилища"
-    },
-    {
-      "name": "MODULE_ID",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Идентификатор модуля, которому принадлежит хранилище"
-    },
-    {
-      "name": "ENTITY_TYPE",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Тип объекта, с которым связано хранилище. Возможные значения: - user — хранилище пользователя - common — хранилище общих документов - group — хранилище группы",
-      "values": [
-        {
-          "value": "user",
-          "title": "хранилище пользователя"
-        },
-        {
-          "value": "common",
-          "title": "хранилище общих документов"
-        },
-        {
-          "value": "group",
-          "title": "хранилище группы"
-        }
-      ]
-    },
-    {
-      "name": "ENTITY_ID",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Идентификатор объекта, с которым связано хранилище"
-    },
-    {
-      "name": "ROOT_OBJECT_ID",
-      "type": "integer",
-      "base": "integer",
-      "required": "unknown",
-      "description": "Идентификатор корневой папки хранилища"
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -150,73 +64,10 @@
   "returns": [
     {
       "name": "result",
-      "type": "array",
-      "base": "array",
+      "type": "object",
+      "base": "object",
       "required": "unknown",
-      "description": "Массив с описанием полей хранилища. Структура описания каждого поля: - TYPE — тип данных поля - USE_IN_FILTER — возможность использовать поле при фильтрации - USE_IN_SHOW — доступность поля при получении ответа"
-    },
-    {
-      "name": "ID",
-      "type": "integer",
-      "base": "integer",
-      "required": "unknown",
-      "description": "Идентификатор хранилища"
-    },
-    {
-      "name": "NAME",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Имя хранилища"
-    },
-    {
-      "name": "CODE",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Символьный код хранилища"
-    },
-    {
-      "name": "MODULE_ID",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Идентификатор модуля, которому принадлежит хранилище"
-    },
-    {
-      "name": "ENTITY_TYPE",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Тип объекта, с которым связано хранилище. Возможные значения: - user — хранилище пользователя - common — хранилище общих документов - group — хранилище группы",
-      "values": [
-        {
-          "value": "user",
-          "title": "хранилище пользователя"
-        },
-        {
-          "value": "common",
-          "title": "хранилище общих документов"
-        },
-        {
-          "value": "group",
-          "title": "хранилище группы"
-        }
-      ]
-    },
-    {
-      "name": "ENTITY_ID",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Идентификатор объекта, с которым связано хранилище"
-    },
-    {
-      "name": "ROOT_OBJECT_ID",
-      "type": "integer",
-      "base": "integer",
-      "required": "unknown",
-      "description": "Идентификатор корневой папки хранилища"
+      "description": "Объект с описанием полей хранилища (подробное описание)"
     },
     {
       "name": "time",

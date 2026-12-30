@@ -19,7 +19,7 @@
         },
         {
           "value": "C",
-          "title": "общие настройки По умолчанию — P"
+          "title": "общие настройки"
         }
       ]
     },
@@ -49,7 +49,7 @@
     "file": "api-reference/crm/companies/custom-form/crm-company-details-configuration-set.md"
   },
   "deprecated": {
-    "successor": "crm.item.details.configuration.set"
+    "successor": "crm.company.detailpagelayout.update"
   },
   "resultExample": {
     "result": true,

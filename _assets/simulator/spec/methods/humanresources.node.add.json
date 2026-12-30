@@ -35,7 +35,7 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор родительского отдела или команды. Идентификатор можно получить методом humanresources.node.list"
+      "description": "Идентификатор родительского отдела или команды. Отдел можно создать только внутри отдела, команду — внутри отдела или другой команды. Идентификатор можно получить методом humanresources.node.list"
     },
     {
       "name": "description",
@@ -49,7 +49,7 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Цвет команды. Возможные значения: - blue — синий - green — зеленый - cyan — голубой - orange — оранжевый - purple — фиолетовый - pink — розовый",
+      "description": "Цвет команды. Возможные значения: - blue — синий - green — зеленый - cyan — голубой - orange — оранжевый - purple — фиолетовый - pink — розовый Метод не проверяет значение: другую строку он сохранит без ошибки",
       "values": [
         {
           "value": "blue",
@@ -82,7 +82,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Пользователи, которых нужно добавить в отдел или команду. Описание структуры объекта Идентификаторы пользователей можно получить методом user.get",
+      "description": "Пользователи, которых нужно добавить в отдел или команду. Описание структуры объекта Идентификаторы пользователей можно получить методом user.get. Если пользователя с таким идентификатором нет, метод не добавит его и не вернет ошибку",
       "ref": "#/defs/userIdsFields"
     },
     {
@@ -98,7 +98,7 @@
         },
         {
           "value": "false",
-          "title": "пользователи только добавляются в новый отдел По умолчанию: false Используйте, е"
+          "title": "пользователи только добавляются в новый отдел"
         }
       ]
     },
@@ -107,7 +107,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Определяет, нужно ли создать новый чат для отдела. Возможные значения: - true — создать чат - false — не создавать чат По умолчанию: false",
+      "description": "Определяет, нужно ли создать новый чат для отдела или команды. Возможные значения: - true — создать чат - false — не создавать чат По умолчанию: false",
       "values": [
         {
           "value": "true",
@@ -115,7 +115,7 @@
         },
         {
           "value": "false",
-          "title": "не создавать чат По умолчанию: false"
+          "title": "не создавать чат"
         }
       ]
     },
@@ -124,7 +124,7 @@
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Массив идентификаторов существующих чатов, которые нужно привязать к отделу. Идентификаторы чатов можно получить методом im.recent.list",
+      "description": "Массив идентификаторов существующих чатов, которые нужно привязать к отделу или команде. Идентификаторы чатов можно получить методом im.recent.list",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -135,7 +135,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Определяет, нужно ли создать новый канал для отдела. Возможные значения: - true — создать канал - false — не создавать канал По умолчанию: false",
+      "description": "Определяет, нужно ли создать новый канал для отдела или команды. Возможные значения: - true — создать канал - false — не создавать канал По умолчанию: false",
       "values": [
         {
           "value": "true",
@@ -143,7 +143,7 @@
         },
         {
           "value": "false",
-          "title": "не создавать канал По умолчанию: false"
+          "title": "не создавать канал"
         }
       ]
     },
@@ -152,7 +152,7 @@
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Массив идентификаторов существующих каналов, которые нужно привязать к отделу. Идентификаторы каналов можно получить методом im.recent.list",
+      "description": "Массив идентификаторов существующих каналов, которые нужно привязать к отделу или команде. Идентификаторы каналов можно получить методом im.recent.list",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -163,7 +163,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Определяет, нужно ли создать новый коллаб для отдела, если коллабы доступны в тарифе. Возможные значения: - true — создать коллаб - false — не создавать коллаб По умолчанию: false",
+      "description": "Определяет, нужно ли создать новый коллаб для отдела или команды, если коллабы доступны в тарифе. Возможные значения: - true — создать коллаб - false — не создавать коллаб По умолчанию: false",
       "values": [
         {
           "value": "true",
@@ -171,7 +171,7 @@
         },
         {
           "value": "false",
-          "title": "не создавать коллаб По умолчанию: false"
+          "title": "не создавать коллаб"
         }
       ]
     },
@@ -180,7 +180,7 @@
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Массив идентификаторов существующих коллабов, которые нужно привязать к отделу. Идентификаторы коллабов можно получить методом socialnetwork.api.workgroup.list",
+      "description": "Массив идентификаторов существующих коллабов, которые нужно привязать к отделу или команде. Идентификаторы коллабов можно получить методом socialnetwork.api.workgroup.list",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -191,7 +191,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Дополнительные настройки отдела или команды. Описание структуры объекта",
+      "description": "Роли, которые согласуют бизнес-процессы и получают отчеты. Описание структуры объекта. Метод сохранит любые роли, даже недопустимые. Если нужна проверка, задайте настройки после создания методом humanresources.node.settings.update: он вернет ошибку, если роль не подходит. Имена ключей и формат значений у него другие",
       "ref": "#/defs/settingsFields"
     }
   ],
@@ -256,77 +256,17 @@
       "fields": [
         {
           "name": "BUSINESS_PROC_AUTHORITY",
-          "type": "array",
-          "base": "array",
+          "type": "object",
+          "base": "object",
           "required": false,
-          "description": "Роли, которым разрешено работать с бизнес-процессами отдела или команды. Возможные значения: - HEAD — руководитель отдела - DEPUTY_HEAD — заместитель руководителя отдела - ALL_DEPARTMENT_HEADS — все руководители отделов - EMPLOYEE — сотрудник отдела - TEAM_HEAD — руководитель команды - TEAM_DEPUTY — заместитель руководителя команды - TEAM_EMPLOYEE — участник команды",
-          "values": [
-            {
-              "value": "HEAD",
-              "title": "руководитель отдела"
-            },
-            {
-              "value": "DEPUTY_HEAD",
-              "title": "заместитель руководителя отдела"
-            },
-            {
-              "value": "ALL_DEPARTMENT_HEADS",
-              "title": "все руководители отделов"
-            },
-            {
-              "value": "EMPLOYEE",
-              "title": "сотрудник отдела"
-            },
-            {
-              "value": "TEAM_HEAD",
-              "title": "руководитель команды"
-            },
-            {
-              "value": "TEAM_DEPUTY",
-              "title": "заместитель руководителя команды"
-            },
-            {
-              "value": "TEAM_EMPLOYEE",
-              "title": "участник команды"
-            }
-          ]
+          "description": "Роли, которые согласуют бизнес-процессы отдела или команды. Передайте их в массиве values. Допустимые роли: - для отдела — HEAD, DEPUTY_HEAD - для команды — HEAD, TEAM_HEAD, TEAM_EMPLOYEE"
         },
         {
           "name": "REPORTS_AUTHORITY",
-          "type": "array",
-          "base": "array",
+          "type": "object",
+          "base": "object",
           "required": false,
-          "description": "Роли, которым разрешено работать с отчетами отдела или команды. Возможные значения: - HEAD — руководитель отдела - DEPUTY_HEAD — заместитель руководителя отдела - ALL_DEPARTMENT_HEADS — все руководители отделов - EMPLOYEE — сотрудник отдела - TEAM_HEAD — руководитель команды - TEAM_DEPUTY — заместитель руководителя команды - TEAM_EMPLOYEE — участник команды",
-          "values": [
-            {
-              "value": "HEAD",
-              "title": "руководитель отдела"
-            },
-            {
-              "value": "DEPUTY_HEAD",
-              "title": "заместитель руководителя отдела"
-            },
-            {
-              "value": "ALL_DEPARTMENT_HEADS",
-              "title": "все руководители отделов"
-            },
-            {
-              "value": "EMPLOYEE",
-              "title": "сотрудник отдела"
-            },
-            {
-              "value": "TEAM_HEAD",
-              "title": "руководитель команды"
-            },
-            {
-              "value": "TEAM_DEPUTY",
-              "title": "заместитель руководителя команды"
-            },
-            {
-              "value": "TEAM_EMPLOYEE",
-              "title": "участник команды"
-            }
-          ]
+          "description": "Роли, которые получают отчеты сотрудников отдела или команды. Передайте их в массиве values. Допустимые роли: - для отдела — HEAD, DEPUTY_HEAD - для команды — HEAD, DEPUTY_HEAD, ALL_DEPARTMENT_HEADS, TEAM_HEAD, TEAM_DEPUTY, TEAM_EMPLOYEE"
         }
       ]
     }
@@ -344,12 +284,12 @@
       "structureId": 1,
       "parentId": 1,
       "description": "Отвечает за продвижение",
-      "accessCode": "DR44",
+      "accessCode": null,
       "userCount": 3,
       "colorName": null,
       "xmlId": null,
-      "createdAt": "2026-06-02T11:15:20+03:00",
-      "updatedAt": "2026-06-02T11:15:20+03:00",
+      "createdAt": null,
+      "updatedAt": null,
       "members": [
         {
           "userId": 7,
@@ -364,8 +304,16 @@
           "name": "Иван Петров",
           "workPosition": "Маркетолог",
           "role": "MEMBER_EMPLOYEE",
-          "avatar": null,
+          "avatar": "",
           "url": "/company/personal/user/12/"
+        },
+        {
+          "userId": 15,
+          "name": "Мария Орлова",
+          "workPosition": null,
+          "role": "MEMBER_EMPLOYEE",
+          "avatar": "",
+          "url": "/company/personal/user/15/"
         }
       ]
     },
@@ -407,7 +355,7 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Тип элемента структуры"
+      "description": "Тип элемента структуры: DEPARTMENT — отдел, TEAM — команда"
     },
     {
       "name": "structureId",
@@ -428,14 +376,14 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Описание отдела или команды"
+      "description": "Описание отдела или команды. Если не задано — пустая строка"
     },
     {
       "name": "accessCode",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Код доступа элемента структуры"
+      "description": "Код, которым отдел или команду обозначают при выдаче прав доступа, например SN44. Сразу после создания может быть null, тогда получите код методом humanresources.node.get"
     },
     {
       "name": "userCount",
@@ -449,84 +397,35 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Цвет команды, если он задан"
+      "description": "Цвет команды. Если не задан — null"
     },
     {
       "name": "xmlId",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Внешний идентификатор элемента структуры"
+      "description": "Внешний идентификатор отдела или команды. Если не задан — null"
     },
     {
       "name": "createdAt",
       "type": "datetime",
       "base": "datetime",
       "required": false,
-      "description": "Дата и время создания элемента структуры"
+      "description": "Дата и время создания отдела или команды. Сразу после создания может быть null"
     },
     {
       "name": "updatedAt",
       "type": "datetime",
       "base": "datetime",
       "required": false,
-      "description": "Дата и время последнего обновления элемента структуры"
+      "description": "Дата и время последнего обновления отдела или команды. Сразу после создания может быть null"
     },
     {
       "name": "members",
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Список пользователей, добавленных в отдел или команду, с ролями"
-    },
-    {
-      "name": "members[]",
-      "type": "object",
-      "base": "object",
-      "required": false,
-      "description": "Объект пользователя отдела или команды"
-    },
-    {
-      "name": "userId",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор пользователя"
-    },
-    {
-      "name": "name",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Имя пользователя"
-    },
-    {
-      "name": "workPosition",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Должность пользователя"
-    },
-    {
-      "name": "role",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Роль пользователя в отделе или команде"
-    },
-    {
-      "name": "avatar",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Ссылка на аватар пользователя"
-    },
-    {
-      "name": "url",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Ссылка на профиль пользователя"
+      "description": "Пользователи, добавленные в отдел или команду (подробное описание). Если их нет — []"
     },
     {
       "name": "time",
@@ -557,16 +456,18 @@
     "bindingChatIds": [
       31
     ],
-    "createChannel": false,
-    "createCollab": false,
     "settings": {
-      "BUSINESS_PROC_AUTHORITY": [
-        "HEAD",
-        "DEPUTY_HEAD"
-      ],
-      "REPORTS_AUTHORITY": [
-        "HEAD"
-      ]
+      "BUSINESS_PROC_AUTHORITY": {
+        "values": [
+          "HEAD",
+          "DEPUTY_HEAD"
+        ]
+      },
+      "REPORTS_AUTHORITY": {
+        "values": [
+          "HEAD"
+        ]
+      }
     }
   }
 }

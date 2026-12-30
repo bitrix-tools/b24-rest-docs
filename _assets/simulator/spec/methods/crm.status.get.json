@@ -20,6 +20,9 @@
   "source": {
     "file": "api-reference/crm/status/crm-status-get.md"
   },
+  "deprecated": {
+    "successor": "crm.quote.stage.get"
+  },
   "resultExample": {
     "result": {
       "ID": "733",
@@ -31,7 +34,8 @@
       "SYSTEM": "Y",
       "CATEGORY_ID": "37",
       "COLOR": "#00ff00",
-      "SEMANTICS": "S"
+      "SEMANTICS": "S",
+      "DESCRIPTION": ""
     },
     "time": {
       "start": 1752133970.651926,
@@ -47,24 +51,24 @@
   "returns": [
     {
       "name": "ID",
-      "type": "integer",
-      "base": "integer",
+      "type": "string",
+      "base": "string",
       "required": false,
-      "description": "Идентификатор элемента справочника"
+      "description": "Идентификатор элемента справочника. Число приходит строкой"
     },
     {
       "name": "ENTITY_ID",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Идентификатор объекта, к которому относится справочник"
+      "description": "Код справочника, например DEAL_STAGE или SOURCE"
     },
     {
       "name": "STATUS_ID",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Код значения статуса"
+      "description": "Код значения статуса. Его передают в поля элементов CRM, например в STAGE_ID сделки"
     },
     {
       "name": "NAME",
@@ -78,42 +82,56 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Изначальное название"
+      "description": "Название системного значения по умолчанию. У несистемных значений пустая строка"
     },
     {
       "name": "SORT",
-      "type": "integer",
-      "base": "integer",
+      "type": "string",
+      "base": "string",
       "required": false,
-      "description": "Сортировка"
+      "description": "Сортировка. Число приходит строкой"
     },
     {
       "name": "SYSTEM",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Признак системного значения"
+      "description": "Признак системного значения: - Y — системное значение - N — пользовательское значение"
     },
     {
       "name": "CATEGORY_ID",
-      "type": "integer",
-      "base": "integer",
+      "type": "string",
+      "base": "string",
       "required": false,
-      "description": "Идентификатор воронки, к которой относится статус"
+      "description": "Идентификатор воронки, к которой относится стадия. Для значений без воронки приходит 0 или null"
     },
     {
       "name": "COLOR",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Цвет статуса для канбана"
+      "description": "Цвет стадии для канбана в формате HEX. Может быть пустой строкой или null"
     },
     {
       "name": "SEMANTICS",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Группа стадий"
+      "description": "Группа стадий: - S — успешная стадия - F — провальная стадия - null — стадия в работе или значение справочника без стадий"
+    },
+    {
+      "name": "DESCRIPTION",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Описание значения. Если описания нет, пустая строка"
+    },
+    {
+      "name": "EXTRA",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Дополнительные поля стадии. Возвращается только для стадий лидов, сделок и предложений. Поля объекта описаны в методе crm.status.list"
     },
     {
       "name": "time",
@@ -128,6 +146,7 @@
   "entityFields": [
     "CATEGORY_ID",
     "COLOR",
+    "DESCRIPTION",
     "ENTITY_ID",
     "ID",
     "NAME",

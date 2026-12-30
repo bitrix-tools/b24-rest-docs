@@ -4,7 +4,7 @@
   "scope": "lists",
   "kind": "write",
   "title": "Изменить раздел универсального списка lists.section.update",
-  "permissions": "пользователь с правом «Изменение» или «Изменение с ограничениями» для нужного списка",
+  "permissions": "пользователь с правом «Изменение» для нужного списка",
   "params": [
     {
       "name": "IBLOCK_TYPE_ID",
@@ -25,7 +25,7 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Cимвольный код инфоблока. Код можно получить с помощью метода lists.get Необходимо указать хотя бы один из параметров: IBLOCK_ID или IBLOCK_CODE"
+      "description": "Символьный код инфоблока. Код можно получить с помощью метода lists.get Необходимо указать хотя бы один из параметров: IBLOCK_ID или IBLOCK_CODE"
     },
     {
       "name": "SECTION_ID",
@@ -39,7 +39,14 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Cимвольный код раздела. Код можно получить с помощью метода lists.section.get Необходимо указать хотя бы один из параметров: SECTION_ID или SECTION_CODE"
+      "description": "Символьный код раздела. Код можно получить с помощью метода lists.section.get Если переданы и SECTION_ID, и SECTION_CODE, раздел ищется по SECTION_ID, а его символьный код меняется на значение SECTION_CODE Необходимо указать хотя бы один из параметров: SECTION_ID или SECTION_CODE"
+    },
+    {
+      "name": "IBLOCK_SECTION_ID",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Идентификатор нового родительского раздела. Передайте параметр, чтобы перенести раздел. Значение 0 переносит раздел в корень списка. Родительский раздел можно передать и в FIELDS.IBLOCK_SECTION_ID. Если переданы оба параметра, используется значение из FIELDS. Целевой раздел должен существовать в этом же списке, и у пользователя должно быть право добавлять в него разделы.…"
     },
     {
       "name": "FIELDS",
@@ -63,14 +70,28 @@
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Название раздела"
+          "description": "Название раздела. Передавайте поле, даже если название не меняется"
+        },
+        {
+          "name": "CODE",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Новый символьный код раздела. Перекрывает значение параметра SECTION_CODE"
+        },
+        {
+          "name": "IBLOCK_SECTION_ID",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Идентификатор нового родительского раздела. Перекрывает значение параметра IBLOCK_SECTION_ID верхнего уровня"
         },
         {
           "name": "EXTERNAL_ID",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Внешний идентификатор раздела"
+          "description": "Внешний идентификатор раздела. Синоним XML_ID: значение записывается в XML_ID и перезаписывает его, поэтому передавайте только одно из этих полей"
         },
         {
           "name": "XML_ID",
@@ -108,7 +129,7 @@
           "type": "array",
           "base": "array",
           "required": false,
-          "description": "Устаревший. Картинка. Объект в формате {fileData: [value1, value2]}, где value1 — название файла картинки с расширением, value2 — картинка в формате base64. Для удаления картинки используется объект в формате {remove: 'Y'}"
+          "description": "Устаревший. Картинка. Массив в формате [\"имя файла\", \"содержимое в base64\"], например [\"logo.png\", \"iVBORw0KGgo...\"]. Имя файла указывайте с расширением. Формат {fileData: [...]} не работает: картинка не сохраняется"
         },
         {
           "name": "DESCRIPTION",
@@ -130,23 +151,16 @@
             },
             {
               "value": "html",
-              "title": "HTML По умолчанию устанавливается text"
+              "title": "HTML"
             }
           ]
-        },
-        {
-          "name": "DETAIL_PICTURE",
-          "type": "array",
-          "base": "array",
-          "required": false,
-          "description": "Устаревший. Детальная картинка. Объект в формате {fileData: [value1, value2]}, где value1 — название файла картинки с расширением, value2 — картинка в формате base64. Для удаления картинки используется объект в формате {remove: 'Y'}"
         },
         {
           "name": "SECTION_PROPERTY",
           "type": "array",
           "base": "array",
           "required": false,
-          "description": "Устаревший. Пользовательские свойства"
+          "description": "Устаревший. Привязка свойств списка к разделу для умного фильтра. Объект, где ключ — идентификатор свойства, значение — настройки привязки. Привязка сохраняется, только если в инфоблоке включены свойства разделов"
         }
       ]
     }

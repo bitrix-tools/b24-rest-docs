@@ -1,0 +1,81 @@
+{
+  "$v": 1,
+  "method": "crm.form.deactivate",
+  "scope": "crm",
+  "kind": "write",
+  "title": "Выключить CRM-форму crm.form.deactivate",
+  "permissions": "пользователь с правом на изменение CRM-форм",
+  "params": [
+    {
+      "name": "id",
+      "type": "integer",
+      "base": "integer",
+      "required": true,
+      "description": "Идентификатор формы. Идентификатор можно получить методом crm.form.list"
+    },
+    {
+      "name": "updatedTime",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Версия формы — значение updatedTime из ответа crm.form.get. Если передать, форма выключится, только если ее не меняли после чтения. Если не передать, версия не проверяется"
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/crm/form/crm-form-deactivate.md"
+  },
+  "resultExample": {
+    "result": {
+      "active": false,
+      "updatedTime": "2026-10-21T17:44:56+03:00"
+    },
+    "time": {
+      "start": 1792593896,
+      "finish": 1792593898.890856,
+      "duration": 2.8908560276031494,
+      "processing": 2,
+      "date_start": "2026-10-21T17:44:56+03:00",
+      "date_finish": "2026-10-21T17:44:58+03:00",
+      "operating_reset_at": 1792594440,
+      "operating": 2.0196049213409424
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Состояние формы после вызова"
+    },
+    {
+      "name": "active",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Активность формы. После успешного вызова — false"
+    },
+    {
+      "name": "updatedTime",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Новая версия формы. Передайте ее в следующий метод изменения"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/crm/form/crm-form-deactivate.html",
+  "executable": false,
+  "requestExample": {
+    "id": 47
+  }
+}

@@ -4,21 +4,21 @@
   "scope": "landing",
   "kind": "write",
   "title": "Восстановить папку из корзины landing.site.markFolderUnDelete",
-  "permissions": "пользователь с правом «удаления» сайта, к которому относится папка",
+  "permissions": "пользователь с правом «удаление» сайта, к которому относится папка",
   "params": [
     {
       "name": "scope",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Внутренний скоуп лендингов. Он не связан с REST-скоупом landing в названии метода. Значение scope должно соответствовать типу сайта (подробное описание)"
+      "description": "Внутренний скоуп лендингов. Он не связан с REST-скоупом landing в названии метода. Возможные значения: KNOWLEDGE, GROUP, VIBE или прежнее MAINPAGE. Для сайтов типов PAGE, STORE и SMN параметр не передают, для VIBE — не передают или передают VIBE либо MAINPAGE. Для баз знаний KNOWLEDGE и GROUP передайте scope, который совпадает с типом сайта (подробное описание)"
     },
     {
       "name": "id",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор папки. Идентификатор папки можно получить методом landing.site.getFolders"
+      "description": "Идентификатор папки. Идентификаторы папок в корзине можно получить методом landing.site.getFolders с фильтром {\"DELETED\": \"Y\"}"
     }
   ],
   "defs": {},

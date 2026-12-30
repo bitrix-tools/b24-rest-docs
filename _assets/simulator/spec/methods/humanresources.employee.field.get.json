@@ -18,7 +18,7 @@
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Список полей описания, которые нужно вернуть в ответе. Доступные поля: - name — имя поля - type — тип данных - title — заголовок - description — описание - validationRules — правила валидации - requiredGroups — группы обязательности - filterable — признак доступности в фильтре - sortable — признак доступности в сортировке - editable — признак редактируемости - multiple — признак множественного зна…",
+      "description": "Какие свойства описания поля вернуть в ответе. Если select не передан, метод вернет все свойства. Доступные свойства: - name — имя поля - type — тип данных - title — заголовок - description — описание - validationRules — правила валидации - requiredGroups — операции, в которых поле обязательно - filterable — доступно ли поле в фильтре - sortable — доступно ли поле для сортировки - editable — можно…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -67,11 +67,11 @@
       "description": "Объект с данными ответа"
     },
     {
-      "name": "item",
+      "name": "result.item",
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект с описанием поля. Структура ответа зависит от select"
+      "description": "Описание поля сотрудника. Свойства объекта зависят от select"
     },
     {
       "name": "time",

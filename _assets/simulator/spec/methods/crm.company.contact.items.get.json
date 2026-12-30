@@ -20,6 +20,9 @@
   "source": {
     "file": "api-reference/crm/companies/contacts/crm-company-contact-items-get.md"
   },
+  "deprecated": {
+    "successor": "crm.company.get"
+  },
   "resultExample": {
     "result": [
       {

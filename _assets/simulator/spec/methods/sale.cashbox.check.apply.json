@@ -11,14 +11,28 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "UUID чека"
+      "description": "Идентификатор чека, который страница PRINT_URL обработчика вернула в ключе UUID. Пример сценария — в туториале Как подключить кассу к Битрикс24"
     },
     {
-      "name": "PRINT_END_TIME",
+      "name": "STATUS",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Время окончания печати чека"
+      "description": "Результат печати. Значение ERROR помечает чек как ненапечатанный, любое другое значение — как напечатанный"
+    },
+    {
+      "name": "ERROR",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Текст ошибки печати. Используется при STATUS = ERROR"
+    },
+    {
+      "name": "PRINT_END_TIME",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Время окончания печати чека в формате Unix timestamp"
     },
     {
       "name": "REG_NUMBER_KKT",
@@ -88,7 +102,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат сохранения печати чека"
+      "description": "true, если результат печати сохранен"
     },
     {
       "name": "time",
@@ -101,7 +115,7 @@
   "page": "/api-reference/sale/cashbox/sale-cashbox-check-apply.html",
   "executable": false,
   "requestExample": {
-    "UUID": "check|example.com|1",
+    "UUID": "00112233-4455-6677-8899-aabbccddeeff",
     "PRINT_END_TIME": "1609459200",
     "REG_NUMBER_KKT": "1234567891011121",
     "FISCAL_DOC_ATTR": "1234567890",

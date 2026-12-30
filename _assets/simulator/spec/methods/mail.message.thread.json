@@ -18,7 +18,31 @@
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Максимальное количество писем в ответе. По умолчанию — 20, максимум — 50"
+      "description": "Количество писем на странице. По умолчанию 20. Максимум 50, если withBodies равен true, и 100, если false. Большее значение метод уменьшает до максимума, значение 0 или меньше заменяет на 20"
+    },
+    {
+      "name": "offset",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Сколько писем пропустить, считая от самого нового. По умолчанию 0. Чтобы получить следующую страницу, увеличьте offset на limit, пока в ответе hasMore равен true"
+    },
+    {
+      "name": "withBodies",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Возвращать ли текст писем. Возможные значения: - true — вернуть поля body, truncated и bodyLength - false — вернуть только заголовки писем По умолчанию true",
+      "values": [
+        {
+          "value": "true",
+          "title": "вернуть поля body, truncated и bodyLength"
+        },
+        {
+          "value": "false",
+          "title": "вернуть только заголовки писем"
+        }
+      ]
     }
   ],
   "defs": {},
@@ -36,7 +60,9 @@
         "to": "manager@example.com",
         "cc": "",
         "date": "2026-05-26 12:17:35",
-        "body": "Добрый день! Направляю проект договора."
+        "body": "Добрый день! Направляю проект договора.",
+        "truncated": false,
+        "bodyLength": 39
       },
       {
         "id": 16,
@@ -45,9 +71,13 @@
         "to": "Иван Петров <ivan.petrov@example.com>",
         "cc": "",
         "date": "2026-05-27 12:17:35",
-        "body": "Здравствуйте! Спасибо, получили, изучим и вернемся с комментариями."
+        "body": "Здравствуйте! Спасибо, получили, изучим и вернемся с комментариями.",
+        "truncated": false,
+        "bodyLength": 67
       }
     ],
+    "total": 2,
+    "hasMore": false,
     "time": {
       "start": 1779819678,
       "finish": 1779819678.84803,
@@ -65,14 +95,14 @@
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Список писем из цепочки"
+      "description": "Письма ветки на текущей странице, от старых к новым. Если в ветке нет доступных писем, приходит пустой массив []"
     },
     {
       "name": "result[]",
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект письма из цепочки"
+      "description": "Объект письма из ветки"
     },
     {
       "name": "id",
@@ -114,14 +144,42 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Дата и время письма"
+      "description": "Дата и время получения письма в формате YYYY-MM-DD HH:MM:SS, без часового пояса"
     },
     {
       "name": "body",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Текст письма"
+      "description": "Текст письма без HTML-разметки и без цитаты предыдущего письма. Приходит, если withBodies равен true. Метод берет первые 10 000 символов текста. Если текст длиннее, в конец добавляется пометка, например [truncated: showing first 10000 of 15000 characters]"
+    },
+    {
+      "name": "truncated",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Признак того, что текст письма обрезан. Приходит, если withBodies равен true"
+    },
+    {
+      "name": "bodyLength",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Длина исходного текста письма в символах. Приходит, если withBodies равен true"
+    },
+    {
+      "name": "total",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Количество писем в ветке, доступных пользователю"
+    },
+    {
+      "name": "hasMore",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Есть ли еще более старые письма: true — есть, запросите следующую страницу с увеличенным offset"
     },
     {
       "name": "time",

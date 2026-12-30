@@ -11,7 +11,7 @@
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Объект с параметрами бота. Описание параметров — ниже",
+      "description": "Объект с параметрами бота (подробное описание)",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -28,35 +28,35 @@
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Уникальный код бота в рамках приложения"
+          "description": "Код бота, например support_bot, до 50 символов. Должен быть уникальным среди всех ботов Битрикс24, а не только вашего приложения"
         },
         {
           "name": "botToken",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Уникальный токен авторизации бота. Обязателен при авторизации через вебхук, не нужен для OAuth. Передайте уникальный botToken — этот ключ будет привязан к чат-боту и потребуется для всех последующих вызовов imbot.v2 через вебхук. Максимальная длина — 40 символов. С 06.08.2026 токены длиннее 40 символов будут отклоняться с ошибкой BOT_TOKEN_INVALID_LENGTH.…"
+          "description": "Уникальный токен авторизации бота. Обязателен при авторизации через вебхук, не нужен для OAuth. Придумайте токен сами. При регистрации передайте его внутри fields, а во всех следующих вызовах через вебхук — рядом с botId. Если вызываете метод через OAuth, не передавайте токен рядом с fields: приложение потеряет доступ к боту.…"
         },
         {
           "name": "properties",
           "type": "object",
           "base": "object",
           "required": true,
-          "description": "Свойства профиля бота. Описание параметров — ниже"
+          "description": "Свойства профиля бота (подробное описание)"
         },
         {
           "name": "type",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Тип бота. Описание типов и их поведения — Типы ботов. Значение по умолчанию: bot"
+          "description": "Тип бота: bot, supervisor, personal или openline. Описание типов и их поведения — Типы ботов. По умолчанию bot"
         },
         {
           "name": "eventMode",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Режим доставки событий. Допустимые значения: - fetch — бот забирает события через imbot.v2.Event.get - webhook — события отправляются POST-запросом на webhookUrl Значение по умолчанию: fetch",
+          "description": "Режим доставки событий. Допустимые значения: - fetch — бот забирает события через imbot.v2.Event.get - webhook — события отправляются POST-запросом на webhookUrl По умолчанию fetch",
           "values": [
             {
               "value": "fetch",
@@ -64,7 +64,7 @@
             },
             {
               "value": "webhook",
-              "title": "события отправляются POST-запросом на webhookUrl Значение по умолчанию: fetch"
+              "title": "события отправляются POST-запросом на webhookUrl"
             }
           ]
         },
@@ -80,28 +80,28 @@
           "type": "boolean",
           "base": "boolean",
           "required": false,
-          "description": "Скрытый бот. Допустимые значения: true, false. По умолчанию false"
+          "description": "Скрыть бота из списка контактов. Допустимые значения: true, false. По умолчанию false"
         },
         {
           "name": "isReactionsEnabled",
           "type": "boolean",
           "base": "boolean",
           "required": false,
-          "description": "Включить поддержку реакций. Допустимые значения: true, false. По умолчанию true"
+          "description": "Включить реакции для сообщений бота. Допустимые значения: true, false. По умолчанию true"
         },
         {
           "name": "isSupportOpenline",
           "type": "boolean",
           "base": "boolean",
           "required": false,
-          "description": "Включить поддержку Открытых линий. Допустимые значения: true, false. По умолчанию false"
+          "description": "Включить поддержку Открытых линий. Допустимые значения: true, false. По умолчанию false, у ботов типа openline всегда true"
         },
         {
           "name": "backgroundId",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Фон чата бота. По умолчанию null — используется фон из настроек пользователя. Доступные значения — в таблице фонов. Невалидное значение нормализуется в null"
+          "description": "Фон чата бота. По умолчанию null — используется фон из настроек пользователя. Доступные значения — в таблице фонов. Вместо неизвестного значения метод сохранит null"
         }
       ]
     }
@@ -134,8 +134,8 @@
           "id": 456,
           "active": true,
           "name": "Support Bot",
-          "firstName": "Support",
-          "lastName": "Bot",
+          "firstName": "Support Bot",
+          "lastName": "",
           "workPosition": "AI Assistant",
           "color": "#df532d",
           "avatar": "",
@@ -147,11 +147,9 @@
           "externalAuthId": "bot",
           "status": "online",
           "idle": false,
-          "lastActivityDate": "2025-01-15T10:30:00+03:00",
+          "lastActivityDate": false,
           "absent": false,
-          "departments": [
-            1
-          ],
+          "departments": [],
           "phones": false,
           "type": "bot"
         }
@@ -162,8 +160,8 @@
       "finish": 1728626400.234,
       "duration": 0.111,
       "processing": 0.045,
-      "date_start": "2024-10-11T10:00:00+03:00",
-      "date_finish": "2024-10-11T10:00:00+03:00"
+      "date_start": "2024-10-11T09:00:00+03:00",
+      "date_finish": "2024-10-11T09:00:00+03:00"
     }
   },
   "page": "/api-reference/chat-bots/chat-bots-v2/imbot.v2/bots/bot-register.html",

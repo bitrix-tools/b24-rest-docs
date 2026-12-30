@@ -11,43 +11,43 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Название платежной системы"
+      "description": "Название платежной системы. Это же значение сохраняется в поле PSA_NAME — заголовок платежной системы"
     },
     {
       "name": "DESCRIPTION",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Описание платежной системы"
+      "description": "Описание платежной системы. По умолчанию — пустое значение"
     },
     {
       "name": "PERSON_TYPE_ID",
       "type": "sale_person_type.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор типа плательщика"
+      "description": "Идентификатор типа плательщика. Получить идентификаторы можно методом sale.persontype.list. Тип плательщика должен относиться к типу привязки из ENTITY_REGISTRY_TYPE. Если параметр не передан или тип плательщика относится к другой привязке, метод вернет ошибку ERROR_PERSON_TYPE_NOT_FOUND"
     },
     {
       "name": "BX_REST_HANDLER",
       "type": "sale_paysystem_handler.CODE",
       "base": "any",
       "required": true,
-      "description": "Код REST-обработчика, указанный при добавлении обработчика методом sale.paysystem.handler.add"
+      "description": "Код REST-обработчика — параметр CODE метода sale.paysystem.handler.add. Получить коды обработчиков можно методом sale.paysystem.handler.list"
     },
     {
       "name": "ACTIVE",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Индикатор активности платежной системы. Возможные значения: - Y — да - N — нет Если не передано, то по умолчанию N",
+      "description": "Активность платежной системы. Возможные значения: - Y — активна - N — неактивна Любое значение, кроме Y, сохраняется как N. Значение по умолчанию — N",
       "values": [
         {
           "value": "Y",
-          "title": "да"
+          "title": "активна"
         },
         {
           "value": "N",
-          "title": "нет Если не передано, то по умолчанию N"
+          "title": "неактивна"
         }
       ]
     },
@@ -56,7 +56,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Список значений настроек обработчика в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}, где field — название настройки, а value — объект, содержащий ключи TYPE и VALUE (описание смотрите ниже). Структура настроек задается при добавлении обработчика платежной системы в методе sale.paysystem.handler.add в ключе CODES параметра SETTINGS",
+      "description": "Значения настроек обработчика в формате {\"код_настройки\": {\"TYPE\": \"источник\", \"VALUE\": \"значение\"}}, например {\"REST_SERVICE_ID\": {\"TYPE\": \"VALUE\", \"VALUE\": \"shop-001\"}}. Значения ключей описаны в таблицах TYPE и VALUE ниже. Коды настроек задаются в ключе CODES параметра SETTINGS метода sale.paysystem.handler.add. Метод приводит все ключи к верхнему регистру и не проверяет коды и значения TYPE.…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -67,21 +67,35 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Привязка платежной системы: - ORDER — значение для заказов магазина, сделок, смарт-процессов - CRM_INVOICE — значение для счетов CRM - CRM_QUOTE — значение для коммерческих предложений CRM Если не передано, то по умолчанию CRM_INVOICE. Тип плательщика PERSON_TYPE_ID должен относиться к тому же типу привязки"
+      "description": "Тип привязки — где будет доступна платежная система. Возможные значения: - ORDER — заказы магазина, сделки, смарт-процессы - CRM_INVOICE — счета CRM - CRM_QUOTE — коммерческие предложения CRM Значение по умолчанию — CRM_INVOICE. Изменить тип привязки после создания нельзя: метод sale.paysystem.update его не меняет",
+      "values": [
+        {
+          "value": "ORDER",
+          "title": "заказы магазина, сделки, смарт-процессы"
+        },
+        {
+          "value": "CRM_INVOICE",
+          "title": "счета CRM"
+        },
+        {
+          "value": "CRM_QUOTE",
+          "title": "коммерческие предложения CRM"
+        }
+      ]
     },
     {
       "name": "LOGOTYPE",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Логотип платежной системы (картинка в формате Base64)"
+      "description": "Логотип платежной системы — содержимое изображения в Base64 без префикса data:. Вместо строки можно передать массив [\"имя_файла.png\", \"содержимое в Base64\"], чтобы задать имя файла. Метод sale.paysystem.list логотип не возвращает"
     },
     {
       "name": "NEW_WINDOW",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Флаг, отвечающий за настройку «Открывать в новом окне». Возможные значения: - Y — да - N — нет Если не передано, то по умолчанию N",
+      "description": "Настройка «Открывать в новом окне». Возможные значения: - Y — да - N — нет Любое значение, кроме Y, сохраняется как N. Значение по умолчанию — N",
       "values": [
         {
           "value": "Y",
@@ -89,7 +103,7 @@
         },
         {
           "value": "N",
-          "title": "нет Если не передано, то по умолчанию N"
+          "title": "нет"
         }
       ]
     },
@@ -98,7 +112,7 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Внешний идентификатор платежной системы. Может быть использован как дополнительный параметр для фильтрации в sale.paysystem.list"
+      "description": "Внешний идентификатор платежной системы, например код в учетной системе. По нему можно искать платежную систему в фильтре метода sale.paysystem.list. По умолчанию — пустое значение"
     }
   ],
   "defs": {},
@@ -108,25 +122,25 @@
     "file": "api-reference/pay-system/sale-pay-system-add.md"
   },
   "resultExample": {
-    "result": 1,
+    "result": 45,
     "time": {
-      "start": 1712132792.910734,
-      "finish": 1712132793.530359,
-      "duration": 0.6196250915527344,
-      "processing": 0.032338857650756836,
-      "date_start": "2024-04-03T10:26:32+02:00",
-      "date_finish": "2024-04-03T10:26:33+02:00",
-      "operating_reset_at": 1705765533,
-      "operating": 3.307624101638794
+      "start": 1798120320.340386,
+      "finish": 1798120320.643134,
+      "duration": 0.3027482032775879,
+      "processing": 0.277785062789917,
+      "date_start": "2026-12-24T16:52:00+03:00",
+      "date_finish": "2026-12-24T16:52:00+03:00",
+      "operating_reset_at": 1798120920,
+      "operating": 0.2775280475616455
     }
   },
   "returns": [
     {
       "name": "result",
-      "type": "integer",
-      "base": "integer",
+      "type": "sale_paysystem.ID",
+      "base": "any",
       "required": false,
-      "description": "Идентификатор добавленной платежной системы"
+      "description": "Идентификатор добавленной платежной системы. Передайте его в параметр ID методов sale.paysystem.update, sale.paysystem.settings.get и sale.paysystem.delete"
     },
     {
       "name": "time",
@@ -140,10 +154,10 @@
   "executable": false,
   "requestExample": {
     "NAME": "Оплата картой",
-    "DESCRIPTION": "Легко оплачивайте покупки картой.",
+    "DESCRIPTION": "Оплата банковской картой на сайте",
     "XML_ID": "my_ps_id",
     "PERSON_TYPE_ID": 1,
-    "BX_REST_HANDLER": "resthandlercode",
+    "BX_REST_HANDLER": "resthandlerform",
     "ACTIVE": "Y",
     "ENTITY_REGISTRY_TYPE": "ORDER",
     "LOGOTYPE": "/* base64 image */",
@@ -151,11 +165,11 @@
     "SETTINGS": {
       "REST_SERVICE_ID": {
         "TYPE": "VALUE",
-        "VALUE": "SERVICE ID VALUE"
+        "VALUE": "shop-001"
       },
       "REST_SERVICE_KEY": {
         "TYPE": "VALUE",
-        "VALUE": "KEY ID VALUE"
+        "VALUE": "a1b2c3d4e5"
       },
       "PAYMENT_ID": {
         "TYPE": "PAYMENT",

@@ -4,14 +4,14 @@
   "scope": "calendar",
   "kind": "read",
   "title": "Получить бронирования ресурсов по фильтру calendar.resource.booking.list",
-  "permissions": "любой пользователь",
+  "permissions": "любой пользователь, кроме экстранет-пользователей",
   "params": [
     {
       "name": "filter",
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Поля фильтра",
+      "description": "Условия выборки бронирований (подробное описание)",
       "ref": "#/defs/filterFields"
     }
   ],
@@ -25,31 +25,31 @@
       "fields": [
         {
           "name": "resourceTypeIdList",
-          "type": "array",
+          "type": "integer[]",
           "base": "array",
-          "required": true,
-          "description": "Cписок идентификаторов ресурсов. Получить идентификаторы можно методом calendar.resource.list"
+          "required": false,
+          "description": "Список идентификаторов ресурсов. Несмотря на название, это идентификаторы самих ресурсов, а не их типов. Значение должно быть массивом. Получить идентификаторы можно методом calendar.resource.list"
         },
         {
           "name": "from",
           "type": "date",
           "base": "date",
           "required": false,
-          "description": "Дата начала периода"
+          "description": "Дата начала периода, например 2024-06-20. Если передан только to, нижней границы нет"
         },
         {
           "name": "to",
           "type": "date",
           "base": "date",
           "required": false,
-          "description": "Дата окончания периода"
+          "description": "Дата окончания периода, например 2024-08-20. Если передан только from, верхней границы нет"
         },
         {
           "name": "resourceIdList",
-          "type": "array",
+          "type": "integer[]",
           "base": "array",
-          "required": true,
-          "description": "Список идентификаторов бронирований ресурсов из пользовательского поля типа resourcebooking у лидов или сделок в CRM. Получить идентификаторы можно: - универсальными методами — crm.item.get, crm.item.list - методами для лидов — crm.lead.get, crm.lead.list - методами для сделок — crm.deal.get, crm.deal.list Узнать какие пользовательские поля имеют тип resourcebooking можно методом crm.lead.userfiel…"
+          "required": false,
+          "description": "Список идентификаторов бронирований из пользовательского поля типа resourcebooking у лидов или сделок в CRM. Можно передать одно число вместо массива. Получить идентификаторы можно: - универсальными методами — crm.item.get, crm.item.list - методами для лидов — crm.lead.get, crm.lead.list - методами для сделок — crm.deal.get, crm.deal.list Узнать, какие пользовательские поля имеют тип resourcebooki…"
         }
       ]
     }
@@ -59,15 +59,143 @@
   "source": {
     "file": "api-reference/calendar/resource/calendar-resource-booking-list.md"
   },
+  "resultExample": {
+    "result": [
+      {
+        "ID": "1408",
+        "PARENT_ID": "1408",
+        "DELETED": "N",
+        "CAL_TYPE": "resource",
+        "OWNER_ID": "0",
+        "NAME": "Бронирование",
+        "DATE_FROM": "15.07.2024 00:00:00",
+        "DATE_TO": "16.07.2024 00:00:00",
+        "TZ_FROM": "Europe/Riga",
+        "TZ_TO": "Europe/Riga",
+        "TZ_OFFSET_FROM": "10800",
+        "TZ_OFFSET_TO": "10800",
+        "DATE_FROM_TS_UTC": "1721001600",
+        "DATE_TO_TS_UTC": "1721088000",
+        "DT_SKIP_TIME": "Y",
+        "DT_LENGTH": 172800,
+        "EVENT_TYPE": "#resourcebooking#",
+        "CREATED_BY": "1",
+        "DATE_CREATE": "10.07.2024 13:55:35",
+        "TIMESTAMP_X": "10.07.2024 13:55:35",
+        "DESCRIPTION": "Услуга: some",
+        "IS_MEETING": false,
+        "MEETING_STATUS": "Y",
+        "MEETING_HOST": "0",
+        "VERSION": "1",
+        "SECTION_ID": "10852",
+        "DATE_FROM_FORMATTED": "Mon Jul 15 2024",
+        "DATE_TO_FORMATTED": "Tue Jul 16 2024",
+        "SECT_ID": "10852",
+        "RESOURCE_BOOKING_ID": "10"
+      },
+      {
+        "ID": "1409",
+        "PARENT_ID": "1409",
+        "DELETED": "N",
+        "CAL_TYPE": "resource",
+        "OWNER_ID": "0",
+        "NAME": "Бронирование",
+        "DATE_FROM": "18.07.2024 10:00:00",
+        "DATE_TO": "18.07.2024 11:00:00",
+        "TZ_FROM": "Europe/Riga",
+        "TZ_TO": "Europe/Riga",
+        "TZ_OFFSET_FROM": "10800",
+        "TZ_OFFSET_TO": "10800",
+        "DATE_FROM_TS_UTC": "1721286000",
+        "DATE_TO_TS_UTC": "1721289600",
+        "DT_SKIP_TIME": "N",
+        "DT_LENGTH": 3600,
+        "EVENT_TYPE": "#resourcebooking#",
+        "CREATED_BY": "1",
+        "DATE_CREATE": "10.07.2024 14:10:02",
+        "TIMESTAMP_X": "10.07.2024 14:10:02",
+        "DESCRIPTION": "Услуга: some",
+        "IS_MEETING": false,
+        "MEETING_STATUS": "",
+        "MEETING_HOST": "0",
+        "VERSION": "1",
+        "SECTION_ID": "10852",
+        "DATE_FROM_FORMATTED": "Thu Jul 18 2024 10:00:00",
+        "DATE_TO_FORMATTED": "Thu Jul 18 2024 11:00:00",
+        "SECT_ID": "10852",
+        "RESOURCE_BOOKING_ID": "11"
+      }
+    ],
+    "time": {
+      "start": 1733318565.183275,
+      "finish": 1733318565.695058,
+      "duration": 0.5117831230163574,
+      "processing": 0.29406094551086426,
+      "date_start": "2024-12-04T13:22:45+00:00",
+      "date_finish": "2024-12-04T13:22:45+00:00"
+    }
+  },
   "returns": [
     {
       "name": "result",
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Массив объектов. Каждый объект описывает бронирование"
+      "description": "Массив объектов. Каждый объект описывает бронирование. Если бронирований нет, возвращается пустой массив"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
     }
   ],
   "page": "/api-reference/calendar/resource/calendar-resource-booking-list.html",
-  "executable": false
+  "executable": false,
+  "entityFields": [
+    "CAL_TYPE",
+    "CREATED_BY",
+    "DATE_CREATE",
+    "DATE_FROM",
+    "DATE_FROM_FORMATTED",
+    "DATE_FROM_TS_UTC",
+    "DATE_TO",
+    "DATE_TO_FORMATTED",
+    "DATE_TO_TS_UTC",
+    "DELETED",
+    "DESCRIPTION",
+    "DT_LENGTH",
+    "DT_SKIP_TIME",
+    "EVENT_TYPE",
+    "ID",
+    "IS_MEETING",
+    "MEETING_HOST",
+    "MEETING_STATUS",
+    "NAME",
+    "OWNER_ID",
+    "PARENT_ID",
+    "RESOURCE_BOOKING_ID",
+    "SECTION_ID",
+    "SECT_ID",
+    "TIMESTAMP_X",
+    "TZ_FROM",
+    "TZ_OFFSET_FROM",
+    "TZ_OFFSET_TO",
+    "TZ_TO",
+    "VERSION"
+  ],
+  "requestExample": {
+    "filter": {
+      "resourceTypeIdList": [
+        10852,
+        10888,
+        10873,
+        10871,
+        10853
+      ],
+      "from": "2024-06-20",
+      "to": "2024-08-20"
+    }
+  }
 }

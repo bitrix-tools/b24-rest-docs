@@ -11,7 +11,7 @@
       "type": "sale_delivery_service.ID",
       "base": "any",
       "required": true,
-      "description": "Идентификатор службы доставки."
+      "description": "Идентификатор службы доставки или профиля. Получить идентификатор можно методом sale.delivery.getlist или из ответа sale.delivery.add"
     }
   ],
   "defs": {},
@@ -62,7 +62,7 @@
       "type": "object[]",
       "base": "array",
       "required": false,
-      "description": "Значения настроек службы доставки. Сама структура настроек (код, название, тип данных) задается при создании или обновлении обработчика службы доставки методами: - sale.delivery.handler.add - sale.delivery.handler.update"
+      "description": "Массив сохраненных значений настроек (подробное описание). Возвращаются только настройки, которые заданы в sale.delivery.config.update или sale.delivery.add. Если значений нет, возвращается пустой массив. У профиля возвращается настройка PROFILE_TYPE с кодом профиля обработчика"
     },
     {
       "name": "time",

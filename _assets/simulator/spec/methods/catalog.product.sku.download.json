@@ -4,14 +4,14 @@
   "scope": "catalog",
   "kind": "write",
   "title": "Скачать файлы головного товара catalog.product.sku.download",
-  "permissions": "администратор",
+  "permissions": "пользователь с правом «Просмотр каталога товаров», «Просмотр товаров каталога» или «Изменение цены продажи товара» и правом на чтение элемента инфоблока каталога",
   "params": [
     {
       "name": "fields",
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Значения полей для скачивания файлов головного товара",
+      "description": "Параметры файла, который нужно скачать (подробное описание)",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -28,35 +28,21 @@
           "type": "integer",
           "base": "integer",
           "required": true,
-          "description": "Идентификатор зарегистрированного файла. Для получения идентификаторов файлов головного товара необходимо использовать catalog.product.sku.get либо catalog.product.sku.list"
+          "description": "Идентификатор файла. Получить идентификатор можно методом catalog.product.sku.get: это поле id в объекте previewPicture, detailPicture или в значении файлового свойства"
         },
         {
           "name": "productId",
           "type": "catalog_product_sku.id",
           "base": "any",
           "required": true,
-          "description": "Идентификатор головного товара. Для получения идентификаторов головных товаров необходимо использовать catalog.product.sku.list"
+          "description": "Идентификатор головного товара. Получить идентификаторы головных товаров можно методом catalog.product.sku.list"
         },
         {
           "name": "fieldName",
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Имя поля (свойства или поля элемента информационного блока), в котором хранится файл. Возможные значения: - DETAIL_PICTURE — детальная картинка, поле доступно в старой карточке товара - PREVIEW_PICTURE — картинка для анонса, поле доступно в старой карточке товара - PROPERTY_N — свойство, где N — идентификатор свойства либо код свойства Для получения существующих идентификаторов либо кодов свойств…",
-          "values": [
-            {
-              "value": "DETAIL_PICTURE",
-              "title": "детальная картинка, поле доступно в старой карточке товара"
-            },
-            {
-              "value": "PREVIEW_PICTURE",
-              "title": "картинка для анонса, поле доступно в старой карточке товара"
-            },
-            {
-              "value": "PROPERTY_N",
-              "title": "свойство, где N — идентификатор свойства либо код свойства Для получения существ"
-            }
-          ]
+          "description": "Имя поля, в котором хранится файл. Передавайте имя в camelCase: - previewPicture — картинка для анонса - detailPicture — детальная картинка - propertyN — свойство типа «Файл», где N — идентификатор свойства, например property309 Имена в верхнем регистре, например DETAIL_PICTURE или PROPERTY_309, метод отклоняет с ошибкой Name file field is not available.…"
         }
       ]
     }
@@ -67,16 +53,16 @@
     "file": "api-reference/catalog/product/sku/catalog-product-sku-download.md"
   },
   "resultExample": {
-    "error": 0,
-    "error_description": "Required fields: fileId"
+    "error": "0",
+    "error_description": "Product file wrong"
   },
   "returns": [],
   "page": "/api-reference/catalog/product/sku/catalog-product-sku-download.html",
   "executable": false,
   "requestExample": {
     "fields": {
-      "fileId": 6546,
-      "productId": 1289,
+      "fileId": 40051,
+      "productId": 7679,
       "fieldName": "detailPicture"
     }
   }

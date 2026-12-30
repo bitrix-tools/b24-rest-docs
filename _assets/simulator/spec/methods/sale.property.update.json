@@ -11,14 +11,14 @@
       "type": "sale_order_property.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор свойства заказа"
+      "description": "Идентификатор свойства заказа. Можно получить методом sale.property.list"
     },
     {
       "name": "fields",
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Значения полей для создания свойства заказа",
+      "description": "Значения полей для обновления свойства заказа (подробное описание)",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -57,7 +57,7 @@
             },
             {
               "value": "N",
-              "title": "нет Если не передано, то по умолчанию значение Y"
+              "title": "нет"
             }
           ]
         },
@@ -74,7 +74,7 @@
             },
             {
               "value": "N",
-              "title": "нет Если не передано, то по умолчанию значение N"
+              "title": "нет"
             }
           ]
         },
@@ -91,7 +91,7 @@
             },
             {
               "value": "N",
-              "title": "нет Если не передано, то по умолчанию значение N"
+              "title": "нет"
             }
           ]
         },
@@ -108,7 +108,7 @@
             },
             {
               "value": "N",
-              "title": "нет Если не передано, то по умолчанию значение N"
+              "title": "нет"
             }
           ]
         },
@@ -117,7 +117,7 @@
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Сортировка"
+          "description": "Порядок сортировки. По умолчанию — 100"
         },
         {
           "name": "description",
@@ -139,7 +139,7 @@
             },
             {
               "value": "N",
-              "title": "нет Если не передано, то по умолчанию значение N"
+              "title": "нет"
             }
           ]
         },
@@ -156,7 +156,7 @@
             },
             {
               "value": "N",
-              "title": "нет Если не передано, то по умолчанию значение N"
+              "title": "нет"
             }
           ]
         },
@@ -172,7 +172,7 @@
           "type": "any",
           "base": "any",
           "required": false,
-          "description": "Дефолтное значение свойства заказа. Для свойств типа file нужно передать объект в формате {\"fileData\": [\"value1\", \"value2\"]}: - value1 — название файла с расширением, - value2 — файл в формате base64. Для удаления файла используется объект в формате {\"remove\": \"Y\"}.…"
+          "description": "Значение свойства заказа по умолчанию. Для свойств типа FILE нужно передать объект в формате {\"fileData\": [\"value1\", \"value2\"]}: - value1 — название файла с расширением - value2 — файл в формате base64 Для удаления файла используется объект в формате {\"remove\": \"Y\"}.…"
         },
         {
           "name": "settings",
@@ -196,7 +196,7 @@
         "code": "PHONE",
         "defaultValue": "",
         "description": "описание свойства",
-        "id": 96,
+        "id": 93,
         "inputFieldLocation": "0",
         "isAddress": "N",
         "isAddressFrom": "N",
@@ -215,7 +215,7 @@
         "propsGroupId": 6,
         "required": "Y",
         "settings": {
-          "maxlength": "100",
+          "maxlength": 100,
           "multiline": "Y"
         },
         "sort": 500,
@@ -243,11 +243,11 @@
       "description": "Корневой элемент ответа"
     },
     {
-      "name": "property",
+      "name": "result.property",
       "type": "sale_order_property",
       "base": "any",
       "required": false,
-      "description": "Объект с информацией об обновленном свойстве заказа"
+      "description": "Обновленное свойство заказа. Помимо входных полей содержит id, type, personTypeId и propsGroupId"
     },
     {
       "name": "time",

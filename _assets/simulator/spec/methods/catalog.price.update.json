@@ -4,14 +4,14 @@
   "scope": "catalog",
   "kind": "write",
   "title": "Изменить цену товара catalog.price.update",
-  "permissions": "пользователь с правом «Изменение цены продажи товара»",
+  "permissions": "пользователь с правом «Изменение цены продажи товара» и правом изменять цены товара в инфоблоке каталога",
   "params": [
     {
       "name": "id",
       "type": "catalog_price.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор цены товара"
+      "description": "Идентификатор цены товара, можно получить методом catalog.price.list"
     },
     {
       "name": "fields",
@@ -34,15 +34,36 @@
           "name": "price",
           "type": "double",
           "base": "number",
-          "required": true,
-          "description": "Значение цены"
+          "required": false,
+          "description": "Значение цены. Отрицательное значение вызывает ошибку"
         },
         {
           "name": "currency",
           "type": "string",
           "base": "string",
-          "required": true,
-          "description": "Идентификатор валюты, можно получить методом crm.currency.list"
+          "required": false,
+          "description": "Код валюты, например RUB. Коды валют можно получить методом crm.currency.list"
+        },
+        {
+          "name": "extraId",
+          "type": "catalog_extra.id",
+          "base": "any",
+          "required": false,
+          "description": "Идентификатор наценки. Идентификатор можно получить методом catalog.extra.list. Наценка сохраняется в цене, но цену не пересчитывает. У цены базового типа наценка не сохраняется. Несуществующий идентификатор вызывает ошибку"
+        },
+        {
+          "name": "quantityFrom",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Нижняя граница диапазона количества товара. Диапазоны у всех типов цен товара должны совпадать с диапазонами базовой цены"
+        },
+        {
+          "name": "quantityTo",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Верхняя граница диапазона количества товара"
         }
       ]
     }
@@ -60,6 +81,7 @@
         "extraId": null,
         "id": 1,
         "price": 120.75,
+        "priceScale": 120.75,
         "productId": 1,
         "quantityFrom": null,
         "quantityTo": null,
@@ -85,7 +107,7 @@
       "description": "Корневой элемент ответа"
     },
     {
-      "name": "price",
+      "name": "result.price",
       "type": "catalog_price",
       "base": "any",
       "required": false,

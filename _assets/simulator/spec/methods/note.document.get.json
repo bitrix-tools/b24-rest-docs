@@ -32,7 +32,12 @@
         "createdBy": 1,
         "updatedBy": 1,
         "createdAt": "2026-04-20T12:00:00Z",
-        "updatedAt": "2026-04-21T09:15:30Z"
+        "updatedAt": "2026-04-21T09:15:30Z",
+        "contentUpdatedAt": "2026-04-21T09:15:30Z",
+        "state": "live",
+        "isArchived": false,
+        "isTrashed": false,
+        "isOrphan": false
       }
     },
     "time": {
@@ -55,81 +60,116 @@
       "description": "Объект с данными документа"
     },
     {
-      "name": "item",
+      "name": "result.item",
       "type": "object",
       "base": "object",
       "required": false,
       "description": "Объект документа"
     },
     {
-      "name": "id",
+      "name": "result.item.id",
       "type": "integer",
       "base": "integer",
       "required": false,
       "description": "Идентификатор документа"
     },
     {
-      "name": "collectionId",
+      "name": "result.item.collectionId",
       "type": "integer",
       "base": "integer",
       "required": false,
       "description": "Идентификатор базы знаний или null, если документ доступен через прямой доступ к документу"
     },
     {
-      "name": "parentId",
+      "name": "result.item.parentId",
       "type": "integer",
       "base": "integer",
       "required": false,
       "description": "Идентификатор родительского документа или null"
     },
     {
-      "name": "title",
+      "name": "result.item.title",
       "type": "string",
       "base": "string",
       "required": false,
       "description": "Заголовок документа"
     },
     {
-      "name": "markdown",
+      "name": "result.item.markdown",
       "type": "string",
       "base": "string",
       "required": false,
       "description": "Содержимое документа в Markdown"
     },
     {
-      "name": "position",
+      "name": "result.item.position",
       "type": "integer",
       "base": "integer",
       "required": false,
       "description": "Позиция документа среди соседних страниц"
     },
     {
-      "name": "createdBy",
+      "name": "result.item.createdBy",
       "type": "integer",
       "base": "integer",
       "required": false,
       "description": "Идентификатор автора документа"
     },
     {
-      "name": "updatedBy",
+      "name": "result.item.updatedBy",
       "type": "integer",
       "base": "integer",
       "required": false,
       "description": "Идентификатор последнего редактора документа"
     },
     {
-      "name": "createdAt",
+      "name": "result.item.createdAt",
       "type": "datetime",
       "base": "datetime",
       "required": false,
-      "description": "Дата и время создания документа в UTC"
+      "description": "Дата и время создания документа в формате ISO 8601 со смещением часового пояса"
     },
     {
-      "name": "updatedAt",
+      "name": "result.item.updatedAt",
       "type": "datetime",
       "base": "datetime",
       "required": false,
-      "description": "Дата и время последнего изменения документа в UTC"
+      "description": "Дата и время последнего изменения документа в формате ISO 8601 со смещением часового пояса"
+    },
+    {
+      "name": "result.item.contentUpdatedAt",
+      "type": "datetime",
+      "base": "datetime",
+      "required": false,
+      "description": "Дата и время изменения содержимого в формате ISO 8601 со смещением часового пояса"
+    },
+    {
+      "name": "result.item.state",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Состояние документа: live — активный, archived — в архиве, trashed — в корзине"
+    },
+    {
+      "name": "result.item.isArchived",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Устаревшее поле. Используйте state. Признак архивации документа"
+    },
+    {
+      "name": "result.item.isTrashed",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Устаревшее поле. Используйте state. Признак нахождения документа в корзине"
+    },
+    {
+      "name": "result.item.isOrphan",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Устаревшее поле. Признак того, что документ в корзине, а его база знаний удалена"
     },
     {
       "name": "time",
@@ -143,12 +183,17 @@
   "executable": false,
   "entityFields": [
     "collectionId",
+    "contentUpdatedAt",
     "createdAt",
     "createdBy",
     "id",
+    "isArchived",
+    "isOrphan",
+    "isTrashed",
     "markdown",
     "parentId",
     "position",
+    "state",
     "title",
     "updatedAt",
     "updatedBy"

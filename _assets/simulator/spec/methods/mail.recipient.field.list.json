@@ -11,7 +11,7 @@
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Список полей описания, которые нужно вернуть в ответе. Доступные поля: - name — имя поля - type — тип данных - title — заголовок - description — описание - validationRules — правила валидации - requiredGroups — группы обязательности - filterable — признак доступности в фильтре - sortable — признак доступности в сортировке - editable — признак редактируемости - multiple — признак множественного зна…",
+      "description": "Список полей описания, которые нужно вернуть в ответе. Доступные поля: - name — имя поля - type — тип данных - title — заголовок - description — описание - validationRules — правила валидации - requiredGroups — группы обязательности - filterable — признак доступности в фильтре - sortable — признак доступности в сортировке - editable — признак редактируемости - editableGroups — группы редактируемос…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -74,7 +74,7 @@
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Массив объектов с описанием полей. Структура ответа зависит от select"
+      "description": "Массив объектов с описанием полей. Структура ответа зависит от select. У получателя три поля: id типа int, email и name типа string. У всех полей description равен null, validationRules — пустой массив, а editable, filterable и sortable равны false: фильтра и сортировки у методов получателей нет"
     },
     {
       "name": "time",

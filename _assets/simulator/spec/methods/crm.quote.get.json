@@ -21,7 +21,7 @@
     "file": "api-reference/crm/quote/crm-quote-get.md"
   },
   "deprecated": {
-    "successor": "crm.item.get"
+    "successor": "crm.quote.get"
   },
   "resultExample": {
     "result": {

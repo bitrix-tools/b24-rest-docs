@@ -1,0 +1,109 @@
+{
+  "$v": 1,
+  "method": "crm.timeline.comment.fields",
+  "scope": "crm",
+  "kind": "read",
+  "title": "Получить поля комментария crm.timeline.comment.fields",
+  "permissions": "любой пользователь",
+  "params": [],
+  "defs": {},
+  "requiredConvention": false,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/crm/timeline/comments/crm-timeline-comment-fields.md"
+  },
+  "resultExample": {
+    "result": {
+      "ID": {
+        "type": "integer",
+        "isRequired": false,
+        "isReadOnly": true,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "ID"
+      },
+      "CREATED": {
+        "type": "datetime",
+        "isRequired": false,
+        "isReadOnly": true,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Дата добавления"
+      },
+      "ENTITY_ID": {
+        "type": "integer",
+        "isRequired": true,
+        "isReadOnly": false,
+        "isImmutable": true,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "ID элемента, к которому привязан комментарий"
+      },
+      "ENTITY_TYPE": {
+        "type": "string",
+        "isRequired": true,
+        "isReadOnly": false,
+        "isImmutable": true,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Тип элемента, к которому привязан комментарий"
+      },
+      "AUTHOR_ID": {
+        "type": "integer",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": true,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Автор"
+      },
+      "COMMENT": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Текст комментария"
+      },
+      "FILES": {
+        "type": "attached_diskfile",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": true,
+        "isDynamic": false,
+        "title": "Список файлов"
+      }
+    },
+    "time": {
+      "start": 1715091541.642592,
+      "finish": 1715091541.730599,
+      "duration": 0.08800697326660156,
+      "date_start": "2024-05-07T17:19:01+03:00",
+      "date_finish": "2024-05-07T17:19:01+03:00",
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": "unknown",
+      "description": "Объект, ключи которого содержат названия полей комментария, а значения — объекты с описанием этих полей"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": "unknown",
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/crm/timeline/comments/crm-timeline-comment-fields.html",
+  "executable": false,
+  "requestExample": {}
+}

@@ -3,7 +3,7 @@
   "method": "humanresources.employee.subordinates",
   "scope": "humanresources",
   "kind": "write",
-  "title": "Получить подчиненных сотрудника humanresources.employee.subordinates",
+  "title": "Получить количество подчиненных сотрудника по отделам humanresources.employee.subordinates",
   "permissions": "авторизованный пользователь, привязанный к отделу в структуре компании",
   "params": [
     {
@@ -11,7 +11,7 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор пользователя, для которого нужно получить подчиненных. Идентификатор можно получить методом user.get"
+      "description": "Идентификатор пользователя, чьих подчиненных нужно посчитать. Идентификатор можно получить методом user.get"
     }
   ],
   "defs": {},
@@ -64,46 +64,18 @@
       "description": "Объект с данными ответа"
     },
     {
-      "name": "userId",
+      "name": "result.userId",
       "type": "integer",
       "base": "integer",
       "required": false,
       "description": "Идентификатор пользователя из запроса"
     },
     {
-      "name": "departments[]",
-      "type": "array",
+      "name": "result.departments",
+      "type": "object[]",
       "base": "array",
       "required": false,
-      "description": "Массив отделов с количеством подчиненных пользователя"
-    },
-    {
-      "name": "departments[].nodeId",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор отдела"
-    },
-    {
-      "name": "departments[].name",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Название отдела"
-    },
-    {
-      "name": "departments[].role",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Роль пользователя в отделе"
-    },
-    {
-      "name": "departments[].subordinatesCount",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Количество подчиненных пользователя в отделе"
+      "description": "Отделы, где пользователь руководитель или заместитель. Поля элемента. Если таких отделов нет, массив пустой"
     },
     {
       "name": "time",

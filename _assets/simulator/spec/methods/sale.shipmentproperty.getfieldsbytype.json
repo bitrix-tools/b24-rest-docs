@@ -11,7 +11,37 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Тип свойства отгрузки Возможные значения: STRING Y/N NUMBER ENUM FILE DATE LOCATION ADDRESS"
+      "description": "Тип свойства отгрузки. Возможные значения: - STRING — строка - Y/N — да или нет - NUMBER — число - ENUM — список - FILE — файл - DATE — дата - LOCATION — местоположение - ADDRESS — адрес",
+      "values": [
+        {
+          "value": "STRING",
+          "title": "строка - Y/N — да или нет"
+        },
+        {
+          "value": "NUMBER",
+          "title": "число"
+        },
+        {
+          "value": "ENUM",
+          "title": "список"
+        },
+        {
+          "value": "FILE",
+          "title": "файл"
+        },
+        {
+          "value": "DATE",
+          "title": "дата"
+        },
+        {
+          "value": "LOCATION",
+          "title": "местоположение"
+        },
+        {
+          "value": "ADDRESS",
+          "title": "адрес"
+        }
+      ]
     }
   ],
   "defs": {},
@@ -39,7 +69,7 @@
           "isImmutable": false,
           "isReadOnly": false,
           "isRequired": false,
-          "type": "string"
+          "type": "any"
         },
         "description": {
           "isImmutable": false,
@@ -148,12 +178,14 @@
       }
     },
     "time": {
-      "start": 1712325081.703631,
-      "finish": 1712325082.067712,
-      "duration": 0.36408114433288574,
-      "processing": 0.023890972137451172,
-      "date_start": "2024-04-05T16:51:21+03:00",
-      "date_finish": "2024-04-05T16:51:22+03:00"
+      "start": 1793012310,
+      "finish": 1793012310.892729,
+      "duration": 0.8927290439605713,
+      "processing": 0,
+      "date_start": "2026-10-26T13:58:30+03:00",
+      "date_finish": "2026-10-26T13:58:30+03:00",
+      "operating_reset_at": 1793012880,
+      "operating": 0
     }
   },
   "returns": [
@@ -169,7 +201,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Описание полей и настроек свойства отгрузки для указанного типа"
+      "description": "Поля свойства отгрузки, доступные для указанного типа. Ключ — название поля, значение — объект с описанием поля. Структура описана ниже Набор полей зависит от типа: - для всех типов — общие поля id, personTypeId, propsGroupId, name, type, code, active, util, userProps, isFiltered, sort, description, required, multiple, defaultValue, settings, xmlId - STRING — дополнительно isProfileName, isPayer,…"
     },
     {
       "name": "time",

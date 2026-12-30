@@ -4,7 +4,7 @@
   "scope": "bizproc",
   "kind": "write",
   "title": "Делегировать задание бизнес-процесса bizproc.task.delegate",
-  "permissions": "любой пользователь, ответственный за задание бизнес-процесса",
+  "permissions": "> - сотрудник — для своих заданий и заданий подчиненных",
   "params": [
     {
       "name": "TASK_IDS",

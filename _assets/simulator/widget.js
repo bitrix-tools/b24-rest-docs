@@ -419,6 +419,24 @@
     }
 
     function createParamControl(spec, param) {
+        // Плоский редактор полей не умеет собирать массивы объектов и словари.
+        if (spec.method === 'note.document.content.edit' && param.name === 'edits') {
+            return createJsonEditor('[{"old":"было","new":"стало"}]');
+        }
+        if ((spec.method === 'im.v2.Sticker.add' || spec.method === 'im.v2.Sticker.Pack.add') && param.name === 'items') {
+            return createJsonEditor('[{"uuid":"…","previewUuid":"…"}]');
+        }
+        if (spec.method === 'sale.paysystem.settings.update' && param.name === 'SETTINGS') {
+            return createJsonEditor('{"CODE":{"TYPE":"VALUE","VALUE":"…"}}');
+        }
+        if (param.name === 'fields' && Object.keys(spec.defs || {}).some(function (key) {
+            return key.indexOf('fieldsFields_') === 0;
+        })) {
+            return createJsonEditor('{"title":"…"}');
+        }
+        if (spec.method === 'crm.form.embedding.update' && param.name === 'fields') {
+            return createJsonEditor('{"click":{"settings":{}}}');
+        }
         if (param.ref && spec.defs[param.ref.replace('#/defs/', '')]) {
             return createFieldsEditor(spec, param);
         }
@@ -592,7 +610,8 @@
             label.appendChild(el('code', 'b24sim__type', typeLabel(param)));
 
             if (param.required === true) {
-                label.appendChild(gLabel('обязательный', 'danger'));
+                var other = window.B24Sim.alternative && window.B24Sim.alternative(spec.method, param.name);
+                label.appendChild(gLabel(other ? 'или ' + other : 'обязательный', 'danger'));
             } else if (param.required === 'unknown') {
                 // Не ошибка и не угроза — просто документация не размечает обязательность.
                 var unknown = gLabel('обязательность неизвестна', 'unknown');

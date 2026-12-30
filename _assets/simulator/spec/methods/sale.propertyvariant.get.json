@@ -11,7 +11,7 @@
       "type": "sale_order_property_variant.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор варианта значения свойства"
+      "description": "Идентификатор варианта. Получить его можно методом sale.propertyvariant.list"
     }
   ],
   "defs": {},
@@ -46,14 +46,14 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Результат удаления варианта значения свойства"
+      "description": "Корневой элемент ответа"
     },
     {
       "name": "propertyVariant",
       "type": "sale_order_property_variant",
       "base": "any",
       "required": false,
-      "description": "Информация о варианте значения свойства"
+      "description": "Данные варианта (подробное описание)"
     },
     {
       "name": "time",

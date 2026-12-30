@@ -20,6 +20,9 @@
   "source": {
     "file": "api-reference/chats/outdated/create-app/imbot-app-unregister.md"
   },
+  "deprecated": {
+    "successor": null
+  },
   "page": "/api-reference/chats/outdated/create-app/imbot-app-unregister.html",
   "executable": false
 }

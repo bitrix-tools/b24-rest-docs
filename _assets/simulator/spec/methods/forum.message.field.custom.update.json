@@ -1,0 +1,284 @@
+{
+  "$v": 1,
+  "method": "forum.message.field.custom.update",
+  "scope": "forum",
+  "kind": "write",
+  "title": "Изменить пользовательское поле сообщений форума forum.message.field.custom.update",
+  "permissions": "любой пользователь",
+  "params": [
+    {
+      "name": "id",
+      "type": "integer",
+      "base": "integer",
+      "required": true,
+      "description": "Идентификатор пользовательского поля. Идентификатор можно получить методом forum.message.field.custom.list"
+    },
+    {
+      "name": "fields",
+      "type": "object",
+      "base": "object",
+      "required": true,
+      "description": "Объект с полями пользовательского поля, которые нужно изменить. Передавайте только изменяемые поля. Описание полей Если передать пустой объект {}, метод вернет поле без изменений",
+      "ref": "#/defs/fieldsFields"
+    }
+  ],
+  "defs": {
+    "fieldsFields": {
+      "dynamic": {
+        "allowed": false,
+        "ufAllowed": true,
+        "note": "Пользовательские поля UF_* в схеме не описаны"
+      },
+      "fields": [
+        {
+          "name": "xmlId",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Внешний код поля"
+        },
+        {
+          "name": "sort",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Порядок сортировки"
+        },
+        {
+          "name": "isMultiple",
+          "type": "boolean",
+          "base": "boolean",
+          "required": false,
+          "description": "Признак множественного поля. Возможные значения: - true — поле хранит несколько значений - false — поле хранит одно значение",
+          "values": [
+            {
+              "value": "true",
+              "title": "поле хранит несколько значений"
+            },
+            {
+              "value": "false",
+              "title": "поле хранит одно значение"
+            }
+          ]
+        },
+        {
+          "name": "isMandatory",
+          "type": "boolean",
+          "base": "boolean",
+          "required": false,
+          "description": "Признак обязательного поля. Возможные значения: - true — поле обязательно для заполнения - false — поле необязательно",
+          "values": [
+            {
+              "value": "true",
+              "title": "поле обязательно для заполнения"
+            },
+            {
+              "value": "false",
+              "title": "поле необязательно"
+            }
+          ]
+        },
+        {
+          "name": "showFilter",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Показ поля в фильтре списка. Возможные значения: - N — не показывать - I — точное совпадение - E — поиск по маске - S — поиск по подстроке",
+          "values": [
+            {
+              "value": "N",
+              "title": "не показывать"
+            },
+            {
+              "value": "I",
+              "title": "точное совпадение"
+            },
+            {
+              "value": "E",
+              "title": "поиск по маске"
+            },
+            {
+              "value": "S",
+              "title": "поиск по подстроке"
+            }
+          ]
+        },
+        {
+          "name": "showInList",
+          "type": "boolean",
+          "base": "boolean",
+          "required": false,
+          "description": "Показывать ли поле в списке. Возможные значения: - true — показывать - false — не показывать",
+          "values": [
+            {
+              "value": "true",
+              "title": "показывать"
+            },
+            {
+              "value": "false",
+              "title": "не показывать"
+            }
+          ]
+        },
+        {
+          "name": "editInList",
+          "type": "boolean",
+          "base": "boolean",
+          "required": false,
+          "description": "Разрешено ли редактировать значение поля. Возможные значения: - true — разрешено - false — запрещено",
+          "values": [
+            {
+              "value": "true",
+              "title": "разрешено"
+            },
+            {
+              "value": "false",
+              "title": "запрещено"
+            }
+          ]
+        },
+        {
+          "name": "isSearchable",
+          "type": "boolean",
+          "base": "boolean",
+          "required": false,
+          "description": "Участвуют ли значения поля в поиске. Возможные значения: - true — участвуют - false — не участвуют",
+          "values": [
+            {
+              "value": "true",
+              "title": "участвуют"
+            },
+            {
+              "value": "false",
+              "title": "не участвуют"
+            }
+          ]
+        },
+        {
+          "name": "settings",
+          "type": "object",
+          "base": "object",
+          "required": false,
+          "description": "Настройки типа поля. Битрикс24 не применяет переданные настройки: они остаются прежними"
+        },
+        {
+          "name": "editFormLabel",
+          "type": "object",
+          "base": "object",
+          "required": false,
+          "description": "Подпись поля в форме редактирования. Передавайте объектом, где ключ — код языка, значение — подпись, например {\"ru\":\"Код во внешней системе\",\"en\":\"External system code\"}. Значение строкой не сохраняется"
+        },
+        {
+          "name": "listColumnLabel",
+          "type": "object",
+          "base": "object",
+          "required": false,
+          "description": "Заголовок колонки в списке. Формат такой же, как у editFormLabel"
+        },
+        {
+          "name": "listFilterLabel",
+          "type": "object",
+          "base": "object",
+          "required": false,
+          "description": "Подпись поля в фильтре. Формат такой же, как у editFormLabel"
+        },
+        {
+          "name": "errorMessage",
+          "type": "object",
+          "base": "object",
+          "required": false,
+          "description": "Текст ошибки при неверном значении поля. Формат такой же, как у editFormLabel"
+        },
+        {
+          "name": "helpMessage",
+          "type": "object",
+          "base": "object",
+          "required": false,
+          "description": "Текст подсказки к полю. Формат такой же, как у editFormLabel"
+        }
+      ]
+    }
+  },
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/forum/userfield/forum-message-field-custom-update.md"
+  },
+  "resultExample": {
+    "result": {
+      "item": {
+        "id": 6008091,
+        "entityId": "FORUM_MESSAGE",
+        "name": "UF_EXTERNAL_ID",
+        "userTypeId": "string",
+        "xmlId": "EXTERNAL_ID",
+        "sort": 150,
+        "isMultiple": false,
+        "isMandatory": true,
+        "showFilter": "N",
+        "showInList": true,
+        "editInList": true,
+        "isSearchable": true,
+        "settings": {
+          "size": 20,
+          "rows": 1,
+          "regexp": "",
+          "minLength": 0,
+          "maxLength": 0,
+          "defaultValue": ""
+        },
+        "editFormLabel": "Код во внешней системе",
+        "listColumnLabel": null,
+        "listFilterLabel": null,
+        "errorMessage": null,
+        "helpMessage": null
+      }
+    },
+    "time": {
+      "start": 1792670693,
+      "finish": 1792670693.237927,
+      "duration": 0.23792695999145508,
+      "processing": 0,
+      "date_start": "2026-10-22T15:04:53+03:00",
+      "date_finish": "2026-10-22T15:04:53+03:00",
+      "operating_reset_at": 1792671240,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с данными ответа"
+    },
+    {
+      "name": "result.item",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Пользовательское поле после изменения. Описание полей — в методе forum.message.field.custom.get"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/forum/userfield/forum-message-field-custom-update.html",
+  "executable": false,
+  "requestExample": {
+    "id": 6008091,
+    "fields": {
+      "sort": 150,
+      "isMandatory": true,
+      "editFormLabel": {
+        "ru": "Код во внешней системе",
+        "en": "External system code"
+      }
+    }
+  }
+}

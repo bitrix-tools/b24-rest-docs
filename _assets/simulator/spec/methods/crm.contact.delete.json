@@ -4,14 +4,14 @@
   "scope": "crm",
   "kind": "write",
   "title": "Удалить контакт crm.contact.delete",
-  "permissions": "любой пользователь с правом «удаления» контакта",
+  "permissions": "пользователь с правом на удаление контактов",
   "params": [
     {
       "name": "id",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор контакта. Идентификатор можно получить с помощью методов crm.contact.list или crm.contact.add"
+      "description": "Идентификатор контакта, который нужно удалить. Идентификатор можно получить с помощью методов crm.contact.list или crm.contact.add"
     }
   ],
   "defs": {},
@@ -21,7 +21,7 @@
     "file": "api-reference/crm/contacts/crm-contact-delete.md"
   },
   "deprecated": {
-    "successor": "crm.item.delete"
+    "successor": "crm.contact.delete"
   },
   "resultExample": {
     "result": true,
@@ -51,5 +51,8 @@
     }
   ],
   "page": "/api-reference/crm/contacts/crm-contact-delete.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "id": 50
+  }
 }

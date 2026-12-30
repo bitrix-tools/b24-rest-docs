@@ -4,14 +4,14 @@
   "scope": "imopenlines",
   "kind": "read",
   "title": "Получить историю сообщений диалога imopenlines.session.history.get",
-  "permissions": "любой пользователь",
+  "permissions": "оператор, который вел сессию, пользователь с правом «История разговора» на сессии этого оператора или пользователь с доступом к объекту CRM, связанному с сессией",
   "params": [
     {
       "name": "SESSION_ID",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Идентификатор сессии открытой линии. Идентификатор можно получить методом imopenlines.dialog.get из поля entity_data_1. Идентификатор SESSION_ID находится в шестом параметре строки entity_data_1. Например, для идентификатор сессии — 321"
+      "description": "Идентификатор сессии открытой линии. Идентификатор можно получить методом imopenlines.dialog.get из поля entity_data_1. Идентификатор SESSION_ID находится в шестом элементе строки entity_data_1. Например, для идентификатор сессии — 321"
     },
     {
       "name": "CHAT_ID",
@@ -19,6 +19,27 @@
       "base": "integer",
       "required": false,
       "description": "Числовой идентификатор чата открытой линии без префикса chat. Например, 1763, не chat1763. Идентификатор можно получить методами imopenlines.dialog.get или imopenlines.crm.chat.get"
+    },
+    {
+      "name": "LIMIT",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Количество сообщений на странице. По умолчанию 50, максимум 200. Значение больше 200 метод заменяет на 200, значение 0 или меньше — на 50"
+    },
+    {
+      "name": "LAST_ID",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Идентификатор сообщения, после которого начинается следующая страница. Передайте значение nextId из ответа на предыдущий запрос. Не передавайте параметр, чтобы получить первую страницу с самыми новыми сообщениями"
+    },
+    {
+      "name": "LAST_DATE",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Дата сообщения LAST_ID в формате Unix timestamp. Передайте значение nextDate из ответа на предыдущий запрос вместе с LAST_ID. Параметр нужен, чтобы страницы загружались правильно, даже если сообщение LAST_ID удалили между запросами"
     }
   ],
   "defs": {},
@@ -46,6 +67,7 @@
   "page": "/api-reference/imopenlines/openlines/sessions/imopenlines-session-history-get.html",
   "executable": false,
   "requestExample": {
-    "SESSION_ID": 321
+    "SESSION_ID": 321,
+    "LIMIT": 50
   }
 }

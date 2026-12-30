@@ -5,30 +5,7 @@
   "kind": "read",
   "title": "Получить список доступных полей спринта tasks.api.scrum.sprint.getFields",
   "permissions": "любой пользователь",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Объект с ключом fields (подробное описание)",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",

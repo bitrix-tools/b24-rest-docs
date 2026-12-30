@@ -134,11 +134,97 @@
         return field.type && field.type !== 'unknown' ? field.type : field.base;
     }
 
+    // В этих таблицах звёздочкой отмечены обе альтернативы. Правило
+    // относится только к указанному методу и паре, остальные поля обязательны как прежде.
+    var ALTERNATIVES = {
+        'im.v2.Sticker.add': [['uuids', 'items']],
+        'im.v2.Sticker.Pack.add': [['uuids', 'items']],
+        'im.disk.file.commit': [['CHAT_ID', 'DIALOG_ID'], ['FILE_ID', 'UPLOAD_ID']],
+        'lists.element.update': [['IBLOCK_ID', 'IBLOCK_CODE'], ['ELEMENT_ID', 'ELEMENT_CODE']],
+        'note.document.content.edit': [['edits', 'markdown']],
+        'sign.b2e.company.provider.list': [['companyUuid', 'companyCrmId']],
+        'telephony.externalCall.finish': [['USER_ID', 'USER_PHONE_INNER']],
+        'telephony.externalCall.register': [['USER_ID', 'USER_PHONE_INNER']],
+    };
+
+    function alternative(method, name) {
+        var pairs = ALTERNATIVES[method] || [];
+        for (var i = 0; i < pairs.length; i++) {
+            if (pairs[i][0] === name) return pairs[i][1];
+            if (pairs[i][1] === name) return pairs[i][0];
+        }
+        return null;
+    }
+
+    function supplied(input, key) {
+        return Object.prototype.hasOwnProperty.call(input, key) && input[key] !== '' && input[key] != null;
+    }
+
+    function checkFieldType(value, field) {
+        if (/^integer\s*\|\s*integer\[\]$/i.test(field.type)) {
+            if (field.required === true && Array.isArray(value) && !value.length) return false;
+            return (Array.isArray(value) ? value : [value]).every(function (v) {
+                return checkType(v, 'integer');
+            });
+        }
+        return checkType(value, field.base);
+    }
+
+    function validateCombinations(method, input, errors) {
+        function conflict(key, hint) {
+            errors.push({ class: 'invalid_combination', param: key, hint: hint });
+        }
+        if (method === 'im.v2.Sticker.add' || method === 'im.v2.Sticker.Pack.add') {
+            if (supplied(input, 'uuids') && supplied(input, 'items')) {
+                conflict('items', 'Передайте либо uuids, либо items');
+            }
+        }
+        if (method === 'lists.element.update') {
+            if (input.IBLOCK_TYPE_ID === 'lists_socnet' && !supplied(input, 'SOCNET_GROUP_ID')) {
+                errors.push({ class: 'missing_required', param: 'SOCNET_GROUP_ID', hint: 'Обязательно для списков группы' });
+            }
+            if (['lists', 'bitrix_processes'].indexOf(input.IBLOCK_TYPE_ID) !== -1 && supplied(input, 'SOCNET_GROUP_ID')) {
+                conflict('SOCNET_GROUP_ID', 'Не передавайте группу для этого типа списка');
+            }
+        }
+        if (method !== 'note.document.content.edit') return;
+        if (supplied(input, 'edits') && supplied(input, 'markdown')) {
+            conflict('edits', 'Передайте либо edits, либо markdown');
+        }
+        // Сам документ недоступен. Здесь проверяем только присланные фрагменты.
+        var encoder = new TextEncoder();
+        var maxBytes = 1048576;
+        if (supplied(input, 'markdown')
+            && (typeof input.markdown !== 'string' || encoder.encode(input.markdown).length > maxBytes)) {
+            conflict('markdown', 'Ожидается текст до 1 048 576 байт');
+        }
+        if (!Array.isArray(input.edits) || input.edits.length > 50) return;
+        var seen = new Set();
+        var oldBytes = 0;
+        var newBytes = 0;
+        input.edits.forEach(function (edit, i) {
+            if (!isPlainObject(edit)) return;
+            var path = 'edits[' + i + ']';
+            if (typeof edit.old !== 'string' || typeof edit.new !== 'string'
+                || ('replaceAll' in edit && typeof edit.replaceAll !== 'boolean')) {
+                conflict(path, 'Укажите строки old и new, replaceAll допускает только логическое значение');
+                return;
+            }
+            var key = edit.old.replace(/\r\n?/g, '\n').replace(/[ \t]+$/gm, '');
+            if (seen.has(key)) conflict(path + '.old', 'Текст замены old повторяется');
+            seen.add(key);
+            oldBytes += encoder.encode(edit.old).length;
+            newBytes += encoder.encode(edit.new).length;
+        });
+        if (oldBytes > maxBytes || newBytes > maxBytes) conflict('edits', 'Сумма old или new больше 1 048 576 байт');
+    }
+
     function validate(spec, params) {
         var errors = [];
         var warnings = [];
         var input = isPlainObject(params) ? params : {};
 
+        validateCombinations(spec.method, input, errors);
         var known = spec.params.map(function (p) {
             return p.name;
         });
@@ -159,12 +245,24 @@
         spec.params.forEach(function (param) {
             var present = Object.prototype.hasOwnProperty.call(input, param.name) && input[param.name] !== '' && input[param.name] !== undefined;
 
+            var other = alternative(spec.method, param.name);
+            if (other && present && (param.name === 'uuids' || param.name === 'items' || param.name === 'edits')) {
+                validateArray(spec, param, input[param.name], errors, warnings);
+                return;
+            }
+            if (other && present && typeof input[param.name] === 'string' && !input[param.name].trim()) {
+                errors.push({ class: 'missing_required', param: param.name, hint: 'Пустая строка' });
+                return;
+            }
             if (!present) {
+                if (other && supplied(input, other)) {
+                    return;
+                }
                 if (param.required === true) {
                     errors.push({
                         class: 'missing_required',
                         param: param.name,
-                        hint: 'Обязательный параметр, тип ' + describeType(param),
+                        hint: other ? 'Укажите ' + param.name + ' или ' + other : 'Обязательный параметр, тип ' + describeType(param),
                     });
                 } else if (param.required === 'unknown') {
                     // Документация не размечает обязательность на этой странице —
@@ -181,7 +279,23 @@
                 return;
             }
 
-            if (!checkType(input[param.name], param.base)) {
+            if (Array.isArray(input[param.name]) && (
+                (spec.method === 'im.disk.file.commit' && (param.name === 'FILE_ID' || param.name === 'UPLOAD_ID'))
+                || (param.name === 'USER_PHONE_INNER' && other === 'USER_ID'))) {
+                var ids = input[param.name];
+                if (!ids.length || !ids.every(function (v) {
+                    return checkType(v, param.base) && String(v).trim() !== '';
+                })) {
+                    errors.push({ class: 'wrong_type', param: param.name, expected: param.base + '[]', got: 'array' });
+                }
+                return;
+            }
+            if ((param.name === 'SETTINGS' && spec.method === 'sale.paysystem.settings.update'
+                || param.name === 'fields' && (spec.method === 'crm.form.embedding.update' || /^crm\.item\.(add|update|import)$/.test(spec.method))) && !isPlainObject(input[param.name])) {
+                errors.push({ class: 'wrong_type', param: param.name, expected: 'object', got: typeof input[param.name] });
+                return;
+            }
+            if (!checkFieldType(input[param.name], param)) {
                 errors.push({
                     class: 'wrong_type',
                     param: param.name,
@@ -192,7 +306,21 @@
             }
 
             if (param.ref && isPlainObject(input[param.name])) {
-                validateFields(spec, param, input[param.name], errors, warnings);
+                // SETTINGS — словарь кодов обработчика, таблица задаёт структуру каждого значения.
+                if (spec.method === 'sale.paysystem.settings.update' && param.name === 'SETTINGS') {
+                    Object.keys(input.SETTINGS).forEach(function (code) {
+                        var entry = input.SETTINGS[code];
+                        var name = 'SETTINGS.' + code;
+                        if (!isPlainObject(entry)) {
+                            errors.push({ class: 'wrong_type', param: name, expected: 'object', got: typeof entry });
+                            return;
+                        }
+                        validateFields(spec, { name: name, ref: param.ref }, entry, errors, warnings);
+                    });
+                } else {
+                    var variant = param.name === 'fields' && spec.defs && spec.defs['fieldsFields_' + input.entityTypeId];
+                    validateFields(spec, param, input[param.name], errors, warnings, variant);
+                }
             }
         });
 
@@ -227,6 +355,11 @@
             if (known[normalizeFieldName(raw)]) {
                 return;
             }
+            // Имена из таблицы фильтра позиции могут отсутствовать в справочнике сущности.
+            if (where === 'filter' && spec.method === 'crm.item.productrow.list'
+                && ['ownerType', 'ownerId', 'id', 'productId'].indexOf(raw) !== -1) {
+                return;
+            }
             var hint = suggest(raw, spec.entityFields);
             warnings.push({
                 class: 'unknown_field',
@@ -256,14 +389,40 @@
         }
     }
 
-    function validateFields(spec, param, value, errors, warnings) {
+    function validateArray(spec, param, value, errors, warnings) {
+        if (!Array.isArray(value) || value.length < 1 || value.length > 50) {
+            errors.push({ class: 'wrong_type', param: param.name, expected: 'массив из 1–50 элементов',
+                got: Array.isArray(value) ? 'array[' + value.length + ']' : typeof value });
+            return;
+        }
+        value.forEach(function (entry, index) {
+            var path = param.name + '[' + index + ']';
+            if (param.name === 'uuids') {
+                if (typeof entry !== 'string' || !entry.trim()) {
+                    errors.push({ class: 'wrong_type', param: path, expected: 'непустая строка', got: typeof entry });
+                }
+                return;
+            }
+            if (!isPlainObject(entry)) {
+                errors.push({ class: 'wrong_type', param: path, expected: 'object', got: typeof entry });
+                return;
+            }
+            validateFields(spec, { name: path, ref: param.ref }, entry, errors, warnings);
+            var key = param.name === 'edits' ? 'old' : 'uuid';
+            if (typeof entry[key] !== 'string' || !entry[key].trim()) {
+                errors.push({ class: 'missing_required', param: path + '.' + key, hint: 'Непустая строка' });
+            }
+        });
+    }
+
+    function validateFields(spec, param, value, errors, warnings, variant) {
         var defName = param.ref.replace('#/defs/', '');
-        var def = spec.defs && spec.defs[defName];
+        var def = variant || (spec.defs && spec.defs[defName]);
         if (!def) {
             return;
         }
 
-        var byName = {};
+        var byName = Object.create(null);
         def.fields.forEach(function (field) {
             byName[field.name] = field;
         });
@@ -271,11 +430,75 @@
 
         Object.keys(value).forEach(function (key) {
             var field = byName[key];
+            var filter = param.name === 'filter' && ['user.get', 'crm.item.productrow.list',
+                'landing.site.getFolders', 'ai.engine.list'].indexOf(spec.method) !== -1 ? parseFilterKey(key) : null;
+            if (filter && spec.method === 'user.get') {
+                var condition = value[key];
+                var membership = filter.op === 'in' || filter.op === 'nin';
+                if ((membership && !Array.isArray(condition)) || condition == null
+                    || (Array.isArray(condition) && condition.some(function (v) { return v == null || typeof v === 'object'; }))) {
+                    errors.push({ class: 'wrong_type', param: param.name + '.' + key,
+                        expected: membership ? 'массив значений' : 'значение фильтра', got: typeof condition });
+                    return;
+                }
+            }
+            if (filter && spec.method === 'crm.item.productrow.list' && key === '@id'
+                && Array.isArray(value[key]) && !value[key].every(function (id) { return checkType(id, 'integer'); })) {
+                errors.push({ class: 'wrong_type', param: param.name + '.' + key, expected: 'integer[]', got: 'array' });
+                return;
+            }
+            if (filter && spec.method === 'crm.item.productrow.list'
+                && (!/^(?:=ownerId|=ownerType|@id|(?:=|!=|>=?|<=?)?(?:id|productId))$/.test(key)
+                    || (key === '@id') !== Array.isArray(value[key]))) {
+                warnings.push({ class: 'ignored_filter', param: param.name + '.' + key,
+                    message: 'Метод игнорирует неподдерживаемое условие. Массив допустим только для @id.' });
+                return;
+            }
+            if (filter && spec.method === 'landing.site.getFolders' && key !== '=DELETED') filter = null;
+            if (filter && spec.method === 'ai.engine.list' && key !== '=CATEGORY') filter = null;
+            if (spec.method === 'crm.form.embedding.update' && key.indexOf('.') !== -1) {
+                errors.push({ class: 'unknown_param', param: param.name + '.' + key, hint: 'Передайте вложенный объект settings' });
+                return;
+            }
+            if (!field && filter) {
+                field = byName[filter.field];
+                if (!field && spec.method === 'user.get' && (spec.entityFields || []).indexOf(filter.field) !== -1) {
+                    return; // Справочник user.add описывает имя, но не тип условия поиска.
+                }
+            }
+            // Маркер из таблицы относится к свойствам конкретного каталога или списка.
+            if (!field && /^property\d+$/.test(key)) field = byName.propertyN;
+            if (!field && /^parentId\d+$/.test(key)) field = byName['parentId...'];
+            if (!field && /^PROPERTY_\d+$/.test(key) && byName.PROPERTY_PropertyId) {
+                // Множественное свойство списка передаётся массивом, при замене — словарём значений.
+                if (Array.isArray(value[key]) || (spec.method === 'lists.element.update' && isPlainObject(value[key]))) {
+                    return;
+                }
+                field = byName.PROPERTY_PropertyId;
+            }
+
+            if (!field && spec.method === 'crm.form.embedding.update' && byName[key + '.settings']) {
+                var nested = value[key];
+                if (!isPlainObject(nested)) {
+                    errors.push({ class: 'wrong_type', param: param.name + '.' + key, expected: 'object', got: typeof nested });
+                    return;
+                }
+                Object.keys(nested).forEach(function (child) {
+                    var path = key + '.' + child;
+                    if (!byName[path]) {
+                        errors.push({ class: 'unknown_param', param: param.name + '.' + path });
+                    } else if (nested[child] !== null && !isPlainObject(nested[child])) {
+                        errors.push({ class: 'wrong_type', param: param.name + '.' + path, expected: 'object', got: typeof nested[child] });
+                    }
+                });
+                return;
+            }
 
             if (!field) {
                 // Пользовательские поля и поля смарт-процессов в схеме не описаны:
                 // это предупреждение, а не ошибка.
-                if (/^UF_/i.test(key) || (def.dynamic && def.dynamic.allowed)) {
+                if (/^UF_/i.test(key) || (byName['ufCrm...'] && /^ufCrm\d+_\d+$/.test(key))
+                    || (def.dynamic && def.dynamic.allowed)) {
                     warnings.push({
                         class: 'unknown_dynamic_field',
                         param: param.name + '.' + key,
@@ -294,7 +517,12 @@
                 return;
             }
 
-            if (!checkType(value[key], field.base)) {
+            var asList = filter && (filter.op === 'in' || filter.op === 'nin'
+                || (spec.method === 'user.get' && (filter.field === 'ID' || filter.field === 'UF_DEPARTMENT')) || (spec.method === 'landing.site.getFolders' && filter.field === 'DELETED'))
+                && Array.isArray(value[key]);
+            var valid = asList ? value[key].every(function (v) { return checkFieldType(v, field); })
+                : checkFieldType(value[key], field);
+            if (!valid) {
                 errors.push({
                     class: 'wrong_type',
                     param: param.name + '.' + key,
@@ -356,6 +584,7 @@
 
     var OPERATORS = [
         { prefix: '!@', op: 'nin' },
+        { prefix: '!%', op: 'not_like' },
         { prefix: '>=', op: 'gte' },
         { prefix: '<=', op: 'lte' },
         { prefix: '!=', op: 'ne' },
@@ -408,6 +637,8 @@
                 return a !== null && a >= b;
             case 'lte':
                 return a !== null && a <= b;
+            case 'not_like':
+                return !matchOne(actual, 'like', expected);
             case 'like':
                 return String(actual === null ? '' : actual).toLowerCase().indexOf(String(expected).toLowerCase()) !== -1;
             case 'like_explicit':
@@ -425,7 +656,7 @@
         }
     }
 
-    function matchFilter(item, filter, resolveField) {
+    function matchFilter(item, filter, resolveField, entity) {
         if (!isPlainObject(filter)) {
             return true;
         }
@@ -436,6 +667,17 @@
             var actual = item[field];
             var expected = filter[rawKey];
 
+            if (entity === 'users' && parsed.field === rawKey && typeof expected === 'string' && expected.indexOf('%') !== -1) {
+                return matchOne(actual, 'like_explicit', expected);
+            }
+            if (entity === 'users' && field === 'UF_DEPARTMENT' && Array.isArray(actual)
+                && ['in', 'nin', 'eq', 'ne'].indexOf(parsed.op) !== -1) {
+                var departments = Array.isArray(expected) ? expected : [expected];
+                var member = actual.some(function (id) {
+                    return departments.some(function (v) { return String(v) === String(id); });
+                });
+                return parsed.op === 'nin' || parsed.op === 'ne' ? !member : member;
+            }
             if (parsed.op === 'in' || (Array.isArray(expected) && parsed.op === 'eq')) {
                 return (Array.isArray(expected) ? expected : [expected]).some(function (v) {
                     return String(actual) === String(v);
@@ -543,7 +785,7 @@
             var items = dataset.entities[entity] || [];
 
             var filtered = items.filter(function (item) {
-                return matchFilter(item, params.filter, resolveField);
+                return matchFilter(item, params.filter, resolveField, entity);
             });
 
             var ordered = applyOrder(filtered, params.order, resolveField);
@@ -677,6 +919,7 @@
                 error: 'SIMULATOR_VALIDATION',
                 error_description: validation.errors
                     .map(function (item) {
+                        if (item.class === 'invalid_combination') return item.hint;
                         if (item.class === 'wrong_type') {
                             return 'неверный тип ' + item.param + ' (ожидается ' + item.expected + ', получено ' + item.got + ')';
                         }
@@ -749,6 +992,7 @@
 
     return {
         validate: validate,
+        alternative: alternative,
         call: call,
         isExecutable: isExecutable,
         findSecret: findSecret,

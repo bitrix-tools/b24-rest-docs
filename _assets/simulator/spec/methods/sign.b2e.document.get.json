@@ -10,15 +10,15 @@
       "name": "uid",
       "type": "string",
       "base": "string",
-      "required": false,
-      "description": "Уникальный идентификатор документа"
+      "required": true,
+      "description": "Уникальный идентификатор документа. Получить uid можно из ответа метода sign.b2e.document.send или из поля data.documentUid событий OnSignB2eDocumentStatusChanged и OnSignB2eMemberStatusChanged"
     },
     {
       "name": "language",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Язык локализации статусов в ответе. По умолчанию en"
+      "description": "Язык названий статусов в ответе. Код языка интерфейса Битрикс24, например ru или en. Если язык не поддерживается, названия возвращаются на английском. По умолчанию en"
     }
   ],
   "defs": {},
@@ -83,5 +83,8 @@
   "entityFields": [
     "code",
     "name"
-  ]
+  ],
+  "requestExample": {
+    "uid": "b6f5f1f1-9d20-4b6b-ae0f-2f0a8a0c2b3c"
+  }
 }

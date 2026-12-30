@@ -11,7 +11,7 @@
       "type": "sale_payment_item_basket.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор привязки элемента корзины к оплате"
+      "description": "Идентификатор привязки. Получить идентификатор можно методом sale.paymentitembasket.list"
     }
   ],
   "defs": {},
@@ -37,7 +37,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат удаления привязки элемента корзины к оплате"
+      "description": "true, если привязка удалена"
     },
     {
       "name": "time",

@@ -11,14 +11,14 @@
       "type": "sale_cashbox.ID",
       "base": "any",
       "required": true,
-      "description": "Идентификатор обновляемой кассы"
+      "description": "Идентификатор кассы. Получить идентификатор можно методом sale.cashbox.list"
     },
     {
       "name": "FIELDS",
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Значения обновляемых полей (подробное описание приведено ниже)",
+      "description": "Поля кассы, которые нужно изменить. Передавайте только изменяемые поля, неизвестные ключи игнорируются (подробное описание)",
       "ref": "#/defs/FIELDSFields"
     }
   ],
@@ -35,28 +35,58 @@
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Название кассы"
+          "description": "Название кассы. Пустое значение вызывает ошибку"
         },
         {
           "name": "EMAIL",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Адрес электронной почты, на который будут отправляться уведомления в случае возникновения ошибок при печати чеков"
+          "description": "Email для уведомлений об ошибках печати чеков. Пустое значение вызывает ошибку"
         },
         {
           "name": "OFD",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Код обработчика ОФД. Доступные обработчики ОФД: - bx_firstofd — Первый ОФД - bx_platformaofd — Платформа ОФД - bx_yarusofd — ОФД ЯРУС - bx_taxcomofd — Такском ОФД - bx_ofdruofd — OFD.RU - bx_tenzorofd — Тензор ОФД - bx_conturofd — Контур ОФД По умолчанию без ОФД"
+          "description": "Код оператора фискальных данных. Возможные значения: - bx_firstofd — Первый ОФД - bx_platformaofd — Платформа ОФД - bx_yarusofd — ОФД ЯРУС - bx_taxcomofd — Такском ОФД - bx_ofdruofd — OFD.RU - bx_tenzorofd — Тензор ОФД - bx_conturofd — Контур ОФД Пустая строка отключает ОФД. Другой код вызывает ошибку Ofd handler not found",
+          "values": [
+            {
+              "value": "bx_firstofd",
+              "title": "Первый ОФД"
+            },
+            {
+              "value": "bx_platformaofd",
+              "title": "Платформа ОФД"
+            },
+            {
+              "value": "bx_yarusofd",
+              "title": "ОФД ЯРУС"
+            },
+            {
+              "value": "bx_taxcomofd",
+              "title": "Такском ОФД"
+            },
+            {
+              "value": "bx_ofdruofd",
+              "title": "OFD.RU"
+            },
+            {
+              "value": "bx_tenzorofd",
+              "title": "Тензор ОФД"
+            },
+            {
+              "value": "bx_conturofd",
+              "title": "Контур ОФД"
+            }
+          ]
         },
         {
           "name": "OFD_SETTINGS",
           "type": "object",
           "base": "object",
           "required": false,
-          "description": "Настройки ОФД (подробное описание приведено ниже)"
+          "description": "Настройки ОФД (подробное описание). Переданный объект заменяет прежние настройки ОФД целиком"
         },
         {
           "name": "NUMBER_KKM",
@@ -66,11 +96,35 @@
           "description": "Внешний идентификатор кассы"
         },
         {
+          "name": "KKM_ID",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Код модели ККМ"
+        },
+        {
           "name": "ACTIVE",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Активность кассы. Возможные значения: - Y — да - N — нет",
+          "description": "Активность кассы. Возможные значения: - Y — активна - N — неактивна",
+          "values": [
+            {
+              "value": "Y",
+              "title": "активна"
+            },
+            {
+              "value": "N",
+              "title": "неактивна"
+            }
+          ]
+        },
+        {
+          "name": "ENABLED",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Доступна ли касса для работы. Возможные значения: - Y — да - N — нет",
           "values": [
             {
               "value": "Y",
@@ -87,7 +141,7 @@
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Сортировка"
+          "description": "Сортировка. Нечисловое значение сохраняется как 0"
         },
         {
           "name": "USE_OFFLINE",
@@ -111,7 +165,7 @@
           "type": "object",
           "base": "object",
           "required": false,
-          "description": "Настройки кассы в соответствии со структурой настроек, переданной в ключе CONFIG поля SETTINGS метода sale.cashbox.handler.add"
+          "description": "Значения настроек кассы в формате {\"код раздела\": {\"код настройки\": \"значение\"}} по структуре SETTINGS.CONFIG обработчика. Переданные значения объединяются с сохраненными: непереданные настройки не меняются"
         }
       ]
     }
@@ -140,7 +194,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат обновления полей кассы"
+      "description": "true, если касса обновлена"
     },
     {
       "name": "time",

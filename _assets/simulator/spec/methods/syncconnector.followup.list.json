@@ -1,0 +1,269 @@
+{
+  "$v": 1,
+  "method": "syncconnector.followup.list",
+  "scope": "syncconnector",
+  "kind": "read",
+  "title": "Получить список Follow-up звонков Битрикс24 Синк syncconnector.followup.list",
+  "permissions": "любой пользователь",
+  "params": [
+    {
+      "name": "filter",
+      "type": "object",
+      "base": "object",
+      "required": true,
+      "description": "Условия выборки (подробное описание)",
+      "ref": "#/defs/filterFields"
+    },
+    {
+      "name": "select",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Список полей и вложенных путей, которые нужно вернуть в элементах списка. Если параметр не передан или передан пустой массив, метод возвращает поля callId, callType, initiatorId, startDate, endDate, durationSeconds. Поле из select есть в ответе, даже если его значение null. Поле callId метод возвращает всегда. Полный список полей и вложенных путей — в статье Поля Follow-up звонков.…",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    },
+    {
+      "name": "order",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Параметры сортировки (подробное описание). По умолчанию: { \"startDate\": \"desc\" }",
+      "ref": "#/defs/orderFields"
+    },
+    {
+      "name": "pagination",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Параметры курсорной постраничной навигации (подробное описание)",
+      "ref": "#/defs/paginationFields"
+    },
+    {
+      "name": "mentionFormat",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Формат упоминаний пользователей в текстовых AI-полях. Возможные значения: - bb — BBCode-формат - html — HTML-формат - none — текст без разметки упоминаний По умолчанию: bb",
+      "values": [
+        {
+          "value": "bb",
+          "title": "BBCode-формат"
+        },
+        {
+          "value": "html",
+          "title": "HTML-формат"
+        },
+        {
+          "value": "none",
+          "title": "текст без разметки упоминаний"
+        }
+      ]
+    }
+  ],
+  "defs": {
+    "filterFields": {
+      "dynamic": {
+        "allowed": false,
+        "ufAllowed": true,
+        "note": "Пользовательские поля UF_* в схеме не описаны"
+      },
+      "fields": [
+        {
+          "name": "startDate",
+          "type": "object",
+          "base": "object",
+          "required": true,
+          "description": "Период начала звонка (подробное описание)"
+        },
+        {
+          "name": "participantId",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Идентификатор сотрудника. Администратору метод вернет Follow-up этого сотрудника, а без параметра — всех сотрудников. Для остальных пользователей параметр не меняет результат. Передайте значение числом, иначе метод вернет ошибку валидации"
+        },
+        {
+          "name": "chatId",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Идентификатор чата. Метод вернет Follow-up только звонков из этого чата. Передайте значение числом: строка \"123\" вернет ошибку валидации. Если передать 0 или отрицательное число, метод вернет пустой список"
+        }
+      ]
+    },
+    "orderFields": {
+      "dynamic": {
+        "allowed": false,
+        "ufAllowed": true,
+        "note": "Пользовательские поля UF_* в схеме не описаны"
+      },
+      "fields": [
+        {
+          "name": "startDate",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Направление сортировки по дате начала. Возможные значения: - asc — по возрастанию - desc — по убыванию По умолчанию: desc",
+          "values": [
+            {
+              "value": "asc",
+              "title": "по возрастанию"
+            },
+            {
+              "value": "desc",
+              "title": "по убыванию"
+            }
+          ]
+        }
+      ]
+    },
+    "paginationFields": {
+      "dynamic": {
+        "allowed": false,
+        "ufAllowed": true,
+        "note": "Пользовательские поля UF_* в схеме не описаны"
+      },
+      "fields": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Наибольшее число Follow-up в одном ответе. По умолчанию: 50. Максимум: 200. Если в select есть AI-поле, в ответе не больше 20 элементов, даже без limit. Если передать значение больше максимума, метод применит максимальное значение"
+        },
+        {
+          "name": "afterCursor",
+          "type": "object",
+          "base": "object",
+          "required": false,
+          "description": "Курсор следующей страницы. Передайте объект afterCursor из предыдущего ответа без изменений (подробное описание)"
+        }
+      ]
+    }
+  },
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/telephony/follow-up/syncconnector-followup-list.md"
+  },
+  "resultExample": {
+    "result": {
+      "items": [
+        {
+          "callId": 128,
+          "startDate": "2026-11-12T09:00:00+00:00",
+          "participants": [
+            {
+              "userId": 7,
+              "talkedSeconds": 600,
+              "name": "Иван Петров",
+              "avatar": "https://...",
+              "workPosition": "Руководитель проекта"
+            },
+            {
+              "userId": 42,
+              "talkedSeconds": 1200,
+              "name": "Мария Иванова",
+              "avatar": null,
+              "workPosition": null
+            }
+          ],
+          "overview": {
+            "topic": "Планирование спринта",
+            "actionItems": [
+              {
+                "actionItem": "Выкатить MVP к пятнице",
+                "quote": "..."
+              }
+            ]
+          }
+        }
+      ],
+      "hasMore": true,
+      "afterCursor": {
+        "startDate": "2026-11-12T09:00:00.000000+00:00",
+        "id": 128
+      }
+    },
+    "time": {
+      "start": 1794476996,
+      "finish": 1794476996.873855,
+      "duration": 0.8738551139831543,
+      "processing": 0,
+      "date_start": "2026-11-12T12:49:56+03:00",
+      "date_finish": "2026-11-12T12:49:56+03:00",
+      "operating_reset_at": 1794477540,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с данными ответа"
+    },
+    {
+      "name": "items",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Массив объектов Follow-up. Состав полей зависит от select. Описание полей — в статье Поля Follow-up звонков, отличия полей Синка — в разделе Отличия полей в Битрикс24 Синк. Если подходящих Follow-up нет, вернется пустой массив []"
+    },
+    {
+      "name": "hasMore",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Есть ли следующая страница"
+    },
+    {
+      "name": "afterCursor",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Курсор для получения следующей страницы. Если следующей страницы нет, возвращается null"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/telephony/follow-up/syncconnector-followup-list.html",
+  "executable": false,
+  "entityFields": [
+    "callId",
+    "overview",
+    "participants",
+    "startDate"
+  ],
+  "requestExample": {
+    "filter": {
+      "startDate": {
+        "from": "2026-11-01T00:00:00Z",
+        "to": "2026-11-30T23:59:59Z"
+      }
+    },
+    "select": [
+      "callId",
+      "startDate",
+      "participants",
+      "overview.topic",
+      "overview.actionItems"
+    ],
+    "order": {
+      "startDate": "desc"
+    },
+    "pagination": {
+      "limit": 20
+    },
+    "mentionFormat": "html"
+  }
+}

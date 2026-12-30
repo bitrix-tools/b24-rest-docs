@@ -5,31 +5,15 @@
   "kind": "read",
   "title": "Определить текущий режим работы CRM crm.settings.mode.get",
   "permissions": "любой пользователь",
-  "params": [
-    {
-      "name": "result",
-      "type": "integer",
-      "base": "integer",
-      "required": "unknown",
-      "description": "Идентификатор текущего режима работы CRM. Возможные значения описаны ниже"
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/crm-settings-mode-get.md"
+  },
+  "deprecated": {
+    "successor": "crm.lead.isenabled"
   },
   "resultExample": {
     "result": 1,

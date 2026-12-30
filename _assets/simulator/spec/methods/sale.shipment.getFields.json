@@ -4,42 +4,8 @@
   "scope": "sale",
   "kind": "read",
   "title": "Получить доступные поля отгрузки sale.shipment.getFields",
-  "permissions": "администратор",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Корневой элемент ответа",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "shipment",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Объект в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}, где field — идентификатор поля объекта sale_order_shipment , а value — объект типа rest_field_description",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "permissions": "любой пользователь",
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -93,7 +59,7 @@
         },
         "customPriceDelivery": {
           "isImmutable": false,
-          "isReadOnly": true,
+          "isReadOnly": false,
           "isRequired": false,
           "type": "char"
         },
@@ -336,14 +302,7 @@
       "type": "object",
       "base": "object",
       "required": "unknown",
-      "description": "Корневой элемент ответа"
-    },
-    {
-      "name": "shipment",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Объект в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}, где field — идентификатор поля объекта sale_order_shipment , а value — объект типа rest_field_description"
+      "description": "Корневой элемент ответа (подробное описание)"
     },
     {
       "name": "time",

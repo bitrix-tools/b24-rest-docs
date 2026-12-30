@@ -24,6 +24,130 @@
   "source": {
     "file": "api-reference/tasks/tasks-task-field-list.md"
   },
+  "resultExample": {
+    "result": {
+      "items": [
+        {
+          "name": "id",
+          "type": "int",
+          "title": "id",
+          "description": null,
+          "filterable": true,
+          "sortable": true,
+          "multiple": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "title": "title",
+          "description": null,
+          "filterable": false,
+          "sortable": false,
+          "multiple": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "title": "description",
+          "description": null,
+          "filterable": false,
+          "sortable": false,
+          "multiple": false
+        },
+        {
+          "name": "creatorId",
+          "type": "int",
+          "title": "creatorId",
+          "description": null,
+          "filterable": false,
+          "sortable": false,
+          "multiple": false
+        },
+        {
+          "name": "creator",
+          "type": "object",
+          "title": "creator",
+          "description": null,
+          "filterable": false,
+          "sortable": false,
+          "multiple": false
+        },
+        {
+          "name": "created",
+          "type": "object",
+          "title": "created",
+          "description": null,
+          "filterable": false,
+          "sortable": false,
+          "multiple": false
+        },
+        {
+          "name": "responsibleId",
+          "type": "int",
+          "title": "responsibleId",
+          "description": null,
+          "filterable": false,
+          "sortable": false,
+          "multiple": false
+        },
+        {
+          "name": "responsible",
+          "type": "object",
+          "title": "responsible",
+          "description": null,
+          "filterable": false,
+          "sortable": false,
+          "multiple": false
+        },
+        {
+          "name": "inMute",
+          "type": "array",
+          "title": "inMute",
+          "description": null,
+          "filterable": false,
+          "sortable": false,
+          "multiple": false
+        },
+        {
+          "name": "source",
+          "type": "object",
+          "title": "source",
+          "description": null,
+          "filterable": false,
+          "sortable": false,
+          "multiple": false
+        },
+        {
+          "name": "dependsOn",
+          "type": "array",
+          "title": "dependsOn",
+          "description": null,
+          "filterable": false,
+          "sortable": false,
+          "multiple": false
+        },
+        {
+          "name": "scenarios",
+          "type": "array",
+          "title": "scenarios",
+          "description": null,
+          "filterable": false,
+          "sortable": false,
+          "multiple": false
+        }
+      ]
+    },
+    "time": {
+      "start": 1773648753,
+      "finish": 1773648753.478823,
+      "duration": 0.4788229465484619,
+      "processing": 0,
+      "date_start": "2026-03-16T11:12:33+03:00",
+      "date_finish": "2026-03-16T11:12:33+03:00",
+      "operating_reset_at": 1773649353,
+      "operating": 0
+    }
+  },
   "returns": [
     {
       "name": "result",
@@ -49,6 +173,15 @@
   ],
   "page": "/api-reference/tasks/tasks-task-field-list.html",
   "executable": false,
+  "entityFields": [
+    "description",
+    "filterable",
+    "multiple",
+    "name",
+    "sortable",
+    "title",
+    "type"
+  ],
   "requestExample": {
     "select": [
       "name",

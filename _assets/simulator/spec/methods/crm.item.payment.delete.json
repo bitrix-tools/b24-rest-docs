@@ -4,14 +4,14 @@
   "scope": "crm",
   "kind": "write",
   "title": "Удалить оплату crm.item.payment.delete",
-  "permissions": "требуется право на изменение заказа оплаты",
+  "permissions": "пользователь с правом на изменение заказа, к которому относится оплата",
   "params": [
     {
       "name": "id",
       "type": "sale_order_payment.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор оплаты"
+      "description": "Идентификатор оплаты. Получить идентификаторы оплат объекта CRM можно методом crm.item.payment.list"
     }
   ],
   "defs": {},
@@ -20,13 +20,24 @@
   "source": {
     "file": "api-reference/crm/universal/payment/crm-item-payment-delete.md"
   },
+  "resultExample": {
+    "result": true,
+    "time": {
+      "start": 1716196289.346624,
+      "finish": 1716196289.96146,
+      "duration": 0.6148362159729004,
+      "processing": 0.37704014778137207,
+      "date_start": "2024-05-20T12:11:29+03:00",
+      "date_finish": "2024-05-20T12:11:29+03:00"
+    }
+  },
   "returns": [
     {
       "name": "result",
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат удаления оплаты"
+      "description": "true, если оплата удалена"
     },
     {
       "name": "time",

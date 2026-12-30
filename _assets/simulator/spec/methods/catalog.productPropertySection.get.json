@@ -50,11 +50,11 @@
       "description": "Корневой объект ответа"
     },
     {
-      "name": "productPropertySection",
+      "name": "result.productPropertySection",
       "type": "catalog_product_property_section",
       "base": "any",
       "required": false,
-      "description": "Объект секционных настроек свойства"
+      "description": "Объект секционных настроек свойства. Если настройки для свойства еще не задавали, поля настроек приходят со значением null"
     },
     {
       "name": "time",

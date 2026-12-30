@@ -11,7 +11,7 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор компании"
+      "description": "Идентификатор компании. После приведения к целому числу должен быть больше 0"
     }
   ],
   "defs": {},
@@ -21,7 +21,7 @@
     "file": "api-reference/crm/companies/crm-company-delete.md"
   },
   "deprecated": {
-    "successor": "crm.item.delete"
+    "successor": "crm.company.delete"
   },
   "resultExample": {
     "result": true,
@@ -53,5 +53,8 @@
     }
   ],
   "page": "/api-reference/crm/companies/crm-company-delete.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "id": 50
+  }
 }

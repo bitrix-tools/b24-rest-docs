@@ -11,7 +11,7 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Идентификатор типа инфоблока. Стандартные типы: - lists — универсальные списки - bitrix_processes — процессы - lists_socnet — списки групп В коробочной версии можно также указать идентификатор произвольного существующего типа инфоблоков. IBLOCK_ID или IBLOCK_CODE должен указывать на инфоблок этого типа.…"
+      "description": "Идентификатор типа инфоблока. Стандартные типы: - lists — универсальные списки - bitrix_processes — процессы - lists_socnet — списки рабочих групп и проектов, нужен параметр SOCNET_GROUP_ID В коробочной версии можно также указать идентификатор произвольного существующего типа инфоблоков. IBLOCK_ID или IBLOCK_CODE должен указывать на инфоблок этого типа.…"
     },
     {
       "name": "IBLOCK_ID",
@@ -25,7 +25,7 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Cимвольный код инфоблока. Код можно получить с помощью метода lists.get Необходимо указать хотя бы один из параметров: IBLOCK_ID или IBLOCK_CODE"
+      "description": "Символьный код инфоблока. Код можно получить с помощью метода lists.get Необходимо указать хотя бы один из параметров: IBLOCK_ID или IBLOCK_CODE"
     },
     {
       "name": "ELEMENT_ID",
@@ -39,7 +39,14 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Символьный код элемента. Код можно получить с помощью метода lists.element.get Необходимо указать хотя бы один из параметров: ELEMENT_ID или ELEMENT_CODE"
+      "description": "Символьный код элемента. Если переданы ELEMENT_ID и ELEMENT_CODE, элемент должен совпасть по обоим значениям, иначе метод вернет ошибку ERROR_ELEMENT_NOT_FOUND. Код можно получить с помощью метода lists.element.get Необходимо указать хотя бы один из параметров: ELEMENT_ID или ELEMENT_CODE"
+    },
+    {
+      "name": "SOCNET_GROUP_ID",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Идентификатор рабочей группы или проекта. Обязателен для типа lists_socnet, в группе должен быть включен инструмент «Списки». Для типов lists и bitrix_processes не передавайте параметр, иначе метод вернет ошибку доступа. Идентификатор можно получить с помощью методов socialnetwork.api.workgroup.list, sonetgroup.get и sonetgroup.user.groups"
     }
   ],
   "defs": {},

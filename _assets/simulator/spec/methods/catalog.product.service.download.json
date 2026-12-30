@@ -4,7 +4,7 @@
   "scope": "catalog",
   "kind": "write",
   "title": "Скачать файлы услуги catalog.product.service.download",
-  "permissions": "администратор",
+  "permissions": "пользователь с одним из прав «Просмотр каталога товаров», «Просмотр товаров каталога» или «Изменение цены продажи товара» и правом на чтение элементов инфоблока каталога",
   "params": [
     {
       "name": "fields",
@@ -28,29 +28,29 @@
           "type": "integer",
           "base": "integer",
           "required": true,
-          "description": "Идентификатор зарегистрированного файла. Для получения идентификаторов файлов услуги необходимо использовать catalog.product.service.get либо catalog.product.service.list"
+          "description": "Идентификатор файла. Получить его можно методом catalog.product.service.get или catalog.product.service.list: поле id в detailPicture, previewPicture или в значении файлового свойства"
         },
         {
           "name": "productId",
           "type": "catalog_product_service.id",
           "base": "any",
           "required": true,
-          "description": "Идентификатор услуги. Для получения идентификаторов услуги необходимо использовать catalog.product.service.list"
+          "description": "Идентификатор услуги. Идентификатор можно получить методом catalog.product.service.list"
         },
         {
           "name": "fieldName",
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Имя поля (свойства или поля элемента информационного блока), в котором хранится файл. Возможные значения: - detailPicture — детальная картинка, поле доступно в старой карточке товара - previewPicture — картинка для анонса, поле доступно в старой карточке товара - propertyN — файловое свойство, где N — идентификатор или символьный код свойства, например property258 или propertyMorePhoto Получить ид…",
+          "description": "Имя поля (свойства или поля элемента информационного блока), в котором хранится файл. Возможные значения: - detailPicture — детальная картинка - previewPicture — картинка для анонса - propertyN — файловое свойство, где N — идентификатор или символьный код свойства, например property258 или propertyMorePhoto Получить идентификаторы и символьные коды свойств услуги можно методом catalog.productPrope…",
           "values": [
             {
               "value": "detailPicture",
-              "title": "детальная картинка, поле доступно в старой карточке товара"
+              "title": "детальная картинка"
             },
             {
               "value": "previewPicture",
-              "title": "картинка для анонса, поле доступно в старой карточке товара"
+              "title": "картинка для анонса"
             },
             {
               "value": "propertyN",
@@ -67,7 +67,7 @@
     "file": "api-reference/catalog/product/service/catalog-product-service-download.md"
   },
   "resultExample": {
-    "error": 0,
+    "error": "0",
     "error_description": "Required fields: fileId"
   },
   "returns": [],
@@ -75,9 +75,9 @@
   "executable": false,
   "requestExample": {
     "fields": {
-      "fileId": 6497,
-      "productId": 1265,
-      "fieldName": "detailPicture"
+      "fileId": 40055,
+      "productId": 7623,
+      "fieldName": "previewPicture"
     }
   }
 }

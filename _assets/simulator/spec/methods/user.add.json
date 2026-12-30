@@ -4,14 +4,14 @@
   "scope": "user",
   "kind": "write",
   "title": "Пригласить пользователя user.add",
-  "permissions": "администратор",
+  "permissions": "администратор, а в облачном Битрикс24 — также пользователь с правом приглашать сотрудников",
   "params": [
     {
       "name": "EMAIL",
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "E-mail пользователя"
+      "description": "E-mail пользователя. На него придет приглашение. Адрес должен пройти проверку Битрикс24.Network"
     },
     {
       "name": "NAME",
@@ -39,7 +39,7 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Пол"
+      "description": "Пол: - M — мужской - F — женский"
     },
     {
       "name": "PERSONAL_PROFESSION",
@@ -53,21 +53,21 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Домашняя страничка"
+      "description": "Личный сайт"
     },
     {
       "name": "PERSONAL_BIRTHDAY",
-      "type": "string",
-      "base": "string",
+      "type": "date",
+      "base": "date",
       "required": false,
-      "description": "Дата рождения"
+      "description": "Дата рождения в формате ISO 8601, например 1990-05-20"
     },
     {
       "name": "PERSONAL_PHOTO",
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Фотография, передавайте массив из имени файла и строки с Bаse64",
+      "description": "Фотография — массив из двух строк: имени файла и содержимого в Base64, например [\"photo.png\", \"iVBORw0KGgo...\"]",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -92,7 +92,7 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Факс"
+      "description": "Личный факс"
     },
     {
       "name": "PERSONAL_MOBILE",
@@ -127,7 +127,7 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Область / край"
+      "description": "Область или край проживания"
     },
     {
       "name": "PERSONAL_ZIP",
@@ -141,7 +141,7 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Страна"
+      "description": "Числовой код страны проживания из справочника стран Битрикс24. Код уже заданной страны возвращает поле PERSONAL_COUNTRY в ответе user.get"
     },
     {
       "name": "PERSONAL_MAILBOX",
@@ -162,7 +162,7 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Телефон компании"
+      "description": "Рабочий телефон"
     },
     {
       "name": "WORK_COMPANY",
@@ -183,7 +183,7 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Отдел"
+      "description": "Отдел — текстовое поле. Подразделение из структуры компании передавайте в UF_DEPARTMENT"
     },
     {
       "name": "WORK_WWW",
@@ -197,28 +197,28 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "WORKFAX"
+      "description": "Рабочий факс"
     },
     {
       "name": "WORK_PAGER",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "WORKPAGER"
+      "description": "Рабочий пейджер"
     },
     {
       "name": "WORK_STREET",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "WORKSTREET"
+      "description": "Улица места работы"
     },
     {
       "name": "WORK_MAILBOX",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "WORKMAILBOX"
+      "description": "Рабочий почтовый ящик"
     },
     {
       "name": "WORK_CITY",
@@ -232,35 +232,35 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "WORKSTATE"
+      "description": "Область или край места работы"
     },
     {
       "name": "WORK_ZIP",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "WORKZIP"
+      "description": "Почтовый индекс места работы"
     },
     {
       "name": "WORK_COUNTRY",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "WORKCOUNTRY"
+      "description": "Числовой код страны места работы из справочника стран Битрикс24. Код уже заданной страны возвращает поле WORK_COUNTRY в ответе user.get"
     },
     {
       "name": "WORK_PROFILE",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "WORKPROFILE"
+      "description": "Направление деятельности компании"
     },
     {
       "name": "WORK_LOGO",
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "WORKLOGO",
+      "description": "Логотип компании. Передавайте массив из имени файла и строки в Base64, как для PERSONAL_PHOTO",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -271,7 +271,7 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "WORKNOTES"
+      "description": "Заметки о месте работы"
     },
     {
       "name": "UF_SKYPE_LINK",
@@ -289,10 +289,14 @@
     },
     {
       "name": "UF_DEPARTMENT",
-      "type": "string",
-      "base": "string",
+      "type": "integer[]",
+      "base": "array",
       "required": false,
-      "description": "Подразделения"
+      "description": "Идентификаторы подразделений из структуры компании. Получить подразделения можно методом department.get. Обязателен для сотрудника, если не передан EXTRANET = Y. Без него метод вернет ошибку no_extranet_field",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
     },
     {
       "name": "UF_INTERESTS",
@@ -348,7 +352,7 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Skype"
+      "description": "Microsoft Teams. Код поля сохранился от Skype"
     },
     {
       "name": "UF_DISTRICT",
@@ -363,6 +367,31 @@
       "base": "string",
       "required": false,
       "description": "Внутренний телефон"
+    },
+    {
+      "name": "EXTRANET",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Пригласить внешнего пользователя экстранета: - Y — пригласить в экстранет Другое значение или отсутствие параметра — приглашение сотрудника, для которого нужен UF_DEPARTMENT. Вместе с EXTRANET = Y обязательно передайте SONET_GROUP_ID. Значение UF_DEPARTMENT в этом случае не учитывается. Работает, если в Битрикс24 установлен модуль экстранета"
+    },
+    {
+      "name": "SONET_GROUP_ID",
+      "type": "integer[]",
+      "base": "array",
+      "required": false,
+      "description": "Идентификаторы рабочих групп, в которые приглашается пользователь экстранета. Можно передать одно число. Получить группы можно методом sonetgroup.get. Обязателен, если передан EXTRANET = Y. Без него метод вернет ошибку no_sonet_group_for_extranet",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    },
+    {
+      "name": "MESSAGE_TEXT",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Текст приглашения. Если не передан, используется стандартный текст"
     }
   ],
   "defs": {},
@@ -400,5 +429,11 @@
     }
   ],
   "page": "/api-reference/user/user-add.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "EMAIL": "newuser1@example.com",
+    "UF_DEPARTMENT": [
+      1
+    ]
+  }
 }

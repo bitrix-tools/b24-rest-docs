@@ -39,7 +39,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат операции. Возвращает: - true — при успешном удалении - null — при ошибке"
+      "description": "Возвращает true при успешном удалении"
     },
     {
       "name": "time",

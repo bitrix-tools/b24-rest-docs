@@ -4,7 +4,7 @@
   "scope": "task",
   "kind": "write",
   "title": "Обновить бэклог tasks.api.scrum.backlog.update",
-  "permissions": "любой пользователь",
+  "permissions": "пользователь с правом просмотра и редактирования задач проекта",
   "params": [
     {
       "name": "id",
@@ -18,7 +18,7 @@
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Объект содержащий записи о группе и пользователе (подробное описание приведено ниже) в виде структуры:",
+      "description": "Поля бэклога, которые нужно обновить (подробное описание)",
       "ref": "#/defs/fieldsFields"
     }
   ],

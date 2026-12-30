@@ -1,0 +1,85 @@
+{
+  "$v": 1,
+  "method": "crm.form.delete",
+  "scope": "crm",
+  "kind": "write",
+  "title": "Удалить CRM-форму crm.form.delete",
+  "permissions": "пользователь с правом на изменение CRM-форм",
+  "params": [
+    {
+      "name": "id",
+      "type": "integer",
+      "base": "integer",
+      "required": true,
+      "description": "Идентификатор формы. Идентификатор можно получить методом crm.form.list"
+    },
+    {
+      "name": "updatedTime",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Версия формы — значение updatedTime из ответа crm.form.get. Если передать, форма удалится, только если ее не меняли после чтения. Если не передать, версия не проверяется"
+    },
+    {
+      "name": "confirmed",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Подтверждение удаления активной формы. Возможные значения: - true — удалить форму, даже если она активна - false — не удалять активную форму По умолчанию: false. Выключенную форму можно удалить без подтверждения Принимается только значение типа boolean: строки \"Y\" или \"true\" вернут ошибку",
+      "values": [
+        {
+          "value": "true",
+          "title": "удалить форму, даже если она активна"
+        },
+        {
+          "value": "false",
+          "title": "не удалять активную форму"
+        }
+      ]
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/crm/form/crm-form-delete.md"
+  },
+  "resultExample": {
+    "result": {
+      "result": true
+    },
+    "time": {
+      "start": 1792594087,
+      "finish": 1792594087.940726,
+      "duration": 0.9407260417938232,
+      "processing": 0,
+      "date_start": "2026-10-21T17:48:07+03:00",
+      "date_finish": "2026-10-21T17:48:07+03:00",
+      "operating_reset_at": 1792594680,
+      "operating": 0.2279191017150879
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Корневой элемент ответа. Содержит объект с ключом result и значением true, если форма удалена"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/crm/form/crm-form-delete.html",
+  "executable": false,
+  "requestExample": {
+    "id": 47,
+    "updatedTime": "2026-10-21T17:48:05+03:00",
+    "confirmed": true
+  }
+}

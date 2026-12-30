@@ -25,7 +25,7 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор стадии. Получить идентификатор можно при помощи метода tasks.api.scrum.kanban.getStages"
+      "description": "Идентификатор стадии канбана спринта sprintId. Спринт должен быть активным. Получить идентификатор можно при помощи метода tasks.api.scrum.kanban.getStages"
     }
   ],
   "defs": {},

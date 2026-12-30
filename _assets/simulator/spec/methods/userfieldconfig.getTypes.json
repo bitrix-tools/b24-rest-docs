@@ -4,7 +4,7 @@
   "scope": "userfieldconfig",
   "kind": "write",
   "title": "Получить доступные типы пользовательских полей userfieldconfig.getTypes",
-  "permissions": "пользователь с правом чтения объекта, которому принадлежит поле, в модуле moduleId",
+  "permissions": "пользователь Битрикс24, кроме экстранет-пользователей",
   "params": [
     {
       "name": "moduleId",
@@ -12,6 +12,13 @@
       "base": "string",
       "required": true,
       "description": "Идентификатор модуля, для которого нужно получить доступные типы полей"
+    },
+    {
+      "name": "entityId",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Идентификатор объекта, например CRM_DEAL или CRM_19. Если передать, метод исключит типы, которые нельзя создать у этого объекта. Форматы описаны в разделе Идентификаторы entityId"
     }
   ],
   "defs": {},

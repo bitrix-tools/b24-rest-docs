@@ -4,14 +4,14 @@
   "scope": "crm",
   "kind": "write",
   "title": "Удалить список контактов у лида crm.lead.contact.items.delete",
-  "permissions": "любой пользователь",
+  "permissions": "пользователь с правом «Изменение» лида",
   "params": [
     {
       "name": "id",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор лида. Идентификатор лида можно получить методом получения списка лидов"
+      "description": "Идентификатор лида. Должен быть больше 0. Идентификатор можно получить с помощью метода crm.item.list по entityTypeId = 1"
     }
   ],
   "defs": {},
@@ -20,14 +20,17 @@
   "source": {
     "file": "api-reference/crm/leads/management-communication/crm-lead-contact-items-delete.md"
   },
+  "deprecated": {
+    "successor": "crm.lead.update"
+  },
   "resultExample": {
     "result": true,
     "time": {
       "start": 1715091541.642592,
       "finish": 1715091541.730599,
       "duration": 0.08800697326660156,
-      "date_start": "2024-05-03T17:19:01+03:00",
-      "date_finish": "2024-05-03T17:19:01+03:00",
+      "date_start": "2024-05-07T17:19:01+03:00",
+      "date_finish": "2024-05-07T17:19:01+03:00",
       "operating": 0
     }
   },
@@ -37,7 +40,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат операции"
+      "description": "Корневой элемент ответа. Содержит true в случае успеха. Метод возвращает true и в том случае, когда у лида не было привязанных контактов. Для несуществующего id ответ тоже будет true, если проверка прав пройдена: существование лида метод отдельно не проверяет"
     },
     {
       "name": "time",

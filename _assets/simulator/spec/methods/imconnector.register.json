@@ -106,28 +106,28 @@
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "SVG-иконка в формате Data URI: строка с префиксом data:image/svg+xml,, после которого передается содержимое SVG, обычно URL-кодированное"
+          "description": "Иконка в формате Data URI: строка вида data:image/<тип>,<данные>, где тип — png, jpeg, gif, svg+xml или webp. Размер строки — не больше 512 КБ"
         },
         {
           "name": "COLOR",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Цвет фона иконки. Пример: #69acc0"
+          "description": "Цвет фона иконки: шестнадцатеричный код, латинское название цвета, rgb() или rgba(). Пример: #69acc0"
         },
         {
           "name": "SIZE",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Размер фона. Пример: 90%"
+          "description": "Размер фона: cover, contain, auto или длина, например 90% или 24px. Для auto и длины можно передать два значения через пробел"
         },
         {
           "name": "POSITION",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Позиция фона. Пример: center"
+          "description": "Позиция фона: left, right, center, top, bottom или длина — одно значение или два через пробел. Пример: center"
         }
       ]
     },
@@ -143,7 +143,7 @@
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "SVG-иконка неактивного состояния в формате Data URI: строка с префиксом data:image/svg+xml,, после которого передается содержимое SVG, обычно URL-кодированное"
+          "description": "Иконка неактивного состояния в формате Data URI"
         },
         {
           "name": "COLOR",

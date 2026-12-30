@@ -40,21 +40,21 @@
 
 - cURL (Webhook)
 
-    ```http
-    curl -X POST \
+    ```bash
+    [[ "${PRODUCT_ID:-}" =~ ^[1-9][0-9]*$ ]] && curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":"your_product_id"}' \
+    -d '{"id":'"${PRODUCT_ID:?Укажите числовой PRODUCT_ID}"'}' \
     https://**put_your_bitrix24_address**/rest/**put_your_user_id_here**/**put_your_webhook_here**/crm.product.get
     ```
 
 - cURL (OAuth)
 
-    ```http
-    curl -X POST \
+    ```bash
+    [[ "${PRODUCT_ID:-}" =~ ^[1-9][0-9]*$ ]] && curl -X POST \
     -H "Content-Type: application/json" \
     -H "Accept: application/json" \
-    -d '{"id":"your_product_id","auth":"**put_access_token_here**"}' \
+    -d '{"id":'"${PRODUCT_ID:?Укажите числовой PRODUCT_ID}"',"auth":"**put_access_token_here**"}' \
     https://**put_your_bitrix24_address**/rest/crm.product.get
     ```
 

@@ -21,7 +21,7 @@
     "file": "api-reference/crm/deals/crm-deal-delete.md"
   },
   "deprecated": {
-    "successor": "crm.item.delete"
+    "successor": "crm.deal.delete"
   },
   "resultExample": {
     "result": true,

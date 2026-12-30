@@ -1,7 +1,7 @@
 {
   "$v": 1,
   "method": "event.offline.error",
-  "scope": null,
+  "scope": "базовый",
   "kind": "write",
   "title": "Зарегистрировать ошибки обработки очереди офлайн-событий event.offline.error",
   "permissions": "администратор",
@@ -11,18 +11,25 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Идентификатор процесса, который занимается обработкой записей"
+      "description": "Идентификатор зарезервированного пакета событий. Его возвращает метод event.offline.get при вызове с параметром clear=0"
     },
     {
       "name": "message_id",
       "type": "array",
       "base": "array",
-      "required": false,
-      "description": "Массив значений поля MESSAGE_ID записей, которые нужно пометить как ошибочные",
+      "required": true,
+      "description": "Массив значений поля MESSAGE_ID из ответа event.offline.get — ключи записей, которые нужно пометить ошибочными. Ключ — строка из 32 символов. Длину метод не проверяет: с неверным ключом запись не найдется, ошибки не будет. Записи, уже помеченные ошибочными, метод не изменяет. Если передать пустой массив, метод вернет true и ничего не изменит",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
       }
+    },
+    {
+      "name": "auth_connector",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Ключ источника. Передайте то же значение, с которым пакет получен методом event.offline.get, иначе метод не найдет записи. Параметр доступен не на всех тарифах: проверьте его методом feature.get с кодом rest_auth_connector, иначе метод вернет ошибку WRONG_LICENSE"
     }
   ],
   "defs": {},
@@ -49,7 +56,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Успешность выполнения"
+      "description": "Всегда true, если метод не вернул ошибку. Количество помеченных записей метод не возвращает"
     },
     {
       "name": "time",

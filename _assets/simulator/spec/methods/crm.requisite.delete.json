@@ -20,6 +20,9 @@
   "source": {
     "file": "api-reference/crm/requisites/universal/crm-requisite-delete.md"
   },
+  "deprecated": {
+    "successor": null
+  },
   "resultExample": {
     "result": true,
     "time": {
@@ -38,7 +41,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Возвращает значение: - true — реквизит удален - false — реквизит не удален"
+      "description": "Возвращает true, если реквизит удален. Если удалить реквизит не удалось, метод возвращает ошибку"
     },
     {
       "name": "time",

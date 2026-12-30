@@ -11,7 +11,7 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор компании"
+      "description": "Идентификатор компании. После приведения к целому числу должен быть больше 0"
     }
   ],
   "defs": {},
@@ -21,7 +21,7 @@
     "file": "api-reference/crm/companies/crm-company-get.md"
   },
   "deprecated": {
-    "successor": "crm.item.get"
+    "successor": "crm.company.get"
   },
   "resultExample": {
     "result": {
@@ -96,7 +96,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа, возвращает поля компании. Описание полей компании можно получить методом crm.company.fields"
+      "description": "Поля компании. Ключевые поля описаны ниже, полный список — в crm.company.fields"
     },
     {
       "name": "time",
@@ -169,6 +169,9 @@
     "UTM_TERM",
     "WEB"
   ],
+  "requestExample": {
+    "id": 12
+  },
   "datasetHint": {
     "entity": "companies",
     "count": 12,

@@ -4,28 +4,35 @@
   "scope": "lists",
   "kind": "write",
   "title": "Удалить универсальный список lists.delete",
-  "permissions": "пользователь с правом «Полный доступ» для нужного списка",
+  "permissions": "администратор Битрикс24, пользователь с правом управлять списками этого типа или с правом «Полный доступ» к списку",
   "params": [
     {
       "name": "IBLOCK_TYPE_ID",
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Идентификатор типа инфоблока. Стандартные типы: - lists — универсальные списки - bitrix_processes — процессы - lists_socnet — списки групп В коробочной версии можно также указать идентификатор произвольного существующего типа инфоблоков. IBLOCK_ID или IBLOCK_CODE должен указывать на инфоблок этого типа.…"
+      "description": "Идентификатор типа инфоблока, к которому относится список. Стандартные типы: - lists — универсальные списки - bitrix_processes — процессы - lists_socnet — списки рабочих групп и проектов Тип должен совпадать с типом списка. В коробочной версии можно указать произвольный существующий тип инфоблоков, тогда доступ определяется правами пользователя на инфоблок.…"
     },
     {
       "name": "IBLOCK_ID",
       "type": "integer",
       "base": "integer",
-      "required": true,
-      "description": "Идентификатор инфоблока. Идентификатор можно получить с помощью метода lists.get"
+      "required": false,
+      "description": "Идентификатор списка. Обязателен, если не передан IBLOCK_CODE. Идентификатор можно получить из результата метода lists.add или методом lists.get"
     },
     {
       "name": "IBLOCK_CODE",
       "type": "string",
       "base": "string",
-      "required": true,
-      "description": "Cимвольный код инфоблока. Код можно получить с помощью метода lists.get Необходимо указать хотя бы один из параметров: IBLOCK_ID или IBLOCK_CODE"
+      "required": false,
+      "description": "Символьный код списка. Обязателен, если не передан IBLOCK_ID. Код можно получить методом lists.get. Если переданы оба параметра, они должны относиться к одному списку"
+    },
+    {
+      "name": "SOCNET_GROUP_ID",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Идентификатор рабочей группы или проекта, к которой относится список типа lists_socnet. Если передать другую группу, метод вернет ошибку доступа. Для типов lists и bitrix_processes не передавайте параметр. Идентификатор можно получить с помощью методов socialnetwork.api.workgroup.list, sonetgroup.get и sonetgroup.user.groups"
     }
   ],
   "defs": {},
@@ -37,14 +44,14 @@
   "resultExample": {
     "result": true,
     "time": {
-      "start": 1764698473,
-      "finish": 1764698473.663904,
-      "duration": 0.6639039516448975,
-      "processing": 0,
-      "date_start": "2025-12-02T17:01:13+03:00",
-      "date_finish": "2025-12-02T17:01:13+03:00",
-      "operating_reset_at": 1764699073,
-      "operating": 0.16965889930725098
+      "start": 1796745511,
+      "finish": 1796745512.059698,
+      "duration": 1.0596981048583984,
+      "processing": 1,
+      "date_start": "2026-12-08T18:58:31+03:00",
+      "date_finish": "2026-12-08T18:58:32+03:00",
+      "operating_reset_at": 1796746111,
+      "operating": 0.12390303611755371
     }
   },
   "returns": [
@@ -53,7 +60,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Возвращает true, если список удален успешно"
+      "description": "Возвращает true, если список удален. После удаления lists.get.iblock.type.id возвращает для этого IBLOCK_ID значение null"
     },
     {
       "name": "time",
@@ -64,5 +71,9 @@
     }
   ],
   "page": "/api-reference/lists/lists/lists-delete.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "IBLOCK_TYPE_ID": "lists",
+    "IBLOCK_ID": 253
+  }
 }

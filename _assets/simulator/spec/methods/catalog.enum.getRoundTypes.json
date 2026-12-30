@@ -5,41 +5,7 @@
   "kind": "write",
   "title": "Получить список типов округления catalog.enum.getRoundTypes",
   "permissions": "любой пользователь",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Корневой элемент ответа",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "enum",
-      "type": "catalog_enum[]",
-      "base": "array",
-      "required": "unknown",
-      "description": "Массив элементов перечисления типов округления",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -83,11 +49,11 @@
       "description": "Корневой элемент ответа"
     },
     {
-      "name": "enum",
+      "name": "result.enum",
       "type": "catalog_enum[]",
       "base": "array",
       "required": "unknown",
-      "description": "Массив элементов перечисления типов округления"
+      "description": "Массив типов округления. У каждого элемента id — код типа, name — название на языке Битрикс24. Значения id: - 1 — математическое округление - 2 — округление в пользу магазина, в большую сторону - 4 — округление в пользу клиента, в меньшую сторону Код передавайте в поле roundType метода catalog.roundingRule.add"
     },
     {
       "name": "time",

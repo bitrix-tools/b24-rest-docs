@@ -1,17 +1,17 @@
 {
   "$v": 1,
   "method": "event.offline.list",
-  "scope": null,
+  "scope": "базовый",
   "kind": "read",
   "title": "Получить список офлайн-событий event.offline.list",
   "permissions": "администратор",
   "params": [
     {
       "name": "filter",
-      "type": "array",
-      "base": "array",
+      "type": "object",
+      "base": "object",
       "required": false,
-      "description": "Фильтр записей. По умолчанию отдаются все записи, без фильтрации. Поддерживается фильтрация по полям: ID, TIMESTAMP_X, EVENT_NAME, MESSAGE_ID. PROCESS_ID, ERROR со стандартными операциями типа =, >, <, <= и так далее",
+      "description": "Фильтр записей. Без фильтра метод возвращает все записи. Фильтровать можно по полям: ID, TIMESTAMP_X, EVENT_NAME, MESSAGE_ID, PROCESS_ID, ERROR. TIMESTAMP_X передается в формате ISO 8601, ERROR — 0 или 1. Перед именем поля ставится операция: =, >, <, >=, <=, @ — значение входит в массив, % — подстрока. Без операции работает точное совпадение. Пример: {\">ID\": 100, \"=EVENT_NAME\": \"ONCRMLEADADD\"}.…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -19,10 +19,10 @@
     },
     {
       "name": "order",
-      "type": "array",
-      "base": "array",
+      "type": "object",
+      "base": "object",
       "required": false,
-      "description": "Сортировка записей. Поддерживается сортировка по тем же полям, что и в фильтре, на вход принимается массив вида . По умолчанию — [ID:ASC]",
+      "description": "Сортировка записей по тем же полям, что и в фильтре, в виде {\"поле\": \"ASC\"} или {\"поле\": \"DESC\"}. По умолчанию — {\"ID\": \"ASC\"}",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -40,7 +40,7 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Ключ источника. Очередь офлайн-событий разделена по источникам. Передайте то же значение auth_connector, что и при подписке методом event.bind, иначе метод вернет только события без источника. Параметр доступен на тарифе Профессиональный и выше"
+      "description": "Ключ источника. Очередь офлайн-событий разделена по источникам. Передайте то же значение auth_connector, что и при подписке методом event.bind, иначе метод вернет только события без источника. Параметр доступен не на всех тарифах: проверьте его методом feature.get с кодом rest_auth_connector, иначе метод вернет ошибку WRONG_LICENSE"
     }
   ],
   "defs": {},
@@ -55,9 +55,15 @@
         "ID": "2",
         "TIMESTAMP_X": "2024-07-18T12:32:31+02:00",
         "EVENT_NAME": "ONCRMCOMPANYADD",
-        "EVENT_DATA": false,
-        "EVENT_ADDITIONAL": false,
-        "MESSAGE_ID": "2",
+        "EVENT_DATA": {
+          "FIELDS": {
+            "ID": "45"
+          }
+        },
+        "EVENT_ADDITIONAL": {
+          "user_id": "1"
+        },
+        "MESSAGE_ID": "4f2a9c1e7b3d5a6f8e0c2b4d6a8f1e3c",
         "PROCESS_ID": "",
         "ERROR": "0"
       },
@@ -65,9 +71,15 @@
         "ID": "1",
         "TIMESTAMP_X": "2024-07-18T12:32:31+02:00",
         "EVENT_NAME": "ONCRMLEADADD",
-        "EVENT_DATA": false,
-        "EVENT_ADDITIONAL": false,
-        "MESSAGE_ID": "1",
+        "EVENT_DATA": {
+          "FIELDS": {
+            "ID": "123"
+          }
+        },
+        "EVENT_ADDITIONAL": {
+          "user_id": 0
+        },
+        "MESSAGE_ID": "b0c7f7c2a3f1e4d5c6b7a8f9e0d1c2b3",
         "PROCESS_ID": "",
         "ERROR": "0"
       }
@@ -86,10 +98,10 @@
   "returns": [
     {
       "name": "result",
-      "type": "object",
-      "base": "object",
+      "type": "array",
+      "base": "array",
       "required": false,
-      "description": "Корневой элемент ответа"
+      "description": "Записи очереди (подробное описание). Если подходящих записей нет, возвращается пустой массив"
     },
     {
       "name": "total",
@@ -97,6 +109,13 @@
       "base": "integer",
       "required": false,
       "description": "Общее количество найденных записей"
+    },
+    {
+      "name": "next",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Значение start для следующей страницы. Возвращается, если найдено больше записей, чем помещается на текущей странице"
     },
     {
       "name": "time",

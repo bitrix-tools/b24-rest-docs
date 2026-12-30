@@ -38,67 +38,60 @@
       },
       "fields": [
         {
-          "name": "NAME",
+          "name": "CODE",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Имя чат-бота. Если переданы оба значения: NAME и LAST_NAME, они не должны быть пустыми одновременно"
+          "description": "Новый строковый код бота, уникальный в рамках Битрикс24"
         },
         {
-          "name": "LAST_NAME",
+          "name": "EVENT_HANDLER",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Фамилия чат-бота. Если переданы оба значения: NAME и LAST_NAME, они не должны быть пустыми одновременно"
+          "description": "Общий URL обработчика событий. Если передан, его значение копируется в EVENT_MESSAGE_ADD, EVENT_MESSAGE_UPDATE, EVENT_MESSAGE_DELETE, EVENT_WELCOME_MESSAGE, EVENT_BOT_DELETE. Если нужны разные обработчики, не передавайте EVENT_HANDLER. Задайте отдельные URL в параметрах EVENT_MESSAGE_ADD, EVENT_MESSAGE_UPDATE, EVENT_MESSAGE_DELETE, EVENT_WELCOME_MESSAGE, EVENT_BOT_DELETE"
         },
         {
-          "name": "COLOR",
+          "name": "EVENT_MESSAGE_ADD",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Цвет чат-бота для мобильного интерфейса: RED, GREEN, MINT, LIGHT_BLUE, DARK_BLUE, PURPLE, AQUA, PINK, LIME, BROWN, AZURE, KHAKI, SAND, MARENGO, GRAY, GRAPHITE"
+          "description": "URL обработчика события ONIMBOTMESSAGEADD"
         },
         {
-          "name": "EMAIL",
+          "name": "EVENT_MESSAGE_UPDATE",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Email для связи чат-бота. Бот создается как пользователь, поэтому email бота не должен совпадать с email реального пользователя Битрикс24. Это позволит избежать конфликтов учетных записей"
+          "description": "URL обработчика события ONIMBOTMESSAGEUPDATE"
         },
         {
-          "name": "PERSONAL_BIRTHDAY",
+          "name": "EVENT_MESSAGE_DELETE",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "День рождения в формате YYYY-MM-DD"
+          "description": "URL обработчика события ONIMBOTMESSAGEDELETE"
         },
         {
-          "name": "WORK_POSITION",
+          "name": "EVENT_WELCOME_MESSAGE",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Должность или описание чат-бота"
+          "description": "URL обработчика события ONIMBOTJOINCHAT"
         },
         {
-          "name": "PERSONAL_WWW",
+          "name": "EVENT_BOT_DELETE",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Ссылка на сайт"
+          "description": "URL обработчика события ONIMBOTDELETE"
         },
         {
-          "name": "PERSONAL_GENDER",
-          "type": "string",
-          "base": "string",
+          "name": "PROPERTIES",
+          "type": "object",
+          "base": "object",
           "required": false,
-          "description": "Пол, допустимые значения: M или F"
-        },
-        {
-          "name": "PERSONAL_PHOTO",
-          "type": "file",
-          "base": "any",
-          "required": false,
-          "description": "Аватар чат-бота в формате Base64 Размер изображения не должен превышать ограничение в 5000x5000"
+          "description": "Свойства профиля чат-бота. Структура объекта подробно описана ниже"
         }
       ]
     }

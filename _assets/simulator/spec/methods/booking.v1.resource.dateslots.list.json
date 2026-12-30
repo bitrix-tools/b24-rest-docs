@@ -1,0 +1,100 @@
+{
+  "$v": 1,
+  "method": "booking.v1.resource.dateslots.list",
+  "scope": "booking",
+  "kind": "read",
+  "title": "Получить расписание ресурса на даты booking.v1.resource.dateslots.list",
+  "permissions": "любой пользователь",
+  "params": [
+    {
+      "name": "resourceId",
+      "type": "integer",
+      "base": "integer",
+      "required": true,
+      "description": "Идентификатор ресурса. Можно получить методами booking.v1.resource.add и booking.v1.resource.list"
+    },
+    {
+      "name": "dateFrom",
+      "type": "string",
+      "base": "string",
+      "required": true,
+      "description": "Первая дата периода в формате YYYY-MM-DD"
+    },
+    {
+      "name": "dateTo",
+      "type": "string",
+      "base": "string",
+      "required": true,
+      "description": "Последняя дата периода включительно в формате YYYY-MM-DD. Не раньше dateFrom, период — не больше 62 дней"
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/booking/resource/slots/booking-v1-resource-dateslots-list.md"
+  },
+  "resultExample": {
+    "result": {
+      "dateSlots": [
+        {
+          "date": "2026-12-31",
+          "slots": [
+            {
+              "from": 600,
+              "to": 900
+            }
+          ]
+        },
+        {
+          "date": "2027-01-01",
+          "slots": []
+        }
+      ]
+    },
+    "total": 2,
+    "time": {
+      "start": 1765800000.110214,
+      "finish": 1765800000.204517,
+      "duration": 0.09430289268493652,
+      "processing": 0.05129098892211914,
+      "date_start": "2026-12-15T15:00:00+03:00",
+      "date_finish": "2026-12-15T15:00:00+03:00",
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Корневой элемент ответа. Содержит поле dateSlots — массив дат со своим расписанием (подробное описание). Если таких дат в периоде нет, массив пустой. Даты без своего расписания метод не возвращает: в них действует недельный шаблон, его возвращает метод booking.v1.resource.slots.list"
+    },
+    {
+      "name": "total",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Количество дат в ответе"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/booking/resource/slots/booking-v1-resource-dateslots-list.html",
+  "executable": false,
+  "entityFields": [
+    "date",
+    "slots"
+  ],
+  "requestExample": {
+    "resourceId": 15,
+    "dateFrom": "2026-12-28",
+    "dateTo": "2027-01-10"
+  }
+}

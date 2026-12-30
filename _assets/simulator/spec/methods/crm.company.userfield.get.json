@@ -20,6 +20,9 @@
   "source": {
     "file": "api-reference/crm/companies/userfields/crm-company-userfield-get.md"
   },
+  "deprecated": {
+    "successor": "crm.company.field.custom.get"
+  },
   "resultExample": {
     "result": {
       "ID": "6997",
@@ -175,7 +178,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа, содержит информацию о полях пользовательского поля. Итоговый перечень полей зависит от типа поля, подробное описание полей можно найти в методе crm.company.userfield.add"
+      "description": "Корневой элемент ответа. Состав объекта описан ниже"
     },
     {
       "name": "time",

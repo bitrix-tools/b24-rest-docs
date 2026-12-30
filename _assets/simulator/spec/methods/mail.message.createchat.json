@@ -4,7 +4,7 @@
   "scope": "mail",
   "kind": "write",
   "title": "Создать чат из письма mail.message.createchat",
-  "permissions": "пользователь с доступом к почтовому ящику, где находится письмо",
+  "permissions": "пользователь с доступом к письму",
   "params": [
     {
       "name": "messageId",
@@ -51,14 +51,14 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Признак успешного выполнения операции"
+      "description": "Признак успешного выполнения. При успешном ответе всегда true"
     },
     {
       "name": "chatId",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Идентификатор созданного чата"
+      "description": "Идентификатор чата"
     },
     {
       "name": "messageId",
@@ -72,7 +72,17 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Признак, что чат уже существовал"
+      "description": "Был ли чат создан раньше. Возможные значения: - true — чат по письму уже существовал, метод добавил в него пользователя - false — метод создал новый чат",
+      "values": [
+        {
+          "value": "true",
+          "title": "чат по письму уже существовал, метод добавил в него пользователя"
+        },
+        {
+          "value": "false",
+          "title": "метод создал новый чат"
+        }
+      ]
     },
     {
       "name": "time",

@@ -5,79 +5,7 @@
   "kind": "write",
   "title": "Получить описание хранилища приложения disk.storage.getForApp",
   "permissions": "администратор",
-  "params": [
-    {
-      "name": "result",
-      "type": "array",
-      "base": "array",
-      "required": "unknown",
-      "description": "Массив с описанием полей хранилища",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "ID",
-      "type": "integer",
-      "base": "integer",
-      "required": "unknown",
-      "description": "Идентификатор хранилища"
-    },
-    {
-      "name": "NAME",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Имя хранилища"
-    },
-    {
-      "name": "CODE",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Символьный код хранилища"
-    },
-    {
-      "name": "MODULE_ID",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Идентификатор модуля, которому принадлежит хранилище"
-    },
-    {
-      "name": "ENTITY_TYPE",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Тип объекта, с которым связано хранилище"
-    },
-    {
-      "name": "ENTITY_ID",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Идентификатор объекта, с которым связано хранилище"
-    },
-    {
-      "name": "ROOT_OBJECT_ID",
-      "type": "integer",
-      "base": "integer",
-      "required": "unknown",
-      "description": "Идентификатор корневой папки хранилища"
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -108,15 +36,15 @@
   "returns": [
     {
       "name": "result",
-      "type": "array",
-      "base": "array",
+      "type": "object",
+      "base": "object",
       "required": "unknown",
-      "description": "Массив с описанием полей хранилища"
+      "description": "Объект с данными хранилища приложения"
     },
     {
       "name": "ID",
-      "type": "integer",
-      "base": "integer",
+      "type": "string",
+      "base": "string",
       "required": "unknown",
       "description": "Идентификатор хранилища"
     },
@@ -146,7 +74,7 @@
       "type": "string",
       "base": "string",
       "required": "unknown",
-      "description": "Тип объекта, с которым связано хранилище"
+      "description": "Тип объекта, с которым связано хранилище. Значение — restapp"
     },
     {
       "name": "ENTITY_ID",
@@ -157,8 +85,8 @@
     },
     {
       "name": "ROOT_OBJECT_ID",
-      "type": "integer",
-      "base": "integer",
+      "type": "string",
+      "base": "string",
       "required": "unknown",
       "description": "Идентификатор корневой папки хранилища"
     },

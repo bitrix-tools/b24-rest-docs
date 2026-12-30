@@ -11,14 +11,14 @@
       "type": "sale_paysystem.ID",
       "base": "any",
       "required": true,
-      "description": "Идентификатор платежной системы, для которой нужно получить настройки"
+      "description": "Идентификатор платежной системы, для которой нужно получить настройки. Получить идентификатор можно методом sale.paysystem.list. Платежная система должна работать на REST-обработчике, добавленном методом sale.paysystem.handler.add. Для платежных систем на системных обработчиках, например bill или cashondeliverycalc, метод вернет ошибку ACCESS_DENIED.…"
     },
     {
       "name": "PERSON_TYPE_ID",
       "type": "sale_person_type.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор типа плательщика, для которого нужно получить настройки. Для получения настроек по умолчанию передайте 0"
+      "description": "Идентификатор типа плательщика, для которого нужно получить настройки. Получить идентификатор можно методом sale.persontype.list. Передайте 0, чтобы получить общие настройки, которые действуют для всех типов плательщиков. Если для указанного типа плательщика отдельные настройки не заданы, метод вернет общие настройки"
     }
   ],
   "defs": {},
@@ -29,9 +29,26 @@
   },
   "resultExample": {
     "result": {
-      "REST_SERVICE_ID_IFRAME": "snum",
-      "REST_SERVICE_KEY_IFRAME": "skey",
-      "PS_WORK_MODE_IFRAME": "REGULAR"
+      "REST_SERVICE_ID": {
+        "TYPE": "VALUE",
+        "VALUE": "shop-001"
+      },
+      "REST_SERVICE_KEY": {
+        "TYPE": "VALUE",
+        "VALUE": "sk_live_7f3a"
+      },
+      "PAYMENT_ID": {
+        "TYPE": "PAYMENT",
+        "VALUE": "ACCOUNT_NUMBER"
+      },
+      "PAYMENT_SHOULD_PAY": {
+        "TYPE": "PAYMENT",
+        "VALUE": "SUM"
+      },
+      "PS_WORK_MODE": {
+        "TYPE": null,
+        "VALUE": null
+      }
     },
     "time": {
       "start": 1712135335.026931,
@@ -50,7 +67,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа. Ключами объекта являются коды параметров, указанные при добавлении обработчика через sale.paysystem.handler.add в параметре CODES. Значениями объекта являются значения параметров: - либо заполненные пользователем вручную при создании платежной системы - либо указанные при добавлении платежной системы через sale.paysystem.add - либо указанные при выполнении метода sale.pays…"
+      "description": "Настройки платежной системы. Ключи объекта — коды параметров из CODES, указанные при добавлении обработчика методом sale.paysystem.handler.add. Метод возвращает все коды из CODES, даже если значение для них не задано. Значение каждого ключа — объект с двумя полями: - TYPE — источник значения, например VALUE — значение задано строкой, PAYMENT — поле оплаты, ORDER — поле заказа.…"
     },
     {
       "name": "time",
@@ -63,12 +80,11 @@
   "page": "/api-reference/pay-system/sale-pay-system-settings-get.html",
   "executable": false,
   "entityFields": [
-    "PS_WORK_MODE_IFRAME",
-    "REST_SERVICE_ID_IFRAME",
-    "REST_SERVICE_KEY_IFRAME"
+    "TYPE",
+    "VALUE"
   ],
   "requestExample": {
-    "ID": 11,
+    "ID": 45,
     "PERSON_TYPE_ID": 1
   }
 }

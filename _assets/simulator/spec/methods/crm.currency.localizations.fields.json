@@ -1,0 +1,110 @@
+{
+  "$v": 1,
+  "method": "crm.currency.localizations.fields",
+  "scope": "crm",
+  "kind": "read",
+  "title": "Получить поля локализации валюты crm.currency.localizations.fields",
+  "permissions": "пользователь с доступом на чтение хотя бы одного объекта CRM",
+  "params": [],
+  "defs": {},
+  "requiredConvention": false,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/crm/currency/localizations/crm-currency-localizations-fields.md"
+  },
+  "resultExample": {
+    "result": {
+      "FULL_NAME": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Название"
+      },
+      "FORMAT_STRING": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Строка формата для вывода валюты"
+      },
+      "DEC_POINT": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Десятичная точка при выводе"
+      },
+      "THOUSANDS_VARIANT": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Разделитель тысяч при выводе"
+      },
+      "THOUSANDS_SEP": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Свой разделитель тысяч при выводе"
+      },
+      "DECIMALS": {
+        "type": "int",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Количество десятичных знаков"
+      },
+      "HIDE_ZERO": {
+        "type": "char",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Не показывать незначащие нули"
+      }
+    },
+    "time": {
+      "start": 1717659438.587025,
+      "finish": 1717659439.584851,
+      "duration": 0.997826099395752,
+      "processing": 0.05603790283203125,
+      "date_start": "2024-06-06T09:37:18+02:00",
+      "date_finish": "2024-06-06T09:37:19+02:00",
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": "unknown",
+      "description": "Объект со списком доступных полей в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}, где field_N — идентификатор поля объекта crmcurrencylocalization, а value — объект типа crmrestfielddescription. В type указан тип значения при записи. Метод crm.currency.localizations.get возвращает все значения строками, например \"DECIMALS\": \"2\""
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": "unknown",
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/crm/currency/localizations/crm-currency-localizations-fields.html",
+  "executable": false,
+  "requestExample": {}
+}

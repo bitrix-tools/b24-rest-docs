@@ -1,0 +1,85 @@
+{
+  "$v": 1,
+  "method": "humanresources.node.changeorder",
+  "scope": "humanresources",
+  "kind": "write",
+  "title": "Изменить порядок отдела humanresources.node.changeorder",
+  "permissions": "пользователь с правом «Редактирование отделов» или «Редактирование команд»",
+  "params": [
+    {
+      "name": "id",
+      "type": "integer",
+      "base": "integer",
+      "required": true,
+      "description": "Идентификатор отдела или команды, положительное число. Идентификатор можно получить методом humanresources.node.list"
+    },
+    {
+      "name": "direction",
+      "type": "integer",
+      "base": "integer",
+      "required": true,
+      "description": "Направление, в котором нужно передвинуть отдел или команду. Возможные значения: - -1 — выше, ближе к началу списка - 1 — ниже, ближе к концу списка",
+      "values": [
+        {
+          "value": "1",
+          "title": "выше, ближе к началу списка"
+        },
+        {
+          "value": "1",
+          "title": "ниже, ближе к концу списка"
+        }
+      ]
+    },
+    {
+      "name": "count",
+      "type": "integer",
+      "base": "integer",
+      "required": true,
+      "description": "На сколько позиций передвинуть, от 1 до 2147483647. Если позиций в этом направлении меньше, отдел или команда встанет первым или последним в списке. Если отдел или команда уже первые или последние, метод вернет true и порядок не изменит"
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/departments/node/humanresources-node-changeorder.md"
+  },
+  "resultExample": {
+    "result": {
+      "result": true
+    },
+    "time": {
+      "start": 1797330021,
+      "finish": 1797330021.512664,
+      "duration": 0.5126638412475586,
+      "processing": 0.4583420753479004,
+      "date_start": "2026-12-15T13:20:21+03:00",
+      "date_finish": "2026-12-15T13:20:21+03:00",
+      "operating_reset_at": 1797330621,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Корневой элемент ответа. Содержит объект с ключом result и значением true, если запрос выполнен, в том числе когда порядок не изменился"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/departments/node/humanresources-node-changeorder.html",
+  "executable": false,
+  "requestExample": {
+    "id": 44,
+    "direction": -1,
+    "count": 1
+  }
+}

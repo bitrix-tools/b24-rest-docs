@@ -1,0 +1,119 @@
+{
+  "$v": 1,
+  "method": "note.document.content.edit",
+  "scope": "note",
+  "kind": "write",
+  "title": "Изменить текст документа note.document.content.edit",
+  "permissions": "пользователь с доступом к модулю База знаний и правом «Редактирование» для нужного документа или базы знаний документа",
+  "params": [
+    {
+      "name": "id",
+      "type": "integer",
+      "base": "integer",
+      "required": true,
+      "description": "Идентификатор документа"
+    },
+    {
+      "name": "edits",
+      "type": "array",
+      "base": "array",
+      "required": true,
+      "description": "Массив от 1 до 50 замен (подробное описание). Передавайте либо edits, либо markdown",
+      "ref": "#/defs/editsFields"
+    },
+    {
+      "name": "markdown",
+      "type": "string",
+      "base": "string",
+      "required": true,
+      "description": "Новый текст документа целиком в Markdown, не больше 1 048 576 байт. Блоки из opaqueBlocks, которые новый текст сохраняет без изменений и в том же порядке, остаются как есть. Блоки, которых нет в новом тексте, удаляются. Изменить такой блок нельзя: метод вернет NOTE_CONTENT_BLOCK_UNSUPPORTED. Передавайте либо edits, либо markdown"
+    }
+  ],
+  "defs": {
+    "editsFields": {
+      "dynamic": {
+        "allowed": false,
+        "ufAllowed": true,
+        "note": "Пользовательские поля UF_* в схеме не описаны"
+      },
+      "fields": [
+        {
+          "name": "old",
+          "type": "string",
+          "base": "string",
+          "required": true,
+          "description": "Фрагмент актуального Markdown, который нужно заменить. Не может быть пустым или состоять из одних пробелов. При сравнении не учитываются пробелы и табуляция в конце строк, переводы строк приводятся к \\n. Если совпадений несколько, а replaceAll не передан или равен false, метод вернет NOTE_CONTENT_MATCH_AMBIGUOUS.…"
+        },
+        {
+          "name": "new",
+          "type": "string",
+          "base": "string",
+          "required": true,
+          "description": "Новый фрагмент Markdown"
+        },
+        {
+          "name": "replaceAll",
+          "type": "boolean",
+          "base": "boolean",
+          "required": false,
+          "description": "Заменить все вхождения old. По умолчанию false"
+        }
+      ]
+    }
+  },
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/note/document/note-document-content-edit.md"
+  },
+  "resultExample": {
+    "result": {
+      "item": {
+        "id": 42,
+        "changed": true,
+        "markdown": "# Глава 1\n\nНовый текст",
+        "lossless": true,
+        "opaqueBlocks": [],
+        "warnings": []
+      }
+    },
+    "time": {
+      "start": 1795591533,
+      "finish": 1795591533.411631,
+      "duration": 0.41163110733032227,
+      "processing": 0,
+      "date_start": "2026-11-25T10:25:33+03:00",
+      "date_finish": "2026-11-25T10:25:33+03:00",
+      "operating_reset_at": 1795592100,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "item",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Результат изменения документа (подробное описание)"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/note/document/note-document-content-edit.html",
+  "executable": false,
+  "requestExample": {
+    "id": 42,
+    "edits": [
+      {
+        "old": "Старый текст",
+        "new": "Новый текст",
+        "replaceAll": false
+      }
+    ]
+  }
+}

@@ -4,14 +4,14 @@
   "scope": "sale",
   "kind": "write",
   "title": "Получить поля и настройки свойства заказа для определенного типа свойств sale.property.getfieldsbytype",
-  "permissions": "администратор",
+  "permissions": "менеджер магазина",
   "params": [
     {
       "name": "type",
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Тип свойства заказа Возможные значения: - STRING - Y/N - NUMBER - ENUM - FILE - DATE - LOCATION - ADDRESS"
+      "description": "Тип свойства заказа Возможные значения: - STRING - Y/N - NUMBER - ENUM - FILE - DATE - LOCATION - ADDRESS — доступен при подключенном модуле location - PRODUCT_CATEGORIES - CONCRETE_PRODUCT"
     }
   ],
   "defs": {},
@@ -166,10 +166,10 @@
     },
     {
       "name": "property",
-      "type": "sale_order_property",
-      "base": "any",
+      "type": "object",
+      "base": "object",
       "required": false,
-      "description": "Описание полей и настроек свойства заказа для выбранного типа"
+      "description": "Объект в result: ключи — имена полей sale_order_property, значения — объекты rest_field_description с типом и признаками обязательности и изменяемости"
     },
     {
       "name": "time",

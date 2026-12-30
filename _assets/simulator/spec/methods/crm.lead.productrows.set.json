@@ -32,7 +32,7 @@
     "file": "api-reference/crm/leads/crm-lead-productrows-set.md"
   },
   "deprecated": {
-    "successor": null
+    "successor": "crm.lead.productrow.replace"
   },
   "resultExample": {
     "result": true,
@@ -74,7 +74,7 @@
         "QUANTITY": 10,
         "DISCOUNT_TYPE_ID": 1,
         "DISCOUNT_SUM": 100,
-        "TAX_RATE": 13,
+        "TAX_RATE": 22,
         "MEASURE_CODE": 796,
         "MEASURE_NAME": "шт",
         "SORT": 10
@@ -85,7 +85,7 @@
         "QUANTITY": 5,
         "DISCOUNT_TYPE_ID": 2,
         "DISCOUNT_RATE": 10,
-        "TAX_RATE": 10,
+        "TAX_RATE": 22,
         "MEASURE_CODE": 166,
         "MEASURE_NAME": "кг",
         "SORT": 20

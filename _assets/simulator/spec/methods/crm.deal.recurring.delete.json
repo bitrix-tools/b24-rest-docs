@@ -4,14 +4,14 @@
   "scope": "crm",
   "kind": "write",
   "title": "Удалить настройку шаблона регулярной сделки crm.deal.recurring.delete",
-  "permissions": "пользователь с правом «удаления» сделок",
+  "permissions": "пользователь с правом «удаления» сделки-шаблона",
   "params": [
     {
       "name": "id",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор настройки шаблона регулярной сделки. Идентификатор можно получить с помощью методов crm.deal.recurring.list или crm.deal.recurring.add"
+      "description": "Идентификатор настроек повторения ID, например 15. Идентификатор можно получить с помощью методов crm.deal.recurring.list или crm.deal.recurring.add"
     }
   ],
   "defs": {},

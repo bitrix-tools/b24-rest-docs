@@ -11,7 +11,7 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор SIP-регистрации. Идентификатор можно получить с помощью метода voximplant.sip.get"
+      "description": "Идентификатор SIP-регистрации. Идентификатор, например 150907, возвращают методы voximplant.sip.add и voximplant.sip.get для линий с типом cloud"
     }
   ],
   "defs": {},
@@ -45,60 +45,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект со статусом SIP-регистрации"
-    },
-    {
-      "name": "REG_ID",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор SIP-регистрации"
-    },
-    {
-      "name": "LAST_UPDATED",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Дата и время последнего обновления статуса SIP-регистрации"
-    },
-    {
-      "name": "ERROR_MESSAGE",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Текстовое описание ошибки регистрации"
-    },
-    {
-      "name": "STATUS_CODE",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Числовой код состояния или ошибки регистрации"
-    },
-    {
-      "name": "STATUS_RESULT",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Результат регистрации. Возможные значения: - success — SIP-регистрация успешно выполнена - error — при SIP-регистрации произошла ошибка - in_progress — SIP-регистрация выполняется в данный момент - wait — SIP-регистрация ожидает запуска",
-      "values": [
-        {
-          "value": "success",
-          "title": "SIP-регистрация успешно выполнена"
-        },
-        {
-          "value": "error",
-          "title": "при SIP-регистрации произошла ошибка"
-        },
-        {
-          "value": "in_progress",
-          "title": "SIP-регистрация выполняется в данный момент"
-        },
-        {
-          "value": "wait",
-          "title": "SIP-регистрация ожидает запуска"
-        }
-      ]
+      "description": "Объект со статусом SIP-регистрации (подробное описание)"
     },
     {
       "name": "time",

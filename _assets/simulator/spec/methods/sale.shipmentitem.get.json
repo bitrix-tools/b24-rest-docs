@@ -3,15 +3,15 @@
   "method": "sale.shipmentitem.get",
   "scope": "sale",
   "kind": "read",
-  "title": "Получить доступ к полям элемента sale.shipmentitem.get",
-  "permissions": "администратор",
+  "title": "Получить элемент табличной части отгрузки sale.shipmentitem.get",
+  "permissions": "менеджер магазина",
   "params": [
     {
       "name": "id",
       "type": "sale_order_shipment_item.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор элемента табличной части отгрузки"
+      "description": "Идентификатор элемента табличной части отгрузки. Можно получить методом sale.shipmentitem.list"
     }
   ],
   "defs": {},
@@ -47,14 +47,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа"
-    },
-    {
-      "name": "shipmentItem",
-      "type": "sale_order_shipment_item",
-      "base": "any",
-      "required": false,
-      "description": "Информация об элементе табличной части отгрузки"
+      "description": "Корневой элемент ответа (подробное описание)"
     },
     {
       "name": "time",

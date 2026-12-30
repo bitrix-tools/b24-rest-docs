@@ -10,8 +10,8 @@
       "name": "filter",
       "type": "object",
       "base": "object",
-      "required": "unknown",
-      "description": "Объект формата: - field_n — название поля, по которому будет отфильтрована выборка пользовательских полей - value_n — значение фильтра Все условия по отдельным полям соединяются с помощью AND. Смотрите ниже список доступных полей для фильтрации",
+      "required": false,
+      "description": "Объект формата: - field_n — поле для фильтрации - value_n — значение фильтра Без filter метод вернет все пользовательские поля предложений. Поле попадет в ответ, если подходит под все условия сразу (AND). Фильтр ищет только точное совпадение. Условия с префиксами >, <, !, % и с массивом значений метод пропускает без ошибки. Смотрите ниже список доступных полей для фильтрации",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -21,8 +21,8 @@
       "name": "order",
       "type": "object",
       "base": "object",
-      "required": "unknown",
-      "description": "Объект формата: - field_n — название поля, по которому будет произведена сортировка выборки элементов - value_n — значение типа string, равное: - ASC — сортировка по возрастанию - DESC — сортировка по убыванию Список доступных полей для сортировки: - ID — идентификатор пользовательского поля - FIELD_NAME — код пользовательского поля - USER_TYPE_ID — тип пользовательского поля - XML_ID — внешний ко…",
+      "required": false,
+      "description": "Объект формата: - field_n — поле для сортировки - value_n — значение типа string, равное: - ASC — сортировка по возрастанию - DESC — сортировка по убыванию Список доступных полей для сортировки: - ID — идентификатор пользовательского поля - FIELD_NAME — полное имя поля с префиксом UF_CRM_ - USER_TYPE_ID — тип пользовательского поля - XML_ID — внешний код - SORT — индекс сортировки По умолчанию:",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -30,10 +30,13 @@
     }
   ],
   "defs": {},
-  "requiredConvention": false,
+  "requiredConvention": true,
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/quote/user-field/crm-quote-user-field-list.md"
+  },
+  "deprecated": {
+    "successor": "crm.quote.field.custom.list"
   },
   "resultExample": {
     "result": [
@@ -273,23 +276,23 @@
   "returns": [
     {
       "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Корневой элемент ответа, содержит список пользовательских полей. Структура отдельно взятого пользовательского поля зависит от его типа. Поля EDIT_FORM_LABEL, LIST_COLUMN_LABEL, LIST_FILTER_LABEL, ERROR_MESSAGE, HELP_MESSAGE возвращаются в виде string при передаче filter.LANG"
+      "type": "object[]",
+      "base": "array",
+      "required": false,
+      "description": "Массив пользовательских полей предложений (подробное описание). Если подходящих полей нет — пустой массив []. Постраничной навигации у метода нет: все подходящие поля приходят одним ответом, параметр start не учитывается"
     },
     {
       "name": "total",
       "type": "integer",
       "base": "integer",
-      "required": "unknown",
-      "description": "Количество найденных пользовательских полей"
+      "required": false,
+      "description": "Количество найденных пользовательских полей. Совпадает с длиной массива result"
     },
     {
       "name": "time",
       "type": "time",
       "base": "object",
-      "required": "unknown",
+      "required": false,
       "description": "Информация о времени выполнения запроса"
     }
   ],

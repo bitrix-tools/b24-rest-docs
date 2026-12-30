@@ -3,15 +3,15 @@
   "method": "tasks.flow.Flow.activate",
   "scope": "task",
   "kind": "write",
-  "title": "Активировать/деактивировать поток tasks.flow.Flow.activate",
-  "permissions": "создатель или администратор потока",
+  "title": "Включить или выключить поток tasks.flow.Flow.activate",
+  "permissions": "администратор Битрикс24, создатель или администратор потока",
   "params": [
     {
       "name": "flowId",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор потока, который нужно включить или выключить. Получить идентификатор можно методом создания нового потока tasks.flow.Flow.create или методом получения задачи tasks.task.get для задачи из потока"
+      "description": "Идентификатор потока, который нужно включить или выключить. Идентификатор вернет метод tasks.flow.Flow.create при создании потока, а для задачи из потока — метод tasks.task.get"
     }
   ],
   "defs": {},
@@ -21,7 +21,15 @@
     "file": "api-reference/tasks/flow/tasks-flow-flow-activate.md"
   },
   "resultExample": {
-    "result": true
+    "result": true,
+    "time": {
+      "start": 1793956087,
+      "finish": 1793956087.677343,
+      "duration": 0.6773428916931152,
+      "processing": 0,
+      "date_start": "2026-11-06T12:08:07+03:00",
+      "date_finish": "2026-11-06T12:08:07+03:00"
+    }
   },
   "returns": [
     {
@@ -29,7 +37,14 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Успешность операции"
+      "description": "true — и когда поток включился, и когда выключился. Включен ли поток, покажет поле active метода tasks.flow.Flow.get"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
     }
   ],
   "page": "/api-reference/tasks/flow/tasks-flow-flow-activate.html",

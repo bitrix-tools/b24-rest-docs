@@ -4,22 +4,33 @@
   "scope": "crm",
   "kind": "write",
   "title": "Обновить системное дело crm.activity.update",
-  "permissions": "любой пользователь с правом на обновление дела",
+  "permissions": "любой пользователь с правом на изменение текущего элемента CRM, а при смене владельца — и нового элемента",
   "params": [
     {
       "name": "id",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Целочисленный идентификатор дела в таймлайне, например 999"
+      "description": "Целочисленный идентификатор дела в таймлайне, например 999. Получить идентификатор можно методом crm.activity.list"
     },
     {
       "name": "fields",
-      "type": "array",
-      "base": "array",
+      "type": "object",
+      "base": "object",
       "required": true,
-      "description": "Массив значений полей дела в виде структуры:",
+      "description": "Объект с изменяемыми полями дела (подробное описание). Пример структуры:",
       "ref": "#/defs/fieldsFields"
+    },
+    {
+      "name": "params",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Необязательные параметры обновления. Поле REGISTER_HISTORY_EVENT принимает Y — регистрировать событие в истории, N — не регистрировать. По умолчанию событие регистрируется",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
     }
   ],
   "defs": {
@@ -34,43 +45,87 @@
           "name": "OWNER_ID",
           "type": "integer",
           "base": "integer",
-          "required": true,
-          "description": "Идентификатор элемента CRM"
+          "required": false,
+          "description": "Идентификатор текущего элемента CRM. При обновлении переданное значение игнорируется"
         },
         {
           "name": "OWNER_TYPE_ID",
-          "type": "integer",
-          "base": "integer",
-          "required": true,
-          "description": "Идентификатор типа объекта CRM"
+          "type": "crm_enum_ownertype",
+          "base": "string",
+          "required": false,
+          "description": "Идентификатор типа текущего объекта CRM. При обновлении переданное значение игнорируется"
         },
         {
           "name": "TYPE_ID",
           "type": "crm_enum_activitytype",
           "base": "integer",
-          "required": true,
-          "description": "Тип дела"
+          "required": false,
+          "description": "Тип дела изменить нельзя. Переданное значение игнорируется"
         },
         {
           "name": "ASSOCIATED_ENTITY_ID",
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Идентификатор связанного с делом элемента"
+          "description": "Только для чтения. Переданное значение игнорируется"
         },
         {
           "name": "COMMUNICATIONS",
-          "type": "crm_activity_communication",
-          "base": "object",
-          "required": true,
-          "description": "Описание коммуникации"
+          "type": "crm_activity_communication[]",
+          "base": "array",
+          "required": false,
+          "description": "Массив коммуникаций. Если передан, должен содержать корректную коммуникацию. Пустой массив или список без корректных коммуникаций вызывает ошибку"
+        },
+        {
+          "name": "COMPLETED",
+          "type": "char",
+          "base": "char",
+          "required": false,
+          "description": "Признак завершения дела: Y — выполнено, N — не выполнено",
+          "flag": true
         },
         {
           "name": "DEADLINE",
           "type": "datetime",
           "base": "datetime",
           "required": false,
-          "description": "Дата и время срока исполнения дела. Поле напрямую не устанавливается, значение берётся из STARTTIME для звонка и встречи и из ENDTIME для задачи"
+          "description": "Напрямую не изменяется: переданное значение игнорируется"
+        },
+        {
+          "name": "FILES",
+          "type": "diskfile[]",
+          "base": "array",
+          "required": false,
+          "description": "Массив файлов. Для каждого файла передайте объект с FILE_ID — идентификатором файла на Диске"
+        },
+        {
+          "name": "PROVIDER_ID",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Провайдера дела изменить нельзя. Переданное значение игнорируется"
+        },
+        {
+          "name": "RESPONSIBLE_ID",
+          "type": "user",
+          "base": "integer",
+          "required": false,
+          "description": "Идентификатор ответственного пользователя. Не требуется при каждом обновлении"
+        },
+        {
+          "name": "SUBJECT",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Тема дела. Не требуется при каждом обновлении"
+        },
+        {
+          "name": "IS_INCOMING_CHANNEL",
+          "type": "char",
+          "base": "char",
+          "required": false,
+          "description": "Только для чтения. Переданное значение игнорируется",
+          "flag": false
         },
         {
           "name": "DESCRIPTION",
@@ -78,161 +133,6 @@
           "base": "string",
           "required": false,
           "description": "Текстовое описание дела"
-        },
-        {
-          "name": "DESCRIPTION_TYPE",
-          "type": "crm_enum_contenttype",
-          "base": "any",
-          "required": false,
-          "description": "Тип описания"
-        },
-        {
-          "name": "DIRECTION",
-          "type": "crm_enum_activitydirection",
-          "base": "any",
-          "required": false,
-          "description": "Направление дела: входящее/исходящее. Актуально для звонков и писем, для встреч не используется"
-        },
-        {
-          "name": "END_TIME",
-          "type": "datetime",
-          "base": "datetime",
-          "required": false,
-          "description": "Время завершения дела"
-        },
-        {
-          "name": "FILES",
-          "type": "diskfile",
-          "base": "any",
-          "required": false,
-          "description": "Добавленные в дело файлы"
-        },
-        {
-          "name": "LOCATION",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "Местоположение"
-        },
-        {
-          "name": "NOTIFY_TYPE",
-          "type": "crm_enum_activitynotifytype",
-          "base": "any",
-          "required": false,
-          "description": "Тип уведомления"
-        },
-        {
-          "name": "ORIGINATOR_ID",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "Идентификатор источника данных, используется только для привязки к внешнему источнику"
-        },
-        {
-          "name": "ORIGIN_ID",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "Идентификатор элемента в источнике данных, используется только для привязки к внешнему источнику"
-        },
-        {
-          "name": "ORIGIN_VERSION",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "Оригинальная версия, используется для защиты данных от случайного перетирания внешней системой. Если данные были импортированы и не изменялись во внешней системе, то такие данные могут быть редактированы в CRM без опасения, что следующая выгрузка приведет к перетиранию данных"
-        },
-        {
-          "name": "PRIORITY",
-          "type": "crm_enum_activitypriority",
-          "base": "any",
-          "required": false,
-          "description": "Приоритет"
-        },
-        {
-          "name": "PROVIDER_DATA",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "Дополнительные данные провайдера"
-        },
-        {
-          "name": "PROVIDER_GROUP_ID",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "Идентификатор группы провайдера"
-        },
-        {
-          "name": "PROVIDER_ID",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "Идентификатор провайдера"
-        },
-        {
-          "name": "PROVIDER_TYPE_ID",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "Идентификатор типа провайдера, статус из справочника"
-        },
-        {
-          "name": "PROVIDER_PARAMS",
-          "type": "object",
-          "base": "object",
-          "required": false,
-          "description": "Дополнительные параметры провайдера"
-        },
-        {
-          "name": "RESPONSIBLE_ID",
-          "type": "user",
-          "base": "integer",
-          "required": true,
-          "description": "Идентификатор пользователя, ответственного за дело"
-        },
-        {
-          "name": "SETTINGS",
-          "type": "object",
-          "base": "object",
-          "required": false,
-          "description": "Дополнительные настройки"
-        },
-        {
-          "name": "START_TIME",
-          "type": "datetime",
-          "base": "datetime",
-          "required": false,
-          "description": "Время начала выполнения дела"
-        },
-        {
-          "name": "STATUS",
-          "type": "crm_enum_activitystatus",
-          "base": "any",
-          "required": false,
-          "description": "Статус дела"
-        },
-        {
-          "name": "SUBJECT",
-          "type": "string",
-          "base": "string",
-          "required": false,
-          "description": "Дополнительное описание дела"
-        },
-        {
-          "name": "WEBDAV_ELEMENTS",
-          "type": "diskfile",
-          "base": "any",
-          "required": false,
-          "description": "Добавленные файлы. Устарел, сохраняется для совместимости"
-        },
-        {
-          "name": "IS_INCOMING_CHANNEL",
-          "type": "char",
-          "base": "char",
-          "required": false,
-          "description": "Флаг, говорящий дело создано из входящего канала или нет (Y/N)",
-          "flag": true
         }
       ]
     }
@@ -264,7 +164,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат операции. Возвращает true если дело успешно изменено, иначе — false"
+      "description": "Возвращает true, если дело успешно изменено. При ошибке метод возвращает ответ об ошибке, описание ошибки может быть пустым"
     },
     {
       "name": "time",
@@ -275,5 +175,12 @@
     }
   ],
   "page": "/api-reference/crm/timeline/activities/activity-base/crm-activity-update.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "id": 999,
+    "fields": {
+      "RESPONSIBLE_ID": 1,
+      "DESCRIPTION": "Новое описание дела"
+    }
+  }
 }

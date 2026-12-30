@@ -4,14 +4,14 @@
   "scope": "crm",
   "kind": "read",
   "title": "Получить поля воронки crm.category.fields",
-  "permissions": "любой пользователь",
+  "permissions": "администратор или интранет-пользователь, если подключен модуль intranet; без этого модуля — любой пользователь",
   "params": [
     {
       "name": "entityTypeId",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор системного или пользовательского типа объектов CRM, для которого нужно получить информацию о полях воронки"
+      "description": "Идентификатор системного или пользовательского типа объекта CRM, для которого нужно получить информацию о полях воронки. Тип объекта должен поддерживать воронки: список поддерживаемых объектов"
     }
   ],
   "defs": {},
@@ -19,6 +19,9 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/universal/category/crm-category-fields.md"
+  },
+  "deprecated": {
+    "successor": null
   },
   "resultExample": {
     "result": {
@@ -111,7 +114,14 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект со списком доступных полей в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}, где field_N – идентификатор поля объекта, а value — объект типа crmrestfielddescription"
+      "description": "Корневой объект результата. Содержит ключ fields"
+    },
+    {
+      "name": "fields",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект, где ключ — идентификатор поля воронки, а значение — его описание в формате crmrestfielddescription"
     },
     {
       "name": "time",

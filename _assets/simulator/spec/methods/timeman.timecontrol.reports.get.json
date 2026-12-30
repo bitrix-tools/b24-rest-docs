@@ -4,7 +4,7 @@
   "scope": "timeman",
   "kind": "read",
   "title": "Получить отчет о выявленных отсутствиях timeman.timecontrol.reports.get",
-  "permissions": "любой пользователь с правом просмотра отчетов",
+  "permissions": "> - руководитель отдела — для своих подчиненных",
   "params": [
     {
       "name": "USER_ID",
@@ -17,29 +17,29 @@
       "name": "MONTH",
       "type": "integer",
       "base": "integer",
-      "required": true,
-      "description": "Номер месяца"
+      "required": false,
+      "description": "Номер месяца от 1 до 12. Если параметр не передать или передать значение вне диапазона, метод возьмет текущий месяц"
     },
     {
       "name": "YEAR",
       "type": "integer",
       "base": "integer",
-      "required": true,
-      "description": "Год"
+      "required": false,
+      "description": "Год. Если параметр не передать, метод возьмет текущий год"
     },
     {
       "name": "IDLE_MINUTES",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Максимальное время отсутствия на рабочем месте, которое не учитывается как отсутствие. Параметр доступен руководителю и администратору. Если не указывать, используется время из настроек модуля"
+      "description": "Порог в минутах: отсутствия такой длительности и короче метод не включает в отчет. Параметр доступен руководителю и администратору. Если не указывать, используется время из настроек модуля"
     },
     {
       "name": "WORKDAY_HOURS",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Продолжительность рабочего дня в часах. По умолчанию — 8 часов"
+      "description": "Продолжительность рабочего дня в часах. По ней метод вычисляет недоработку за день"
     }
   ],
   "defs": {},
@@ -47,6 +47,99 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/timeman/timecontrol/timeman-timecontrol-reports-get.md"
+  },
+  "resultExample": {
+    "result": {
+      "report": {
+        "month_title": "Май",
+        "date_start": "2025-05-01T00:00:00+03:00",
+        "date_finish": "2025-05-31T23:59:59+03:00",
+        "days": [
+          {
+            "index": "20250526",
+            "day_title": "26.05.2025",
+            "workday_date_start": "2025-05-26T14:44:47+03:00",
+            "workday_date_finish": "2025-05-26T14:45:29+03:00",
+            "workday_complete": true,
+            "workday_time_leaks_user": 0,
+            "workday_time_leaks_final": 28758,
+            "workday_duration": 42,
+            "workday_duration_final": 42,
+            "workday_duration_config": 28800,
+            "reports": [
+              {
+                "id": "27",
+                "user_id": "3",
+                "type": "TM_START",
+                "date_start": "2025-05-26T14:44:47+03:00",
+                "date_finish": "2025-05-26T14:44:47+03:00",
+                "duration": 0,
+                "active": false,
+                "entry_id": "2237",
+                "report_type": "WORK",
+                "report_text": "Работал над проектом",
+                "system_text": null,
+                "source_start": "TM_EVENT",
+                "source_finish": "TM_EVENT",
+                "ip_start": "83.219.151.30",
+                "ip_finish": "83.219.151.30",
+                "ip_start_network": false,
+                "ip_finish_network": false
+              },
+              {
+                "id": "29",
+                "user_id": "3",
+                "type": "TM_PAUSE",
+                "date_start": "2025-05-26T14:45:05+03:00",
+                "date_finish": "2025-05-26T14:45:05+03:00",
+                "duration": 0,
+                "active": false,
+                "entry_id": "2237",
+                "report_type": "PRIVATE",
+                "report_text": "Обед",
+                "system_text": null,
+                "source_start": "TM_EVENT",
+                "source_finish": "TM_EVENT",
+                "ip_start": "192.168.1.15",
+                "ip_finish": "192.168.1.15",
+                "ip_start_network": {
+                  "ip": "192.168.1.15",
+                  "range": "192.168.0.0-192.168.255.255",
+                  "name": "Офис"
+                },
+                "ip_finish_network": {
+                  "ip": "192.168.1.15",
+                  "range": "192.168.0.0-192.168.255.255",
+                  "name": "Офис"
+                }
+              }
+            ],
+            "workday_time_leaks_real": 0
+          }
+        ]
+      },
+      "user": {
+        "id": 3,
+        "active": true,
+        "name": "Мария Ившина",
+        "first_name": "Мария",
+        "last_name": "Ившина",
+        "work_position": "IT-специалист",
+        "avatar": "http://test.bitrix24.com/upload/resize_cache/45749/7acf4ca766af5d8/main/c89/c89c6b73470635c/4R5A1256.png",
+        "personal_gender": "F",
+        "last_activity_date": "2025-05-29T17:15:56+03:00"
+      }
+    },
+    "time": {
+      "start": 1748528193.688745,
+      "finish": 1748528193.730104,
+      "duration": 0.04135894775390625,
+      "processing": 0.014277935028076172,
+      "date_start": "2025-05-29T17:16:33+03:00",
+      "date_finish": "2025-05-29T17:16:33+03:00",
+      "operating_reset_at": 1748528793,
+      "operating": 0
+    }
   },
   "returns": [
     {
@@ -108,6 +201,12 @@
   ],
   "page": "/api-reference/timeman/timecontrol/timeman-timecontrol-reports-get.html",
   "executable": false,
+  "entityFields": [
+    "date_finish",
+    "date_start",
+    "days",
+    "month_title"
+  ],
   "requestExample": {
     "USER_ID": 3,
     "MONTH": 5,

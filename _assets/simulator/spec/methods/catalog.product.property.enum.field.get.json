@@ -1,0 +1,137 @@
+{
+  "$v": 1,
+  "method": "catalog.product.property.enum.field.get",
+  "scope": "catalog",
+  "kind": "read",
+  "title": "Получить поле значения списочного свойства catalog.product.property.enum.field.get",
+  "permissions": "любой пользователь",
+  "params": [
+    {
+      "name": "name",
+      "type": "string",
+      "base": "string",
+      "required": true,
+      "description": "Имя поля, описание которого нужно получить. Доступные поля: - id — идентификатор значения - propertyId — идентификатор свойства - value — текст значения - def — признак значения по умолчанию - sort — индекс сортировки - xmlId — внешний код значения"
+    },
+    {
+      "name": "select",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Массив строк с именами свойств описания, которые нужно вернуть в ответе. Доступные значения: - name — имя поля - type — тип данных - title — заголовок - description — описание - validationRules — правила валидации - requiredGroups — группы обязательности - filterable — признак доступности в фильтре - sortable — признак доступности в сортировке - editable — признак редактируемости - editableGroups…",
+      "values": [
+        {
+          "value": "name",
+          "title": "имя поля"
+        },
+        {
+          "value": "type",
+          "title": "тип данных"
+        },
+        {
+          "value": "title",
+          "title": "заголовок"
+        },
+        {
+          "value": "description",
+          "title": "описание"
+        },
+        {
+          "value": "validationRules",
+          "title": "правила валидации"
+        },
+        {
+          "value": "requiredGroups",
+          "title": "группы обязательности"
+        },
+        {
+          "value": "filterable",
+          "title": "признак доступности в фильтре"
+        },
+        {
+          "value": "sortable",
+          "title": "признак доступности в сортировке"
+        },
+        {
+          "value": "editable",
+          "title": "признак редактируемости - editableGroups…"
+        }
+      ],
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/catalog/product-property-enum/catalog-product-property-enum-field-get.md"
+  },
+  "resultExample": {
+    "result": {
+      "item": {
+        "name": "xmlId",
+        "type": "string",
+        "requiredGroups": [
+          "add"
+        ],
+        "editableGroups": [
+          "add",
+          "update"
+        ]
+      }
+    },
+    "time": {
+      "start": 1794922621,
+      "finish": 1794922621.602802,
+      "duration": 0.602802038192749,
+      "processing": 0,
+      "date_start": "2026-11-17T16:37:01+03:00",
+      "date_finish": "2026-11-17T16:37:01+03:00",
+      "operating_reset_at": 1794923220,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с данными ответа"
+    },
+    {
+      "name": "result.item",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Описание поля. Свойства объекта зависят от select"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/catalog/product-property-enum/catalog-product-property-enum-field-get.html",
+  "executable": false,
+  "entityFields": [
+    "editableGroups",
+    "name",
+    "requiredGroups",
+    "type"
+  ],
+  "requestExample": {
+    "name": "xmlId",
+    "select": [
+      "name",
+      "type",
+      "requiredGroups",
+      "editableGroups"
+    ]
+  }
+}

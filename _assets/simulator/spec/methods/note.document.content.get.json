@@ -1,0 +1,70 @@
+{
+  "$v": 1,
+  "method": "note.document.content.get",
+  "scope": "note",
+  "kind": "read",
+  "title": "Получить актуальный текст документа note.document.content.get",
+  "permissions": "пользователь с доступом к модулю База знаний и правом «Просмотр» для базы знаний документа",
+  "params": [
+    {
+      "name": "id",
+      "type": "integer",
+      "base": "integer",
+      "required": true,
+      "description": "Идентификатор документа. Идентификатор можно получить методом note.document.tree.list"
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/note/document/note-document-content-get.md"
+  },
+  "resultExample": {
+    "result": {
+      "item": {
+        "id": 42,
+        "markdown": "# Глава 1\n\nТекст документа",
+        "lossless": true,
+        "opaqueBlocks": []
+      }
+    },
+    "time": {
+      "start": 1795591363,
+      "finish": 1795591363.867149,
+      "duration": 0.8671491146087644,
+      "processing": 0,
+      "date_start": "2026-11-25T10:22:43+03:00",
+      "date_finish": "2026-11-25T10:22:43+03:00",
+      "operating_reset_at": 1795591920,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "item",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Актуальное содержимое документа (подробное описание)"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/note/document/note-document-content-get.html",
+  "executable": false,
+  "entityFields": [
+    "id",
+    "lossless",
+    "markdown",
+    "opaqueBlocks"
+  ],
+  "requestExample": {
+    "id": 42
+  }
+}

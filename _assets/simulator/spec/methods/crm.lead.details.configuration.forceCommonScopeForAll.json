@@ -4,14 +4,14 @@
   "scope": "crm",
   "kind": "write",
   "title": "Установить общую карточку для всех пользователей crm.lead.details.configuration.forceCommonScopeForAll",
-  "permissions": "пользователь с правом «Разрешить изменять настройки» в CRM",
+  "permissions": "> - пользователь с правом «Разрешить изменять настройки» в CRM",
   "params": [
     {
       "name": "extras",
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Дополнительные параметры для выбора типа лида. Структура описана ниже",
+      "description": "Необязательный параметр для выбора типа лида. Структура описана ниже",
       "ref": "#/defs/extrasFields"
     }
   ],
@@ -28,7 +28,17 @@
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Тип лида. Возможные значения: - 1 - простой лид - 2 - повторный лид"
+          "description": "Тип лида. Возможные значения: - 1 — простой лид - 2 — повторный лид Если параметр не передан, используется карточка простого лида",
+          "values": [
+            {
+              "value": "1",
+              "title": "простой лид"
+            },
+            {
+              "value": "2",
+              "title": "повторный лид"
+            }
+          ]
         }
       ]
     }
@@ -39,7 +49,7 @@
     "file": "api-reference/crm/leads/custom-form/crm-lead-details-configuration-force-common-scope-for-all.md"
   },
   "deprecated": {
-    "successor": "crm.item.details.configuration.forceCommonScopeForAll"
+    "successor": "crm.lead.detailpagelayout.setcommonforall"
   },
   "resultExample": {
     "result": true,

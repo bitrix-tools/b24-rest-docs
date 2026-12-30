@@ -18,21 +18,7 @@
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Значения полей задачи. В параметре нужно передать хотя бы одно поле, иначе метод вернет ошибку. В метод можно передать параметр SE_PARAMETER — список объектов с дополнительными параметрами задачи. Возможные значения кодов CODE: - 1 — сроки определяются сроками подзадач - 2 — автоматически завершать задачу при завершении подзадач (и наоборот) - 3 — не завершать задачу без результата",
-      "values": [
-        {
-          "value": "1",
-          "title": "сроки определяются сроками подзадач"
-        },
-        {
-          "value": "2",
-          "title": "автоматически завершать задачу при завершении подзадач (и наоборот)"
-        },
-        {
-          "value": "3",
-          "title": "не завершать задачу без результата"
-        }
-      ],
+      "description": "Значения полей задачи, которые нужно изменить. Передавайте только изменяемые поля: непереданные поля сохраняют текущие значения. Неизвестные поля метод игнорирует. Если передать пустой объект {}, метод ничего не изменит и вернет задачу. В поле DEPENDS_ON передайте полный список идентификаторов задач, от которых зависит задача.…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -48,9 +34,10 @@
   "resultExample": {
     "result": {
       "task": {
-        "id": "8157",
+        "id": "11",
+        "parentId": null,
         "title": "Пример задачи",
-        "description": "",
+        "description": "Описание задачи",
         "mark": null,
         "priority": "1",
         "multitask": "N",
@@ -59,23 +46,23 @@
         "stageId": "0",
         "sprintId": null,
         "backlogId": null,
-        "createdBy": "503",
-        "createdDate": "2025-10-06T17:40:12+03:00",
-        "responsibleId": "503",
-        "changedBy": "503",
-        "changedDate": "2025-10-07T16:32:02+03:00",
-        "statusChangedBy": "503",
-        "closedBy": "0",
+        "createdBy": "1",
+        "createdDate": "2026-10-29T15:35:23+03:00",
+        "responsibleId": "1",
+        "changedBy": "1",
+        "changedDate": "2026-10-29T15:35:24+03:00",
+        "statusChangedBy": null,
+        "closedBy": null,
         "closedDate": null,
-        "activityDate": "2025-10-07T16:29:55+03:00",
+        "activityDate": "2026-10-29T15:35:24+03:00",
         "dateStart": null,
-        "deadline": "2025-12-31T23:59:00+03:00",
-        "startDatePlan": "2024-11-02T11:06:00+03:00",
-        "endDatePlan": "2024-11-02T19:06:00+03:00",
-        "guid": "{1a90e51d-5423-4c1e-b1a2-664a519b4612}",
+        "deadline": "2026-12-31T23:59:00+03:00",
+        "startDatePlan": null,
+        "endDatePlan": null,
+        "guid": "{aa8a90e4-69a4-453a-b384-76f1a95569a1}",
         "xmlId": null,
-        "commentsCount": "4",
-        "serviceCommentsCount": "4",
+        "commentsCount": null,
+        "serviceCommentsCount": null,
         "allowChangeDeadline": "N",
         "allowTimeTracking": "N",
         "taskControl": "N",
@@ -84,58 +71,48 @@
         "timeEstimate": "0",
         "timeSpentInLogs": null,
         "matchWorkTime": "N",
-        "forumTopicId": "1439",
-        "forumId": "11",
+        "forumTopicId": null,
+        "forumId": null,
         "siteId": "s1",
-        "subordinate": "Y",
+        "subordinate": "N",
         "exchangeModified": null,
         "exchangeId": null,
-        "outlookVersion": "8",
-        "viewedDate": "2025-10-07T16:30:34+03:00",
+        "outlookVersion": "2",
+        "viewedDate": null,
         "sorting": null,
         "durationFact": null,
         "isMuted": "N",
         "isPinned": "N",
         "isPinnedInGroup": "N",
         "flowId": null,
+        "chatId": 5747,
         "descriptionInBbcode": "Y",
         "status": "2",
-        "statusChangedDate": "2025-10-07T16:22:24+03:00",
-        "durationPlan": "0",
+        "statusChangedDate": "2026-10-29T15:35:24+03:00",
+        "durationPlan": null,
         "durationType": "days",
         "favorite": "N",
         "groupId": "0",
-        "auditors": [
-          "503",
-          "547"
-        ],
+        "auditors": [],
         "accomplices": [],
         "checklist": [],
         "group": [],
         "creator": {
-          "id": "503",
-          "name": "Мария Иванова",
-          "link": "/company/personal/user/503/",
-          "icon": "https://mysite.ru/b17053/resize_cache/45749/c0120a8d7c10d63c83e32398d1ec4d9e/main/c89/c89c6b7301880958ea704b5a8470635c/4R5A1256.png",
-          "workPosition": "Администратор"
+          "id": "1",
+          "name": "Иван Иванов",
+          "link": "/company/personal/user/1/",
+          "icon": "https://test.bitrix24.ru/upload/resize_cache/main/avatar.png",
+          "workPosition": null
         },
         "responsible": {
-          "id": "503",
-          "name": "Мария Иванова",
-          "link": "/company/personal/user/503/",
-          "icon": "https://mysite.ru/b17053/resize_cache/45749/c0120a8d7c10d63c83e32398d1ec4d9e/main/c89/c89c6b7301880958ea704b5a8470635c/4R5A1256.png",
-          "workPosition": "Администратор"
+          "id": "1",
+          "name": "Иван Иванов",
+          "link": "/company/personal/user/1/",
+          "icon": "https://test.bitrix24.ru/upload/resize_cache/main/avatar.png",
+          "workPosition": null
         },
         "accomplicesData": [],
-        "auditorsData": {
-          "547": {
-            "id": "547",
-            "name": "Елена",
-            "link": "/company/personal/user/547/",
-            "icon": "/bitrix/images/tasks/default_avatar.png",
-            "workPosition": "Юрист"
-          }
-        },
+        "auditorsData": [],
         "newCommentsCount": 0,
         "action": {
           "accept": false,
@@ -172,7 +149,7 @@
             "id": null,
             "copiedId": null,
             "entityId": null,
-            "userId": 503,
+            "userId": 1,
             "createdBy": null,
             "parentId": null,
             "title": "",
@@ -192,14 +169,14 @@
       }
     },
     "time": {
-      "start": 1759843922,
-      "finish": 1759843922.725389,
-      "duration": 0.7253890037536621,
+      "start": 1793277324,
+      "finish": 1793277324.579209,
+      "duration": 0.5792090892791748,
       "processing": 0,
-      "date_start": "2025-10-07T16:32:02+03:00",
-      "date_finish": "2025-10-07T16:32:02+03:00",
-      "operating_reset_at": 1759844522,
-      "operating": 0.4929828643798828
+      "date_start": "2026-10-29T15:35:24+03:00",
+      "date_finish": "2026-10-29T15:35:24+03:00",
+      "operating_reset_at": 1793277900,
+      "operating": 0.20716381072998047
     }
   },
   "returns": [
@@ -208,14 +185,14 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект с данными ответа"
+      "description": "Корневой элемент ответа"
     },
     {
       "name": "task",
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект с описанием задачи после выполнения операции"
+      "description": "Все поля задачи после изменения, включая непереданные. Описание полей задачи"
     },
     {
       "name": "time",

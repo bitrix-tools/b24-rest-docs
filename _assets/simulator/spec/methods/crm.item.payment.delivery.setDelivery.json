@@ -4,21 +4,21 @@
   "scope": "crm",
   "kind": "write",
   "title": "Перепривязать позицию доставки к другому документу crm.item.payment.delivery.setDelivery",
-  "permissions": "требуется право на изменение заказа оплаты",
+  "permissions": "пользователь с правом на изменение оплаты. Оплата не должна быть оплачена",
   "params": [
     {
       "name": "id",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор позиции доставки в оплате. Можно получить с помощью метода crm.item.payment.delivery.list"
+      "description": "Идентификатор позиции доставки в оплате. Получить его можно методом crm.item.payment.delivery.list — поле id в ответе"
     },
     {
       "name": "deliveryId",
       "type": "sale_order_shipment.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор доставки. Можно получить с помощью метода crm.item.delivery.list (ключ id)"
+      "description": "Идентификатор документа доставки. Получить его можно методом crm.item.delivery.list — поле id в ответе. Передавайте документ доставки из того же заказа, что и оплата. Метод не проверяет, что документ доставки существует: при несуществующем deliveryId он вернет true и запишет этот идентификатор в позицию"
     }
   ],
   "defs": {},
@@ -27,13 +27,24 @@
   "source": {
     "file": "api-reference/crm/universal/payment/delivery-in-payment/crm-item-payment-delivery-set-delivery.md"
   },
+  "resultExample": {
+    "result": true,
+    "time": {
+      "start": 1716296989.985067,
+      "finish": 1716296991.216063,
+      "duration": 1.2309961318969727,
+      "processing": 0.8141369819641113,
+      "date_start": "2024-05-21T16:09:49+03:00",
+      "date_finish": "2024-05-21T16:09:51+03:00"
+    }
+  },
   "returns": [
     {
       "name": "result",
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат операции"
+      "description": "true, если документ доставки в позиции заменен"
     },
     {
       "name": "time",

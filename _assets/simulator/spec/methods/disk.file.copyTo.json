@@ -4,7 +4,7 @@
   "scope": "disk",
   "kind": "write",
   "title": "Копировать файл в указанную папку disk.file.copyTo",
-  "permissions": "пользователь с правом «Чтение» для файла и правом «Добавление» для папки",
+  "permissions": "пользователь с правом «Чтение» и правом на скачивание файла, а также правом «Добавление» для целевой папки",
   "params": [
     {
       "name": "id",
@@ -45,8 +45,9 @@
       "CREATED_BY": "1269",
       "UPDATED_BY": "1269",
       "DELETED_BY": null,
-      "DOWNLOAD_URL": "https://test.bitrix24.ru/rest/download.json?auth=effc89690000071b006e2cf2000004f50000077d3d5d904ee6ccfc65bf287ca71f1fd6&token=disk%7CaWQ9OTAzNyZfPVhsRFgwaWJ2RTdLMXJlV1dhaEFPMEtoTjhVQ0s0MWNx%7CImRvd25sb2FkfGRpc2t8YVdROU9UQXpOeVpmUFZoc1JGZ3dhV0oyUlRkTE1YSmxWMWRoYUVGUE1FdG9UamhWUTBzME1XTnh8ZWZmYzg5NjkwMDAwMDcxYjAwNmUyY2YyMDAwMDA0ZjUwMDAwMDc3ZDNkNWQ5MDRlZTZjY2ZjNjViZjI4N2NhNzFmMWZkNiI%3D.fY5cpLbXwIiIO8X3NoiCzsMVAl2i6zegF4%2Bn86l0khg%3D",
-      "DETAIL_URL": "https://test.bitrix24.ru/company/personal/user/1269/disk/file/Папка/Папка в папке/picture.png"
+      "DOWNLOAD_URL": "https://test.bitrix24.ru/rest/download.json?...",
+      "DETAIL_URL": "https://test.bitrix24.ru/company/personal/user/1269/disk/file/Папка/Папка в папке/picture.png",
+      "IS_PASSWORD_PROTECTED": false
     },
     "time": {
       "start": 1770647749,
@@ -62,10 +63,10 @@
   "returns": [
     {
       "name": "result",
-      "type": "array",
-      "base": "array",
+      "type": "object",
+      "base": "object",
       "required": false,
-      "description": "Массив с полями файла"
+      "description": "Объект с данными созданной копии файла"
     },
     {
       "name": "ID",
@@ -205,7 +206,14 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Ссылка для открытия файла в интерфейсе"
+      "description": "Ссылка для открытия файла в интерфейсе. Для файлов из хранилищ приложений и других модулей, например чатов или CRM, приходит null"
+    },
+    {
+      "name": "IS_PASSWORD_PROTECTED",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Признак, что файл защищен паролем. Битрикс24 проверяет только документы Word, Excel и PowerPoint в форматах DOCX, XLSX, PPTX и похожих. Для остальных файлов и для документов, которые еще не проверены, приходит false"
     },
     {
       "name": "time",

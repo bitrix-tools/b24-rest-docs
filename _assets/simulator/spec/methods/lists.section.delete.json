@@ -25,7 +25,7 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Cимвольный код инфоблока. Код можно получить с помощью метода lists.get Необходимо указать хотя бы один из параметров: IBLOCK_ID или IBLOCK_CODE"
+      "description": "Символьный код инфоблока. Код можно получить с помощью метода lists.get Необходимо указать хотя бы один из параметров: IBLOCK_ID или IBLOCK_CODE"
     },
     {
       "name": "SECTION_ID",
@@ -39,7 +39,7 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Cимвольный код раздела. Код можно получить с помощью метода lists.section.get Необходимо указать хотя бы один из параметров: SECTION_ID или SECTION_CODE"
+      "description": "Символьный код раздела. Код можно получить с помощью метода lists.section.get Необходимо указать хотя бы один из параметров: SECTION_ID или SECTION_CODE"
     }
   ],
   "defs": {},

@@ -4,21 +4,21 @@
   "scope": "lists",
   "kind": "write",
   "title": "Получить идентификатор типа инфоблока lists.get.iblock.type.id",
-  "permissions": "пользователь с правом «Чтение» для списков",
+  "permissions": "пользователь с правом на чтение списка",
   "params": [
     {
       "name": "IBLOCK_ID",
       "type": "integer",
       "base": "integer",
-      "required": true,
-      "description": "Идентификатор инфоблока. Идентификатор можно получить с помощью метода lists.get"
+      "required": false,
+      "description": "Идентификатор списка или другого инфоблока. Обязателен, если не передан IBLOCK_CODE. Идентификатор можно получить из результата метода lists.add или методом lists.get"
     },
     {
       "name": "IBLOCK_CODE",
       "type": "string",
       "base": "string",
-      "required": true,
-      "description": "Cимвольный код инфоблока. Код можно получить с помощью метода lists.get Необходимо указать хотя бы один из параметров: IBLOCK_ID или IBLOCK_CODE"
+      "required": false,
+      "description": "Символьный код списка или другого инфоблока. Обязателен, если не передан IBLOCK_ID. Метод lists.add не создает списки с повторяющимся кодом, но инфоблоки, созданные другими способами, могут иметь одинаковый код. В этом случае метод возвращает тип первого найденного инфоблока. Код можно получить методом lists.get. Передайте только один из параметров"
     }
   ],
   "defs": {},
@@ -30,13 +30,13 @@
   "resultExample": {
     "result": "lists",
     "time": {
-      "start": 1764775444,
-      "finish": 1764775444.66342,
-      "duration": 0.6634199619293213,
+      "start": 1796745425,
+      "finish": 1796745425.699608,
+      "duration": 0.6996080875396729,
       "processing": 0,
-      "date_start": "2025-12-03T18:24:04+03:00",
-      "date_finish": "2025-12-03T18:24:04+03:00",
-      "operating_reset_at": 1764776044,
+      "date_start": "2026-12-08T18:57:05+03:00",
+      "date_finish": "2026-12-08T18:57:05+03:00",
+      "operating_reset_at": 1796746025,
       "operating": 0
     }
   },
@@ -46,7 +46,7 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Идентификатор типа инфоблока. Возвращает null, если инфоблок не найден или параметры неверны"
+      "description": "Идентификатор типа инфоблока, например lists, bitrix_processes или lists_socnet. Возвращает null, если список не найден, у пользователя нет права на его чтение или в IBLOCK_ID передано не число. Ошибку метод в этих случаях не возвращает"
     },
     {
       "name": "time",
@@ -57,5 +57,8 @@
     }
   ],
   "page": "/api-reference/lists/lists/lists-get-iblock-type-id.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "IBLOCK_ID": 253
+  }
 }

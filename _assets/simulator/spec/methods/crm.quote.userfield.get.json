@@ -3,7 +3,7 @@
   "method": "crm.quote.userfield.get",
   "scope": "crm",
   "kind": "read",
-  "title": "Получить пользовательское поле предложений по id crm.quote.userfield.get",
+  "title": "Получить пользовательское поле предложений по ID crm.quote.userfield.get",
   "permissions": "пользователь с правом чтения предложений",
   "params": [
     {
@@ -11,7 +11,7 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор пользовательского поля, привязанного к предложению. Идентификатор можно получить с помощью методов crm.quote.userfield.add или crm.quote.userfield.list"
+      "description": "Идентификатор пользовательского поля предложений. Идентификатор можно получить с помощью методов crm.quote.userfield.add или crm.quote.userfield.list"
     }
   ],
   "defs": {},
@@ -20,9 +20,12 @@
   "source": {
     "file": "api-reference/crm/quote/user-field/crm-quote-user-field-get.md"
   },
+  "deprecated": {
+    "successor": "crm.quote.field.custom.get"
+  },
   "resultExample": {
     "result": {
-      "ID": "6997",
+      "ID": "399",
       "ENTITY_ID": "CRM_QUOTE",
       "FIELD_NAME": "UF_CRM_HELLO_WORLD",
       "USER_TYPE_ID": "string",
@@ -175,7 +178,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа, содержит информацию о полях пользовательского поля. Итоговый перечень полей зависит от типа поля, подробное описание полей можно найти в методе crm.quote.userfield.add"
+      "description": "Описание пользовательского поля (подробное описание)"
     },
     {
       "name": "time",

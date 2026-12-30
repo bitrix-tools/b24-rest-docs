@@ -1,0 +1,158 @@
+{
+  "$v": 1,
+  "method": "log.blogcomment.get",
+  "scope": "log",
+  "kind": "read",
+  "title": "Получить комментарии к сообщению log.blogcomment.get",
+  "permissions": "пользователь с доступом на чтение сообщения",
+  "params": [
+    {
+      "name": "POST_ID",
+      "type": "integer",
+      "base": "integer",
+      "required": true,
+      "description": "Идентификатор сообщения Ленты новостей. Идентификатор сообщения можно получить с помощью метода log.blogpost.get"
+    },
+    {
+      "name": "FIRST_ID",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Метод вернет комментарии с идентификаторами больше указанного значения. Комментарии сортируются по возрастанию идентификатора. Если передать 0, метод вернет комментарии с начала списка по возрастанию идентификатора. Нельзя передавать вместе с LAST_ID"
+    },
+    {
+      "name": "LAST_ID",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Метод вернет комментарии с идентификаторами меньше указанного значения. Комментарии сортируются по убыванию идентификатора. Нельзя передавать вместе с FIRST_ID"
+    },
+    {
+      "name": "LIMIT",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Количество комментариев в ответе. Максимальное значение — 1000, большее значение заменяется на 1000. Если значение не передано или меньше 1, метод вернет 100 комментариев"
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/log/blogcomment/log-blogcomment-get.md"
+  },
+  "resultExample": {
+    "result": {
+      "COMMENTS": [
+        {
+          "id": 61,
+          "comment_id": 61,
+          "post_id": 319,
+          "parent_id": 0,
+          "author_id": 28,
+          "date": "2026-10-21T16:38:05+03:00",
+          "text": "Схема процесса во вложении",
+          "attach": [
+            10885
+          ]
+        },
+        {
+          "id": 59,
+          "comment_id": 59,
+          "post_id": 319,
+          "parent_id": 0,
+          "author_id": 28,
+          "date": "2026-10-21T16:37:30+03:00",
+          "text": "Поддерживаю идею",
+          "attach": [
+            10883
+          ]
+        },
+        {
+          "id": 57,
+          "comment_id": 57,
+          "post_id": 319,
+          "parent_id": 0,
+          "author_id": 28,
+          "date": "2026-10-21T16:37:27+03:00",
+          "text": "Первый комментарий",
+          "attach": []
+        }
+      ],
+      "FILES": {
+        "10883": {
+          "id": 10883,
+          "date": "2026-10-21T16:37:55+03:00",
+          "type": "file",
+          "name": "notes.txt",
+          "size": 37,
+          "image": false,
+          "authorId": 28,
+          "authorName": "Иван Иванов",
+          "urlPreview": null,
+          "urlShow": "https://test.bitrix24.ru/disk/downloadFile/10883/?&ncc=1&filename=notes.txt",
+          "urlDownload": "https://test.bitrix24.ru/disk/downloadFile/10883/?&ncc=1&filename=notes.txt"
+        },
+        "10885": {
+          "id": 10885,
+          "date": "2026-10-21T16:38:20+03:00",
+          "type": "image",
+          "name": "diagram.png",
+          "size": 70,
+          "image": {
+            "width": 1,
+            "height": 1
+          },
+          "authorId": 28,
+          "authorName": "Иван Иванов",
+          "urlPreview": "https://test.bitrix24.ru/disk/showFile/10885/?&ncc=1&width=640&height=640&signature=**signature**&ts=1792589900&filename=diagram.png",
+          "urlShow": "https://test.bitrix24.ru/disk/showFile/10885/?&ncc=1&ts=1792589900&filename=diagram.png",
+          "urlDownload": "https://test.bitrix24.ru/disk/downloadFile/10885/?&ncc=1&filename=diagram.png"
+        }
+      }
+    },
+    "time": {
+      "start": 1792589984,
+      "finish": 1792589984.324943,
+      "duration": 0.32494306564331055,
+      "processing": 0,
+      "date_start": "2026-10-21T16:39:44+03:00",
+      "date_finish": "2026-10-21T16:39:44+03:00",
+      "operating_reset_at": 1792590540,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Корневой объект ответа (подробное описание)"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/log/blogcomment/log-blogcomment-get.html",
+  "executable": false,
+  "entityFields": [
+    "attach",
+    "author_id",
+    "comment_id",
+    "date",
+    "id",
+    "parent_id",
+    "post_id",
+    "text"
+  ],
+  "requestExample": {
+    "POST_ID": 319,
+    "LAST_ID": 62,
+    "LIMIT": 3
+  }
+}

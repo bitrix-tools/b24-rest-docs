@@ -4,36 +4,36 @@
   "scope": "delivery",
   "kind": "write",
   "title": "Обновить услугу службы доставки sale.delivery.extra.service.update",
-  "permissions": "администратор",
+  "permissions": "администратор CRM",
   "params": [
     {
       "name": "ID",
       "type": "sale_delivery_extra_service.ID",
       "base": "any",
       "required": true,
-      "description": "Идентификатор услуги. Получить идентификаторы услуг службы доставки можно с помощью метода sale.delivery.extra.service.get"
+      "description": "Идентификатор услуги. Получить идентификатор можно методом sale.delivery.extra.service.get или из ответа sale.delivery.extra.service.add"
     },
     {
       "name": "NAME",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Название услуги"
+      "description": "Название услуги. Не может быть пустым"
     },
     {
       "name": "ACTIVE",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Индикатор активности услуги. Возможные значения: - Y — да - N — нет",
+      "description": "Признак активности услуги. Возможные значения: - Y — активна - N — неактивна Любое значение, кроме Y, сохраняется как N",
       "values": [
         {
           "value": "Y",
-          "title": "да"
+          "title": "активна"
         },
         {
           "value": "N",
-          "title": "нет"
+          "title": "неактивна"
         }
       ]
     },
@@ -42,7 +42,7 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Символьный код услуги"
+      "description": "Символьный код услуги. Должен быть уникальным в пределах службы доставки"
     },
     {
       "name": "SORT",
@@ -63,14 +63,14 @@
       "type": "double",
       "base": "number",
       "required": false,
-      "description": "Стоимость услуги в валюте службы доставки. Поле актуально только для услуг типа единичная услуга (checkbox) и количественная услуга (quantity)"
+      "description": "Стоимость услуги в валюте службы доставки. Используется для типов checkbox и quantity. Для типа enum не применяется. Если передать null, стоимость сбрасывается в null, пустая строка сохраняется как 0. Метод sale.delivery.extra.service.get после сброса работает без ошибки и возвращает PRICE: null"
     },
     {
       "name": "ITEMS",
-      "type": "object[]",
+      "type": "sale_delivery_extra_service_enum_item[]",
       "base": "array",
       "required": false,
-      "description": "Список доступных для выбора опций (подробное описание приведено ниже). Поле актуально только для услуг типа список (enum)",
+      "description": "Список вариантов для выбора (подробное описание). Используется для типа enum и заменяет весь список вариантов: варианты, которые не переданы, удаляются. Пустой список удаляет все варианты. Для типов checkbox и quantity не применяется",
       "ref": "#/defs/ITEMSFields"
     }
   ],
@@ -87,21 +87,21 @@
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Название опции списка"
+          "description": "Название варианта"
         },
         {
           "name": "CODE",
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Символьный код опции списка"
+          "description": "Символьный код варианта"
         },
         {
           "name": "PRICE",
           "type": "double",
           "base": "number",
           "required": false,
-          "description": "Стоимость услуги при выборе данной опции в валюте службы доставки"
+          "description": "Стоимость услуги при выборе этого варианта в валюте службы доставки. Если не передана, сохраняется null"
         }
       ]
     }
@@ -128,7 +128,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат обновления услуги"
+      "description": "Результат обновления услуги. При успешном обновлении true"
     },
     {
       "name": "time",

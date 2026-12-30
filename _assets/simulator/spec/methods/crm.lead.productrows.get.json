@@ -21,7 +21,7 @@
     "file": "api-reference/crm/leads/crm-lead-productrows-get.md"
   },
   "deprecated": {
-    "successor": null
+    "successor": "crm.lead.productrow.list"
   },
   "resultExample": {
     "result": [

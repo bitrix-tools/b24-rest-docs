@@ -18,7 +18,7 @@
       "type": "array",
       "base": "array",
       "required": true,
-      "description": "Массив реплик расшифровки",
+      "description": "Массив реплик расшифровки. Каждый элемент массива — объект с полями реплики",
       "ref": "#/defs/MESSAGESFields"
     },
     {

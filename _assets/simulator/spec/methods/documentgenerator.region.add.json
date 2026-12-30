@@ -35,28 +35,28 @@
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Идентификатор языка региона, например, ru"
+          "description": "Идентификатор языка региона, например ru. Если не передан, сохраняется null"
         },
         {
           "name": "formatDate",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Формат даты"
+          "description": "Формат даты, например DD.MM.YYYY. Если не передан, сохраняется null"
         },
         {
           "name": "formatDatetime",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Формат даты и времени"
+          "description": "Формат даты и времени, например DD.MM.YYYY HH:MI:SS. Если не передан, сохраняется null"
         },
         {
           "name": "formatName",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Шаблон полного имени, например, #LAST_NAME# #NAME# #SECOND_NAME#. Список возможных модификаторов: - #TITLE# — обращение - #NAME# — имя - #LAST_NAME# — фамилия - #SECOND_NAME# — отчество - #NAME_SHORT# — первая буква имени с точкой - #LAST_NAME_SHORT# — первая буква фамилии с точкой - #SECOND_NAME_SHORT# — первая буква отчества с точкой - Что такое модификаторы в шаблонах документов"
+          "description": "Шаблон полного имени, например #LAST_NAME# #NAME# #SECOND_NAME#. Если не передан, сохраняется null. Список возможных модификаторов: - #TITLE# — обращение - #NAME# — имя - #LAST_NAME# — фамилия - #SECOND_NAME# — отчество - #NAME_SHORT# — первая буква имени с точкой - #LAST_NAME_SHORT# — первая буква фамилии с точкой - #SECOND_NAME_SHORT# — первая буква отчества с точкой - Что такое модификаторы в ш…"
         },
         {
           "name": "phrases",

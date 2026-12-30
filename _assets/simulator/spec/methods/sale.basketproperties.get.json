@@ -3,15 +3,15 @@
   "method": "sale.basketproperties.get",
   "scope": "sale",
   "kind": "read",
-  "title": "Получить значение свойства корзины sale.basketproperties.get",
-  "permissions": "менеджер магазина",
+  "title": "Получить свойство позиции корзины sale.basketproperties.get",
+  "permissions": "пользователь с доступом к Интернет-магазину",
   "params": [
     {
       "name": "id",
       "type": "sale_basket_item_property.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор свойства элемента (позиции) корзины"
+      "description": "Идентификатор свойства позиции корзины. Его возвращает метод sale.basketproperties.add, найти свойство можно методом sale.basketproperties.list"
     }
   ],
   "defs": {},
@@ -28,18 +28,19 @@
         "id": 17,
         "name": "Артикул",
         "sort": 100,
-        "value": "123-456-789",
-        "xmlId": "bx_662a44cff2b81"
+        "value": "4653-4877",
+        "xmlId": "bx_6b1a627972130"
       }
     },
     "time": {
-      "start": 1714050273.999413,
-      "finish": 1714050274.990796,
-      "duration": 0.9913830757141113,
-      "processing": 0.17636895179748535,
-      "date_start": "2024-04-25T15:04:33+02:00",
-      "date_finish": "2024-04-25T15:04:34+02:00",
-      "operating": 0
+      "start": 1796891263,
+      "finish": 1796891263.234201,
+      "duration": 0.23420095443725586,
+      "processing": 0,
+      "date_start": "2026-12-10T11:27:43+03:00",
+      "date_finish": "2026-12-10T11:27:43+03:00",
+      "operating_reset_at": 1796891820,
+      "operating": 0.14027690887451172
     }
   },
   "returns": [
@@ -48,14 +49,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа"
-    },
-    {
-      "name": "basketProperty",
-      "type": "sale_basket_item_property",
-      "base": "any",
-      "required": false,
-      "description": "Объект с данными свойства элемента (позиции) корзины"
+      "description": "Корневой элемент ответа. Содержит ключ basketProperty (подробное описание)"
     },
     {
       "name": "time",

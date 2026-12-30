@@ -4,31 +4,21 @@
   "scope": "user",
   "kind": "write",
   "title": "Обновить данные пользователя user.update",
-  "permissions": "администратор",
+  "permissions": "пользователь с правом приглашения сотрудников или редактирования всех пользователей; пользователь с правом редактирования собственного профиля — только для своего профиля",
   "params": [
     {
       "name": "ID",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор пользователя"
+      "description": "Положительный идентификатор пользователя, данные которого нужно обновить"
     },
     {
       "name": "ACTIVE",
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Признак активности пользователя. Возможные значения: - Y — сотрудник активен, - N — сотрудник уволен",
-      "values": [
-        {
-          "value": "Y",
-          "title": "сотрудник активен"
-        },
-        {
-          "value": "N",
-          "title": "сотрудник уволен"
-        }
-      ]
+      "description": "Признак активности пользователя: - true или Y — работает - false или N — уволен Методы чтения user.get и user.current возвращают это поле как true или false"
     },
     {
       "name": "EMAIL",
@@ -63,7 +53,7 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Пол"
+      "description": "Пол: M — мужской, F — женский. Другие значения преобразуются в пустую строку"
     },
     {
       "name": "PERSONAL_PROFESSION",
@@ -81,17 +71,17 @@
     },
     {
       "name": "PERSONAL_BIRTHDAY",
-      "type": "string",
-      "base": "string",
+      "type": "date",
+      "base": "date",
       "required": false,
-      "description": "Дата рождения"
+      "description": "Дата рождения в формате ISO 8601, например 1990-05-14"
     },
     {
       "name": "PERSONAL_PHOTO",
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Фотография, передавайте массив из имени файла и строки с Bаse64",
+      "description": "Фотография, передавайте массив из имени файла и строки с Base64",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -221,28 +211,28 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "WORKFAX"
+      "description": "Рабочий факс"
     },
     {
       "name": "WORK_PAGER",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "WORKPAGER"
+      "description": "Рабочий пейджер"
     },
     {
       "name": "WORK_STREET",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "WORKSTREET"
+      "description": "Улица и дом по адресу компании"
     },
     {
       "name": "WORK_MAILBOX",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "WORKMAILBOX"
+      "description": "Почтовый ящик компании"
     },
     {
       "name": "WORK_CITY",
@@ -256,35 +246,35 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "WORKSTATE"
+      "description": "Область или край по адресу компании"
     },
     {
       "name": "WORK_ZIP",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "WORKZIP"
+      "description": "Почтовый индекс компании"
     },
     {
       "name": "WORK_COUNTRY",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "WORKCOUNTRY"
+      "description": "Страна по адресу компании"
     },
     {
       "name": "WORK_PROFILE",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "WORKPROFILE"
+      "description": "Направления деятельности компании"
     },
     {
       "name": "WORK_LOGO",
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "WORKLOGO",
+      "description": "Логотип компании. Массив данных файла",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -295,7 +285,7 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "WORKNOTES"
+      "description": "Дополнительные заметки о компании"
     },
     {
       "name": "UF_SKYPE_LINK",
@@ -313,10 +303,14 @@
     },
     {
       "name": "UF_DEPARTMENT",
-      "type": "string",
-      "base": "string",
+      "type": "integer[]",
+      "base": "array",
       "required": false,
-      "description": "Подразделения"
+      "description": "Идентификаторы подразделений пользователя, например [1, 2]. Один идентификатор можно передать без массива. Получить идентификаторы можно методом department.get",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
     },
     {
       "name": "UF_INTERESTS",
@@ -413,7 +407,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Успешность выполнения"
+      "description": "true, если метод выполнился без ошибки. Обновленный профиль в ответ не входит"
     },
     {
       "name": "time",

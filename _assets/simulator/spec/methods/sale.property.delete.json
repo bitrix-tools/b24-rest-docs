@@ -11,7 +11,7 @@
       "type": "sale_order_property.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор свойства заказа"
+      "description": "Идентификатор свойства заказа. Получить идентификатор можно методом sale.property.list"
     }
   ],
   "defs": {},
@@ -37,7 +37,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат удаления свойства"
+      "description": "true при успешном удалении свойства"
     },
     {
       "name": "time",

@@ -3,15 +3,15 @@
   "method": "imopenlines.crm.chat.user.add",
   "scope": "imopenlines",
   "kind": "write",
-  "title": "Добавить пользователя к существующему чату imopenlines.crm.chat.user.add",
-  "permissions": "любой пользователь с доступом к объекту CRM",
+  "title": "Добавить пользователя в чат объекта CRM imopenlines.crm.chat.user.add",
+  "permissions": "пользователь с правом чтения объекта CRM",
   "params": [
     {
       "name": "CRM_ENTITY_TYPE",
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Тип объекта CRM. Возможные значения: - lead — лид - deal — сделка - company — компания - contact — контакт",
+      "description": "Тип объекта CRM. Возможные значения: - lead — лид - deal — сделка - company — компания - contact — контакт Регистр значения не учитывается",
       "values": [
         {
           "value": "lead",
@@ -43,14 +43,14 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор пользователя или бота, которого нужно добавить в чат. Получить идентификатор пользователя позволяют методы user.get и user.search"
+      "description": "Идентификатор пользователя или бота, которого нужно добавить в чат. Пользователь должен быть активным, иметь право чтения объекта CRM и право «История разговора» на линию, к которой относится чат. Получить идентификатор пользователя позволяют методы user.get и user.search"
     },
     {
       "name": "CHAT_ID",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Идентификатор чата. По умолчанию используется последний чат, привязанный к объекту CRM. Получить идентификаторы чатов, привязанных к объекту CRM, можно методом imopenlines.crm.chat.get"
+      "description": "Идентификатор чата. Если параметр не передан, метод берет последний чат объекта CRM — тот же, который возвращает imopenlines.crm.chat.getLastId. Получить идентификаторы активных чатов объекта CRM можно методом imopenlines.crm.chat.get"
     }
   ],
   "defs": {},
@@ -72,6 +72,22 @@
       "operating": 0.16756796836853027
     }
   },
+  "returns": [
+    {
+      "name": "result",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Идентификатор чата, в который добавлен пользователь. Если CHAT_ID не передан и у объекта CRM нет чатов, метод вернет \"result\":0 и никого не добавит. Параметр USER_ID в этом случае не проверяется"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
   "page": "/api-reference/imopenlines/openlines/chats/imopenlines-crm-chat-user-add.html",
   "executable": false,
   "requestExample": {

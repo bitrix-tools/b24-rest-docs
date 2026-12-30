@@ -4,7 +4,7 @@
   "scope": "mail",
   "kind": "write",
   "title": "Создать сообщение Ленты новостей из письма mail.message.createfeedpost",
-  "permissions": "пользователь с доступом к почтовому ящику, где находится письмо",
+  "permissions": "пользователь с доступом к письму",
   "params": [
     {
       "name": "messageId",
@@ -18,7 +18,7 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Заголовок сообщения. Если не передан, используется тема письма"
+      "description": "Заголовок сообщения. Если не передан, используется тема письма. Если у письма нет темы — Post from email #<ID письма>"
     }
   ],
   "defs": {},
@@ -57,7 +57,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Признак успешного выполнения операции"
+      "description": "Признак успешного выполнения. При успешном ответе всегда true"
     },
     {
       "name": "postId",

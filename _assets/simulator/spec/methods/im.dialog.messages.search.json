@@ -3,22 +3,22 @@
   "method": "im.dialog.messages.search",
   "scope": "im",
   "kind": "write",
-  "title": "Найти сообщение в чате im.dialog.messages.search",
-  "permissions": "участник чата",
+  "title": "Найти сообщения в чате im.dialog.messages.search",
+  "permissions": "участник чата или пользователь с доступом к открытому чату",
   "params": [
     {
       "name": "CHAT_ID",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор чата, в котором выполняется поиск"
+      "description": "Идентификатор чата, в котором искать сообщения, — число без префикса chat. Его можно получить методом im.chat.get"
     },
     {
       "name": "SEARCH_MESSAGE",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Строка поиска по тексту сообщения. Поиск по этому параметру выполняется для строк длиной более 2 символов"
+      "description": "Текст, который нужно найти в сообщениях. Метод ищет только по строке длиннее 2 символов. Если передать 1–2 символа, метод вернет сообщения чата без фильтра по тексту"
     },
     {
       "name": "DATE_FROM",
@@ -39,14 +39,14 @@
       "type": "datetime",
       "base": "datetime",
       "required": false,
-      "description": "Поиск сообщений за конкретную дату в формате ISO 8601 (RFC3339). Если параметр передан, поиск выполняется в пределах суток от указанной даты"
+      "description": "Дата в формате ISO 8601 (RFC3339), за которую нужны сообщения. Если параметр передан, поиск выполняется в пределах суток от указанной даты"
     },
     {
       "name": "ORDER",
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Параметры сортировки. Поддерживаемое поле: - ID — сортировка по идентификатору сообщения, значения ASC или DESC По умолчанию: {\"ID\": \"DESC\"}",
+      "description": "Сортировка. Доступно одно поле: - ID — направление сортировки, значения ASC (по возрастанию) или DESC (по убыванию). Метод сортирует по дате создания сообщения, затем по id По умолчанию — {\"ID\": \"DESC\"}",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -57,14 +57,14 @@
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Количество возвращаемых сообщений. Значение по умолчанию: 50. Максимальное значение: 200"
+      "description": "Сколько сообщений вернуть. По умолчанию — 50. Максимальное значение — 200: большее метод уменьшает до 200, а 0 и отрицательное заменяет на 50"
     },
     {
       "name": "LAST_ID",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Идентификатор последнего сообщения из предыдущей выборки для пагинации"
+      "description": "Идентификатор последнего сообщения на предыдущей странице — поле id последнего элемента массива messages. Метод вернет сообщения, которые идут после него в порядке ORDER. Для первой страницы не передавайте"
     }
   ],
   "defs": {},
@@ -93,6 +93,8 @@
           "bot": false,
           "connector": false,
           "externalAuthId": "socservices",
+          "internalAccount": true,
+          "intranetUser": true,
           "status": "online",
           "idle": false,
           "lastActivityDate": "2026-02-13T14:27:33+03:00",
@@ -119,16 +121,39 @@
       "additionalMessages": [],
       "copilot": null,
       "stickers": [],
-      "reactions": [],
+      "reactions": [
+        {
+          "messageId": 33653,
+          "reactionCounters": {
+            "like": 1
+          },
+          "reactionUsers": {
+            "like": [
+              1
+            ]
+          },
+          "ownReactions": [
+            "like"
+          ]
+        }
+      ],
       "tariffRestrictions": {
         "isHistoryLimitExceeded": false
       },
-      "usersShort": [],
+      "usersShort": [
+        {
+          "id": 1,
+          "name": "Алекс",
+          "avatar": "https://cdn-ru.bitrix24.ru/path/avatar.jpg",
+          "color": "#df532d",
+          "type": "user"
+        }
+      ],
       "messages": [
         {
           "id": 33653,
-          "chatId": 2421,
-          "chat_id": 2421,
+          "chatId": 3,
+          "chat_id": 3,
           "authorId": 1,
           "author_id": 1,
           "date": "2026-02-13T14:28:00+03:00",
@@ -136,12 +161,15 @@
           "isSystem": false,
           "uuid": "18533186-232b-4423-8438-64501da182f5",
           "forward": null,
-          "params": [],
+          "params": {
+            "LIKE": [
+              1
+            ]
+          },
           "viewedByOthers": false,
           "block": null,
           "unread": false,
-          "viewed": true,
-          "viewedCount": 0
+          "viewed": true
         }
       ]
     },
@@ -162,70 +190,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа"
-    },
-    {
-      "name": "result.messages",
-      "type": "array",
-      "base": "array",
-      "required": false,
-      "description": "Массив найденных сообщений (подробное описание)"
-    },
-    {
-      "name": "result.users",
-      "type": "array",
-      "base": "array",
-      "required": false,
-      "description": "Пользователи, связанные с найденными сообщениями (подробное описание)"
-    },
-    {
-      "name": "result.files",
-      "type": "array",
-      "base": "array",
-      "required": false,
-      "description": "Файлы из найденных сообщений"
-    },
-    {
-      "name": "result.additionalMessages",
-      "type": "array",
-      "base": "array",
-      "required": false,
-      "description": "Дополнительные сообщения, связанные с найденными, например пересылаемые или цитируемые (подробное описание)"
-    },
-    {
-      "name": "result.copilot",
-      "type": "object",
-      "base": "object",
-      "required": false,
-      "description": "Данные BitrixGPT, если присутствуют в ответе. Может быть null"
-    },
-    {
-      "name": "result.stickers",
-      "type": "array",
-      "base": "array",
-      "required": false,
-      "description": "Стикеры, связанные с найденными сообщениями"
-    },
-    {
-      "name": "result.reactions",
-      "type": "array",
-      "base": "array",
-      "required": false,
-      "description": "Реакции на найденные сообщения (подробное описание)"
-    },
-    {
-      "name": "result.tariffRestrictions",
-      "type": "object",
-      "base": "object",
-      "required": false,
-      "description": "Информация о тарифных ограничениях истории. Содержит флаг isHistoryLimitExceeded — признак превышения лимита истории сообщений по тарифу"
-    },
-    {
-      "name": "result.usersShort",
-      "type": "array",
-      "base": "array",
-      "required": false,
-      "description": "Краткая информация о пользователях, поставивших реакции. Используется как дополняющий справочник к result.reactions.reactionUsers, содержит id, name, avatar"
+      "description": "Найденные сообщения и связанные с ними данные (подробное описание)"
     },
     {
       "name": "time",

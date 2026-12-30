@@ -11,17 +11,42 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор шаблона задачи. Идентификатор шаблона задачи можно получить при создании нового шаблона"
+      "description": "Идентификатор шаблона задачи. Идентификатор шаблона задачи можно получить при создании нового шаблона или методом получения списка шаблонов"
+    },
+    {
+      "name": "params",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Дополнительные параметры удаления. Поддерживает UNSAFE_DELETE_ONLY",
+      "ref": "#/defs/paramsFields"
     }
   ],
-  "defs": {},
+  "defs": {
+    "paramsFields": {
+      "dynamic": {
+        "allowed": false,
+        "ufAllowed": true,
+        "note": "Пользовательские поля UF_* в схеме не описаны"
+      },
+      "fields": [
+        {
+          "name": "UNSAFE_DELETE_ONLY",
+          "type": "boolean",
+          "base": "boolean",
+          "required": false,
+          "description": "При true шаблон удаляется окончательно, без перемещения в корзину. Параметр передается внутри объекта params и учитывается только при наличии права редактирования шаблона. Если этого права нет, параметр отбрасывается. Право удаления шаблона проверяется отдельно: без него метод возвращает false"
+        }
+      ]
+    }
+  },
   "requiredConvention": true,
   "confidence": "parsed",
   "source": {
     "file": "api-reference/tasks/template/tasks-template-delete.md"
   },
   "resultExample": {
-    "result": false,
+    "result": true,
     "time": {
       "start": 1773321767,
       "finish": 1773321767.317624,
@@ -39,7 +64,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Всегда возвращает false, за исключением ошибок передачи параметров. При этом система удаляет шаблон. Если шаблон не удален, нужно проверить права доступа пользователя"
+      "description": "true, если шаблон удален. false, если шаблон не удален: у пользователя нет права на удаление шаблона или шаблона с таким идентификатором нет"
     },
     {
       "name": "time",

@@ -1,0 +1,231 @@
+{
+  "$v": 1,
+  "method": "crm.form.embedding.get",
+  "scope": "crm",
+  "kind": "read",
+  "title": "Получить варианты размещения CRM-формы crm.form.embedding.get",
+  "permissions": "пользователь с правом на просмотр CRM-форм",
+  "params": [
+    {
+      "name": "id",
+      "type": "integer",
+      "base": "integer",
+      "required": true,
+      "description": "Идентификатор CRM-формы. Идентификатор можно получить методом crm.form.list"
+    },
+    {
+      "name": "variant",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Вариант размещения, который нужно вернуть. Если параметр не передан, метод возвращает все варианты. Возможные значения: - inline — форма встроена в страницу сайта - click — форма открывается по клику на кнопку или ссылку - auto — форма открывается автоматически через заданное время - link — публичная ссылка на форму",
+      "values": [
+        {
+          "value": "inline",
+          "title": "форма встроена в страницу сайта"
+        },
+        {
+          "value": "click",
+          "title": "форма открывается по клику на кнопку или ссылку"
+        },
+        {
+          "value": "auto",
+          "title": "форма открывается автоматически через заданное время"
+        },
+        {
+          "value": "link",
+          "title": "публичная ссылка на форму"
+        }
+      ]
+    },
+    {
+      "name": "buttonText",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Текст кнопки или ссылки, по которой открывается форма. Значение подставляется только в возвращаемый код и не сохраняется в форме. Используйте, если variant равно click. Если передан только buttonType, метод берет текст кнопки из настроек формы, а при его отсутствии — текст по умолчанию"
+    },
+    {
+      "name": "buttonType",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Вид элемента, по которому открывается форма. Значение подставляется только в возвращаемый код и не сохраняется в форме. Возможные значения: - button — кнопка - link — ссылка По умолчанию: button Используйте, если variant равно click",
+      "values": [
+        {
+          "value": "button",
+          "title": "кнопка"
+        },
+        {
+          "value": "link",
+          "title": "ссылка"
+        }
+      ]
+    },
+    {
+      "name": "delay",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Задержка автопоказа формы в секундах. Значение подставляется только в возвращаемый код и не сохраняется в форме. Допустимые значения перечислены в auto.options.delay ответа метода без параметра variant, например 3, 5, 7, 10, 15, 20, 25, 30, 40, 60, 120. Используйте, если variant равно auto"
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/crm/form/placement/crm-form-embedding-get.md"
+  },
+  "resultExample": {
+    "result": {
+      "item": {
+        "formActive": true,
+        "resourcesReady": true,
+        "publicUrl": "https://example.bitrix24site.ru/crm_form_nscnl/?telemetry_sign=v1%3A45%3Adirect_link.0960d174ab4aa87739668fbe63deae0a790b4f7254670a3b36d646588fa04242",
+        "inline": {
+          "code": "<script data-b24-form=\"inline/45/6el0zj\" data-b24-form-telemetry-sign=\"v1:45:site.d77c41d60d0649b2310bbe359cfd319772d16a2387b2e14f10c9e830ae76eb39\" data-skip-moving=\"true\">\n\t(function(w,d,u){\n\t\tvar s=d.createElement('script');s.async=true;s.src=u+'?'+(Date.now()/180000|0);\n\t\tvar h=d.getElementsByTagName('script')[0];h.parentNode.insertBefore(s,h);\n\t})(window,document,'https://cdn-ru.bitrix24.ru/b1234567/crm/form/loader_45.js');\n</script>",
+          "previewUrl": "https://test.bitrix24.ru/pub/form/45/6el0zj/?view=preview&preview=inline",
+          "settings": null,
+          "options": null
+        },
+        "click": {
+          "code": "<script data-b24-form=\"click/45/6el0zj\" data-b24-form-telemetry-sign=\"v1:45:site.d77c41d60d0649b2310bbe359cfd319772d16a2387b2e14f10c9e830ae76eb39\" data-skip-moving=\"true\">\n\t(function(w,d,u){\n\t\tvar s=d.createElement('script');s.async=true;s.src=u+'?'+(Date.now()/180000|0);\n\t\tvar h=d.getElementsByTagName('script')[0];h.parentNode.insertBefore(s,h);\n\t})(window,document,'https://cdn-ru.bitrix24.ru/b1234567/crm/form/loader_45.js');\n</script>",
+          "previewUrl": "https://test.bitrix24.ru/pub/form/45/6el0zj/?view=preview&preview=click",
+          "settings": {
+            "type": "panel",
+            "position": "right",
+            "vertical": "bottom",
+            "button": {
+              "use": false,
+              "text": null,
+              "font": null,
+              "align": null,
+              "plain": false,
+              "rounded": false,
+              "outlined": false,
+              "decoration": null,
+              "color": {
+                "text": null,
+                "textHover": null,
+                "background": null,
+                "backgroundHover": null
+              }
+            }
+          },
+          "options": {
+            "type": [
+              "popup",
+              "panel"
+            ],
+            "position": [
+              "left",
+              "center",
+              "right"
+            ],
+            "vertical": [
+              "bottom",
+              "top"
+            ],
+            "button": {
+              "font": [
+                "modern",
+                "classic",
+                "elegant"
+              ],
+              "align": [
+                "inline",
+                "left",
+                "center",
+                "right"
+              ]
+            }
+          }
+        },
+        "auto": {
+          "code": "<script data-b24-form=\"auto/45/6el0zj\" data-b24-form-telemetry-sign=\"v1:45:site.d77c41d60d0649b2310bbe359cfd319772d16a2387b2e14f10c9e830ae76eb39\" data-skip-moving=\"true\">\n\t(function(w,d,u){\n\t\tvar s=d.createElement('script');s.async=true;s.src=u+'?'+(Date.now()/180000|0);\n\t\tvar h=d.getElementsByTagName('script')[0];h.parentNode.insertBefore(s,h);\n\t})(window,document,'https://cdn-ru.bitrix24.ru/b1234567/crm/form/loader_45.js');\n</script>",
+          "previewUrl": "https://test.bitrix24.ru/pub/form/45/6el0zj/?view=preview&preview=auto",
+          "settings": {
+            "type": "popup",
+            "position": "center",
+            "vertical": "bottom",
+            "delay": 5
+          },
+          "options": {
+            "type": [
+              "popup",
+              "panel"
+            ],
+            "position": [
+              "left",
+              "center",
+              "right"
+            ],
+            "vertical": [
+              "bottom",
+              "top"
+            ],
+            "delay": [
+              3,
+              5,
+              7,
+              10,
+              15,
+              20,
+              25,
+              30,
+              40,
+              60,
+              120
+            ]
+          }
+        }
+      }
+    },
+    "time": {
+      "start": 1792593809,
+      "finish": 1792593809.843669,
+      "duration": 0.8436689376831055,
+      "processing": 0,
+      "date_start": "2026-10-21T17:43:29+03:00",
+      "date_finish": "2026-10-21T17:43:29+03:00",
+      "operating_reset_at": 1792594380,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с данными ответа"
+    },
+    {
+      "name": "item",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Варианты размещения формы. Состав зависит от параметра variant: - без variant — все варианты, подробное описание - с variant — один выбранный вариант, подробное описание"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/crm/form/placement/crm-form-embedding-get.html",
+  "executable": false,
+  "entityFields": [
+    "auto",
+    "click",
+    "formActive",
+    "inline",
+    "publicUrl",
+    "resourcesReady"
+  ],
+  "requestExample": {
+    "id": 45
+  }
+}

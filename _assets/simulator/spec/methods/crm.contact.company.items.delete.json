@@ -4,14 +4,14 @@
   "scope": "crm",
   "kind": "write",
   "title": "Очистить набор компаний, связанных с указанным контактом crm.contact.company.items.delete",
-  "permissions": "любой пользователь с правом «изменения» контактов",
+  "permissions": "пользователь с правом «Изменение» контакта",
   "params": [
     {
       "name": "id",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор контакта. Идентификатор можно получить с помощью методов crm.contact.list или crm.contact.add"
+      "description": "Идентификатор контакта. Должен быть больше 0. Идентификатор можно получить с помощью метода crm.item.list по entityTypeId = 3"
     }
   ],
   "defs": {},
@@ -19,6 +19,9 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/contacts/company/crm-contact-company-items-delete.md"
+  },
+  "deprecated": {
+    "successor": "crm.contact.update"
   },
   "resultExample": {
     "result": true,
@@ -37,7 +40,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Корневой элемент ответа. Содержит true в случае успеха"
+      "description": "Корневой элемент ответа. Содержит true в случае успеха. Метод возвращает true и в том случае, когда у контакта не было привязанных компаний. Для несуществующего id ответ тоже будет true, если проверка прав пройдена: существование контакта метод отдельно не проверяет"
     },
     {
       "name": "time",

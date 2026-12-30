@@ -11,7 +11,7 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Имя поля Follow-up, описание которого нужно получить. Доступные поля можно получить методом call.followup.field.list"
+      "description": "Имя поля Follow-up, например callId. Все имена вернет метод call.followup.field.list"
     },
     {
       "name": "select",
@@ -37,7 +37,7 @@
         "name": "callId",
         "type": "int",
         "title": "callId",
-        "description": "Bitrix24 call identifier (b_call.ID). Always present.",
+        "description": "Identifier of the follow-up: b_call.ID of a Bitrix24 call, or 10000000000 + id of a Sync meeting page (see source). Always present.",
         "filterable": false,
         "sortable": false,
         "multiple": false
@@ -67,7 +67,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект с описанием поля. Структура ответа зависит от select"
+      "description": "Объект с описанием поля. Состав объекта зависит от select"
     },
     {
       "name": "time",

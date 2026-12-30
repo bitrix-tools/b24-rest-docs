@@ -10,52 +10,186 @@
       "name": "type",
       "type": "string",
       "base": "string",
-      "required": "unknown",
+      "required": false,
       "description": "Тип календаря: - user — календарь пользователя - group — календарь группы - company_calendar — календарь компании"
     },
     {
       "name": "ownerId",
       "type": "integer",
       "base": "integer",
-      "required": "unknown",
+      "required": false,
       "description": "Идентификатор владельца календаря. Передавайте ownerId вместе с type. Значение параметра не влияет на список возвращаемых событий. Для календаря компании передайте значение 0"
     },
     {
       "name": "days",
       "type": "integer",
       "base": "integer",
-      "required": "unknown",
-      "description": "Число дней для выборки. По умолчанию — 60"
+      "required": false,
+      "description": "Число дней для выборки, начиная с текущей даты. По умолчанию — 60"
     },
     {
       "name": "forCurrentUser",
       "type": "boolean",
       "base": "boolean",
-      "required": "unknown",
+      "required": false,
       "description": "Вывод списка событий для текущего пользователя. По умолчанию — true"
     },
     {
       "name": "maxEventsCount",
       "type": "integer",
       "base": "integer",
-      "required": "unknown",
-      "description": "Максимальное число выводимых событий"
+      "required": false,
+      "description": "Максимальное число выводимых событий. По умолчанию ограничения нет"
     },
     {
       "name": "detailUrl",
       "type": "string",
       "base": "string",
-      "required": "unknown",
-      "description": "Ссылка URL календаря"
+      "required": false,
+      "description": "Шаблон ссылки на календарь, например /company/personal/user/#user_id#/calendar/. Метод подставит идентификатор текущего пользователя вместо #user_id#, отбросит часть ссылки после ? и добавит параметры события. Если параметр передан, у каждого события в ответе появится поле ~detailUrl со ссылкой на событие"
     }
   ],
   "defs": {},
-  "requiredConvention": false,
+  "requiredConvention": true,
   "confidence": "parsed",
   "source": {
     "file": "api-reference/calendar/calendar-event/calendar-event-get-nearest.md"
   },
-  "returns": [],
+  "resultExample": {
+    "result": [
+      {
+        "ID": "8373",
+        "PARENT_ID": "8373",
+        "ACTIVE": "Y",
+        "DELETED": "N",
+        "CAL_TYPE": "user",
+        "OWNER_ID": "1269",
+        "NAME": "Планерка отдела продаж",
+        "DATE_FROM": "11/20/2026 10:00:00 am",
+        "DATE_TO": "11/20/2026 11:00:00 am",
+        "ORIGINAL_DATE_FROM": null,
+        "DATE_FROM_TS_UTC": "1795147200",
+        "DATE_TO_TS_UTC": "1795150800",
+        "DT_SKIP_TIME": "N",
+        "DT_LENGTH": 3600,
+        "EVENT_TYPE": null,
+        "CREATED_BY": "1269",
+        "DATE_CREATE": "10/27/2026 07:14:36 pm",
+        "TIMESTAMP_X": "10/27/2026 07:14:36 pm",
+        "DESCRIPTION": "Обсуждаем план на неделю",
+        "DT_FROM": null,
+        "DT_TO": null,
+        "PRIVATE_EVENT": "",
+        "ACCESSIBILITY": "busy",
+        "IMPORTANCE": "normal",
+        "IS_MEETING": true,
+        "MEETING_STATUS": "H",
+        "MEETING_HOST": "1269",
+        "MEETING": {
+          "HOST_NAME": "Иван Иванов",
+          "NOTIFY": true,
+          "REINVITE": false,
+          "ALLOW_INVITE": false,
+          "HIDE_GUESTS": false,
+          "MEETING_CREATOR": 1269,
+          "LANGUAGE_ID": "ru",
+          "MAIL_FROM": ""
+        },
+        "LOCATION": "Переговорная 1",
+        "REMIND": [
+          {
+            "type": "min",
+            "count": 15
+          }
+        ],
+        "COLOR": "#9cbe1c",
+        "TEXT_COLOR": "",
+        "RRULE": "",
+        "EXDATE": "",
+        "DAV_XML_ID": "20261120T070000Z-1de13363db84ad6757cacd3954782b9f@your-domain.bitrix24.ru",
+        "G_EVENT_ID": "",
+        "DAV_EXCH_LABEL": "",
+        "CAL_DAV_LABEL": "",
+        "VERSION": "1",
+        "ATTENDEES_CODES": [
+          "U1269",
+          "U1271"
+        ],
+        "RECURRENCE_ID": null,
+        "RELATIONS": "",
+        "SECTION_ID": "157",
+        "SYNC_STATUS": null,
+        "UF_CRM_CAL_EVENT": null,
+        "UF_WEBDAV_CAL_EVENT": null,
+        "SECTION_DAV_XML_ID": null,
+        "DATE_FROM_FORMATTED": "Fri Nov 20 2026 10:00:00",
+        "DATE_TO_FORMATTED": "Fri Nov 20 2026 11:00:00",
+        "IS_DAYLIGHT_SAVING_TZ": "N",
+        "SECT_ID": "157",
+        "OPTIONS": null,
+        "ATTENDEE_LIST": [
+          {
+            "id": 1269,
+            "entryId": "8373",
+            "status": "H"
+          },
+          {
+            "id": 1271,
+            "entryId": "8375",
+            "status": "Q"
+          }
+        ],
+        "COLLAB_ID": null,
+        "attendeesEntityList": [
+          {
+            "entityId": "user",
+            "id": 1269
+          },
+          {
+            "entityId": "user",
+            "id": 1271
+          }
+        ],
+        "~DESCRIPTION": "Обсуждаем план на неделю",
+        "~USER_OFFSET_FROM": 0,
+        "~USER_OFFSET_TO": 0,
+        "DT_FROM_TS": 1795158000,
+        "DT_TO_TS": 1795161600,
+        "~URL": "https://your-domain.bitrix24.ru/company/personal/user/1269/calendar/?EVENT_ID=8373&EVENT_DATE=11%2F20%2F2026",
+        "~WEEK_DAY": "Пт",
+        "~FROM_TO_HTML": "11/20/2026,  10:00 am -  11:00 am",
+        "~detailUrl": "/company/personal/user/1269/calendar/?EVENT_ID=8373&EVENT_DATE=11%2F20%2F2026%2010%3A00%3A00%20am",
+        "TIMESTAMP_X_ISO": "2026-10-27T19:14:36+03:00",
+        "DATE_CREATE_ISO": "2026-10-27T19:14:36+03:00"
+      }
+    ],
+    "time": {
+      "start": 1793117687,
+      "finish": 1793117687.886115,
+      "duration": 0.8861150741577148,
+      "processing": 0,
+      "date_start": "2026-10-27T19:14:47+03:00",
+      "date_finish": "2026-10-27T19:14:47+03:00",
+      "operating_reset_at": 1793118240,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Массив будущих событий календаря (подробное описание). Если в периоде выборки событий нет, массив пустой"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
   "page": "/api-reference/calendar/calendar-event/calendar-event-get-nearest.html",
   "executable": false,
   "requestExample": {

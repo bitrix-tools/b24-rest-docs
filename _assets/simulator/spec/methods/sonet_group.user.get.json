@@ -1,7 +1,7 @@
 {
   "$v": 1,
   "method": "sonet_group.user.get",
-  "scope": "sonet",
+  "scope": "sonet_group",
   "kind": "read",
   "title": "Получить список участников группы sonetgroup.user.get",
   "permissions": "любой пользователь",
@@ -11,7 +11,7 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор рабочей группы или проекта. Идентификатор можно получить методом sonetgroup.get"
+      "description": "Положительный идентификатор рабочей группы или проекта. Идентификатор можно получить методом sonetgroup.get"
     }
   ],
   "defs": {},
@@ -52,35 +52,7 @@
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Массив участников группы или проекта"
-    },
-    {
-      "name": "USER_ID",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор участника"
-    },
-    {
-      "name": "ROLE",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Роль участника. Возможные значения: - A — владелец - E — модератор - K — участник",
-      "values": [
-        {
-          "value": "A",
-          "title": "владелец"
-        },
-        {
-          "value": "E",
-          "title": "модератор"
-        },
-        {
-          "value": "K",
-          "title": "участник"
-        }
-      ]
+      "description": "Массив объектов участников группы или проекта (описание полей)"
     },
     {
       "name": "time",

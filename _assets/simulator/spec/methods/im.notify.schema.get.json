@@ -5,30 +5,7 @@
   "kind": "read",
   "title": "Получить схему типов уведомлений im.notify.schema.get",
   "permissions": "любой пользователь",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Объект схемы уведомлений, ключ верхнего уровня — MODULE_ID. Структура объекта модуля подробно описана ниже",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -42,20 +19,54 @@
         "MODULE_ID": "tasks",
         "LIST": [
           {
-            "ID": "tasks|task_update",
-            "NAME": "Изменения задач"
+            "ID": "tasks|comment",
+            "NAME": "Новый комментарий к задаче"
+          },
+          {
+            "ID": "tasks|reminder",
+            "NAME": "Напоминание о задаче"
+          },
+          {
+            "ID": "tasks|manage",
+            "NAME": "Создание или изменение задачи"
+          },
+          {
+            "ID": "tasks|task_assigned",
+            "NAME": "Вас назначили исполнителем"
+          },
+          {
+            "ID": "tasks|task_expired_soon",
+            "NAME": "Задача почти просрочена"
+          }
+        ]
+      },
+      "rest": {
+        "NAME": "Маркетплейс",
+        "MODULE_ID": "rest",
+        "LIST": [
+          {
+            "ID": "rest|app_install",
+            "NAME": "Установлено новое приложение"
+          },
+          {
+            "ID": "rest|app_install_request",
+            "NAME": "Запрос на установку приложения"
+          },
+          {
+            "ID": "rest|vi_user_data_request",
+            "NAME": "Приложение запрашивает доступ к данным"
           }
         ]
       }
     },
     "time": {
-      "start": 1760000000,
-      "finish": 1760000000.1,
-      "duration": 0.1,
-      "processing": 0.04,
-      "date_start": "2026-03-03T10:00:00+03:00",
-      "date_finish": "2026-03-03T10:00:00+03:00",
-      "operating_reset_at": 1760030000,
+      "start": 1794317532,
+      "finish": 1794317532.176408,
+      "duration": 0.176408052444458,
+      "processing": 0,
+      "date_start": "2026-11-10T16:32:12+03:00",
+      "date_finish": "2026-11-10T16:32:12+03:00",
+      "operating_reset_at": 1794318120,
       "operating": 0
     }
   },
@@ -65,7 +76,7 @@
       "type": "object",
       "base": "object",
       "required": "unknown",
-      "description": "Объект схемы уведомлений, ключ верхнего уровня — MODULE_ID. Структура объекта модуля подробно описана ниже"
+      "description": "Объект, в котором ключ — код модуля, например tasks, а значение — описание модуля и его типов уведомлений (подробное описание)"
     },
     {
       "name": "time",

@@ -18,14 +18,14 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "URL записи на внешнем сервере. Если параметр передан, Битрикс24 скачивает файл по ссылке. Рекомендуется использовать только если файл доступен стабильно и быстро"
+      "description": "URL записи на внешнем сервере. Битрикс24 скачивает файл по ссылке. Если параметр передан, FILE_CONTENT не используется. Рекомендуется использовать только если файл доступен стабильно и быстро. Требования к ссылке: - схема http или https - все IP-адреса домена, IPv4 и IPv6, публичные.…"
     },
     {
       "name": "FILENAME",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Имя файла записи. Возможные расширения: - wav - mp3 В режиме RECORD_URL: - если FILENAME не передан, имя берется из URL"
+      "description": "Имя файла записи. Обязательный, если не передан RECORD_URL. Если передан FILE_CONTENT, возможные расширения: - wav - mp3 Если FILE_CONTENT не передан, расширение проверяется при загрузке файла по uploadUrl: допустимы только wav и mp3 Если передан RECORD_URL: - если FILENAME не передан, имя берется из URL - если расширение не mp3, wav или flac, оно заменяется по типу содержимого файла"
     },
     {
       "name": "FILE_CONTENT",
@@ -62,28 +62,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа"
-    },
-    {
-      "name": "FILE_ID",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор прикрепленного файла"
-    },
-    {
-      "name": "uploadUrl",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "URL загрузки файла, если FILE_CONTENT не был передан"
-    },
-    {
-      "name": "fieldName",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Имя поля для загрузки файла"
+      "description": "Корневой элемент ответа (подробное описание)"
     },
     {
       "name": "time",

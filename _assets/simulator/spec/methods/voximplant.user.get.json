@@ -11,7 +11,7 @@
       "type": "integer | integer[]",
       "base": "array",
       "required": true,
-      "description": "Идентификатор пользователя или массив идентификаторов пользователей. Получить идентификатор можно методом user.get",
+      "description": "Идентификатор пользователя или массив идентификаторов пользователей. Идентификаторы пользователей, к которым нет доступа по праву Настройки пользователя — Изменение, исключаются из запроса без ошибки. Ошибка ACCESS_DENIED возникает, только если исключены все идентификаторы. Для несуществующих пользователей записи в ответе не возвращаются, ошибки при этом нет.…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -62,66 +62,7 @@
       "type": "object[]",
       "base": "array",
       "required": false,
-      "description": "Массив настроек пользователей"
-    },
-    {
-      "name": "ID",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Идентификатор пользователя"
-    },
-    {
-      "name": "DEFAULT_LINE",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Номер исходящей линии по умолчанию. Может быть null"
-    },
-    {
-      "name": "PHONE_ENABLED",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Признак наличия SIP-аппарата. Возможные значения: - Y — SIP-аппарат у пользователя активирован - N — SIP-аппарат у пользователя не активирован",
-      "values": [
-        {
-          "value": "Y",
-          "title": "SIP-аппарат у пользователя активирован"
-        },
-        {
-          "value": "N",
-          "title": "SIP-аппарат у пользователя не активирован"
-        }
-      ]
-    },
-    {
-      "name": "SIP_SERVER",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Адрес сервера для подключения SIP-аппарата"
-    },
-    {
-      "name": "SIP_LOGIN",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Логин для подключения SIP-аппарата"
-    },
-    {
-      "name": "SIP_PASSWORD",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Пароль для подключения SIP-аппарата. Может быть null"
-    },
-    {
-      "name": "INNER_NUMBER",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Внутренний номер пользователя. Может быть null"
+      "description": "Массив настроек пользователей (подробное описание)"
     },
     {
       "name": "time",
@@ -141,11 +82,5 @@
     "SIP_LOGIN",
     "SIP_PASSWORD",
     "SIP_SERVER"
-  ],
-  "requestExample": {
-    "USER_ID": [
-      1269,
-      1271
-    ]
-  }
+  ]
 }

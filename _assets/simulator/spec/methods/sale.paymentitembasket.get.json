@@ -11,7 +11,7 @@
       "type": "sale_payment_item_basket.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор привязки элемента корзины к оплате"
+      "description": "Идентификатор привязки. Получить идентификатор можно методом sale.paymentitembasket.list"
     }
   ],
   "defs": {},
@@ -46,14 +46,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа"
-    },
-    {
-      "name": "paymentItemBasket",
-      "type": "sale_payment_item_basket",
-      "base": "any",
-      "required": false,
-      "description": "Информация о привязке элемента корзины к оплате"
+      "description": "Корневой элемент ответа. Содержит ключ paymentItemBasket — привязку (подробное описание)"
     },
     {
       "name": "time",

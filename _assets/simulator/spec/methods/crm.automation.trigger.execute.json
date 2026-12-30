@@ -4,28 +4,28 @@
   "scope": "crm",
   "kind": "write",
   "title": "Запустить выполнение триггера crm.automation.trigger.execute",
-  "permissions": "администратор с доступом к CRM в контексте приложения",
+  "permissions": "администратор",
   "params": [
     {
       "name": "CODE",
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Внутренний уникальный (в рамках приложения) идентификатор триггера. Должен соответствовать маске [a-z0-9\\.\\-_]"
+      "description": "Код триггера, который приложение передало при регистрации, например call_done"
     },
     {
       "name": "OWNER_TYPE_ID",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Тип объекта CRM по справочнику crm.enum.ownertype (Например, 1 — лид) Триггеры есть в лидах, сделках, предложениях, счетах и смарт-процессах"
+      "description": "Тип объекта CRM по справочнику crm.enum.ownertype, например 2 — сделка. Триггеры есть в лидах, сделках, предложениях, счетах и смарт-процессах. Если передать контакт или компанию, триггер сработает для связанных с ними объектов, например сделок"
     },
     {
       "name": "OWNER_ID",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор элемента"
+      "description": "Идентификатор объекта CRM, например сделки. Его возвращает метод crm.item.list"
     }
   ],
   "defs": {},
@@ -37,12 +37,12 @@
   "resultExample": {
     "result": true,
     "time": {
-      "start": 1718891973.429101,
-      "finish": 1718891986.721889,
-      "duration": 13.292788028717041,
-      "processing": 13.012810945510864,
-      "date_start": "2024-06-20T13:59:33+00:00",
-      "date_finish": "2024-06-20T13:59:46+00:00"
+      "start": 1790706808,
+      "finish": 1790706808.400356,
+      "duration": 0.4003560543060303,
+      "processing": 0,
+      "date_start": "2026-09-29T18:33:28+00:00",
+      "date_finish": "2026-09-29T18:33:28+00:00"
     }
   },
   "returns": [
@@ -51,7 +51,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Возвращает true в случае успешного запуска триггера"
+      "description": "true, если Битрикс24 принял событие триггера"
     },
     {
       "name": "time",
@@ -62,10 +62,5 @@
     }
   ],
   "page": "/api-reference/crm/automation/triggers/crm-automation-trigger-execute.html",
-  "executable": false,
-  "requestExample": {
-    "CODE": "c5u4m",
-    "OWNER_TYPE_ID": 2,
-    "OWNER_ID": 6
-  }
+  "executable": false
 }

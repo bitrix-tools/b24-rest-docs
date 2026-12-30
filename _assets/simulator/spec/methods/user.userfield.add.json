@@ -35,7 +35,7 @@
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Тип пользовательского поля. Возможные значения: - string — строка - integer — целое число - double — число - date — дата - datetime — дата со временем - boolean — Да / Нет - file — файл - enumeration — список - url — ссылка - address — адрес Google карты - money — деньги - iblock_section — Привязка к разделу инфоблока - iblock_element — Привязка к элементу инфоблока - employee — Привязка к пользов…",
+          "description": "Тип пользовательского поля. После создания тип изменить нельзя. Возможные значения: - string — строка - integer — целое число - double — число - date — дата - datetime — дата со временем - boolean — Да / Нет - file — файл - enumeration — список - url — ссылка - address — адрес Google карты - money — деньги - iblock_section — Привязка к разделу инфоблока - iblock_element — Привязка к элементу инфоб…",
           "values": [
             {
               "value": "string",
@@ -87,11 +87,7 @@
             },
             {
               "value": "iblock_element",
-              "title": "Привязка к элементу инфоблока"
-            },
-            {
-              "value": "employee",
-              "title": "Привязка к пользов…"
+              "title": "Привязка к элементу инфоб…"
             }
           ]
         },
@@ -111,27 +107,10 @@
         },
         {
           "name": "MULTIPLE",
-          "type": "boolean",
-          "base": "boolean",
+          "type": "string",
+          "base": "string",
           "required": false,
-          "description": "Является ли поле множественным. Возможные значения: - Y — да - N — нет",
-          "values": [
-            {
-              "value": "Y",
-              "title": "да"
-            },
-            {
-              "value": "N",
-              "title": "нет"
-            }
-          ]
-        },
-        {
-          "name": "MANDATORY",
-          "type": "boolean",
-          "base": "boolean",
-          "required": false,
-          "description": "Является ли пользовательское поле обязательным. Возможные значения: - Y — да - N — нет",
+          "description": "Является ли поле множественным. После создания изменить нельзя. Возможные значения: - Y — да - N — нет По умолчанию N",
           "values": [
             {
               "value": "Y",
@@ -145,27 +124,10 @@
         },
         {
           "name": "SHOW_FILTER",
-          "type": "boolean",
-          "base": "boolean",
+          "type": "string",
+          "base": "string",
           "required": false,
-          "description": "Показывать ли поле в фильтре списка. Возможные значения: - Y — да - N — нет",
-          "values": [
-            {
-              "value": "Y",
-              "title": "да"
-            },
-            {
-              "value": "N",
-              "title": "нет"
-            }
-          ]
-        },
-        {
-          "name": "SHOW_IN_LIST",
-          "type": "boolean",
-          "base": "boolean",
-          "required": false,
-          "description": "Показывать ли поле в списке. Возможные значения: - Y — да - N — нет",
+          "description": "Показывать ли поле в фильтре списка. Возможные значения: - Y — да. Метод сохраняет значение E — фильтр по маске, его возвращает user.userfield.list - N — нет По умолчанию N",
           "values": [
             {
               "value": "Y",
@@ -182,7 +144,14 @@
           "type": "object",
           "base": "object",
           "required": false,
-          "description": "Объект в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"} для передачи дополнительных настроек пользовательских полей. Настройки описаны ниже"
+          "description": "Дополнительные настройки поля. Набор зависит от типа USER_TYPE_ID (подробное описание)"
+        },
+        {
+          "name": "LIST",
+          "type": "object[]",
+          "base": "array",
+          "required": false,
+          "description": "Варианты значений для поля типа enumeration (подробное описание)"
         },
         {
           "name": "EDIT_FORM_LABEL",
@@ -235,15 +204,16 @@
     "file": "api-reference/user/userfields/user-userfield-add.md"
   },
   "resultExample": {
-    "result": 177,
+    "result": 6008111,
     "time": {
-      "start": 1747301035.550121,
-      "finish": 1747301037.514112,
-      "duration": 1.9639909267425537,
-      "processing": 0.5865437984466553,
-      "date_start": "2025-05-15T11:23:55+02:00",
-      "date_finish": "2025-05-15T11:23:57+02:00",
-      "operating": 0
+      "start": 1793288724,
+      "finish": 1793288724.469025,
+      "duration": 0.4690248966217041,
+      "processing": 0,
+      "date_start": "2026-10-29T18:45:24+03:00",
+      "date_finish": "2026-10-29T18:45:24+03:00",
+      "operating_reset_at": 1793289240,
+      "operating": 0.11251688003540039
     }
   },
   "returns": [

@@ -4,42 +4,8 @@
   "scope": "catalog",
   "kind": "read",
   "title": "Получить описание полей документа складского учета catalog.document.getFields",
-  "permissions": "пользователь с правом «Просмотр каталога товаров»",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Корневой элемент ответа",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "document",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Объект с описанием полей документа складского учета Объект в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}. Где field — идентификатор поля объекта catalog_document, а value — объект типа rest_field_description.",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "permissions": "пользователь с правом «Просмотр каталога товаров» или «Просмотр и выбор склада»",
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -154,13 +120,13 @@
       }
     },
     "time": {
-      "start": 1761727898,
-      "finish": 1761727898.554004,
-      "duration": 0.5540039539337158,
+      "start": 1793883495,
+      "finish": 1793883495.11103,
+      "duration": 0.11103010177612305,
       "processing": 0,
-      "date_start": "2025-10-29T11:51:38+03:00",
-      "date_finish": "2025-10-29T11:51:38+03:00",
-      "operating_reset_at": 1761728498,
+      "date_start": "2026-11-05T15:58:15+03:00",
+      "date_finish": "2026-11-05T15:58:15+03:00",
+      "operating_reset_at": 1793884080,
       "operating": 0
     }
   },
@@ -173,11 +139,11 @@
       "description": "Корневой элемент ответа"
     },
     {
-      "name": "document",
+      "name": "result.document",
       "type": "object",
       "base": "object",
       "required": "unknown",
-      "description": "Объект с описанием полей документа складского учета Объект в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}. Где field — идентификатор поля объекта catalog_document, а value — объект типа rest_field_description."
+      "description": "Объект в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}, где field — идентификатор поля объекта catalogdocument, а value — объект типа restfielddescription. Метаданные не все совпадают с поведением методов: createdBy, modifiedBy, dateCreate и dateModify отмечены как изменяемые, но catalog.document.add и catalog.document.update заполняют их сами и переданные значения пропускают"
     },
     {
       "name": "time",

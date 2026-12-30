@@ -20,6 +20,9 @@
   "source": {
     "file": "api-reference/crm/requisites/presets/crm-requisite-preset-get.md"
   },
+  "deprecated": {
+    "successor": null
+  },
   "resultExample": {
     "result": {
       "ID": "347",

@@ -25,7 +25,7 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор проверяемого действия: - 1 — добавить пункт ACTION_ADD - 2 — изменить пункт ACTION_MODIFY - 3 — удалить пункт ACTION_REMOVE - 4 — отметить выполнение ACTION_TOGGLE - 5 — переместить пункт ACTION_REORDER"
+      "description": "Идентификатор проверяемого действия: - 1 — добавить пункт ACTION_ADD, метод task.checklistitem.add - 2 — изменить пункт ACTION_MODIFY, метод task.checklistitem.update - 3 — удалить пункт ACTION_REMOVE, метод task.checklistitem.delete - 4 — отметить выполнение ACTION_TOGGLE, методы task.checklistitem.complete и task.checklistitem.renew - 5 — переместить пункт ACTION_REORDER, метод task.checklistite…"
     }
   ],
   "defs": {},
@@ -53,7 +53,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат проверки: - true — действие разрешено - false — действие не разрешено или переданы несуществующие идентификаторы"
+      "description": "Результат проверки: - true — действие разрешено - false — действие не разрешено Для несуществующего пункта или пункта другой задачи метод возвращает false, кроме проверки ACTIONID = 1. Администратор Битрикс24 получает true для любых значений TASKID, ITEMID и ACTIONID"
     },
     {
       "name": "time",

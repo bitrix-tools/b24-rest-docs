@@ -4,13 +4,13 @@
   "scope": "catalog",
   "kind": "read",
   "title": "Получить список правил округления цен по фильтру catalog.roundingRule.list",
-  "permissions": "администратор",
+  "permissions": "пользователь с правом «Просмотр каталога товаров» или «Управление типами цен»",
   "params": [
     {
       "name": "select",
       "type": "array",
       "base": "array",
-      "required": "unknown",
+      "required": false,
       "description": "Массив со списком полей, которые необходимо выбрать (смотрите поля объекта catalogroundingrule). Если массив не передан или же передан пустой массив, то будут выбраны все доступные поля правила округления цен",
       "dynamic": {
         "allowed": true,
@@ -21,7 +21,7 @@
       "name": "filter",
       "type": "object",
       "base": "object",
-      "required": "unknown",
+      "required": false,
       "description": "Объект для фильтрации выбранных правил округления цен в формате {\"field_1\": \"value_1\", ..., \"field_N\": \"value_N\"}. Возможные значения для field соответствуют полям объекта catalogroundingrule. Ключу можно задать дополнительный префикс, уточняющий поведение фильтра.…",
       "dynamic": {
         "allowed": true,
@@ -32,7 +32,7 @@
       "name": "order",
       "type": "object",
       "base": "object",
-      "required": "unknown",
+      "required": false,
       "description": "Объект для сортировки выбранных правил округления цен в формате {\"field_1\": \"order_1\", ... \"field_N\": \"order_N\"}. Возможные значения для field соответствуют полям объекта catalogroundingrule. Возможные значения для order: - asc — в порядке возрастания - desc — в порядке убывания",
       "values": [
         {
@@ -53,12 +53,12 @@
       "name": "start",
       "type": "integer",
       "base": "integer",
-      "required": "unknown",
+      "required": false,
       "description": "Параметр используется для управления постраничной навигацией. Размер страницы результатов всегда статичный — 50 записей. Чтобы выбрать вторую страницу результатов, передайте значение 50. Чтобы выбрать третью страницу результатов — значение 100 и так далее. Формула расчета значения параметра start: start = (N-1) * 50, где N — номер нужной страницы"
     }
   ],
   "defs": {},
-  "requiredConvention": false,
+  "requiredConvention": true,
   "confidence": "parsed",
   "source": {
     "file": "api-reference/catalog/rounding-rule/catalog-rounding-rule-list.md"
@@ -97,28 +97,28 @@
       "name": "result",
       "type": "object",
       "base": "object",
-      "required": "unknown",
+      "required": false,
       "description": "Корневой элемент ответа"
     },
     {
       "name": "roundingRules",
       "type": "catalog_rounding_rule[]",
       "base": "array",
-      "required": "unknown",
+      "required": false,
       "description": "Массив объектов с информацией о выбранных правилах округления цен"
     },
     {
       "name": "total",
       "type": "integer",
       "base": "integer",
-      "required": "unknown",
+      "required": false,
       "description": "Общее количество найденных записей"
     },
     {
       "name": "time",
       "type": "time",
       "base": "object",
-      "required": "unknown",
+      "required": false,
       "description": "Информация о времени выполнения запроса"
     }
   ],

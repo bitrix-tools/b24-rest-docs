@@ -11,7 +11,7 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Внутренний скоуп лендингов. Он не связан с REST-скоупом landing в названии метода. Значение scope должно соответствовать типу сайта (подробное описание)"
+      "description": "Внутренний параметр лендингов: тип сайтов, с которыми работает метод. Он не связан с REST-скоупом landing. Для страниц Базы знаний передайте KNOWLEDGE, для страниц Базы знаний группы — GROUP, регистр не важен. Без scope метод не найдет страницу Базы знаний и вернет ошибку ACCESS_DENIED. Для сайтов типов PAGE, STORE, SMN и VIBE параметр не нужен (подробное описание)"
     },
     {
       "name": "lid",
@@ -35,7 +35,7 @@
     "file": "api-reference/landing/page/methods/landing-landing-mark-delete.md"
   },
   "resultExample": {
-    "result": 2255,
+    "result": 350,
     "time": {
       "start": 1773785858,
       "finish": 1773785858.434948,

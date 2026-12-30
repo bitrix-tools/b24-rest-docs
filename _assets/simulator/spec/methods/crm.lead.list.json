@@ -11,7 +11,7 @@
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Массив содержит список полей, которые необходимо выбрать (смотрите поля лида crm-lead-fields). При выборке используйте маски: - \"\" - для выборки всех полей (без пользовательских и множественных) - \"UF\"- для выборки всех пользовательских полей (без множественных) Маски для выборки множественных полей нет.…",
+      "description": "Массив содержит список полей, которые необходимо выбрать (смотрите поля лида crm-lead-fields). При выборке используйте маски: - \"\" - для выборки всех полей (без пользовательских и множественных) - \"UF\"- для выборки всех пользовательских полей (без множественных) Маски для выборки множественных полей нет. Для выборки множественных полей укажите нужные в списке выбора: PHONE, EMAIL, WEB, IM.…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -23,6 +23,17 @@
       "base": "object",
       "required": false,
       "description": "Объект для фильтрации выбранных лидов в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}. Возможные значения для field соответствуют полям лида crm-lead-fields. Ключу может быть задан дополнительный префикс, уточняющий поведение фильтра.…",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    },
+    {
+      "name": "order",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект для сортировки выбранных лидов в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}, где: - field_N — поле лида из crm.lead.fields - value_N — направление сортировки: ASC — по возрастанию, DESC — по убыванию. Регистр не важен, другое значение сортирует по убыванию Например, {\"DATE_CREATE\": \"DESC\", \"ID\": \"ASC\"}. Без order лиды возвращаются по возрастанию ID",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -43,7 +54,134 @@
     "file": "api-reference/crm/leads/crm-lead-list.md"
   },
   "deprecated": {
-    "successor": "crm.item.list"
+    "successor": "crm.lead.list"
+  },
+  "resultExample": {
+    "result": [
+      {
+        "ID": "5",
+        "TITLE": "Лид 1",
+        "HONORIFIC": null,
+        "NAME": "Erasmus",
+        "SECOND_NAME": null,
+        "LAST_NAME": "Golden of Ireland",
+        "COMPANY_TITLE": null,
+        "COMPANY_ID": "0",
+        "CONTACT_ID": "2069",
+        "IS_RETURN_CUSTOMER": "N",
+        "BIRTHDATE": "",
+        "SOURCE_ID": "CALL",
+        "SOURCE_DESCRIPTION": null,
+        "STATUS_ID": "CONVERTED",
+        "STATUS_DESCRIPTION": null,
+        "POST": null,
+        "COMMENTS": null,
+        "CURRENCY_ID": "RUB",
+        "OPPORTUNITY": "15000.00",
+        "IS_MANUAL_OPPORTUNITY": "Y",
+        "HAS_PHONE": "Y",
+        "HAS_EMAIL": "Y",
+        "HAS_IMOL": "N",
+        "ASSIGNED_BY_ID": "1",
+        "CREATED_BY_ID": "1",
+        "MODIFY_BY_ID": "1",
+        "DATE_CREATE": "2021-05-31T15:10:16+03:00",
+        "DATE_MODIFY": "2021-11-26T18:56:13+03:00",
+        "DATE_CLOSED": "2021-07-16T16:43:44+03:00",
+        "STATUS_SEMANTIC_ID": "S",
+        "OPENED": "Y",
+        "ORIGINATOR_ID": null,
+        "ORIGIN_ID": null,
+        "MOVED_BY_ID": "1",
+        "MOVED_TIME": "2021-07-16T16:43:44+03:00",
+        "ADDRESS": "7677 Hollow Ridge Alley",
+        "ADDRESS_2": null,
+        "ADDRESS_CITY": null,
+        "ADDRESS_POSTAL_CODE": null,
+        "ADDRESS_REGION": null,
+        "ADDRESS_PROVINCE": null,
+        "ADDRESS_COUNTRY": "Indonesia",
+        "ADDRESS_COUNTRY_CODE": null,
+        "ADDRESS_LOC_ADDR_ID": "1",
+        "UTM_SOURCE": null,
+        "UTM_MEDIUM": null,
+        "UTM_CAMPAIGN": null,
+        "UTM_CONTENT": null,
+        "UTM_TERM": null,
+        "LAST_ACTIVITY_BY": "1",
+        "LAST_ACTIVITY_TIME": "2021-05-31T15:10:16+03:00",
+        "UF_CRM_1704817278": null,
+        "UF_CRM_1706782596092": null,
+        "UF_CRM_1708952993785": false
+      },
+      {
+        "ID": "6",
+        "TITLE": "Лид 2",
+        "HONORIFIC": null,
+        "NAME": "Ignacius",
+        "SECOND_NAME": null,
+        "LAST_NAME": "Slayny",
+        "COMPANY_TITLE": null,
+        "COMPANY_ID": "0",
+        "CONTACT_ID": "2070",
+        "IS_RETURN_CUSTOMER": "N",
+        "BIRTHDATE": "",
+        "SOURCE_ID": "CALL",
+        "SOURCE_DESCRIPTION": null,
+        "STATUS_ID": "CONVERTED",
+        "STATUS_DESCRIPTION": null,
+        "POST": null,
+        "COMMENTS": null,
+        "CURRENCY_ID": "RUB",
+        "OPPORTUNITY": "15000.00",
+        "IS_MANUAL_OPPORTUNITY": "Y",
+        "HAS_PHONE": "Y",
+        "HAS_EMAIL": "Y",
+        "HAS_IMOL": "N",
+        "ASSIGNED_BY_ID": "1",
+        "CREATED_BY_ID": "1",
+        "MODIFY_BY_ID": "1",
+        "DATE_CREATE": "2021-05-31T15:10:16+03:00",
+        "DATE_MODIFY": "2021-11-26T18:56:13+03:00",
+        "DATE_CLOSED": "2021-07-16T16:43:47+03:00",
+        "STATUS_SEMANTIC_ID": "S",
+        "OPENED": "Y",
+        "ORIGINATOR_ID": null,
+        "ORIGIN_ID": null,
+        "MOVED_BY_ID": "1",
+        "MOVED_TIME": "2021-07-16T16:43:47+03:00",
+        "ADDRESS": "35 Mosinee Street",
+        "ADDRESS_2": null,
+        "ADDRESS_CITY": null,
+        "ADDRESS_POSTAL_CODE": null,
+        "ADDRESS_REGION": null,
+        "ADDRESS_PROVINCE": null,
+        "ADDRESS_COUNTRY": "Japan",
+        "ADDRESS_COUNTRY_CODE": null,
+        "ADDRESS_LOC_ADDR_ID": "2",
+        "UTM_SOURCE": null,
+        "UTM_MEDIUM": null,
+        "UTM_CAMPAIGN": null,
+        "UTM_CONTENT": null,
+        "UTM_TERM": null,
+        "LAST_ACTIVITY_BY": "1",
+        "LAST_ACTIVITY_TIME": "2021-05-31T15:10:16+03:00",
+        "UF_CRM_1704817278": null,
+        "UF_CRM_1706782596092": null,
+        "UF_CRM_1708952993785": true
+      }
+    ],
+    "next": 50,
+    "total": 654,
+    "time": {
+      "start": 1718292234.554781,
+      "finish": 1718292234.657739,
+      "duration": 0.10295796394348145,
+      "processing": 0.05574321746826172,
+      "date_start": "2024-06-13T18:23:54+03:00",
+      "date_finish": "2024-06-13T18:23:54+03:00",
+      "operating": 0
+    }
   },
   "returns": [
     {
@@ -51,7 +189,7 @@
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Корневой элемент ответа. Содержит массив из объектов, содержащих информацию о полях сделок. Стоит учитывать, что структура полей может быть изменена из-за параметра select. Для получения информации о структуре лида смотрите метод crm.lead.get"
+      "description": "Корневой элемент ответа. Содержит массив объектов с полями лидов. Набор полей зависит от параметра select. Для получения информации о структуре лида смотрите метод crm.lead.get"
     },
     {
       "name": "total",
@@ -65,7 +203,7 @@
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Содержит значение, которое нужно передать в следующий запрос в параметр start, чтобы получить следующую порцию данных. Параметр next появляется в ответе, если количество элементов, соответствующих вашему запросу, превышает значение 50"
+      "description": "Содержит значение, которое нужно передать в следующий запрос в параметр start, чтобы получить следующую порцию данных. Параметр next приходит, только если после текущей страницы остались лиды"
     },
     {
       "name": "time",
@@ -83,6 +221,7 @@
     "ADDRESS_CITY",
     "ADDRESS_COUNTRY",
     "ADDRESS_COUNTRY_CODE",
+    "ADDRESS_LOC_ADDR_ID",
     "ADDRESS_POSTAL_CODE",
     "ADDRESS_PROVINCE",
     "ADDRESS_REGION",
@@ -93,13 +232,27 @@
     "COMPANY_TITLE",
     "CONTACT_ID",
     "CONTACT_IDS",
+    "CREATED_BY_ID",
     "CURRENCY_ID",
+    "DATE_CLOSED",
+    "DATE_CREATE",
+    "DATE_MODIFY",
     "EMAIL",
+    "HAS_EMAIL",
+    "HAS_IMOL",
+    "HAS_PHONE",
     "HONORIFIC",
+    "ID",
     "IM",
     "IS_MANUAL_OPPORTUNITY",
+    "IS_RETURN_CUSTOMER",
+    "LAST_ACTIVITY_BY",
+    "LAST_ACTIVITY_TIME",
     "LAST_NAME",
     "LINK",
+    "MODIFY_BY_ID",
+    "MOVED_BY_ID",
+    "MOVED_TIME",
     "NAME",
     "OPENED",
     "OPPORTUNITY",
@@ -112,8 +265,12 @@
     "SOURCE_ID",
     "STATUS_DESCRIPTION",
     "STATUS_ID",
+    "STATUS_SEMANTIC_ID",
     "TITLE",
     "UF_...",
+    "UF_CRM_1704817278",
+    "UF_CRM_1706782596092",
+    "UF_CRM_1708952993785",
     "UTM_CAMPAIGN",
     "UTM_CONTENT",
     "UTM_MEDIUM",
@@ -121,11 +278,36 @@
     "UTM_TERM",
     "WEB"
   ],
+  "requestExample": {
+    "select": [
+      "*",
+      "UF_*"
+    ],
+    "start": 50,
+    "filter": {
+      "=OPPORTUNITY": 15000
+    },
+    "order": {
+      "STATUS_ID": "ASC"
+    }
+  },
   "datasetHint": {
     "entity": "leads",
     "count": 25,
     "idFrom": 1,
     "idTo": 25,
-    "runnableExample": {}
+    "runnableExample": {
+      "select": [
+        "*",
+        "UF_*"
+      ],
+      "start": 50,
+      "filter": {
+        "=OPPORTUNITY": 15000
+      },
+      "order": {
+        "STATUS_ID": "ASC"
+      }
+    }
   }
 }

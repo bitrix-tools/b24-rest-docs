@@ -11,21 +11,31 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Номер внешней линии. Номер можно получить методом telephony.externalLine.get"
+      "description": "Номер внешней линии. Номер можно получить методом telephony.externalLine.get. Пробелы в начале и конце удаляются. Приложение изменяет только свои линии, вебхук — только линии, добавленные через входящий вебхук"
     },
     {
       "name": "NAME",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Новое название внешней линии"
+      "description": "Новое название внешней линии. Если параметр не передан, название не меняется"
     },
     {
       "name": "CRM_AUTO_CREATE",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Автосоздание объекта CRM при исходящих звонках. Возможные значения: Y — включено N — выключено"
+      "description": "Автосоздание объекта CRM, когда сотрудник звонит через эту линию на номер из карточки CRM. Флаг не влияет на метод telephony.externalCall.register, в нем объект CRM создается по параметру CRM_CREATE. Возможные значения: - Y — включено - N — выключено Любое значение, кроме Y, сохраняется как N. Если параметр не передан, значение не меняется",
+      "values": [
+        {
+          "value": "Y",
+          "title": "включено"
+        },
+        {
+          "value": "N",
+          "title": "выключено"
+        }
+      ]
     }
   ],
   "defs": {},
@@ -55,14 +65,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа"
-    },
-    {
-      "name": "ID",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор обновленной внешней линии"
+      "description": "Корневой элемент ответа (подробное описание)"
     },
     {
       "name": "time",
@@ -73,5 +76,10 @@
     }
   ],
   "page": "/api-reference/telephony/telephony-external-line-update.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "NUMBER": "74951234567",
+    "NAME": "Линия поддержки",
+    "CRM_AUTO_CREATE": "N"
+  }
 }

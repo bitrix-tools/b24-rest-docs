@@ -1,0 +1,69 @@
+{
+  "$v": 1,
+  "method": "event.get",
+  "scope": "базовый",
+  "kind": "read",
+  "title": "Получить список зарегистрированных обработчиков событий event.get",
+  "permissions": "любой пользователь",
+  "params": [],
+  "defs": {},
+  "requiredConvention": false,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/events/event-get.md"
+  },
+  "resultExample": {
+    "result": [
+      {
+        "event": "ONCRMLEADADD",
+        "handler": "https://www.my-domain.ru/handler/",
+        "auth_type": "0",
+        "offline": 0
+      },
+      {
+        "event": "ONCRMLEADADD",
+        "handler": "https://www.my-domain.ru/handler/",
+        "auth_type": "15",
+        "offline": 0
+      },
+      {
+        "event": "ONCRMDEALUPDATE",
+        "connector_id": "",
+        "offline": 1
+      }
+    ],
+    "time": {
+      "start": 1721297941.536696,
+      "finish": 1721297941.661148,
+      "duration": 0.12445211410522461,
+      "processing": 0.0029609203338623047,
+      "date_start": "2024-07-18T12:19:01+02:00",
+      "date_finish": "2024-07-18T12:19:01+02:00",
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "array",
+      "base": "array",
+      "required": "unknown",
+      "description": "Обработчики событий приложения в порядке регистрации (подробное описание). Метод возвращает все обработчики одним ответом, без постраничной навигации. Если обработчиков нет, метод вернет пустой массив"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": "unknown",
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/events/event-get.html",
+  "executable": false,
+  "entityFields": [
+    "auth_type",
+    "event",
+    "handler",
+    "offline"
+  ]
+}

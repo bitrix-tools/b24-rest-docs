@@ -3,15 +3,15 @@
   "method": "sale.shipment.get",
   "scope": "sale",
   "kind": "read",
-  "title": "Получить поля отгрузки sale.shipment.get",
-  "permissions": "администратор",
+  "title": "Получить отгрузку по id sale.shipment.get",
+  "permissions": "пользователь с доступом к Интернет-магазину и правом на чтение заказа в CRM",
   "params": [
     {
       "name": "id",
       "type": "sale_order_shipment.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор отгрузки"
+      "description": "Идентификатор отгрузки. Получить идентификаторы отгрузок можно методом sale.shipment.list или из ответа метода sale.shipment.add. Системные отгрузки недоступны: для них метод вернет ошибку 201140400001"
     }
   ],
   "defs": {},
@@ -28,15 +28,15 @@
         "basePriceDelivery": 600,
         "canceled": "N",
         "comments": "",
-        "companyId": 0,
+        "companyId": null,
         "currency": "RUB",
         "customPriceDelivery": "N",
         "dateAllowDelivery": null,
         "dateCanceled": null,
         "dateDeducted": null,
-        "dateInsert": "2024-04-11T15:05:48+03:00",
+        "dateInsert": "2024-04-11T16:05:48+03:00",
         "dateMarked": null,
-        "dateResponsibleId": "2024-04-11T15:05:48+03:00",
+        "dateResponsibleId": "2024-04-11T16:05:48+03:00",
         "deducted": "N",
         "deliveryDocDate": null,
         "deliveryDocNum": "",
@@ -48,7 +48,7 @@
         "empCanceledId": null,
         "empDeductedId": null,
         "empMarkedId": null,
-        "empResponsibleId": null,
+        "empResponsibleId": 1,
         "externalDelivery": "N",
         "id": 2465,
         "id1c": "",
@@ -57,11 +57,11 @@
         "priceDelivery": 600,
         "reasonMarked": "",
         "reasonUndoDeducted": "",
-        "responsibleId": 0,
+        "responsibleId": 1,
         "shipmentItems": [
           {
             "basketId": 2721,
-            "dateInsert": "2024-04-11T15:05:51+03:00",
+            "dateInsert": "2024-04-11T16:05:48+03:00",
             "id": 10,
             "orderDeliveryId": 2465,
             "quantity": 1,
@@ -99,11 +99,11 @@
       "description": "Корневой элемент ответа"
     },
     {
-      "name": "property",
+      "name": "shipment",
       "type": "sale_order_shipment",
       "base": "any",
       "required": false,
-      "description": "Информация об отгрузке"
+      "description": "Объект с данными отгрузки. Особенности ответа: - discountPrice — если скидки нет, 0. Метод sale.shipment.list для той же отгрузки может вернуть null - shipmentItems — массив товаров отгрузки. Если товаров нет, возвращается пустой массив Описание всех полей — в типе saleordershipment"
     },
     {
       "name": "time",

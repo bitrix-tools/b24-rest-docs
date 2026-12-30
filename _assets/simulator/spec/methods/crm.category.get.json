@@ -11,14 +11,14 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор системного или пользовательского типа объекта CRM у которого мы желаем получить воронку"
+      "description": "Идентификатор системного или пользовательского типа объекта CRM, для которого нужно получить воронку. Тип объекта должен поддерживать воронки: список поддерживаемых объектов"
     },
     {
       "name": "id",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор воронки. Можно получить методом crm.category.list или при создании воронки методом crm.category.add"
+      "description": "Идентификатор воронки. Для общей воронки сделок, контактов или компаний укажите 0. Идентификатор можно получить методом crm.category.list или при создании воронки методом crm.category.add"
     }
   ],
   "defs": {},
@@ -26,6 +26,9 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/universal/category/crm-category-get.md"
+  },
+  "deprecated": {
+    "successor": null
   },
   "resultExample": {
     "result": {
@@ -55,7 +58,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа. Содержит объект category"
+      "description": "Корневой элемент ответа. Содержит объект category с информацией о воронке"
     },
     {
       "name": "time",

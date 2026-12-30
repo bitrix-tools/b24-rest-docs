@@ -11,7 +11,7 @@
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Объект с полями нового элемента справочника. Список доступных полей описан ниже",
+      "description": "Объект с полями нового элемента справочника. Список доступных полей описан ниже. Поля ID, SYSTEM, NAME_INIT и ключи, которых нет в таблице ниже, метод молча отбрасывает",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -28,42 +28,49 @@
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Тип справочника, например DEAL_STAGE, SOURCE. Получить список типов можно методом crm.status.entity.types"
+          "description": "Тип справочника, например DEAL_STAGE, SOURCE. Получить список типов можно методом crm.status.entity.types. Регистр важен: код передавайте так, как его вернул метод"
         },
         {
           "name": "STATUS_ID",
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Код значения статуса. Код должен быть уникальным в рамках справочника. Ограничения по длине и символам зависят от типа справочника"
+          "description": "Код значения статуса. Код должен быть уникальным в рамках справочника. Ограничения по длине и символам зависят от типа справочника, они описаны ниже. После создания код изменить нельзя"
         },
         {
           "name": "NAME",
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Название"
+          "description": "Название. Строка из одних пробелов считается пустой"
         },
         {
           "name": "SORT",
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Сортировка. По умолчанию 10"
+          "description": "Сортировка. Если не передать, передать 0 или отрицательное число, метод сохранит 10"
         },
         {
           "name": "COLOR",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Цвет hex-код, например #39A8EF. Используйте для статусов-стадий"
+          "description": "Цвет hex-код, например #39A8EF. Если передать код без #, метод добавит его сам. Если не передать, цвет будет пустым. Используйте для статусов-стадий"
+        },
+        {
+          "name": "DESCRIPTION",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Описание значения, до 65 535 символов. По умолчанию пустая строка"
         },
         {
           "name": "SEMANTICS",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Группа стадий: - \"S\" — «Успех», - \"F\" — «Провал», - \"\" — «В работе». Используйте для статусов-стадий. По умолчанию передается группа «В работе»"
+          "description": "Группа стадий: - \"S\" — «Успех», - \"F\" — «Провал», - \"\" — «В работе» Используйте для статусов-стадий. По умолчанию метод создает стадию группы «В работе». Успешная стадия в справочнике может быть только одна, а порядок групп описан ниже"
         }
       ]
     }
@@ -72,6 +79,9 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/status/crm-status-add.md"
+  },
+  "deprecated": {
+    "successor": "crm.quote.stage.add"
   },
   "resultExample": {
     "result": 773,
@@ -109,7 +119,7 @@
       "ENTITY_ID": "DEAL_STAGE_1",
       "STATUS_ID": "DECISION",
       "NAME": "Принятие решения",
-      "SORT": 70,
+      "SORT": 45,
       "COLOR": "#FFA900"
     }
   }

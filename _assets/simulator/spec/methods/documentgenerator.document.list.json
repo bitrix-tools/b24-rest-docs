@@ -53,6 +53,45 @@
   "source": {
     "file": "api-reference/document-generator/document-generator-document-list.md"
   },
+  "resultExample": {
+    "result": {
+      "documents": [
+        {
+          "id": "51",
+          "title": "SUPPLY_CONTRACT Template 1773843147554 ДГ-2026-001",
+          "number": "ДГ-2026-001",
+          "templateId": "53",
+          "provider": "bitrix\\documentgenerator\\dataprovider\\rest",
+          "value": "SUPPLY_CONTRACT_2026_015",
+          "fileId": "241",
+          "imageId": "243",
+          "pdfId": "245",
+          "createTime": "2026-03-18T17:27:48+03:00",
+          "updateTime": "2026-03-18T17:27:48+03:00",
+          "createdBy": "503",
+          "downloadUrl": "https://mysite.ru/bitrix/services/main/ajax.php?action=documentgenerator.api.document.getfile&SITE_ID=s1&id=51",
+          "pdfUrl": "https://mysite.ru/bitrix/services/main/ajax.php?action=documentgenerator.api.document.getpdf&SITE_ID=s1&id=51",
+          "imageUrl": "https://mysite.ru/bitrix/services/main/ajax.php?action=documentgenerator.api.document.getimage&SITE_ID=s1&id=51",
+          "values": null,
+          "stampsEnabled": false,
+          "downloadUrlMachine": "https://mysite.ru/rest/documentgenerator.api.document.getfile.json?auth=a1b2c3d4e5f6a7b8c9d0...&token=documentgenerator%7Ca1b2c3...",
+          "pdfUrlMachine": "https://mysite.ru/rest/documentgenerator.api.document.getpdf.json?auth=a1b2c3d4e5f6a7b8c9d0...&token=documentgenerator%7Ca1b2c3...",
+          "imageUrlMachine": "https://mysite.ru/rest/documentgenerator.api.document.getimage.json?auth=a1b2c3d4e5f6a7b8c9d0...&token=documentgenerator%7Ca1b2c3..."
+        }
+      ]
+    },
+    "total": 1,
+    "time": {
+      "start": 1773908326,
+      "finish": 1773908326.204212,
+      "duration": 0.20421195030212402,
+      "processing": 0,
+      "date_start": "2026-03-19T11:18:46+03:00",
+      "date_finish": "2026-03-19T11:18:46+03:00",
+      "operating_reset_at": 1773908926,
+      "operating": 0
+    }
+  },
   "returns": [
     {
       "name": "result",
@@ -82,7 +121,27 @@
     "FORMAT",
     "PROVIDER",
     "TITLE",
-    "TYPE"
+    "TYPE",
+    "createTime",
+    "createdBy",
+    "downloadUrl",
+    "downloadUrlMachine",
+    "fileId",
+    "id",
+    "imageId",
+    "imageUrl",
+    "imageUrlMachine",
+    "number",
+    "pdfId",
+    "pdfUrl",
+    "pdfUrlMachine",
+    "provider",
+    "stampsEnabled",
+    "templateId",
+    "title",
+    "updateTime",
+    "value",
+    "values"
   ],
   "requestExample": {
     "select": [

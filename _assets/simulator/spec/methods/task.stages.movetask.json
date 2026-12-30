@@ -4,7 +4,7 @@
   "scope": "task",
   "kind": "write",
   "title": "Переместить задачу из одной стадии в другую task.stages.movetask",
-  "permissions": "> - любой пользователь для стадий «Моего плана»",
+  "permissions": "> - любой пользователь для стадий своего «Моего плана»",
   "params": [
     {
       "name": "id",
@@ -42,7 +42,15 @@
     "file": "api-reference/tasks/stages/task-stages-move-task.md"
   },
   "resultExample": {
-    "result": true
+    "result": true,
+    "time": {
+      "start": 1793956087,
+      "finish": 1793956087.677343,
+      "duration": 0.6773428916931152,
+      "processing": 0,
+      "date_start": "2026-11-06T12:08:07+03:00",
+      "date_finish": "2026-11-06T12:08:07+03:00"
+    }
   },
   "returns": [
     {
@@ -50,7 +58,14 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Возвращает true в случае успешного перемещения стадии"
+      "description": "Возвращает true в случае успешного перемещения задачи"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
     }
   ],
   "page": "/api-reference/tasks/stages/task-stages-move-task.html",
@@ -58,7 +73,6 @@
   "requestExample": {
     "id": 1,
     "stageId": 2,
-    "before": 3,
-    "after": 4
+    "before": 3
   }
 }

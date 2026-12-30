@@ -196,7 +196,7 @@
     "file": "api-reference/crm/quote/crm-quote-add.md"
   },
   "deprecated": {
-    "successor": "crm.item.add"
+    "successor": "crm.quote.add"
   },
   "resultExample": {
     "result": 43,

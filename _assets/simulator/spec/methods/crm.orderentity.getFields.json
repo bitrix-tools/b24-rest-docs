@@ -1,0 +1,67 @@
+{
+  "$v": 1,
+  "method": "crm.orderentity.getFields",
+  "scope": "crm",
+  "kind": "read",
+  "title": "Получить поля привязки заказа crm.orderentity.getFields",
+  "permissions": "менеджер интернет-магазина",
+  "params": [],
+  "defs": {},
+  "requiredConvention": false,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/crm/universal/order-entity/crm-order-entity-get-fields.md"
+  },
+  "resultExample": {
+    "result": {
+      "orderEntity": {
+        "orderId": {
+          "isImmutable": true,
+          "isReadOnly": false,
+          "isRequired": true,
+          "type": "integer"
+        },
+        "ownerId": {
+          "isImmutable": true,
+          "isReadOnly": false,
+          "isRequired": true,
+          "type": "integer"
+        },
+        "ownerTypeId": {
+          "isImmutable": true,
+          "isReadOnly": false,
+          "isRequired": true,
+          "type": "integer"
+        }
+      }
+    },
+    "time": {
+      "start": 1718962657.018204,
+      "finish": 1718962657.773002,
+      "duration": 0.7547979354858398,
+      "processing": 0.01193094253540039,
+      "date_start": "2024-06-21T11:37:37+02:00",
+      "date_finish": "2024-06-21T11:37:37+02:00",
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": "unknown",
+      "description": "Корневой элемент ответа (подробное описание)"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": "unknown",
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/crm/universal/order-entity/crm-order-entity-get-fields.html",
+  "executable": false,
+  "requestExample": {}
+}

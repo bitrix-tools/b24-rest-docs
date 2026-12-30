@@ -4,14 +4,14 @@
   "scope": "catalog",
   "kind": "write",
   "title": "Изменить ставку НДС catalog.vat.update",
-  "permissions": "администратор",
+  "permissions": "пользователь с правом «Управление ставками НДС»",
   "params": [
     {
       "name": "id",
       "type": "catalog_vat.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор ставки НДС"
+      "description": "Идентификатор ставки НДС. Чтобы получить идентификаторы ставок, используйте метод catalog.vat.list"
     },
     {
       "name": "fields",
@@ -35,14 +35,14 @@
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Название ставки НДС"
+          "description": "Название ставки НДС. Передавайте при каждом вызове: без name метод вернет ошибку Required fields: name. Чтобы не менять название, передайте текущее значение из catalog.vat.get"
         },
         {
           "name": "active",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Индикатор активности ставки НДС. Возможные значения: - Y — активен - N — неактивен",
+          "description": "Индикатор активности ставки НДС. Возможные значения: - Y — активен - N — неактивен Если не передать, значение не изменится. Другие значения метод пропускает без ошибки, активность не меняется",
           "values": [
             {
               "value": "Y",
@@ -59,14 +59,14 @@
           "type": "double",
           "base": "number",
           "required": true,
-          "description": "Величина ставки НДС"
+          "description": "Величина ставки в процентах, например 7 или 22. Передавайте при каждом вызове: без rate или с null метод вернет ошибку Required fields: rate. Отрицательное значение метод отклоняет. Верхнюю границу метод не проверяет. Строку, которая не является числом, метод сохраняет как 0 без ошибки"
         },
         {
           "name": "sort",
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Сортировка"
+          "description": "Порядок сортировки ставки в списках. Если не передать, значение не изменится"
         }
       ]
     }
@@ -80,20 +80,21 @@
     "result": {
       "vat": {
         "active": "Y",
-        "id": 6,
-        "name": "Налог 23%",
-        "rate": 23,
-        "sort": 20,
-        "timestampX": "2024-09-16T11:53:04+02:00"
+        "id": 37,
+        "name": "НДС 7%",
+        "rate": 7,
+        "sort": 510,
+        "timestampX": "2026-10-27T19:23:50+03:00"
       }
     },
     "time": {
-      "start": 1712327086.69665,
-      "finish": 1712327086.95303,
-      "duration": 0.256376028060913,
-      "processing": 0.0112268924713135,
-      "date_start": "2024-04-05T16:24:46+02:00",
-      "date_finish": "2024-04-05T16:24:46+02:00",
+      "start": 1793118230,
+      "finish": 1793118230.267268,
+      "duration": 0.26726794242858887,
+      "processing": 0,
+      "date_start": "2026-10-27T19:23:50+03:00",
+      "date_finish": "2026-10-27T19:23:50+03:00",
+      "operating_reset_at": 1793118780,
       "operating": 0
     }
   },
@@ -106,11 +107,11 @@
       "description": "Корневой элемент ответа"
     },
     {
-      "name": "vat",
+      "name": "result.vat",
       "type": "catalog_vat",
       "base": "any",
       "required": false,
-      "description": "Объект с информацией об обновленной ставке НДС"
+      "description": "Ставка НДС после изменения со всеми полями: active, id, name, rate, sort, timestampX"
     },
     {
       "name": "time",
@@ -123,11 +124,11 @@
   "page": "/api-reference/catalog/vat/catalog-vat-update.html",
   "executable": false,
   "requestExample": {
-    "id": 6,
+    "id": 37,
     "fields": {
-      "name": "Налог 23%",
-      "rate": 23,
-      "sort": 20,
+      "name": "НДС 7%",
+      "rate": 7,
+      "sort": 510,
       "active": "Y"
     }
   }

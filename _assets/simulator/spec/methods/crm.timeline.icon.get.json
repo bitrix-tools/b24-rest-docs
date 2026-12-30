@@ -11,7 +11,7 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Код иконки (например, info). Получить список всех доступных кодов можно методом crm.timeline.icon.list"
+      "description": "Код иконки (например, custom-info). Получить список всех доступных кодов можно методом crm.timeline.icon.list"
     }
   ],
   "defs": {},
@@ -23,7 +23,7 @@
   "resultExample": {
     "result": {
       "icon": {
-        "code": "info",
+        "code": "custom-info",
         "isSystem": false,
         "fileUri": "/upload/crm/13f/huhnvzds7ckoy6mk5mdze9pb7jqscpxi/e66fm2cbau9f8u32oe9jzx2qflqhj2vv"
       }
@@ -45,7 +45,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа. Поле result содержит объект icon"
+      "description": "Корневой элемент ответа. Поле result содержит объект с данными иконки"
     },
     {
       "name": "time",
@@ -63,6 +63,6 @@
     "isSystem"
   ],
   "requestExample": {
-    "code": "info"
+    "code": "custom-info"
   }
 }

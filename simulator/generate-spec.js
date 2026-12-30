@@ -10,7 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const { buildSpec } = require('./lib/build-spec.js');
+const { buildSpec, parseNameCell } = require('./lib/build-spec.js');
 const { parseTables } = require('./lib/yfm-table.js');
 const { PILOT_DIRS, READ_EXECUTABLE, METHOD_ENTITY } = require('./lib/config.js');
 const B24Sim = require('./lib/core.js');
@@ -110,6 +110,14 @@ function main() {
         specs.push(result.spec);
     }
 
+    // В таблице обновления описаны только особенности отдельных полей.
+    // DESCRIPTION из примера обновления типизирован в таблице создания дела.
+    const activity = byMethod.get('crm.activity.update')?.defs.fieldsFields?.fields;
+    const description = byMethod.get('crm.activity.add')?.defs.fieldsFields?.fields.find((f) => f.name === 'DESCRIPTION');
+    if (activity && description && !activity.some((f) => f.name === description.name)) {
+        activity.push({ ...description, required: false });
+    }
+
     attachEntityFields(specs, byMethod);
     const examples = attachRequestExample(specs);
     const hints = attachDatasetHint(specs);
@@ -138,8 +146,8 @@ function fieldNamesFromPage(relativePath) {
     return tables[0].rows
         .slice(1)
         .map((row) => {
-            const match = row[0] && row[0].match(/\*\*([^*\n]+?)\*\*/);
-            return match ? match[1].trim() : null;
+            const field = row[0] && parseNameCell(row[0]);
+            return field && field.name;
         })
         .filter(Boolean);
 }
@@ -182,6 +190,12 @@ function attachEntityFields(specs, byMethod) {
         const adder = byMethod.get(entity + '.add');
         if (adder && adder.defs && adder.defs.fieldsFields) {
             adder.defs.fieldsFields.fields.forEach((field) => names.add(field.name));
+        }
+
+        // В user.get таблица filter дополняет поля пользователя из user.add.
+        if (spec.method === 'user.get' && adder) {
+            adder.params.forEach((field) => names.add(field.name));
+            spec.defs.filterFields?.fields.forEach((field) => names.add(field.name));
         }
 
         if (FIELD_PAGES[entity]) {

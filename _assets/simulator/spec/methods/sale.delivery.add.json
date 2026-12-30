@@ -11,7 +11,7 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Символьный код обработчика службы доставки (см. поле CODE объекта sale_delivery_handler)."
+      "description": "Символьный код REST-обработчика службы доставки — поле CODE объекта saledeliveryhandler. Получить коды обработчиков можно методом sale.delivery.handler.list, создать обработчик — методом sale.delivery.handler.add"
     },
     {
       "name": "NAME",
@@ -25,36 +25,36 @@
       "type": "crm_currency.CURRENCY",
       "base": "any",
       "required": true,
-      "description": "Символьный код валюты службы доставки"
+      "description": "Символьный код валюты службы доставки, например RUB. Получить коды валют можно методом crm.currency.list. Метод не проверяет, что валюта существует, и сохраняет любой переданный код"
     },
     {
       "name": "DESCRIPTION",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Описание службы доставки"
+      "description": "Описание службы доставки. Значение по умолчанию — пустая строка"
     },
     {
       "name": "SORT",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Сортировка"
+      "description": "Сортировка. Нечисловое значение сохраняется как 0. Значение по умолчанию — 100"
     },
     {
       "name": "ACTIVE",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Индикатор активности службы доставки. Возможные значения: - Y — да - N — нет Если не передано, то по умолчанию Y",
+      "description": "Активность службы доставки. Возможные значения: - Y — активна - N — неактивна Другое значение вызывает ошибку ERROR_DELIVERY_ADD. Значение по умолчанию — Y",
       "values": [
         {
           "value": "Y",
-          "title": "да"
+          "title": "активна"
         },
         {
           "value": "N",
-          "title": "нет Если не передано, то по умолчанию Y"
+          "title": "неактивна"
         }
       ]
     },
@@ -63,42 +63,21 @@
       "type": "object[]",
       "base": "array",
       "required": false,
-      "description": "Значения настроек службы доставки (подробное описание приведено ниже). Сама структура настроек (код, название, тип данных) задается при создании или обновлении обработчика службы доставки методами: - sale.delivery.handler.add - sale.delivery.handler.update",
-      "ref": "#/defs/CONFIGFields"
+      "description": "Массив значений настроек службы доставки. Описание элемента. Набор настроек объявлен в SETTINGS.CONFIG обработчика. Получить его можно методом sale.delivery.handler.list",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
     },
     {
       "name": "LOGOTYPE",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Логотип службы доставки (base64-encoded строка)"
+      "description": "Логотип службы доставки. Передайте содержимое файла в формате Base64 строкой или массивом [\"имя_файла.png\", \"содержимое в Base64\"]"
     }
   ],
-  "defs": {
-    "CONFIGFields": {
-      "dynamic": {
-        "allowed": false,
-        "ufAllowed": true,
-        "note": "Пользовательские поля UF_* в схеме не описаны"
-      },
-      "fields": [
-        {
-          "name": "CODE",
-          "type": "string",
-          "base": "string",
-          "required": true,
-          "description": "Символьный код настройки"
-        },
-        {
-          "name": "VALUE",
-          "type": "any",
-          "base": "any",
-          "required": true,
-          "description": "Значение настройки"
-        }
-      ]
-    }
-  },
+  "defs": {},
   "requiredConvention": true,
   "confidence": "parsed",
   "source": {
@@ -154,21 +133,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа"
-    },
-    {
-      "name": "parent",
-      "type": "sale_delivery_service",
-      "base": "any",
-      "required": false,
-      "description": "Объект с информацией о добавленной службе доставки"
-    },
-    {
-      "name": "profiles",
-      "type": "sale_delivery_service[]",
-      "base": "array",
-      "required": false,
-      "description": "Массив объектов с информацией о добавленных дочерних службах доставок (профилей доставок)"
+      "description": "Созданная служба доставки и ее профили (подробное описание)"
     },
     {
       "name": "time",
@@ -213,6 +178,6 @@
         "VALUE": "0000144961"
       }
     ],
-    "LOGOTYPE": "iVBORw0KGgoAAAANSUhEUgAAAMgAAADIBAMAAABfdrOtAAAAG1BMVEX37ff/­///58fn9+v3+/P779vv8+Pz47/j68/oDfe+3AAAACXBIWXMAAA7EAAAOxAGV­Kw4bAAABrUlEQVR4nO3UT0/CMBjH8ccx2I56IFynkHg1SgxHHCocSfQFGKP3­+e++xL1wn7bPUCAeKF5Mvp+EluX3ZN3ariIAAAAAAAAAAAAAAAAA/q2TwrXZ­ib94LTbj5GdgVbtKxhdXS+2uL270ajQbL9fz4WzcXwVWtbNeIdmt3qSQtwdJ­Ssku1/NHkfdVEKriHFey0G4haS3+ty4ZtEGoipMW+VS7T2m0zc+28tICq4rT­qXtuJV7kWdvsUJtuoc1Hm08ssKo4B1Wn1i6tJu5qrj9dA8lWEzOQEFhV3CCN­Tph2naJ0V+eu0SV+ry3WWQqBVcUNsgiP16ndS4SnzuffL5LWEgKrihqje7Y9­iDTN6mZ38geDNNX2dEm338b5XPafrmRuj/dj4fULfGoXeFTJ/guvayybW1i3­Vl7aM7h+3y2c+y07FfeZjaT9GHVrNYXPG/fkIbCqCPf+9d1WKiWtJSyP21r+­FaTrZ8+CULW7XliCUe0PyIUdkD29qQzdv7A0FoSq3R0fqaU78d0hPtw86hMX­99vAqqJlp757/W3vhMCqAAAAAAAAAAAAAAAAAPxbX82/SILlk9xf­AAAAAElFTkSuQmCC"
+    "LOGOTYPE": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
   }
 }

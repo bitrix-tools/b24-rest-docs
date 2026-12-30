@@ -1,0 +1,52 @@
+{
+  "$v": 1,
+  "method": "department.fields",
+  "scope": "department",
+  "kind": "read",
+  "title": "Получить список названий полей подразделения department.fields",
+  "permissions": "любой пользователь",
+  "params": [],
+  "defs": {},
+  "requiredConvention": false,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/departments/department-fields.md"
+  },
+  "resultExample": {
+    "result": {
+      "ID": "ID",
+      "NAME": "Название подразделения",
+      "SORT": "Порядок сортировки",
+      "PARENT": "Вышестоящее подразделение",
+      "UF_HEAD": "Руководитель"
+    },
+    "time": {
+      "start": 1736926600.426408,
+      "finish": 1736926600.667272,
+      "duration": 0.24086403846740723,
+      "processing": 0.0050868988037109375,
+      "date_start": "2025-01-15T07:36:40+00:00",
+      "date_finish": "2025-01-15T07:36:40+00:00",
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": "unknown",
+      "description": "Корневой элемент ответа. Ключи — коды полей подразделения, значения — их названия"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": "unknown",
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/departments/department-fields.html",
+  "executable": false,
+  "requestExample": {}
+}

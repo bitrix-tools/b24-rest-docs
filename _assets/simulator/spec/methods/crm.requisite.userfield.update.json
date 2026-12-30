@@ -11,14 +11,14 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор пользовательского поля. Можно получить с помощью метода crm.requisite.userfield.list"
+      "description": "Идентификатор пользовательского поля реквизита. Получить идентификатор можно методом crm.requisite.userfield.list"
     },
     {
       "name": "fields",
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Набор полей — объект вида {\"поле\": \"значение\"[, ...]}, значения которых нужно изменить",
+      "description": "Объект с полями пользовательского поля, которые нужно изменить. Передавайте только изменяемые поля: непереданные поля сохраняют значения. Описание полей Если fields не передать, метод вернет true и ничего не изменит",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -35,47 +35,29 @@
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Внешний ключ. Используется для операций обмена. Идентификатор объекта внешней информационной базы. Назначение поля может меняться конечным разработчиком"
+          "description": "Внешний код поля для обмена с внешними системами"
         },
         {
           "name": "SORT",
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Сортировка"
-        },
-        {
-          "name": "MULTIPLE",
-          "type": "char",
-          "base": "char",
-          "required": false,
-          "description": "Признак множественности. Возможные значения: - Y — да - N — нет",
-          "values": [
-            {
-              "value": "Y",
-              "title": "да"
-            },
-            {
-              "value": "N",
-              "title": "нет"
-            }
-          ],
-          "flag": true
+          "description": "Порядок сортировки поля"
         },
         {
           "name": "MANDATORY",
           "type": "char",
           "base": "char",
           "required": false,
-          "description": "Признак обязательности. Возможные значения: - Y — да - N — нет",
+          "description": "Признак обязательного поля. Возможные значения: - Y — обязательное - N — необязательное",
           "values": [
             {
               "value": "Y",
-              "title": "да"
+              "title": "обязательное"
             },
             {
               "value": "N",
-              "title": "нет"
+              "title": "необязательное"
             }
           ],
           "flag": true
@@ -85,41 +67,33 @@
           "type": "char",
           "base": "char",
           "required": false,
-          "description": "Показывать ли в фильтре списка. Возможные значения: - N — не показывать - I — точное совпадение - E — маска - S — подстрока",
+          "description": "Показывать ли поле в фильтре списка. Возможные значения: - Y — показывать, метод сохраняет режим фильтра E — поиск по маске - N — не показывать Любое другое значение, включая I, E и S, метод сохраняет как N",
           "values": [
+            {
+              "value": "Y",
+              "title": "показывать, метод сохраняет режим фильтра E — поиск по маске"
+            },
             {
               "value": "N",
               "title": "не показывать"
-            },
-            {
-              "value": "I",
-              "title": "точное совпадение"
-            },
-            {
-              "value": "E",
-              "title": "маска"
-            },
-            {
-              "value": "S",
-              "title": "подстрока"
             }
           ],
-          "flag": false
+          "flag": true
         },
         {
           "name": "SHOW_IN_LIST",
           "type": "char",
           "base": "char",
           "required": false,
-          "description": "Показывать ли в списке. Возможные значения: - Y — да - N — нет",
+          "description": "Показывать ли поле в списке. Возможные значения: - Y — показывать - N — не показывать",
           "values": [
             {
               "value": "Y",
-              "title": "да"
+              "title": "показывать"
             },
             {
               "value": "N",
-              "title": "нет"
+              "title": "не показывать"
             }
           ],
           "flag": true
@@ -129,15 +103,15 @@
           "type": "char",
           "base": "char",
           "required": false,
-          "description": "Разрешать ли редактирование пользователем. Возможные значения: - Y — да - N — нет",
+          "description": "Разрешать ли пользователю редактировать значение. Возможные значения: - Y — разрешать - N — не разрешать",
           "values": [
             {
               "value": "Y",
-              "title": "да"
+              "title": "разрешать"
             },
             {
               "value": "N",
-              "title": "нет"
+              "title": "не разрешать"
             }
           ],
           "flag": true
@@ -147,15 +121,15 @@
           "type": "char",
           "base": "char",
           "required": false,
-          "description": "Участвуют ли значения поля в поиске. Возможные значения: - Y — да - N — нет",
+          "description": "Участвуют ли значения поля в поиске. Возможные значения: - Y — участвуют - N — не участвуют",
           "values": [
             {
               "value": "Y",
-              "title": "да"
+              "title": "участвуют"
             },
             {
               "value": "N",
-              "title": "нет"
+              "title": "не участвуют"
             }
           ],
           "flag": true
@@ -165,49 +139,49 @@
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Подпись в форме редактирования"
+          "description": "Подпись в форме редактирования: - строка задает одну подпись для всех языков - объект вида {\"ru\": \"Категория\", \"en\": \"Category\"} задает подписи по языкам. Подписи на языках, которых нет в объекте, метод очищает"
         },
         {
           "name": "LIST_COLUMN_LABEL",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Заголовок в списке"
+          "description": "Заголовок колонки в списке. Формат как у EDIT_FORM_LABEL"
         },
         {
           "name": "LIST_FILTER_LABEL",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Подпись фильтра в списке"
+          "description": "Подпись поля в фильтре. Формат как у EDIT_FORM_LABEL"
         },
         {
           "name": "ERROR_MESSAGE",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Сообщение об ошибке"
+          "description": "Сообщение об ошибке при заполнении. Формат как у EDIT_FORM_LABEL"
         },
         {
           "name": "HELP_MESSAGE",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Помощь"
+          "description": "Подсказка к полю. Формат как у EDIT_FORM_LABEL"
         },
         {
           "name": "LIST",
-          "type": "uf_enum_element",
-          "base": "any",
+          "type": "uf_enum_element[]",
+          "base": "array",
           "required": false,
-          "description": "Элементы списка. Для получения подробной информации смотрите раздел {#T}"
+          "description": "Варианты значений поля типа enumeration. Каждый элемент — объект с ключами: - ID — идентификатор варианта, который нужно изменить или удалить. Получить идентификаторы можно методом crm.requisite.userfield.list. Элемент без ID добавляется как новый вариант - VALUE — текст варианта - SORT — порядок сортировки - DEF — вариант по умолчанию: Y или N - XML_ID — внешний код варианта.…"
         },
         {
           "name": "SETTINGS",
           "type": "object",
           "base": "object",
           "required": false,
-          "description": "Дополнительные настройки (зависят от типа). Для получения подробной информации смотрите раздел {#T}"
+          "description": "Настройки поля, зависят от типа. Метод меняет только переданные ключи, остальные настройки сохраняются. Ключи для типов string, boolean, double, datetime и enumeration описаны в параметре SETTINGS метода crm.requisite.userfield.add. Для типа string значение ROWS ограничено диапазоном от 1 до 50"
         }
       ]
     }
@@ -235,7 +209,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат изменения пользовательского поля реквизита: - true — изменено - false — не изменено"
+      "description": "Результат изменения. При успешном вызове метод возвращает true, при ошибке — описание ошибки"
     },
     {
       "name": "time",

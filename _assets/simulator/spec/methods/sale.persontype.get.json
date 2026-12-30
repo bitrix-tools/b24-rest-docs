@@ -11,7 +11,7 @@
       "type": "sale_person_type.id",
       "base": "any",
       "required": true,
-      "description": "Номер типа плательщика"
+      "description": "Идентификатор типа плательщика, например 9. Получить идентификатор можно методом sale.persontype.list"
     }
   ],
   "defs": {},
@@ -24,20 +24,21 @@
     "result": {
       "personType": {
         "active": "Y",
-        "code": null,
-        "id": 37,
-        "name": "Физическое лицо",
-        "sort": "1233",
-        "xmlId": null
+        "code": "WHOLESALE",
+        "id": 9,
+        "name": "Оптовый клиент",
+        "sort": "200",
+        "xmlId": "wholesale"
       }
     },
     "time": {
-      "start": 1712325939.41209,
-      "finish": 1712325939.60039,
-      "duration": 0.188301086425781,
-      "processing": 0.00575995445251465,
-      "date_start": "2024-04-05T16:05:39+02:00",
-      "date_finish": "2024-04-05T16:05:39+02:00",
+      "start": 1798537392.131334,
+      "finish": 1798537392.160573,
+      "duration": 0.02923893928527832,
+      "processing": 0.003156900405883789,
+      "date_start": "2026-12-29T12:43:12+03:00",
+      "date_finish": "2026-12-29T12:43:12+03:00",
+      "operating_reset_at": 1798537980,
       "operating": 0
     }
   },
@@ -54,7 +55,7 @@
       "type": "sale_person_type",
       "base": "any",
       "required": false,
-      "description": "Объект с информацией об обновленном типе плательщика"
+      "description": "Объект с информацией о типе плательщика. Вложен в result. Незаполненные code и xmlId возвращаются как null"
     },
     {
       "name": "time",
@@ -73,5 +74,8 @@
     "name",
     "sort",
     "xmlId"
-  ]
+  ],
+  "requestExample": {
+    "id": 9
+  }
 }

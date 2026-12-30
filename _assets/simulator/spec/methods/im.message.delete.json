@@ -4,14 +4,14 @@
   "scope": "im",
   "kind": "write",
   "title": "Удалить сообщение im.message.delete",
-  "permissions": "автор сообщения или администратор в общем чате",
+  "permissions": "автор сообщения или администратор в Общем чате",
   "params": [
     {
       "name": "MESSAGE_ID",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор сообщения. Идентификатор можно получить с помощью метода im.dialog.messages.get"
+      "description": "Идентификатор сообщения. Идентификатор возвращают методы im.message.add и im.dialog.messages.get"
     }
   ],
   "defs": {},
@@ -39,7 +39,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "true, если сообщение удалено"
+      "description": "true, если сообщение удалено. Обычно сообщение остается в чате с текстом «Это сообщение было удалено», а в его params появляется IS_DELETED: \"Y\". Если администратор удаляет сообщение в Общем чате, оно удаляется полностью"
     },
     {
       "name": "time",

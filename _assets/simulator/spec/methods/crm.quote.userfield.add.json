@@ -4,7 +4,7 @@
   "scope": "crm",
   "kind": "write",
   "title": "Создать пользовательское поле для предложений crm.quote.userfield.add",
-  "permissions": "администратор CRM",
+  "permissions": "пользователь с правом «Разрешить изменять настройки» в CRM",
   "params": [
     {
       "name": "fields",
@@ -28,7 +28,7 @@
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Тип данных пользовательского поля. Возможные значения: - string — строка - integer — целое число - double — число - boolean — да/нет - datetime — дата/время - date — дата - money — деньги - url — ссылка - address — адрес - enumeration — список - file — файл - employee — привязка к сотруднику - crm_status — привязка к справочнику CRM - iblock_section — привязка к разделам инф.…",
+          "description": "Тип данных пользовательского поля. Список типов, доступных в Битрикс24, возвращает метод crm.userfield.types. Возможные значения: - string — строка - integer — целое число - double — число - boolean — да/нет - datetime — дата/время - date — дата - money — деньги - url — ссылка - address — адрес - enumeration — список - file — файл - employee — привязка к сотруднику - crm_status — привязка к справо…",
           "values": [
             {
               "value": "string",
@@ -80,11 +80,7 @@
             },
             {
               "value": "crm_status",
-              "title": "привязка к справочнику CRM"
-            },
-            {
-              "value": "iblock_section",
-              "title": "привязка к разделам инф.…"
+              "title": "привязка к справо…"
             }
           ]
         },
@@ -93,14 +89,14 @@
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Код поля. Уникальный в пределах коммерческих предложений. К коду всегда добавляется префикс UF_CRM_, полное имя поля система собирает сама: - MANAGER_NOTE превращается в UF_CRM_MANAGER_NOTE - UF_MANAGER_NOTE превращается в UF_CRM_MANAGER_NOTE — префикс UF_ заменяется на UF_CRM_ - UF_CRM_MANAGER_NOTE остается без изменений Ограничение длины — до 50 символов вместе с префиксом, то есть до 43 символо…"
+          "description": "Код поля, уникальный среди полей предложений. Из кода Битрикс24 собирает полное имя с префиксом UF_CRM_: - MANAGER_NOTE превращается в UF_CRM_MANAGER_NOTE - UF_MANAGER_NOTE превращается в UF_CRM_MANAGER_NOTE — префикс UF_ заменяется на UF_CRM_ - UF_CRM_MANAGER_NOTE остается без изменений Значение поля записывают и читают универсальные методы crm.item.update и crm.item.get с entityTypeId = 7.…"
         },
         {
           "name": "LABEL",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Название пользовательского поля по умолчанию. Переданное значение будет выставлено в следующие поля: LIST_FILTER_LABEL, LIST_COLUMN_LABEL, EDIT_FORM_LABEL, ERROR_MESSAGE, HELP_MESSAGE, если в них не передано значение"
+          "description": "Название поля. Если LIST_FILTER_LABEL, LIST_COLUMN_LABEL, EDIT_FORM_LABEL, ERROR_MESSAGE или HELP_MESSAGE не переданы, метод запишет в них LABEL. Если LABEL не передан, вместо него используется полное имя поля, например UF_CRM_MANAGER_NOTE"
         },
         {
           "name": "XML_ID",
@@ -114,42 +110,42 @@
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Подпись фильтра в списке. При передаче строки она будет проставлена для всех идентификаторов языка. При передаче значения типа lang_map для всех непереданных языков будет проставлено значение из LABEL. По умолчанию значение, переданное в LABEL, проставляется для всех идентификаторов языка"
+          "description": "Подпись фильтра в списке. Что запишет метод: - строка — одна подпись для всех языков - lang_map — подписи на переданных языках, на остальных — значение LABEL - параметр не передан — значение LABEL на всех языках"
         },
         {
           "name": "LIST_COLUMN_LABEL",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Заголовок в списке. При передаче строки она будет проставлена для всех идентификаторов языка. При передаче значения типа lang_map для всех непереданных языков будет проставлено значение из LABEL. По умолчанию значение, переданное в LABEL, проставляется для всех идентификаторов языка"
+          "description": "Заголовок в списке. Что запишет метод: - строка — одна подпись для всех языков - lang_map — подписи на переданных языках, на остальных — значение LABEL - параметр не передан — значение LABEL на всех языках"
         },
         {
           "name": "EDIT_FORM_LABEL",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Подпись в форме редактирования. При передаче строки она будет проставлена для всех идентификаторов языка. При передаче значения типа lang_map для всех непереданных языков будет проставлено значение из LABEL. По умолчанию значение, переданное в LABEL, проставляется для всех идентификаторов языка"
+          "description": "Подпись в форме редактирования. Что запишет метод: - строка — одна подпись для всех языков - lang_map — подписи на переданных языках, на остальных — значение LABEL - параметр не передан — значение LABEL на всех языках"
         },
         {
           "name": "ERROR_MESSAGE",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Сообщение об ошибке"
+          "description": "Сообщение об ошибке. Строка и lang_map обрабатываются так же, как у LIST_FILTER_LABEL"
         },
         {
           "name": "HELP_MESSAGE",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Помощь"
+          "description": "Помощь. Строка и lang_map обрабатываются так же, как у LIST_FILTER_LABEL"
         },
         {
           "name": "MULTIPLE",
-          "type": "boolean",
-          "base": "boolean",
+          "type": "char",
+          "base": "char",
           "required": false,
-          "description": "Является ли поле множественным. Возможные значения: - Y — да - N — нет Поля типа boolean не могут быть множественными. По умолчанию N",
+          "description": "Множественное ли поле — хранит ли оно несколько значений. Возможные значения: - Y — да - N — нет Поля типа boolean не могут быть множественными: если передать MULTIPLE = Y, метод без ошибки сохранит N. По умолчанию N",
           "values": [
             {
               "value": "Y",
@@ -157,14 +153,15 @@
             },
             {
               "value": "N",
-              "title": "нет Поля типа boolean не могут быть множественными"
+              "title": "нет"
             }
-          ]
+          ],
+          "flag": true
         },
         {
           "name": "MANDATORY",
-          "type": "boolean",
-          "base": "boolean",
+          "type": "char",
+          "base": "char",
           "required": false,
           "description": "Является ли поле обязательным. Возможные значения: - Y — да - N — нет По умолчанию N",
           "values": [
@@ -174,16 +171,17 @@
             },
             {
               "value": "N",
-              "title": "нет По умолчанию N"
+              "title": "нет"
             }
-          ]
+          ],
+          "flag": true
         },
         {
           "name": "SHOW_FILTER",
-          "type": "boolean",
-          "base": "boolean",
+          "type": "char",
+          "base": "char",
           "required": false,
-          "description": "Показывать ли поле в фильтре. Возможные значения: - Y — да - N — нет По умолчанию N",
+          "description": "Показывать ли поле в фильтре. Возможные значения: - Y — да - N — нет По умолчанию N. Вместо Y метод сохранит режим фильтра — его вернут crm.quote.userfield.get и crm.quote.userfield.list: - тип employee — I, точное совпадение - типы money, url, address, file и пользовательские типы — всегда N - остальные типы — E, маска",
           "values": [
             {
               "value": "Y",
@@ -191,16 +189,17 @@
             },
             {
               "value": "N",
-              "title": "нет По умолчанию N"
+              "title": "нет"
             }
-          ]
+          ],
+          "flag": true
         },
         {
           "name": "SETTINGS",
           "type": "object",
           "base": "object",
           "required": false,
-          "description": "Дополнительные параметры поля. Для каждого типа поля USER_TYPE_ID существует свой пул доступных настроек, описание ниже"
+          "description": "Дополнительные параметры поля. Набор настроек зависит от типа поля USER_TYPE_ID, описание ниже"
         },
         {
           "name": "LIST",
@@ -218,10 +217,10 @@
         },
         {
           "name": "SHOW_IN_LIST",
-          "type": "boolean",
-          "base": "boolean",
+          "type": "char",
+          "base": "char",
           "required": false,
-          "description": "Показывать ли пользовательское поле в списке. Данный параметр ни на что не влияет в рамках crm. Возможные значения: - Y — да - N — нет По умолчанию N",
+          "description": "Показывать ли поле в списке. В CRM параметр не используется. Возможные значения: - Y — да - N — нет По умолчанию Y",
           "values": [
             {
               "value": "Y",
@@ -229,14 +228,15 @@
             },
             {
               "value": "N",
-              "title": "нет По умолчанию N"
+              "title": "нет"
             }
-          ]
+          ],
+          "flag": true
         },
         {
           "name": "EDIT_IN_LIST",
-          "type": "boolean",
-          "base": "boolean",
+          "type": "char",
+          "base": "char",
           "required": false,
           "description": "Разрешать ли редактирование пользователем. Возможные значения: - Y — да - N — нет По умолчанию Y. Значение N поддерживают не все типы полей в рамках crm",
           "values": [
@@ -246,16 +246,17 @@
             },
             {
               "value": "N",
-              "title": "нет По умолчанию Y"
+              "title": "нет"
             }
-          ]
+          ],
+          "flag": true
         },
         {
           "name": "IS_SEARCHABLE",
-          "type": "boolean",
-          "base": "boolean",
+          "type": "char",
+          "base": "char",
           "required": false,
-          "description": "Участвуют ли значения поля в поиске. Данный параметр ни на что не влияет в рамках crm. Возможные значения: - Y — да - N — нет По умолчанию N",
+          "description": "Участвуют ли значения поля в поиске. В CRM параметр не используется. Возможные значения: - Y — да - N — нет По умолчанию N",
           "values": [
             {
               "value": "Y",
@@ -263,9 +264,10 @@
             },
             {
               "value": "N",
-              "title": "нет По умолчанию N"
+              "title": "нет"
             }
-          ]
+          ],
+          "flag": true
         }
       ]
     }
@@ -274,6 +276,9 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/quote/user-field/crm-quote-user-field-add.md"
+  },
+  "deprecated": {
+    "successor": "crm.quote.field.custom.add"
   },
   "resultExample": {
     "result": 6997,
@@ -310,7 +315,7 @@
     "fields": {
       "LABEL": "Пользовательское поле (список)",
       "USER_TYPE_ID": "enumeration",
-      "FIELD_NAME": "ENUMERATION_EXAMPLE",
+      "FIELD_NAME": "ENUM_EXAMPLE",
       "MULTIPLE": "N",
       "MANDATORY": "N",
       "SHOW_FILTER": "Y",

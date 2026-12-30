@@ -11,21 +11,31 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Номер внешней линии"
+      "description": "Номер внешней линии. Пробелы в начале и конце удаляются. Линия привязывается к приложению, которое ее добавило. Линии, добавленные через входящий вебхук, общие для всех вебхуков, и через вебхук можно добавить вторую линию с тем же номером"
     },
     {
       "name": "NAME",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Название внешней линии"
+      "description": "Название внешней линии. По умолчанию — пустая строка"
     },
     {
       "name": "CRM_AUTO_CREATE",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Автосоздание объекта CRM при исходящих звонках. Возможные значения: Y — включено N — выключено По умолчанию — Y"
+      "description": "Автосоздание объекта CRM, когда сотрудник звонит через эту линию на номер из карточки CRM. Флаг не влияет на метод telephony.externalCall.register, в нем объект CRM создается по параметру CRM_CREATE. Возможные значения: - Y — включено - N — выключено Любое значение, кроме Y, сохраняется как N. По умолчанию — Y",
+      "values": [
+        {
+          "value": "Y",
+          "title": "включено"
+        },
+        {
+          "value": "N",
+          "title": "выключено"
+        }
+      ]
     }
   ],
   "defs": {},
@@ -55,14 +65,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа"
-    },
-    {
-      "name": "ID",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор созданной внешней линии"
+      "description": "Корневой элемент ответа (подробное описание)"
     },
     {
       "name": "time",
@@ -73,5 +76,10 @@
     }
   ],
   "page": "/api-reference/telephony/telephony-external-line-add.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "NUMBER": "74951234567",
+    "NAME": "Основная внешняя линия",
+    "CRM_AUTO_CREATE": "Y"
+  }
 }

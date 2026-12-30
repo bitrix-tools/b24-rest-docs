@@ -4,7 +4,7 @@
   "scope": "crm",
   "kind": "write",
   "title": "Добавить новый шаблон crm.documentgenerator.template.add",
-  "permissions": "пользователь с правом \"изменения\" шаблонов генератора документов",
+  "permissions": "пользователь с правом на изменение шаблонов генератора документов",
   "params": [
     {
       "name": "fields",
@@ -49,14 +49,14 @@
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Регион шаблона, например ru"
+          "description": "Регион шаблона, например ru. Доступные коды регионов возвращает documentgenerator.region.list"
         },
         {
           "name": "entityTypeId",
           "type": "array",
           "base": "array",
           "required": false,
-          "description": "Массив идентификаторов CRM-объектов, для которых доступен шаблон. Типичные значения: - 1 — лид - 2 — сделка - 3 — контакт - 4 — компания - 5 — счет (старая версия) - 7 — коммерческое предложение - 31 — счет Для объектов с воронками добавляется суффикс воронки, например: - 2_category_0 — сделка, воронка 0 - 31_1 — счет, воронка 1 Для смарт-процессов указывается entityTypeId типа из crm.type.list ил…"
+          "description": "Массив идентификаторов типов CRM-объектов, для которых доступен шаблон. Метод игнорирует идентификаторы, которым не соответствует доступный поставщик данных. Передайте хотя бы один поддерживаемый идентификатор. Значения стандартных типов приведены в таблице Тип объекта CRM.…"
         },
         {
           "name": "users",
@@ -100,7 +100,7 @@
     "result": {
       "template": {
         "id": "41",
-        "name": "Шаблон из файла",
+        "name": "Шаблон КП из REST",
         "region": "ru",
         "code": null,
         "download": "https://mysite.ru/bitrix/services/main/ajax.php?action=crm.documentgenerator.template.download&SITE_ID=s1&id=41",
@@ -115,7 +115,8 @@
         "sort": "500",
         "downloadMachine": "https://mysite.ru/rest/crm.documentgenerator.template.download.json?...",
         "entityTypeId": [
-          "2"
+          "2",
+          "2_category_0"
         ],
         "createTime": "2026-03-18T15:54:20+03:00",
         "updateTime": "2026-03-18T15:54:20+03:00"

@@ -1,0 +1,163 @@
+{
+  "$v": 1,
+  "method": "crm.form.scenario.list",
+  "scope": "crm",
+  "kind": "read",
+  "title": "Получить список сценариев CRM-форм crm.form.scenario.list",
+  "permissions": "пользователь с правом на просмотр CRM-форм",
+  "params": [],
+  "defs": {},
+  "requiredConvention": false,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/crm/form/setup/crm-form-scenario-list.md"
+  },
+  "resultExample": {
+    "result": {
+      "items": [
+        {
+          "id": "callback",
+          "title": "Обратный звонок",
+          "description": "Узнайте номер телефона и запустите обратный звонок",
+          "categoryId": "crm",
+          "iconUrl": "/bitrix/images/crm/webform/icons/revertcall.svg",
+          "sections": [
+            "fields",
+            "agreements",
+            "header-and-button",
+            "crm",
+            "callback",
+            "design",
+            "other"
+          ],
+          "expertSections": [
+            "fields",
+            "booking-resource-auto-selection",
+            "agreements",
+            "crm",
+            "pay-systems",
+            "header-and-button",
+            "spam-protection",
+            "fields-rules",
+            "actions",
+            "default-values",
+            "analytics",
+            "callback",
+            "design",
+            "other"
+          ],
+          "defaultSection": "callback",
+          "openable": true,
+          "soon": false,
+          "actions": []
+        },
+        {
+          "id": "contacts",
+          "title": "Контактные данные",
+          "description": "Получите телефон, адрес почты, имя клиента",
+          "categoryId": "crm",
+          "iconUrl": "/bitrix/images/crm/webform/icons/contacts.svg",
+          "sections": [
+            "fields",
+            "agreements",
+            "header-and-button",
+            "crm",
+            "design",
+            "other"
+          ],
+          "expertSections": [
+            "fields",
+            "booking-resource-auto-selection",
+            "agreements",
+            "crm",
+            "pay-systems",
+            "header-and-button",
+            "spam-protection",
+            "fields-rules",
+            "actions",
+            "default-values",
+            "analytics",
+            "callback",
+            "design",
+            "other"
+          ],
+          "defaultSection": "fields",
+          "openable": true,
+          "soon": false,
+          "actions": []
+        },
+        {
+          "id": "personalisation",
+          "title": "Персональная форма",
+          "description": "Если у вас уже есть данные, заполните эти поля формы за клиента",
+          "categoryId": "crm_automation",
+          "iconUrl": "/bitrix/images/crm/webform/icons/personalization.svg",
+          "sections": [
+            "fields",
+            "agreements",
+            "header-and-button",
+            "crm",
+            "design",
+            "other"
+          ],
+          "expertSections": [],
+          "defaultSection": "fields",
+          "openable": false,
+          "soon": false,
+          "actions": [
+            "showHelp"
+          ]
+        }
+      ]
+    },
+    "time": {
+      "start": 1792593642,
+      "finish": 1792593642.129926,
+      "duration": 0.12992596626281738,
+      "processing": 0,
+      "date_start": "2026-10-21T17:40:42+03:00",
+      "date_finish": "2026-10-21T17:40:42+03:00",
+      "operating_reset_at": 1792594200,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": "unknown",
+      "description": "Объект с данными ответа"
+    },
+    {
+      "name": "items",
+      "type": "object[]",
+      "base": "array",
+      "required": "unknown",
+      "description": "Массив сценариев (подробное описание)"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": "unknown",
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/crm/form/setup/crm-form-scenario-list.html",
+  "executable": false,
+  "entityFields": [
+    "actions",
+    "categoryId",
+    "defaultSection",
+    "description",
+    "expertSections",
+    "iconUrl",
+    "id",
+    "openable",
+    "sections",
+    "soon",
+    "title"
+  ],
+  "requestExample": {}
+}

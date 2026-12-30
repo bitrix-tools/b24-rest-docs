@@ -4,35 +4,35 @@
   "scope": "mail",
   "kind": "read",
   "title": "Получить список писем mail.message.list",
-  "permissions": "любой пользователь",
+  "permissions": "любой пользователь. Метод ищет письма только в почтовых ящиках, к которым у пользователя есть доступ",
   "params": [
     {
       "name": "mailboxId",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Идентификатор почтового ящика. Идентификатор можно получить методом mail.mailbox.list"
+      "description": "Идентификатор почтового ящика. Положительное целое число. Если параметр не передан, метод ищет письма во всех почтовых ящиках пользователя. Идентификатор можно получить методом mail.mailbox.list"
     },
     {
       "name": "searchQuery",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Строка для поиска писем по содержимому и метаданным письма"
+      "description": "Строка для поиска писем по содержимому и метаданным письма. Пустая строка не учитывается"
     },
     {
       "name": "dateFrom",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Начало периода выборки писем в формате ISO 8601, например 2026-01-01T00:00:00+03:00"
+      "description": "Начало периода выборки писем. Возможные форматы: - дата YYYY-MM-DD, например 2026-01-01. Метод берет начало дня, 00:00:00 - дата и время с часовым поясом, например 2026-01-01T10:00:00+03:00, 2026-01-01T10:00:00Z или 2026-01-01T10:00:00.123+03:00 Дата и время без часового пояса, например 2026-01-01T10:00:00, вызывают ошибку. Значение dateFrom должно быть не позже dateTo"
     },
     {
       "name": "dateTo",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Конец периода выборки писем в формате ISO 8601, например 2026-01-31T23:59:59+03:00"
+      "description": "Конец периода выборки писем. Форматы те же, что у dateFrom. Если передана только дата, например 2026-01-31, метод берет конец дня, 23:59:59"
     },
     {
       "name": "isSeen",
@@ -73,14 +73,25 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Имя или путь почтовой папки"
+      "description": "Имя или путь почтовой папки, например INBOX"
+    },
+    {
+      "name": "select",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Список полей письма. Метод проверяет имена полей и возвращает ошибку на неизвестное поле, но сейчас в ответе всегда приходят все поля письма. Доступные поля: id, mailboxId, mailboxEmail, subject, from, to, cc, date, isSeen, hasAttachments, url, bindings, body. Описание полей — в разделе Возвращаемые данные",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
     },
     {
       "name": "pagination",
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Параметры постраничной навигации: - page — номер страницы - limit — количество записей на страницу, по умолчанию 25, максимум 200 - offset — смещение записей. Если переданы page и limit, смещение вычисляется автоматически",
+      "description": "Параметры постраничной навигации: - page — номер страницы - limit — количество записей на страницу, по умолчанию 25. Значение больше 200 метод уменьшает до 200, значение 0 вызывает ошибку - offset — смещение записей, неотрицательное число. Если переданы page и limit, смещение вычисляется автоматически",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -103,13 +114,19 @@
           "subject": "Договор",
           "from": "client@example.com",
           "to": "user@example.com",
-          "cc": "",
-          "date": "2026-05-25T10:00:00+03:00",
+          "cc": null,
+          "date": "2026-05-25 10:00:00",
           "isSeen": true,
           "hasAttachments": true,
-          "url": "https://example.bitrix24.ru/mail/message/15/",
-          "bindings": [],
-          "body": "Текст письма"
+          "url": "https://example.bitrix24.ru/mail/message/15",
+          "bindings": [
+            {
+              "type": "crm",
+              "entityTypeId": 3,
+              "entityId": 27
+            }
+          ],
+          "body": null
         }
       ]
     },
@@ -124,127 +141,6 @@
       "operating": 0
     }
   },
-  "returns": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": false,
-      "description": "Объект с данными ответа"
-    },
-    {
-      "name": "items",
-      "type": "array",
-      "base": "array",
-      "required": false,
-      "description": "Массив объектов писем"
-    },
-    {
-      "name": "items[]",
-      "type": "object",
-      "base": "object",
-      "required": false,
-      "description": "Объект письма"
-    },
-    {
-      "name": "id",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор письма"
-    },
-    {
-      "name": "mailboxId",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор почтового ящика"
-    },
-    {
-      "name": "mailboxEmail",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Email почтового ящика"
-    },
-    {
-      "name": "subject",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Тема письма"
-    },
-    {
-      "name": "from",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Отправитель письма"
-    },
-    {
-      "name": "to",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Получатели письма"
-    },
-    {
-      "name": "cc",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Копия письма"
-    },
-    {
-      "name": "date",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Дата и время письма"
-    },
-    {
-      "name": "isSeen",
-      "type": "boolean",
-      "base": "boolean",
-      "required": false,
-      "description": "Признак прочтения письма"
-    },
-    {
-      "name": "hasAttachments",
-      "type": "boolean",
-      "base": "boolean",
-      "required": false,
-      "description": "Признак наличия вложений"
-    },
-    {
-      "name": "url",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Ссылка на письмо"
-    },
-    {
-      "name": "bindings",
-      "type": "array",
-      "base": "array",
-      "required": false,
-      "description": "Связи письма с объектами"
-    },
-    {
-      "name": "body",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Тело письма"
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": false,
-      "description": "Информация о времени выполнения запроса"
-    }
-  ],
   "page": "/api-reference/mail/message/mail-message-list.html",
   "executable": false,
   "entityFields": [

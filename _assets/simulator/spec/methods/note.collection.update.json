@@ -51,11 +51,15 @@
         "id": 42,
         "name": "Документация продукта",
         "position": 100,
-        "policyLevel": "view",
+        "policyLevel": "private",
         "createdBy": 1,
         "createdAt": "2026-04-20T12:00:00Z",
         "updatedBy": 1,
-        "updatedAt": "2026-04-21T09:15:30Z"
+        "updatedAt": "2026-04-21T09:15:30Z",
+        "accessLevel": "full",
+        "state": "live",
+        "isArchived": false,
+        "markdownDescription": null
       }
     },
     "time": {
@@ -78,67 +82,95 @@
       "description": "Объект с результатом обновления базы знаний"
     },
     {
-      "name": "item",
+      "name": "result.item",
       "type": "object",
       "base": "object",
       "required": false,
       "description": "Объект базы знаний после обновления"
     },
     {
-      "name": "id",
+      "name": "result.item.id",
       "type": "integer",
       "base": "integer",
       "required": false,
       "description": "Идентификатор базы знаний"
     },
     {
-      "name": "name",
+      "name": "result.item.name",
       "type": "string",
       "base": "string",
       "required": false,
       "description": "Название базы знаний"
     },
     {
-      "name": "position",
+      "name": "result.item.position",
       "type": "integer",
       "base": "integer",
       "required": false,
       "description": "Позиция базы знаний в общем списке"
     },
     {
-      "name": "policyLevel",
+      "name": "result.item.policyLevel",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Базовая политика доступа базы знаний"
+      "description": "Код политики доступа базы знаний, например private или portal"
     },
     {
-      "name": "createdBy",
+      "name": "result.item.accessLevel",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Код уровня доступа текущего пользователя, например full"
+    },
+    {
+      "name": "result.item.state",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Состояние базы знаний: live — активная, archived — в архиве, trashed — в корзине"
+    },
+    {
+      "name": "result.item.isArchived",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Признак архивации базы знаний"
+    },
+    {
+      "name": "result.item.markdownDescription",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Дополнительное описание в Markdown. Может быть null"
+    },
+    {
+      "name": "result.item.createdBy",
       "type": "integer",
       "base": "integer",
       "required": false,
       "description": "Идентификатор автора базы знаний"
     },
     {
-      "name": "createdAt",
+      "name": "result.item.createdAt",
       "type": "datetime",
       "base": "datetime",
       "required": false,
-      "description": "Дата и время создания базы знаний в UTC"
+      "description": "Дата и время создания базы знаний в формате ISO 8601 со смещением часового пояса"
     },
     {
-      "name": "updatedBy",
+      "name": "result.item.updatedBy",
       "type": "integer",
       "base": "integer",
       "required": false,
       "description": "Идентификатор последнего редактора базы знаний"
     },
     {
-      "name": "updatedAt",
+      "name": "result.item.updatedAt",
       "type": "datetime",
       "base": "datetime",
       "required": false,
-      "description": "Дата и время последнего изменения базы знаний в UTC"
+      "description": "Дата и время последнего изменения базы знаний в формате ISO 8601 со смещением часового пояса"
     },
     {
       "name": "time",

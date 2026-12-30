@@ -3,42 +3,9 @@
   "method": "crm.duplicate.volatileType.list",
   "scope": "crm",
   "kind": "read",
-  "title": "Получить список нестандартных полей, участвующих в поиске дубликатов crm.duplicate.volatileType.list",
+  "title": "Получить список полей, подключенных к поиску дубликатов crm.duplicate.volatileType.list",
   "permissions": "администратор Битрикс24 или администратор CRM",
-  "params": [
-    {
-      "name": "id",
-      "type": "integer",
-      "base": "integer",
-      "required": "unknown",
-      "description": "Идентификатор записи"
-    },
-    {
-      "name": "entityTypeId",
-      "type": "integer",
-      "base": "integer",
-      "required": "unknown",
-      "description": "Тип объекта"
-    },
-    {
-      "name": "fieldCode",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Код поля"
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -48,7 +15,7 @@
   "resultExample": {
     "result": [
       {
-        "id": 3355,
+        "id": 33554432,
         "entityTypeId": 1,
         "fieldCode": "TITLE"
       }
@@ -66,25 +33,11 @@
   },
   "returns": [
     {
-      "name": "id",
-      "type": "integer",
-      "base": "integer",
+      "name": "result",
+      "type": "array",
+      "base": "array",
       "required": "unknown",
-      "description": "Идентификатор записи"
-    },
-    {
-      "name": "entityTypeId",
-      "type": "integer",
-      "base": "integer",
-      "required": "unknown",
-      "description": "Тип объекта"
-    },
-    {
-      "name": "fieldCode",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Код поля"
+      "description": "Список подключенных полей целиком, без постраничной навигации. Если полей нет, возвращается пустой массив. Структура элемента описана ниже"
     },
     {
       "name": "time",

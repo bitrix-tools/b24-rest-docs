@@ -4,14 +4,14 @@
   "scope": "catalog",
   "kind": "write",
   "title": "Скачать файлы товара catalog.product.download",
-  "permissions": "администратор",
+  "permissions": "пользователь с правом «Просмотр каталога товаров», «Просмотр товаров каталога» или «Изменение цены продажи товара» и правом на чтение товара в инфоблоке",
   "params": [
     {
       "name": "fields",
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Значения полей для скачивания файлов товара",
+      "description": "Параметры файла для скачивания. Описание полей",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -28,21 +28,21 @@
           "type": "integer",
           "base": "integer",
           "required": true,
-          "description": "Идентификатор зарегистрированного файла. Для получения идентификаторов файлов товара необходимо использовать catalog.product.get, либо catalog.product.list"
+          "description": "Идентификатор файла. Идентификатор возвращают методы catalog.product.get и catalog.product.list: в полях detailPicture, previewPicture или в value свойства типа «Файл»"
         },
         {
           "name": "productId",
           "type": "catalog_product.id",
           "base": "any",
           "required": true,
-          "description": "Идентификатор товара. Для получения идентификаторов товаров необходимо использовать catalog.product.list"
+          "description": "Идентификатор товара. Получить идентификаторы товаров можно методом catalog.product.list"
         },
         {
           "name": "fieldName",
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Имя поля (свойства или поля элемента информационного блока) в котором хранится файл. - DETAIL_PICTURE — детальная картинка, поле доступно в старой карточке товара - PREVIEW_PICTURE — картинка для анонса, поле доступно в старой карточке товара - PROPERTY_N — свойство, где N — идентификатор свойства, либо код свойства Для получения существующих идентификаторов, либо кодов свойств товаров, необходимо…"
+          "description": "Поле товара, в котором хранится файл: - detailPicture — детальная картинка - previewPicture — картинка для анонса - propertyN — свойство типа «Файл», где N — идентификатор свойства. Вместо идентификатора можно указать символьный код свойства в camelCase, например propertyMorePhoto для кода MORE_PHOTO В ответах catalog.product.get и catalog.product.list значение fieldName уже включено в адрес url и…"
         }
       ]
     }
@@ -53,8 +53,8 @@
     "file": "api-reference/catalog/product/catalog-product-download.md"
   },
   "resultExample": {
-    "error": 0,
-    "error_description": "Required fields: fileId"
+    "error": "0",
+    "error_description": "Product file wrong"
   },
   "returns": [],
   "page": "/api-reference/catalog/product/catalog-product-download.html",

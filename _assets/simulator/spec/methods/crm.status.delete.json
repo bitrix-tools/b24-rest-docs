@@ -15,10 +15,14 @@
     },
     {
       "name": "params",
-      "type": "string",
-      "base": "string",
+      "type": "object",
+      "base": "object",
       "required": false,
-      "description": "Доступные флаги: - FORCED — флаг принудительного удаления системных элементов. По умолчанию N. Передавайте значение Y, чтобы удалить элемент, даже если он системный"
+      "description": "Объект с флагами удаления, например {\"FORCED\": \"Y\"}. Доступные флаги: - FORCED — принудительное удаление системного элемента. По умолчанию N. Передайте Y, чтобы удалить элемент с SYSTEM = Y Для несистемных элементов флаг не нужен",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
     }
   ],
   "defs": {},
@@ -26,6 +30,9 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/status/crm-status-delete.md"
+  },
+  "deprecated": {
+    "successor": "crm.quote.stage.delete"
   },
   "resultExample": {
     "result": true,

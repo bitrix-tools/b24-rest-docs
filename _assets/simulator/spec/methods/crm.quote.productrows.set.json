@@ -32,7 +32,7 @@
     "file": "api-reference/crm/quote/crm-quote-product-rows-set.md"
   },
   "deprecated": {
-    "successor": null
+    "successor": "crm.quote.productrow.replace"
   },
   "resultExample": {
     "result": true,

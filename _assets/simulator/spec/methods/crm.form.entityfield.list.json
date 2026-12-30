@@ -1,0 +1,129 @@
+{
+  "$v": 1,
+  "method": "crm.form.entityfield.list",
+  "scope": "crm",
+  "kind": "read",
+  "title": "Получить поля объектов CRM для CRM-формы crm.form.entityfield.list",
+  "permissions": "пользователь с правом на просмотр CRM-форм",
+  "params": [
+    {
+      "name": "filter",
+      "type": "array",
+      "base": "array",
+      "required": true,
+      "description": "Фильтр по объектам CRM, поля которых нужно получить. Фильтр обязателен и содержит ровно одно условие по полю entityName: - [\"entityName\", \"=\", \"LEAD\"] — поля одного объекта - [\"entityName\", \"in\", [\"CONTACT\", \"DEAL\"]] — поля нескольких объектов, не больше 10 значений Коды объектов возвращает метод crm.form.configuration.get в поле entitySchemes[].entityNames, например LEAD, CONTACT, COMPANY, DEAL,…",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/crm/form/setup/crm-form-entityfield-list.md"
+  },
+  "resultExample": {
+    "result": {
+      "items": [
+        {
+          "name": "CONTACT_HONORIFIC",
+          "label": "Обращение",
+          "type": "list",
+          "required": false,
+          "multiple": false,
+          "entityName": "CONTACT",
+          "entityLabel": "Контакт",
+          "items": [
+            {
+              "id": "HNR_RU_1",
+              "label": "г-н"
+            },
+            {
+              "id": "HNR_RU_2",
+              "label": "г-жа"
+            }
+          ]
+        },
+        {
+          "name": "CONTACT_NAME",
+          "label": "Имя",
+          "type": "string",
+          "required": true,
+          "multiple": false,
+          "entityName": "CONTACT",
+          "entityLabel": "Контакт",
+          "items": []
+        },
+        {
+          "name": "CONTACT_PHONE",
+          "label": "Телефон",
+          "type": "typed_string",
+          "required": false,
+          "multiple": true,
+          "entityName": "CONTACT",
+          "entityLabel": "Контакт",
+          "items": []
+        }
+      ]
+    },
+    "time": {
+      "start": 1792594067,
+      "finish": 1792594068.0578,
+      "duration": 1.057800054550171,
+      "processing": 1,
+      "date_start": "2026-10-21T17:47:47+03:00",
+      "date_finish": "2026-10-21T17:47:48+03:00",
+      "operating_reset_at": 1792594620,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с данными ответа"
+    },
+    {
+      "name": "items",
+      "type": "object[]",
+      "base": "array",
+      "required": false,
+      "description": "Массив полей объектов CRM (подробное описание)"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/crm/form/setup/crm-form-entityfield-list.html",
+  "executable": false,
+  "entityFields": [
+    "entityLabel",
+    "entityName",
+    "items",
+    "label",
+    "multiple",
+    "name",
+    "required",
+    "type"
+  ],
+  "requestExample": {
+    "filter": [
+      [
+        "entityName",
+        "in",
+        [
+          "CONTACT",
+          "DEAL"
+        ]
+      ]
+    ]
+  }
+}

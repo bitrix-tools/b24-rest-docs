@@ -50,7 +50,7 @@
       "description": "Корневой объект ответа"
     },
     {
-      "name": "productPropertyFeature",
+      "name": "result.productPropertyFeature",
       "type": "catalog_product_property_features",
       "base": "any",
       "required": false,

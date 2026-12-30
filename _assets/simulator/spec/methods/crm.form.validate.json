@@ -1,0 +1,108 @@
+{
+  "$v": 1,
+  "method": "crm.form.validate",
+  "scope": "crm",
+  "kind": "write",
+  "title": "Проверить конфигурацию CRM-формы crm.form.validate",
+  "permissions": "пользователь с правом на изменение CRM-форм",
+  "params": [
+    {
+      "name": "id",
+      "type": "integer",
+      "base": "integer",
+      "required": "unknown",
+      "description": "Идентификатор сохраненной формы. Идентификатор можно получить методом crm.form.list"
+    },
+    {
+      "name": "fields",
+      "type": "object",
+      "base": "object",
+      "required": "unknown",
+      "description": "Конфигурация формы в том же формате, что в crm.form.add и crm.form.update. Описание полей — в разделе Структура CRM-формы. Если передан id, поле active указывать нельзя, как и в crm.form.update",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    }
+  ],
+  "defs": {},
+  "requiredConvention": false,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/crm/form/crm-form-validate.md"
+  },
+  "resultExample": {
+    "result": {
+      "valid": false,
+      "violations": [
+        {
+          "field": "name",
+          "message": "Name of the CRM form is required"
+        },
+        {
+          "field": "crm.entityScheme",
+          "message": "CRM scheme of the form can not be used"
+        }
+      ]
+    },
+    "time": {
+      "start": 1792593823,
+      "finish": 1792593823.067024,
+      "duration": 0.06702399253845215,
+      "processing": 0,
+      "date_start": "2026-10-21T17:43:43+03:00",
+      "date_finish": "2026-10-21T17:43:43+03:00",
+      "operating_reset_at": 1792594380,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": "unknown",
+      "description": "Объект с результатом проверки"
+    },
+    {
+      "name": "valid",
+      "type": "boolean",
+      "base": "boolean",
+      "required": "unknown",
+      "description": "Результат проверки. Возможные значения: - true — конфигурация корректна, форму можно сохранить - false — есть нарушения",
+      "values": [
+        {
+          "value": "true",
+          "title": "конфигурация корректна, форму можно сохранить"
+        },
+        {
+          "value": "false",
+          "title": "есть нарушения"
+        }
+      ]
+    },
+    {
+      "name": "violations",
+      "type": "array",
+      "base": "array",
+      "required": "unknown",
+      "description": "Нарушения. Каждый элемент содержит: - field — путь к значению, например crm.entityScheme или fields[0].type - message — описание нарушения на английском языке Возможные сообщения перечислены на странице crm.form.add"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": "unknown",
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/crm/form/crm-form-validate.html",
+  "executable": false,
+  "requestExample": {
+    "fields": {
+      "crm": {
+        "entityScheme": 999
+      }
+    }
+  }
+}

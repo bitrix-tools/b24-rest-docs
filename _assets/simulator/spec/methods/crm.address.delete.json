@@ -11,7 +11,7 @@
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Набор полей — объект вида {\"поле\": \"значение\"[, ...]} для удаления адреса",
+      "description": "Поля, которые определяют удаляемый адрес (подробное описание)",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -35,14 +35,14 @@
           "type": "integer",
           "base": "integer",
           "required": true,
-          "description": "Идентификатор типа родительского объекта. Идентификаторы типов объектов можно получить с помощью метода crm.enum.ownertype. Адреса могут быть привязаны только к Реквизитам (а реквизиты уже к компаниям либо контактам) или Лидам. Для обратной совместимости оставлена возможность связывать Адреса с Контактами или Компаниями.…"
+          "description": "Идентификатор типа родительского объекта. Идентификаторы типов объектов можно получить с помощью метода crm.enum.ownertype. Адреса связаны с реквизитами (8) компаний или контактов либо с лидами (1). Чтобы удалить адрес компании или контакта, передайте 8 и идентификатор реквизита"
         },
         {
           "name": "ENTITY_ID",
-          "type": "string",
-          "base": "string",
+          "type": "integer",
+          "base": "integer",
           "required": true,
-          "description": "Идентификатор родительского объекта (реквизит или лид)"
+          "description": "Идентификатор родительского объекта: реквизита или лида. Значения TYPE_ID, ENTITY_TYPE_ID и ENTITY_ID существующего адреса можно получить методом crm.address.list"
         }
       ]
     }
@@ -51,6 +51,9 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/requisites/addresses/crm-address-delete.md"
+  },
+  "deprecated": {
+    "successor": null
   },
   "resultExample": {
     "result": true,
@@ -69,7 +72,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат удаления адреса: - true — удален - false — не удален"
+      "description": "Результат выполнения запроса: true"
     },
     {
       "name": "time",
@@ -84,8 +87,8 @@
   "requestExample": {
     "fields": {
       "TYPE_ID": 1,
-      "ENTITY_TYPE_ID": 3,
-      "ENTITY_ID": 1
+      "ENTITY_TYPE_ID": 8,
+      "ENTITY_ID": 7335
     }
   }
 }

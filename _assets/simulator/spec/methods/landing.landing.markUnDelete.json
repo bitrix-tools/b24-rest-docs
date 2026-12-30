@@ -11,14 +11,14 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Внутренний скоуп лендингов. Он не связан с REST-скоупом landing в названии метода. Для страниц сайтов типов PAGE, STORE и SMN параметр не нужен. Для страниц сайтов типов GROUP, KNOWLEDGE и MAINPAGE передайте соответствующее значение scope (подробное описание)"
+      "description": "Внутренний параметр лендингов: тип сайтов, с которыми работает метод. Он не связан с REST-скоупом landing. Для страниц Базы знаний передайте KNOWLEDGE, для страниц Базы знаний группы — GROUP, регистр не важен. Без scope метод не найдет страницу Базы знаний и вернет ошибку ACCESS_DENIED. Для сайтов типов PAGE, STORE, SMN и VIBE параметр не нужен (подробное описание)"
     },
     {
       "name": "lid",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор страницы. Идентификатор страницы можно получить методом landing.landing.getList, а также из результата методов landing.landing.add, landing.landing.addByTemplate и landing.landing.copy"
+      "description": "Идентификатор страницы в корзине. Страницы из корзины вернет метод landing.landing.getList с фильтром DELETED: \"Y\". Идентификатор также есть в результате методов landing.landing.add, landing.landing.addByTemplate и landing.landing.copy"
     }
   ],
   "defs": {},
@@ -46,7 +46,7 @@
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Идентификатор страницы, которая восстановлена из корзины"
+      "description": "Идентификатор страницы из lid"
     },
     {
       "name": "time",

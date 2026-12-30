@@ -34,6 +34,9 @@
   "source": {
     "file": "api-reference/pay-system/outdated/sale-pay-system-settings-invoice-get.md"
   },
+  "deprecated": {
+    "successor": "sale.paysystem.settings.payment.get"
+  },
   "resultExample": {
     "result": {
       "REST_SERVICE_ID_IFRAME": "snum",

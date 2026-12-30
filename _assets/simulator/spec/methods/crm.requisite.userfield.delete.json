@@ -11,7 +11,7 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор пользовательского поля. Можно получить с помощью метода crm.requisite.userfield.list"
+      "description": "Идентификатор пользовательского поля реквизита. Получить идентификатор можно методом crm.requisite.userfield.list"
     }
   ],
   "defs": {},
@@ -38,7 +38,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат удаления пользовательского поля реквизита: - true — удалено - false — не удалено"
+      "description": "Результат удаления. При успешном вызове метод возвращает true, при ошибке — описание ошибки"
     },
     {
       "name": "time",

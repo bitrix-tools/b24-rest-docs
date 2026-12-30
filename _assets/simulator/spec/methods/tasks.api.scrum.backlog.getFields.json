@@ -5,29 +5,7 @@
   "kind": "read",
   "title": "Получить список доступных полей бэклога tasks.api.scrum.backlog.getFields",
   "permissions": "любой пользователь",
-  "params": [
-    {
-      "name": "groupId",
-      "type": "integer",
-      "base": "integer",
-      "required": "unknown",
-      "description": "Идентификатор группы, для которой был создан бэклог"
-    },
-    {
-      "name": "createdBy",
-      "type": "integer",
-      "base": "integer",
-      "required": "unknown",
-      "description": "Идентификатор пользователя, который создал бэклог"
-    },
-    {
-      "name": "modifiedBy",
-      "type": "integer",
-      "base": "integer",
-      "required": "unknown",
-      "description": "Идентификатор пользователя, который изменил бэклог"
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",

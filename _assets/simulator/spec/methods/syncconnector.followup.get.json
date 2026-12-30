@@ -1,0 +1,90 @@
+{
+  "$v": 1,
+  "method": "syncconnector.followup.get",
+  "scope": "syncconnector",
+  "kind": "read",
+  "title": "Получить Follow-up звонка Битрикс24 Синк syncconnector.followup.get",
+  "permissions": "пользователь с доступом к Follow-up",
+  "params": [
+    {
+      "name": "callId",
+      "type": "integer",
+      "base": "integer",
+      "required": true,
+      "description": "Идентификатор страницы подробного разбора. Это не идентификатор звонка: у звонка Синка может быть несколько страниц — по одной на каждую часть. Идентификатор можно получить методом syncconnector.followup.list. Его же содержит ссылка «Подробный разбор» в чате"
+    },
+    {
+      "name": "select",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Список полей и вложенных путей, которые нужно вернуть в ответе. Что вернет метод: - не передан — все поля из раздела Корневой объект, кроме source: его нужно передать в select явно. Поля без данных придут со значением null - пустой массив — только поля callId, callType, initiatorId, startDate, endDate, durationSeconds - список полей — только перечисленные поля и всегда callId Полный список полей —…",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    },
+    {
+      "name": "mentionFormat",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Формат упоминаний пользователей в текстовых AI-полях. Возможные значения: - bb — BBCode-формат - html — HTML-формат - none — текст без разметки упоминаний По умолчанию: bb",
+      "values": [
+        {
+          "value": "bb",
+          "title": "BBCode-формат"
+        },
+        {
+          "value": "html",
+          "title": "HTML-формат"
+        },
+        {
+          "value": "none",
+          "title": "текст без разметки упоминаний"
+        }
+      ]
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/telephony/follow-up/syncconnector-followup-get.md"
+  },
+  "resultExample": {
+    "error": {
+      "code": "access_denied",
+      "message": "Нет доступа к данным Follow-up"
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с данными ответа"
+    },
+    {
+      "name": "item",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект Follow-up. Состав полей зависит от select. Описание полей — в статье Поля Follow-up звонков, отличия — в разделе Отличия полей в Битрикс24 Синк"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/telephony/follow-up/syncconnector-followup-get.html",
+  "executable": false,
+  "requestExample": {
+    "callId": 128,
+    "mentionFormat": "html"
+  }
+}

@@ -4,14 +4,25 @@
   "scope": "salescenter",
   "kind": "write",
   "title": "Сгенерировать ссылку на определенную оплату salescenter.payment.getPublicUrl",
-  "permissions": "любой пользователь",
+  "permissions": "любой пользователь. Вебхуку или приложению нужен scope salescenter",
   "params": [
     {
       "name": "id",
       "type": "sale_order_payment.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор оплаты"
+      "description": "Идентификатор оплаты. Получить идентификаторы оплат объекта CRM можно методом crm.item.payment.list"
+    },
+    {
+      "name": "options",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Настройки QR-кода. Поддерживается один ключ qr (подробное описание)",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
     }
   ],
   "defs": {},
@@ -20,41 +31,37 @@
   "source": {
     "file": "api-reference/crm/universal/payment/salescenter-payment-get-public-url.md"
   },
+  "resultExample": {
+    "result": {
+      "payment": {
+        "url": "http://portal.home/pub/site/10/oformleniezakaza/?orderId=3689&access=f83b5926bd8cb4f0248b4b5a8e48b6fb&paymentId=1063",
+        "shortUrl": "http://portal.home/~tR9sB",
+        "qr": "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"
+      }
+    },
+    "time": {
+      "start": 1718372619.163703,
+      "finish": 1718372619.567831,
+      "duration": 0.4041280746459961,
+      "processing": 0.15733885765075684,
+      "date_start": "2024-06-14T16:43:39+03:00",
+      "date_finish": "2024-06-14T16:43:39+03:00"
+    }
+  },
   "returns": [
     {
       "name": "result",
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа"
+      "description": "Корневой элемент ответа. Обычно содержит ключ payment. Если к CRM подключен сайт, но номер телефона для него не подтвержден, ссылку получить нельзя. Тогда вместо payment метод возвращает два ключа: - connectedSiteId — идентификатор подключенного сайта - isPhoneConfirmed — подтвержден ли номер телефона, в этом случае false"
     },
     {
-      "name": "result.payment",
+      "name": "payment",
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект с данными ссылки на оплату"
-    },
-    {
-      "name": "result.payment.url",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Ссылка на оплату"
-    },
-    {
-      "name": "result.payment.shortUrl",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Короткая ссылка на оплату"
-    },
-    {
-      "name": "result.payment.qr",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "QR-код, содержащий короткую ссылку на оплату"
+      "description": "Данные ссылки на оплату (подробное описание)"
     },
     {
       "name": "time",

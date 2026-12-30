@@ -11,28 +11,28 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "ID бота"
+      "description": "ID бота. Его возвращает метод imbot.v2.Bot.register"
     },
     {
       "name": "botToken",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Уникальный токен авторизации бота. Обязателен при авторизации через вебхук, не нужен для OAuth. Передавайте тот же botToken, который был указан при регистрации чат-бота"
+      "description": "Уникальный токен авторизации бота. Обязателен при авторизации через вебхук, не нужен для OAuth. Передавайте актуальный токен: указанный при регистрации бота или новый, если токен сменили методом imbot.v2.Bot.update"
     },
     {
       "name": "dialogId",
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "ID диалога. Для групповых чатов — chat{chatId}, для личных — {userId}"
+      "description": "ID диалога. Для групповых чатов — chat{chatId}, для личных — ID пользователя строкой, например \"27\". Подробнее: Формат dialogId"
     },
     {
       "name": "fields",
       "type": "object",
       "base": "object",
-      "required": false,
-      "description": "Содержимое сообщения. Структура объекта описана ниже",
+      "required": true,
+      "description": "Содержимое сообщения (подробное описание). Передайте хотя бы одно из полей: message, attach или forwardIds",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -49,28 +49,28 @@
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Текст сообщения. Максимальная длина — 20 000 символов. При превышении текст обрезается с добавлением (...)"
+          "description": "Текст сообщения, до 20 000 символов. Более длинный текст метод обрежет и добавит (...). Подробнее: Форматирование текста"
         },
         {
           "name": "attach",
-          "type": "object",
-          "base": "object",
+          "type": "object|array",
+          "base": "any",
           "required": false,
-          "description": "Вложение: объект с массивом BLOCKS или сразу массив блоков. Подробнее: Как использовать вложения"
+          "description": "Вложение — блоки под текстом сообщения, например ссылка или изображение. Передайте объект с массивом BLOCKS или сразу массив блоков. Подробнее: Как использовать вложения"
         },
         {
           "name": "keyboard",
-          "type": "array",
-          "base": "array",
+          "type": "array|object",
+          "base": "any",
           "required": false,
-          "description": "Клавиатура с кнопками. Подробнее: Работа с клавиатурами"
+          "description": "Клавиатура — кнопки под сообщением. Передайте массив кнопок или объект с ключом BUTTONS. Подробнее: Работа с клавиатурами"
         },
         {
           "name": "system",
           "type": "boolean",
           "base": "boolean",
           "required": false,
-          "description": "Системное сообщение. Допустимые значения: true, false. По умолчанию false"
+          "description": "Отправить как системное сообщение. Бот не считается автором такого сообщения и не сможет его обновить. Допустимые значения: true, false. По умолчанию false"
         },
         {
           "name": "urlPreview",
@@ -84,21 +84,21 @@
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "ID сообщения, на которое отвечает бот"
+          "description": "ID сообщения из этого же чата, на которое отвечает бот"
         },
         {
           "name": "templateId",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "UUID шаблона сообщения"
+          "description": "UUID сообщения, который создает приложение: версия 4, строчными буквами, например 6fa459ea-ee8a-4ca4-894e-db77e160355e. Защищает от дублей: повторный вызов с тем же UUID не создаст новое сообщение и вернет ID ранее созданного. На системные сообщения защита не действует"
         },
         {
           "name": "forwardIds",
-          "type": "object",
-          "base": "object",
+          "type": "object|array",
+          "base": "any",
           "required": false,
-          "description": "Сообщения для пересылки. Формат: {uuid: messageId}, где uuid — произвольная UUID-строка как ключ, messageId — ID исходного сообщения. В ответе uuidMap вернет {uuid: newMessageId}. Бот может пересылать только сообщения из чатов, в которых он является участником. Максимум 100 сообщений"
+          "description": "Сообщения для пересылки. Поддерживаются два формата: - объект {uuid: messageId}, где uuid — UUID версии 4 строчными буквами, а messageId — ID исходного сообщения. В ответе uuidMap вернет {uuid: newMessageId}, а неудачные пересылки попадут в failureMap. Повторный вызов с тем же uuid не создает новое сообщение и возвращает ID ранее созданного - массив [messageId, ...].…"
         }
       ]
     }
@@ -111,15 +111,16 @@
   "resultExample": {
     "result": {
       "id": 789,
-      "uuidMap": {}
+      "uuidMap": [],
+      "failureMap": []
     },
     "time": {
       "start": 1728626400.123,
       "finish": 1728626400.234,
       "duration": 0.111,
       "processing": 0.045,
-      "date_start": "2024-10-11T10:00:00+03:00",
-      "date_finish": "2024-10-11T10:00:00+03:00"
+      "date_start": "2024-10-11T09:00:00+03:00",
+      "date_finish": "2024-10-11T09:00:00+03:00"
     }
   },
   "page": "/api-reference/chat-bots/chat-bots-v2/imbot.v2/messages/chat-message-send.html",

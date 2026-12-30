@@ -4,14 +4,14 @@
   "scope": "imopenlines",
   "kind": "write",
   "title": "Завершить свой диалог imopenlines.operator.finish",
-  "permissions": "любой пользователь с правами на диалог",
+  "permissions": "оператор, который ведет диалог",
   "params": [
     {
       "name": "CHAT_ID",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор чата открытой линии. Идентификатор можно получить методом imopenlines.session.open или imopenlines.dialog.get"
+      "description": "Числовой идентификатор чата открытой линии без префикса chat. Идентификатор можно получить методом imopenlines.session.open или imopenlines.dialog.get"
     }
   ],
   "defs": {},

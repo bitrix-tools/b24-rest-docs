@@ -11,14 +11,14 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор задачи, от которой удаляется зависимость. Идентификатор задачи возвращается методом создания новой задачи"
+      "description": "Идентификатор задачи, от которой зависит вторая задача. То же значение, что передавали в taskIdFrom при создании связи методом task.dependence.add"
     },
     {
       "name": "taskIdTo",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор задачи, для которой удаляется зависимость"
+      "description": "Идентификатор зависимой задачи. То же значение, что передавали в taskIdTo при создании связи. Порядок важен: если поменять taskIdFrom и taskIdTo местами, метод не найдет связь и вернет ошибку"
     }
   ],
   "defs": {},
@@ -27,13 +27,26 @@
   "source": {
     "file": "api-reference/tasks/task-dependence-delete.md"
   },
+  "resultExample": {
+    "result": [],
+    "time": {
+      "start": 1793277236,
+      "finish": 1793277237.005083,
+      "duration": 1.0050830841064453,
+      "processing": 1,
+      "date_start": "2026-10-29T15:33:56+03:00",
+      "date_finish": "2026-10-29T15:33:57+03:00",
+      "operating_reset_at": 1793277780,
+      "operating": 0
+    }
+  },
   "returns": [
     {
       "name": "result",
-      "type": "object",
-      "base": "object",
+      "type": "array",
+      "base": "array",
       "required": false,
-      "description": "В случае успеха содержит пустой массив"
+      "description": "Пустой массив [], если связь удалена"
     },
     {
       "name": "time",

@@ -4,7 +4,7 @@
   "scope": "userconsent",
   "kind": "write",
   "title": "Сохранить полученное согласие пользователя userconsent.consent.add",
-  "permissions": "любой пользователь",
+  "permissions": "> - любой пользователь — согласие без USER_ID или от своего имени",
   "params": [
     {
       "name": "AGREEMENT_ID",
@@ -25,7 +25,7 @@
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Идентификатор пользователя. Идентификатор можно получить с помощью методов user.get и user.search"
+      "description": "Идентификатор пользователя, который дал согласие. Записать согласие другого пользователя может только пользователь с правом изменять всех пользователей, иначе метод вернет ошибку ACCESS_DENIED. Идентификатор можно получить с помощью методов user.get и user.search"
     },
     {
       "name": "URL",

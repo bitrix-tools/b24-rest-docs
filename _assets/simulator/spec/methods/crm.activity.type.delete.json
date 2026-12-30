@@ -4,14 +4,14 @@
   "scope": "crm",
   "kind": "write",
   "title": "Удалить пользовательский тип дел crm.activity.type.delete",
-  "permissions": "администратор",
+  "permissions": "администратор, только в контексте приложения",
   "params": [
     {
       "name": "TYPE_ID",
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Строковое значение типа дела, например 1C"
+      "description": "Код типа дела, например 1C. Получить коды типов приложения можно методом crm.activity.type.list. Удалить можно только тип, зарегистрированный текущим приложением. Вместе с типом удаляется файл его иконки"
     }
   ],
   "defs": {},
@@ -38,7 +38,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Корневой элемент ответа. Содержит: - true — в случае успеха - false — в случае неудачи"
+      "description": "Результат удаления: - true — тип удален - false — тип найден, но удалить его не удалось"
     },
     {
       "name": "time",

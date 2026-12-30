@@ -3,15 +3,15 @@
   "method": "sale.payment.get",
   "scope": "sale",
   "kind": "read",
-  "title": "Получить оплату по Id sale.payment.get",
-  "permissions": "администратор",
+  "title": "Получить оплату по идентификатору sale.payment.get",
+  "permissions": "менеджер магазина",
   "params": [
     {
       "name": "id",
       "type": "sale_order_payment.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор оплаты"
+      "description": "Идентификатор оплаты. Можно получить методом sale.payment.list"
     }
   ],
   "defs": {},
@@ -52,9 +52,9 @@
         "paySystemXmlId": "bx_64134ba550ffa",
         "payVoucherDate": null,
         "payVoucherNum": "",
-        "priceCod": "0",
+        "priceCod": 0,
         "psCurrency": "",
-        "psInvoiceId": null,
+        "psInvoiceId": "",
         "psResponseDate": null,
         "psStatus": "",
         "psStatusCode": "",
@@ -91,7 +91,7 @@
       "type": "sale_order_payment",
       "base": "any",
       "required": false,
-      "description": "Информация об оплате"
+      "description": "Объект оплаты внутри result: orderId — идентификатор заказа, sum — сумма, currency — валюта, paid — признак оплаты (Y — оплачена, N — не оплачена), paySystemId — идентификатор платежной системы. Полный состав полей приведен в описании типа"
     },
     {
       "name": "time",

@@ -11,7 +11,7 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор настройки SIP-линии. Получить идентификатор можно с помощью метода voximplant.sip.get"
+      "description": "Идентификатор настройки SIP-линии. Получить идентификатор можно методом voximplant.sip.get. LINE_ID из voximplant.line.get для этого параметра не подходит"
     }
   ],
   "defs": {},

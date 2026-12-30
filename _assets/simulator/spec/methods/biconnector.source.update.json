@@ -35,7 +35,7 @@
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Новое название источника"
+          "description": "Новое название источника. Не обязателен, если в fields передано только поле active"
         },
         {
           "name": "description",
@@ -49,7 +49,7 @@
           "type": "boolean",
           "base": "boolean",
           "required": false,
-          "description": "Активность источника. Метод не читает это поле: выключить источник через REST нельзя"
+          "description": "Активность источника: true — источник включен, false — выключен. Неактивный источник перестает отдавать данные. Если в fields передано только поле active, метод меняет активность без проверки подключения и без поля title"
         },
         {
           "name": "settings",

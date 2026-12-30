@@ -4,14 +4,14 @@
   "scope": "vote",
   "kind": "write",
   "title": "Скачать отчет по голосованию vote.AttachedVote.download",
-  "permissions": "пользователь с правами чтения голосования",
+  "permissions": "пользователь, которому доступен чат или пост с опросом. С параметром signedAttachId доступ не нужен",
   "params": [
     {
       "name": "attachId",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор прикрепленного голосования, получить можно методами vote.AttachedVote.get или vote.AttachedVote.getMany"
+      "description": "Идентификатор прикрепленного голосования — attach.ID в ответе метода vote.AttachedVote.get или ID элемента items в ответе метода vote.AttachedVote.getMany"
     }
   ],
   "defs": {},
@@ -25,5 +25,8 @@
     "error_description": "Attach not found"
   },
   "page": "/api-reference/vote/vote.attachedvote.download.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "attachId": 1
+  }
 }

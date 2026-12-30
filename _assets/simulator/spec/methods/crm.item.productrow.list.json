@@ -87,6 +87,9 @@
   "source": {
     "file": "api-reference/crm/universal/product-rows/crm-item-productrow-list.md"
   },
+  "deprecated": {
+    "successor": null
+  },
   "returns": [
     {
       "name": "result",
@@ -134,5 +137,16 @@
     "taxIncluded",
     "taxName",
     "taxRate"
-  ]
+  ],
+  "requestExample": {
+    "filter": {
+      "=ownerType": "D",
+      "=ownerId": 13142,
+      ">id": 17640
+    },
+    "order": {
+      "sort": "asc"
+    },
+    "start": 0
+  }
 }

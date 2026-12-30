@@ -94,7 +94,7 @@
           "type": "double",
           "base": "number",
           "required": false,
-          "description": "Ставка налога в процентах"
+          "description": "Ставка налога в процентах. Значение должно совпадать со ставкой НДС из каталога, список ставок вернет метод catalog.vat.list. Можно передать 0, null или пустое значение: 0 означает нулевую ставку, null и пустое значение — отсутствие налога"
         },
         {
           "name": "taxIncluded",
@@ -142,6 +142,9 @@
   "source": {
     "file": "api-reference/crm/universal/product-rows/crm-item-productrow-update.md"
   },
+  "deprecated": {
+    "successor": null
+  },
   "returns": [
     {
       "name": "result",
@@ -168,7 +171,7 @@
       "quantity": 3,
       "discountTypeId": 2,
       "discountRate": 10,
-      "taxRate": 10,
+      "taxRate": 22,
       "taxIncluded": "Y",
       "measureCode": 796,
       "sort": 20

@@ -11,7 +11,7 @@
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Объект с полями сообщения",
+      "description": "Объект с полями результата",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -28,7 +28,7 @@
           "type": "integer",
           "base": "integer",
           "required": true,
-          "description": "Идентификатор сообщения чата задачи. Идентификатор можно получить при отправке сообщения методом tasks.task.chat.message.send"
+          "description": "Идентификатор сообщения чата задачи. Где взять: - поле result.messages[].id ответа im.dialog.messages.get с DIALOG_ID вида chat{chatId}. Значение chatId возвращает метод tasks.task.get, для вызова нужен scope im - поле data.FIELDS_AFTER.MESSAGE_ID события OnTaskCommentAdd — для нового сообщения Метод tasks.task.chat.message.send идентификатор сообщения не возвращает"
         }
       ]
     }
@@ -46,9 +46,9 @@
         "text": "Работа по задаче выполнена",
         "authorId": 1,
         "createdAt": "2026-04-30T10:25:00+03:00",
-        "updatedAt": null,
+        "updatedAt": "2026-04-30T10:25:00+03:00",
         "status": "open",
-        "fileIds": [],
+        "fileIds": null,
         "rights": {
           "edit": true,
           "remove": true
@@ -57,13 +57,13 @@
       }
     },
     "time": {
-      "start": 1777530300,
-      "finish": 1777530300.123456,
+      "start": 1777533900,
+      "finish": 1777533900.123456,
       "duration": 0.123456,
       "processing": 0.1,
       "date_start": "2026-04-30T10:25:00+03:00",
       "date_finish": "2026-04-30T10:25:00+03:00",
-      "operating_reset_at": 1777530900,
+      "operating_reset_at": 1777534500,
       "operating": 0
     }
   },
@@ -80,7 +80,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект результата задачи. Поля объекта совпадают с ответом метода tasks.task.result.add"
+      "description": "Объект результата задачи (подробное описание)"
     },
     {
       "name": "time",

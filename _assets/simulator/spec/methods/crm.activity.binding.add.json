@@ -4,28 +4,28 @@
   "scope": "crm",
   "kind": "write",
   "title": "Добавить связь дела с элементом CRM crm.activity.binding.add",
-  "permissions": "пользователь c правом редактирования элементов CRM",
+  "permissions": "пользователь с правом редактирования элемента CRM, к которому привязывают дело, и с правом чтения хотя бы одного элемента, к которому дело уже привязано",
   "params": [
     {
       "name": "activityId",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Целочисленный идентификатор дела в таймлайне, например 999"
+      "description": "Целочисленный идентификатор дела в таймлайне, например 999. Получить идентификатор можно методом crm.activity.list"
     },
     {
       "name": "entityTypeId",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Целочисленный идентификатор типа объекта CRM к которому нужно привязать дело, например 2 для сделки"
+      "description": "Целочисленный идентификатор типа объекта CRM, к которому нужно привязать дело, например 2 для сделки"
     },
     {
       "name": "entityId",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Целочисленный идентификатор элемента CRM к которому нужно привязать дело, например 1"
+      "description": "Целочисленный идентификатор элемента CRM, к которому нужно привязать дело, например 1. Получить идентификатор можно методом crm.item.list"
     }
   ],
   "defs": {},
@@ -33,6 +33,9 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/timeline/activities/binding/crm-activity-binding-add.md"
+  },
+  "deprecated": {
+    "successor": "crm.activity.binding.bind"
   },
   "resultExample": {
     "result": true,
@@ -43,7 +46,7 @@
       "processing": 0.032338857650756836,
       "date_start": "2024-04-03T10:26:32+02:00",
       "date_finish": "2024-04-03T10:26:33+02:00",
-      "operating_reset_at": 1705765533,
+      "operating_reset_at": 1712133392,
       "operating": 3.307624101638794
     }
   },
@@ -53,7 +56,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат операции. Возвращает true если связь успешно создана, иначе — false"
+      "description": "Результат операции. Возвращает true, если Битрикс24 обновил связи дела. При превышении лимита true не гарантирует, что новая связь сохранилась"
     },
     {
       "name": "time",

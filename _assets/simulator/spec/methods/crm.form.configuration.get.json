@@ -1,0 +1,234 @@
+{
+  "$v": 1,
+  "method": "crm.form.configuration.get",
+  "scope": "crm",
+  "kind": "read",
+  "title": "Получить конфигурацию конструктора CRM-форм crm.form.configuration.get",
+  "permissions": "пользователь с правом на просмотр CRM-форм",
+  "params": [],
+  "defs": {},
+  "requiredConvention": false,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/crm/form/setup/crm-form-configuration-get.md"
+  },
+  "resultExample": {
+    "result": {
+      "item": {
+        "entitySchemes": [
+          {
+            "id": 1,
+            "name": "Лид",
+            "description": "лид",
+            "entityNames": [
+              "LEAD",
+              "COMPANY",
+              "CONTACT"
+            ],
+            "mainEntityName": "LEAD",
+            "hasInvoice": false,
+            "dynamic": false
+          },
+          {
+            "id": 2,
+            "name": "Клиент",
+            "description": "контакт или компания",
+            "entityNames": [
+              "CONTACT",
+              "COMPANY"
+            ],
+            "mainEntityName": null,
+            "hasInvoice": false,
+            "dynamic": false
+          },
+          {
+            "id": 3,
+            "name": "Сделка",
+            "description": "сделка, контакт или компания",
+            "entityNames": [
+              "DEAL",
+              "COMPANY",
+              "CONTACT"
+            ],
+            "mainEntityName": "DEAL",
+            "hasInvoice": false,
+            "dynamic": false
+          },
+          {
+            "id": 1770,
+            "name": "Закупка оборудования",
+            "description": "Смарт-процесс, контакт или компания",
+            "entityNames": [
+              "DYNAMIC_177",
+              "COMPANY",
+              "CONTACT"
+            ],
+            "mainEntityName": "DYNAMIC_177",
+            "hasInvoice": false,
+            "dynamic": true
+          }
+        ],
+        "duplicateModes": [
+          {
+            "id": "MERGE",
+            "name": "Объединять"
+          },
+          {
+            "id": "REPLACE",
+            "name": "Заменять"
+          }
+        ],
+        "lead": {
+          "enabled": true,
+          "categories": null
+        },
+        "dealCategories": [
+          {
+            "id": 0,
+            "name": "Общая"
+          },
+          {
+            "id": 1,
+            "name": "Newest"
+          }
+        ],
+        "smartProcesses": [
+          {
+            "entityTypeId": 177,
+            "entityName": "DYNAMIC_177",
+            "name": "Закупка оборудования",
+            "categories": [
+              {
+                "id": 7,
+                "name": "Общее"
+              },
+              {
+                "id": 9,
+                "name": "Вторая воронка"
+              }
+            ]
+          }
+        ],
+        "languages": [
+          {
+            "id": "en",
+            "name": "English"
+          },
+          {
+            "id": "ru",
+            "name": "Русский"
+          }
+        ],
+        "currencies": [
+          {
+            "id": "RUB",
+            "fullName": "руб.",
+            "formatString": "# &#8381;"
+          }
+        ],
+        "fieldTypes": [
+          {
+            "id": "section",
+            "name": "Раздел",
+            "parameters": [
+              "label"
+            ]
+          },
+          {
+            "id": "phone",
+            "name": "Телефон",
+            "parameters": [
+              "label",
+              "required",
+              "multiple",
+              "placeholder",
+              "valueType",
+              "value"
+            ]
+          },
+          {
+            "id": "hr",
+            "name": "Разрыв строки",
+            "parameters": []
+          }
+        ],
+        "paySystems": [
+          {
+            "id": 11,
+            "name": "Наличные"
+          },
+          {
+            "id": 31,
+            "name": "Оплата картой"
+          }
+        ],
+        "permissions": {
+          "canRead": true,
+          "canEdit": true
+        },
+        "limits": {
+          "activeForms": {
+            "current": 4,
+            "maximum": 99999
+          }
+        },
+        "product": {
+          "isCloud": true,
+          "isRegionRussian": true
+        },
+        "region": "ru"
+      }
+    },
+    "time": {
+      "start": 1792593640,
+      "finish": 1792593640.689641,
+      "duration": 0.689640998840332,
+      "processing": 0,
+      "date_start": "2026-10-21T17:40:40+03:00",
+      "date_finish": "2026-10-21T17:40:40+03:00",
+      "operating_reset_at": 1792593600,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": "unknown",
+      "description": "Объект с данными ответа"
+    },
+    {
+      "name": "item",
+      "type": "object",
+      "base": "object",
+      "required": "unknown",
+      "description": "Объект с конфигурацией конструктора форм (подробное описание)"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": "unknown",
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/crm/form/setup/crm-form-configuration-get.html",
+  "executable": false,
+  "entityFields": [
+    "currencies",
+    "dealCategories",
+    "duplicateModes",
+    "entitySchemes",
+    "fieldTypes",
+    "languages",
+    "lead",
+    "limits",
+    "paySystems",
+    "permissions",
+    "product",
+    "region",
+    "smartProcesses"
+  ],
+  "requestExample": {}
+}

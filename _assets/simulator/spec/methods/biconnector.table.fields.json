@@ -5,41 +5,7 @@
   "kind": "read",
   "title": "Получить поля таблицы biconnector.table.fields",
   "permissions": "пользователь с правами «Доступ к BI Конструктору» и «Доступ к рабочему месту аналитика» одновременно",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Корневой элемент ответа. Содержит единственный ключ fields",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "result.fields",
-      "type": "object[]",
-      "base": "array",
-      "required": "unknown",
-      "description": "Массив дескрипторов полей таблицы, один элемент — одно поле (подробное описание)",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -78,6 +44,14 @@
           "type": "string",
           "isRequired": true,
           "isReadOnly": true,
+          "isImmutable": false,
+          "isMultiple": false
+        },
+        {
+          "title": "verboseName",
+          "type": "string",
+          "isRequired": false,
+          "isReadOnly": false,
           "isImmutable": false,
           "isMultiple": false
         },
@@ -149,6 +123,14 @@
           "title": "fields",
           "type": "array",
           "isRequired": true,
+          "isReadOnly": false,
+          "isImmutable": false,
+          "isMultiple": true
+        },
+        {
+          "title": "tableGroupIds",
+          "type": "array",
+          "isRequired": false,
           "isReadOnly": false,
           "isImmutable": false,
           "isMultiple": true

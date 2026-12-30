@@ -54,7 +54,7 @@
     "file": "api-reference/crm/quote/crm-quote-list.md"
   },
   "deprecated": {
-    "successor": "crm.item.list"
+    "successor": "crm.quote.list"
   },
   "resultExample": {
     "result": [

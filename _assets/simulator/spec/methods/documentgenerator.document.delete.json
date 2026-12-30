@@ -4,7 +4,7 @@
   "scope": "documentgenerator",
   "kind": "write",
   "title": "Удалить документ documentgenerator.document.delete",
-  "permissions": "пользователь с правом на изменение документов",
+  "permissions": "пользователь с правом на просмотр документов и на изменение этого документа",
   "params": [
     {
       "name": "id",

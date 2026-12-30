@@ -4,14 +4,14 @@
   "scope": "crm",
   "kind": "write",
   "title": "Изменить статус оплаты на «Оплачено» crm.item.payment.pay",
-  "permissions": "требуется право на изменение заказа оплаты",
+  "permissions": "пользователь с правом на изменение заказа, к которому относится оплата",
   "params": [
     {
       "name": "id",
       "type": "sale_order_payment.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор оплаты"
+      "description": "Идентификатор оплаты. Получить идентификаторы оплат объекта CRM можно методом crm.item.payment.list"
     }
   ],
   "defs": {},
@@ -20,13 +20,24 @@
   "source": {
     "file": "api-reference/crm/universal/payment/crm-item-payment-pay.md"
   },
+  "resultExample": {
+    "result": true,
+    "time": {
+      "start": 1716208789.599812,
+      "finish": 1716208790.791299,
+      "duration": 1.1914870738983154,
+      "processing": 0.9303650856018066,
+      "date_start": "2024-05-20T15:39:49+03:00",
+      "date_finish": "2024-05-20T15:39:50+03:00"
+    }
+  },
   "returns": [
     {
       "name": "result",
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат проведения операции"
+      "description": "true, если оплата отмечена оплаченной. Чтобы получить datePaid и empPaidId, вызовите crm.item.payment.get"
     },
     {
       "name": "time",

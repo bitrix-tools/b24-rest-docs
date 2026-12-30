@@ -4,21 +4,21 @@
   "scope": "pay_system",
   "kind": "read",
   "title": "Получить настройки платежной системы для конкретной оплаты sale.paysystem.settings.payment.get",
-  "permissions": "пользователь с правами на создание и редактирование заказов в CRM",
+  "permissions": "пользователь с правом на создание или изменение заказов в CRM и правом чтения платежа PAYMENT_ID",
   "params": [
     {
       "name": "PAYMENT_ID",
       "type": "sale_order_payment.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор оплаты"
+      "description": "Идентификатор оплаты. Получить идентификатор можно методом sale.payment.list. Оплата должна быть привязана к платежной системе из PAY_SYSTEM_ID: в поле paySystemId оплаты должен стоять этот идентификатор"
     },
     {
       "name": "PAY_SYSTEM_ID",
       "type": "sale_paysystem.ID",
       "base": "any",
       "required": true,
-      "description": "Идентификатор платежной системы"
+      "description": "Идентификатор платежной системы. Получить идентификатор можно методом sale.paysystem.list. Платежная система должна работать на REST-обработчике, добавленном методом sale.paysystem.handler.add. Для платежных систем на системных обработчиках метод вернет ошибку ACCESS_DENIED. Если обработчик добавило приложение, настройки не получит другое приложение"
     }
   ],
   "defs": {},
@@ -29,9 +29,11 @@
   },
   "resultExample": {
     "result": {
-      "REST_SERVICE_ID_IFRAME": "snum",
-      "REST_SERVICE_KEY_IFRAME": "skey",
-      "PS_WORK_MODE_IFRAME": "REGULAR"
+      "REST_SERVICE_ID": "shop-001",
+      "REST_SERVICE_KEY": "sk_live_7f3a",
+      "PAYMENT_ID": "1203/1",
+      "PAYMENT_SHOULD_PAY": 100,
+      "PS_WORK_MODE": "REGULAR"
     },
     "time": {
       "start": 1712135335.026931,
@@ -50,7 +52,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа. Ключами объекта являются коды параметров, указанные при добавлении обработчика через sale.paysystem.handler.add в параметре CODES. Значениями объекта являются значения параметров: - либо заполненные пользователем вручную при создании платежной системы - либо указанные при добавлении платежной системы через sale.paysystem.add"
+      "description": "Настройки платежной системы для оплаты. Ключи объекта — коды параметров из CODES, указанные при добавлении обработчика методом sale.paysystem.handler.add. Значения — итоговые значения параметров для этой оплаты: - для источника VALUE — значение из настроек платежной системы, например shop-001 - для остальных источников, например PAYMENT или ORDER, — значение поля оплаты или заказа: номер оплаты 12…"
     },
     {
       "name": "time",
@@ -63,12 +65,14 @@
   "page": "/api-reference/pay-system/sale-pay-system-settings-payment-get.html",
   "executable": false,
   "entityFields": [
-    "PS_WORK_MODE_IFRAME",
-    "REST_SERVICE_ID_IFRAME",
-    "REST_SERVICE_KEY_IFRAME"
+    "PAYMENT_ID",
+    "PAYMENT_SHOULD_PAY",
+    "PS_WORK_MODE",
+    "REST_SERVICE_ID",
+    "REST_SERVICE_KEY"
   ],
   "requestExample": {
-    "PAYMENT_ID": 10,
-    "PAY_SYSTEM_ID": 11
+    "PAYMENT_ID": 673,
+    "PAY_SYSTEM_ID": 45
   }
 }

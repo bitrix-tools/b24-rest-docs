@@ -1,0 +1,136 @@
+{
+  "$v": 1,
+  "method": "sale.paysystem.handler.list",
+  "scope": "pay_system",
+  "kind": "read",
+  "title": "Получить список REST-обработчиков платежной системы sale.paysystem.handler.list",
+  "permissions": "администратор CRM (право «Разрешить изменять настройки»)",
+  "params": [],
+  "defs": {},
+  "requiredConvention": false,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/pay-system/sale-pay-system-handler-list.md"
+  },
+  "resultExample": {
+    "result": [
+      {
+        "ID": "1",
+        "NAME": "Обработчик Rest",
+        "CODE": "resthandlercodedoc",
+        "SORT": "100",
+        "SETTINGS": {
+          "CURRENCY": [
+            "RUB"
+          ],
+          "FORM_DATA": {
+            "ACTION_URI": "http://example.com/payment_form.php",
+            "METHOD": "POST",
+            "FIELDS": {
+              "phone": {
+                "VISIBLE": "Y",
+                "CODE": {
+                  "NAME": "Номер телефона",
+                  "INPUT": {
+                    "TYPE": "STRING"
+                  }
+                }
+              },
+              "paymentId": {
+                "CODE": "PAYMENT_ID",
+                "VISIBLE": "Y"
+              },
+              "serviceid": {
+                "CODE": "REST_SERVICE_ID"
+              }
+            }
+          },
+          "CODES": {
+            "REST_SERVICE_ID": {
+              "NAME": "Номер магазина",
+              "DESCRIPTION": "Номер магазина",
+              "SORT": "100"
+            },
+            "REST_SERVICE_KEY": {
+              "NAME": "Секретный ключ",
+              "DESCRIPTION": "Секретный ключ",
+              "SORT": "300"
+            },
+            "PAYMENT_ID": {
+              "NAME": "Номер оплаты",
+              "SORT": "400",
+              "GROUP": "PAYMENT",
+              "DEFAULT": {
+                "PROVIDER_KEY": "PAYMENT",
+                "PROVIDER_VALUE": "ACCOUNT_NUMBER"
+              }
+            },
+            "PS_CHANGE_STATUS_PAY": {
+              "NAME": "Автоматическая смена статуса оплаты",
+              "SORT": "700",
+              "INPUT": {
+                "TYPE": "Y/N"
+              }
+            },
+            "PAYMENT_BUYER_ID": {
+              "NAME": "Код покупателя",
+              "SORT": "1000",
+              "GROUP": "PAYMENT",
+              "DEFAULT": {
+                "PROVIDER_KEY": "ORDER",
+                "PROVIDER_VALUE": "USER_ID"
+              }
+            },
+            "PS_WORK_MODE": {
+              "NAME": "Режим работы платежной системы",
+              "SORT": "1100",
+              "INPUT": {
+                "TYPE": "ENUM",
+                "OPTIONS": {
+                  "TEST": "Тестовый",
+                  "REGULAR": "Рабочий"
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "time": {
+      "start": 1712135335.026931,
+      "finish": 1712135335.407762,
+      "duration": 0.3808310031890869,
+      "processing": 0.0336611270904541,
+      "date_start": "2024-04-03T11:08:55+02:00",
+      "date_finish": "2024-04-03T11:08:55+02:00",
+      "operating_reset_at": 1705765533,
+      "operating": 3.307624101638794
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "sale_paysystem_handler[]",
+      "base": "array",
+      "required": "unknown",
+      "description": "Список REST-обработчиков платежных систем. У каждого обработчика возвращаются поля ID, NAME, CODE, SORT и SETTINGS. ID и SORT приходят строками. SETTINGS возвращается в том виде, в котором его сохранили при добавлении или обновлении обработчика. Пустые объекты в SETTINGS, например \"CODES\": {}, приходят пустым массивом []. Если обработчиков нет, result — пустой массив"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": "unknown",
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/pay-system/sale-pay-system-handler-list.html",
+  "executable": false,
+  "entityFields": [
+    "CODE",
+    "ID",
+    "NAME",
+    "SETTINGS",
+    "SORT"
+  ],
+  "requestExample": {}
+}

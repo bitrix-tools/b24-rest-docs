@@ -5,35 +5,15 @@
   "kind": "read",
   "title": "Получить описание полей справочника crm.status.fields",
   "permissions": "любой пользователь",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Объект с описанием полей (подробное описание)",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/status/crm-status-fields.md"
+  },
+  "deprecated": {
+    "successor": "crm.quote.stage.field.list"
   },
   "resultExample": {
     "result": {
@@ -81,6 +61,15 @@
         "isMultiple": false,
         "isDynamic": false,
         "title": "Название"
+      },
+      "DESCRIPTION": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Описание"
       },
       "NAME_INIT": {
         "type": "string",
@@ -154,7 +143,7 @@
       "type": "object",
       "base": "object",
       "required": "unknown",
-      "description": "Объект с описанием полей (подробное описание)"
+      "description": "Объект с описанием полей (подробное описание). Ключ — код поля, значение — объект с атрибутами поля: - type — тип поля. Тип crm_status_extra означает объект EXTRA - isRequired — поле обязательно в методе crm.status.add - isReadOnly — значение задает система, методы добавления и изменения поле отбрасывают - isImmutable — значение задается только при создании, метод crm.status.update поле отбрасывае…"
     },
     {
       "name": "time",

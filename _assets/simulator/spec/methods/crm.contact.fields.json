@@ -1,0 +1,554 @@
+{
+  "$v": 1,
+  "method": "crm.contact.fields",
+  "scope": "crm",
+  "kind": "read",
+  "title": "Получить поля контакта crm.contact.fields",
+  "permissions": "пользователь с правом чтения хотя бы одного типа объектов CRM или смарт-процесса в цифровом рабочем месте",
+  "params": [],
+  "defs": {},
+  "requiredConvention": false,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/crm/contacts/crm-contact-fields.md"
+  },
+  "deprecated": {
+    "successor": "crm.contact.field.list"
+  },
+  "resultExample": {
+    "result": {
+      "ID": {
+        "type": "integer",
+        "isRequired": false,
+        "isReadOnly": true,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "ID"
+      },
+      "HONORIFIC": {
+        "type": "crm_status",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "statusType": "HONORIFIC",
+        "title": "Обращение"
+      },
+      "NAME": {
+        "type": "string",
+        "isRequired": true,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Имя"
+      },
+      "SECOND_NAME": {
+        "type": "string",
+        "isRequired": true,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Отчество"
+      },
+      "LAST_NAME": {
+        "type": "string",
+        "isRequired": true,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Фамилия"
+      },
+      "PHOTO": {
+        "type": "file",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Фотография"
+      },
+      "BIRTHDATE": {
+        "type": "date",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Дата рождения"
+      },
+      "TYPE_ID": {
+        "type": "crm_status",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "statusType": "CONTACT_TYPE",
+        "title": "Тип контакта"
+      },
+      "SOURCE_ID": {
+        "type": "crm_status",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "statusType": "SOURCE",
+        "title": "Источник"
+      },
+      "SOURCE_DESCRIPTION": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Дополнительно об источнике"
+      },
+      "POST": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Должность"
+      },
+      "ADDRESS": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Адрес"
+      },
+      "ADDRESS_2": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Адрес (стр. 2)"
+      },
+      "ADDRESS_CITY": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Город"
+      },
+      "ADDRESS_POSTAL_CODE": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Почтовый индекс"
+      },
+      "ADDRESS_REGION": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Район"
+      },
+      "ADDRESS_PROVINCE": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Область"
+      },
+      "ADDRESS_COUNTRY": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Страна"
+      },
+      "ADDRESS_COUNTRY_CODE": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Код страны"
+      },
+      "ADDRESS_LOC_ADDR_ID": {
+        "type": "integer",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Идентификатор адреса местоположения"
+      },
+      "COMMENTS": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Комментарий"
+      },
+      "OPENED": {
+        "type": "char",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Доступен для всех"
+      },
+      "EXPORT": {
+        "type": "char",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Участвует ли контакт в экспорте"
+      },
+      "HAS_PHONE": {
+        "type": "char",
+        "isRequired": false,
+        "isReadOnly": true,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Задан телефон"
+      },
+      "HAS_EMAIL": {
+        "type": "char",
+        "isRequired": false,
+        "isReadOnly": true,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Задан e-mail"
+      },
+      "HAS_IMOL": {
+        "type": "char",
+        "isRequired": false,
+        "isReadOnly": true,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Задана ли открытая линия"
+      },
+      "ASSIGNED_BY_ID": {
+        "type": "user",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Ответственный"
+      },
+      "CREATED_BY_ID": {
+        "type": "user",
+        "isRequired": false,
+        "isReadOnly": true,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Кем создан"
+      },
+      "MODIFY_BY_ID": {
+        "type": "user",
+        "isRequired": false,
+        "isReadOnly": true,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Кем изменен"
+      },
+      "DATE_CREATE": {
+        "type": "datetime",
+        "isRequired": false,
+        "isReadOnly": true,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Дата создания"
+      },
+      "DATE_MODIFY": {
+        "type": "datetime",
+        "isRequired": false,
+        "isReadOnly": true,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Дата изменения"
+      },
+      "COMPANY_ID": {
+        "type": "crm_company",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "isDeprecated": true,
+        "title": "Компания"
+      },
+      "COMPANY_IDS": {
+        "type": "crm_company",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": true,
+        "isDynamic": false,
+        "title": "COMPANY_IDS"
+      },
+      "LEAD_ID": {
+        "type": "crm_lead",
+        "isRequired": false,
+        "isReadOnly": true,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Лид",
+        "settings": {
+          "parentEntityTypeId": 1
+        }
+      },
+      "ORIGINATOR_ID": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Внешний источник"
+      },
+      "ORIGIN_ID": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Идентификатор элемента во внешнем источнике"
+      },
+      "ORIGIN_VERSION": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Версия оригинала"
+      },
+      "UTM_SOURCE": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Рекламная система"
+      },
+      "UTM_MEDIUM": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Тип трафика"
+      },
+      "UTM_CAMPAIGN": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Обозначение рекламной кампании"
+      },
+      "UTM_CONTENT": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Содержание кампании"
+      },
+      "UTM_TERM": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Условие поиска кампании"
+      },
+      "LAST_ACTIVITY_TIME": {
+        "type": "datetime",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Последняя активность"
+      },
+      "LAST_ACTIVITY_BY": {
+        "type": "user",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Автор последней активности в таймлайне"
+      },
+      "PHONE": {
+        "type": "crm_multifield",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": true,
+        "isDynamic": false,
+        "title": "Телефон"
+      },
+      "EMAIL": {
+        "type": "crm_multifield",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": true,
+        "isDynamic": false,
+        "title": "E-mail"
+      },
+      "WEB": {
+        "type": "crm_multifield",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": true,
+        "isDynamic": false,
+        "title": "Сайт"
+      },
+      "IM": {
+        "type": "crm_multifield",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": true,
+        "isDynamic": false,
+        "title": "Мессенджер"
+      },
+      "LINK": {
+        "type": "crm_multifield",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": true,
+        "isDynamic": false,
+        "title": "LINK"
+      },
+      "UF_CRM_64A29A1CC5CCF": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": true,
+        "title": "UF_CRM_64A29A1CC5CCF",
+        "listLabel": "Новое поле",
+        "formLabel": "Новое поле",
+        "filterLabel": "Новое поле",
+        "settings": {
+          "SIZE": 20,
+          "ROWS": 1,
+          "REGEXP": "",
+          "MIN_LENGTH": 0,
+          "MAX_LENGTH": 0,
+          "DEFAULT_VALUE": ""
+        }
+      },
+      "UF_CRM_1689930044129": {
+        "type": "enumeration",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": true,
+        "items": [
+          {
+            "ID": "3211",
+            "VALUE": "Африка"
+          },
+          {
+            "ID": "3213",
+            "VALUE": "Европа"
+          },
+          {
+            "ID": "3215",
+            "VALUE": "Юг"
+          },
+          {
+            "ID": "3217",
+            "VALUE": "Восток"
+          }
+        ],
+        "title": "UF_CRM_1689930044129",
+        "listLabel": "Список",
+        "formLabel": "Список",
+        "filterLabel": "Список",
+        "settings": {
+          "DISPLAY": "UI",
+          "LIST_HEIGHT": 1,
+          "CAPTION_NO_VALUE": "",
+          "SHOW_NO_VALUE": "Y"
+        }
+      }
+    },
+    "time": {
+      "start": 1715004755.782705,
+      "finish": 1715004756.118899,
+      "duration": 0.3361940383911133,
+      "processing": 0.10344505310058594,
+      "date_start": "2024-05-06T17:12:35+03:00",
+      "date_finish": "2024-05-06T17:12:36+03:00",
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": "unknown",
+      "description": "Описания полей контакта"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": "unknown",
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/crm/contacts/crm-contact-fields.html",
+  "executable": false,
+  "requestExample": {}
+}

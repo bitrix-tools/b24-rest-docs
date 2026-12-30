@@ -4,7 +4,7 @@
   "scope": "catalog",
   "kind": "write",
   "title": "Скачать файлы вариации товара catalog.product.offer.download",
-  "permissions": "администратор",
+  "permissions": "пользователь с правом на чтение вариации в инфоблоке и одним из прав: «Просмотр каталога товаров», «Просмотр товаров каталога» или «Изменение цены продажи товара»",
   "params": [
     {
       "name": "fields",
@@ -75,9 +75,9 @@
   "executable": false,
   "requestExample": {
     "fields": {
-      "fileId": 6538,
-      "productId": 1286,
-      "fieldName": "detailPicture"
+      "fileId": 40057,
+      "productId": 7695,
+      "fieldName": "previewPicture"
     }
   }
 }

@@ -4,18 +4,18 @@
   "scope": "crm",
   "kind": "write",
   "title": "Установить валюту в качестве базовой crm.currency.base.set",
-  "permissions": "любой пользователь с доступом к изменению настроек CRM",
+  "permissions": "пользователь с правом «Разрешить изменять настройки» в CRM",
   "params": [
     {
       "name": "id",
       "type": "string",
       "base": "string",
-      "required": "unknown",
+      "required": true,
       "description": "Идентификатор валюты, которая станет базовой. Соответствует стандарту ISO 4217. Идентификатор можно получить методом crm.currency.list"
     }
   ],
   "defs": {},
-  "requiredConvention": false,
+  "requiredConvention": true,
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/currency/crm-currency-base-set.md"
@@ -37,14 +37,14 @@
       "name": "result",
       "type": "boolean",
       "base": "boolean",
-      "required": "unknown",
-      "description": "Возращает значение: - true — в случае успеха - false — в случае, когда операцию выполнить не удалось, но ошибки нет, либо ситуация не считается ошибочной. Возможная причина: отсутствует модуль валют"
+      "required": false,
+      "description": "true — базовой стала переданная валюта, в том числе если она уже была базовой. false — базовая валюта не изменена. Метод вернет false без ошибки, если валюты с таким кодом нет или id не передан"
     },
     {
       "name": "time",
       "type": "time",
       "base": "object",
-      "required": "unknown",
+      "required": false,
       "description": "Информация о времени выполнения запроса"
     }
   ],

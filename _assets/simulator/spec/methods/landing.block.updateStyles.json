@@ -40,7 +40,14 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Если передать true, метод не добавит изменение в историю страницы. По умолчанию false"
+      "description": "Если передать true, метод не добавит изменение в историю страницы. По умолчанию false. Если в data несколько селекторов и хотя бы у одного передан ключ styleImage, изменения всех селекторов попадают в историю одним шагом"
+    },
+    {
+      "name": "returnStyleImageFiles",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Если передать true, метод вместо true вернет объект styleImageFiles с идентификаторами файлов фона, сохраненных по ключу styleImage. Описание ответа. По умолчанию false"
     }
   ],
   "defs": {
@@ -85,7 +92,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат обновления стилей. При успешном выполнении метод возвращает true"
+      "description": "Результат обновления стилей. При успешном выполнении метод возвращает true. Если передан returnStyleImageFiles: true, возвращается объект styleImageFiles. Описание объекта"
     },
     {
       "name": "time",

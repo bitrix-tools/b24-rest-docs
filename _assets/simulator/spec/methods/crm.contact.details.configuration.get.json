@@ -11,7 +11,7 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Область применения настроек. Возможные значения: - P — личные настройки - C — общие настройки По умолчанию — P",
+      "description": "Область применения настроек. Возможные значения: - P — личные настройки - C — общие настройки По умолчанию — P. Любое значение, кроме C, выбирает личные настройки P",
       "values": [
         {
           "value": "P",
@@ -19,7 +19,7 @@
         },
         {
           "value": "C",
-          "title": "общие настройки По умолчанию — P"
+          "title": "общие настройки"
         }
       ]
     },
@@ -28,7 +28,7 @@
       "type": "user",
       "base": "integer",
       "required": false,
-      "description": "Идентификатор пользователя. Нужен только при запросе чужих личных настроек. Если не задан, то берется текущий"
+      "description": "Идентификатор пользователя. Нужен только при запросе чужих личных настроек. Метод не проверяет, существует ли пользователь. Если параметр не задан или его значение после преобразования в целое число меньше либо равно нулю, используется идентификатор текущего пользователя"
     }
   ],
   "defs": {},
@@ -38,7 +38,7 @@
     "file": "api-reference/crm/contacts/custom-form/crm-contact-details-configuration-get.md"
   },
   "deprecated": {
-    "successor": "crm.item.details.configuration.get"
+    "successor": "crm.contact.detailpagelayout.get"
   },
   "resultExample": {
     "result": [
@@ -118,6 +118,22 @@
       "operating": 0
     }
   },
+  "returns": [
+    {
+      "name": "result",
+      "type": "section[]",
+      "base": "array",
+      "required": false,
+      "description": "Корневой элемент ответа. Содержит конфигурацию разделов детальной карточки контакта. Возвращает null, если конфигурации нет"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
   "page": "/api-reference/crm/contacts/custom-form/crm-contact-details-configuration-get.html",
   "executable": false,
   "entityFields": [

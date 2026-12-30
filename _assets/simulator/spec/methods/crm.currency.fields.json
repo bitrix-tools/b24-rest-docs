@@ -1,0 +1,164 @@
+{
+  "$v": 1,
+  "method": "crm.currency.fields",
+  "scope": "crm",
+  "kind": "read",
+  "title": "Получить поля валюты crm.currency.fields",
+  "permissions": "пользователь с доступом на чтение хотя бы одного объекта CRM",
+  "params": [],
+  "defs": {},
+  "requiredConvention": false,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/crm/currency/crm-currency-fields.md"
+  },
+  "resultExample": {
+    "result": {
+      "CURRENCY": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Валюта"
+      },
+      "AMOUNT_CNT": {
+        "type": "int",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Номинал"
+      },
+      "AMOUNT": {
+        "type": "double",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Курс обмена"
+      },
+      "BASE": {
+        "type": "char",
+        "isRequired": false,
+        "isReadOnly": true,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Базовая валюта"
+      },
+      "SORT": {
+        "type": "int",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Сортировка"
+      },
+      "DATE_UPDATE": {
+        "type": "datetime",
+        "isRequired": false,
+        "isReadOnly": true,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Дата изменения"
+      },
+      "LID": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": true,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Сайт"
+      },
+      "FORMAT_STRING": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": true,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Строка формата для вывода валюты"
+      },
+      "FULL_NAME": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": true,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Название"
+      },
+      "DEC_POINT": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": true,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Десятичная точка при выводе"
+      },
+      "THOUSANDS_SEP": {
+        "type": "string",
+        "isRequired": false,
+        "isReadOnly": true,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Свой разделитель тысяч при выводе"
+      },
+      "DECIMALS": {
+        "type": "int",
+        "isRequired": false,
+        "isReadOnly": true,
+        "isImmutable": false,
+        "isMultiple": false,
+        "isDynamic": false,
+        "title": "Количество десятичных знаков"
+      },
+      "LANG": {
+        "type": "currency_localization",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": true,
+        "isDynamic": false,
+        "title": "Привязка к языку"
+      }
+    },
+    "time": {
+      "start": 1716974732.518201,
+      "finish": 1716974733.260832,
+      "duration": 0.7426309585571289,
+      "processing": 0.018947124481201172,
+      "date_start": "2024-05-29T11:25:32+02:00",
+      "date_finish": "2024-05-29T11:25:33+02:00",
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": "unknown",
+      "description": "Объект со списком доступных полей в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}, где field_N – идентификатор поля объекта crmcurrency, а value — объект типа crmrestfielddescription"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": "unknown",
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/crm/currency/crm-currency-fields.html",
+  "executable": false,
+  "requestExample": {}
+}

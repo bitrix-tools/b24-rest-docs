@@ -183,12 +183,13 @@ function parseNameCell(rawCell) {
     // вместо `**id***`. Приводим к одному виду.
     const cell = rawCell.replace(/\*\*([^*\n]+?)\^\*\^\*\*/g, '**$1***');
 
-    const nameMatch = cell.match(/\*\*([^*\n]+?)\*\*(\*)?/);
+    // В **UF_\*** первая звёздочка экранирована и входит в имя, а не задаёт обязательность.
+    const nameMatch = cell.match(/\*\*((?:\\\*|[^*\n])+?)\*\*(\*)?/);
     if (!nameMatch) {
         return null;
     }
 
-    const name = nameMatch[1].trim();
+    const name = nameMatch[1].trim().replace(/^\[([^\]]+)\]\(#[\w-]+\)$/, '$1').replace(/\\\*/g, '*');
     const requiredMark = Boolean(nameMatch[2]);
 
     let type = null;
@@ -244,7 +245,7 @@ function tableToFields(table, ctx) {
         }
 
         const description = shorten(row[1], 400);
-        const values = extractValues(description);
+        const values = extractValues(description, row[1]);
 
         fields.push({
             name: parsed.name,
@@ -274,15 +275,13 @@ const ENUM_INTRO = /(?:возможные|допустимые|доступны�
 // внутри слов и разваливает разбор.
 const ENUM_ITEM = /[-•*]\s*([A-Za-z0-9_]{1,20})\s*[—–]\s*/g;
 
-function extractValues(description) {
-    if (!description) {
-        return null;
-    }
+function extractValues(description, raw) {
     const intro = ENUM_INTRO.exec(description);
     if (!intro) {
         return null;
     }
-    const tail = description.slice(intro.index + intro[0].length);
+    const offset = intro.index + intro[0].length;
+    const tail = description.slice(offset);
 
     // Сначала находим начала всех элементов, потом режем текст между ними.
     // Ловить заголовок одним выражением не выходит: в документации элементы
@@ -301,8 +300,19 @@ function extractValues(description) {
         return null;
     }
 
+    // cleanText сворачивает абзацы. Обрезаем только пояснение после
+    // последнего пункта, сохраняя состав списка и полное описание поля.
+    let end = tail.length;
+    for (const boundary of raw.matchAll(/\n[ \t]*\n/g)) {
+        const prefix = cleanText(raw.slice(0, boundary.index));
+        if (prefix.length > offset + marks[marks.length - 1].from && description.startsWith(prefix)) {
+            end = prefix.length - offset;
+            break;
+        }
+    }
+
     const items = marks.map((mark, i) => {
-        const to = i + 1 < marks.length ? marks[i + 1].at : tail.length;
+        const to = i + 1 < marks.length ? marks[i + 1].at : end;
         let title = tail.slice(mark.from, to).trim().replace(/[\s,;]+$/, '');
         // У последнего элемента за перечислением обычно идёт обычный текст.
         const stop = title.search(/\.\s/);
@@ -329,19 +339,20 @@ function looksLikeFlag(description, values) {
 // Заголовок «### Параметр fields {#fields}» связывает подтаблицу с параметром.
 function findParamSubtables(md, tables) {
     const result = new Map();
-    const headingRe = /^###\s+Параметр\s+([A-Za-z_][A-Za-z0-9_]*)/gm;
+    // SETTINGS[CONFIG] и fields.name не заменяют схему родительского поля.
+    const headingRe = /^###[ \t]+Параметр[ \t]+([A-Za-z_][A-Za-z0-9_]*)(?=[ \t]|$)/gm;
     const lines = md.split(/\r?\n/);
 
     let match;
     while ((match = headingRe.exec(md)) !== null) {
         const lineNumber = md.slice(0, match.index).split(/\r?\n/).length;
         const next = tables.find((t) => t.startLine > lineNumber);
-        if (next) {
+        // Если в разделе только текст, не привязываем таблицу ответа.
+        if (next && !lines.slice(lineNumber, next.startLine - 1).some((line) => /^#{1,3}\s/.test(line))) {
             result.set(match[1], next);
         }
     }
 
-    void lines;
     return result;
 }
 
@@ -354,6 +365,34 @@ function tablesAfterHeading(md, headingRe, tables) {
     return tables.find((t) => t.startLine > lineNumber) || null;
 }
 
+function parseParams(section, tables, ctx) {
+    const lines = section.split(/\r?\n/);
+    const [first, next] = tables;
+    // До таблицы параметров может идти справочник соответствия имён.
+    const isReference = !first.rows.slice(1).some((row) => row[0] && parseNameCell(row[0]));
+    const selected = isReference && next && /\*\*Название\*\*/.test(next.rows[0]?.[0])
+        && !lines.slice(first.endLine, next.startLine - 1).some((line) => /^###\s/.test(line))
+        ? next : first;
+    const params = tableToFields(selected, ctx);
+
+    // Только общие параметры, без смешения альтернативных вариантов вызова.
+    const commonLine = lines.findIndex((line) => /^### Общие необязательные параметры\s*$/.test(line));
+    if (commonLine >= selected.endLine) {
+        const common = tables.find((t) => t.startLine > commonLine + 1);
+        if (common && !lines.slice(commonLine + 1, common.startLine - 1).some((line) => /^###\s/.test(line))) {
+            for (const param of tableToFields(common, ctx)) {
+                if (!params.some((p) => p.name === param.name)) {
+                    params.push(param);
+                }
+            }
+        }
+    }
+    if (!params.length) {
+        ctx.notes.push({ level: 'warn', code: 'empty_params_table' });
+    }
+    return params;
+}
+
 function buildSpec(markdown, sourcePath) {
     const notes = [];
     const unknownTypes = new Set();
@@ -363,34 +402,34 @@ function buildSpec(markdown, sourcePath) {
         return { spec: null, notes: [{ level: 'skip', code: 'no_method_in_h1' }], unknownTypes };
     }
 
-    const hasParamsSection = /^##\s+Параметры( метода)?\s*$/m.test(markdown);
-    if (!hasParamsSection) {
+    const paramsHeading = /^##[ \t]+Параметры(?: метода)?(?:[ \t]+\{#[\w-]+\})?[ \t]*$/m;
+    const heading = paramsHeading.exec(markdown);
+    if (!heading) {
         return { spec: null, notes: [{ level: 'skip', code: 'no_params_section' }], unknownTypes };
     }
 
+    // Таблицы примеров и ответа не могут описывать параметры запроса.
+    const section = markdown.slice(heading.index + heading[0].length).split(/^#{1,2}[ \t]+/m, 1)[0];
+    const noParams = /^(?:Метод вызывается )?без параметров\./i.test(section.trim());
     const tables = parseTables(markdown);
-    if (!tables.length) {
+    if (!noParams && !tables.length) {
         return { spec: null, notes: [{ level: 'warn', code: 'no_tables' }], unknownTypes };
     }
 
     // Соглашение о звёздочке считается применённым, если страница подключает сноску
     // об обязательных параметрах или хотя бы один параметр помечен звёздочкой.
     const requiredConvention =
-        /_includes\/required\.md/.test(markdown) || /\*\*[^*\n]+\*\*\*/.test(markdown);
+        /_includes\/required\.md/.test(markdown) || /\*\*[^*\n]+(?<!\\)\*\*\*/.test(markdown);
 
     const ctx = { notes, unknownTypes, requiredConvention };
 
-    const paramsTable = tablesAfterHeading(markdown, /^##\s+Параметры( метода)?\s*$/m, tables);
-    if (!paramsTable) {
+    const argsTables = noParams ? [] : parseTables(section);
+    if (!noParams && !argsTables.length) {
         return { spec: null, notes: [{ level: 'warn', code: 'params_table_not_found' }], unknownTypes };
     }
 
-    const params = tableToFields(paramsTable, ctx);
-    if (!params.length) {
-        notes.push({ level: 'warn', code: 'empty_params_table' });
-    }
-
-    const subtables = findParamSubtables(markdown, tables);
+    const params = noParams ? [] : parseParams(section, argsTables, ctx);
+    const subtables = findParamSubtables(section, argsTables);
     const defs = {};
 
     for (const param of params) {
@@ -411,6 +450,24 @@ function buildSpec(markdown, sourcePath) {
             fields: tableToFields(table, ctx),
         };
         param.ref = '#/defs/' + defName;
+    }
+
+    // Вкладки универсальных методов задают разные поля для каждого типа.
+    // Оставляем исходный ref для совместимости и адресуем дополнительные
+    // определения только по явно указанному в документации числовому ID.
+    if (/^crm\.item\.(add|update|import)$/.test(method) && defs.fieldsFields) {
+        const lines = section.split(/\r?\n/);
+        for (const table of argsTables) {
+            if (table === subtables.get('fields')) continue;
+            const title = lines.slice(0, table.startLine - 1).reverse().find((line) => line.trim());
+            const match = title && cleanText(title).match(/^Идентификатор (?:объекта|типа) CRM\s+entityTypeId:\s*(\d+)$/);
+            if (match) {
+                defs['fieldsFields_' + match[1]] = {
+                    dynamic: defs.fieldsFields.dynamic,
+                    fields: tableToFields(table, ctx),
+                };
+            }
+        }
     }
 
     const returnsTable = tablesAfterHeading(markdown, /^###\s+(Возвращаемые данные|Ответ в случае успеха)\s*$/m, tables);
@@ -453,4 +510,4 @@ function buildSpec(markdown, sourcePath) {
     return { spec, notes, unknownTypes };
 }
 
-module.exports = { buildSpec, baseTypeOf, cleanText, shorten, TYPE_MAP };
+module.exports = { buildSpec, parseNameCell, baseTypeOf, cleanText, shorten, TYPE_MAP };

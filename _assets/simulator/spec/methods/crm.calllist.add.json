@@ -4,21 +4,21 @@
   "scope": "crm",
   "kind": "write",
   "title": "Создать новый список обзвона crm.calllist.add",
-  "permissions": "пользователь с правами на чтение элементов CRM",
+  "permissions": "любой пользователь",
   "params": [
     {
       "name": "ENTITY_TYPE",
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Тип объекта: - CONTACT — контакт, - COMPANY — компания"
+      "description": "Тип объекта: - CONTACT — контакт - COMPANY — компания"
     },
     {
       "name": "ENTITIES",
       "type": "integer[]",
       "base": "array",
       "required": true,
-      "description": "Массив числовых идентификаторов контактов или компаний, получить можно методом crm.item.list",
+      "description": "Массив числовых идентификаторов контактов или компаний. Получить их можно методом crm.item.list. Идентификаторы не должны повторяться, иначе метод ответит ошибкой. Число участников метод не ограничивает. Лимит в 500 записей есть только у обзвона, созданного из списка контактов или компаний в интерфейсе Битрикс24",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -29,7 +29,7 @@
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "ID CRM-формы, которая будет выводиться в форме обзвона. ID можно найти в списке форм Битрикс24 https://your-domain.ru/crm/webform/"
+      "description": "ID CRM-формы для обзвона: во время звонка сотрудник заполняет в ней данные клиента. Идентификатор вернет метод crm.form.list"
     }
   ],
   "defs": {},
@@ -72,10 +72,10 @@
   "requestExample": {
     "ENTITY_TYPE": "CONTACT",
     "ENTITIES": [
-      1,
-      2,
-      3
+      9,
+      17,
+      19
     ],
-    "WEBFORM_ID": 5
+    "WEBFORM_ID": 1
   }
 }

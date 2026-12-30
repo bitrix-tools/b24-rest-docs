@@ -4,21 +4,21 @@
   "scope": "crm",
   "kind": "write",
   "title": "Добавить позицию доставки в оплату crm.item.payment.delivery.add",
-  "permissions": "требуется право на изменение заказа, в оплату которого добавляется позиция доставки",
+  "permissions": "пользователь с правом на изменение оплаты. Оплата не должна быть оплачена",
   "params": [
     {
       "name": "paymentId",
       "type": "sale_order_payment.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор оплаты. Можно получить с помощью метода sale.payment.list"
+      "description": "Идентификатор оплаты. Получить идентификаторы оплат объекта CRM можно методом crm.item.payment.list"
     },
     {
       "name": "deliveryId",
       "type": "sale_order_shipment.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор доставки. Можно получить с помощью метода crm.item.delivery.list (ключ id)"
+      "description": "Идентификатор документа доставки. Получить его можно методом crm.item.delivery.list — поле id в ответе. Документ доставки должен относиться к тому же заказу, что и оплата"
     }
   ],
   "defs": {},
@@ -27,13 +27,24 @@
   "source": {
     "file": "api-reference/crm/universal/payment/delivery-in-payment/crm-item-payment-delivery-add.md"
   },
+  "resultExample": {
+    "result": 1199,
+    "time": {
+      "start": 1716295802.83799,
+      "finish": 1716295804.17372,
+      "duration": 1.3357298374176025,
+      "processing": 0.8379831314086914,
+      "date_start": "2024-05-21T15:50:02+03:00",
+      "date_finish": "2024-05-21T15:50:04+03:00"
+    }
+  },
   "returns": [
     {
       "name": "result",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Идентификатор позиции доставки в оплате"
+      "description": "Идентификатор позиции доставки в оплате. Используйте его в методах crm.item.payment.delivery.setDelivery и crm.item.payment.delivery.delete"
     },
     {
       "name": "time",

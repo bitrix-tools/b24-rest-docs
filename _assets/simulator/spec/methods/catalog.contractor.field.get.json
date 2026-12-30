@@ -1,0 +1,91 @@
+{
+  "$v": 1,
+  "method": "catalog.contractor.field.get",
+  "scope": "catalog",
+  "kind": "read",
+  "title": "Получить поле поставщика catalog.contractor.field.get",
+  "permissions": "любой пользователь",
+  "params": [
+    {
+      "name": "name",
+      "type": "string",
+      "base": "string",
+      "required": true,
+      "description": "Имя поля, описание которого нужно получить. Доступные поля: - id — идентификатор поставщика - companyName — название компании поставщика"
+    },
+    {
+      "name": "select",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Массив строк с именами свойств описания, которые нужно вернуть в ответе. По умолчанию: все свойства описания. Значение [\"*\"] не поддерживается. Доступные поля: - name — имя поля - type — тип данных - title — заголовок - description — описание - validationRules — правила валидации - requiredGroups — группы обязательности - filterable — признак доступности в фильтре - sortable — признак доступности…",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/catalog/contractor/catalog-contractor-field-get.md"
+  },
+  "resultExample": {
+    "result": {
+      "item": {
+        "name": "companyName",
+        "type": "string",
+        "editable": false
+      }
+    },
+    "time": {
+      "start": 1792665017,
+      "finish": 1792665017.109588,
+      "duration": 0.1095879077911377,
+      "processing": 0,
+      "date_start": "2026-10-22T13:30:17+03:00",
+      "date_finish": "2026-10-22T13:30:17+03:00",
+      "operating_reset_at": 1792665600,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с данными ответа"
+    },
+    {
+      "name": "result.item",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Описание поля. Свойства объекта зависят от select"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/catalog/contractor/catalog-contractor-field-get.html",
+  "executable": false,
+  "entityFields": [
+    "editable",
+    "name",
+    "type"
+  ],
+  "requestExample": {
+    "name": "companyName",
+    "select": [
+      "name",
+      "type",
+      "editable"
+    ]
+  }
+}

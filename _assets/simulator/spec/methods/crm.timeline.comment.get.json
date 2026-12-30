@@ -4,14 +4,14 @@
   "scope": "crm",
   "kind": "read",
   "title": "Получить информацию о комментарии crm.timeline.comment.get",
-  "permissions": "любой пользователь",
+  "permissions": "любой пользователь с правом чтения хотя бы одного связанного элемента CRM",
   "params": [
     {
       "name": "id",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Целочисленный идентификатор дела типа «Комментарий» (например, 1). Получить идентификаторы можно методом crm.timeline.comment.list"
+      "description": "Идентификатор комментария, положительное целое число. Получить идентификаторы можно методом crm.timeline.comment.list"
     }
   ],
   "defs": {},
@@ -29,8 +29,8 @@
       "COMMENT": "New comment was added",
       "AUTHOR_ID": "1",
       "FILES": {
-        "1": {
-          "id": 1,
+        "930": {
+          "id": 930,
           "date": "2020-03-02T12:00:00+03:00",
           "type": "image",
           "name": "1.gif",
@@ -45,8 +45,8 @@
           "urlShow": "https://my.bitrix24.com/disk/showFile/930/?&ncc=1&ts=1718366521&filename=1.gif",
           "urlDownload": "https://my.bitrix24.com/disk/downloadFile/930/?&ncc=1&filename=1.gif"
         },
-        "2": {
-          "id": 2,
+        "931": {
+          "id": 931,
           "date": "2020-03-02T12:00:00+03:00",
           "type": "image",
           "name": "2.gif",
@@ -67,8 +67,8 @@
       "start": 1715091541.642592,
       "finish": 1715091541.730599,
       "duration": 0.08800697326660156,
-      "date_start": "2024-05-03T17:19:01+03:00",
-      "date_finish": "2024-05-03T17:19:01+03:00",
+      "date_start": "2024-05-07T17:19:01+03:00",
+      "date_finish": "2024-05-07T17:19:01+03:00",
       "operating": 0
     }
   },
@@ -78,7 +78,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа. Значения для поля result соответствуют полям комментария."
+      "description": "Объект с информацией о комментарии (подробное описание)"
     },
     {
       "name": "time",
@@ -91,11 +91,12 @@
   "page": "/api-reference/crm/timeline/comments/crm-timeline-comment-get.html",
   "executable": false,
   "entityFields": [
-    "1",
-    "2",
+    "930",
+    "931",
     "COMMENT",
     "ENTITY_ID",
     "ENTITY_TYPE",
+    "ENTITY_TYPE_ID",
     "FILES"
   ],
   "requestExample": {

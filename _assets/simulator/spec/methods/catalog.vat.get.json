@@ -4,14 +4,14 @@
   "scope": "catalog",
   "kind": "read",
   "title": "Получить значения полей ставки НДС catalog.vat.get",
-  "permissions": "администратор",
+  "permissions": "пользователь с правом «Просмотр каталога товаров» или «Управление ставками НДС»",
   "params": [
     {
       "name": "id",
       "type": "catalog_vat.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор ставки НДС"
+      "description": "Идентификатор ставки НДС. Чтобы получить идентификаторы ставок, используйте метод catalog.vat.list"
     }
   ],
   "defs": {},
@@ -19,6 +19,28 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/catalog/vat/catalog-vat-get.md"
+  },
+  "resultExample": {
+    "result": {
+      "vat": {
+        "active": "Y",
+        "id": 3,
+        "name": "НДС 22%",
+        "rate": 22,
+        "sort": 999,
+        "timestampX": "2026-03-04T23:41:19+03:00"
+      }
+    },
+    "time": {
+      "start": 1793118105,
+      "finish": 1793118105.040866,
+      "duration": 0.04086589813232422,
+      "processing": 0,
+      "date_start": "2026-10-27T19:21:45+03:00",
+      "date_finish": "2026-10-27T19:21:45+03:00",
+      "operating_reset_at": 1793118660,
+      "operating": 0
+    }
   },
   "returns": [
     {
@@ -29,11 +51,11 @@
       "description": "Корневой элемент ответа"
     },
     {
-      "name": "vat",
+      "name": "result.vat",
       "type": "catalog_vat",
       "base": "any",
       "required": false,
-      "description": "Объект с информацией о ставке НДС с заданным идентификатором"
+      "description": "Объект с полями ставки НДС: active, id, name, rate, sort, timestampX. У ставки без НДС поле rate равно null"
     },
     {
       "name": "time",
@@ -47,11 +69,13 @@
   "executable": false,
   "entityFields": [
     "active",
+    "id",
     "name",
     "rate",
-    "sort"
+    "sort",
+    "timestampX"
   ],
   "requestExample": {
-    "id": 7
+    "id": 3
   }
 }

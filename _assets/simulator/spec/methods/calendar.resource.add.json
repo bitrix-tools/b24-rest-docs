@@ -3,15 +3,15 @@
   "method": "calendar.resource.add",
   "scope": "calendar",
   "kind": "write",
-  "title": "Добавить новый ресурс calendar.resource.add",
-  "permissions": "любой пользователь",
+  "title": "Добавить ресурс calendar.resource.add",
+  "permissions": "администратор или пользователь с правом редактировать календари ресурсов",
   "params": [
     {
       "name": "name",
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Наименование ресурса"
+      "description": "Название ресурса. Пустая строка считается непереданным параметром"
     }
   ],
   "defs": {},
@@ -37,7 +37,14 @@
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Идентификатор созданного ресурса"
+      "description": "Идентификатор созданного ресурса. Используйте его в методах calendar.resource.update, calendar.resource.delete и в параметре filter.resourceTypeIdList метода calendar.resource.booking.list"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
     }
   ],
   "page": "/api-reference/calendar/resource/calendar-resource-add.html",

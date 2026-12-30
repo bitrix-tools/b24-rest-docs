@@ -4,7 +4,7 @@
   "scope": "task",
   "kind": "write",
   "title": "Удалить эпик tasks.api.scrum.epic.delete",
-  "permissions": "любой пользователь, имеющий доступ к Скраму",
+  "permissions": "пользователь с правом изменять задачи Скрама",
   "params": [
     {
       "name": "id",

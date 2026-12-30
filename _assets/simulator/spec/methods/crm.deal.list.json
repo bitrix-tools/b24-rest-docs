@@ -54,7 +54,7 @@
     "file": "api-reference/crm/deals/crm-deal-list.md"
   },
   "deprecated": {
-    "successor": "crm.item.list"
+    "successor": "crm.deal.list"
   },
   "resultExample": {
     "result": [

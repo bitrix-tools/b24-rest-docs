@@ -4,21 +4,21 @@
   "scope": "imopenlines",
   "kind": "write",
   "title": "Передать диалог другому оператору или в другую линию imopenlines.operator.transfer",
-  "permissions": "любой пользователь с правами на диалог",
+  "permissions": "участник чата открытой линии или пользователь с правом «Подключение к разговору» на эту линию",
   "params": [
     {
       "name": "CHAT_ID",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор чата открытой линии. Идентификатор можно получить методом imopenlines.session.open или imopenlines.dialog.get"
+      "description": "Числовой идентификатор чата открытой линии без префикса chat. Идентификатор можно получить методом imopenlines.session.open или imopenlines.dialog.get"
     },
     {
       "name": "TRANSFER_ID",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Универсальный параметр для передачи диалога. Допустимые форматы: USER_ID сотрудника или строка queue<QUEUE_ID>. Идентификатор пользователя можно получить методами user.get и user.search, идентификатор очереди — методом imopenlines.config.list.get"
+      "description": "Универсальный параметр для передачи диалога. Допустимые форматы: идентификатор сотрудника, например 15, или строка queue<ID линии>, например queue3. Идентификатор пользователя можно получить методами user.get и user.search, идентификатор линии — методом imopenlines.config.list.get"
     },
     {
       "name": "USER_ID",

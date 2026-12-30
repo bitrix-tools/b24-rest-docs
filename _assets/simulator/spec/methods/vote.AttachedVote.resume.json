@@ -4,14 +4,14 @@
   "scope": "vote",
   "kind": "write",
   "title": "Возобновить голосование vote.AttachedVote.resume",
-  "permissions": "пользователь с правами редактирования голосования",
+  "permissions": "для опроса в чате — автор опроса, для опроса в ленте — автор поста или администратор",
   "params": [
     {
       "name": "attachId",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор прикрепленного голосования, получить можно методами vote.AttachedVote.get или vote.AttachedVote.getMany"
+      "description": "Идентификатор прикрепленного голосования — attach.ID в ответе метода vote.AttachedVote.get или ID элемента items в ответе метода vote.AttachedVote.getMany"
     }
   ],
   "defs": {},
@@ -39,7 +39,7 @@
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Пустой массив при успешном выполнении операции"
+      "description": "Пустой массив — голосование возобновлено. Такой же ответ придет, если оно и так активно"
     },
     {
       "name": "time",
@@ -50,5 +50,8 @@
     }
   ],
   "page": "/api-reference/vote/vote.attachedvote.resume.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "attachId": 1
+  }
 }

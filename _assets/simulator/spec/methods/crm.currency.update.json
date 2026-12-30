@@ -4,13 +4,13 @@
   "scope": "crm",
   "kind": "write",
   "title": "Обновить валюту crm.currency.update",
-  "permissions": "любой пользователь с доступом к изменению настроек CRM",
+  "permissions": "пользователь с правом «Разрешить изменять настройки» в CRM",
   "params": [
     {
       "name": "ID",
       "type": "string",
       "base": "string",
-      "required": false,
+      "required": true,
       "description": "Идентификатор валюты. Соответствует стандарту ISO 4217. Идентификатор можно получить методом crm.currency.list"
     },
     {
@@ -35,45 +35,35 @@
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Положение в списке валют. Значение по умолчанию — 100"
+          "description": "Положение в списке валют. Если не передать, значение не изменится"
         },
         {
           "name": "AMOUNT_CNT",
           "type": "integer",
           "base": "integer",
-          "required": true,
-          "description": "Номинал. В качестве номинала чаще всего используется 1 или число кратное 10"
+          "required": false,
+          "description": "Номинал — количество единиц валюты, для которого задан курс AMOUNT. Обычно 1, 10, 100 и так далее"
         },
         {
           "name": "AMOUNT",
           "type": "double",
           "base": "number",
-          "required": true,
-          "description": "Курс обмена по отношению к базовой валюте"
+          "required": false,
+          "description": "Сколько стоит номинал AMOUNT_CNT в базовой валюте, например 15.3449"
         },
         {
           "name": "BASE",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Признак, является ли валюта базовой. Возможные значения: - Y — да - N — нет Значение по умолчанию — N. Не рекомендуется менять базовую валюту через REST. Иначе необходимо будет изменить курсы всех валют",
-          "values": [
-            {
-              "value": "Y",
-              "title": "да"
-            },
-            {
-              "value": "N",
-              "title": "нет Значение по умолчанию — N"
-            }
-          ]
+          "description": "Признак базовой валюты. Метод не учитывает этот параметр и не возвращает ошибку: сделать валюту базовой этим методом нельзя. Базовую валюту меняет метод crm.currency.base.set"
         },
         {
           "name": "LANG",
           "type": "object",
           "base": "object",
           "required": false,
-          "description": "Параметры локализации валюты. Объект в формате {\"lang_1\": \"value_1\", ... \"lang_N\": \"value_N\"}, где lang_N — идентификатор языка, а value — объект типа crmcurrencylocalization. Если указать не все языки, для оставшихся будут использоваться параметры локализации по умолчанию"
+          "description": "Параметры локализации валюты. Объект в формате {\"lang_1\": \"value_1\", ... \"lang_N\": \"value_N\"}, где lang_N — идентификатор языка, а value — объект типа crmcurrencylocalization. Метод меняет локализации только для языков, переданных в LANG. Остальные остаются прежними"
         }
       ]
     }
@@ -101,7 +91,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат обновления валюты"
+      "description": "true, если валюта обновлена"
     },
     {
       "name": "time",
@@ -112,5 +102,11 @@
     }
   ],
   "page": "/api-reference/crm/currency/crm-currency-update.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "ID": "CNY",
+    "fields": {
+      "AMOUNT": 15.3449
+    }
+  }
 }

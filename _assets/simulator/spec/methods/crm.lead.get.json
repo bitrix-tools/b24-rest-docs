@@ -21,7 +21,7 @@
     "file": "api-reference/crm/leads/crm-lead-get.md"
   },
   "deprecated": {
-    "successor": "crm.item.get"
+    "successor": "crm.lead.get"
   },
   "resultExample": {
     "result": {

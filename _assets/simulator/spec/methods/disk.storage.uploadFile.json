@@ -15,14 +15,11 @@
     },
     {
       "name": "data",
-      "type": "array",
-      "base": "array",
+      "type": "object",
+      "base": "object",
       "required": true,
-      "description": "Массив с полем NAME, где NAME — имя файла",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
+      "description": "Параметры нового файла (подробное описание)",
+      "ref": "#/defs/dataFields"
     },
     {
       "name": "fileContent",
@@ -59,12 +56,29 @@
         },
         {
           "value": "false",
-          "title": "не генерировать По умолчанию — false"
+          "title": "не генерировать"
         }
       ]
     }
   ],
-  "defs": {},
+  "defs": {
+    "dataFields": {
+      "dynamic": {
+        "allowed": false,
+        "ufAllowed": true,
+        "note": "Пользовательские поля UF_* в схеме не описаны"
+      },
+      "fields": [
+        {
+          "name": "NAME",
+          "type": "string",
+          "base": "string",
+          "required": true,
+          "description": "Имя файла. Максимальная длина — 255 символов. Имя не должно содержать символы, запрещенные в именах файлов"
+        }
+      ]
+    }
+  },
   "requiredConvention": true,
   "confidence": "parsed",
   "source": {
@@ -88,8 +102,9 @@
       "CREATED_BY": "1269",
       "UPDATED_BY": "1269",
       "DELETED_BY": null,
-      "DOWNLOAD_URL": "https://test.bitrix24.ru/rest/download.json?auth=b8d880690000071b006e2cf2000004f50000078dbaf74c54ad1b4e4205aba7ab57a395&token=disk%7CaWQ9OTAzNSZfPWU5eXpWQXpsVmJrdFE0OTJ3azBKQzNFVFVMek5UMTRU%7CImRvd25sb2FkfGRpc2t8YVdROU9UQXpOU1pmUFdVNWVYcFdRWHBzVm1KcmRGRTBPVEozYXpCS1F6TkZWRlZNZWs1VU1UUlV8YjhkODgwNjkwMDAwMDcxYjAwNmUyY2YyMDAwMDA0ZjUwMDAwMDc4ZGJhZjc0YzU0YWQxYjRlNDIwNWFiYTdhYjU3YTM5NSI%3D.DJafMz5LAuRzlGbCxNLoGiCleoFwz1qGyj4iPf7n110%3D",
-      "DETAIL_URL": "https://test.bitrix24.ru/company/personal/user/1269/disk/file/picture.png"
+      "DOWNLOAD_URL": "https://test.bitrix24.ru/rest/download.json?...",
+      "DETAIL_URL": "https://test.bitrix24.ru/company/personal/user/1269/disk/file/picture.png",
+      "IS_PASSWORD_PROTECTED": false
     },
     "time": {
       "start": 1770051719,
@@ -105,10 +120,10 @@
   "returns": [
     {
       "name": "result",
-      "type": "array",
-      "base": "array",
+      "type": "object",
+      "base": "object",
       "required": false,
-      "description": "Массив с полями файла"
+      "description": "Объект с полями файла"
     },
     {
       "name": "ID",
@@ -143,7 +158,7 @@
       "type": "enum",
       "base": "any",
       "required": false,
-      "description": "Тип объекта"
+      "description": "Тип объекта. Значение — file"
     },
     {
       "name": "PARENT_ID",
@@ -248,7 +263,14 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Ссылка для открытия файла в интерфейсе"
+      "description": "Ссылка для открытия файла в интерфейсе. Для файлов из хранилищ приложений и других модулей, например чатов или CRM, приходит null"
+    },
+    {
+      "name": "IS_PASSWORD_PROTECTED",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Признак, что файл защищен паролем. Битрикс24 проверяет только документы Word, Excel и PowerPoint в форматах DOCX, XLSX, PPTX и похожих. Для остальных файлов и для документов, которые еще не проверены, приходит false"
     },
     {
       "name": "time",

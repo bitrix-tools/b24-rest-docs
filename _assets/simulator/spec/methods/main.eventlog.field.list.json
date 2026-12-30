@@ -173,6 +173,90 @@
       "description": "Массив объектов с описанием полей. Структура ответа зависит от select"
     },
     {
+      "name": "items[]",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Описание одного поля записи журнала: имя, тип, заголовок и признаки использования"
+    },
+    {
+      "name": "items[].name",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Имя поля. Используется в select, filter и order методов main.eventlog.list и main.eventlog.get"
+    },
+    {
+      "name": "items[].type",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Тип данных поля, например int, string или object"
+    },
+    {
+      "name": "items[].title",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Заголовок поля для интерфейса"
+    },
+    {
+      "name": "items[].description",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Описание поля. null — описания нет"
+    },
+    {
+      "name": "items[].validationRules",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Правила валидации значения поля. Пустой массив — правил нет"
+    },
+    {
+      "name": "items[].requiredGroups",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Группы обязательности поля. null — ограничений по группам нет"
+    },
+    {
+      "name": "items[].filterable",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "true — поле можно использовать в filter"
+    },
+    {
+      "name": "items[].sortable",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "true — поле можно использовать в order и в cursor.field"
+    },
+    {
+      "name": "items[].editable",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "true — значение поля можно изменить"
+    },
+    {
+      "name": "items[].multiple",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "true — поле хранит несколько значений"
+    },
+    {
+      "name": "items[].elementType",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Тип элемента для составных полей. null — поле простое"
+    },
+    {
       "name": "time",
       "type": "time",
       "base": "object",

@@ -11,7 +11,7 @@
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Список полей описания, которые нужно вернуть в ответе. Доступные поля: - name — имя поля - type — тип данных - title — заголовок - description — описание - validationRules — правила валидации - requiredGroups — группы обязательности - filterable — признак доступности в фильтре - sortable — признак доступности в сортировке - editable — признак редактируемости - multiple — признак множественного зна…",
+      "description": "Массив строк с именами свойств описания, которые нужно вернуть в ответе. По умолчанию: все свойства описания. Пустой массив [] также возвращает все свойства. Значение [\"*\"] не поддерживается. Доступные поля: - name — имя поля - type — тип данных - title — заголовок - description — описание - validationRules — правила валидации - requiredGroups — группы обязательности - filterable — признак доступн…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -38,7 +38,14 @@
           "name": "collectionId",
           "type": "int",
           "title": "collectionId",
-          "filterable": false,
+          "filterable": true,
+          "sortable": false
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "title": "query",
+          "filterable": true,
           "sortable": false
         },
         {
@@ -72,13 +79,13 @@
       ]
     },
     "time": {
-      "start": 1780803000,
-      "finish": 1780803000.108772,
-      "duration": 0.10877203941345215,
+      "start": 1791205965,
+      "finish": 1791205965.700521,
+      "duration": 0.7005209922790527,
       "processing": 0,
-      "date_start": "2026-06-22T09:30:00+03:00",
-      "date_finish": "2026-06-22T09:30:00+03:00",
-      "operating_reset_at": 1780803600,
+      "date_start": "2026-10-05T16:12:45+03:00",
+      "date_finish": "2026-10-05T16:12:45+03:00",
+      "operating_reset_at": 1791206565,
       "operating": 0
     }
   },
@@ -91,11 +98,11 @@
       "description": "Объект с данными ответа"
     },
     {
-      "name": "items",
+      "name": "result.items",
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Массив объектов с описанием полей. Структура ответа зависит от select"
+      "description": "Описания полей в result.items. Свойства каждого элемента зависят от select"
     },
     {
       "name": "time",

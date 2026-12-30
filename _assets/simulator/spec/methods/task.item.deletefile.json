@@ -4,7 +4,7 @@
   "scope": "task",
   "kind": "write",
   "title": "Удалить привязку файла к задаче task.item.deletefile",
-  "permissions": "любой пользователь",
+  "permissions": "пользователь с правом открепить файл от задачи",
   "params": [
     {
       "name": "auth",

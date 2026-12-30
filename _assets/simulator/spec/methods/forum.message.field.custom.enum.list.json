@@ -1,0 +1,121 @@
+{
+  "$v": 1,
+  "method": "forum.message.field.custom.enum.list",
+  "scope": "forum",
+  "kind": "read",
+  "title": "Получить значения списка пользовательского поля forum.message.field.custom.enum.list",
+  "permissions": "любой пользователь",
+  "params": [
+    {
+      "name": "filter",
+      "type": "array",
+      "base": "array",
+      "required": true,
+      "description": "Идентификатор пользовательского поля, значения которого нужно получить. Передайте одно условие в формате [\"fieldId\", идентификатор], например [\"fieldId\", 6008093]. Метод принимает фильтр только в таком виде. Стандартный формат REST 3.0 — массив условий [[\"fieldId\", 6008093]] или [[\"fieldId\", \"=\", 6008093]] — вызывает ошибку. Поле должно иметь тип enumeration.…",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    },
+    {
+      "name": "select",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Массив полей значения, которые нужно вернуть в ответе. Доступные поля: - id — идентификатор значения - fieldId — идентификатор пользовательского поля - value — текст значения - isDefault — признак значения по умолчанию - sort — порядок сортировки - xmlId — внешний код значения По умолчанию: все поля",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/forum/userfield/forum-message-field-custom-enum-list.md"
+  },
+  "resultExample": {
+    "result": {
+      "items": [
+        {
+          "id": 4077,
+          "value": "Срочный",
+          "isDefault": false,
+          "sort": 5,
+          "xmlId": "HIGH"
+        },
+        {
+          "id": 4079,
+          "value": "Обычный",
+          "isDefault": true,
+          "sort": 20,
+          "xmlId": "NORMAL"
+        },
+        {
+          "id": 4081,
+          "value": "Низкий",
+          "isDefault": true,
+          "sort": 30,
+          "xmlId": "LOW"
+        }
+      ]
+    },
+    "time": {
+      "start": 1792670773,
+      "finish": 1792670773.884,
+      "duration": 0.8840000629425049,
+      "processing": 0,
+      "date_start": "2026-10-22T15:06:13+03:00",
+      "date_finish": "2026-10-22T15:06:13+03:00",
+      "operating_reset_at": 1792671360,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с данными ответа"
+    },
+    {
+      "name": "result.items",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Массив значений поля. Состав полей зависит от select. Если у поля нет значений, массив пустой. Описание полей"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/forum/userfield/forum-message-field-custom-enum-list.html",
+  "executable": false,
+  "entityFields": [
+    "fieldId",
+    "id",
+    "isDefault",
+    "sort",
+    "value",
+    "xmlId"
+  ],
+  "requestExample": {
+    "filter": [
+      "fieldId",
+      6008093
+    ],
+    "select": [
+      "id",
+      "value",
+      "isDefault",
+      "sort",
+      "xmlId"
+    ]
+  }
+}

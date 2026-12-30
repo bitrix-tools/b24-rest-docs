@@ -3,7 +3,7 @@
   "method": "imopenlines.network.join",
   "scope": "imopenlines",
   "kind": "write",
-  "title": "Подключить внешнюю открытую линию к порталу imopenlines.network.join",
+  "title": "Подключить внешнюю открытую линию к Битрикс24 imopenlines.network.join",
   "permissions": "любой пользователь",
   "params": [
     {

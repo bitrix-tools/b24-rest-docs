@@ -4,7 +4,7 @@
   "scope": "sale",
   "kind": "read",
   "title": "Получить список заказов sale.order.list",
-  "permissions": "администратор",
+  "permissions": "> - администратор",
   "params": [
     {
       "name": "select",

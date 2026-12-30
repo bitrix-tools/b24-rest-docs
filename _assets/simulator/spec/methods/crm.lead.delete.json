@@ -21,7 +21,7 @@
     "file": "api-reference/crm/leads/crm-lead-delete.md"
   },
   "deprecated": {
-    "successor": "crm.item.delete"
+    "successor": "crm.lead.delete"
   },
   "resultExample": {
     "result": true,

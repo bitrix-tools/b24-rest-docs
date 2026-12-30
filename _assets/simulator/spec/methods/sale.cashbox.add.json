@@ -18,28 +18,58 @@
       "type": "sale_cashbox_handler.CODE",
       "base": "any",
       "required": true,
-      "description": "Код REST-обработчика кассы. Указывается при добавлении обработчика в методе sale.cashbox.handler.add в параметре CODE"
+      "description": "Код REST-обработчика кассы — параметр CODE метода sale.cashbox.handler.add. Получить коды обработчиков можно методом sale.cashbox.handler.list"
     },
     {
       "name": "EMAIL",
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Адрес электронной почты, на который будут отправляться уведомления в случае возникновения ошибок при печати чеков"
+      "description": "Email для уведомлений об ошибках печати чеков. Формат адреса не проверяется"
     },
     {
       "name": "OFD",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Код обработчика ОФД. Доступные обработчики ОФД: - bx_firstofd — Первый ОФД - bx_platformaofd — Платформа ОФД - bx_yarusofd — ОФД ЯРУС - bx_taxcomofd — Такском ОФД - bx_ofdruofd — OFD.RU - bx_tenzorofd — Тензор ОФД - bx_conturofd — Контур ОФД По умолчанию без ОФД"
+      "description": "Код оператора фискальных данных. Возможные значения: - bx_firstofd — Первый ОФД - bx_platformaofd — Платформа ОФД - bx_yarusofd — ОФД ЯРУС - bx_taxcomofd — Такском ОФД - bx_ofdruofd — OFD.RU - bx_tenzorofd — Тензор ОФД - bx_conturofd — Контур ОФД Другой код вызывает ошибку Ofd handler not found. По умолчанию касса работает без ОФД",
+      "values": [
+        {
+          "value": "bx_firstofd",
+          "title": "Первый ОФД"
+        },
+        {
+          "value": "bx_platformaofd",
+          "title": "Платформа ОФД"
+        },
+        {
+          "value": "bx_yarusofd",
+          "title": "ОФД ЯРУС"
+        },
+        {
+          "value": "bx_taxcomofd",
+          "title": "Такском ОФД"
+        },
+        {
+          "value": "bx_ofdruofd",
+          "title": "OFD.RU"
+        },
+        {
+          "value": "bx_tenzorofd",
+          "title": "Тензор ОФД"
+        },
+        {
+          "value": "bx_conturofd",
+          "title": "Контур ОФД"
+        }
+      ]
     },
     {
       "name": "OFD_SETTINGS",
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Настройки ОФД (подробное описание приведено ниже). По умолчанию пустой массив",
+      "description": "Настройки ОФД (подробное описание). По умолчанию — пустой объект",
       "ref": "#/defs/OFD_SETTINGSFields"
     },
     {
@@ -47,22 +77,29 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Внешний идентификатор кассы. По умолчанию пуст"
+      "description": "Внешний идентификатор кассы. Передается в обработчик в ключе number_kkm запроса на PRINT_URL. По умолчанию — пустая строка"
+    },
+    {
+      "name": "KKM_ID",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Код модели ККМ, например atol. По умолчанию — пустая строка"
     },
     {
       "name": "ACTIVE",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Активность кассы. Возможные значения: - Y — да - N — нет Значение по умолчанию: N",
+      "description": "Активность кассы. Возможные значения: - Y — активна - N — неактивна Любое значение, кроме Y, сохраняется как N. Значение по умолчанию — N",
       "values": [
         {
           "value": "Y",
-          "title": "да"
+          "title": "активна"
         },
         {
           "value": "N",
-          "title": "нет Значение по умолчанию: N"
+          "title": "неактивна"
         }
       ]
     },
@@ -71,14 +108,14 @@
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Сортировка. По умолчанию 100"
+      "description": "Сортировка. Нечисловое значение заменяется на 100. Значение по умолчанию — 100"
     },
     {
       "name": "USE_OFFLINE",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Используется ли касса офлайн. Возможные значения: - Y — да - N — нет Значение по умолчанию: N",
+      "description": "Используется ли касса офлайн. Возможные значения: - Y — да - N — нет Любое значение, кроме Y, сохраняется как N. Значение по умолчанию — N",
       "values": [
         {
           "value": "Y",
@@ -86,16 +123,16 @@
         },
         {
           "value": "N",
-          "title": "нет Значение по умолчанию: N"
+          "title": "нет"
         }
       ]
     },
     {
       "name": "SETTINGS",
-      "type": "array",
-      "base": "array",
+      "type": "object",
+      "base": "object",
       "required": false,
-      "description": "Настройки кассы в соответствии со структурой настроек, переданной в ключе CONFIG поля SETTINGS метода sale.cashbox.handler.add. По умолчанию пусты",
+      "description": "Значения настроек кассы по структуре SETTINGS.CONFIG обработчика в формате {\"код раздела\": {\"код настройки\": \"значение\"}}, например {\"AUTH\": {\"LOGIN\": \"user\", \"PASSWORD\": \"secret\"}}. Получить структуру можно методом sale.cashbox.handler.list. Метод не проверяет заполнение обязательных настроек. По умолчанию — пустой объект",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -111,46 +148,25 @@
       },
       "fields": [
         {
-          "name": "Настройки для всех ОФД",
-          "type": "unknown",
-          "base": "any",
-          "required": false,
-          "description": ""
-        },
-        {
           "name": "OFD_MODE",
           "type": "object",
           "base": "object",
           "required": false,
-          "description": "Настройки, относящиеся к режиму работы ОФД. Передается параметр IS_TEST (string со значениями Y/N) — режим работы ОФД: - Y — тестовый режим - N — рабочий режим"
+          "description": "Режим работы ОФД, для всех ОФД. Содержит ключ IS_TEST со значениями: - Y — тестовый режим - N — рабочий режим"
         },
         {
-          "name": "Дополнительные настройки для OFD.RU",
-          "type": "unknown",
-          "base": "any",
-          "required": false,
-          "description": ""
-        },
-        {
-          "name": "SELLER_INFO",
+          "name": "SELLER",
           "type": "object",
           "base": "object",
           "required": false,
-          "description": "Настройки раздела «Информация о продавце». Передается обязательный параметр INN (string) — ИНН продавца"
-        },
-        {
-          "name": "Дополнительные настройки для ОФД ЯРУС",
-          "type": "unknown",
-          "base": "any",
-          "required": false,
-          "description": ""
+          "description": "Информация о продавце, только для bx_ofdruofd. Содержит ключ INN — ИНН продавца, обязателен для OFD.RU"
         },
         {
           "name": "AUTH",
           "type": "object",
           "base": "object",
           "required": false,
-          "description": "Настройки авторизации. Передается параметр INN (string) — ключ безопасности"
+          "description": "Авторизация, только для bx_yarusofd. Содержит ключ INN — ключ безопасности"
         }
       ]
     }
@@ -198,7 +214,7 @@
     "NUMBER_KKM": "123",
     "ACTIVE": "Y",
     "SORT": 100,
-    "OFD": "bx_ofdruofd",
+    "OFD": "bx_firstofd",
     "OFD_SETTINGS": {
       "OFD_MODE": {
         "IS_TEST": "N"

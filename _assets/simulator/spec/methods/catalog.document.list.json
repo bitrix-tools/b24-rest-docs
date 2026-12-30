@@ -4,14 +4,14 @@
   "scope": "catalog",
   "kind": "read",
   "title": "Получить список документов складского учета catalog.document.list",
-  "permissions": "пользователь с правом «Просмотр каталога товаров»",
+  "permissions": "пользователь с правом «Просмотр каталога товаров» или «Просмотр и выбор склада»",
   "params": [
     {
       "name": "select",
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Массив со списком полей catalogdocument, которые необходимо выбрать. Если массив не передан или передан пустой массив, то будут выбраны все доступные поля документа",
+      "description": "Массив полей документа, которые нужно вернуть. Доступные поля: commentary, createdBy, currency, dateCreate, dateDocument, dateModify, dateStatus, docNumber, docType, id, modifiedBy, responsibleId, siteId, status, statusBy, title, total. Описание полей — в объекте catalogdocument. Если массив не передан или пустой, метод вернет все поля. Неизвестные поля метод пропускает без ошибки.…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -22,7 +22,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект для фильтрации выбранных документов в формате {\"field_1\": \"value_1\", ..., \"field_N\": \"value_N\"}. Возможные значения для field соответствуют полям объекта catalogdocument. Ключу можно задать дополнительный префикс, уточняющий поведение фильтра.…",
+      "description": "Объект для фильтрации документов в формате {\"field_1\": \"value_1\", ..., \"field_N\": \"value_N\"}. Возможные значения для field — поля из списка в select. Например, {\"docType\": \"S\", \"status\": \"N\"} вернет черновики документов оприходования. Ключу может быть задан дополнительный префикс, уточняющий поведение фильтра.…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -33,7 +33,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект для сортировки выбранных документов в формате {\"field_1\": \"order_1\", ... \"field_N\": \"order_N\"}. Возможные значения для field соответствуют полям объекта catalogdocument. Возможные значения для order: - asc — в порядке возрастания - desc — в порядке убывания По умолчанию документы упорядочены по возрастанию id",
+      "description": "Объект для сортировки документов в формате {\"field_1\": \"order_1\", ... \"field_N\": \"order_N\"}. Возможные значения для field — поля из списка в select. Возможные значения для order: - asc — в порядке возрастания - desc — в порядке убывания Регистр направления не важен: DESC и desc работают одинаково. Неизвестные поля в order метод пропускает без ошибки.…",
       "values": [
         {
           "value": "asc",
@@ -41,7 +41,7 @@
         },
         {
           "value": "desc",
-          "title": "в порядке убывания По умолчанию документы упорядочены по возрастанию id"
+          "title": "в порядке убывания"
         }
       ],
       "dynamic": {
@@ -54,7 +54,7 @@
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Параметр используется для управления постраничной навигацией. Размер страницы — 50 записей. Чтобы выбрать вторую страницу результатов, передайте значение 50. Чтобы выбрать третью страницу результатов — значение 100 и так далее. Формула расчета значения параметра start: start = (N-1) * 50, где N — номер нужной страницы. Или передавайте значение из ключа next ответа"
+      "description": "Параметр используется для управления постраничной навигацией. Размер страницы результатов всегда статичный — 50 записей. Чтобы выбрать вторую страницу результатов, передайте значение 50. Чтобы выбрать третью страницу результатов — значение 100 и так далее. Формула расчета значения параметра start: start = (N-1) * 50, где N — номер нужной страницы.…"
     }
   ],
   "defs": {},
@@ -62,6 +62,32 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/catalog/document/catalog-document-list.md"
+  },
+  "resultExample": {
+    "result": {
+      "documents": [
+        {
+          "dateDocument": "2026-11-06T10:00:00+03:00",
+          "docNumber": "OP-00042",
+          "docType": "S",
+          "id": 381,
+          "status": "N",
+          "title": "Оприходование излишков",
+          "total": null
+        }
+      ]
+    },
+    "total": 1,
+    "time": {
+      "start": 1793883564,
+      "finish": 1793883564.287555,
+      "duration": 0.2875549793243408,
+      "processing": 0,
+      "date_start": "2026-11-05T15:59:24+03:00",
+      "date_finish": "2026-11-05T15:59:24+03:00",
+      "operating_reset_at": 1793884140,
+      "operating": 0
+    }
   },
   "returns": [
     {
@@ -72,25 +98,25 @@
       "description": "Корневой элемент ответа"
     },
     {
-      "name": "documents",
+      "name": "result.documents",
       "type": "catalog_document[]",
       "base": "array",
       "required": false,
-      "description": "Список документов, структура ответа зависит от параметра select"
+      "description": "Массив документов. У каждого документа только поля из select, пустые поля приходят со значением null"
     },
     {
       "name": "next",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Указатель смещения для следующей страницы. Передайте значение в параметр start, чтобы получить следующие 50 записей"
+      "description": "Значение start для следующей страницы. Ключа нет, если страница последняя"
     },
     {
       "name": "total",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Общее количество документов"
+      "description": "Общее количество найденных документов"
     },
     {
       "name": "time",
@@ -104,13 +130,15 @@
   "executable": false,
   "entityFields": [
     "commentary",
-    "createdBy",
     "currency",
     "dateDocument",
     "docNumber",
     "docType",
+    "id",
     "responsibleId",
     "siteId",
+    "status",
+    "statusBy",
     "title",
     "total"
   ],
@@ -125,12 +153,13 @@
       "total"
     ],
     "filter": {
-      ">=dateCreate": "2025-10-01T00:00:00+03:00",
-      "<=dateCreate": "2025-10-15T23:59:59+03:00"
+      "docType": "S",
+      "status": "N",
+      "%title": "Оприходование излишков"
     },
     "order": {
-      "id": "ASC"
+      "id": "desc"
     },
-    "start": 50
+    "start": 0
   }
 }

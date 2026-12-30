@@ -5,48 +5,7 @@
   "kind": "write",
   "title": "Получить список языков для локализации sale.statusLang.getListLangs",
   "permissions": "администратор",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Корневой элемент ответа",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "langs",
-      "type": "sale_lang[]",
-      "base": "array",
-      "required": "unknown",
-      "description": "Массив объектов с информацией о выбранных языках",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "total",
-      "type": "integer",
-      "base": "integer",
-      "required": "unknown",
-      "description": "Общее количество найденных записей"
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",

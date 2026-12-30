@@ -11,42 +11,42 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "ID бота"
+      "description": "ID бота. Его возвращает метод imbot.v2.Bot.register"
     },
     {
       "name": "botToken",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Уникальный токен авторизации бота. Обязателен при авторизации через вебхук, не нужен для OAuth. Передавайте тот же botToken, который был указан при регистрации чат-бота"
+      "description": "Уникальный токен авторизации бота. Обязателен при авторизации через вебхук, не нужен для OAuth. Передавайте актуальный токен: указанный при регистрации бота или новый, если токен сменили методом imbot.v2.Bot.update"
     },
     {
       "name": "commandId",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "ID команды"
+      "description": "ID команды — поле command.id события ONIMBOTV2COMMANDADD"
     },
     {
       "name": "messageId",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "ID сообщения с командой"
+      "description": "ID сообщения с командой — поле message.id того же события. Ответ придет в чат, где находится это сообщение"
     },
     {
       "name": "dialogId",
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "ID диалога. Для групповых чатов — chat{chatId}, для личных — {userId}"
+      "description": "ID диалога — поле chat.dialogId того же события. Для групповых чатов — chat{chatId}, для личных — ID пользователя строкой, например \"27\". Подробнее: Формат dialogId. Если пользователь нажал кнопку в личном диалоге с ботом, объект chat в событии пустой. Тогда передайте user.id строкой"
     },
     {
       "name": "fields",
       "type": "object",
       "base": "object",
-      "required": false,
-      "description": "Поля ответного сообщения. Структура объекта описана ниже",
+      "required": true,
+      "description": "Содержимое ответа (подробное описание). Передайте хотя бы одно из полей: message, attach или keyboard",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -63,28 +63,28 @@
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Текст ответа. Максимальная длина — 20 000 символов"
+          "description": "Текст ответа, до 20 000 символов. Более длинный текст метод обрежет и добавит (...). Подробнее: Форматирование текста"
         },
         {
           "name": "attach",
           "type": "object",
           "base": "object",
           "required": false,
-          "description": "Вложение: объект с массивом BLOCKS или сразу массив блоков. Подробнее: Как использовать вложения"
+          "description": "Вложение — блоки под текстом ответа, например ссылка или изображение. Передайте объект с массивом BLOCKS. Если передать сразу массив блоков, метод отправит ответ без вложения. Подробнее: Как использовать вложения"
         },
         {
           "name": "keyboard",
-          "type": "array",
-          "base": "array",
+          "type": "array|object",
+          "base": "any",
           "required": false,
-          "description": "Клавиатура. Подробнее: Работа с клавиатурами"
+          "description": "Клавиатура — кнопки под сообщением. Передайте массив кнопок или объект с ключом BUTTONS. Подробнее: Работа с клавиатурами"
         },
         {
           "name": "system",
           "type": "boolean",
           "base": "boolean",
           "required": false,
-          "description": "Системное сообщение. Допустимые значения: true, false. По умолчанию false"
+          "description": "Отправить ответ системным сообщением, которое начинается с имени бота. Допустимые значения: true, false. По умолчанию false"
         },
         {
           "name": "urlPreview",
@@ -110,8 +110,8 @@
       "finish": 1728626400.234,
       "duration": 0.111,
       "processing": 0.045,
-      "date_start": "2024-10-11T10:00:00+03:00",
-      "date_finish": "2024-10-11T10:00:00+03:00"
+      "date_start": "2024-10-11T09:00:00+03:00",
+      "date_finish": "2024-10-11T09:00:00+03:00"
     }
   },
   "page": "/api-reference/chat-bots/chat-bots-v2/imbot.v2/commands/command-answer.html",

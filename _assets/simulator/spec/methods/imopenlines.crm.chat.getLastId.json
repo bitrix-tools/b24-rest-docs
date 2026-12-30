@@ -3,7 +3,7 @@
   "method": "imopenlines.crm.chat.getLastId",
   "scope": "imopenlines",
   "kind": "write",
-  "title": "Получить идентификатор последнего чата imopenlines.crm.chat.getLastId",
+  "title": "Получить идентификатор последнего чата объекта CRM imopenlines.crm.chat.getLastId",
   "permissions": "любой пользователь с доступом к объекту CRM",
   "params": [
     {
@@ -11,7 +11,7 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Тип объекта CRM. Возможные значения: - lead — лид - deal — сделка - company — компания - contact — контакт",
+      "description": "Тип объекта CRM. Возможные значения: - lead — лид - deal — сделка - company — компания - contact — контакт Регистр значения не учитывается",
       "values": [
         {
           "value": "lead",
@@ -64,7 +64,7 @@
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Идентификатор последнего чата"
+      "description": "Идентификатор чата, в котором последним менялось дело открытой линии объекта CRM. Метод возвращает чат, даже если диалог в нем закрыт. Чтобы получить только активные чаты, используйте метод imopenlines.crm.chat.get"
     },
     {
       "name": "time",

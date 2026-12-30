@@ -26,7 +26,7 @@
         },
         {
           "value": "N",
-          "title": "нет Значение по умолчанию — N"
+          "title": "нет"
         }
       ]
     },
@@ -75,6 +75,8 @@
           "bot": false,
           "connector": false,
           "external_auth_id": "socservices",
+          "internal_account": true,
+          "intranet_user": true,
           "status": "online",
           "idle": false,
           "last_activity_date": "2026-03-04T22:08:29+03:00",
@@ -95,7 +97,7 @@
         }
       }
     ],
-    "total": 2,
+    "total": 1,
     "time": {
       "start": 1772651443,
       "finish": 1772651443.378436,
@@ -127,7 +129,7 @@
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Смещение следующей страницы. Поле возвращается, если есть следующая страница"
+      "description": "Поле возвращается, если есть следующая страница. В этом методе next считается без учета OFFSET и верен только на первой странице. Смещение следующей страницы вычисляйте сами: OFFSET + LIMIT"
     },
     {
       "name": "time",

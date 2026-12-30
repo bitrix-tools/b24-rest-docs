@@ -5,30 +5,7 @@
   "kind": "read",
   "title": "Получить поля цифрового рабочего места crm.automatedsolution.fields",
   "permissions": "администратор Битрикс24 или пользователь с правом «Редактирование» или «Разрешить изменять настройки» в разделе «Цифровые рабочие места» прав доступа CRM",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Объект в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}, где field — поле цифрового рабочего места, а value — описание поля типа crm_rest_field_description",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -66,6 +43,16 @@
         "isDynamic": false,
         "title": "TYPE_IDS",
         "upperName": "TYPE_IDS"
+      },
+      "additionalTypeIds": {
+        "type": "crm_dynamic_type",
+        "isRequired": false,
+        "isReadOnly": false,
+        "isImmutable": false,
+        "isMultiple": true,
+        "isDynamic": false,
+        "title": "ADDITIONAL_TYPE_IDS",
+        "upperName": "ADDITIONAL_TYPE_IDS"
       }
     },
     "time": {

@@ -11,28 +11,67 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Фрагмент имени почтового ящика для фильтрации"
+      "description": "Фрагмент имени почтового ящика. Метод возвращает ящики, в имени которых есть эта строка, без учета регистра. Обычно имя ящика совпадает с его адресом. Если параметр не передан, метод не отбирает ящики по имени"
     },
     {
       "name": "email",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Фрагмент электронной почты для фильтрации"
+      "description": "Фрагмент адреса почтового ящика, например домен example.com. Поиск без учета регистра. Если переданы name и email, метод возвращает ящики, которые подходят под оба условия"
+    },
+    {
+      "name": "select",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Список полей почтового ящика. Метод проверяет имена полей и возвращает ошибку на неизвестное поле, но в ответе всегда приходят все поля. Доступные поля: - id — идентификатор почтового ящика - name — имя почтового ящика - email — адрес почтового ящика - senderName — имя отправителя",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
     },
     {
       "name": "pagination",
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Параметры постраничной навигации: - page — номер страницы - limit — количество записей на страницу, по умолчанию 25, максимум 100 - offset — смещение записей. Если переданы page и limit, смещение вычисляется автоматически",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
+      "description": "Параметры постраничной навигации. Структура описана ниже",
+      "ref": "#/defs/paginationFields"
     }
   ],
-  "defs": {},
+  "defs": {
+    "paginationFields": {
+      "dynamic": {
+        "allowed": false,
+        "ufAllowed": true,
+        "note": "Пользовательские поля UF_* в схеме не описаны"
+      },
+      "fields": [
+        {
+          "name": "page",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Номер страницы, начиная с 1. Если передан, метод вычисляет смещение как (page - 1) * limit и не учитывает offset"
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Количество ящиков на странице. Значение больше 100 метод уменьшает до 100. Значение 0 или меньше вызывает ошибку. По умолчанию: 25, если pagination не передан, и 50, если pagination передан без limit"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Сколько ящиков пропустить от начала списка. Неотрицательное число. По умолчанию: 0"
+        }
+      ]
+    }
+  },
   "requiredConvention": true,
   "confidence": "parsed",
   "source": {
@@ -42,82 +81,24 @@
     "result": {
       "items": [
         {
-          "id": 1,
-          "name": "Рабочая почта",
-          "email": "user@example.com",
-          "senderName": "Иван Петров"
+          "id": 15,
+          "name": "sales@example.com",
+          "email": "sales@example.com",
+          "senderName": "Отдел продаж"
         }
       ]
     },
     "time": {
-      "start": 1779819427,
-      "finish": 1779819427.356922,
-      "duration": 0.356921911239624,
+      "start": 1796745289,
+      "finish": 1796745289.829898,
+      "duration": 0.8298981189727783,
       "processing": 0,
-      "date_start": "2026-05-26T11:17:07+03:00",
-      "date_finish": "2026-05-26T11:17:07+03:00",
-      "operating_reset_at": 1779820027,
+      "date_start": "2026-12-08T18:54:49+03:00",
+      "date_finish": "2026-12-08T18:54:49+03:00",
+      "operating_reset_at": 1796745840,
       "operating": 0
     }
   },
-  "returns": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": false,
-      "description": "Объект с данными ответа"
-    },
-    {
-      "name": "items",
-      "type": "array",
-      "base": "array",
-      "required": false,
-      "description": "Массив объектов почтовых ящиков"
-    },
-    {
-      "name": "items[]",
-      "type": "object",
-      "base": "object",
-      "required": false,
-      "description": "Объект почтового ящика"
-    },
-    {
-      "name": "id",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор почтового ящика"
-    },
-    {
-      "name": "name",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Имя почтового ящика"
-    },
-    {
-      "name": "email",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Адрес электронной почты"
-    },
-    {
-      "name": "senderName",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Имя отправителя"
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": false,
-      "description": "Информация о времени выполнения запроса"
-    }
-  ],
   "page": "/api-reference/mail/mailbox/mail-mailbox-list.html",
   "executable": false,
   "entityFields": [
@@ -127,12 +108,11 @@
     "senderName"
   ],
   "requestExample": {
-    "name": "work",
+    "name": "sales",
     "email": "example.com",
     "pagination": {
       "page": 1,
-      "limit": 20,
-      "offset": 0
+      "limit": 20
     }
   }
 }

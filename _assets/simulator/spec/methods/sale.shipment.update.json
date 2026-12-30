@@ -4,21 +4,21 @@
   "scope": "sale",
   "kind": "write",
   "title": "Обновить отгрузку sale.shipment.update",
-  "permissions": "администратор",
+  "permissions": "пользователь с правом изменять данные Интернет-магазина",
   "params": [
     {
       "name": "id",
       "type": "sale_order_shipment.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор отгрузки"
+      "description": "Идентификатор отгрузки. Получить идентификаторы отгрузок можно методом sale.shipment.list"
     },
     {
       "name": "fields",
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Значения полей для обновления отгрузки",
+      "description": "Значения полей отгрузки (подробное описание)",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -35,15 +35,15 @@
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Признак разрешения доставки. Возможные значения: - Y – да (доставка разрешена) - N – нет (доставка не разрешена)",
+          "description": "Признак разрешения доставки. Возможные значения: - Y — доставка разрешена - N — доставка не разрешена Любое другое значение сохраняется как N. При смене значения Битрикс24 обновляет dateAllowDelivery и empAllowDeliveryId",
           "values": [
             {
               "value": "Y",
-              "title": "да (доставка разрешена)"
+              "title": "доставка разрешена"
             },
             {
               "value": "N",
-              "title": "нет (доставка не разрешена)"
+              "title": "доставка не разрешена"
             }
           ]
         },
@@ -52,94 +52,111 @@
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Признак того, является ли отгрузка отгруженной. Возможные значения: - Y – да (отгружена) - N – нет (не отгружена)",
+          "description": "Признак отгруженности. Возможные значения: - Y — отгружена - N — не отгружена При смене значения Битрикс24 обновляет dateDeducted и empDeductedId",
           "values": [
             {
               "value": "Y",
-              "title": "да (отгружена)"
+              "title": "отгружена"
             },
             {
               "value": "N",
-              "title": "нет (не отгружена)"
+              "title": "не отгружена"
             }
           ]
         },
         {
           "name": "deliveryId",
-          "type": "sale_delivery_service",
+          "type": "sale_delivery_service.id",
           "base": "any",
           "required": true,
-          "description": "Идентификатор службы доставки"
+          "description": "Идентификатор службы доставки. Получить идентификаторы служб доставки можно методом sale.delivery.getlist"
         },
         {
           "name": "statusId",
-          "type": "sale_status",
+          "type": "sale_status.id",
           "base": "any",
           "required": false,
-          "description": "Идентификатор статуса доставки. Если не передан, то используется статус DN (см. таблицу статусов по умолчанию из документации по sale.status.*)"
+          "description": "Идентификатор статуса доставки. Получить статусы доставки можно методом sale.status.list с фильтром {\"type\": \"D\"}. Существование статуса метод не проверяет. Если не передан, текущий статус сохраняется"
         },
         {
           "name": "deliveryDocDate",
           "type": "datetime",
           "base": "datetime",
           "required": false,
-          "description": "Дата документа отгрузки"
+          "description": "Дата документа отгрузки в формате ISO 8601, например 2024-02-13T15:05:49+03:00. Значение, которое не удается распознать как дату, молча пропускается. Если не передана, текущее значение сохраняется"
         },
         {
           "name": "deliveryDocNum",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Номер документа отгрузки"
+          "description": "Номер документа отгрузки. Если не передан, значение очищается"
         },
         {
           "name": "trackingNumber",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Идентификатор отправления"
+          "description": "Идентификатор отправления. Если не передан, значение очищается"
+        },
+        {
+          "name": "customPriceDelivery",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Признак стоимости доставки, заданной вручную. Возможные значения: - Y — стоимость задана вручную, приоритет у priceDelivery: basePriceDelivery используется, только если priceDelivery не передана - N — приоритет у basePriceDelivery: priceDelivery используется, только если basePriceDelivery не передана В обоих режимах значение поля с приоритетом записывается одновременно в basePriceDelivery и в pric…",
+          "values": [
+            {
+              "value": "Y",
+              "title": "стоимость задана вручную, приоритет у priceDelivery: basePriceDelivery используе"
+            },
+            {
+              "value": "N",
+              "title": "приоритет у basePriceDelivery: priceDelivery используется, только если basePrice"
+            }
+          ]
         },
         {
           "name": "basePriceDelivery",
           "type": "double",
           "base": "number",
           "required": false,
-          "description": "Базовая стоимость доставки (без скидок / наценок). Если передана, то используется и для выставления значения priceDelivery. Переданное значение priceDelivery в этом случае игнорируется. Если не передана ни basePriceDelivery, ни priceDelivery, то обе цены выставляются в 0"
+          "description": "Базовая стоимость доставки без скидок и наценок. При customPriceDelivery = N значение записывается и в basePriceDelivery, и в priceDelivery. Если переданы оба поля, используется basePriceDelivery. При customPriceDelivery = Y поле используется, только если priceDelivery не передана"
         },
         {
           "name": "priceDelivery",
           "type": "double",
           "base": "number",
           "required": false,
-          "description": "Стоимость доставки. Если передана и не выставлена basePriceDelivery, то используется и для выставления значения basePriceDelivery. Если не передана ни basePriceDelivery, ни priceDelivery, то обе цены выставляются в 0"
+          "description": "Стоимость доставки. При customPriceDelivery = N значение записывается в обе цены, только если basePriceDelivery не передана. При customPriceDelivery = Y значение записывается в обе цены. В этом режиме нужно передать число в priceDelivery или basePriceDelivery. Если не передана ни basePriceDelivery, ни priceDelivery, обе цены становятся равны 0"
         },
         {
           "name": "comments",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Комментарий менеджера"
+          "description": "Комментарий менеджера. Если не передан, значение очищается"
         },
         {
           "name": "companyId",
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Идентификатор компании из модуля «Интернет-магазин». В настоящий момент не используется"
+          "description": "Идентификатор компании из модуля Интернет-магазин. Значение сохраняется без проверки существования компании. Если не передан или передан 0, подставляется компания заказа. Если у заказа нет компании — null"
         },
         {
           "name": "responsibleId",
           "type": "user",
           "base": "integer",
           "required": false,
-          "description": "Идентификатор пользователя ответственного за отгрузку"
+          "description": "Идентификатор пользователя, ответственного за отгрузку. Получить идентификаторы пользователей можно методом user.get. Существование пользователя метод не проверяет. Если не передан, подставляется ответственный за заказ"
         },
         {
           "name": "xmlId",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Внешний идентификатор отгрузки. Можно использовать для синхронизации отгрузки с внешней системой"
+          "description": "Внешний идентификатор отгрузки. Если не передан, текущее значение сохраняется"
         }
       ]
     }
@@ -152,7 +169,7 @@
   "resultExample": {
     "result": {
       "shipment": {
-        "accountNumber": "2068/19",
+        "accountNumber": "2068/1",
         "allowDelivery": "N",
         "basePriceDelivery": 1999.99,
         "canceled": "N",
@@ -160,14 +177,14 @@
         "companyId": null,
         "currency": "RUB",
         "customPriceDelivery": "N",
-        "dateAllowDelivery": "2024-04-12T10:01:23+03:00",
+        "dateAllowDelivery": "2026-12-16T15:32:23+03:00",
         "dateCanceled": null,
-        "dateDeducted": "2024-04-12T10:01:23+03:00",
-        "dateInsert": "2024-04-11T14:17:52+03:00",
+        "dateDeducted": null,
+        "dateInsert": "2026-12-16T15:32:15+03:00",
         "dateMarked": null,
-        "dateResponsibleId": "2024-04-12T10:01:23+03:00",
+        "dateResponsibleId": "2026-12-16T15:32:23+03:00",
         "deducted": "N",
-        "deliveryDocDate": "2024-02-13T14:05:49+03:00",
+        "deliveryDocDate": "2024-02-13T15:05:49+03:00",
         "deliveryDocNum": "MyDocumentNumber",
         "deliveryId": 3,
         "deliveryName": "Самовывоз",
@@ -175,7 +192,7 @@
         "discountPrice": 0,
         "empAllowDeliveryId": 1,
         "empCanceledId": null,
-        "empDeductedId": 1,
+        "empDeductedId": null,
         "empMarkedId": null,
         "empResponsibleId": 1,
         "externalDelivery": "N",
@@ -201,12 +218,14 @@
       }
     },
     "time": {
-      "start": 1712928678.417617,
-      "finish": 1712928679.68092,
-      "duration": 1.2633028030395508,
-      "processing": 1.0808379650115967,
-      "date_start": "2024-04-12T16:31:18+03:00",
-      "date_finish": "2024-04-12T16:31:19+03:00"
+      "start": 1797424343,
+      "finish": 1797424343.712408,
+      "duration": 0.7124080657958984,
+      "processing": 0,
+      "date_start": "2026-12-16T15:32:23+03:00",
+      "date_finish": "2026-12-16T15:32:23+03:00",
+      "operating_reset_at": 1797424943,
+      "operating": 0.41377806663513184
     }
   },
   "returns": [
@@ -222,7 +241,7 @@
       "type": "sale_order_shipment",
       "base": "any",
       "required": false,
-      "description": "Объект с информацией об обновленной отгрузке"
+      "description": "Объект с данными отгрузки после изменения. Особенности ответа: - в объекте все поля отгрузки, включая поля без значения - shipmentItems — массив товаров отгрузки. Если товаров нет, возвращается пустой массив Описание всех полей — в типе saleordershipment"
     },
     {
       "name": "time",

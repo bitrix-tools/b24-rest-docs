@@ -4,14 +4,14 @@
   "scope": "landing",
   "kind": "write",
   "title": "Получить привязки к группам landing.site.getGroupBindings",
-  "permissions": "пользователь с правом Просмотр в разделе Сайты",
+  "permissions": "пользователь с правом «Просмотр» в разделе «Сайты»",
   "params": [
     {
       "name": "groupId",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Идентификатор группы для фильтрации. Если не передан, возвращаются привязки ко всем группам. groupId можно получить из интерфейса группы или из результата текущего метода в поле BINDING_ID для уже существующих привязок"
+      "description": "Идентификатор группы для фильтрации. Если не передан, возвращаются привязки ко всем группам, а идентификаторы групп приходят в поле BINDING_ID. groupId можно получить: - из интерфейса группы - методом socialnetwork.api.workgroup.list - методом sonetgroup.get"
     }
   ],
   "defs": {},
@@ -23,18 +23,11 @@
   "resultExample": {
     "result": [
       {
-        "ENTITY_ID": "65",
+        "ENTITY_ID": "32",
         "ENTITY_TYPE": "S",
-        "BINDING_ID": "5",
+        "BINDING_ID": "174",
         "TITLE": "База знаний в темной теме",
         "PUBLIC_URL": "https://bitrix24.ru/knowledge/group/baza_znaniy_v_temnoy_teme/"
-      },
-      {
-        "ENTITY_ID": "41",
-        "ENTITY_TYPE": "S",
-        "BINDING_ID": "119",
-        "TITLE": "База знаний",
-        "PUBLIC_URL": "https://bitrix24.ru/knowledge/group/baza_znaniy/"
       }
     ],
     "time": {
@@ -54,7 +47,7 @@
       "type": "object[]",
       "base": "array",
       "required": false,
-      "description": "Список привязок к группам подробнее"
+      "description": "Список привязок к группам (подробное описание). Новые привязки идут первыми, постраничной навигации нет. К одной группе можно привязать только одну Базу знаний, поэтому с фильтром groupId в списке не больше одного элемента. Если привязок нет, возвращается пустой массив. В список попадают только привязки к группам, которые пользователь может просматривать.…"
     },
     {
       "name": "time",

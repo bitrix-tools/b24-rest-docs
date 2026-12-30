@@ -52,10 +52,10 @@
   "returns": [
     {
       "name": "result",
-      "type": "array",
-      "base": "array",
+      "type": "object",
+      "base": "object",
       "required": false,
-      "description": "Массив с данными о папке"
+      "description": "Объект с данными о папке"
     },
     {
       "name": "ID",
@@ -146,7 +146,7 @@
       "type": "datetime",
       "base": "datetime",
       "required": false,
-      "description": "Дата и время переноса папки в корзину"
+      "description": "Дата и время последнего переноса папки в корзину. После восстановления значение не очищается"
     },
     {
       "name": "CREATED_BY",
@@ -167,14 +167,14 @@
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Идентификатор пользователя, удалившего папку"
+      "description": "Идентификатор пользователя, который последним переместил папку в корзину. После восстановления значение не очищается"
     },
     {
       "name": "DETAIL_URL",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Ссылка для открытия папки в интерфейсе"
+      "description": "Ссылка для открытия папки в интерфейсе. Для папок из хранилищ приложений и других модулей, например чатов или CRM, приходит null"
     },
     {
       "name": "time",

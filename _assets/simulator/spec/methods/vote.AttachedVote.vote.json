@@ -176,5 +176,17 @@
     }
   ],
   "page": "/api-reference/vote/vote.attachedvote.vote.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "attachId": 1,
+    "ballot": {
+      "1": [
+        "2",
+        "3"
+      ],
+      "2": [
+        "5"
+      ]
+    }
+  }
 }

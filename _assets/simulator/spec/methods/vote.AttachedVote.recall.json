@@ -4,14 +4,14 @@
   "scope": "vote",
   "kind": "write",
   "title": "Отозвать свой голос vote.AttachedVote.recall",
-  "permissions": "любой пользователь, участвовавший в голосовании",
+  "permissions": "пользователь, которому доступен чат или пост с опросом",
   "params": [
     {
       "name": "attachId",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор прикрепленного голосования, получить можно методами vote.AttachedVote.get или vote.AttachedVote.getMany"
+      "description": "Идентификатор прикрепленного голосования — attach.ID в ответе метода vote.AttachedVote.get или ID элемента items в ответе метода vote.AttachedVote.getMany"
     }
   ],
   "defs": {},
@@ -144,7 +144,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа. Содержит объект attach с информацией о голосовании, структура описана ниже"
+      "description": "Корневой элемент ответа. Содержит объект attach с информацией о голосовании (подробное описание). Если пользователь не голосовал, метод тоже вернет attach. Если отозвать голос нельзя — пустой массив"
     },
     {
       "name": "time",
@@ -155,5 +155,8 @@
     }
   ],
   "page": "/api-reference/vote/vote.attachedvote.recall.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "attachId": 1
+  }
 }

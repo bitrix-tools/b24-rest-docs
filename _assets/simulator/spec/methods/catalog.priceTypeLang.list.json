@@ -10,7 +10,7 @@
       "name": "select",
       "type": "array",
       "base": "array",
-      "required": "unknown",
+      "required": false,
       "description": "Массив со списком полей, которые необходимо выбрать (смотрите поля объекта catalogpricetypelang). Если массив не передан или же передан пустой массив, то будут выбраны все доступные поля переводов названий типов цен",
       "dynamic": {
         "allowed": true,
@@ -21,7 +21,7 @@
       "name": "filter",
       "type": "object",
       "base": "object",
-      "required": "unknown",
+      "required": false,
       "description": "Объект для фильтрации выбранных переводов названий типов цен в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}. Возможные значения для field соответствуют полям объекта catalogpricetypelang. Ключу можно задать дополнительный префикс, уточняющий поведение фильтра.…",
       "dynamic": {
         "allowed": true,
@@ -32,7 +32,7 @@
       "name": "order",
       "type": "object",
       "base": "object",
-      "required": "unknown",
+      "required": false,
       "description": "Объект для сортировки выбранных переводов названий типов цен в формате {\"field_1\": \"order_1\", ... \"field_N\": \"order_N\"}. Возможные значения для field соответствуют полям объекта catalogpricetypelang. Возможные значения для order: - asc — в порядке возрастания - desc — в порядке убывания",
       "values": [
         {
@@ -53,12 +53,12 @@
       "name": "start",
       "type": "integer",
       "base": "integer",
-      "required": "unknown",
+      "required": false,
       "description": "Параметр используется для управления постраничной навигацией. Размер страницы результатов всегда статичный — 50 записей. Чтобы выбрать вторую страницу результатов, передайте значение 50. Чтобы выбрать третью страницу результатов — значение 100 и так далее. Формула расчета значения параметра start: start = (N-1) * 50, где N — номер нужной страницы"
     }
   ],
   "defs": {},
-  "requiredConvention": false,
+  "requiredConvention": true,
   "confidence": "parsed",
   "source": {
     "file": "api-reference/catalog/price-type/price-type-lang/catalog-price-type-lang-list.md"
@@ -67,16 +67,8 @@
     "result": {
       "priceTypeLangs": [
         {
-          "lang": "ar",
-          "name": "PRICE"
-        },
-        {
           "lang": "en",
           "name": "Retail price"
-        },
-        {
-          "lang": "kz",
-          "name": "Base Price"
         },
         {
           "lang": "ru",
@@ -84,14 +76,15 @@
         }
       ]
     },
-    "total": 4,
+    "total": 2,
     "time": {
-      "start": 1733844533.51186,
-      "finish": 1733844533.81483,
-      "duration": 0.302963972091675,
-      "processing": 0.0111780166625977,
-      "date_start": "2024-12-10T17:28:53+02:00",
-      "date_finish": "2024-12-10T17:28:53+02:00",
+      "start": 1793700558,
+      "finish": 1793700558.291934,
+      "duration": 0.2919340133666992,
+      "processing": 0,
+      "date_start": "2026-11-03T13:09:18+03:00",
+      "date_finish": "2026-11-03T13:09:18+03:00",
+      "operating_reset_at": 1793701140,
       "operating": 0
     }
   },
@@ -100,35 +93,35 @@
       "name": "result",
       "type": "object",
       "base": "object",
-      "required": "unknown",
+      "required": false,
       "description": "Корневой элемент ответа"
     },
     {
-      "name": "priceTypeLangs",
+      "name": "result.priceTypeLangs",
       "type": "catalog_price_type_lang[]",
       "base": "array",
-      "required": "unknown",
+      "required": false,
       "description": "Массив объектов с информацией о выбранных переводах названий типов цен"
     },
     {
       "name": "total",
       "type": "integer",
       "base": "integer",
-      "required": "unknown",
+      "required": false,
       "description": "Общее количество найденных записей"
     },
     {
       "name": "next",
       "type": "integer",
       "base": "integer",
-      "required": "unknown",
+      "required": false,
       "description": "Значение параметра start для получения следующей страницы. Поле отсутствует, если получена последняя страница"
     },
     {
       "name": "time",
       "type": "time",
       "base": "object",
-      "required": "unknown",
+      "required": false,
       "description": "Информация о времени выполнения запроса"
     }
   ],
@@ -144,6 +137,13 @@
       "name",
       "lang"
     ],
+    "filter": {
+      "catalogGroupId": 1,
+      "@lang": [
+        "en",
+        "ru"
+      ]
+    },
     "order": {
       "lang": "ASC"
     }

@@ -45,8 +45,9 @@
       "CREATED_BY": "1269",
       "UPDATED_BY": "1269",
       "DELETED_BY": "0",
-      "DOWNLOAD_URL": "https://test.bitrix24.ru/rest/download.json?auth=343794690000071b006e2cf2000004f500000746484b1f82771b3434ff80eb15edc8f8&token=disk%7CaWQ9ODk2NCZfPXU2V3NhdUVHeXBsY2thekFuTjB3ekNWMFd6d3dwVEZa%7CImRvd25sb2FkfGRpc2t8YVdROU9EazJOQ1pmUFhVMlYzTmhkVVZIZVhCc1kydGhla0Z1VGpCM2VrTldNRnQ2ZDNkd1ZFWmF8MzQzNzk0NjkwMDAwMDcxYjAwNmUyY2YyMDAwMDA0ZjUwMDAwMDc0NjQ4NGIxZjgyNzcxYjM0MzRmZjgwZWIxNWVkYzhmOCI%3D.6Rmg3D5ED7iWrkUSMB7E1%2FTrnlxTtQ3bf8H6drXRVM4%3D",
-      "DETAIL_URL": "https://test.bitrix24.ru/company/personal/user/1269/disk/file/Новое имя файла.png"
+      "DOWNLOAD_URL": "https://test.bitrix24.ru/rest/download.json?...",
+      "DETAIL_URL": "https://test.bitrix24.ru/company/personal/user/1269/disk/file/Новое имя файла.png",
+      "IS_PASSWORD_PROTECTED": false
     },
     "time": {
       "start": 1771318795,
@@ -205,7 +206,14 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Ссылка для открытия файла в интерфейсе"
+      "description": "Ссылка для открытия файла в интерфейсе. Для файлов из хранилищ приложений и других модулей, например чатов или CRM, приходит null"
+    },
+    {
+      "name": "IS_PASSWORD_PROTECTED",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Признак, что файл защищен паролем. Битрикс24 проверяет только документы Word, Excel и PowerPoint в форматах DOCX, XLSX, PPTX и похожих. Для остальных файлов и для документов, которые еще не проверены, приходит false"
     },
     {
       "name": "time",

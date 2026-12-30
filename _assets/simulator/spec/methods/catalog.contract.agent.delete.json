@@ -1,0 +1,59 @@
+{
+  "$v": 1,
+  "method": "catalog.contract.agent.delete",
+  "scope": "catalog",
+  "kind": "write",
+  "title": "Удалить агентский договор catalog.contract.agent.delete",
+  "permissions": "пользователь с правом «Полный доступ» к модулю Интернет-магазин",
+  "params": [
+    {
+      "name": "id",
+      "type": "integer",
+      "base": "integer",
+      "required": true,
+      "description": "Идентификатор агентского договора. Методов создания и получения агентских договоров в REST нет. Идентификатор договора можно узнать в интерфейсе Битрикс24, в карточке договора"
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/catalog/agent-contract/catalog-contract-agent-delete.md"
+  },
+  "resultExample": {
+    "result": {
+      "result": true
+    },
+    "time": {
+      "start": 1792667104,
+      "finish": 1792667104.41795,
+      "duration": 0.417949914932251,
+      "processing": 0,
+      "date_start": "2026-10-22T14:05:04+03:00",
+      "date_finish": "2026-10-22T14:05:04+03:00",
+      "operating_reset_at": 1792667700,
+      "operating": 0.2076280117034912
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Корневой элемент ответа. Содержит объект с ключом result и значением true, если операция выполнена успешно"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/catalog/agent-contract/catalog-contract-agent-delete.html",
+  "executable": false,
+  "requestExample": {
+    "id": 1
+  }
+}

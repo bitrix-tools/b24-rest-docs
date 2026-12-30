@@ -5,30 +5,7 @@
   "kind": "read",
   "title": "Получить список полей tasks.task.getFields",
   "permissions": "любой пользователь",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Объект с описанием полей задачи",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -436,7 +413,14 @@
       "type": "object",
       "base": "object",
       "required": "unknown",
-      "description": "Объект с описанием полей задачи"
+      "description": "Корневой объект ответа"
+    },
+    {
+      "name": "fields",
+      "type": "object",
+      "base": "object",
+      "required": "unknown",
+      "description": "Объект, в котором ключ — код поля задачи, например TITLE или UF_CRM_TASK, а значение — объект с описанием поля (подробное описание). Содержит стандартные и пользовательские поля задачи. Назначение стандартных полей описано в статье Поля задачи"
     },
     {
       "name": "time",

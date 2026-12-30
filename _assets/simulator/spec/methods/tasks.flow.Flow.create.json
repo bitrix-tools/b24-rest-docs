@@ -3,15 +3,15 @@
   "method": "tasks.flow.Flow.create",
   "scope": "task",
   "kind": "write",
-  "title": "Создать новый поток tasks.flow.Flow.create",
-  "permissions": "любой пользователь, не являющийся экстранетом",
+  "title": "Создать поток tasks.flow.Flow.create",
+  "permissions": "администратор Битрикс24 или пользователь с правом создавать потоки. Экстранет-пользователи создавать потоки не могут",
   "params": [
     {
       "name": "flowData",
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Значения полей для создания потока (подробное описание приведено ниже)",
+      "description": "Значения полей для создания потока (подробное описание)",
       "ref": "#/defs/flowDataFields"
     }
   ],
@@ -28,7 +28,7 @@
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Название потока. Должно быть уникальным для каждого потока. Проверить название можно методом tasks.flow.Flow.isExists"
+          "description": "Название потока, от 1 до 255 символов. Должно быть уникальным в Битрикс24. Проверить название можно методом tasks.flow.Flow.isExists"
         },
         {
           "name": "description",
@@ -42,7 +42,7 @@
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Идентификатор группы, к которой будет привязан поток. Если не указать — автоматически создается новая группа"
+          "description": "Идентификатор группы, к которой будет привязан поток. Если не указать, метод создаст новую группу с названием потока. Если группа с таким названием уже есть, метод вернет ошибку ERROR_GROUP_NAME_EXISTS"
         },
         {
           "name": "ownerId",
@@ -63,7 +63,7 @@
           "type": "integer",
           "base": "integer",
           "required": true,
-          "description": "Планируемое время выполнения задачи в секундах"
+          "description": "Сколько секунд дается на выполнение задачи, не меньше 3600 — одного часа. От этого времени поток считает крайний срок задачи"
         },
         {
           "name": "distributionType",
@@ -74,17 +74,17 @@
         },
         {
           "name": "responsibleList",
-          "type": "object",
-          "base": "object",
+          "type": "array",
+          "base": "array",
           "required": true,
-          "description": "Идентификаторы сотрудников, которые получат задачи. Для ручного распределения укажите идентификатор модератора потока. Для самостоятельного распределения или распределения по очереди укажите идентификаторы сотрудников или отделы. Например: Если не добавить суффикс :F, система выберет все подотделы указанного отдела по структуре компании"
+          "description": "Сотрудники или отделы, которые получат задачи. Каждый элемент — пара «тип — идентификатор». Для ручного распределения укажите одну пару с модератором потока, например [\"user\", \"1\"]. Для самостоятельного распределения или распределения по очереди укажите сотрудников или отделы. Например: Отдел без суффикса :F система возьмет вместе со всеми подотделами по структуре компании.…"
         },
         {
           "name": "taskCreators",
-          "type": "object",
-          "base": "object",
+          "type": "array",
+          "base": "array",
           "required": false,
-          "description": "Список пользователей, которые могут добавлять задачи в поток в формате {\"<тип-сущности>\": \"<идентификатор-сущности>\"}. Например Если не добавить суффикс :F, система выберет все подотделы указанного отдела по структуре компании Чтобы задачи могли добавлять все пользователи, укажите значение{\"meta-user\": \"all-users\"}"
+          "description": "Кто может ставить задачи в поток: пользователи или отделы. Каждый элемент — пара [\"<тип-объекта>\", \"<идентификатор-объекта>\"], например: Отдел без суффикса :F система возьмет вместе со всеми подотделами по структуре компании. С суффиксом :F — только сам отдел Чтобы задачи могли добавлять все пользователи, передайте пару [\"meta-user\", \"all-users\"]"
         },
         {
           "name": "matchWorkTime",
@@ -94,11 +94,18 @@
           "description": "Пропускать выходные и праздничные дни для расчета крайнего срока задачи. Принимает значения 0 и 1. По умолчанию — 1"
         },
         {
+          "name": "matchSchedule",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Считать срок выполнения задачи только в рабочие часы по графику работы. Принимает значения 0 и 1. По умолчанию — 0"
+        },
+        {
           "name": "responsibleCanChangeDeadline",
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Может ли ответственный менять дедлайн задачи. Принимает значения 0 и 1. По умолчанию — 0"
+          "description": "Может ли ответственный менять крайний срок задачи. Принимает значения 0 и 1. По умолчанию — 1"
         },
         {
           "name": "notifyAtHalfTime",
@@ -119,21 +126,21 @@
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Уведомлять администратора потока, когда задач в очереди более этого параметра. По умолчанию — null, то есть не уведомлять"
+          "description": "Количество задач в очереди, при превышении которого администратор потока получит уведомление. По умолчанию — null, уведомления нет"
         },
         {
           "name": "notifyOnTasksInProgressOverflow",
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Уведомлять администратора потока, когда задач в очереди больше этого параметра. По умолчанию — null, то есть не уведомлять"
+          "description": "Количество задач в работе, при превышении которого администратор потока получит уведомление. По умолчанию — null, уведомления нет"
         },
         {
           "name": "notifyWhenEfficiencyDecreases",
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Уведомлять администратора потока, когда эффективность упала ниже этого параметра. По умолчанию — null, то есть не уведомлять"
+          "description": "Эффективность в процентах, при снижении ниже которой администратор потока получит уведомление. По умолчанию — null, уведомления нет"
         }
       ]
     }
@@ -145,17 +152,17 @@
   },
   "resultExample": {
     "result": {
-      "id": 517,
+      "id": 7,
       "creatorId": 1,
       "ownerId": 1,
-      "groupId": 178,
+      "groupId": 6,
       "templateId": 0,
-      "efficiency": 0,
+      "efficiency": 100,
       "active": true,
       "plannedCompletionTime": 7200,
-      "activity": "2024-09-02T15:27:29+00:00",
-      "name": "Updated Flow Name",
-      "description": "Updated description",
+      "activity": "2026-11-06T11:59:13+03:00",
+      "name": "Unique Flow Name",
+      "description": "Описание потока",
       "distributionType": "manually",
       "responsibleList": [
         [
@@ -166,24 +173,23 @@
       "demo": false,
       "responsibleCanChangeDeadline": true,
       "matchWorkTime": true,
+      "matchSchedule": false,
       "taskControl": false,
       "notifyAtHalfTime": false,
-      "notifyOnQueueOverflow": 10,
-      "notifyOnTasksInProgressOverflow": 50,
+      "notifyOnQueueOverflow": null,
+      "notifyOnTasksInProgressOverflow": null,
       "notifyWhenEfficiencyDecreases": null,
-      "taskCreators": [
-        [
-          "meta-user",
-          "all-users"
-        ]
-      ],
-      "team": [
-        [
-          "user",
-          "3"
-        ]
-      ],
+      "taskCreators": [],
+      "team": [],
       "trialFeatureEnabled": false
+    },
+    "time": {
+      "start": 1793955553,
+      "finish": 1793955554.612625,
+      "duration": 1.6126248836517334,
+      "processing": 1,
+      "date_start": "2026-11-06T11:59:13+03:00",
+      "date_finish": "2026-11-06T11:59:14+03:00"
     }
   },
   "returns": [
@@ -192,175 +198,14 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект с данными потока"
+      "description": "Объект с данными потока (подробное описание)"
     },
     {
-      "name": "id",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор созданного потока"
-    },
-    {
-      "name": "creatorId",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор создателя потока. Только для чтения"
-    },
-    {
-      "name": "ownerId",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор администратора потока"
-    },
-    {
-      "name": "groupId",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор группы, к которой привязан поток"
-    },
-    {
-      "name": "templateId",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор шаблона, по которому создаются задачи в потоке"
-    },
-    {
-      "name": "efficiency",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Эффективность потока в процентах. Только для чтения"
-    },
-    {
-      "name": "active",
-      "type": "boolean",
-      "base": "boolean",
-      "required": false,
-      "description": "Статус активности потока"
-    },
-    {
-      "name": "plannedCompletionTime",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Планируемое время выполнения задачи в секундах"
-    },
-    {
-      "name": "activity",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Дата и время последней активности в потоке. Только для чтения"
-    },
-    {
-      "name": "name",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Название потока"
-    },
-    {
-      "name": "description",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Описание потока"
-    },
-    {
-      "name": "distributionType",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Тип распределения задач в потоке"
-    },
-    {
-      "name": "responsibleList",
-      "type": "array",
-      "base": "array",
-      "required": false,
-      "description": "Список ответственных за задачи в потоке. Для ручного распределения это модератор потока"
-    },
-    {
-      "name": "demo",
-      "type": "boolean",
-      "base": "boolean",
-      "required": false,
-      "description": "Является ли поток демонстрационным. Системный параметр. Только для чтения"
-    },
-    {
-      "name": "responsibleCanChangeDeadline",
-      "type": "boolean",
-      "base": "boolean",
-      "required": false,
-      "description": "Может ли ответственный менять дедлайн задачи"
-    },
-    {
-      "name": "matchWorkTime",
-      "type": "boolean",
-      "base": "boolean",
-      "required": false,
-      "description": "Пропускать ли выходные и праздничные дни при расчете крайнего срока задачи"
-    },
-    {
-      "name": "taskControl",
-      "type": "boolean",
-      "base": "boolean",
-      "required": false,
-      "description": "Отправлять ли выполненную задачу постановщику для проверки"
-    },
-    {
-      "name": "notifyAtHalfTime",
-      "type": "boolean",
-      "base": "boolean",
-      "required": false,
-      "description": "Уведомлять ли исполнителя на половине срока задачи"
-    },
-    {
-      "name": "notifyOnQueueOverflow",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Количество задач в очереди, при превышении которого будет отправлено уведомление администратору потока (если null, то уведомления выключены)"
-    },
-    {
-      "name": "notifyOnTasksInProgressOverflow",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Количество задач в работе, при превышении которого будет отправлено уведомление администратору потока (если null, то уведомления выключены)"
-    },
-    {
-      "name": "notifyWhenEfficiencyDecreases",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Эффективность в процентах, при снижении до которой будет отправлено уведомление администратору потока (если null, то уведомления выключены)"
-    },
-    {
-      "name": "taskCreators",
-      "type": "object",
+      "name": "time",
+      "type": "time",
       "base": "object",
       "required": false,
-      "description": "Список пользователей, которые могут добавлять задачи в поток в формате {\"<тип-объекта>\": \"<идентификатор-объекта>\"}. Например, [{\"user\": 3}, {\"department\": \"17:F\"}]. Элемент {\"meta-user\": \"all-users\"} означает, что задачи могут добавлять все пользователи"
-    },
-    {
-      "name": "team",
-      "type": "object",
-      "base": "object",
-      "required": false,
-      "description": "Команда потока. Для ручного распределения это все участники проекта, к которому привязан поток, кроме модератора. Для распределения по очереди и самостоятельного распределения команда та же, что и в responsibleList"
-    },
-    {
-      "name": "trialFeatureEnabled",
-      "type": "boolean",
-      "base": "boolean",
-      "required": false,
-      "description": "Включен ли демонстрационный период для потока. Системный параметр. Только для чтения"
+      "description": "Информация о времени выполнения запроса"
     }
   ],
   "page": "/api-reference/tasks/flow/tasks-flow-flow-create.html",

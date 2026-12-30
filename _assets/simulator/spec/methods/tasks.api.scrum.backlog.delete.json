@@ -4,7 +4,7 @@
   "scope": "task",
   "kind": "write",
   "title": "Удалить бэклог tasks.api.scrum.backlog.delete",
-  "permissions": "любой пользователь",
+  "permissions": "пользователь с правом просмотра и редактирования задач проекта",
   "params": [
     {
       "name": "id",

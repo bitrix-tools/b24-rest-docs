@@ -11,14 +11,14 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Код иконки (например, info)"
+      "description": "Уникальный код иконки (например, custom-info). Код не должен совпадать с кодом системной иконки"
     },
     {
       "name": "fileContent",
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Закодированное base64 содержимое файла иконки. Требования к файлу: - Тип — png - Размер — 24x24 пикселей - Фон — прозрачный"
+      "description": "Закодированное base64 содержимое файла иконки. Требования к файлу: - Тип — png - Размер — 24x24 пикселей"
     }
   ],
   "defs": {},
@@ -30,7 +30,7 @@
   "resultExample": {
     "result": {
       "icon": {
-        "code": "info",
+        "code": "custom-info",
         "isSystem": false,
         "fileUri": "/upload/crm/13f/huhnvzds7ckoy6mk5mdze9pb7jqscpxi/e66fm2cbau9f8u32oe9jzx2qflqhj2vv"
       }
@@ -52,7 +52,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа. Поле result содержит объект icon"
+      "description": "Корневой элемент ответа. Поле result содержит объект с добавленной иконкой"
     },
     {
       "name": "time",
@@ -65,7 +65,7 @@
   "page": "/api-reference/crm/timeline/logmessage/icons/crm-timeline-icon-add.html",
   "executable": false,
   "requestExample": {
-    "code": "info",
-    "fileContent": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAIAAABvFaqvAAABhWlDQ1BJQ0MgcHJvZmlsZQAAKJF9kT1Iw0AcxV9TRdGqgx1UHDLUgmBBVMRRq1CECqFWaNXB5NIvaNKQpLg4Cq4FBz8Wqw4uzro6uAqC4AeIo5OToouU"
+    "code": "custom-info",
+    "fileContent": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAJUlEQVR4nGNQK7n5n5aYYdSCUQtGLRi1YNSCUQtGLRi1YGhYAAB4NoDM8ji1dQAAAABJRU5ErkJggg=="
   }
 }

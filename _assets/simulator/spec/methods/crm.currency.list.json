@@ -4,24 +4,14 @@
   "scope": "crm",
   "kind": "read",
   "title": "Получить список валют crm.currency.list",
-  "permissions": "любой пользователь с доступом к настройкам CRM",
+  "permissions": "пользователь с доступом на чтение хотя бы одного объекта CRM",
   "params": [
     {
       "name": "order",
       "type": "object",
       "base": "object",
       "required": "unknown",
-      "description": "Объект для сортировки записей в формате {\"field_1\": \"order_1\", ... \"field_N\": \"order_N\"}, где field_N — идентификатор поля crmcurrency. Возможные значения для order_N: - asc — в порядке возрастания - desc — в порядке убывания",
-      "values": [
-        {
-          "value": "asc",
-          "title": "в порядке возрастания"
-        },
-        {
-          "value": "desc",
-          "title": "в порядке убывания"
-        }
-      ],
+      "description": "Необязательный объект для сортировки записей в формате {\"field_1\": \"order_1\", ... \"field_N\": \"order_N\"}, где field_N — идентификатор поля crmcurrency, например sort. Сортировать можно по полям sort, currency и name — названию валюты. Метод учитывает только первое поле в order, остальные пропускает. По умолчанию — {\"sort\": \"asc\"}.…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -34,20 +24,90 @@
   "source": {
     "file": "api-reference/crm/currency/crm-currency-list.md"
   },
+  "resultExample": {
+    "result": [
+      {
+        "CURRENCY": "RUB",
+        "AMOUNT_CNT": "1",
+        "AMOUNT": "1.0000",
+        "SORT": "100",
+        "BASE": "Y",
+        "FULL_NAME": "Российский рубль",
+        "LID": "ru",
+        "FORMAT_STRING": "# &#8381;",
+        "DEC_POINT": ".",
+        "THOUSANDS_SEP": "&nbsp;",
+        "DECIMALS": "2",
+        "DATE_UPDATE": "2024-01-29T12:28:40+02:00"
+      },
+      {
+        "CURRENCY": "USD",
+        "AMOUNT_CNT": "1",
+        "AMOUNT": "68.7900",
+        "SORT": "200",
+        "BASE": "N",
+        "FULL_NAME": "Доллар США",
+        "LID": "ru",
+        "FORMAT_STRING": "$#",
+        "DEC_POINT": ".",
+        "THOUSANDS_SEP": null,
+        "DECIMALS": "2",
+        "DATE_UPDATE": "2023-03-21T15:19:50+02:00"
+      },
+      {
+        "CURRENCY": "EUR",
+        "AMOUNT_CNT": "1",
+        "AMOUNT": "78.3200",
+        "SORT": "300",
+        "BASE": "N",
+        "FULL_NAME": "Евро",
+        "LID": "ru",
+        "FORMAT_STRING": "# &euro;",
+        "DEC_POINT": ".",
+        "THOUSANDS_SEP": "&nbsp;",
+        "DECIMALS": "2",
+        "DATE_UPDATE": "2023-03-21T15:19:50+02:00"
+      },
+      {
+        "CURRENCY": "BYN",
+        "AMOUNT_CNT": "1",
+        "AMOUNT": "32.2000",
+        "SORT": "500",
+        "BASE": "N",
+        "FULL_NAME": "Белорусский рубль",
+        "LID": "ru",
+        "FORMAT_STRING": "# руб.",
+        "DEC_POINT": ".",
+        "THOUSANDS_SEP": "&nbsp;",
+        "DECIMALS": "2",
+        "DATE_UPDATE": "2023-03-21T15:19:50+02:00"
+      }
+    ],
+    "total": 4,
+    "time": {
+      "start": 1716986687.629166,
+      "finish": 1716986688.481436,
+      "duration": 0.8522701263427734,
+      "processing": 0.014969825744628906,
+      "date_start": "2024-05-29T14:44:47+02:00",
+      "date_finish": "2024-05-29T14:44:48+02:00",
+      "operating": 0
+    }
+  },
   "returns": [
     {
       "name": "result",
       "type": "crm_currency[]",
       "base": "array",
       "required": "unknown",
-      "description": "Массив объектов с информацией о выбранных валютах"
+      "description": "Массив всех валют Битрикс24 (подробное описание)"
     },
     {
       "name": "total",
       "type": "integer",
       "base": "integer",
       "required": "unknown",
-      "description": "На текущий момент всегда имеет значение 0"
+      "description": "Количество валют в массиве result"
     },
     {
       "name": "time",
@@ -64,8 +124,15 @@
     "AMOUNT_CNT",
     "BASE",
     "CURRENCY",
+    "DATE_UPDATE",
+    "DECIMALS",
+    "DEC_POINT",
+    "FORMAT_STRING",
+    "FULL_NAME",
     "LANG",
-    "SORT"
+    "LID",
+    "SORT",
+    "THOUSANDS_SEP"
   ],
   "requestExample": {
     "order": {

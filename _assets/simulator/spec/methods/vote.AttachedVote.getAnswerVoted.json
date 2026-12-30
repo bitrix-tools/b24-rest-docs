@@ -4,39 +4,45 @@
   "scope": "vote",
   "kind": "write",
   "title": "Получить список проголосовавших за ответ vote.AttachedVote.getAnswerVoted",
-  "permissions": "пользователь с правами чтения голосования",
+  "permissions": "пользователь, которому доступен чат или пост с опросом. С параметром signedAttachId доступ не нужен",
   "params": [
     {
       "name": "attachId",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор прикрепленного голосования, получить можно методами vote.AttachedVote.get или vote.AttachedVote.getMany"
+      "description": "Идентификатор прикрепленного голосования — attach.ID в ответе метода vote.AttachedVote.get или ID элемента items в ответе метода vote.AttachedVote.getMany"
     },
     {
       "name": "answerId",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор ответа, получить можно методами vote.AttachedVote.get или vote.AttachedVote.getMany"
-    },
-    {
-      "name": "pageNavigation",
-      "type": "object",
-      "base": "object",
-      "required": false,
-      "description": "Параметры постраничной навигации, например { size: 10, page: 1 }",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
+      "description": "Идентификатор варианта ответа — ключ объекта ANSWERS в ответе методов vote.AttachedVote.get и vote.AttachedVote.getMany"
     },
     {
       "name": "userForMobileFormat",
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Формат данных пользователей для мобильных устройств. Значение по умолчанию: false"
+      "description": "Формат данных о проголосовавших, возможные значения: - false — поля ID, NAME, IMAGE, WORK_POSITION - true — поля для мобильного приложения, например id, fullName, email, workPosition, avatarSize100 По умолчанию — false",
+      "values": [
+        {
+          "value": "false",
+          "title": "поля ID, NAME, IMAGE, WORK_POSITION"
+        },
+        {
+          "value": "true",
+          "title": "поля для мобильного приложения, например id, fullName, email, workPosition, avat"
+        }
+      ]
+    },
+    {
+      "name": "start",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Параметр для постраничной навигации. Размер страницы — 50 записей. Чтобы получить вторую страницу, передайте 50, третью — 100 и так далее. Формула расчета start: start = (N - 1) * 50, где N — номер страницы Запрашивайте следующую страницу, только если в ответе есть next. Если запрошенной страницы не существует, метод вернет первую"
     }
   ],
   "defs": {},
@@ -74,14 +80,28 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа. Содержит массив данных о проголосовавших пользователях, структура описана ниже"
+      "description": "Корневой элемент ответа"
+    },
+    {
+      "name": "items",
+      "type": "object[]",
+      "base": "array",
+      "required": false,
+      "description": "Массив проголосовавших пользователей, поля при userForMobileFormat = false (подробное описание). Содержится в result"
     },
     {
       "name": "total",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Общее количество проголосовавших за данный ответ"
+      "description": "Сколько всего пользователей проголосовало за вариант ответа"
+    },
+    {
+      "name": "next",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Значение start для следующей страницы. На последней странице не возвращается"
     },
     {
       "name": "time",
@@ -92,5 +112,9 @@
     }
   ],
   "page": "/api-reference/vote/vote.attachedvote.getAnswerVoted.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "attachId": 1,
+    "answerId": 1
+  }
 }

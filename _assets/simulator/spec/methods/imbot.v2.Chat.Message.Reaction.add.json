@@ -11,28 +11,28 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "ID бота"
+      "description": "ID бота. Его возвращает метод imbot.v2.Bot.register"
     },
     {
       "name": "botToken",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Уникальный токен авторизации бота. Обязателен при авторизации через вебхук, не нужен для OAuth. Передавайте тот же botToken, который был указан при регистрации чат-бота"
+      "description": "Уникальный токен авторизации бота. Обязателен при авторизации через вебхук, не нужен для OAuth. Передавайте актуальный токен: указанный при регистрации бота или новый, если токен сменили методом imbot.v2.Bot.update"
     },
     {
       "name": "messageId",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "ID сообщения"
+      "description": "ID сообщения. Можно взять из message.id события ONIMBOTV2MESSAGEADD"
     },
     {
       "name": "reaction",
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Код реакции. Список доступных кодов описан ниже"
+      "description": "Код реакции из списка доступных. Бот может поставить на одно сообщение несколько разных реакций"
     }
   ],
   "defs": {},
@@ -50,8 +50,8 @@
       "finish": 1728626400.234,
       "duration": 0.111,
       "processing": 0.045,
-      "date_start": "2024-10-11T10:00:00+03:00",
-      "date_finish": "2024-10-11T10:00:00+03:00"
+      "date_start": "2024-10-11T09:00:00+03:00",
+      "date_finish": "2024-10-11T09:00:00+03:00"
     }
   },
   "page": "/api-reference/chat-bots/chat-bots-v2/imbot.v2/messages/chat-message-reaction-add.html",

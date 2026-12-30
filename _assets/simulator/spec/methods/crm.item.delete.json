@@ -11,7 +11,7 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор системного или пользовательского типа, чей элемент мы хотим удалить. Числовые значения для системных типов (Лид — 1, Сделка — 2, Контакт — 3, Компания — 4, Счёт — 31 и др.) приведены в справочнике типов объектов CRM. Идентификатор смарт-процесса можно узнать методом crm.type.list"
+      "description": "Идентификатор системного или пользовательского типа, чей элемент мы хотим удалить. Поддерживаемые системные типы: лид — 1, сделка — 2, контакт — 3, компания — 4, предложение — 7, счет — 31, документ CRM — 36, документ КЭДО — 39. Для остальных типов, например для старого счета 5, метод возвращает ошибку ENTITY_TYPE_NOT_SUPPORTED. Все типы приведены в справочнике типов объектов CRM.…"
     },
     {
       "name": "id",
@@ -27,6 +27,9 @@
   "source": {
     "file": "api-reference/crm/universal/crm-item-delete.md"
   },
+  "deprecated": {
+    "successor": null
+  },
   "resultExample": {
     "result": [],
     "time": {
@@ -39,6 +42,22 @@
       "operating": 0
     }
   },
+  "returns": [
+    {
+      "name": "result",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Корневой элемент ответа. Возвращает пустой массив [] в случае успеха"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
   "page": "/api-reference/crm/universal/crm-item-delete.html",
   "executable": false,
   "requestExample": {

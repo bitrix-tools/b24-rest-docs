@@ -5,51 +5,7 @@
   "kind": "write",
   "title": "Получить статус SIP-коннектора voximplant.sip.connector.status",
   "permissions": "пользователь с правом Управление номерами — изменение",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Объект со статусом SIP-коннектора",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "FREE_MINUTES",
-      "type": "integer",
-      "base": "integer",
-      "required": "unknown",
-      "description": "Количество бесплатных минут для настройки и тестирования интеграции"
-    },
-    {
-      "name": "PAID",
-      "type": "boolean",
-      "base": "boolean",
-      "required": "unknown",
-      "description": "Признак оплаты SIP-коннектора"
-    },
-    {
-      "name": "PAID_DATE_END",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Дата окончания оплаченного периода. Поле возвращается, если коннектор оплачен"
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -92,14 +48,14 @@
       "type": "boolean",
       "base": "boolean",
       "required": "unknown",
-      "description": "Признак оплаты SIP-коннектора"
+      "description": "Признак оплаты SIP-коннектора: - true — коннектор оплачен - false — коннектор не оплачен"
     },
     {
       "name": "PAID_DATE_END",
       "type": "string",
       "base": "string",
       "required": "unknown",
-      "description": "Дата окончания оплаченного периода. Поле возвращается, если коннектор оплачен"
+      "description": "Дата окончания оплаченного периода в формате ISO 8601, например 2026-12-31T00:00:00+03:00. Поле возвращается, только если PAID = true"
     },
     {
       "name": "time",

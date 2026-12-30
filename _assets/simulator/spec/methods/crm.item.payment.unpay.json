@@ -4,14 +4,14 @@
   "scope": "crm",
   "kind": "write",
   "title": "Изменить статус оплаты на «Не оплачено» crm.item.payment.unpay",
-  "permissions": "требуется право на изменение заказа оплаты",
+  "permissions": "пользователь с правом на изменение заказа, к которому относится оплата",
   "params": [
     {
       "name": "id",
       "type": "sale_order_payment.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор оплаты"
+      "description": "Идентификатор оплаты. Получить идентификаторы оплат объекта CRM можно методом crm.item.payment.list"
     }
   ],
   "defs": {},
@@ -20,13 +20,24 @@
   "source": {
     "file": "api-reference/crm/universal/payment/crm-item-payment-unpay.md"
   },
+  "resultExample": {
+    "result": true,
+    "time": {
+      "start": 1716209825.900064,
+      "finish": 1716209826.931873,
+      "duration": 1.0318090915679932,
+      "processing": 0.7891800403594971,
+      "date_start": "2024-05-20T15:57:05+03:00",
+      "date_finish": "2024-05-20T15:57:06+03:00"
+    }
+  },
   "returns": [
     {
       "name": "result",
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат проведения операции"
+      "description": "true, если отметка об оплате снята. Повторный вызов для неоплаченной оплаты тоже возвращает true"
     },
     {
       "name": "time",

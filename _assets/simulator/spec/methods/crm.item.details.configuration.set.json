@@ -18,7 +18,7 @@
       "type": "section[]",
       "base": "array",
       "required": true,
-      "description": "Список section описывающий конфигурацию разделов полей в карточке элемента. Структура section описана ниже",
+      "description": "Массив разделов карточки в порядке вывода (подробное описание). Передавайте конфигурацию целиком, а не только изменения: метод не объединяет data с сохраненной конфигурацией. Чтобы изменить один раздел, получите текущую конфигурацию методом crm.item.details.configuration.get, измените ее и передайте полностью",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -55,6 +55,9 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/universal/item-details-configuration/crm-item-details-configuration-set.md"
+  },
+  "deprecated": {
+    "successor": null
   },
   "resultExample": {
     "result": true,

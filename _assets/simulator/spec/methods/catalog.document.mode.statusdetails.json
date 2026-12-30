@@ -1,0 +1,88 @@
+{
+  "$v": 1,
+  "method": "catalog.document.mode.statusdetails",
+  "scope": "catalog",
+  "kind": "write",
+  "title": "Получить состояние и режим складского учета catalog.document.mode.statusdetails",
+  "permissions": "пользователь с правом «Просмотр и выбор склада» или «Просмотр каталога товаров»",
+  "params": [],
+  "defs": {},
+  "requiredConvention": false,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/catalog/document/catalog-document-mode-status-details.md"
+  },
+  "resultExample": {
+    "result": {
+      "enabled": true,
+      "mode": "B24"
+    },
+    "time": {
+      "start": 1793883037,
+      "finish": 1793883037.569866,
+      "duration": 0.5698659420013428,
+      "processing": 0,
+      "date_start": "2026-11-05T15:50:37+03:00",
+      "date_finish": "2026-11-05T15:50:37+03:00",
+      "operating_reset_at": 1793883600,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": "unknown",
+      "description": "Объект с данными ответа"
+    },
+    {
+      "name": "result.enabled",
+      "type": "boolean",
+      "base": "boolean",
+      "required": "unknown",
+      "description": "Состояние складского учета. Возможные значения: - true — складской учет включен и доступен на тарифе - false — складской учет выключен или недоступен на тарифе",
+      "values": [
+        {
+          "value": "true",
+          "title": "складской учет включен и доступен на тарифе"
+        },
+        {
+          "value": "false",
+          "title": "складской учет выключен или недоступен на тарифе"
+        }
+      ]
+    },
+    {
+      "name": "result.mode",
+      "type": "string",
+      "base": "string",
+      "required": "unknown",
+      "description": "Режим складского учета. Возможные значения: - B24 — складской учет ведется в Битрикс24 - 1C — складской учет ведется в 1С - null — складской учет выключен в настройках Если складской учет включен в настройках, но недоступен на тарифе, enabled равно false, а mode содержит режим",
+      "values": [
+        {
+          "value": "B24",
+          "title": "складской учет ведется в Битрикс24"
+        },
+        {
+          "value": "1C",
+          "title": "складской учет ведется в 1С"
+        },
+        {
+          "value": "null",
+          "title": "складской учет выключен в настройках"
+        }
+      ]
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": "unknown",
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/catalog/document/catalog-document-mode-status-details.html",
+  "executable": false,
+  "requestExample": {}
+}

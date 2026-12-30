@@ -4,18 +4,18 @@
   "scope": "timeman",
   "kind": "read",
   "title": "Получить рабочий график timeman.schedule.get",
-  "permissions": "любой пользователь",
+  "permissions": "пользователь с правом «Чтение всех рабочих графиков». Сотрудники получают это право по умолчанию",
   "params": [
     {
       "name": "id",
       "type": "integer",
       "base": "integer",
-      "required": "unknown",
+      "required": true,
       "description": "Идентификатор графика. Узнать идентификатор графика можно в списке графиков на странице Сотрудники > Время и отчеты > Рабочие графики"
     }
   ],
   "defs": {},
-  "requiredConvention": false,
+  "requiredConvention": true,
   "confidence": "parsed",
   "source": {
     "file": "api-reference/timeman/schedule/timeman-schedule-get.md"
@@ -31,13 +31,14 @@
       },
       "CALENDAR_ID": 1,
       "ALLOWED_DEVICES": {
-        "browser": true
+        "browser": true,
+        "b24time": true,
+        "mobile": true,
+        "mobileRecordLocation": false
       },
       "DELETED": "0",
       "IS_FOR_ALL_USERS": true,
-      "WORKTIME_RESTRICTIONS": [
-        "[]"
-      ],
+      "WORKTIME_RESTRICTIONS": [],
       "CONTROLLED_ACTIONS": 3,
       "UPDATED_BY": 503,
       "DELETED_BY": 0,
@@ -115,35 +116,35 @@
       "name": "result",
       "type": "object",
       "base": "object",
-      "required": "unknown",
-      "description": "Корневой элемент ответа. Содержит объект с описанием графика работы сотрудников"
+      "required": false,
+      "description": "Корневой элемент ответа. Содержит объект с описанием графика работы сотрудников. Если графика с таким идентификатором нет или он удален, метод вернет пустой массив"
     },
     {
       "name": "ID",
       "type": "integer",
       "base": "integer",
-      "required": "unknown",
+      "required": false,
       "description": "Идентификатор графика работы"
     },
     {
       "name": "NAME",
       "type": "string",
       "base": "string",
-      "required": "unknown",
+      "required": false,
       "description": "Название графика работы"
     },
     {
       "name": "SCHEDULE_TYPE",
       "type": "string",
       "base": "string",
-      "required": "unknown",
+      "required": false,
       "description": "Тип графика работы. Варианты значений: - FIXED — фиксированный - SHIFT — посменный - FLEXTIME — свободный"
     },
     {
       "name": "REPORT_PERIOD",
       "type": "string",
       "base": "string",
-      "required": "unknown",
+      "required": false,
       "description": "Периодичность формирования отчетов по графику. Возможные значения: - MONTH — месяц - WEEK — неделя - TWO_WEEKS — две недели - QUARTER — квартал",
       "values": [
         {
@@ -168,112 +169,133 @@
       "name": "REPORT_PERIOD_OPTIONS",
       "type": "object",
       "base": "object",
-      "required": "unknown",
-      "description": "Объект с описанием дополнительных настроек периода формирования отчетов. Только для REPORT_PERIOD со значениями WEEK и TWO_WEEKS"
+      "required": false,
+      "description": "Объект с описанием дополнительных настроек периода формирования отчетов. Поле приходит при любом значении REPORT_PERIOD, а настройки из него относятся к периодам WEEK и TWO_WEEKS"
     },
     {
       "name": "CALENDAR_ID",
       "type": "integer",
       "base": "integer",
-      "required": "unknown",
+      "required": false,
       "description": "Идентификатор календаря, связанного с графиком работы"
     },
     {
       "name": "ALLOWED_DEVICES",
       "type": "object",
       "base": "object",
-      "required": "unknown",
+      "required": false,
       "description": "Объект с описанием разрешенных устройств для учета рабочего времени"
     },
     {
       "name": "DELETED",
       "type": "string",
       "base": "string",
-      "required": "unknown",
-      "description": "Флаг удаления графика работы. Значение \"0\" означает, что график активен. Значение \"1\" указывает на удаленное состояние"
+      "required": false,
+      "description": "Флаг удаления графика работы. Всегда \"0\": удаленный график метод не возвращает, вместо него приходит пустой массив"
     },
     {
       "name": "IS_FOR_ALL_USERS",
       "type": "boolean",
       "base": "boolean",
-      "required": "unknown",
+      "required": false,
       "description": "Применимость графика ко всем сотрудникам. Значение true означает, что график применяется ко всем пользователям системы"
     },
     {
       "name": "WORKTIME_RESTRICTIONS",
       "type": "array",
       "base": "array",
-      "required": "unknown",
-      "description": "Ограничения рабочего времени. Содержит массив строк с правилами ограничений"
+      "required": false,
+      "description": "Ограничения рабочего времени. Если ограничений нет, приходит пустой массив. Если они заданы, приходит объект с ключами ALLOWED_TO_EDIT_RECORD, ALLOWED_TO_REOPEN_RECORD, MAX_SHIFT_START_OFFSET и AUTO_CLOSE_MODE. Ключ AUTO_CLOSE_MODE — режим автоматического завершения рабочего дня в фиксированном графике.…"
     },
     {
       "name": "CONTROLLED_ACTIONS",
       "type": "integer",
       "base": "integer",
-      "required": "unknown",
-      "description": "Количество контролируемых действий в рамках графика работы"
+      "required": false,
+      "description": "Действия сотрудника, которые контролирует график. Возможные значения: - 1 — начало рабочего дня - 2 — окончание рабочего дня - 3 — начало и окончание",
+      "values": [
+        {
+          "value": "1",
+          "title": "начало рабочего дня"
+        },
+        {
+          "value": "2",
+          "title": "окончание рабочего дня"
+        },
+        {
+          "value": "3",
+          "title": "начало и окончание"
+        }
+      ]
     },
     {
       "name": "UPDATED_BY",
       "type": "integer",
       "base": "integer",
-      "required": "unknown",
+      "required": false,
       "description": "Идентификатор пользователя, который последним обновил график работы"
     },
     {
       "name": "DELETED_BY",
       "type": "integer",
       "base": "integer",
-      "required": "unknown",
+      "required": false,
       "description": "Идентификатор пользователя, который удалил график работы. Значение 0 указывает, что график не был удален"
     },
     {
       "name": "DELETED_AT",
       "type": "string",
       "base": "string",
-      "required": "unknown",
+      "required": false,
       "description": "Дата и время удаления графика работы. Пустая строка означает, что график не был удален"
     },
     {
       "name": "CREATED_BY",
       "type": "integer",
       "base": "integer",
-      "required": "unknown",
+      "required": false,
       "description": "Идентификатор пользователя, который создал график работы. Значение 0 указывает на системное создание"
     },
     {
       "name": "CREATED_AT",
       "type": "datetime",
       "base": "datetime",
-      "required": "unknown",
+      "required": false,
       "description": "Дата и время создания графика работы"
     },
     {
       "name": "SHIFTS",
       "type": "array",
       "base": "array",
-      "required": "unknown",
+      "required": false,
       "description": "Массив объектов смен. Каждый объект содержит описание смены, связанной с графиком работы"
     },
     {
       "name": "CALENDAR",
       "type": "object",
       "base": "object",
-      "required": "unknown",
+      "required": false,
       "description": "Объект с информацией о календаре, связанном с графиком работы"
     },
     {
       "name": "SCHEDULE_VIOLATION_RULES",
       "type": "object",
       "base": "object",
-      "required": "unknown",
+      "required": false,
       "description": "Объект с описанием правил нарушения графика работы"
+    },
+    {
+      "name": "USER_ASSIGNMENTS",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Назначения графика сотрудникам и отделам. Поля приходят, только если у графика есть назначения. Элемент назначения сотрудника: SCHEDULE_ID, USER_ID, STATUS"
     },
     {
       "name": "time",
       "type": "time",
       "base": "object",
-      "required": "unknown",
+      "required": false,
       "description": "Информация о времени выполнения запроса"
     }
   ],

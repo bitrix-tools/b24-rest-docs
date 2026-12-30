@@ -4,28 +4,28 @@
   "scope": "imopenlines",
   "kind": "write",
   "title": "Поставить оценку работе сотрудника в диалоге imopenlines.session.head.vote",
-  "permissions": "руководитель, у которого есть право оценки в настройках линии",
+  "permissions": "пользователь с правом «Оценка разговора руководителем» на открытую линию диалога",
   "params": [
     {
       "name": "SESSION_ID",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор сессии. Идентификатор можно получить методом imopenlines.session.history.get в поле sessionId"
+      "description": "Идентификатор сессии диалога. Идентификатор можно получить методом imopenlines.session.history.get в поле sessionId или методом imopenlines.dialog.get из шестого элемента строки entity_data_1"
     },
     {
       "name": "RATING",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Оценка руководителя. Передайте значение от 1 до 5"
+      "description": "Оценка руководителя от 1 до 5. Значение больше 5 метод сохраняет как 0 — оценка сбрасывается. Значение 0 без COMMENT метод считает пустым и возвращает ошибку EMPTY_VOTE_PARAMS"
     },
     {
       "name": "COMMENT",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Комментарий руководителя к оценке"
+      "description": "Комментарий руководителя к оценке. Максимальная длина — 10 000 символов. Более длинный текст метод обрезает и добавляет в конце ..."
     }
   ],
   "defs": {},
@@ -53,7 +53,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Возвращает true, если оценка сохранена"
+      "description": "Возвращает true, если оценка или комментарий сохранены"
     },
     {
       "name": "time",

@@ -20,6 +20,9 @@
   "source": {
     "file": "api-reference/crm/requisites/bank-detail/crm-requisite-bank-detail-get.md"
   },
+  "deprecated": {
+    "successor": null
+  },
   "resultExample": {
     "result": {
       "ID": "357",
@@ -29,7 +32,7 @@
       "DATE_MODIFY": "",
       "CREATED_BY_ID": "1",
       "MODIFY_BY_ID": null,
-      "NAME": "ПАО Супербанк",
+      "NAME": "Супербанк",
       "CODE": null,
       "XML_ID": "1e4641fd-2dd9-31e6-b2f2-105056c00008",
       "ORIGINATOR_ID": null,
@@ -37,16 +40,16 @@
       "SORT": "600",
       "RQ_BANK_NAME": "ПАО Супербанк",
       "RQ_BANK_CODE": null,
-      "RQ_BANK_ADDR": "117312, г. Москва, улица Вавилова, дом 19",
+      "RQ_BANK_ADDR": "123456, г. Москва, ул. Примерная, д. 1",
       "RQ_BANK_ROUTE_NUM": null,
-      "RQ_BIK": "044525225",
+      "RQ_BIK": "044525999",
       "RQ_MFO": null,
       "RQ_ACC_NAME": null,
       "RQ_ACC_NUM": "40702810938000060473",
       "RQ_ACC_TYPE": null,
       "RQ_IIK": null,
       "RQ_ACC_CURRENCY": "RUR",
-      "RQ_COR_ACC_NUM": "30101810400000000225",
+      "RQ_COR_ACC_NUM": "30101810000000000999",
       "RQ_IBAN": null,
       "RQ_SWIFT": null,
       "RQ_BIC": null,
@@ -72,7 +75,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект, содержащий значения полей банковского реквизита"
+      "description": "Объект со значениями полей банковского реквизита (подробное описание)"
     },
     {
       "name": "time",

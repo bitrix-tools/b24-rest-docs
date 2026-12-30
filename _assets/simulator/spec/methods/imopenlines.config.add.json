@@ -4,14 +4,14 @@
   "scope": "imopenlines",
   "kind": "write",
   "title": "Добавить открытую линию imopenlines.config.add",
-  "permissions": "любой пользователь",
+  "permissions": "пользователь с правом изменения открытых линий",
   "params": [
     {
       "name": "PARAMS",
       "type": "object",
       "base": "object",
       "required": "unknown",
-      "description": "Объект с настройками открытой линии (подробное описание)",
+      "description": "Объект с настройками открытой линии (подробное описание). Если не передан, линия создается с настройками по умолчанию",
       "ref": "#/defs/PARAMSFields"
     }
   ],
@@ -28,14 +28,14 @@
           "type": "string",
           "base": "string",
           "required": "unknown",
-          "description": "Название открытой линии"
+          "description": "Название открытой линии, не более 255 символов. Если не передано, название формируется автоматически"
         },
         {
           "name": "ACTIVE",
           "type": "char",
           "base": "char",
           "required": "unknown",
-          "description": "Активность линии. Возможные значения: - Y — линия активна - N — линия неактивна",
+          "description": "Активность линии. Возможные значения: - Y — линия активна - N — линия неактивна По умолчанию Y",
           "values": [
             {
               "value": "Y",
@@ -53,7 +53,7 @@
           "type": "array",
           "base": "array",
           "required": "unknown",
-          "description": "Очередь операторов. Передается массив объектов с полями ENTITY_TYPE и ENTITY_ID. Возможные значения: - ENTITY_TYPE — пользователь user или подразделение department - ENTITY_ID — идентификатор объекта выбранного типа. Для user указывается ID пользователя, для department — ID подразделения Пример:",
+          "description": "Очередь операторов. Передается массив объектов с полями ENTITY_TYPE и ENTITY_ID. Возможные значения: - ENTITY_TYPE — пользователь user или подразделение department - ENTITY_ID — идентификатор объекта выбранного типа. Для user указывается ID пользователя, для department — ID подразделения Пример: Если передано подразделение, в очередь попадают его сотрудники.…",
           "values": [
             {
               "value": "ENTITY_TYPE",
@@ -70,7 +70,7 @@
           "type": "string",
           "base": "string",
           "required": "unknown",
-          "description": "Режим распределения обращений. Возможные значения: - evenly — равномерно распределять обращения между операторами - strictly — направлять обращения строго по порядку очереди - all — направлять обращение всем операторам очереди",
+          "description": "Режим распределения обращений. Возможные значения: - evenly — равномерно распределять обращения между операторами - strictly — направлять обращения строго по порядку очереди - all — направлять обращение всем операторам очереди По умолчанию all. Значение не из списка метод заменяет на all. Если тариф Битрикс24 не позволяет режим all, линия получает evenly",
           "values": [
             {
               "value": "evenly",
@@ -91,14 +91,14 @@
           "type": "integer",
           "base": "integer",
           "required": "unknown",
-          "description": "Время в секундах до перехода обращения к следующему оператору"
+          "description": "Время в секундах до перехода обращения к следующему оператору. По умолчанию 60"
         },
         {
           "name": "NO_ANSWER_TIME",
           "type": "integer",
           "base": "integer",
           "required": "unknown",
-          "description": "Время в секундах до срабатывания сценария без ответа"
+          "description": "Время в секундах до срабатывания сценария без ответа. По умолчанию 60"
         },
         {
           "name": "WELCOME_MESSAGE",
@@ -130,7 +130,7 @@
           "type": "char",
           "base": "char",
           "required": "unknown",
-          "description": "Учитывать рабочее время линии. Возможные значения: - Y — да - N — нет",
+          "description": "Учитывать рабочее время линии. Возможные значения: - Y — да - N — нет По умолчанию N. Если тариф Битрикс24 не позволяет настраивать рабочее время, метод сохраняет N",
           "values": [
             {
               "value": "Y",
@@ -148,14 +148,14 @@
           "type": "string",
           "base": "string",
           "required": "unknown",
-          "description": "Начало рабочего времени в формате HH:MM"
+          "description": "Начало рабочего времени: часы и минуты через точку, например 9 или 9.30. Значение больше 23.30 метод заменяет на 23.30. Передавайте вместе с WORKTIME_TO. Если одно из значений в другом формате, например 09:00, метод сохраняет время с 9 до 18.30"
         },
         {
           "name": "WORKTIME_TO",
           "type": "string",
           "base": "string",
           "required": "unknown",
-          "description": "Окончание рабочего времени в формате HH:MM"
+          "description": "Окончание рабочего времени в том же формате, например 18 или 18.30. Если значение не больше WORKTIME_FROM, метод сдвигает окончание на час после начала"
         },
         {
           "name": "WORKTIME_TIMEZONE",
@@ -187,7 +187,21 @@
           "type": "string",
           "base": "string",
           "required": "unknown",
-          "description": "Что создавать в CRM для нового клиента"
+          "description": "Что создавать в CRM для нового клиента. Возможные значения: - lead — лид - deal — сделку - none — ничего не создавать По умолчанию lead. Значение не из списка метод заменяет на lead",
+          "values": [
+            {
+              "value": "lead",
+              "title": "лид"
+            },
+            {
+              "value": "deal",
+              "title": "сделку"
+            },
+            {
+              "value": "none",
+              "title": "ничего не создавать"
+            }
+          ]
         },
         {
           "name": "VOTE_MESSAGE",
@@ -212,29 +226,29 @@
           "type": "string",
           "base": "string",
           "required": "unknown",
-          "description": "Язык линии, например ru"
+          "description": "Язык линии, например ru. Метод сохраняет первые два символа"
         },
         {
           "name": "CRM_CREATE_SECOND",
           "type": "string",
           "base": "string",
           "required": "unknown",
-          "description": "Дополнительный режим создания элемента CRM"
+          "description": "Идентификатор воронки, в которой создается сделка, если CRM_CREATE = deal. Получить идентификаторы воронок можно методом crm.category.list с entityTypeId = 2. Если не передан, сделка создается в общей воронке"
         },
         {
           "name": "CRM_CREATE_THIRD",
           "type": "char",
           "base": "char",
           "required": "unknown",
-          "description": "Создавать третий элемент CRM. Возможные значения: - Y — да - N — нет",
+          "description": "Правило для сделок, если CRM_CREATE = deal. Возможные значения: - Y — правило по умолчанию - N — создавать новую сделку для каждого обращения По умолчанию Y",
           "values": [
             {
               "value": "Y",
-              "title": "да"
+              "title": "правило по умолчанию"
             },
             {
               "value": "N",
-              "title": "нет"
+              "title": "создавать новую сделку для каждого обращения"
             }
           ],
           "flag": true
@@ -298,21 +312,21 @@
           "type": "string",
           "base": "string",
           "required": "unknown",
-          "description": "Источник для создаваемого элемента CRM"
+          "description": "Источник для создаваемого элемента CRM. Возможные значения: - create — создать для линии отдельный источник по каждому каналу - идентификатор STATUS_ID источника из справочника CRM. Получить список источников можно методом crm.status.list с фильтром ENTITY_ID = SOURCE По умолчанию create. Если источника с переданным идентификатором нет, линия работает как с create"
         },
         {
           "name": "MAX_CHAT",
           "type": "integer",
           "base": "integer",
           "required": "unknown",
-          "description": "Максимальное число одновременных диалогов у оператора"
+          "description": "Максимальное число одновременных диалогов у оператора. 0 — без ограничения. По умолчанию 0"
         },
         {
           "name": "TYPE_MAX_CHAT",
           "type": "string",
           "base": "string",
           "required": "unknown",
-          "description": "Тип ограничения MAX_CHAT. Возможные значения: - answered — учитывать только диалоги, в которых оператор уже ответил - answered_new — учитывать диалоги с ответом и новые диалоги - closed — учитывать закрытые диалоги",
+          "description": "Тип ограничения MAX_CHAT. Возможные значения: - answered — учитывать только диалоги, в которых оператор уже ответил - answered_new — учитывать диалоги с ответом и новые диалоги - closed — учитывать закрытые диалоги По умолчанию answered. Значение не из списка метод заменяет на answered_new",
           "values": [
             {
               "value": "answered",
@@ -351,14 +365,14 @@
           "type": "integer",
           "base": "integer",
           "required": "unknown",
-          "description": "Идентификатор категории"
+          "description": "Идентификатор категории. Метод сохраняет значение, только если CATEGORY_ENABLE = Y"
         },
         {
           "name": "SESSION_PRIORITY",
           "type": "integer",
           "base": "integer",
           "required": "unknown",
-          "description": "Приоритет сессии в очереди"
+          "description": "Приоритет сессии в очереди, от 0 до 86400. По умолчанию 0"
         },
         {
           "name": "WELCOME_BOT_ENABLE",
@@ -400,14 +414,14 @@
           "type": "integer",
           "base": "integer",
           "required": "unknown",
-          "description": "Идентификатор чат-бота"
+          "description": "Идентификатор чат-бота. Метод сохраняет значение, только если WELCOME_BOT_ENABLE = Y"
         },
         {
           "name": "WELCOME_BOT_TIME",
           "type": "integer",
           "base": "integer",
           "required": "unknown",
-          "description": "Через сколько секунд переводить диалог от бота в очередь"
+          "description": "Через сколько секунд переводить диалог от бота в очередь. По умолчанию 600"
         },
         {
           "name": "WELCOME_BOT_LEFT",
@@ -461,6 +475,14 @@
             }
           ],
           "flag": true
+        },
+        {
+          "name": "SHOW_NOTIFICATION_REDIRECT",
+          "type": "char",
+          "base": "char",
+          "required": "unknown",
+          "description": "Показывать в диалоге уведомление, когда обращение переходит к оператору, который начал рабочий день. Возможные значения: Y или N. По умолчанию значение не задано, уведомление не показывается",
+          "flag": false
         },
         {
           "name": "SEND_WELCOME_EACH_SESSION",
@@ -551,7 +573,7 @@
           "type": "array",
           "base": "array",
           "required": "unknown",
-          "description": "Выходные дни. Возможные значения элементов: - MO — понедельник - TU — вторник - WE — среда - TH — четверг - FR — пятница - SA — суббота - SU — воскресенье",
+          "description": "Выходные дни. Значения не из списка метод пропускает. Возможные значения элементов: - MO — понедельник - TU — вторник - WE — среда - TH — четверг - FR — пятница - SA — суббота - SU — воскресенье",
           "values": [
             {
               "value": "MO",
@@ -588,7 +610,7 @@
           "type": "string",
           "base": "string",
           "required": "unknown",
-          "description": "Праздничные дни в формате строки, перечисленные через запятую DD.MM,DD.MM"
+          "description": "Праздничные дни в формате D.MM: строка через запятую, например 1.01,7.01, или массив строк. Если формат неверный, метод сохраняет пустой список"
         },
         {
           "name": "WORKTIME_DAYOFF_RULE",
@@ -633,7 +655,7 @@
           "type": "string",
           "base": "string",
           "required": "unknown",
-          "description": "Сценарий при закрытии. Возможные значения: - none — не выполнять сценарий - text — отправить текстовое сообщение",
+          "description": "Сценарий при закрытии. Возможные значения: - none — не выполнять сценарий - text — отправить текстовое сообщение По умолчанию text",
           "values": [
             {
               "value": "none",
@@ -671,7 +693,7 @@
           "type": "integer",
           "base": "integer",
           "required": "unknown",
-          "description": "Лимит времени на голосование"
+          "description": "Лимит времени на голосование. 0 — без ограничения"
         },
         {
           "name": "VOTE_CLOSING_DELAY",
@@ -714,42 +736,42 @@
           "type": "string",
           "base": "string",
           "required": "unknown",
-          "description": "Текст запроса оценки в виджете"
+          "description": "Текст запроса оценки в виджете, не более 100 символов"
         },
         {
           "name": "VOTE_MESSAGE_1_LIKE",
           "type": "string",
           "base": "string",
           "required": "unknown",
-          "description": "Текст после положительной оценки в виджете"
+          "description": "Текст после положительной оценки в виджете, не более 100 символов"
         },
         {
           "name": "VOTE_MESSAGE_1_DISLIKE",
           "type": "string",
           "base": "string",
           "required": "unknown",
-          "description": "Текст после отрицательной оценки в виджете"
+          "description": "Текст после отрицательной оценки в виджете, не более 100 символов"
         },
         {
           "name": "VOTE_MESSAGE_2_TEXT",
           "type": "string",
           "base": "string",
           "required": "unknown",
-          "description": "Текст запроса оценки в внешних каналах"
+          "description": "Текст запроса оценки во внешних каналах"
         },
         {
           "name": "VOTE_MESSAGE_2_LIKE",
           "type": "string",
           "base": "string",
           "required": "unknown",
-          "description": "Текст после положительной оценки в внешних каналах"
+          "description": "Текст после положительной оценки во внешних каналах"
         },
         {
           "name": "VOTE_MESSAGE_2_DISLIKE",
           "type": "string",
           "base": "string",
           "required": "unknown",
-          "description": "Текст после отрицательной оценки в внешних каналах"
+          "description": "Текст после отрицательной оценки во внешних каналах"
         },
         {
           "name": "AUTO_CLOSE_RULE",
@@ -773,14 +795,14 @@
           "type": "integer",
           "base": "integer",
           "required": "unknown",
-          "description": "Время полного закрытия после ручного закрытия"
+          "description": "Время в минутах до полного закрытия диалога после ручного закрытия. По умолчанию 10"
         },
         {
           "name": "AUTO_CLOSE_TIME",
           "type": "integer",
           "base": "integer",
           "required": "unknown",
-          "description": "Время до автозакрытия"
+          "description": "Время в секундах до автозакрытия диалога. По умолчанию 14400"
         },
         {
           "name": "AUTO_CLOSE_FORM_ID",
@@ -808,14 +830,14 @@
           "type": "integer",
           "base": "integer",
           "required": "unknown",
-          "description": "Срок жизни автоматически закрытой сессии"
+          "description": "Срок жизни автоматически закрытой сессии в секундах. По умолчанию 86400"
         },
         {
           "name": "TEMPORARY",
           "type": "char",
           "base": "char",
           "required": "unknown",
-          "description": "Создать временную линию. Возможные значения: - Y — создать временную линию - N — создать постоянную линию",
+          "description": "Создать временную линию. Возможные значения: - Y — создать временную линию. Битрикс24 удалит ее через 8 часов - N — создать постоянную линию По умолчанию N",
           "values": [
             {
               "value": "Y",
@@ -975,6 +997,31 @@
           "flag": true
         },
         {
+          "name": "AGREEMENT_MESSAGE",
+          "type": "char",
+          "base": "char",
+          "required": "unknown",
+          "description": "Показывать предупреждение о сборе персональных данных. Возможные значения: - Y — да - N — нет По умолчанию N. Если передано Y, укажите соглашение в AGREEMENT_ID, иначе метод вернет false",
+          "values": [
+            {
+              "value": "Y",
+              "title": "да"
+            },
+            {
+              "value": "N",
+              "title": "нет"
+            }
+          ],
+          "flag": true
+        },
+        {
+          "name": "AGREEMENT_ID",
+          "type": "integer",
+          "base": "integer",
+          "required": "unknown",
+          "description": "Идентификатор соглашения об обработке персональных данных"
+        },
+        {
           "name": "CONFIRM_CLOSE",
           "type": "char",
           "base": "char",
@@ -1037,7 +1084,7 @@
       "type": "integer",
       "base": "integer",
       "required": "unknown",
-      "description": "Идентификатор созданной открытой линии"
+      "description": "Идентификатор созданной открытой линии. Метод возвращает false, если линию не удалось сохранить, например, при AGREEMENT_MESSAGE = Y без доступного соглашения в AGREEMENT_ID"
     },
     {
       "name": "time",
@@ -1073,13 +1120,13 @@
       "WELCOME_MESSAGE_TEXT": "Здравствуйте! Ответим в течение пары минут",
       "CRM": "Y",
       "CRM_CREATE": "deal",
-      "CRM_SOURCE": "openline_web",
+      "CRM_SOURCE": "create",
       "CRM_FORWARD": "Y",
       "MAX_CHAT": 4,
       "TYPE_MAX_CHAT": "answered_new",
       "WORKTIME_ENABLE": "Y",
-      "WORKTIME_FROM": "09:00",
-      "WORKTIME_TO": "21:00",
+      "WORKTIME_FROM": "9",
+      "WORKTIME_TO": "21",
       "WORKTIME_TIMEZONE": "Europe/Kaliningrad",
       "WORKTIME_DAYOFF": [
         "SA",

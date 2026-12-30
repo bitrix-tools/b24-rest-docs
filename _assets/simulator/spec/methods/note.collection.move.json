@@ -1,0 +1,171 @@
+{
+  "$v": 1,
+  "method": "note.collection.move",
+  "scope": "note",
+  "kind": "write",
+  "title": "Изменить позицию базы знаний note.collection.move",
+  "permissions": "пользователь с доступом к модулю База знаний и правом «Создание баз знаний»",
+  "params": [
+    {
+      "name": "id",
+      "type": "integer",
+      "base": "integer",
+      "required": true,
+      "description": "Идентификатор базы знаний. Идентификатор можно получить методом note.collection.list. База знаний в архиве или корзине не перемещается"
+    },
+    {
+      "name": "position",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Вес сортировки базы знаний. Базы знаний с большим весом располагаются выше. Чтобы поставить базу знаний между двумя другими, передайте число между их значениями position. Сохраненный вес пересчитывается по соседним базам знаний и может отличаться от переданного. Актуальное значение вернется в ответе. По умолчанию: база знаний встает последней в списке"
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/note/collection/note-collection-move.md"
+  },
+  "resultExample": {
+    "result": {
+      "item": {
+        "id": 47,
+        "name": "Регламенты",
+        "position": 550,
+        "policyLevel": "private",
+        "accessLevel": "full",
+        "state": "live",
+        "isArchived": false,
+        "createdBy": 1,
+        "createdAt": "2026-10-21T15:29:56+03:00",
+        "updatedBy": 1,
+        "updatedAt": "2026-10-21T15:46:14+03:00",
+        "markdownDescription": null
+      }
+    },
+    "time": {
+      "start": 1792586774,
+      "finish": 1792586774.535677,
+      "duration": 0.5356769561767578,
+      "processing": 0,
+      "date_start": "2026-10-21T15:46:14+03:00",
+      "date_finish": "2026-10-21T15:46:14+03:00",
+      "operating_reset_at": 1792587360,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с данными базы знаний"
+    },
+    {
+      "name": "result.item",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "База знаний в том виде, в котором она сохранена после перемещения"
+    },
+    {
+      "name": "result.item.id",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Идентификатор базы знаний"
+    },
+    {
+      "name": "result.item.name",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Название базы знаний"
+    },
+    {
+      "name": "result.item.position",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Сохраненный вес сортировки базы знаний"
+    },
+    {
+      "name": "result.item.policyLevel",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Код политики доступа базы знаний, например private или portal"
+    },
+    {
+      "name": "result.item.accessLevel",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Код уровня доступа текущего пользователя к базе знаний, например full"
+    },
+    {
+      "name": "result.item.state",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Состояние базы знаний: live — активная, archived — в архиве, trashed — в корзине"
+    },
+    {
+      "name": "result.item.isArchived",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "true — база знаний в архиве, false — не в архиве"
+    },
+    {
+      "name": "result.item.createdBy",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Идентификатор автора базы знаний"
+    },
+    {
+      "name": "result.item.createdAt",
+      "type": "datetime",
+      "base": "datetime",
+      "required": false,
+      "description": "Дата и время создания в формате ISO 8601 с часовым поясом"
+    },
+    {
+      "name": "result.item.updatedBy",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Идентификатор последнего редактора базы знаний"
+    },
+    {
+      "name": "result.item.updatedAt",
+      "type": "datetime",
+      "base": "datetime",
+      "required": false,
+      "description": "Дата и время последнего изменения в формате ISO 8601 с часовым поясом"
+    },
+    {
+      "name": "result.item.markdownDescription",
+      "type": "string",
+      "base": "string",
+      "required": false,
+      "description": "Описание базы знаний в Markdown"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/note/collection/note-collection-move.html",
+  "executable": false,
+  "requestExample": {
+    "id": 47,
+    "position": 500
+  }
+}

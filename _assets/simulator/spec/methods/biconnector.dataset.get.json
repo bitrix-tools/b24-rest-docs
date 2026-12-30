@@ -29,6 +29,7 @@
         "id": 2,
         "type": "rest",
         "name": "rest_dataset11111",
+        "verboseName": "",
         "description": "new__2_",
         "externalCode": "sales_orders",
         "externalName": "Sales orders",
@@ -140,7 +141,9 @@
     "id",
     "name",
     "sourceId",
+    "tableGroupIds",
     "type",
-    "updatedById"
+    "updatedById",
+    "verboseName"
   ]
 }

@@ -11,7 +11,7 @@
       "type": "sale_paysystem_handler.ID",
       "base": "any",
       "required": true,
-      "description": "Идентификатор REST-обработчика"
+      "description": "Идентификатор REST-обработчика. Идентификатор возвращает метод sale.paysystem.handler.add, список обработчиков — метод sale.paysystem.handler.list"
     }
   ],
   "defs": {},
@@ -39,7 +39,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат удаления REST-обработчика"
+      "description": "true, если обработчик удален"
     },
     {
       "name": "time",

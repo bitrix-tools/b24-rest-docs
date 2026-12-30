@@ -18,7 +18,7 @@
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Массив идентификаторов пользователей, для которых нужно проверить доступ. По умолчанию используется текущий пользователь. Идентификатор пользователя можно получить методом получения списка пользователей",
+      "description": "Массив идентификаторов пользователей, для которых нужно проверить доступ. По умолчанию и при пустом массиве проверяется текущий пользователь. Идентификатор пользователя можно получить методом получения списка пользователей",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -31,20 +31,65 @@
   "source": {
     "file": "api-reference/tasks/tasks-task-get-access.md"
   },
+  "resultExample": {
+    "result": {
+      "allowedActions": {
+        "1269": {
+          "ACCEPT": false,
+          "DECLINE": false,
+          "COMPLETE": true,
+          "APPROVE": false,
+          "DISAPPROVE": false,
+          "START": true,
+          "PAUSE": false,
+          "DELEGATE": true,
+          "REMOVE": true,
+          "EDIT": true,
+          "DEFER": true,
+          "RENEW": false,
+          "CREATE": true,
+          "CHANGE_DEADLINE": true,
+          "CHECKLIST_ADD_ITEMS": true,
+          "ADD_FAVORITE": true,
+          "DELETE_FAVORITE": false,
+          "RATE": true,
+          "TAKE": false,
+          "EDIT.ORIGINATOR": false,
+          "CHECKLIST.REORDER": true,
+          "ELAPSEDTIME.ADD": true,
+          "DAYPLAN.TIMER.TOGGLE": false,
+          "EDIT.PLAN": true,
+          "CHECKLIST.ADD": true,
+          "FAVORITE.ADD": true,
+          "FAVORITE.DELETE": false
+        }
+      }
+    },
+    "time": {
+      "start": 1795106839,
+      "finish": 1795106839.631999,
+      "duration": 0.6319990158081055,
+      "processing": 0,
+      "date_start": "2026-11-19T19:47:19+03:00",
+      "date_finish": "2026-11-19T19:47:19+03:00",
+      "operating_reset_at": 1795107420,
+      "operating": 0
+    }
+  },
   "returns": [
     {
       "name": "result",
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа. Содержит объект c описанием доступных действий для каждого пользователя"
+      "description": "Корневой элемент ответа"
     },
     {
       "name": "allowedActions",
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект, в котором ключ — ID пользователя, значение — объект с описанием доступных действий над задачей. Если у пользователя, выполняющего метод, нет доступа к задаче, вернется пустой массив \"allowedActions\":[]. Для несушествующих пользователей из параметра users метод вернет ответ со значением false для всех действий"
+      "description": "Объект, в котором ключ — идентификатор пользователя, а значение — объект с доступными действиями над задачей. В ответе ключи действий приходят в верхнем регистре: например, CHANGE_DEADLINE соответствует полю changeDeadline в описании. Если задача не найдена или у пользователя, который вызывает метод, нет к ней доступа, метод возвращает пустой массив \"allowedActions\": []"
     },
     {
       "name": "time",

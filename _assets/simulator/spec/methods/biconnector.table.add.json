@@ -52,11 +52,25 @@
           "description": "Идентификатор источника, можно получить методами biconnector.source.list или biconnector.source.add. Источник должен принадлежать коннектору текущего приложения, иначе метод вернет SOURCE_NOT_FOUND"
         },
         {
+          "name": "verboseName",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Понятное пользователю название таблицы, например Заказы. Максимальная длина 255 символов"
+        },
+        {
           "name": "description",
           "type": "string",
           "base": "string",
           "required": false,
           "description": "Описание таблицы"
+        },
+        {
+          "name": "tableGroupIds",
+          "type": "array",
+          "base": "array",
+          "required": false,
+          "description": "Массив идентификаторов групп таблиц, в которые нужно добавить таблицу. Каждый идентификатор — положительное целое число, группа должна существовать. Если параметр не передан или передан пустой массив, таблица попадает в группу пользовательских таблиц. Получить список групп таблиц через REST API нельзя. Методы biconnector.table.get и biconnector.table.list группы таблицы не возвращают"
         },
         {
           "name": "fields",

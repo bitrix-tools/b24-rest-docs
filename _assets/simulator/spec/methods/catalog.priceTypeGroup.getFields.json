@@ -5,41 +5,7 @@
   "kind": "read",
   "title": "Получить поля привязки типов цен к группам покупателей catalog.priceTypeGroup.getFields",
   "permissions": "пользователь с правом «Просмотр каталога товаров» или «Управление типами цен»",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Корневой элемент ответа",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "priceTypeGroup",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Объект в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}, где field — идентификатор поля объекта catalogpricetypegroup, а value — объект типа restfielddescription",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -95,7 +61,7 @@
       "description": "Корневой элемент ответа"
     },
     {
-      "name": "priceTypeGroup",
+      "name": "result.priceTypeGroup",
       "type": "object",
       "base": "object",
       "required": "unknown",

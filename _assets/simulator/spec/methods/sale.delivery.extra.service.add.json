@@ -4,33 +4,33 @@
   "scope": "delivery",
   "kind": "write",
   "title": "Добавить услугу службы доставки sale.delivery.extra.service.add",
-  "permissions": "администратор",
+  "permissions": "администратор CRM",
   "params": [
     {
       "name": "DELIVERY_ID",
       "type": "sale_delivery_service.ID",
       "base": "any",
       "required": true,
-      "description": "Идентификатор службы доставки, к которой будет привязана создаваемая услуга. Получить идентификаторы служб доставки можно с помощью метода sale.delivery.getlist"
+      "description": "Идентификатор службы доставки или профиля, к которому привязывается услуга. Получить идентификатор можно методом sale.delivery.getlist или из ответа sale.delivery.add"
     },
     {
       "name": "TYPE",
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Тип услуги. Возможные значения: - enum — список (выбор опции из заранее сформированного списка) - checkbox — единичная услуга (например, доставка до двери) - quantity — количественная услуга (например, требуемое количество грузчиков)",
+      "description": "Тип услуги. Возможные значения: - enum — список, покупатель выбирает один вариант из ITEMS - checkbox — единичная услуга, например доставка до двери - quantity — количественная услуга, например количество грузчиков. Стоимость равна PRICE, умноженной на количество Тип нельзя изменить после создания",
       "values": [
         {
           "value": "enum",
-          "title": "список (выбор опции из заранее сформированного списка)"
+          "title": "список, покупатель выбирает один вариант из ITEMS"
         },
         {
           "value": "checkbox",
-          "title": "единичная услуга (например, доставка до двери)"
+          "title": "единичная услуга, например доставка до двери"
         },
         {
           "value": "quantity",
-          "title": "количественная услуга (например, требуемое количество грузчиков)"
+          "title": "количественная услуга, например количество грузчиков"
         }
       ]
     },
@@ -46,15 +46,15 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Индикатор активности услуги. Возможные значения: - Y — да - N — нет Если значение не передано, то по умолчанию используется N",
+      "description": "Признак активности услуги. Возможные значения: - Y — активна - N — неактивна По умолчанию N. Любое значение, кроме Y, сохраняется как N",
       "values": [
         {
           "value": "Y",
-          "title": "да"
+          "title": "активна"
         },
         {
           "value": "N",
-          "title": "нет Если значение не передано, то по умолчанию используется N"
+          "title": "неактивна"
         }
       ]
     },
@@ -63,35 +63,35 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Символьный код услуги"
+      "description": "Символьный код услуги. Должен быть уникальным в пределах службы доставки. По умолчанию пустая строка"
     },
     {
       "name": "SORT",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Сортировка"
+      "description": "Сортировка. По умолчанию 100"
     },
     {
       "name": "DESCRIPTION",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Описание услуги"
+      "description": "Описание услуги. По умолчанию пустая строка"
     },
     {
       "name": "PRICE",
       "type": "double",
       "base": "number",
       "required": false,
-      "description": "Стоимость услуги в валюте службы доставки. Поле актуально только для услуг типа единичная услуга (checkbox) и количественная услуга (quantity)"
+      "description": "Стоимость услуги в валюте службы доставки. Используется для типов checkbox и quantity. Для типа enum не применяется. Для типа checkbox по умолчанию 0. Для типа quantity передавайте PRICE обязательно: если услуга создана без стоимости, метод sale.delivery.extra.service.get для этой службы возвращает ошибку INTERNAL_SERVER_ERROR"
     },
     {
       "name": "ITEMS",
-      "type": "object[]",
+      "type": "sale_delivery_extra_service_enum_item[]",
       "base": "array",
-      "required": true,
-      "description": "Список доступных для выбора опций (подробное описание приведено ниже). Поле актуально только для услуг типа список (enum)",
+      "required": false,
+      "description": "Список вариантов для выбора (подробное описание). Обязателен для типа enum, список не может быть пустым. Для типов checkbox и quantity не применяется",
       "ref": "#/defs/ITEMSFields"
     }
   ],
@@ -108,21 +108,21 @@
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Название опции списка"
+          "description": "Название варианта"
         },
         {
           "name": "CODE",
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Символьный код опции списка"
+          "description": "Символьный код варианта"
         },
         {
           "name": "PRICE",
           "type": "double",
           "base": "number",
           "required": false,
-          "description": "Стоимость услуги при выборе данной опции в валюте службы доставки"
+          "description": "Стоимость услуги при выборе этого варианта в валюте службы доставки. Если не передана, сохраняется null"
         }
       ]
     }
@@ -164,22 +164,11 @@
   "requestExample": {
     "DELIVERY_ID": 198,
     "ACTIVE": "Y",
-    "CODE": "cargo_type",
-    "NAME": "Cargo Type",
-    "DESCRIPTION": "Cargo Type Description",
-    "TYPE": "enum",
+    "CODE": "door_delivery",
+    "NAME": "Door Delivery",
+    "DESCRIPTION": "Door Delivery Description",
+    "TYPE": "checkbox",
     "SORT": 100,
-    "ITEMS": [
-      {
-        "TITLE": "Small Package(s)",
-        "CODE": "small_package",
-        "PRICE": 129.99
-      },
-      {
-        "TITLE": "Documents",
-        "CODE": "documents",
-        "PRICE": 69.99
-      }
-    ]
+    "PRICE": 99.99
   }
 }

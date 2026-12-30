@@ -3,7 +3,7 @@
   "method": "timeman.record.field.get",
   "scope": "timeman",
   "kind": "read",
-  "title": "Получить поле записи о рабочем времени timeman.record.field.get",
+  "title": "Получить поле записи о рабочем времени v 3.0 timeman.record.field.get",
   "permissions": "любой пользователь",
   "params": [
     {

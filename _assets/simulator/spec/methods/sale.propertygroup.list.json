@@ -4,14 +4,14 @@
   "scope": "sale",
   "kind": "read",
   "title": "Получить список групп свойств sale.propertygroup.list",
-  "permissions": "администратор",
+  "permissions": "пользователь с доступом к Интернет-магазину",
   "params": [
     {
       "name": "select",
       "type": "array",
       "base": "array",
-      "required": "unknown",
-      "description": "Массив со списком полей, которые необходимо выбрать (смотрите поля объекта saleorderpropertygroup). Если массив не передан или же передан пустой массив, то будут выбраны все доступные поля групп свойств",
+      "required": false,
+      "description": "Массив полей, которые нужно вернуть. Доступные поля: - id — идентификатор группы - name — название группы - personTypeId — идентификатор типа плательщика - sort — порядок вывода группы Если параметр не передан, передан пустой массив или в массиве нет ни одного известного поля, возвращаются все поля",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -21,8 +21,8 @@
       "name": "filter",
       "type": "object",
       "base": "object",
-      "required": "unknown",
-      "description": "Объект для фильтрации выбранных групп свойств в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}. Возможные значения для field соответствуют полям объекта saleorderpropertygroup. Ключу можно задать дополнительный префикс, уточняющий поведение фильтра.…",
+      "required": false,
+      "description": "Объект для фильтрации групп свойств в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}. Доступные поля те же, что в select. Имена полей передавайте в camelCase: неизвестные поля и поля в верхнем регистре, например PERSON_TYPE_ID, молча пропускаются, и метод возвращает группы без этого условия.…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -32,8 +32,8 @@
       "name": "order",
       "type": "object",
       "base": "object",
-      "required": "unknown",
-      "description": "Объект для сортировки выбранных групп свойств в формате {\"field_1\": \"order_1\", ... \"field_N\": \"order_N\"}. Возможные значения для field соответствуют полям объекта saleorderpropertygroup. Возможные значения для order: - asc — в порядке возрастания - desc — в порядке убывания",
+      "required": false,
+      "description": "Объект для сортировки групп свойств в формате {\"field_1\": \"order_1\", ... \"field_N\": \"order_N\"}. Доступные поля те же, что в select. По умолчанию сортировка по id по возрастанию. Возможные значения для order: - asc — в порядке возрастания - desc — в порядке убывания Неизвестные поля молча пропускаются. Любое значение, кроме asc, сортирует по убыванию без ошибки.…",
       "values": [
         {
           "value": "asc",
@@ -48,10 +48,17 @@
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
       }
+    },
+    {
+      "name": "start",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Параметр используется для управления постраничной навигацией. Размер страницы результатов всегда статичный: 50 записей. Чтобы выбрать вторую страницу результатов, необходимо передавать значение 50. Чтобы выбрать третью страницу результатов — значение 100 и так далее. Формула расчета значения параметра start: start = (N-1) * 50, где N — номер нужной страницы.…"
     }
   ],
   "defs": {},
-  "requiredConvention": false,
+  "requiredConvention": true,
   "confidence": "parsed",
   "source": {
     "file": "api-reference/sale/property-group/sale-property-group-list.md"
@@ -60,27 +67,29 @@
     "result": {
       "propertyGroups": [
         {
-          "id": 18,
-          "name": "Новая группа свойств 2",
-          "personTypeId": 3,
-          "sort": 100
+          "id": 14,
+          "name": "Данные компании",
+          "personTypeId": 7,
+          "sort": 300
         },
         {
-          "id": 14,
-          "name": "Новая группа свойств 1",
-          "personTypeId": 3,
-          "sort": 100
+          "id": 15,
+          "name": "Контактная информация",
+          "personTypeId": 7,
+          "sort": 400
         }
       ]
     },
     "total": 2,
     "time": {
-      "start": 1711544498.747502,
-      "finish": 1711544498.987554,
-      "duration": 0.2400519847869873,
-      "processing": 0.010115861892700195,
-      "date_start": "2024-03-27T16:01:38+03:00",
-      "date_finish": "2024-03-27T16:01:38+03:00"
+      "start": 1796891328,
+      "finish": 1796891328.632952,
+      "duration": 0.6329519748687744,
+      "processing": 0,
+      "date_start": "2026-12-10T11:28:48+03:00",
+      "date_finish": "2026-12-10T11:28:48+03:00",
+      "operating_reset_at": 1796891880,
+      "operating": 0
     }
   },
   "returns": [
@@ -88,21 +97,35 @@
       "name": "result",
       "type": "object",
       "base": "object",
-      "required": "unknown",
+      "required": false,
       "description": "Корневой элемент ответа"
     },
     {
       "name": "propertyGroups",
       "type": "sale_order_property_group[]",
       "base": "array",
-      "required": "unknown",
-      "description": "Массив объектов с информацией о выбранных группах свойств"
+      "required": false,
+      "description": "Массив объектов с данными групп свойств. Особенности: - каждый объект содержит поля из select - если ничего не найдено, массив пустой - список может содержать группы типов плательщиков, которых уже нет в sale.persontype.list - чтобы отфильтровать группы, у которых sort приходит null, передайте в фильтре \"sort\": 0"
+    },
+    {
+      "name": "total",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Общее количество найденных групп. Не возвращается при start = -1"
+    },
+    {
+      "name": "next",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Значение start для следующей страницы. Приходит, только если найдено больше записей, чем вернулось в ответе"
     },
     {
       "name": "time",
       "type": "time",
       "base": "object",
-      "required": "unknown",
+      "required": false,
       "description": "Информация о времени выполнения запроса"
     }
   ],
@@ -122,11 +145,12 @@
       "sort"
     ],
     "filter": {
-      ">=id": 14
+      "personTypeId": 7
     },
     "order": {
       "name": "asc",
       "id": "desc"
-    }
+    },
+    "start": 0
   }
 }

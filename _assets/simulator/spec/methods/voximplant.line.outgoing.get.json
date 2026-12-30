@@ -5,26 +5,7 @@
   "kind": "read",
   "title": "Получить линию для исходящих звонков voximplant.line.outgoing.get",
   "permissions": "пользователь с правом Управление номерами — изменение",
-  "params": [
-    {
-      "name": "result",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Идентификатор текущей исходящей линии. Возможные форматы: - XXX — номер арендованной линии - regXXX — для облачной SIP-линии - sipXXX — для офисной SIP-линии"
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -50,7 +31,7 @@
       "type": "string",
       "base": "string",
       "required": "unknown",
-      "description": "Идентификатор текущей исходящей линии. Возможные форматы: - XXX — номер арендованной линии - regXXX — для облачной SIP-линии - sipXXX — для офисной SIP-линии"
+      "description": "Идентификатор текущей исходящей линии. Возможные форматы: - номер телефона — арендованная или подключенная линия - regXXX или sipXXX — SIP-линия - REST_APP:<APP_ID> — линия приложения - LINK_BASE_NUMBER — базовый номер Битрикс24"
     },
     {
       "name": "time",

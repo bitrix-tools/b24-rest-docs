@@ -32,7 +32,17 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Тип АТС. Возможные значения: - cloud - облачная АТС - office - офисная АТС По умолчанию: cloud"
+      "description": "Тип АТС. Возможные значения: - cloud — облачная АТС - office — офисная АТС По умолчанию: cloud",
+      "values": [
+        {
+          "value": "cloud",
+          "title": "облачная АТС"
+        },
+        {
+          "value": "office",
+          "title": "офисная АТС"
+        }
+      ]
     },
     {
       "name": "TITLE",

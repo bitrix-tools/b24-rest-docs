@@ -3,8 +3,8 @@
   "method": "mail.message.removecrmactivity",
   "scope": "mail",
   "kind": "write",
-  "title": "Удалить связь письма с делом CRM mail.message.removecrmactivity",
-  "permissions": "пользователь с доступом к почтовому ящику, где находится письмо",
+  "title": "Удалить из CRM дела письма mail.message.removecrmactivity",
+  "permissions": "пользователь с правом «Настройка связи с CRM», полным доступом к письму и правом удалять дела CRM",
   "params": [
     {
       "name": "messageId",
@@ -21,7 +21,12 @@
     "file": "api-reference/mail/message/mail-message-removecrmactivity.md"
   },
   "resultExample": {
-    "result": true,
+    "result": {
+      "result": true,
+      "deletedCount": 1,
+      "totalCount": 1,
+      "complete": true
+    },
     "time": {
       "start": 1779819678,
       "finish": 1779819678.84803,
@@ -36,10 +41,48 @@
   "returns": [
     {
       "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с результатом удаления"
+    },
+    {
+      "name": "result.result",
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "true, если связь письма с делом CRM удалена"
+      "description": "При успешном ответе всегда true"
+    },
+    {
+      "name": "result.deletedCount",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Сколько дел удалено"
+    },
+    {
+      "name": "result.totalCount",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Сколько дел CRM, связанных с письмом, существовало на момент вызова. Если у письма нет дел, значение 0"
+    },
+    {
+      "name": "result.complete",
+      "type": "boolean",
+      "base": "boolean",
+      "required": false,
+      "description": "Удалены ли все дела. Возможные значения: - true — удалены все дела письма - false — часть дел осталась в CRM, у пользователя нет прав их удалить",
+      "values": [
+        {
+          "value": "true",
+          "title": "удалены все дела письма"
+        },
+        {
+          "value": "false",
+          "title": "часть дел осталась в CRM, у пользователя нет прав их удалить"
+        }
+      ]
     },
     {
       "name": "time",

@@ -11,7 +11,7 @@
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Значения полей для удаления привязки свойства",
+      "description": "Поля привязки, которую нужно удалить (подробное описание)",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -28,21 +28,21 @@
           "type": "integer",
           "base": "integer",
           "required": true,
-          "description": "Идентификатор сущности"
+          "description": "Идентификатор объекта привязки"
         },
         {
           "name": "entityType",
           "type": "string",
           "base": "string",
           "required": true,
-          "description": "Тип сущности: - P — платежная система - D — доставка - L — лендинг - T — торговая платформа"
+          "description": "Тип объекта привязки: - P — платежная система - D — служба доставки - L — лендинг - T — торговая платформа"
         },
         {
           "name": "propertyId",
           "type": "sale_order_property.id",
           "base": "any",
           "required": true,
-          "description": "Идентификатор свойства"
+          "description": "Идентификатор свойства заказа"
         }
       ]
     }
@@ -69,7 +69,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат удаления привязки свойства"
+      "description": "true, если привязка удалена"
     },
     {
       "name": "time",

@@ -11,7 +11,7 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Идентификатор типа инфоблока. Стандартные типы: - lists — универсальные списки - bitrix_processes — процессы - lists_socnet — списки групп В коробочной версии можно также указать идентификатор произвольного существующего типа инфоблоков. IBLOCK_ID или IBLOCK_CODE должен указывать на инфоблок этого типа.…"
+      "description": "Идентификатор типа инфоблока. Стандартные типы: - lists — универсальные списки - bitrix_processes — процессы - lists_socnet — списки рабочих групп и проектов, нужен параметр SOCNET_GROUP_ID В коробочной версии можно также указать идентификатор произвольного существующего типа инфоблоков. IBLOCK_ID или IBLOCK_CODE должен указывать на инфоблок этого типа.…"
     },
     {
       "name": "IBLOCK_ID",
@@ -25,7 +25,7 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Cимвольный код инфоблока. Код можно получить с помощью метода lists.get Необходимо указать хотя бы один из параметров: IBLOCK_ID или IBLOCK_CODE"
+      "description": "Символьный код инфоблока. Код можно получить с помощью метода lists.get Необходимо указать хотя бы один из параметров: IBLOCK_ID или IBLOCK_CODE"
     },
     {
       "name": "ELEMENT_ID",
@@ -39,14 +39,21 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Символьный код элемента. Код можно получить с помощью метода lists.element.get Необходимо указать хотя бы один из параметров: ELEMENT_ID или ELEMENT_CODE"
+      "description": "Символьный код элемента. Если переданы ELEMENT_ID и ELEMENT_CODE, элемент должен совпасть по обоим значениям, иначе метод вернет ошибку ERROR_ELEMENT_NOT_FOUND. Код можно получить с помощью метода lists.element.get Необходимо указать хотя бы один из параметров: ELEMENT_ID или ELEMENT_CODE"
     },
     {
       "name": "FIELD_ID",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор свойства Файл или Файл (Диск), без префикса PROPERTY_"
+      "description": "Числовой идентификатор свойства типа Файл или Файл (Диск) без префикса PROPERTY_, например 1005 для свойства PROPERTY_1005. Идентификаторы и типы свойств возвращает метод lists.field.get. Метод не проверяет этот параметр: если его не передать, передать с префиксом PROPERTY_ или указать свойство другого типа, метод вернет пустой массив без ошибки"
+    },
+    {
+      "name": "SOCNET_GROUP_ID",
+      "type": "integer",
+      "base": "integer",
+      "required": false,
+      "description": "Идентификатор рабочей группы или проекта. Обязателен для типа lists_socnet, в группе должен быть включен инструмент «Списки». Для типов lists и bitrix_processes не передавайте параметр, иначе метод вернет ошибку доступа. Для списков групп идентификатор группы также подставляется в ссылку на файл.…"
     }
   ],
   "defs": {},
@@ -57,16 +64,16 @@
   },
   "resultExample": {
     "result": [
-      "/bitrix/tools/disk/uf.php?attachedId=103&action=download&ncc=1"
+      "/company/lists/47/file/0/6999/PROPERTY_1005/32521/?ncc=y&download=y&_esd=dJk8GF49aN0Dc..."
     ],
     "time": {
-      "start": 1763660762,
-      "finish": 1763660762.617248,
-      "duration": 0.6172480583190918,
+      "start": 1763553912,
+      "finish": 1763553912.124893,
+      "duration": 0.1248929500579834,
       "processing": 0,
-      "date_start": "2025-11-19T16:46:02+03:00",
-      "date_finish": "2025-11-19T16:46:02+03:00",
-      "operating_reset_at": 1763661362,
+      "date_start": "2025-11-19T15:05:12+03:00",
+      "date_finish": "2025-11-19T15:05:12+03:00",
+      "operating_reset_at": 1763554512,
       "operating": 0
     }
   },
@@ -76,7 +83,7 @@
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Массив ссылок для скачивания файлов. Пустой массив означает, что в указанном свойстве нет файлов"
+      "description": "Массив относительных ссылок для скачивания файлов, по одной на каждый файл свойства. Чтобы получить полный адрес, добавьте к ссылке адрес Битрикс24, например https://example.bitrix24.ru. Формат ссылки зависит от типа свойства: - Файл — /company/lists/<IBLOCK_ID>/file/<раздел>/<ELEMENT_ID>/PROPERTY_<FIELD_ID>/<ID файла>/ с параметрами ?ncc=y&download=y&_esd=<подпись>.…"
     },
     {
       "name": "time",

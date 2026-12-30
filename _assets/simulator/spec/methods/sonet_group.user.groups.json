@@ -1,90 +1,11 @@
 {
   "$v": 1,
   "method": "sonet_group.user.groups",
-  "scope": "sonet",
+  "scope": "sonet_group",
   "kind": "write",
   "title": "Получить список групп текущего пользователя sonetgroup.user.groups",
   "permissions": "любой пользователь",
-  "params": [
-    {
-      "name": "result",
-      "type": "array",
-      "base": "array",
-      "required": "unknown",
-      "description": "Массив групп текущего пользователя. Пустой массив означает, что пользователь не состоит ни в одной группе или проекте",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "GROUP_ID",
-      "type": "integer",
-      "base": "integer",
-      "required": "unknown",
-      "description": "Идентификатор группы"
-    },
-    {
-      "name": "GROUP_NAME",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Название группы"
-    },
-    {
-      "name": "ROLE",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Роль текущего пользователя. Возможные значения: - A — владелец - E — модератор - K — участник",
-      "values": [
-        {
-          "value": "A",
-          "title": "владелец"
-        },
-        {
-          "value": "E",
-          "title": "модератор"
-        },
-        {
-          "value": "K",
-          "title": "участник"
-        }
-      ]
-    },
-    {
-      "name": "GROUP_IMAGE_ID",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Идентификатор аватара группы"
-    },
-    {
-      "name": "GROUP_IMAGE",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "URL аватара группы"
-    },
-    {
-      "name": "IS_EXTRANET",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Признак экстранет-группы. Поле возвращается только для экстранет-групп: - Y — экстранет-группа"
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -125,7 +46,7 @@
       "type": "array",
       "base": "array",
       "required": "unknown",
-      "description": "Массив групп текущего пользователя. Пустой массив означает, что пользователь не состоит ни в одной группе или проекте"
+      "description": "Массив групп текущего пользователя. В массив входят группы, где пользователь владелец, модератор или участник. Группы, в которые пользователь отправил запрос на вступление или получил приглашение, не возвращаются. Пустой массив означает, что пользователь не состоит ни в одной группе или проекте"
     },
     {
       "name": "GROUP_ID",

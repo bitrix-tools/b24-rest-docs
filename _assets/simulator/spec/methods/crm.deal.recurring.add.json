@@ -4,14 +4,14 @@
   "scope": "crm",
   "kind": "write",
   "title": "Создать шаблон регулярной сделки crm.deal.recurring.add",
-  "permissions": "пользователь с правами «добавление» и «изменение» сделок",
+  "permissions": "пользователь с правом «изменения» исходной сделки и правом «добавления» сделок",
   "params": [
     {
       "name": "fields",
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Объект формата: где: - field_n — название поля настройки - value_n — значение поля настройки Список доступных полей описан ниже",
+      "description": "Объект формата: где: - field_n — название поля настройки - value_n — значение поля настройки Список доступных полей (подробное описание)",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -27,23 +27,23 @@
           "name": "DEAL_ID",
           "type": "integer",
           "base": "integer",
-          "required": false,
-          "description": "Идентификатор сделки, на основе которой создается шаблон регулярной сделки. Идентификатор сделки можно получить с помощью методов crm.deal.list или crm.deal.add"
+          "required": true,
+          "description": "Идентификатор сделки, на основе которой создается шаблон, например 7571. Если передать обычную сделку, Битрикс24 создаст ее копию — сделку-шаблон с IS_RECURRING = Y. Ее идентификатор вернется в поле DEAL_ID метода crm.deal.recurring.get, а 7571 — в поле BASED_ID. Повторный вызов с той же обычной сделкой создаст еще одну сделку-шаблон и еще одни настройки повторения.…"
         },
         {
           "name": "ACTIVE",
           "type": "char",
           "base": "char",
           "required": false,
-          "description": "Флаг активности настройки. Возможные значения: - Y — активна - N — неактивна",
+          "description": "Флаг активности шаблона. Возможные значения: - Y — активен - N — неактивен При создании переданное значение не сохраняется: Битрикс24 ставит Y, если дата следующего запуска рассчитана и не вышла за ограничения IS_LIMIT, иначе N. Выключить шаблон можно методом crm.deal.recurring.update",
           "values": [
             {
               "value": "Y",
-              "title": "активна"
+              "title": "активен"
             },
             {
               "value": "N",
-              "title": "неактивна"
+              "title": "неактивен"
             }
           ],
           "flag": true
@@ -53,7 +53,7 @@
           "type": "char",
           "base": "char",
           "required": false,
-          "description": "id воронки для новых сделок, создаваемых из шаблона. Список доступных воронок можно узнать с помощью метода crm.category.list, передав entityTypeId = 2",
+          "description": "Идентификатор воронки, в которой будут создаваться новые сделки, например 2. Если не передан, сделки создаются в воронке сделки-шаблона. Новая сделка попадает на стадию сделки-шаблона, а если такой стадии нет в воронке — на первую стадию воронки.…",
           "flag": false
         },
         {
@@ -61,36 +61,50 @@
           "type": "char",
           "base": "char",
           "required": false,
-          "description": "Ограничение по созданию новых сделок: N — без ограничений D — ограничение по дате (LIMIT_DATE) T — ограничение по количеству (LIMIT_REPEAT) Если передано любое другое значение, оно будет приведено к N",
-          "flag": true
+          "description": "Ограничение на создание новых сделок. Возможные значения: - N — без ограничений - D — до даты LIMIT_DATE - T — не больше LIMIT_REPEAT сделок По умолчанию N. Любое другое значение приводится к N. Если передать T без LIMIT_REPEAT или D без LIMIT_DATE, шаблон создается неактивным: ACTIVE = N, NEXT_EXECUTION пустой",
+          "values": [
+            {
+              "value": "N",
+              "title": "без ограничений"
+            },
+            {
+              "value": "D",
+              "title": "до даты LIMIT_DATE"
+            },
+            {
+              "value": "T",
+              "title": "не больше LIMIT_REPEAT сделок"
+            }
+          ],
+          "flag": false
         },
         {
           "name": "LIMIT_REPEAT",
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Максимальное количество сделок, которые можно создать из шаблона. Используется при IS_LIMIT = T"
+          "description": "Максимальное количество сделок, которые можно создать из шаблона. Учитывается при IS_LIMIT = T"
         },
         {
           "name": "LIMIT_DATE",
           "type": "date",
           "base": "date",
           "required": false,
-          "description": "Дата окончания генерации сделок из шаблона в формате YYYY-MM-DD. Используется при IS_LIMIT = D"
+          "description": "Дата, после которой сделки по шаблону не создаются, в формате YYYY-MM-DD. Учитывается при IS_LIMIT = D"
         },
         {
           "name": "START_DATE",
           "type": "date",
           "base": "date",
           "required": false,
-          "description": "Дата начала расчета следующего запуска в формате YYYY-MM-DD"
+          "description": "Дата, от которой рассчитывается следующий запуск, в формате YYYY-MM-DD. По умолчанию — текущая дата. Для MODE = single передавайте дату явно: от нее отсчитывается SINGLE_BEFORE_START_DATE_VALUE. Если рассчитанная дата уже прошла, например при START_DATE по умолчанию, шаблон создается с ACTIVE = N и пустым NEXT_EXECUTION"
         },
         {
           "name": "PARAMS",
           "type": "object",
           "base": "object",
           "required": false,
-          "description": "Параметры периодичности (подробное описание)"
+          "description": "Параметры периодичности (подробное описание). Если не передан, шаблон создается без расписания: NEXT_EXECUTION остается пустым, а ACTIVE получает значение N"
         }
       ]
     }
@@ -119,7 +133,7 @@
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Идентификатор созданной настройки шаблона регулярной сделки"
+      "description": "Идентификатор настроек повторения ID, например 15. Передавайте его в параметр id методов crm.deal.recurring.get, crm.deal.recurring.update и crm.deal.recurring.expose. Идентификатор созданной сделки-шаблона метод не возвращает — получите его в поле DEAL_ID методом crm.deal.recurring.get"
     },
     {
       "name": "time",
@@ -133,11 +147,11 @@
   "executable": false,
   "requestExample": {
     "fields": {
-      "DEAL_ID": 45,
-      "CATEGORY_ID": "1",
+      "DEAL_ID": 7571,
+      "CATEGORY_ID": "2",
       "IS_LIMIT": "D",
-      "LIMIT_DATE": "2027-03-04",
-      "START_DATE": "2026-04-04",
+      "LIMIT_DATE": "2027-03-05",
+      "START_DATE": "2026-04-05",
       "PARAMS": {
         "MODE": "multiple",
         "MULTIPLE_TYPE": "month",

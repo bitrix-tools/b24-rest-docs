@@ -4,162 +4,8 @@
   "scope": "timeman",
   "kind": "read",
   "title": "Получить настройки контроля времени timeman.timecontrol.settings.get",
-  "permissions": "администратор",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Корневой элемент ответа",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "active",
-      "type": "boolean",
-      "base": "boolean",
-      "required": "unknown",
-      "description": "Активность модуля контроля времени"
-    },
-    {
-      "name": "minimum_idle_for_report",
-      "type": "integer",
-      "base": "integer",
-      "required": "unknown",
-      "description": "Минимальное время отсутствия в минутах, после которого требуется отчет"
-    },
-    {
-      "name": "register_offline",
-      "type": "boolean",
-      "base": "boolean",
-      "required": "unknown",
-      "description": "Регистрировать офлайн статус"
-    },
-    {
-      "name": "register_idle",
-      "type": "boolean",
-      "base": "boolean",
-      "required": "unknown",
-      "description": "Регистрировать статус Отошел"
-    },
-    {
-      "name": "register_desktop",
-      "type": "boolean",
-      "base": "boolean",
-      "required": "unknown",
-      "description": "Регистрировать статус десктоп приложения"
-    },
-    {
-      "name": "report_request_type",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Тип запроса отчетов. Возможные значения: - all — для всех - user — для конкретных пользователей - none — ни для кого",
-      "values": [
-        {
-          "value": "all",
-          "title": "для всех"
-        },
-        {
-          "value": "user",
-          "title": "для конкретных пользователей"
-        },
-        {
-          "value": "none",
-          "title": "ни для кого"
-        }
-      ]
-    },
-    {
-      "name": "report_request_users",
-      "type": "array",
-      "base": "array",
-      "required": "unknown",
-      "description": "Массив идентификаторов пользователей, для которых требуется запрос отчетов. Заполнен, если report_request_type имеет значение user",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "report_simple_type",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Тип простого отчета. Возможные значения: - all — для всех - user — для конкретных пользователей - none — ни для кого",
-      "values": [
-        {
-          "value": "all",
-          "title": "для всех"
-        },
-        {
-          "value": "user",
-          "title": "для конкретных пользователей"
-        },
-        {
-          "value": "none",
-          "title": "ни для кого"
-        }
-      ]
-    },
-    {
-      "name": "report_simple_users",
-      "type": "array",
-      "base": "array",
-      "required": "unknown",
-      "description": "Массив идентификаторов пользователей с доступом к простому отчету. Заполнен, если report_simple_users имеет значение user",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "report_full_type",
-      "type": "string",
-      "base": "string",
-      "required": "unknown",
-      "description": "Тип полного отчета. Возможные значения: - all — для всех - user — для конкретных пользователей - none — ни для кого",
-      "values": [
-        {
-          "value": "all",
-          "title": "для всех"
-        },
-        {
-          "value": "user",
-          "title": "для конкретных пользователей"
-        },
-        {
-          "value": "none",
-          "title": "ни для кого"
-        }
-      ]
-    },
-    {
-      "name": "report_full_users",
-      "type": "array",
-      "base": "array",
-      "required": "unknown",
-      "description": "Массив идентификаторов пользователей с доступом к полному отчету. Заполнен, если report_full_type имеет значение user",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "permissions": "администратор, в облачном Битрикс24 также интегратор",
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -204,7 +50,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": "unknown",
-      "description": "Активность модуля контроля времени"
+      "description": "Включен ли контроль времени"
     },
     {
       "name": "minimum_idle_for_report",
@@ -260,14 +106,14 @@
       "type": "array",
       "base": "array",
       "required": "unknown",
-      "description": "Массив идентификаторов пользователей, для которых требуется запрос отчетов. Заполнен, если report_request_type имеет значение user"
+      "description": "Массив идентификаторов пользователей, для которых требуется запрос отчетов. Идентификаторы могут прийти числами или строками, например [\"1\"]. Заполнен, если report_request_type имеет значение user"
     },
     {
       "name": "report_simple_type",
       "type": "string",
       "base": "string",
       "required": "unknown",
-      "description": "Тип простого отчета. Возможные значения: - all — для всех - user — для конкретных пользователей - none — ни для кого",
+      "description": "Тип простого отчета. Возможные значения: - all — для всех - user — для конкретных пользователей Значение none метод не возвращает: если простой отчет никому не открыт, придет user и пустой report_simple_users",
       "values": [
         {
           "value": "all",
@@ -276,10 +122,6 @@
         {
           "value": "user",
           "title": "для конкретных пользователей"
-        },
-        {
-          "value": "none",
-          "title": "ни для кого"
         }
       ]
     },
@@ -288,14 +130,14 @@
       "type": "array",
       "base": "array",
       "required": "unknown",
-      "description": "Массив идентификаторов пользователей с доступом к простому отчету. Заполнен, если report_simple_users имеет значение user"
+      "description": "Массив идентификаторов пользователей с доступом к простому отчету. Заполнен, если report_simple_type имеет значение user"
     },
     {
       "name": "report_full_type",
       "type": "string",
       "base": "string",
       "required": "unknown",
-      "description": "Тип полного отчета. Возможные значения: - all — для всех - user — для конкретных пользователей - none — ни для кого",
+      "description": "Тип полного отчета. Возможные значения: - all — для всех - user — для конкретных пользователей Значение none метод не возвращает: если полный отчет никому не открыт, придет user и пустой report_full_users",
       "values": [
         {
           "value": "all",
@@ -304,10 +146,6 @@
         {
           "value": "user",
           "title": "для конкретных пользователей"
-        },
-        {
-          "value": "none",
-          "title": "ни для кого"
         }
       ]
     },
@@ -316,7 +154,7 @@
       "type": "array",
       "base": "array",
       "required": "unknown",
-      "description": "Массив идентификаторов пользователей с доступом к полному отчету. Заполнен, если report_full_type имеет значение user"
+      "description": "Массив идентификаторов пользователей с доступом к полному отчету. Заполнен, если report_full_type имеет значение user. Пока полный отчет не настраивали, приходит [0]: отчет никому не открыт"
     },
     {
       "name": "time",

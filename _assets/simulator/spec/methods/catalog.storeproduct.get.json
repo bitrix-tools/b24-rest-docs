@@ -4,14 +4,14 @@
   "scope": "catalog",
   "kind": "read",
   "title": "Получить остатки товара на складе по идентификатору catalog.storeproduct.get",
-  "permissions": "пользователь с правом «Просмотр каталога товаров»",
+  "permissions": "пользователь с правом «Просмотр каталога товаров» или «Просмотр и выбор склада»",
   "params": [
     {
       "name": "id",
       "type": "catalog_storeproduct.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор записи остатков, можно получить методом catalog.storeproduct.list"
+      "description": "Идентификатор записи остатка — не идентификатор товара. Получить идентификатор записи по товару и складу можно методом catalog.storeproduct.list с фильтром {\"productId\": ..., \"storeId\": ...}"
     }
   ],
   "defs": {},
@@ -23,20 +23,21 @@
   "resultExample": {
     "result": {
       "storeProduct": {
-        "amount": 14,
-        "id": 13,
-        "productId": 6973,
-        "quantityReserved": null,
-        "storeId": 11
+        "amount": 15,
+        "id": 3,
+        "productId": 6595,
+        "quantityReserved": 30,
+        "storeId": 1
       }
     },
     "time": {
-      "start": 1758089295.545724,
-      "finish": 1758089295.586371,
-      "duration": 0.040647029876708984,
-      "processing": 0.0036160945892333984,
-      "date_start": "2025-09-17T09:08:15+03:00",
-      "date_finish": "2025-09-17T09:08:15+03:00",
+      "start": 1793874771,
+      "finish": 1793874771.975931,
+      "duration": 0.97593092918396,
+      "processing": 0,
+      "date_start": "2026-11-05T13:32:51+03:00",
+      "date_finish": "2026-11-05T13:32:51+03:00",
+      "operating_reset_at": 1793875320,
       "operating": 0
     }
   },
@@ -49,11 +50,11 @@
       "description": "Корневой элемент ответа"
     },
     {
-      "name": "storeProduct",
+      "name": "result.storeProduct",
       "type": "catalog_storeproduct",
       "base": "any",
       "required": false,
-      "description": "Объект с информацией об остатках товара по складам с заданным идентификатором"
+      "description": "Запись остатка: товар, склад, количество на складе и резерв. Если остаток или резерв не заполнены, amount и quantityReserved приходят со значением null"
     },
     {
       "name": "time",
@@ -73,6 +74,6 @@
     "storeId"
   ],
   "requestExample": {
-    "id": 1
+    "id": 3
   }
 }

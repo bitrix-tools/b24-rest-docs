@@ -4,42 +4,8 @@
   "scope": "catalog",
   "kind": "read",
   "title": "Получить поля цены catalog.price.getFields",
-  "permissions": "пользователь с правом «Просмотр каталога товаров»",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Корневой элемент ответа",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "price",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Объект в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}, где field — идентификатор поля объекта catalogprice, а value — объект типа restfielddescription",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "permissions": "пользователь с правом «Просмотр каталога товаров» или «Изменение цены продажи товара»",
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -130,7 +96,7 @@
       "description": "Корневой элемент ответа"
     },
     {
-      "name": "price",
+      "name": "result.price",
       "type": "object",
       "base": "object",
       "required": "unknown",

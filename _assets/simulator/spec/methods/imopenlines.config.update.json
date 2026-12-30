@@ -18,7 +18,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект с настройками для обновления. Набор полей соответствует параметру PARAMS метода imopenlines.config.add",
+      "description": "Объект с настройками для обновления. Набор полей соответствует параметру PARAMS метода imopenlines.config.add. Метод меняет только переданные поля, значения по умолчанию из imopenlines.config.add не применяются",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -50,7 +50,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Возвращает: - true — если линия успешно обновлена - false — если линия с указанным CONFIG_ID не существует"
+      "description": "Возвращает: - true — если линия успешно обновлена - false — если линия с указанным CONFIG_ID не существует или изменения не прошли проверку: пустое название, некорректная очередь, предупреждение AGREEMENT_MESSAGE = Y без доступного соглашения"
     },
     {
       "name": "time",
@@ -86,8 +86,8 @@
       "WELCOME_MESSAGE": "Y",
       "WELCOME_MESSAGE_TEXT": "Здравствуйте! Ответим в течение пары минут",
       "WORKTIME_ENABLE": "Y",
-      "WORKTIME_FROM": "09:00",
-      "WORKTIME_TO": "21:00",
+      "WORKTIME_FROM": "9",
+      "WORKTIME_TO": "21",
       "WORKTIME_TIMEZONE": "Europe/Kaliningrad"
     }
   }

@@ -4,7 +4,7 @@
   "scope": "imbot",
   "kind": "read",
   "title": "Список ботов приложения imbot.v2.Bot.list",
-  "permissions": "владелец зарегистрированного бота",
+  "permissions": "авторизованный пользователь",
   "params": [
     {
       "name": "botToken",
@@ -18,7 +18,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Фильтр результатов. Доступные поля фильтра: - type — тип бота. Описание типов — Типы ботов",
+      "description": "Фильтр результатов. Доступные поля фильтра: - type — тип бота, строка, например bot или supervisor. Описание типов — Типы ботов",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -29,14 +29,14 @@
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Количество ботов на страницу. По умолчанию 50"
+      "description": "Количество ботов на страницу. По умолчанию 50. Со значением 0 или меньше метод вернет всех ботов приложения"
     },
     {
       "name": "offset",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Смещение для пагинации. По умолчанию 0"
+      "description": "Смещение для пагинации. По умолчанию 0. Чтобы получить следующую страницу, увеличьте offset на limit, пока в ответе hasNextPage равно true. Отрицательное значение вызывает ошибку"
     }
   ],
   "defs": {},
@@ -81,8 +81,8 @@
       "finish": 1728626400.234,
       "duration": 0.111,
       "processing": 0.045,
-      "date_start": "2024-10-11T10:00:00+03:00",
-      "date_finish": "2024-10-11T10:00:00+03:00"
+      "date_start": "2024-10-11T09:00:00+03:00",
+      "date_finish": "2024-10-11T09:00:00+03:00"
     }
   },
   "page": "/api-reference/chat-bots/chat-bots-v2/imbot.v2/bots/bot-list.html",

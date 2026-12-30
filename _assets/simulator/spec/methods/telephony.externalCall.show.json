@@ -18,7 +18,7 @@
       "type": "integer | integer[]",
       "base": "array",
       "required": false,
-      "description": "Идентификатор пользователя или массив идентификаторов пользователей. Идентификатор можно получить методом user.get. По умолчанию — пользователь, указанный при регистрации звонка",
+      "description": "Идентификатор пользователя или массив идентификаторов пользователей. Существование пользователей не проверяется. Идентификатор можно получить методом user.get. По умолчанию — пользователь, указанный при регистрации звонка",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -50,7 +50,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "true — карточка показана, false — звонок не найден"
+      "description": "true — команда показа карточки отправлена пользователям, false — звонок с таким CALL_ID не найден или уже завершен методом telephony.externalCall.finish"
     },
     {
       "name": "time",
@@ -61,5 +61,9 @@
     }
   ],
   "page": "/api-reference/telephony/telephony-external-call-show.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "CALL_ID": "externalCall.716f1cb73def9700a23842adf9c4c568.1773130779",
+    "USER_ID": 1269
+  }
 }

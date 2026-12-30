@@ -4,36 +4,16 @@
   "scope": "crm",
   "kind": "read",
   "title": "Получить описание коммуникации crm.activity.communication.fields",
-  "permissions": "любой пользователь",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Корневой элемент ответа. Значения для поля result соответствуют полям объекта.",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "permissions": "пользователь с правом чтения хотя бы одного элемента CRM или хотя бы одного смарт-процесса в автоматизированных решениях",
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/timeline/activities/activity-base/crm-activity-communication-fields.md"
+  },
+  "deprecated": {
+    "successor": null
   },
   "resultExample": {
     "result": {
@@ -109,7 +89,7 @@
       "type": "object",
       "base": "object",
       "required": "unknown",
-      "description": "Корневой элемент ответа. Значения для поля result соответствуют полям объекта."
+      "description": "Объект, ключи которого — имена полей коммуникации, а значения — объекты метаданных: type, isRequired, isReadOnly, isImmutable, isMultiple, isDynamic, title. Свойства описаны в справочнике полей дела"
     },
     {
       "name": "time",

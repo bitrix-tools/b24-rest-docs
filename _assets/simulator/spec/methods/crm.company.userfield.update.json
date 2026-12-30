@@ -186,6 +186,9 @@
   "source": {
     "file": "api-reference/crm/companies/userfields/crm-company-userfield-update.md"
   },
+  "deprecated": {
+    "successor": "crm.company.field.custom.update"
+  },
   "resultExample": {
     "result": true,
     "time": {

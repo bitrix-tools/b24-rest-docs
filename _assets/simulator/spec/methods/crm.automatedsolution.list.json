@@ -50,12 +50,14 @@
           "title": "HR",
           "typeIds": [
             129
-          ]
+          ],
+          "additionalTypeIds": []
         },
         {
           "id": 240,
           "title": "Customer Success",
-          "typeIds": []
+          "typeIds": [],
+          "additionalTypeIds": []
         },
         {
           "id": 267,
@@ -63,7 +65,8 @@
           "typeIds": [
             14,
             158
-          ]
+          ],
+          "additionalTypeIds": []
         }
       ]
     },
@@ -119,6 +122,7 @@
   "page": "/api-reference/crm/automated-solution/crm-automated-solution-list.html",
   "executable": false,
   "entityFields": [
+    "additionalTypeIds",
     "id",
     "title",
     "typeIds"

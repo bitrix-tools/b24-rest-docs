@@ -1,0 +1,120 @@
+{
+  "$v": 1,
+  "method": "stafftrack.checkin.distance.get",
+  "scope": "stafftrack",
+  "kind": "read",
+  "title": "Получить расстояние сотрудника по дням stafftrack.checkin.distance.get",
+  "permissions": "сотрудник компании. Свои чекины видит каждый сотрудник, чекины подчиненных — руководитель подразделения и его заместитель",
+  "params": [
+    {
+      "name": "userId",
+      "type": "integer",
+      "base": "integer",
+      "required": true,
+      "description": "Идентификатор сотрудника. Идентификатор можно получить методом user.get"
+    },
+    {
+      "name": "dateFrom",
+      "type": "date",
+      "base": "date",
+      "required": true,
+      "description": "Первый день периода в формате YYYY-MM-DD, например 2026-11-09. День считается в часовом поясе сотрудника"
+    },
+    {
+      "name": "dateTo",
+      "type": "date",
+      "base": "date",
+      "required": true,
+      "description": "Последний день периода в формате YYYY-MM-DD, например 2026-11-11. День считается в часовом поясе сотрудника. Период — не длиннее 31 дня, включая первый и последний день"
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/stafftrack/stafftrack-checkin-distance-get.md"
+  },
+  "resultExample": {
+    "result": {
+      "item": {
+        "userId": 15,
+        "dateFrom": "2026-11-09",
+        "dateTo": "2026-11-11",
+        "totalKm": 61.223,
+        "days": [
+          {
+            "date": "2026-11-09",
+            "distanceKm": 42.318,
+            "pointCount": 57,
+            "hasRemovedGeo": false,
+            "isClosed": true,
+            "longestGapSec": 2710
+          },
+          {
+            "date": "2026-11-10",
+            "distanceKm": 0,
+            "pointCount": 0,
+            "hasRemovedGeo": false,
+            "isClosed": true,
+            "longestGapSec": 0
+          },
+          {
+            "date": "2026-11-11",
+            "distanceKm": 18.905,
+            "pointCount": 24,
+            "hasRemovedGeo": false,
+            "isClosed": true,
+            "longestGapSec": 1845
+          }
+        ]
+      }
+    },
+    "time": {
+      "start": 1796212993,
+      "finish": 1796212993.948597,
+      "duration": 0.9485969543457031,
+      "processing": 0,
+      "date_start": "2026-12-02T15:03:13+03:00",
+      "date_finish": "2026-12-02T15:03:13+03:00",
+      "operating_reset_at": 1796213580,
+      "operating": 0.39759087562561035
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с данными ответа"
+    },
+    {
+      "name": "item",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Расстояние сотрудника за период"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/stafftrack/stafftrack-checkin-distance-get.html",
+  "executable": false,
+  "entityFields": [
+    "dateFrom",
+    "dateTo",
+    "days",
+    "totalKm",
+    "userId"
+  ],
+  "requestExample": {
+    "userId": 15,
+    "dateFrom": "2026-11-09",
+    "dateTo": "2026-11-11"
+  }
+}

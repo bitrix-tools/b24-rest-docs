@@ -44,11 +44,11 @@
       "description": "Объект с результатом удаления базы знаний"
     },
     {
-      "name": "result",
+      "name": "result.result",
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Значение true, если база знаний успешно удалена"
+      "description": "Значение true, если база знаний перемещена в корзину. Повторный вызов для базы знаний, которая уже в корзине, тоже возвращает true"
     },
     {
       "name": "time",

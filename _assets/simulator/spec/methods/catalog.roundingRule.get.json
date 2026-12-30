@@ -4,7 +4,7 @@
   "scope": "catalog",
   "kind": "read",
   "title": "Получить значения полей правила округления цен catalog.roundingRule.get",
-  "permissions": "администратор",
+  "permissions": "пользователь с правом «Просмотр каталога товаров» или «Управление типами цен»",
   "params": [
     {
       "name": "id",
@@ -53,7 +53,7 @@
       "description": "Корневой элемент ответа"
     },
     {
-      "name": "roundingRule",
+      "name": "result.roundingRule",
       "type": "catalog_rounding_rule",
       "base": "any",
       "required": false,

@@ -1,0 +1,59 @@
+{
+  "$v": 1,
+  "method": "forum.message.field.custom.delete",
+  "scope": "forum",
+  "kind": "write",
+  "title": "Удалить пользовательское поле сообщений форума forum.message.field.custom.delete",
+  "permissions": "любой пользователь",
+  "params": [
+    {
+      "name": "id",
+      "type": "integer",
+      "base": "integer",
+      "required": true,
+      "description": "Идентификатор пользовательского поля, которое нужно удалить. Идентификатор можно получить методом forum.message.field.custom.list. Удаление по filter не поддерживается: такой запрос завершается внутренней ошибкой"
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/forum/userfield/forum-message-field-custom-delete.md"
+  },
+  "resultExample": {
+    "result": {
+      "result": true
+    },
+    "time": {
+      "start": 1792670783,
+      "finish": 1792670783.984806,
+      "duration": 0.9848060607910156,
+      "processing": 0,
+      "date_start": "2026-10-22T15:06:23+03:00",
+      "date_finish": "2026-10-22T15:06:23+03:00",
+      "operating_reset_at": 1792671360,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Корневой элемент ответа. Содержит объект с ключом result и значением true, если пользовательское поле удалено"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/forum/userfield/forum-message-field-custom-delete.html",
+  "executable": false,
+  "requestExample": {
+    "id": 6008091
+  }
+}

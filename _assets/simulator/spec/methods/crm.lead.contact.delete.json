@@ -4,21 +4,21 @@
   "scope": "crm",
   "kind": "write",
   "title": "Удалить привязку контакта к лиду crm.lead.contact.delete",
-  "permissions": "любой пользователь",
+  "permissions": "пользователь с правом «Изменение» лида и правом «Чтение» контакта, который убирают",
   "params": [
     {
       "name": "id",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор лида, у которого нужно удалить привязку контакта. Идентификатор лида можно получить методом получения списка лидов"
+      "description": "Идентификатор лида. Должен быть больше 0. Идентификатор можно получить с помощью метода crm.item.list по entityTypeId = 1"
     },
     {
       "name": "fields",
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Значения полей (подробное описание приведено ниже) для добавления контакта к лиду в виде структуры:",
+      "description": "Объект с информацией о том, какой контакт нужно убрать из привязок. Содержит единственный ключ CONTACT_ID. Описание поля смотрите ниже",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -32,10 +32,10 @@
       "fields": [
         {
           "name": "CONTACT_ID",
-          "type": "integer",
+          "type": "crm_entity",
           "base": "integer",
           "required": true,
-          "description": "Идентификатор контакта"
+          "description": "Идентификатор контакта, который нужно убрать из привязок лида. Должен быть больше 0. Идентификаторы привязанных контактов можно получить методом crm.lead.contact.items.get"
         }
       ]
     }
@@ -45,14 +45,17 @@
   "source": {
     "file": "api-reference/crm/leads/management-communication/crm-lead-contact-delete.md"
   },
+  "deprecated": {
+    "successor": "crm.lead.deletefieldvalue"
+  },
   "resultExample": {
     "result": true,
     "time": {
       "start": 1715091541.642592,
       "finish": 1715091541.730599,
       "duration": 0.08800697326660156,
-      "date_start": "2024-05-03T17:19:01+03:00",
-      "date_finish": "2024-05-03T17:19:01+03:00",
+      "date_start": "2024-05-07T17:19:01+03:00",
+      "date_finish": "2024-05-07T17:19:01+03:00",
       "operating": 0
     }
   },
@@ -62,7 +65,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат операции"
+      "description": "Корневой элемент ответа. Содержит: - true — контакт убран из привязок - false — контакт не привязан к лиду"
     },
     {
       "name": "time",

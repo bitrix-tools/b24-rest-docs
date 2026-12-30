@@ -4,7 +4,7 @@
   "scope": "sale",
   "kind": "read",
   "title": "Получить значения полей заказа и связанных объектов sale.order.get",
-  "permissions": "администратор",
+  "permissions": "> - администратор",
   "params": [
     {
       "name": "id",

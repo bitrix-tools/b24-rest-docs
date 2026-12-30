@@ -27,6 +27,9 @@
   "source": {
     "file": "api-reference/crm/universal/product-rows/crm-item-productrow-get-available-for-payment.md"
   },
+  "deprecated": {
+    "successor": null
+  },
   "returns": [
     {
       "name": "result",

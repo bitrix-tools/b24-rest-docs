@@ -3,7 +3,7 @@
   "method": "crm.requisite.get",
   "scope": "crm",
   "kind": "read",
-  "title": "Получить реквизит по id crm.requisite.get",
+  "title": "Получить реквизит по идентификатору crm.requisite.get",
   "permissions": "пользователь с правом на чтение контакта или компании — владельца реквизита",
   "params": [
     {
@@ -19,6 +19,9 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/requisites/universal/crm-requisite-get.md"
+  },
+  "deprecated": {
+    "successor": null
   },
   "resultExample": {
     "result": {
@@ -96,7 +99,8 @@
       "RQ_CNPJ": null,
       "RQ_STATE_REG": null,
       "RQ_MNPL_REG": null,
-      "RQ_CPF": null
+      "RQ_CPF": null,
+      "RQ_TAX_REGIME": null
     },
     "time": {
       "start": 1717078089.78188,
@@ -111,10 +115,10 @@
   "returns": [
     {
       "name": "result",
-      "type": "Object",
+      "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект, содержащий значения полей реквизита"
+      "description": "Объект со значениями полей реквизита (подробное описание)"
     },
     {
       "name": "time",
@@ -194,6 +198,7 @@
     "RQ_ST_CERT_DATE",
     "RQ_ST_CERT_NUM",
     "RQ_ST_CERT_SER",
+    "RQ_TAX_REGIME",
     "RQ_USRLE",
     "RQ_VAT_CERT_DATE",
     "RQ_VAT_CERT_NUM",
@@ -201,6 +206,7 @@
     "RQ_VAT_ID",
     "RQ_VAT_PAYER",
     "SORT",
+    "UF_CRM_...",
     "XML_ID"
   ],
   "requestExample": {

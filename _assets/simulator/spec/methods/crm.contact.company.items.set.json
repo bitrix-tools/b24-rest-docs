@@ -4,32 +4,74 @@
   "scope": "crm",
   "kind": "write",
   "title": "Установить набор компаний, связанных с указанным контактом crm.contact.company.items.set",
-  "permissions": "любой пользователь с правом «изменения» контактов",
+  "permissions": "пользователь с правом «Изменение» контакта и правом «Чтение» компаний",
   "params": [
     {
       "name": "id",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор контакта. Идентификатор можно получить с помощью методов crm.contact.list или crm.contact.add"
+      "description": "Идентификатор контакта. Должен быть больше 0. Идентификатор можно получить с помощью метода crm.item.list по entityTypeId = 3"
     },
     {
       "name": "items",
       "type": "object[]",
       "base": "array",
       "required": true,
-      "description": "Набор объектов, которые описывают привязанные компании к контакту. Структура отдельно взятого объекта привязки смотрите ниже",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
+      "description": "Набор объектов, которые описывают компании контакта. Структуру объекта привязки смотрите ниже. Пустой массив отвязывает от контакта все компании. Элементы без COMPANY_ID или со значением меньше либо равным 0 метод пропускает без ошибки",
+      "ref": "#/defs/itemsFields"
     }
   ],
-  "defs": {},
+  "defs": {
+    "itemsFields": {
+      "dynamic": {
+        "allowed": false,
+        "ufAllowed": true,
+        "note": "Пользовательские поля UF_* в схеме не описаны"
+      },
+      "fields": [
+        {
+          "name": "COMPANY_ID",
+          "type": "crm_entity",
+          "base": "integer",
+          "required": true,
+          "description": "Идентификатор компании, которую нужно привязать к контакту. Идентификатор можно получить с помощью метода crm.item.list по entityTypeId = 4. Метод отдельно не проверяет, существует ли компания, поэтому может создать привязку к несуществующей компании"
+        },
+        {
+          "name": "IS_PRIMARY",
+          "type": "char",
+          "base": "char",
+          "required": false,
+          "description": "Сделать ли компанию основной для контакта. Возможные значения: - Y — да - N — нет Основной станет первая компания в items с IS_PRIMARY = Y, а если такой нет — первая компания в items. У остальных флаг сбрасывается в N. Основная компания попадает в поле контакта COMPANY_ID",
+          "values": [
+            {
+              "value": "Y",
+              "title": "да"
+            },
+            {
+              "value": "N",
+              "title": "нет"
+            }
+          ],
+          "flag": true
+        },
+        {
+          "name": "SORT",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Индекс сортировки. Если SORT не передан или меньше либо равен 0, метод вычисляет его по позиции компании в items как (n + 1) * 10, где n — порядковый номер компании в items, отсчет начинается с нуля. Первая компания получает 10, вторая — 20 и так далее"
+        }
+      ]
+    }
+  },
   "requiredConvention": true,
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/contacts/company/crm-contact-company-items-set.md"
+  },
+  "deprecated": {
+    "successor": "crm.contact.update"
   },
   "resultExample": {
     "result": true,
@@ -49,7 +91,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Корневой элемент ответа. Содержит true в случае успеха"
+      "description": "Корневой элемент ответа. Содержит true в случае успеха. Метод возвращает true и в том случае, когда переданный набор совпадает с текущим"
     },
     {
       "name": "time",

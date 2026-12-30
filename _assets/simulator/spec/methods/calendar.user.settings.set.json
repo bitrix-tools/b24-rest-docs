@@ -11,7 +11,7 @@
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Объект со значениями пользовательских настроек календаря",
+      "description": "Объект со значениями пользовательских настроек календаря (подробное описание)",
       "ref": "#/defs/settingsFields"
     }
   ],
@@ -24,18 +24,43 @@
       },
       "fields": [
         {
-          "name": "meetSection",
+          "name": "view",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Календарь для приглашений"
+          "description": "Стандартное представление для календаря. Возможные значения: - day — день - week — неделя - month — месяц - list — список",
+          "values": [
+            {
+              "value": "day",
+              "title": "день"
+            },
+            {
+              "value": "week",
+              "title": "неделя"
+            },
+            {
+              "value": "month",
+              "title": "месяц"
+            },
+            {
+              "value": "list",
+              "title": "список"
+            }
+          ]
+        },
+        {
+          "name": "meetSection",
+          "type": "string|boolean",
+          "base": "any",
+          "required": false,
+          "description": "Идентификатор календаря для приглашений. По умолчанию false"
         },
         {
           "name": "crmSection",
-          "type": "string",
-          "base": "string",
+          "type": "string|boolean",
+          "base": "any",
           "required": false,
-          "description": "Календарь для CRM"
+          "description": "Идентификатор календаря для CRM. По умолчанию false"
         },
         {
           "name": "showDeclined",
@@ -50,6 +75,20 @@
           "base": "boolean",
           "required": false,
           "description": "Запрещать приглашать в событие, если время занято"
+        },
+        {
+          "name": "CalendarSelCont",
+          "type": "string|boolean",
+          "base": "any",
+          "required": false,
+          "description": "Служебное поле интерфейса календаря. По умолчанию false"
+        },
+        {
+          "name": "SPCalendarSelCont",
+          "type": "string|boolean",
+          "base": "any",
+          "required": false,
+          "description": "Служебное поле интерфейса календаря. По умолчанию false"
         },
         {
           "name": "collapseOffHours",
@@ -73,7 +112,7 @@
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Показывать номер недель. Возможные значения: - Y — показывать - N — не показывать",
+          "description": "Показывать номера недель. Возможные значения: - Y — показывать - N — не показывать",
           "values": [
             {
               "value": "Y",
@@ -138,10 +177,10 @@
         },
         {
           "name": "lastUsedSection",
-          "type": "string",
-          "base": "string",
+          "type": "string|boolean",
+          "base": "any",
           "required": false,
-          "description": "Идентификатор календаря, который используется при создании событий, если в параметрах не передан идентификатор календаря. Значение по умолчанию — false"
+          "description": "Идентификатор календаря, который используется при создании событий, если в параметрах не передан идентификатор календаря. По умолчанию false — календарь не выбран"
         },
         {
           "name": "sendFromEmail",
@@ -155,28 +194,28 @@
           "type": "object",
           "base": "object",
           "required": false,
-          "description": "Настройки предустановленных календарей. Ключем объекта настроек может быть: - user[id] — тип Календарь пользователя c идентификатором пользователя. Например, user12 соответствует календарю пользователя с идентификатором 12 - group[id] — тип Календарь группы с идентификатором группы.…"
+          "description": "Настройки предустановленных календарей. Ключом объекта настроек может быть: - user[id] — тип Календарь пользователя с идентификатором пользователя. Например, user12 соответствует календарю пользователя с идентификатором 12 - group[id] — тип Календарь группы с идентификатором группы. Например, group36 соответствует календарю группы с идентификатором 36 Значение — идентификатор календаря"
         },
         {
           "name": "syncPeriodPast",
-          "type": "string",
-          "base": "string",
+          "type": "string|integer",
+          "base": "any",
           "required": false,
-          "description": "Количество месяцев для синхронизации в прошлом периоде"
+          "description": "Количество месяцев для синхронизации в прошлом периоде. По умолчанию 3"
         },
         {
           "name": "syncPeriodFuture",
-          "type": "string",
-          "base": "string",
+          "type": "string|integer",
+          "base": "any",
           "required": false,
-          "description": "Количество месяцев для синхронизации в будущем периоде"
+          "description": "Количество месяцев для синхронизации в будущем периоде. По умолчанию 12"
         },
         {
           "name": "defaultReminders",
           "type": "object",
           "base": "object",
           "required": false,
-          "description": "Объект со стандартными настройками напоминаний о событии"
+          "description": "Объект со стандартными настройками напоминаний о событии (подробное описание)"
         }
       ]
     }
@@ -203,9 +242,52 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Возвращает true в случае успешного выполнения"
+      "description": "Возвращает true при успешном выполнении"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
     }
   ],
   "page": "/api-reference/calendar/calendar-user-settings-set.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "settings": {
+      "view": "month",
+      "meetSection": "4",
+      "crmSection": "4",
+      "showDeclined": true,
+      "denyBusyInvitation": false,
+      "collapseOffHours": "N",
+      "showWeekNumbers": "N",
+      "showTasks": "Y",
+      "syncTasks": "N",
+      "showCompletedTasks": "N",
+      "lastUsedSection": "false",
+      "sendFromEmail": "",
+      "defaultSections": {
+        "user1": "4",
+        "group6": "49"
+      },
+      "syncPeriodPast": "3",
+      "syncPeriodFuture": "12",
+      "defaultReminders": {
+        "fullDay": [
+          {
+            "type": "min",
+            "count": 15
+          }
+        ],
+        "withTime": [
+          {
+            "type": "min",
+            "count": 50
+          }
+        ]
+      }
+    }
+  }
 }

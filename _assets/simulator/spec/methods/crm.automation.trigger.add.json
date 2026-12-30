@@ -4,21 +4,21 @@
   "scope": "crm",
   "kind": "write",
   "title": "Добавить триггер crm.automation.trigger.add",
-  "permissions": "администратор с доступом к CRM в контексте приложения",
+  "permissions": "администратор",
   "params": [
     {
       "name": "CODE",
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Внутренний уникальный (в рамках приложения) идентификатор триггера. Должен соответствовать маске [a-z0-9\\.\\-_]. Если передать уже существующий идентификатор триггера CODE, то произойдет обновление названия триггера NAME"
+      "description": "Код триггера, уникальный в рамках приложения, например call_done. Допустимы латинские буквы, цифры и символы ., -, _. Если у приложения уже есть триггер с таким CODE, метод обновит его название NAME"
     },
     {
       "name": "NAME",
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Название триггера"
+      "description": "Название триггера. Его видно в настройках автоматизации CRM, когда триггер привязывают к стадии"
     }
   ],
   "defs": {},
@@ -44,7 +44,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Возвращает true в случае успешного добавления триггера"
+      "description": "true, если триггер зарегистрирован или у существующего триггера с тем же CODE обновлено название"
     },
     {
       "name": "time",
@@ -55,9 +55,5 @@
     }
   ],
   "page": "/api-reference/crm/automation/triggers/crm-automation-trigger-add.html",
-  "executable": false,
-  "requestExample": {
-    "CODE": "c5u4m",
-    "NAME": "trigger name"
-  }
+  "executable": false
 }

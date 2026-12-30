@@ -11,14 +11,14 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор шаблона. Получить идентификатор шаблона можно после создания шаблона или методом получения списка шаблонов"
+      "description": "Идентификатор шаблона. Вместо id можно передать параметр templateId. Получить идентификатор шаблона можно после создания шаблона или методом получения списка шаблонов"
     },
     {
       "name": "fields",
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Поля шаблона для обновления (подробное описание)",
+      "description": "Поля шаблона для изменения (подробное описание). Передавайте только поля, которые нужно изменить: остальные сохранят текущие значения. Если передать пустой объект, метод вернет шаблон без изменений, обновится только updateTime",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -35,28 +35,28 @@
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Название шаблона"
+          "description": "Название шаблона, от 1 до 100 символов. Пустая строка не допускается"
         },
         {
           "name": "file",
           "type": "file",
           "base": "any",
           "required": false,
-          "description": "Новый файл шаблона. Можно передать тремя способами: - строкой base64 - массивом [\"имя_файла.docx\",\"base64_контент\"] - как файл multipart/form-data - Как загрузить файлы"
+          "description": "Новый файл шаблона в формате .docx. Предыдущий файл шаблона удаляется, если на него не ссылаются документы или другие шаблоны. Файл можно передать тремя способами: - строкой Base64 — имя файла в этом формате не передается - массивом [\"имя_файла.docx\",\"base64_контент\"] - как файл multipart/form-data с именем поля file"
         },
         {
           "name": "numeratorId",
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Идентификатор нумератора"
+          "description": "Идентификатор нумератора. Получить идентификатор можно после создания нумератора или методом получения списка нумераторов"
         },
         {
           "name": "region",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Регион шаблона, например ru"
+          "description": "Код региона шаблона, например ru. Получить список регионов можно методом documentgenerator.region.list"
         },
         {
           "name": "code",
@@ -70,7 +70,7 @@
           "type": "array",
           "base": "array",
           "required": false,
-          "description": "Пользователи, у которых будет доступ к шаблону. Возможные значения: - U{id} — пользователь - G{id} — группа пользователей - AU — все авторизованные пользователи - UA — все пользователи - D{id} — отдел - DR{id} — отдел с подотделами - SG{id} — рабочая группа или проект - SG{id}_A — владелец рабочей группы или проекта - SG{id}_E — модераторы рабочей группы или проекта - SG{id}_K — все члены рабочей…",
+          "description": "Коды доступа пользователей, которым доступен шаблон. Переданный список полностью заменяет текущий. Возможные значения: - U{id} — пользователь - G{id} — группа пользователей - AU — все авторизованные пользователи - UA — все пользователи - D{id} — отдел - DR{id} — отдел с подотделами - SG{id} — рабочая группа или проект - SG{id}_A — владелец рабочей группы или проекта - SG{id}_E — модераторы рабочей…",
           "values": [
             {
               "value": "AU",
@@ -87,14 +87,14 @@
           "type": "array",
           "base": "array",
           "required": false,
-          "description": "Список провайдеров данных"
+          "description": "Список классов провайдеров данных шаблона, например [\"Bitrix\\\\DocumentGenerator\\\\DataProvider\\\\Rest\"]. Переданный список полностью заменяет текущий. Класс должен быть наследником Bitrix\\DocumentGenerator\\DataProvider, иначе он не сохраняется. Если ни один переданный класс не подошел, у шаблона не останется провайдеров. Пустой массив не меняет текущий список"
         },
         {
           "name": "active",
           "type": "char",
           "base": "char",
           "required": false,
-          "description": "Активность. Возможные значения: - Y — активен - N — не активен",
+          "description": "Активность шаблона. Возможные значения: - Y — активен - N — не активен",
           "values": [
             {
               "value": "Y",
@@ -131,6 +131,13 @@
           "base": "integer",
           "required": false,
           "description": "Индекс сортировки"
+        },
+        {
+          "name": "timezone",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Часовой пояс, в котором выводятся даты в документах по шаблону. Передается идентификатор часового пояса IANA, например Europe/Moscow. Пустая строка сбрасывает часовой пояс шаблона: даты выводятся в общем часовом поясе из настроек шаблонов документов, а если он не выбран — в часовом поясе сервера. Если поле не передано, текущее значение не меняется"
         }
       ]
     }
@@ -143,11 +150,11 @@
   "resultExample": {
     "result": {
       "template": {
-        "id": "57",
+        "id": "385",
         "name": "SUPPLY_CONTRACT_NEW Template",
         "region": "ru",
-        "code": "REST_TEMPLATE",
-        "download": "https://mysite.ru/bitrix/services/main/ajax.php?action=documentgenerator.api.template.download&SITE_ID=s1&id=57&ts=0",
+        "code": "REST_TEMPLATE_NEW",
+        "download": "https://mysite.ru/bitrix/services/main/ajax.php?action=documentgenerator.api.template.download&SITE_ID=s1&id=385&ts=1794393725",
         "active": "Y",
         "moduleId": "rest",
         "numeratorId": "3",
@@ -156,24 +163,25 @@
           "bitrix\\documentgenerator\\dataprovider\\rest": "bitrix\\documentgenerator\\dataprovider\\rest"
         },
         "users": {
-          "U503": "U503"
+          "U1269": "U1269"
         },
         "isDeleted": "N",
         "sort": "700",
-        "createTime": "2026-03-23T16:51:25+03:00",
-        "updateTime": "2026-03-23T17:26:39+03:00",
-        "downloadMachine": "https://mysite.ru/rest/documentgenerator.api.template.download.json?auth=6d53c1690000071b00000844000001f7f0f1075612a492ef6fe0b4127e521b543e4376&token=documentgenerator%7CYWN0aW9uPWRvY3VtZW50Z2VuZXJhdG9yLmFwaS50ZW1wbGF0ZS5kb3dubG9hZCZTSVRFX0lEPXMxJmlkPTU3JnRzPTAmXz1UdDBpNDBOU2hvQkxtN1Y5VmhEZm1MbTU2ZmQ0d3puNA%3D%3D%7CImRvY3VtZW50Z2VuZXJhdG9yLmFwaS50ZW1wbGF0ZS5kb3dubG9hZHxkb2N1bWVudGdlbmVyYXRvcnxZV04wYVc5dVBXUnZZM1Z0Wlc1MFoyVnVaWEpoZEc5eUxtRndhUzUwWlcxd2JHRjBaUzVrYjNkdWJHOWhaQ1pUU1ZSRlgwbEVQWE14Sm1sa1BUVTNKblJ6UFRBbVh6MVVkREJwTkRCT1UyaHZRa3h0TjFZNVZtaEVabTFNYlRVMlptUTBkM3B1TkE9PXw2ZDUzYzE2OTAwMDAwNzFiMDAwMDA4NDQwMDAwMDFmN2YwZjEwNzU2MTJhNDkyZWY2ZmUwYjQxMjdlNTIxYjU0M2U0Mzc2Ig%3D%3D.6kAmDGdiQCSZI%2Bcm%2Fg86RUqVH5dMvSDxHbx20yjOYK4%3D"
+        "createTime": "2026-11-11T13:42:03+03:00",
+        "updateTime": "2026-11-11T13:42:18+03:00",
+        "timezone": null,
+        "downloadMachine": "https://mysite.ru/rest/1/xxxxxxxxxxxxxxxx/documentgenerator.api.template.download/?token=documentgenerator%7CYWN0aW9uPWRvY3VtZW50Z2VuZXJhdG9yLmFwaS50ZW1wbGF0ZS5kb3dubG9hZCZTSVRFX0lEPXMxJmlkPTM4NSZ0cz0xNzk0MzkzNzI1Jl89aFhVSmV4Mmx2V2JUdlRnVVpBUGlYNG0yeXZKZlZhNEU%3D%7C...%3D"
       }
     },
     "time": {
-      "start": 1774275999,
-      "finish": 1774275999.631086,
-      "duration": 0.6310861110687256,
+      "start": 1794393738,
+      "finish": 1794393738.490731,
+      "duration": 0.49073100090026855,
       "processing": 0,
-      "date_start": "2026-03-23T17:26:39+03:00",
-      "date_finish": "2026-03-23T17:26:39+03:00",
-      "operating_reset_at": 1774276599,
-      "operating": 0
+      "date_start": "2026-11-11T13:42:18+03:00",
+      "date_finish": "2026-11-11T13:42:18+03:00",
+      "operating_reset_at": 1794394200,
+      "operating": 3.634577989578247
     }
   },
   "returns": [
@@ -195,13 +203,13 @@
   "page": "/api-reference/document-generator/templates/document-generator-template-update.html",
   "executable": false,
   "requestExample": {
-    "id": 57,
+    "id": 385,
     "fields": {
       "name": "SUPPLY_CONTRACT_NEW Template",
       "numeratorId": 3,
-      "code": "REST_TEMPLATE",
+      "code": "REST_TEMPLATE_NEW",
       "users": [
-        "U503"
+        "U1269"
       ],
       "sort": 700
     }

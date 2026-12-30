@@ -4,7 +4,7 @@
   "scope": "catalog",
   "kind": "write",
   "title": "Добавить раздел торгового каталога catalog.section.add",
-  "permissions": "администратор",
+  "permissions": "пользователь с правом «Просмотр каталога товаров» или «Просмотр товаров каталога», правом «Создание товара» и правом на изменение разделов инфоблока",
   "params": [
     {
       "name": "fields",
@@ -128,7 +128,7 @@
       "description": "Корневой элемент ответа"
     },
     {
-      "name": "section",
+      "name": "result.section",
       "type": "catalog_section",
       "base": "any",
       "required": false,

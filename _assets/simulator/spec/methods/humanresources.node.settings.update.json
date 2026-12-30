@@ -1,0 +1,107 @@
+{
+  "$v": 1,
+  "method": "humanresources.node.settings.update",
+  "scope": "humanresources",
+  "kind": "write",
+  "title": "Изменить настройки отдела humanresources.node.settings.update",
+  "permissions": "пользователь с правом «Редактирование полномочий руководителей» в отделах или «Настройка полномочий руководителей» в командах",
+  "params": [
+    {
+      "name": "id",
+      "type": "integer",
+      "base": "integer",
+      "required": true,
+      "description": "Идентификатор отдела или команды, положительное число. Идентификатор можно получить методом humanresources.node.list"
+    },
+    {
+      "name": "fields",
+      "type": "object",
+      "base": "object",
+      "required": true,
+      "description": "Настройки, которые нужно изменить. Нужно передать хотя бы одну. Описание объекта",
+      "ref": "#/defs/fieldsFields"
+    }
+  ],
+  "defs": {
+    "fieldsFields": {
+      "dynamic": {
+        "allowed": false,
+        "ufAllowed": true,
+        "note": "Пользовательские поля UF_* в схеме не описаны"
+      },
+      "fields": [
+        {
+          "name": "businessProcAuthority",
+          "type": "array",
+          "base": "array",
+          "required": false,
+          "description": "Роли, которые согласуют бизнес-процессы отдела или команды, например [\"HEAD\", \"DEPUTY_HEAD\"]. Допустимые роли — в разделе Роли в настройках"
+        },
+        {
+          "name": "reportsAuthority",
+          "type": "array",
+          "base": "array",
+          "required": false,
+          "description": "Роли, которые получают отчеты сотрудников отдела или команды. Допустимые роли — в разделе Роли в настройках"
+        },
+        {
+          "name": "teamReportExceptions",
+          "type": "array",
+          "base": "array",
+          "required": false,
+          "description": "Идентификаторы участников команды, которые не сдают отчеты, например [7, 12]. Только для команды. Каждый пользователь должен быть активным участником этой команды, а не ее дочерней команды. Участников команды возвращает метод humanresources.node.member.list"
+        }
+      ]
+    }
+  },
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/departments/node/humanresources-node-settings-update.md"
+  },
+  "resultExample": {
+    "result": {
+      "result": true
+    },
+    "time": {
+      "start": 1797329712,
+      "finish": 1797329712.296874,
+      "duration": 0.2968739032745361,
+      "processing": 0.24562106132507325,
+      "date_start": "2026-12-15T13:15:12+03:00",
+      "date_finish": "2026-12-15T13:15:12+03:00",
+      "operating_reset_at": 1797330312,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Корневой элемент ответа. Содержит объект с ключом result и значением true, если настройки сохранены"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/departments/node/humanresources-node-settings-update.html",
+  "executable": false,
+  "requestExample": {
+    "id": 15,
+    "fields": {
+      "businessProcAuthority": [
+        "HEAD",
+        "DEPUTY_HEAD"
+      ],
+      "reportsAuthority": [
+        "HEAD"
+      ]
+    }
+  }
+}

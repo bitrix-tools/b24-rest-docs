@@ -50,7 +50,7 @@
             },
             {
               "value": "N",
-              "title": "нет Переданное значение не влияет на результат: добавленная привязка всегда полу"
+              "title": "нет"
             }
           ],
           "flag": true
@@ -69,6 +69,9 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/companies/contacts/crm-company-contact-add.md"
+  },
+  "deprecated": {
+    "successor": "crm.company.addfieldvalue"
   },
   "resultExample": {
     "result": true,

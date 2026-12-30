@@ -1,7 +1,7 @@
 {
   "$v": 1,
   "method": "sonet_group.user.request",
-  "scope": "sonet",
+  "scope": "sonet_group",
   "kind": "write",
   "title": "Отправить запрос на вступление в группу sonetgroup.user.request",
   "permissions": "пользователь с доступом к группе или проекту",
@@ -46,7 +46,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "true, если запрос на вступление успешно отправлен"
+      "description": "true, если запрос на вступление успешно отправлен или пользователь вступил в открытую группу либо проект"
     },
     {
       "name": "time",

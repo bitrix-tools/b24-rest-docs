@@ -5,30 +5,7 @@
   "kind": "read",
   "title": "Получить список действий приложения bizproc.activity.list",
   "permissions": "администратор",
-  "params": [
-    {
-      "name": "result",
-      "type": "array",
-      "base": "array",
-      "required": "unknown",
-      "description": "Список идентификаторов действий приложения",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -57,7 +34,7 @@
       "type": "array",
       "base": "array",
       "required": "unknown",
-      "description": "Список идентификаторов действий приложения"
+      "description": "Массив строк с кодами CODE действий, установленных приложением. Если действий нет, возвращается пустой массив"
     },
     {
       "name": "time",

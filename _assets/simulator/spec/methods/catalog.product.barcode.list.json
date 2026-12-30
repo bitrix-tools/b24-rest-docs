@@ -1,0 +1,150 @@
+{
+  "$v": 1,
+  "method": "catalog.product.barcode.list",
+  "scope": "catalog",
+  "kind": "read",
+  "title": "Получить список штрихкодов товара catalog.product.barcode.list",
+  "permissions": "пользователь с правом «Просмотр каталога товаров», «Просмотр товаров каталога» или «Изменение цены продажи товара» и с правом на чтение товара в инфоблоке",
+  "params": [
+    {
+      "name": "filter",
+      "type": "array",
+      "base": "array",
+      "required": true,
+      "description": "Фильтр в формате REST 3.0: одно условие [\"productId\", \"=\", значение], например [[\"productId\", \"=\", 6595]]. Синтаксис фильтра описан в обзоре REST 3.0. productId — идентификатор простого товара или вариации, положительное число. Идентификатор простого товара можно получить методом catalog.product.list, вариации — методом catalog.product.offer.list. Метод принимает только это условие.…",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    },
+    {
+      "name": "select",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Массив полей штрихкода, которые нужно вернуть в ответе. Доступные поля: - id — идентификатор записи штрихкода - productId — идентификатор товара или вариации - barcode — штрихкод Метод возвращает только перечисленные поля, id без явного указания не добавляется. Значение [\"*\"] не поддерживается. По умолчанию: все поля",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    },
+    {
+      "name": "pagination",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Параметры постраничной навигации. Описание структуры объекта",
+      "ref": "#/defs/paginationFields"
+    }
+  ],
+  "defs": {
+    "paginationFields": {
+      "dynamic": {
+        "allowed": false,
+        "ufAllowed": true,
+        "note": "Пользовательские поля UF_* в схеме не описаны"
+      },
+      "fields": [
+        {
+          "name": "limit",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Количество записей на странице. Значения больше 1000 уменьшаются до 1000. Ноль, отрицательное и нечисловое значение вызывают ошибку. По умолчанию: 50"
+        },
+        {
+          "name": "page",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Номер страницы, начиная с 1. Метод пропустит (page - 1) * limit записей и не учтет offset"
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Количество записей, которые нужно пропустить от начала списка. Отрицательное значение вызывает ошибку. По умолчанию: 0"
+        }
+      ]
+    }
+  },
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/catalog/product-barcode/catalog-product-barcode-list.md"
+  },
+  "resultExample": {
+    "result": {
+      "items": [
+        {
+          "id": 3,
+          "productId": 6595,
+          "barcode": "4601234567893"
+        },
+        {
+          "id": 5,
+          "productId": 6595,
+          "barcode": "2000000012345"
+        }
+      ]
+    },
+    "time": {
+      "start": 1796826035,
+      "finish": 1796826035.081342,
+      "duration": 0.0813419818878174,
+      "processing": 0,
+      "date_start": "2026-12-09T17:20:35+03:00",
+      "date_finish": "2026-12-09T17:20:35+03:00",
+      "operating_reset_at": 1796826635,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с данными ответа"
+    },
+    {
+      "name": "result.items",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Массив штрихкодов товара на странице. Состав полей зависит от select. Описание полей. Если у товара нет штрихкодов, возвращается пустой массив"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/catalog/product-barcode/catalog-product-barcode-list.html",
+  "executable": false,
+  "entityFields": [
+    "barcode",
+    "id",
+    "productId"
+  ],
+  "requestExample": {
+    "filter": [
+      [
+        "productId",
+        "=",
+        6595
+      ]
+    ],
+    "select": [
+      "id",
+      "productId",
+      "barcode"
+    ],
+    "pagination": {
+      "limit": 100
+    }
+  }
+}

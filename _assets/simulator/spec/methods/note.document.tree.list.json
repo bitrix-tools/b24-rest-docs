@@ -63,67 +63,25 @@
       "description": "Объект с деревом документов"
     },
     {
-      "name": "items",
+      "name": "result.items",
       "type": "array",
       "base": "array",
       "required": false,
       "description": "Корневые узлы дерева документов"
     },
     {
-      "name": "items[]",
+      "name": "result.items[]",
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект документа дерева"
+      "description": "Корневой узел дерева документов"
     },
     {
-      "name": "id",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор документа"
-    },
-    {
-      "name": "collectionId",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор базы знаний"
-    },
-    {
-      "name": "parentId",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Идентификатор родительского документа или null для корневой страницы"
-    },
-    {
-      "name": "title",
-      "type": "string",
-      "base": "string",
-      "required": false,
-      "description": "Заголовок документа"
-    },
-    {
-      "name": "position",
-      "type": "integer",
-      "base": "integer",
-      "required": false,
-      "description": "Позиция документа среди соседних страниц"
-    },
-    {
-      "name": "children",
-      "type": "array",
-      "base": "array",
-      "required": false,
-      "description": "Дочерние страницы документа"
-    },
-    {
-      "name": "truncated",
+      "name": "result.truncated",
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Значение true, если дерево превышало внутренний лимит TREE_MAX_NODES = 5000 и было обрезано по корневым узлам. Исключение — первый корневой документ. Если он один превышает внутренний лимит TREE_MAX_NODES, метод вернет его начальную часть в порядке обхода в ширину, чтобы ответ не оказался пустым"
+      "description": "Значение true, если дерево превышало внутренний лимит TREE_MAX_NODES = 5000 и было обрезано по корневым узлам. Исключение — первый корневой документ. Если он один превышает внутренний лимит TREE_MAX_NODES, метод вернет его начальную часть в порядке обхода в ширину, чтобы ответ не оказался пустым. Поле может отсутствовать в ответе. В таком случае по ответу нельзя определить, было ли дерево обрезано"
     },
     {
       "name": "time",

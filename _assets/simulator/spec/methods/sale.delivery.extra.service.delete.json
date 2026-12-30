@@ -4,14 +4,14 @@
   "scope": "delivery",
   "kind": "write",
   "title": "Удалить услугу службы доставки sale.delivery.extra.service.delete",
-  "permissions": "администратор",
+  "permissions": "администратор CRM",
   "params": [
     {
       "name": "ID",
       "type": "sale_delivery_extra_service.ID",
       "base": "any",
       "required": true,
-      "description": "Идентификатор услуги. Получить идентификаторы услуг службы доставки можно с помощью метода sale.delivery.extra.service.get"
+      "description": "Идентификатор услуги. Получить идентификатор можно методом sale.delivery.extra.service.get или из ответа sale.delivery.extra.service.add"
     }
   ],
   "defs": {},
@@ -37,7 +37,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат удаления услуги"
+      "description": "Результат удаления услуги. При успешном удалении true"
     },
     {
       "name": "time",
@@ -50,6 +50,6 @@
   "page": "/api-reference/sale/delivery/extra-service/sale-delivery-extra-service-delete.html",
   "executable": false,
   "requestExample": {
-    "ID": 134
+    "ID": 128
   }
 }

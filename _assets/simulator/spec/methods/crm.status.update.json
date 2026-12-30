@@ -17,8 +17,8 @@
       "name": "fields",
       "type": "object",
       "base": "object",
-      "required": true,
-      "description": "Массив полей для обновления. Список доступных полей описан ниже",
+      "required": false,
+      "description": "Объект с полями для обновления. Список доступных полей описан ниже. Поля, которые не переданы, не меняются. Если передать пустой объект или не передать fields, метод вернет true и ничего не изменит",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -35,21 +35,28 @@
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Название"
+          "description": "Название. Пустую строку и строку из пробелов метод не примет"
         },
         {
           "name": "SORT",
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Сортировка"
+          "description": "Сортировка. Если передать 0 или отрицательное число, метод сохранит 10"
         },
         {
           "name": "COLOR",
           "type": "string",
           "base": "string",
           "required": false,
-          "description": "Цвет hex-код, например #39A8EF"
+          "description": "Цвет hex-код, например #39A8EF. Если передать код без #, метод добавит его сам"
+        },
+        {
+          "name": "DESCRIPTION",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Описание значения, до 65 535 символов. Чтобы очистить описание, передайте пустую строку"
         }
       ]
     }
@@ -58,6 +65,9 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/status/crm-status-update.md"
+  },
+  "deprecated": {
+    "successor": "crm.quote.stage.update"
   },
   "resultExample": {
     "result": true,

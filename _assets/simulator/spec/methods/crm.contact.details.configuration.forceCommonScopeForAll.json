@@ -1,0 +1,49 @@
+{
+  "$v": 1,
+  "method": "crm.contact.details.configuration.forceCommonScopeForAll",
+  "scope": "crm",
+  "kind": "write",
+  "title": "Установить общую карточку для всех пользователей crm.contact.details.configuration.forceCommonScopeForAll",
+  "permissions": "пользователь с правом «Управление общим видом карточки» или «Разрешить изменять настройки» в CRM",
+  "params": [],
+  "defs": {},
+  "requiredConvention": false,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/crm/contacts/custom-form/crm-contact-details-configuration-force-common-scope-for-all.md"
+  },
+  "deprecated": {
+    "successor": "crm.contact.detailpagelayout.setcommonforall"
+  },
+  "resultExample": {
+    "result": true,
+    "time": {
+      "start": 1724671860.18392,
+      "finish": 1724671860.843895,
+      "duration": 0.6599750518798828,
+      "processing": 0.09691596031188965,
+      "date_start": "2024-08-26T13:31:00+02:00",
+      "date_finish": "2024-08-26T13:31:00+02:00",
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "boolean",
+      "base": "boolean",
+      "required": "unknown",
+      "description": "Корневой элемент ответа. Возвращает true в случае успеха"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": "unknown",
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/crm/contacts/custom-form/crm-contact-details-configuration-force-common-scope-for-all.html",
+  "executable": false,
+  "requestExample": {}
+}

@@ -4,7 +4,7 @@
   "scope": "imopenlines",
   "kind": "write",
   "title": "Присоединиться к диалогу imopenlines.session.join",
-  "permissions": "любой пользователь с правами на диалог",
+  "permissions": "участник чата открытой линии или пользователь с правом «Подключение к разговору» на эту линию",
   "params": [
     {
       "name": "CHAT_ID",
@@ -39,7 +39,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Возвращает true, если оператор успешно присоединен к диалогу"
+      "description": "Возвращает true, если проверка доступа пройдена. Если пользователь уже участвует в чате, метод тоже возвращает true"
     },
     {
       "name": "time",

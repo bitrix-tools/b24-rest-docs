@@ -55,7 +55,7 @@
       "description": "Корневой объект ответа"
     },
     {
-      "name": "features",
+      "name": "result.features",
       "type": "array",
       "base": "array",
       "required": false,

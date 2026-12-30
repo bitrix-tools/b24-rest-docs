@@ -18,7 +18,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Значения полей для обновления пользовательского поля",
+      "description": "Настройки поля, которые нужно изменить (подробное описание). Непереданные настройки и подписи сохраняют текущие значения. Если fields не передан, метод ничего не меняет и возвращает true",
       "ref": "#/defs/fieldsFields"
     }
   ],
@@ -45,45 +45,11 @@
           "description": "Порядок сортировки"
         },
         {
-          "name": "MANDATORY",
-          "type": "boolean",
-          "base": "boolean",
-          "required": false,
-          "description": "Является ли пользовательское поле обязательным. Возможные значения: - Y — да - N — нет",
-          "values": [
-            {
-              "value": "Y",
-              "title": "да"
-            },
-            {
-              "value": "N",
-              "title": "нет"
-            }
-          ]
-        },
-        {
           "name": "SHOW_FILTER",
-          "type": "boolean",
-          "base": "boolean",
+          "type": "string",
+          "base": "string",
           "required": false,
-          "description": "Показывать ли поле в фильтре списка. Возможные значения: - Y — да - N — нет",
-          "values": [
-            {
-              "value": "Y",
-              "title": "да"
-            },
-            {
-              "value": "N",
-              "title": "нет"
-            }
-          ]
-        },
-        {
-          "name": "SHOW_IN_LIST",
-          "type": "boolean",
-          "base": "boolean",
-          "required": false,
-          "description": "Показывать ли поле в списке. Возможные значения: - Y — да - N — нет",
+          "description": "Показывать ли поле в фильтре списка. Возможные значения: - Y — да. Метод сохраняет значение E — фильтр по маске, его возвращает user.userfield.list - N — нет",
           "values": [
             {
               "value": "Y",
@@ -100,7 +66,14 @@
           "type": "object",
           "base": "object",
           "required": false,
-          "description": "Объект в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"} для передачи дополнительных настроек пользовательских полей. Настройки описаны ниже"
+          "description": "Дополнительные настройки поля. Набор зависит от типа поля (подробное описание). Передавайте только настройки, которые нужно изменить: метод дополняет сохраненные настройки, а не заменяет их целиком"
+        },
+        {
+          "name": "LIST",
+          "type": "object[]",
+          "base": "array",
+          "required": false,
+          "description": "Варианты значений для поля типа enumeration (подробное описание)"
         },
         {
           "name": "EDIT_FORM_LABEL",
@@ -155,12 +128,13 @@
   "resultExample": {
     "result": true,
     "time": {
-      "start": 1747311864.008399,
-      "finish": 1747311865.063292,
-      "duration": 1.0548930168151855,
-      "processing": 0.17107510566711426,
-      "date_start": "2025-05-15T14:24:24+02:00",
-      "date_finish": "2025-05-15T14:24:25+02:00",
+      "start": 1793288729,
+      "finish": 1793288730.001057,
+      "duration": 1.0010569095611572,
+      "processing": 1,
+      "date_start": "2026-10-29T18:45:29+03:00",
+      "date_finish": "2026-10-29T18:45:30+03:00",
+      "operating_reset_at": 1793289300,
       "operating": 0
     }
   },
@@ -170,7 +144,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Cодержит true в случае успешного обновления пользовательского поля"
+      "description": "true, если поле обновлено"
     },
     {
       "name": "time",

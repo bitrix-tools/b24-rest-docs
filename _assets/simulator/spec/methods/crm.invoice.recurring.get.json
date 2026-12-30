@@ -4,7 +4,7 @@
   "scope": "crm",
   "kind": "read",
   "title": "Получить настройку регулярного счета по идентификатору crm.invoice.recurring.get",
-  "permissions": "любой пользователь",
+  "permissions": "пользователь с правом чтения счета, указанного в INVOICE_ID записи",
   "params": [
     {
       "name": "id",

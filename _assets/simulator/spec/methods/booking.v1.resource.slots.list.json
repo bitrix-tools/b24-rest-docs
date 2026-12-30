@@ -26,7 +26,6 @@
         {
           "from": 540,
           "id": 11,
-          "slotSize": 60,
           "timezone": "Europe/Moscow",
           "to": 1080,
           "weekDays": [
@@ -78,7 +77,6 @@
   "entityFields": [
     "from",
     "id",
-    "slotSize",
     "timezone",
     "to",
     "weekDays"

@@ -27,6 +27,19 @@
   "source": {
     "file": "api-reference/bizproc/bizproc-workflow-terminate.md"
   },
+  "resultExample": {
+    "result": true,
+    "time": {
+      "start": 1726476060.581428,
+      "finish": 1726476060.813776,
+      "duration": 0.23234796524047852,
+      "processing": 0.002630949020385742,
+      "date_start": "2024-09-16T08:41:00+00:00",
+      "date_finish": "2024-09-16T08:41:00+00:00",
+      "operating_reset_at": 1726476660,
+      "operating": 0
+    }
+  },
   "returns": [
     {
       "name": "result",

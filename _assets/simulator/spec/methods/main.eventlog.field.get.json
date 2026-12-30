@@ -71,7 +71,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект с описанием поля. Структура ответа зависит от select"
+      "description": "Объект с описанием поля. Описание свойств"
     },
     {
       "name": "time",

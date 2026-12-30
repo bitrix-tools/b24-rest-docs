@@ -28,14 +28,16 @@
           "type": {
             "code": "CONTACT",
             "module": "crm"
-          }
+          },
+          "visitStatus": "unknown"
         },
         {
           "id": 3063,
           "type": {
             "code": "COMPANY",
             "module": "crm"
-          }
+          },
+          "visitStatus": "unknown"
         }
       ]
     },
@@ -57,7 +59,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект с массивом waitListClient. Структура объекта"
+      "description": "Объект с массивом waitListClient (подробное описание)"
     },
     {
       "name": "total",
@@ -78,7 +80,8 @@
   "executable": false,
   "entityFields": [
     "id",
-    "type"
+    "type",
+    "visitStatus"
   ],
   "requestExample": {
     "waitListId": 13

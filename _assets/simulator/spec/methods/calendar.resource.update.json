@@ -4,21 +4,21 @@
   "scope": "calendar",
   "kind": "write",
   "title": "Обновить ресурс calendar.resource.update",
-  "permissions": "любой пользователь",
+  "permissions": "администратор или пользователь с правом редактировать календари ресурсов",
   "params": [
     {
       "name": "resourceId",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор ресурса. Получить идентификатор можно методом создания ресурса calendar.resource.add или методом получения списка ресурсов calendar.resource.list"
+      "description": "Идентификатор ресурса. Значение должно быть больше 0. Получить идентификатор можно методом создания ресурса calendar.resource.add или методом получения списка ресурсов calendar.resource.list"
     },
     {
       "name": "name",
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Новое наименование ресурса"
+      "description": "Новое название ресурса. Пустая строка считается непереданным параметром"
     }
   ],
   "defs": {},
@@ -44,7 +44,14 @@
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Идентификатор обновленного ресурса"
+      "description": "Идентификатор из параметра resourceId. Метод возвращает его и тогда, когда календаря с таким идентификатором нет: ошибки не будет, хотя ничего не изменится"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
     }
   ],
   "page": "/api-reference/calendar/resource/calendar-resource-update.html",

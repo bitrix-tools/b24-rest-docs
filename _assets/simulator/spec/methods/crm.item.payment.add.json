@@ -11,14 +11,25 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор объекта CRM"
+      "description": "Идентификатор сделки или счета. Получить идентификатор можно методом crm.item.list"
     },
     {
       "name": "entityTypeId",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор типа объекта CRM"
+      "description": "Идентификатор типа объекта CRM. Оплаты поддерживают только два типа: - 2 — сделка - 31 — счет Для других типов, например для лида 1 или смарт-процесса, метод вернет ошибку Для данной сущности функционал создания оплат недоступен"
+    },
+    {
+      "name": "fields",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Поля новой оплаты. Поддерживается один ключ: - paySystemId — идентификатор платежной системы. Получить список платежных систем можно методом sale.paysystem.list Если параметр не передан, оплата получает платежную систему по умолчанию. Остальные ключи метод игнорирует",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
     }
   ],
   "defs": {},
@@ -26,6 +37,17 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/universal/payment/crm-item-payment-add.md"
+  },
+  "resultExample": {
+    "result": 1033,
+    "time": {
+      "start": 1716193064.749158,
+      "finish": 1716193065.656833,
+      "duration": 0.90767502784729,
+      "processing": 0.6450831890106201,
+      "date_start": "2024-05-20T11:17:44+03:00",
+      "date_finish": "2024-05-20T11:17:45+03:00"
+    }
   },
   "returns": [
     {

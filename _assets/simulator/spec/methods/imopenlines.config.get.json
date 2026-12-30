@@ -4,7 +4,7 @@
   "scope": "imopenlines",
   "kind": "read",
   "title": "Получить открытую линию по идентификатору imopenlines.config.get",
-  "permissions": "любой пользователь",
+  "permissions": "пользователь с правом просмотра открытой линии",
   "params": [
     {
       "name": "CONFIG_ID",
@@ -18,7 +18,7 @@
       "type": "char",
       "base": "char",
       "required": false,
-      "description": "Возвращать данные очереди операторов. Возможные значения: - Y — да - N — нет",
+      "description": "Возвращать данные очереди операторов. Возможные значения: - Y — да - N — нет, поля QUEUE, QUEUE_FULL и QUEUE_USERS_FIELDS вернутся пустыми По умолчанию Y",
       "values": [
         {
           "value": "Y",
@@ -26,7 +26,7 @@
         },
         {
           "value": "N",
-          "title": "нет"
+          "title": "нет, поля QUEUE, QUEUE_FULL и QUEUE_USERS_FIELDS вернутся пустыми"
         }
       ],
       "flag": true
@@ -36,7 +36,7 @@
       "type": "char",
       "base": "char",
       "required": false,
-      "description": "Возвращать офлайн-операторов в очереди. Возможные значения: - Y — да - N — нет",
+      "description": "Возвращать офлайн-операторов в очереди. Возможные значения: - Y — да - N — нет, вернуть только операторов в сети По умолчанию Y. Работает, если WITH_QUEUE = Y",
       "values": [
         {
           "value": "Y",
@@ -44,7 +44,7 @@
         },
         {
           "value": "N",
-          "title": "нет"
+          "title": "нет, вернуть только операторов в сети"
         }
       ],
       "flag": true
@@ -73,6 +73,7 @@
       "NO_ANSWER_TIME": "60",
       "QUEUE_TYPE": "evenly",
       "CHECK_AVAILABLE": "Y",
+      "SHOW_NOTIFICATION_REDIRECT": null,
       "WATCH_TYPING": "N",
       "WELCOME_BOT_ENABLE": "Y",
       "WELCOME_MESSAGE": "N",

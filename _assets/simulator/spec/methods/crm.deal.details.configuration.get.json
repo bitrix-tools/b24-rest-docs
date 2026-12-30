@@ -4,7 +4,7 @@
   "scope": "crm",
   "kind": "read",
   "title": "Получить параметры карточки сделки crm.deal.details.configuration.get",
-  "permissions": "> - пользователь может получать свои и общие настройки",
+  "permissions": "> - пользователь — свои личные и общие настройки",
   "params": [
     {
       "name": "scope",
@@ -19,7 +19,7 @@
         },
         {
           "value": "C",
-          "title": "общие настройки По умолчанию — P"
+          "title": "общие настройки"
         }
       ]
     },
@@ -52,7 +52,7 @@
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Идентификатор воронки сделок. Можно получить с помощью crm.category.list Если не указан, используется воронка по умолчанию для сделок"
+          "description": "Идентификатор воронки сделок. Можно получить методом crm.category.list с entityTypeId = 2 или crm.deal.category.list в REST 3.0 — идентификаторы совпадают Если не указан, используется воронка по умолчанию для сделок"
         }
       ]
     }
@@ -63,7 +63,7 @@
     "file": "api-reference/crm/deals/custom-form/crm-deal-details-configuration-get.md"
   },
   "deprecated": {
-    "successor": "crm.item.details.configuration.get"
+    "successor": "crm.deal.detailpagelayout.get"
   },
   "resultExample": {
     "result": [
@@ -159,10 +159,10 @@
   "returns": [
     {
       "name": "result",
-      "type": "section[]",
-      "base": "array",
+      "type": "section[]|null",
+      "base": "any",
       "required": false,
-      "description": "Корневой элемент ответа. Содержит конфигурацию разделов детальной карточки сделки. Возвращает null в случае отсутствия конфигурации"
+      "description": "Корневой элемент ответа. Содержит конфигурацию разделов детальной карточки сделки. Равен null, если для выбранного scope и воронки настройки не сохранены: например, личную карточку не настраивали или ее сбросили методом crm.deal.details.configuration.reset"
     },
     {
       "name": "time",

@@ -4,14 +4,14 @@
   "scope": "catalog",
   "kind": "write",
   "title": "Удалить вариацию товара catalog.product.offer.delete",
-  "permissions": "администратор",
+  "permissions": "пользователь с правом «Удаление товара», правом на удаление вариации в инфоблоке и одним из прав: «Просмотр каталога товаров», «Просмотр товаров каталога» или «Изменение цены продажи товара»",
   "params": [
     {
       "name": "id",
       "type": "catalog_product_offer.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор вариации товара. Для получения идентификаторов вариаций товара необходимо использовать catalog.product.offer.list"
+      "description": "Идентификатор вариации. Получить идентификаторы вариаций можно методом catalog.product.offer.list"
     }
   ],
   "defs": {},
@@ -23,12 +23,14 @@
   "resultExample": {
     "result": true,
     "time": {
-      "start": 1718623769.704759,
-      "finish": 1718623770.549073,
-      "duration": 0.8443140983581543,
-      "processing": 0.4027719497680664,
-      "date_start": "2024-06-17T14:29:29+03:00",
-      "date_finish": "2024-06-17T14:29:30+03:00"
+      "start": 1793895576,
+      "finish": 1793895576.862352,
+      "duration": 0.8623518943786621,
+      "processing": 0,
+      "date_start": "2026-11-05T19:19:36+03:00",
+      "date_finish": "2026-11-05T19:19:36+03:00",
+      "operating_reset_at": 1793895780,
+      "operating": 3.7463879585266113
     }
   },
   "returns": [
@@ -37,7 +39,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Результат удаления вариации товара"
+      "description": "true, если вариация удалена"
     },
     {
       "name": "time",
@@ -50,6 +52,6 @@
   "page": "/api-reference/catalog/product/offer/catalog-product-offer-delete.html",
   "executable": false,
   "requestExample": {
-    "id": 1285
+    "id": 7695
   }
 }

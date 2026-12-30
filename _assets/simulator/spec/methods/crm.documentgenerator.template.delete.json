@@ -4,14 +4,14 @@
   "scope": "crm",
   "kind": "write",
   "title": "Удалить шаблон документа crm.documentgenerator.template.delete",
-  "permissions": "пользователь с правом \"изменения\" шаблонов генератора документов",
+  "permissions": "пользователь с правом на изменение шаблонов генератора документов и правом на изменение указанного шаблона",
   "params": [
     {
       "name": "id",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Идентификатор шаблона"
+      "description": "Идентификатор шаблона. Должен быть положительным числом. Идентификатор можно получить методом crm.documentgenerator.template.list"
     }
   ],
   "defs": {},

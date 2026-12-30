@@ -11,7 +11,7 @@
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Список полей описания, которые нужно вернуть в ответе. Доступные поля: - name — имя поля - type — тип данных - title — заголовок - description — описание - validationRules — правила валидации - requiredGroups — группы обязательности - filterable — признак доступности в фильтре - sortable — признак доступности в сортировке - editable — признак редактируемости - multiple — признак множественного зна…",
+      "description": "Список полей описания, которые нужно вернуть в ответе, например [\"name\",\"type\"]. Если параметр не передан, приходят все поля описания. Доступные поля: - name — имя поля - type — тип данных - title — заголовок - description — описание - validationRules — правила валидации - requiredGroups — группы обязательности - filterable — признак доступности в фильтре - sortable — признак доступности в сортиро…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -28,63 +28,99 @@
     "result": {
       "items": [
         {
-          "description": null,
-          "filterable": false,
           "name": "userId",
-          "sortable": false,
+          "type": "int",
           "title": "userId",
-          "type": "int"
+          "description": null,
+          "validationRules": [],
+          "requiredGroups": null,
+          "filterable": false,
+          "sortable": false,
+          "editable": false,
+          "editableGroups": null,
+          "multiple": false,
+          "elementType": null
         },
         {
-          "description": null,
-          "filterable": false,
           "name": "name",
-          "sortable": false,
+          "type": "string",
           "title": "name",
-          "type": "string"
+          "description": null,
+          "validationRules": [],
+          "requiredGroups": null,
+          "filterable": false,
+          "sortable": false,
+          "editable": false,
+          "editableGroups": null,
+          "multiple": false,
+          "elementType": null
         },
         {
-          "description": null,
-          "filterable": false,
           "name": "workPosition",
-          "sortable": false,
+          "type": "string",
           "title": "workPosition",
-          "type": "string"
+          "description": null,
+          "validationRules": [],
+          "requiredGroups": null,
+          "filterable": false,
+          "sortable": false,
+          "editable": false,
+          "editableGroups": null,
+          "multiple": false,
+          "elementType": null
         },
         {
-          "description": null,
-          "filterable": false,
           "name": "role",
-          "sortable": false,
+          "type": "string",
           "title": "role",
-          "type": "string"
+          "description": null,
+          "validationRules": [],
+          "requiredGroups": null,
+          "filterable": false,
+          "sortable": false,
+          "editable": false,
+          "editableGroups": null,
+          "multiple": false,
+          "elementType": null
         },
         {
-          "description": null,
-          "filterable": false,
           "name": "avatar",
-          "sortable": false,
+          "type": "string",
           "title": "avatar",
-          "type": "string"
+          "description": null,
+          "validationRules": [],
+          "requiredGroups": null,
+          "filterable": false,
+          "sortable": false,
+          "editable": false,
+          "editableGroups": null,
+          "multiple": false,
+          "elementType": null
         },
         {
-          "description": null,
-          "filterable": false,
           "name": "url",
-          "sortable": false,
+          "type": "string",
           "title": "url",
-          "type": "string"
+          "description": null,
+          "validationRules": [],
+          "requiredGroups": null,
+          "filterable": false,
+          "sortable": false,
+          "editable": false,
+          "editableGroups": null,
+          "multiple": false,
+          "elementType": null
         }
       ]
     },
     "time": {
-      "start": 1780406700,
-      "finish": 1780406700.118491,
-      "duration": 0.11849093437194824,
+      "start": 1795686063,
+      "finish": 1795686063.709102,
+      "duration": 0.7091019153594971,
       "processing": 0,
-      "date_start": "2026-06-02T16:25:00+03:00",
-      "date_finish": "2026-06-02T16:25:00+03:00",
-      "operating_reset_at": 1780407300,
+      "date_start": "2026-11-26T12:41:03+03:00",
+      "date_finish": "2026-11-26T12:41:03+03:00",
+      "operating_reset_at": 1795686660,
       "operating": 0
     }
   },
@@ -101,7 +137,7 @@
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Массив объектов с описанием полей. Структура ответа зависит от select"
+      "description": "Массив объектов с описанием полей участника. Описание объекта"
     },
     {
       "name": "time",
@@ -115,11 +151,17 @@
   "executable": false,
   "entityFields": [
     "description",
+    "editable",
+    "editableGroups",
+    "elementType",
     "filterable",
+    "multiple",
     "name",
+    "requiredGroups",
     "sortable",
     "title",
-    "type"
+    "type",
+    "validationRules"
   ],
   "requestExample": {
     "select": [

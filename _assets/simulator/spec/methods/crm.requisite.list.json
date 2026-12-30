@@ -4,14 +4,14 @@
   "scope": "crm",
   "kind": "read",
   "title": "Получить список реквизитов по фильтру crm.requisite.list",
-  "permissions": "пользователь с правом на чтение контактов и компаний",
+  "permissions": "пользователь с правом на чтение контактов или компаний",
   "params": [
     {
       "name": "select",
       "type": "array",
       "base": "array",
       "required": "unknown",
-      "description": "Массив содержит список полей, которые необходимо выбрать (смотрите поля реквизита). Если не передан или передан пустой массив, то будут выбраны все доступные поля реквизитов",
+      "description": "Массив содержит список полей, которые необходимо выбрать. Описание полей возвращает метод crm.requisite.fields. Если не передан или передан пустой массив, то будут выбраны все доступные поля реквизитов",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -22,7 +22,7 @@
       "type": "object",
       "base": "object",
       "required": "unknown",
-      "description": "Объект для фильтрации выбранных реквизитов в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}. Возможные значения для field соответствуют полям реквизита. Ключу может быть задан дополнительный префикс, уточняющий поведение фильтра.…",
+      "description": "Объект для фильтрации выбранных реквизитов в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}. Возможные значения для field возвращает метод crm.requisite.fields. Ключу может быть задан дополнительный префикс, уточняющий поведение фильтра.…",
       "dynamic": {
         "allowed": true,
         "note": "Состав полей не описан подтаблицей на этой странице"
@@ -33,7 +33,7 @@
       "type": "object",
       "base": "object",
       "required": "unknown",
-      "description": "Объект для сортировки выбранных реквизитов в формате {\"field_1\": \"order_1\", ... \"field_N\": \"order_N\"}. Возможные значения для field соответствуют полям реквизита. Возможные значения для order: - asc — в порядке возрастания - desc — в порядке убывания",
+      "description": "Объект для сортировки выбранных реквизитов в формате {\"field_1\": \"order_1\", ... \"field_N\": \"order_N\"}. Возможные значения для field возвращает метод crm.requisite.fields. Возможные значения для order: - asc — в порядке возрастания - desc — в порядке убывания",
       "values": [
         {
           "value": "asc",
@@ -63,13 +63,16 @@
   "source": {
     "file": "api-reference/crm/requisites/universal/crm-requisite-list.md"
   },
+  "deprecated": {
+    "successor": "crm.requisite.list"
+  },
   "returns": [
     {
       "name": "result",
       "type": "array",
       "base": "array",
       "required": "unknown",
-      "description": "Массив объектов с информацией из выбранных реквизитов. Каждый элемент содержит выбранные поля реквизита"
+      "description": "Массив объектов с выбранными полями реквизитов. Описание полей возвращает метод crm.requisite.fields"
     },
     {
       "name": "total",
@@ -88,6 +91,80 @@
   ],
   "page": "/api-reference/crm/requisites/universal/crm-requisite-list.html",
   "executable": false,
+  "entityFields": [
+    "ACTIVE",
+    "ADDRESS_ONLY",
+    "CODE",
+    "ENTITY_ID",
+    "ENTITY_TYPE_ID",
+    "NAME",
+    "ORIGINATOR_ID",
+    "PRESET_ID",
+    "RQ_ACCOUNTANT",
+    "RQ_BASE_DOC",
+    "RQ_BIN",
+    "RQ_CAPITAL",
+    "RQ_CEO_NAME",
+    "RQ_CEO_WORK_POS",
+    "RQ_CNPJ",
+    "RQ_COMPANY_FULL_NAME",
+    "RQ_COMPANY_ID",
+    "RQ_COMPANY_NAME",
+    "RQ_COMPANY_REG_DATE",
+    "RQ_CONTACT",
+    "RQ_CPF",
+    "RQ_DIRECTOR",
+    "RQ_DRFO",
+    "RQ_EDRPOU",
+    "RQ_EMAIL",
+    "RQ_FAX",
+    "RQ_FIRST_NAME",
+    "RQ_IDENT_DOC",
+    "RQ_IDENT_DOC_DATE",
+    "RQ_IDENT_DOC_DEP_CODE",
+    "RQ_IDENT_DOC_ISSUED_BY",
+    "RQ_IDENT_DOC_NUM",
+    "RQ_IDENT_DOC_PERS_NUM",
+    "RQ_IDENT_DOC_SER",
+    "RQ_IDENT_TYPE",
+    "RQ_IFNS",
+    "RQ_IIN",
+    "RQ_INN",
+    "RQ_KBE",
+    "RQ_KPP",
+    "RQ_KRS",
+    "RQ_LAST_NAME",
+    "RQ_LEGAL_FORM",
+    "RQ_MNPL_REG",
+    "RQ_NAME",
+    "RQ_OGRN",
+    "RQ_OGRNIP",
+    "RQ_OKPO",
+    "RQ_OKTMO",
+    "RQ_OKVED",
+    "RQ_PESEL",
+    "RQ_PHONE",
+    "RQ_RCS",
+    "RQ_REGON",
+    "RQ_RESIDENCE_COUNTRY",
+    "RQ_SECOND_NAME",
+    "RQ_SIREN",
+    "RQ_SIRET",
+    "RQ_STATE_REG",
+    "RQ_ST_CERT_DATE",
+    "RQ_ST_CERT_NUM",
+    "RQ_ST_CERT_SER",
+    "RQ_TAX_REGIME",
+    "RQ_USRLE",
+    "RQ_VAT_CERT_DATE",
+    "RQ_VAT_CERT_NUM",
+    "RQ_VAT_CERT_SER",
+    "RQ_VAT_ID",
+    "RQ_VAT_PAYER",
+    "SORT",
+    "UF_CRM_...",
+    "XML_ID"
+  ],
   "requestExample": {
     "order": {
       "DATE_CREATE": "ASC"

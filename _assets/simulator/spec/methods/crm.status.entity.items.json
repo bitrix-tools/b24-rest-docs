@@ -4,14 +4,14 @@
   "scope": "crm",
   "kind": "write",
   "title": "Получить элементы справочника по типу crm.status.entity.items",
-  "permissions": "любой пользователь",
+  "permissions": "пользователь с правом на чтение хотя бы одного объекта CRM",
   "params": [
     {
       "name": "entityId",
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Тип справочника, например DEAL_STAGE, SOURCE. Получить список типов можно методом crm.status.entity.types"
+      "description": "Тип справочника, например DEAL_STAGE, SOURCE. Получить список типов можно методом crm.status.entity.types. Регистр не важен: source и SOURCE вернут один справочник. Если справочника с таким кодом нет, метод вернет пустой массив"
     }
   ],
   "defs": {},
@@ -20,47 +20,58 @@
   "source": {
     "file": "api-reference/crm/status/crm-status-entity-items.md"
   },
+  "deprecated": {
+    "successor": "crm.quote.stage.list"
+  },
   "resultExample": {
     "result": [
       {
         "NAME": "Новая",
         "SORT": 10,
-        "STATUS_ID": "NEW"
+        "STATUS_ID": "NEW",
+        "DESCRIPTION": ""
       },
       {
         "NAME": "Подготовка документов",
         "SORT": 20,
-        "STATUS_ID": "PREPARATION"
+        "STATUS_ID": "PREPARATION",
+        "DESCRIPTION": ""
       },
       {
         "NAME": "Cчет на предоплату",
         "SORT": 30,
-        "STATUS_ID": "PREPAYMENT_INVOICE"
+        "STATUS_ID": "PREPAYMENT_INVOICE",
+        "DESCRIPTION": ""
       },
       {
         "NAME": "В работе",
         "SORT": 40,
-        "STATUS_ID": "EXECUTING"
+        "STATUS_ID": "EXECUTING",
+        "DESCRIPTION": ""
       },
       {
         "NAME": "Финальный счет",
         "SORT": 50,
-        "STATUS_ID": "FINAL_INVOICE"
+        "STATUS_ID": "FINAL_INVOICE",
+        "DESCRIPTION": ""
       },
       {
         "NAME": "Сделка успешна",
         "SORT": 60,
-        "STATUS_ID": "WON"
+        "STATUS_ID": "WON",
+        "DESCRIPTION": ""
       },
       {
         "NAME": "Сделка провалена",
         "SORT": 70,
-        "STATUS_ID": "LOSE"
+        "STATUS_ID": "LOSE",
+        "DESCRIPTION": ""
       },
       {
         "NAME": "Анализ причины провала",
         "SORT": 80,
-        "STATUS_ID": "APOLOGY"
+        "STATUS_ID": "APOLOGY",
+        "DESCRIPTION": ""
       }
     ],
     "time": {
@@ -80,7 +91,7 @@
       "type": "array",
       "base": "array",
       "required": false,
-      "description": "Массив элементов справочника"
+      "description": "Массив элементов справочника. Каждый элемент — объект с полями: - NAME — название - SORT — сортировка, число - STATUS_ID — код значения - DESCRIPTION — описание, пустая строка, если описания нет"
     },
     {
       "name": "time",

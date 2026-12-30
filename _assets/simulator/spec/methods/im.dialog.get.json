@@ -4,7 +4,7 @@
   "scope": "im",
   "kind": "read",
   "title": "Получить данные о чате im.dialog.get",
-  "permissions": "любой пользователь — участник чата",
+  "permissions": "участник чата или пользователь с доступом к нему, например к общему чату Битрикс24",
   "params": [
     {
       "name": "DIALOG_ID",
@@ -22,7 +22,7 @@
   },
   "resultExample": {
     "result": {
-      "id": 1439,
+      "id": 1435,
       "parent_chat_id": 0,
       "parent_message_id": 0,
       "name": "Чат по сделке",
@@ -101,7 +101,7 @@
         "first_viewers": [],
         "count_of_viewers": 0
       },
-      "dialog_id": "chat1439"
+      "dialog_id": "chat1435"
     },
     "time": {
       "start": 1772030091,

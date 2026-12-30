@@ -11,21 +11,31 @@
       "type": "string",
       "base": "string",
       "required": true,
-      "description": "Тип календаря: - user — календарь пользователя - group — календарь группы"
+      "description": "Тип календаря. Возможные значения: - user — календарь пользователя - group — календарь группы",
+      "values": [
+        {
+          "value": "user",
+          "title": "календарь пользователя"
+        },
+        {
+          "value": "group",
+          "title": "календарь группы"
+        }
+      ]
     },
     {
       "name": "ownerId",
       "type": "integer",
       "base": "integer",
-      "required": true,
-      "description": "Идентификатор владельца календаря"
+      "required": false,
+      "description": "Идентификатор владельца календаря. Обязателен для всех типов календаря, кроме user. Для типа user параметр можно не передавать — тогда используется идентификатор текущего пользователя"
     },
     {
       "name": "id",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор календаря"
+      "description": "Идентификатор календаря. Если календаря с таким id нет, метод вернет ошибку ERROR_CORE с текстом ECACCESSDENIED: он не отличает отсутствующий календарь от чужого"
     }
   ],
   "defs": {},
@@ -52,6 +62,13 @@
       "base": "boolean",
       "required": false,
       "description": "Результат удаления календаря. Возвращает true, если календарь успешно удален"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
     }
   ],
   "page": "/api-reference/calendar/calendar-section-delete.html",

@@ -4,39 +4,49 @@
   "scope": "crm",
   "kind": "write",
   "title": "Удалить компанию из указанного контакта crm.contact.company.delete",
-  "permissions": "любой пользователь с правом «изменения» контактов",
+  "permissions": "пользователь с правом «Изменение» контакта и правом «Чтение» компании, которую убирают",
   "params": [
     {
       "name": "id",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор контакта. Идентификатор можно получить с помощью методов crm.contact.list или crm.contact.add"
+      "description": "Идентификатор контакта. Должен быть больше 0. Идентификатор можно получить с помощью метода crm.item.list по entityTypeId = 3"
     },
     {
       "name": "fields",
       "type": "object",
       "base": "object",
       "required": true,
-      "description": "Объект с информацией о том, какую компанию необходимо удалить из привязок. Содержит единственный ключ COMPANY_ID",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "fields.COMPANY_ID",
-      "type": "integer",
-      "base": "integer",
-      "required": true,
-      "description": "Идентификатор компании, которую необходимо удалить из привязок"
+      "description": "Объект с информацией о том, какую компанию нужно убрать из привязок. Содержит единственный ключ COMPANY_ID. Описание поля смотрите ниже",
+      "ref": "#/defs/fieldsFields"
     }
   ],
-  "defs": {},
+  "defs": {
+    "fieldsFields": {
+      "dynamic": {
+        "allowed": false,
+        "ufAllowed": true,
+        "note": "Пользовательские поля UF_* в схеме не описаны"
+      },
+      "fields": [
+        {
+          "name": "COMPANY_ID",
+          "type": "crm_entity",
+          "base": "integer",
+          "required": true,
+          "description": "Идентификатор компании, которую нужно убрать из привязок контакта. Должен быть больше 0. Идентификаторы привязанных компаний можно получить методом crm.contact.company.items.get"
+        }
+      ]
+    }
+  },
   "requiredConvention": true,
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/contacts/company/crm-contact-company-delete.md"
+  },
+  "deprecated": {
+    "successor": "crm.contact.deletefieldvalue"
   },
   "resultExample": {
     "result": true,
@@ -55,7 +65,7 @@
       "type": "boolean",
       "base": "boolean",
       "required": false,
-      "description": "Корневой элемент ответа. Содержит: - true — в случае успеха - false — в случае неудачи (скорее всего компания, которую вы пытаетесь удалить, не привязана к контакту)"
+      "description": "Корневой элемент ответа. Содержит: - true — компания убрана из привязок - false — компания не привязана к контакту"
     },
     {
       "name": "time",
@@ -66,5 +76,11 @@
     }
   ],
   "page": "/api-reference/crm/contacts/company/crm-contact-company-delete.html",
-  "executable": false
+  "executable": false,
+  "requestExample": {
+    "id": 54,
+    "fields": {
+      "COMPANY_ID": 32
+    }
+  }
 }

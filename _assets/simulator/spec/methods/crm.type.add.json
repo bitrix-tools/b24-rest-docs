@@ -4,7 +4,7 @@
   "scope": "crm",
   "kind": "write",
   "title": "Создать новый пользовательский тип crm.type.add",
-  "permissions": "любой пользователь с административным доступом к разделу CRM",
+  "permissions": "администратор CRM или пользователь с правом «Управление смарт-процессами» в настройках прав CRM. Для смарт-процессов цифрового рабочего места — администратор этого рабочего места или пользователь с таким же правом в нем",
   "params": [
     {
       "name": "fields",
@@ -31,18 +31,25 @@
           "description": "Название смарт-процесса"
         },
         {
+          "name": "code",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Символьный код смарт-процесса. Максимальная длина — 255 символов"
+        },
+        {
           "name": "entityTypeId",
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Идентификатор создаваемого смарт-процесса. Если не передавать данное поле, то оно будет сгенерировано автоматически. Стоит учитывать, что: 1. Данный параметр является уникальны. Не получится создать два смарт-процесса с одинаковыми entityTypeId 2. Значение entityTypeId обязано быть в одном из двух диапазонов: - четным целым числом, которое больше или равно 1030 - в диапазоне от 128 до 192"
+          "description": "Идентификатор создаваемого смарт-процесса. Если не передавать данное поле, то оно будет сгенерировано автоматически. Стоит учитывать, что: 1. Параметр уникален 2. Значение entityTypeId обязано быть в одном из двух диапазонов: - четным целым числом, которое больше или равно 1030 - целым числом от 128 до 191 включительно"
         },
         {
           "name": "relations",
           "type": "object",
           "base": "object",
           "required": false,
-          "description": "Объект, содержащий в себе связи к другим сущностям CRM. Структура описана ниже"
+          "description": "Объект, содержащий в себе связи с другими объектами CRM. Структура описана ниже"
         },
         {
           "name": "isUseInUserfieldEnabled",
@@ -56,7 +63,7 @@
           "type": "object",
           "base": "object",
           "required": false,
-          "description": "Набор пользовательских полей в которых должен отображаться данный смарт-процесс. Структура описана ниже"
+          "description": "Набор пользовательских полей, в которых должен отображаться смарт-процесс. Структура описана ниже"
         },
         {
           "name": "isAutomationEnabled",
@@ -77,7 +84,7 @@
           "type": "boolean",
           "base": "boolean",
           "required": false,
-          "description": "Включено ли использование дизайнера бизнес процессов"
+          "description": "Включено ли использование дизайнера бизнес-процессов"
         },
         {
           "name": "isCategoriesEnabled",
@@ -150,11 +157,53 @@
           "description": "Включено ли использование своих стадий и канбана"
         },
         {
-          "name": "isExternal",
+          "name": "daysBeforeClose",
+          "type": "integer",
+          "base": "integer",
+          "required": false,
+          "description": "Сколько дней с момента создания отводится элементу до завершения: от 0 до 365. Чтобы убрать срок, передайте null"
+        },
+        {
+          "name": "isRecurringEnabled",
           "type": "boolean",
           "base": "boolean",
           "required": false,
-          "description": "Является ли смарт-процесс вынесенным из CRM (привязанным к цифровому рабочему месту) Параметр устарел. Для работы с цифровыми рабочими местами используйте методы crm.automatedsolution.*"
+          "description": "Включено ли поле Регулярность"
+        },
+        {
+          "name": "isMultifieldsEnabled",
+          "type": "boolean",
+          "base": "boolean",
+          "required": false,
+          "description": "Включены ли поля коммуникаций: телефон, email и другие"
+        },
+        {
+          "name": "isPaymentsEnabled",
+          "type": "boolean",
+          "base": "boolean",
+          "required": false,
+          "description": "Включен ли прием платежей"
+        },
+        {
+          "name": "isCountersEnabled",
+          "type": "boolean",
+          "base": "boolean",
+          "required": false,
+          "description": "Включены ли режим просмотра «Дела» и счетчики"
+        },
+        {
+          "name": "isPersonEnabled",
+          "type": "boolean",
+          "base": "boolean",
+          "required": false,
+          "description": "Включен ли учет людей. Включить можно только у смарт-процессов с готовой схемой данных, иначе метод вернет ошибку BX_ERROR"
+        },
+        {
+          "name": "isExternal",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Является ли смарт-процесс вынесенным из CRM (привязанным к цифровому рабочему месту). Для включения передайте строку \"true\" Параметр устарел. Для работы с цифровыми рабочими местами используйте методы crm.automatedsolution.*"
         },
         {
           "name": "customSectionId",
@@ -246,8 +295,8 @@
           ]
         },
         "linkedUserFields": {
-          "CALENDAR_EVENT|UF_CRM_CAL_EVENT": "Y",
-          "TASKS_TASK|UF_CRM_TASK": "Y",
+          "CALENDAR_EVENT|UF_CRM_CAL_EVENT": "N",
+          "TASKS_TASK|UF_CRM_TASK": "N",
           "TASKS_TASK_TEMPLATE|UF_CRM_TASK": "N"
         },
         "customSections": [],
@@ -271,13 +320,6 @@
       "base": "object",
       "required": false,
       "description": "Корневой элемент ответа. Содержит единственный ключ type"
-    },
-    {
-      "name": "type",
-      "type": "type",
-      "base": "any",
-      "required": false,
-      "description": "Информация о созданном смарт-процессе"
     },
     {
       "name": "time",

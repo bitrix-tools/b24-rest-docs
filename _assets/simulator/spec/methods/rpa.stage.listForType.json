@@ -30,6 +30,22 @@
   "deprecated": {
     "successor": null
   },
+  "resultExample": {
+    "stages": [
+      {
+        "id": 1,
+        "name": "Запуск",
+        "code": "",
+        "color": "22B9FF",
+        "sort": 1000,
+        "semantic": null,
+        "typeId": 1,
+        "isFirst": true,
+        "isSuccess": false,
+        "isFail": false
+      }
+    ]
+  },
   "page": "/api-reference/outdated/rpa/stage/rpa-stage-list-for-type.html",
   "executable": false
 }

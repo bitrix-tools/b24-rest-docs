@@ -21,7 +21,7 @@
     "file": "api-reference/crm/quote/crm-quote-delete.md"
   },
   "deprecated": {
-    "successor": "crm.item.delete"
+    "successor": "crm.quote.delete"
   },
   "resultExample": {
     "result": true,

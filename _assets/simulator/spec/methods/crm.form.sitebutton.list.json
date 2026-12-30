@@ -1,0 +1,147 @@
+{
+  "$v": 1,
+  "method": "crm.form.sitebutton.list",
+  "scope": "crm",
+  "kind": "read",
+  "title": "Получить список виджетов на сайт для CRM-формы crm.form.sitebutton.list",
+  "permissions": "пользователь с правом на просмотр CRM-форм и виджетов на сайт",
+  "params": [
+    {
+      "name": "filter",
+      "type": "array",
+      "base": "array",
+      "required": true,
+      "description": "Фильтр по CRM-форме. Принимает ровно одно условие по полю formId с оператором =: Другие поля, операторы, логика or и отрицание не поддерживаются. Идентификатор формы можно получить методом crm.form.list",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    },
+    {
+      "name": "order",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Сортировка по идентификатору виджета. Принимает только поле id. Возможные значения: - ASC — по возрастанию - DESC — по убыванию Например, {\"id\": \"DESC\"}",
+      "values": [
+        {
+          "value": "ASC",
+          "title": "по возрастанию"
+        },
+        {
+          "value": "DESC",
+          "title": "по убыванию"
+        }
+      ],
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    },
+    {
+      "name": "pagination",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Параметры постраничной навигации: - limit — количество виджетов на странице, от 1 до 1000. По умолчанию — 50 - offset — сколько виджетов пропустить от начала выборки. По умолчанию — 0",
+      "dynamic": {
+        "allowed": true,
+        "note": "Состав полей не описан подтаблицей на этой странице"
+      }
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/crm/form/placement/crm-form-sitebutton-list.md"
+  },
+  "resultExample": {
+    "result": {
+      "items": [
+        {
+          "formId": 45,
+          "id": 1,
+          "name": "Открытая линия, CRM-форма",
+          "system": true,
+          "bound": false,
+          "formsId": [
+            3
+          ],
+          "previewUrl": "https://test.bitrix24.ru/pub/form/45/6el0zj/?view=preview&preview=button&preview_id=1"
+        },
+        {
+          "formId": 45,
+          "id": 3,
+          "name": "Wix",
+          "system": false,
+          "bound": false,
+          "formsId": [
+            1
+          ],
+          "previewUrl": "https://test.bitrix24.ru/pub/form/45/6el0zj/?view=preview&preview=button&preview_id=3"
+        }
+      ]
+    },
+    "time": {
+      "start": 1792593647,
+      "finish": 1792593647.396397,
+      "duration": 0.39639711380004883,
+      "processing": 0,
+      "date_start": "2026-10-21T17:40:47+03:00",
+      "date_finish": "2026-10-21T17:40:47+03:00",
+      "operating_reset_at": 1792594200,
+      "operating": 0.15324115753173828
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Объект с данными ответа"
+    },
+    {
+      "name": "items",
+      "type": "array",
+      "base": "array",
+      "required": false,
+      "description": "Список виджетов на сайт, подробное описание"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/crm/form/placement/crm-form-sitebutton-list.html",
+  "executable": false,
+  "entityFields": [
+    "bound",
+    "formId",
+    "formsId",
+    "id",
+    "name",
+    "previewUrl",
+    "system"
+  ],
+  "requestExample": {
+    "filter": [
+      [
+        "formId",
+        "=",
+        45
+      ]
+    ],
+    "order": {
+      "id": "ASC"
+    },
+    "pagination": {
+      "limit": 50,
+      "offset": 0
+    }
+  }
+}

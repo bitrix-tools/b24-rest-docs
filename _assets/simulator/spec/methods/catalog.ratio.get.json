@@ -4,14 +4,14 @@
   "scope": "catalog",
   "kind": "read",
   "title": "Получить значения полей коэффициента единицы измерения catalog.ratio.get",
-  "permissions": "администратор",
+  "permissions": "пользователь с правом «Просмотр каталога товаров» или «Управление типами цен»",
   "params": [
     {
       "name": "id",
       "type": "catalog_ratio.id",
       "base": "any",
       "required": true,
-      "description": "Идентификатор коэффициента единицы измерения. Для получения идентификаторов коэффициентов единиц измерения используйте метод catalog.ratio.list"
+      "description": "Идентификатор записи коэффициента, а не товара. Чтобы найти коэффициенты товара, используйте метод catalog.ratio.list с фильтром по productId"
     }
   ],
   "defs": {},
@@ -19,6 +19,26 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/catalog/ratio/catalog-ratio-get.md"
+  },
+  "resultExample": {
+    "result": {
+      "ratio": {
+        "id": 285,
+        "isDefault": "Y",
+        "productId": 6461,
+        "ratio": 10
+      }
+    },
+    "time": {
+      "start": 1790848012,
+      "finish": 1790848012.042359,
+      "duration": 0.042359113693237305,
+      "processing": 0,
+      "date_start": "2026-10-01T12:46:52+03:00",
+      "date_finish": "2026-10-01T12:46:52+03:00",
+      "operating_reset_at": 1790848612,
+      "operating": 0
+    }
   },
   "returns": [
     {
@@ -29,7 +49,7 @@
       "description": "Корневой элемент ответа"
     },
     {
-      "name": "ratio",
+      "name": "result.ratio",
       "type": "catalog_ratio",
       "base": "any",
       "required": false,
@@ -45,7 +65,13 @@
   ],
   "page": "/api-reference/catalog/ratio/catalog-ratio-get.html",
   "executable": false,
+  "entityFields": [
+    "id",
+    "isDefault",
+    "productId",
+    "ratio"
+  ],
   "requestExample": {
-    "id": 1
+    "id": 285
   }
 }

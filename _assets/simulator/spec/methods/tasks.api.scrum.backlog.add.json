@@ -4,7 +4,7 @@
   "scope": "task",
   "kind": "write",
   "title": "Добавить бэклог в Скрам tasks.api.scrum.backlog.add",
-  "permissions": "любой пользователь",
+  "permissions": "пользователь с правом просмотра и редактирования задач проекта",
   "params": [
     {
       "name": "fields",
@@ -34,15 +34,15 @@
           "name": "createdBy",
           "type": "integer",
           "base": "integer",
-          "required": false,
-          "description": "Идентификатор пользователя, от кого будет создан бэклог"
+          "required": true,
+          "description": "Идентификатор пользователя, от имени которого создается бэклог. Если не передан, создать бэклог не удастся"
         },
         {
           "name": "modifiedBy",
           "type": "integer",
           "base": "integer",
           "required": false,
-          "description": "Идентификатор пользователя, от кого будет модифицирован бэклог"
+          "description": "Идентификатор пользователя, который изменил бэклог. Если не передан, в ответе метода будет 0"
         }
       ]
     }

@@ -4,42 +4,8 @@
   "scope": "sale",
   "kind": "read",
   "title": "Получить доступные поля групп свойств sale.propertygroup.getFields",
-  "permissions": "администратор",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Корневой элемент ответа",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "propertyGroup",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Объект в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}, где field — идентификатор поля объекта saleorderpropertygroup, а value — объект типа restfielddescription",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "permissions": "пользователь с доступом к Интернет-магазину",
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -76,12 +42,14 @@
       }
     },
     "time": {
-      "start": 1711455574.780152,
-      "finish": 1711455574.977252,
-      "duration": 0.19709992408752441,
-      "processing": 0.002568960189819336,
-      "date_start": "2024-03-26T15:19:34+03:00",
-      "date_finish": "2024-03-26T15:19:34+03:00"
+      "start": 1796891221,
+      "finish": 1796891221.511099,
+      "duration": 0.511099100112915,
+      "processing": 0,
+      "date_start": "2026-12-10T11:27:01+03:00",
+      "date_finish": "2026-12-10T11:27:01+03:00",
+      "operating_reset_at": 1796891820,
+      "operating": 0
     }
   },
   "returns": [
@@ -90,14 +58,7 @@
       "type": "object",
       "base": "object",
       "required": "unknown",
-      "description": "Корневой элемент ответа"
-    },
-    {
-      "name": "propertyGroup",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Объект в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}, где field — идентификатор поля объекта saleorderpropertygroup, а value — объект типа restfielddescription"
+      "description": "Корневой элемент ответа. Содержит ключ propertyGroup — описание полей группы свойств (подробное описание)"
     },
     {
       "name": "time",

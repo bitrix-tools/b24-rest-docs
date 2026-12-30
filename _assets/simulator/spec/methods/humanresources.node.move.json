@@ -11,14 +11,14 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор отдела или команды, который нужно переместить. Идентификатор можно получить методом humanresources.node.list"
+      "description": "Идентификатор отдела или команды, которые нужно переместить. Идентификатор можно получить методом humanresources.node.list"
     },
     {
       "name": "parentId",
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор нового родительского отдела. Идентификатор можно получить методом humanresources.node.list"
+      "description": "Идентификатор нового родительского отдела или команды. Отдел можно перенести только в другой отдел, команду — в отдел или в другую команду. Идентификатор можно получить методом humanresources.node.list"
     }
   ],
   "defs": {},
@@ -35,7 +35,7 @@
       "structureId": 1,
       "parentId": 2,
       "description": "Работа с корпоративными клиентами",
-      "accessCode": "DR44",
+      "accessCode": "SN44",
       "userCount": 18,
       "colorName": null,
       "xmlId": null,
@@ -80,7 +80,7 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Тип элемента структуры"
+      "description": "Тип элемента структуры: DEPARTMENT — отдел, TEAM — команда"
     },
     {
       "name": "structureId",
@@ -94,56 +94,56 @@
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Идентификатор нового родительского отдела"
+      "description": "Идентификатор нового родительского отдела или команды"
     },
     {
       "name": "description",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Описание отдела или команды"
+      "description": "Описание отдела или команды. Если не задано — пустая строка"
     },
     {
       "name": "accessCode",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Код доступа отдела или команды"
+      "description": "Код, которым отдел или команду обозначают при выдаче прав доступа, например D1 или SN44"
     },
     {
       "name": "userCount",
       "type": "integer",
       "base": "integer",
       "required": false,
-      "description": "Количество пользователей в отделе или команде"
+      "description": "Количество пользователей в отделе или команде без учета дочерних"
     },
     {
       "name": "colorName",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Цвет команды, если он задан"
+      "description": "Цвет команды. Если не задан — null"
     },
     {
       "name": "xmlId",
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Внешний идентификатор отдела или команды"
+      "description": "Внешний идентификатор отдела или команды. Если не задан — null"
     },
     {
       "name": "createdAt",
       "type": "datetime",
       "base": "datetime",
       "required": false,
-      "description": "Дата и время создания отдела или команды"
+      "description": "Дата и время создания отдела или команды. Метод может вернуть null вместо даты"
     },
     {
       "name": "updatedAt",
       "type": "datetime",
       "base": "datetime",
       "required": false,
-      "description": "Дата и время последнего обновления отдела или команды"
+      "description": "Дата и время последнего обновления отдела или команды. Метод может вернуть null вместо даты"
     },
     {
       "name": "time",

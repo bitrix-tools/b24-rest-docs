@@ -5,26 +5,7 @@
   "kind": "write",
   "title": "Проверить, включена ли ролевая модель прав landing.role.isEnabled",
   "permissions": "пользователь с правом «полный доступ» к разделу «Сайты и магазины»",
-  "params": [
-    {
-      "name": "result",
-      "type": "boolean",
-      "base": "boolean",
-      "required": "unknown",
-      "description": "Признак того, включена ли ролевая модель прав. true - используется ролевая модель прав. Для настройки прав используйте landing.role.getList, landing.role.getRights, landing.role.setAccessCodes и landing.role.setRights false - используется расширенная модель прав. Для настройки прав конкретного сайта используйте landing.site.getRights и landing.site.setRights"
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",

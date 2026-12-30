@@ -1,0 +1,59 @@
+{
+  "$v": 1,
+  "method": "forum.message.delete",
+  "scope": "forum",
+  "kind": "write",
+  "title": "Удалить сообщение форума forum.message.delete",
+  "permissions": "автор сообщения или администратор",
+  "params": [
+    {
+      "name": "id",
+      "type": "integer",
+      "base": "integer",
+      "required": true,
+      "description": "Идентификатор сообщения, которое нужно удалить. В REST 3.0 нет метода получения сообщений форума, поэтому идентификатор нужно получить вне методов раздела. Комментарий задачи — это сообщение чата задачи, метод его не удаляет. Если сообщения с таким идентификатором нет, метод не вернет ошибку и ответит true"
+    }
+  ],
+  "defs": {},
+  "requiredConvention": true,
+  "confidence": "parsed",
+  "source": {
+    "file": "api-reference/forum/message/forum-message-delete.md"
+  },
+  "resultExample": {
+    "result": {
+      "result": true
+    },
+    "time": {
+      "start": 1792672877,
+      "finish": 1792672877.655567,
+      "duration": 0.655566930770874,
+      "processing": 0,
+      "date_start": "2026-10-22T15:41:17+03:00",
+      "date_finish": "2026-10-22T15:41:17+03:00",
+      "operating_reset_at": 1792673460,
+      "operating": 0
+    }
+  },
+  "returns": [
+    {
+      "name": "result",
+      "type": "object",
+      "base": "object",
+      "required": false,
+      "description": "Корневой элемент ответа. Содержит объект с ключом result и значением true, если сообщение удалено или сообщения с таким идентификатором нет"
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "base": "object",
+      "required": false,
+      "description": "Информация о времени выполнения запроса"
+    }
+  ],
+  "page": "/api-reference/forum/message/forum-message-delete.html",
+  "executable": false,
+  "requestExample": {
+    "id": 10147
+  }
+}

@@ -5,41 +5,7 @@
   "kind": "read",
   "title": "Получить поля значений списочных свойств catalog.productPropertyEnum.getFields",
   "permissions": "пользователь с правом «Просмотр каталога товаров»",
-  "params": [
-    {
-      "name": "result",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Корневой объект ответа",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "productPropertyEnum",
-      "type": "object",
-      "base": "object",
-      "required": "unknown",
-      "description": "Объект в формате {\"field_1\": \"value_1\", ... \"field_N\": \"value_N\"}, где field — идентификатор поля объекта catalogproductpropertyenum, а value — объект типа restfielddescription",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -107,7 +73,7 @@
       "description": "Корневой объект ответа"
     },
     {
-      "name": "productPropertyEnum",
+      "name": "result.productPropertyEnum",
       "type": "object",
       "base": "object",
       "required": "unknown",

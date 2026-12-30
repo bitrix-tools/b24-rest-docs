@@ -4,7 +4,7 @@
   "scope": "catalog",
   "kind": "read",
   "title": "Получить информацию о единице измерения по идентификатору catalog.measure.get",
-  "permissions": "администратор",
+  "permissions": "пользователь с правом «Просмотр каталога товаров» или «Просмотр и выбор склада»",
   "params": [
     {
       "name": "id",
@@ -48,14 +48,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа"
-    },
-    {
-      "name": "measure",
-      "type": "catalog_measure",
-      "base": "any",
-      "required": false,
-      "description": "Объект с информацией о единице измерения с заданным идентификатором"
+      "description": "Результат запроса (подробное описание)"
     },
     {
       "name": "time",

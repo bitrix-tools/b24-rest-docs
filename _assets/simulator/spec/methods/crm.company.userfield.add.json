@@ -157,7 +157,7 @@
             },
             {
               "value": "N",
-              "title": "нет Поля типа boolean не могут быть множественными"
+              "title": "нет"
             }
           ]
         },
@@ -174,7 +174,7 @@
             },
             {
               "value": "N",
-              "title": "нет По умолчанию N"
+              "title": "нет"
             }
           ]
         },
@@ -191,7 +191,7 @@
             },
             {
               "value": "N",
-              "title": "нет По умолчанию N"
+              "title": "нет"
             }
           ]
         },
@@ -229,7 +229,7 @@
             },
             {
               "value": "N",
-              "title": "нет По умолчанию N"
+              "title": "нет"
             }
           ]
         },
@@ -246,7 +246,7 @@
             },
             {
               "value": "N",
-              "title": "нет По умолчанию Y"
+              "title": "нет"
             }
           ]
         },
@@ -263,7 +263,7 @@
             },
             {
               "value": "N",
-              "title": "нет По умолчанию N"
+              "title": "нет"
             }
           ]
         }
@@ -274,6 +274,9 @@
   "confidence": "parsed",
   "source": {
     "file": "api-reference/crm/companies/userfields/crm-company-userfield-add.md"
+  },
+  "deprecated": {
+    "successor": "crm.company.field.custom.add"
   },
   "resultExample": {
     "result": 6997,

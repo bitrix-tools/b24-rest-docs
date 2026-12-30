@@ -11,7 +11,7 @@
       "type": "integer",
       "base": "integer",
       "required": true,
-      "description": "Идентификатор пользовательского поля. Можно получить с помощью метода crm.requisite.userfield.list"
+      "description": "Идентификатор пользовательского поля реквизита. Получить идентификатор можно методом crm.requisite.userfield.list"
     }
   ],
   "defs": {},
@@ -24,13 +24,13 @@
     "result": {
       "ID": "235",
       "ENTITY_ID": "CRM_REQUISITE",
-      "FIELD_NAME": "UF_CRM_NEWTECH_V1_STRING",
+      "FIELD_NAME": "UF_CRM_CONTRACT_NUMBER",
       "USER_TYPE_ID": "string",
       "XML_ID": null,
       "SORT": "100",
       "MULTIPLE": "N",
       "MANDATORY": "N",
-      "SHOW_FILTER": "N",
+      "SHOW_FILTER": "E",
       "SHOW_IN_LIST": "Y",
       "EDIT_IN_LIST": "Y",
       "IS_SEARCHABLE": "N",
@@ -43,24 +43,24 @@
         "DEFAULT_VALUE": ""
       },
       "EDIT_FORM_LABEL": {
-        "en": "ПП - Строка",
-        "ru": "ПП - Строка"
+        "en": "Contract number",
+        "ru": "Номер договора"
       },
       "LIST_COLUMN_LABEL": {
-        "en": "ПП - Строка",
-        "ru": "ПП - Строка"
+        "en": "Contract number",
+        "ru": "Номер договора"
       },
       "LIST_FILTER_LABEL": {
-        "en": "ПП - Строка",
-        "ru": "ПП - Строка"
+        "en": "Contract number",
+        "ru": "Номер договора"
       },
       "ERROR_MESSAGE": {
-        "en": "UF_CRM_NEWTECH_V1_STRING",
-        "ru": "UF_CRM_NEWTECH_V1_STRING"
+        "en": "UF_CRM_CONTRACT_NUMBER",
+        "ru": "UF_CRM_CONTRACT_NUMBER"
       },
       "HELP_MESSAGE": {
-        "en": "UF_CRM_NEWTECH_V1_STRING",
-        "ru": "UF_CRM_NEWTECH_V1_STRING"
+        "en": "UF_CRM_CONTRACT_NUMBER",
+        "ru": "UF_CRM_CONTRACT_NUMBER"
       }
     },
     "time": {
@@ -79,7 +79,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Объект, содержащий значения полей, описывающих пользовательское поле реквизита"
+      "description": "Описание пользовательского поля реквизита (подробное описание)"
     },
     {
       "name": "time",
@@ -99,6 +99,7 @@
     "FIELD_NAME",
     "HELP_MESSAGE",
     "IS_SEARCHABLE",
+    "LABEL",
     "LIST",
     "LIST_COLUMN_LABEL",
     "LIST_FILTER_LABEL",

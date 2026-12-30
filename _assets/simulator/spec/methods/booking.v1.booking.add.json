@@ -50,6 +50,27 @@
           "base": "object",
           "required": true,
           "description": "Объект, содержащий время брони (подробное описание)"
+        },
+        {
+          "name": "visitStatus",
+          "type": "string",
+          "base": "string",
+          "required": false,
+          "description": "Статус посещения. Возможные значения: - unknown — неизвестно, пришел ли клиент - visited — клиент пришел - notVisited — клиент не пришел Значение по умолчанию — unknown",
+          "values": [
+            {
+              "value": "unknown",
+              "title": "неизвестно, пришел ли клиент"
+            },
+            {
+              "value": "visited",
+              "title": "клиент пришел"
+            },
+            {
+              "value": "notVisited",
+              "title": "клиент не пришел"
+            }
+          ]
         }
       ]
     }

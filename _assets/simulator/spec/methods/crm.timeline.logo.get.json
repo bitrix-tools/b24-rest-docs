@@ -45,7 +45,7 @@
       "type": "object",
       "base": "object",
       "required": false,
-      "description": "Корневой элемент ответа. Поле result содержит объект logo"
+      "description": "Корневой элемент ответа (подробное описание)"
     },
     {
       "name": "time",

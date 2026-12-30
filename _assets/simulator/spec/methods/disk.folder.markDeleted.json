@@ -52,10 +52,10 @@
   "returns": [
     {
       "name": "result",
-      "type": "array",
-      "base": "array",
+      "type": "object",
+      "base": "object",
       "required": false,
-      "description": "Массив с данными о перемещенной в корзину папке"
+      "description": "Объект с данными о перемещенной в корзину папке"
     },
     {
       "name": "ID",
@@ -174,7 +174,7 @@
       "type": "string",
       "base": "string",
       "required": false,
-      "description": "Ссылка для открытия папки в интерфейсе"
+      "description": "Ссылка для открытия папки в интерфейсе. Для папок из хранилищ приложений и других модулей, например чатов или CRM, приходит null"
     },
     {
       "name": "time",

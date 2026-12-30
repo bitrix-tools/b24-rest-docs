@@ -5,26 +5,7 @@
   "kind": "read",
   "title": "Получить поля лида crm.lead.fields",
   "permissions": "любой пользователь",
-  "params": [
-    {
-      "name": "result",
-      "type": "lead",
-      "base": "integer",
-      "required": "unknown",
-      "description": "Корневой элемент ответа. Содержит информацию о полях лида. Структура описана ниже"
-    },
-    {
-      "name": "time",
-      "type": "time",
-      "base": "object",
-      "required": "unknown",
-      "description": "Информация о времени выполнения запроса",
-      "dynamic": {
-        "allowed": true,
-        "note": "Состав полей не описан подтаблицей на этой странице"
-      }
-    }
-  ],
+  "params": [],
   "defs": {},
   "requiredConvention": false,
   "confidence": "parsed",
@@ -32,7 +13,7 @@
     "file": "api-reference/crm/leads/crm-lead-fields.md"
   },
   "deprecated": {
-    "successor": "crm.item.fields"
+    "successor": "crm.lead.field.list"
   },
   "resultExample": {
     "result": {

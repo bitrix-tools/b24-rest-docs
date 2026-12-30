@@ -132,6 +132,9 @@
   "source": {
     "file": "api-reference/chats/outdated/create-app/imbot-app-update.md"
   },
+  "deprecated": {
+    "successor": null
+  },
   "page": "/api-reference/chats/outdated/create-app/imbot-app-update.html",
   "executable": false
 }
